@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "adventures": [
+    {
+      "id": "base:adv_ashen_road",
+      "name": "The Ashen Road",
+      "difficulty": 1,
+      "description": "A short first adventure: six stops, a shop, a healer and the Iron Warden at the end.",
+      "champions": [
+        "base:starter_veyra",
+        "base:starter_orla"
+      ],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "nodes": [
+          "a1"
+        ]
+      },
+      "healer_amount": 8,
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 30,
+        "power_rare": 45,
+        "power_epic": 60,
+        "removal": 25
+      },
+      "power_weights": {
+        "common": 6,
+        "rare": 3,
+        "epic": 1
+      },
+      "pools": {
+        "cards": [
+          "base:shieldbearer",
+          "base:duelist",
+          "base:skirmisher",
+          "base:moth",
+          "base:ranger",
+          "base:horror",
+          "base:leech",
+          "base:brute",
+          "base:troll",
+          "base:mourner",
+          "base:scribe",
+          "base:colossus",
+          "base:spark",
+          "base:bolt",
+          "base:ward",
+          "base:chill",
+          "base:siphon",
+          "base:warcry",
+          "base:study",
+          "base:iron_edge",
+          "base:oath_plate",
+          "base:fang",
+          "base:charm",
+          "base:satchel",
+          "base:smith",
+          "base:shrine",
+          "base:war_drum"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_tempered_steel",
+          "base:power_red_harvest",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner",
+          "base:power_mana_well"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Roadside Ambush",
+          "x": 0,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "enemy": {
+            "deck": "base:deck_kael",
+            "nexus": 8,
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 10,
+            "choose": "card"
+          },
+          "description": "Pit hunters wait by the road."
+        },
+        {
+          "id": "b1",
+          "type": "power",
+          "name": "Ember Altar",
+          "x": 1,
+          "y": 0,
+          "next": [
+            "c1"
+          ],
+          "description": "Choose one of three powers."
+        },
+        {
+          "id": "b2",
+          "type": "event",
+          "name": "Wayside Shrine",
+          "x": 1,
+          "y": 2,
+          "next": [
+            "c1",
+            "c2"
+          ],
+          "event": {
+            "text": "A cracked shrine hums with old power.",
+            "options": [
+              {
+                "label": "Bleed on the altar (lose 3 Nexus health, choose a power)",
+                "cost": {
+                  "nexus": 3
+                },
+                "reward": {
+                  "choose": "power"
+                }
+              },
+              {
+                "label": "Leave an offering (pay 20 gold, heal 6)",
+                "cost": {
+                  "gold": 20
+                },
+                "reward": {
+                  "heal": 6
+                }
+              },
+              {
+                "label": "Search the ruins (gain 15 gold)",
+                "reward": {
+                  "gold": 15
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "type": "encounter",
+          "name": "Hollow Choir",
+          "x": 2,
+          "y": 0,
+          "next": [
+            "d1"
+          ],
+          "enemy": {
+            "deck": "base:deck_hollow",
+            "nexus": 12,
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "c2",
+          "type": "elite",
+          "name": "The Clockkeeper",
+          "x": 2,
+          "y": 2,
+          "next": [
+            "d1"
+          ],
+          "enemy": {
+            "deck": "base:deck_sennet",
+            "nexus": 12,
+            "powers": [
+              "base:power_thick_hide"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "description": "Elite: enemy allies gain +0|+1 each round."
+        },
+        {
+          "id": "d1",
+          "type": "shop",
+          "name": "Ashen Market",
+          "x": 3,
+          "y": 1,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "shop": {
+            "cards": 3,
+            "powers": 1
+          }
+        },
+        {
+          "id": "e1",
+          "type": "healer",
+          "name": "Quiet Spring",
+          "x": 4,
+          "y": 0,
+          "next": [
+            "f1"
+          ],
+          "heal": 8
+        },
+        {
+          "id": "e2",
+          "type": "encounter",
+          "name": "Pit Veterans",
+          "x": 4,
+          "y": 2,
+          "next": [
+            "f1"
+          ],
+          "enemy": {
+            "deck": "base:deck_kael",
+            "nexus": 12,
+            "powers": [],
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          },
+          "description": "Seasoned pit fighters."
+        },
+        {
+          "id": "f1",
+          "type": "boss",
+          "name": "The Iron Warden",
+          "x": 5,
+          "y": 1,
+          "next": [],
+          "enemy": {
+            "deck": "base:deck_warden",
+            "nexus": 16,
+            "powers": [
+              "base:power_wardens_call"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 50
+          },
+          "description": "Boss: summons a Wisp every round."
+        }
+      ]
+    }
+  ]
+}

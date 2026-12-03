@@ -79,7 +79,15 @@ static func landmark_face(game, l, markers):
 	return join_lines(lines)
 
 static func details(game, p, card_id, kills = 0):
-	var db = game.db
+	var lines = [card_info(game.db, card_id)]
+	var progress = game.level_progress(p, card_id, kills)
+	if progress != null:
+		lines.append("Level up progress: %d / %d %s" % [progress["value"], progress["needed"], COUNTER_TEXT.get(progress["counter"], progress["counter"])])
+		lines.append("Becomes:\n" + face(game.db, progress["into"]))
+	return join_lines(lines, "\n\n")
+
+# Card description without a game in progress (rewards, shop, deck lists).
+static func card_info(db, card_id):
 	var data = db.cards[card_id]
 	var lines = [face(db, card_id)]
 	for kw in data.get("keywords", []):
@@ -93,10 +101,9 @@ static func details(game, p, card_id, kills = 0):
 			lines.append("Takes a board slot. Cannot attack, block or be damaged.")
 	if data.has("countdown"):
 		lines.append("Countdown %d: drops by 1 each Round Start. At 0 the effect happens and the landmark is destroyed." % data["countdown"])
-	var progress = game.level_progress(p, card_id, kills)
-	if progress != null:
-		lines.append("Level up progress: %d / %d %s" % [progress["value"], progress["needed"], COUNTER_TEXT.get(progress["counter"], progress["counter"])])
-		lines.append("Becomes:\n" + face(db, progress["into"]))
+	var rule = data.get("level_up", {})
+	if not rule.is_empty():
+		lines.append("Levels up after %d %s, becoming:\n%s" % [rule["at_least"], COUNTER_TEXT.get(rule["counter"], rule["counter"]), face(db, rule["into"])])
 	return join_lines(lines, "\n\n")
 
 static func unit_details(game, u):

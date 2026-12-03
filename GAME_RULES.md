@@ -35,3 +35,12 @@ All balance numbers are placeholders.
 
 ## Keywords implemented
 See content/base/keywords.json. Scout is simplified; last_breath is a label (use an on_death ability). Others in the requirements are not implemented.
+
+## Adventures (0.3)
+Values are our own placeholders, not official Path of Champions numbers.
+- Nexus health carries over between battles (minimum 1 after a win). Max Nexus 20 at the start.
+- Losing (or drawing) a battle ends the run. No revive tokens yet.
+- Rewards: battles pay gold and may offer a choice of 3 cards or powers (skippable). Powers already owned are not offered.
+- Shop: 3 cards (price 10 + 3 x cost) and 1 power (30/45/60 by rarity); remove one card for 25 gold per shop. The champion cannot be removed.
+- Healer: restores 8 Nexus health, up to the maximum.
+- Events: options can cost gold or Nexus health; an option that would drop Nexus to 0 cannot be picked.

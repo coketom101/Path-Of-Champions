@@ -5,6 +5,9 @@ const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const CardView = preload("res://src/ui/card_view.gd")
+const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
+const PROFILE = "default"
 const ME = 0
 const FOE = 1
 const CARD_WIDTH = 140
@@ -32,6 +35,9 @@ var message = ""
 var inspect_text = "Hover over any card to see its details."
 var inspect_label
 var render_count = 0    # increases only when a screen finishes drawing
+var run = null          # AdventureRun while an adventure is active
+var adventure_ui
+var battle_name = ""
 
 func _ready():
 	var bg = ColorRect.new()
@@ -49,9 +55,10 @@ func _ready():
 		_add_label(screen_root, "Content errors: " + str(db.errors))
 		return
 	saves = SaveSystem.new(save_root)
-	profile = saves.load_profile("default")
+	profile = saves.load_profile(PROFILE)
 	if profile == null:
-		profile = saves.new_profile("default")
+		profile = saves.new_profile(PROFILE)
+	adventure_ui = AdventureScreens.new(self)
 	show_menu()
 
 # ---------- menu ----------
@@ -62,8 +69,11 @@ func show_menu():
 	box.add_theme_constant_override("separation", 16)
 	screen_root.add_child(box)
 	_add_label(box, "PATH OF CHAMPIONS - Offline Edition", 30, PROMPT_COLOR)
-	_add_label(box, "Profile record: %d wins / %d losses" % [profile["wins"], profile["losses"]])
-	_add_label(box, "Choose a battle:", 20)
+	var adv_rec = profile["adventures"]
+	_add_label(box, "Battles: %d wins / %d losses    |    Adventures: %d won / %d lost" % [profile["wins"], profile["losses"],
+		adv_rec["won"], adv_rec["lost"]])
+	_build_adventure_menu(box)
+	_add_label(box, "Single battles:", 20)
 	var ids = db.encounters.keys()
 	ids.sort()
 	ids.reverse()
@@ -76,8 +86,128 @@ func show_menu():
 			enc.get("description", "")]
 		var b = _add_button(box, text, start_game.bind(id))
 		b.custom_minimum_size = Vector2(0, 100)
-	_add_label(box, "All cards are original placeholders. Adventures, relics and the content studio are not built yet.", 13, DIM_COLOR)
+	_add_label(box, "All cards are original placeholders. Relics, champion levels and the content studio are not built yet.", 13, DIM_COLOR)
 	render_count += 1
+
+func _build_adventure_menu(box):
+	run = null
+	_add_label(box, "Adventures:", 20)
+	var saved = saves.load_run(PROFILE)
+	if saved != null and db.adventures.has(saved.get("adventure", "")):
+		var adv = db.adventures[saved["adventure"]]
+		var champ = db.cards[saved["champion"]]["name"] if db.cards.has(saved.get("champion", "")) else "?"
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		box.add_child(row)
+		var b = _add_button(row, "Continue: %s as %s    (Nexus %d/%d, %d gold)" % [adv["name"], champ, saved["nexus"],
+			saved["max_nexus"], saved["gold"]], resume_adventure)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.y = 56
+		_add_button(row, "Abandon run", abandon_run)
+		return
+	var ids = db.adventures.keys()
+	ids.sort()
+	for id in ids:
+		var adv = db.adventures[id]
+		_add_label(box, "%s  (difficulty %d)  -  %s" % [adv["name"], int(adv.get("difficulty", 1)), adv.get("description", "")], 15)
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		box.add_child(row)
+		for deck_id in adv["champions"]:
+			var deck = db.decks[deck_id]
+			var b = _add_button(row, "Start as %s\n%s, %d cards" % [db.cards[deck["champion"]]["name"], deck["name"],
+				db.deck_list(deck_id).size()], start_adventure.bind(id, deck_id))
+			b.custom_minimum_size = Vector2(260, 56)
+
+# ---------- adventure flow ----------
+func start_adventure(adventure_id, deck_id, seed_value = -1):
+	if seed_value < 0:
+		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
+	run = AdventureRun.new(db)
+	run.start(adventure_id, deck_id, seed_value)
+	profile["adventures"]["started"] += 1
+	saves.save(PROFILE, profile)
+	save_run()
+	show_run()
+
+func resume_adventure():
+	var saved = saves.load_run(PROFILE)
+	if saved == null:
+		show_menu()
+		return
+	run = AdventureRun.new(db, saved)
+	show_run()
+
+func abandon_run():
+	saves.delete_run(PROFILE)
+	run = null
+	show_menu()
+
+func save_run():
+	if run != null:
+		saves.save_run(PROFILE, run.state)
+
+# Shows whatever the run is waiting for.
+func show_run():
+	message = ""
+	screen = "adventure"
+	match run.state["status"]:
+		"map":
+			adventure_ui.show_map()
+		"combat":
+			start_run_battle()
+		"reward":
+			adventure_ui.show_reward()
+		"shop":
+			adventure_ui.show_shop()
+		"healer":
+			adventure_ui.show_healer()
+		"event":
+			adventure_ui.show_event()
+		"won", "lost":
+			adventure_ui.show_end()
+
+# Rebuilds the battle from its seed and replays saved actions, so a battle can be resumed.
+func start_run_battle():
+	var cfg = run.encounter_config()
+	game = Combat.new(db, run.state["combat"]["seed"])
+	game.setup(cfg)
+	for action in run.state["combat"]["history"]:
+		if not game.apply(action):
+			push_warning("Saved battle could not be replayed; restarting it.")
+			game = Combat.new(db, run.state["combat"]["seed"])
+			game.setup(cfg)
+			run.record_combat([])
+			break
+	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"))
+	battle_name = cfg["name"]
+	encounter_id = ""
+	seed_used = run.state["combat"]["seed"]
+	screen = "combat"
+	recorded = false
+	message = ""
+	inspect_text = "Hover over any card to see its details."
+	_reset_selection()
+	_advance()
+
+func _on_battle_done():
+	run.finish_combat(game.winner, game.players[ME]["nexus"])
+	save_run()
+	show_run()
+
+# Records the finished run on the profile and removes its save.
+func end_run():
+	if run != null and run.is_over():
+		var rec = profile["adventures"]
+		if run.state["status"] == "won":
+			rec["won"] += 1
+			rec["completed"][run.state["adventure"]] = rec["completed"].get(run.state["adventure"], 0) + 1
+		else:
+			rec["lost"] += 1
+		saves.save(PROFILE, profile)
+		saves.delete_run(PROFILE)
+	run = null
+	show_menu()
 
 # ---------- game flow ----------
 func start_game(id, seed_value = -1):
@@ -86,6 +216,8 @@ func start_game(id, seed_value = -1):
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	seed_used = seed_value
 	var enc = db.encounters[id]
+	run = null
+	battle_name = enc["name"]
 	game = Combat.new(db, seed_value)
 	game.setup(enc)
 	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"))
@@ -124,7 +256,10 @@ func _advance():
 			profile["wins"] += 1
 		elif game.winner == FOE:
 			profile["losses"] += 1
-		saves.save("default", profile)
+		saves.save(PROFILE, profile)
+	if run != null:
+		run.record_combat(game.history)
+		save_run()
 	_refresh()
 
 func _do(action):
@@ -205,7 +340,7 @@ func _refresh():
 	render_count += 1
 
 func _build_table(box):
-	_add_label(box, "%s   -   Round %d" % [db.encounters[encounter_id]["name"], game.round_num], 19, PROMPT_COLOR)
+	_add_label(box, "%s   -   Round %d" % [battle_name, game.round_num], 19, PROMPT_COLOR)
 	_add_label(box, _status_line(FOE, "ENEMY"))
 	_fill_board(_add_strip(box, 148), FOE)
 	_add_label(box, _prompt(), 16, PROMPT_COLOR)
@@ -234,7 +369,7 @@ func _build_sidebar(box):
 	var log_label = _add_label(log_scroll, _log_text(), 13)
 	log_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_add_label(box, "Seed %d" % seed_used, 12, DIM_COLOR)
-	_add_button(box, "Leave to main menu", show_menu)
+	_add_button(box, "Save and quit to menu" if run != null else "Leave to main menu", show_menu)
 
 func _log_text():
 	var lines = []
@@ -301,6 +436,9 @@ func _pass_text():
 	return "End round" if game.passes >= 1 else "Pass"
 
 func _build_controls(row):
+	if game.phase == "over" and run != null:
+		_add_button(row, "Continue adventure" if game.winner == ME else "See results", _on_battle_done)
+		return
 	if game.phase == "over":
 		_add_button(row, "Play again", start_game.bind(encounter_id))
 		_add_button(row, "Main menu", show_menu)
@@ -562,3 +700,32 @@ func _on_attack():
 	for uid in attack_group:
 		list.append({"attacker": uid, "challenge": attack_group[uid]})
 	_do({"type": "attack", "player": ME, "attackers": list})
+
+# Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
+func screenshot_setup(scenario):
+	match scenario:
+		"combat":
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+		"map", "reward", "shop", "event", "adventure_combat":
+			saves.delete_run(PROFILE)
+			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
+			if scenario == "map":
+				return
+			if scenario == "adventure_combat":
+				run.enter("a1")
+				show_run()
+				_on_confirm_mulligan()
+				return
+			run.state["gold"] = 80
+			run.enter("a1")
+			run.finish_combat(0, 15)
+			if scenario == "event":
+				run.choose_reward(0)
+				run.enter("b2")
+			elif scenario == "shop":
+				run.choose_reward(0)
+				run.state["position"] = "c1"
+				run.state["completed"] = ["a1", "b1", "c1"]
+				run.enter("d1")
+			show_run()

@@ -11,4 +11,12 @@ Equipment and landmark examples:
 {"id":"base:well","name":"Old Well","type":"landmark","cost":2,"countdown":2,
  "abilities":[{"trigger":"on_countdown","effects":[{"op":"draw","amount":2}]}]}
 ```
+Adventures: add a node to content/base/adventures.json, e.g. an extra battle:
+```json
+{"id":"g1","type":"encounter","name":"Bog Lurkers","x":3,"y":3,"next":["e2"],
+ "enemy":{"deck":"base:deck_hollow","nexus":10,"personality":"aggressive"},
+ "reward":{"gold":10,"choose":"card"}}
+```
+Then link to it from another node's `next` and run the validator. See CONTENT_SCHEMA.md for all node types.
+
 Not yet available: separate custom packs, enable/disable, import/export, the in-game studio.

@@ -40,7 +40,7 @@ func setup(config):
 		var deck = s["cards"].duplicate() if s.has("cards") else db.deck_list(s["deck"])
 		if not s.get("no_shuffle", false):
 			rng.shuffle(deck)
-		players.append({"nexus": int(s.get("nexus", 20)), "max_nexus": int(s.get("nexus", 20)),
+		players.append({"nexus": int(s.get("nexus", 20)), "max_nexus": int(s.get("max_nexus", s.get("nexus", 20))),
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false})

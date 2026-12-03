@@ -1,6 +1,5 @@
 # Known issues and limits
-- 0.2 has not been run in Godot yet.
-- No mid-combat save/resume; saves hold only win/loss counts.
+- 0.3 has been tested in Godot on Linux only; not yet played on Windows.
 - AI is a one-step heuristic: no lookahead, little combo or level-up planning. It never swaps equipment and keeps at most 2 landmarks. It reads only its own hand and public state by convention, not enforced.
 - UI: no animations or card art; the enemy acts instantly (read the log). Long hands scroll sideways.
 - Playing into a full board is blocked instead of offering to replace a card.
@@ -11,3 +10,8 @@
 - "summon" effects can only summon units, not landmarks.
 - Balance of the new cards and encounter is untested.
 - Windows export not set up.
+- Adventures: one fixed map; no random maps, revive tokens, champion XP or relics yet. Losing a battle ends the run.
+- Resuming a battle replays its saved actions. If content changed since the save, a replay can fail; the battle then restarts from its start (same seed).
+- AI-vs-AI simulation of The Ashen Road wins about 27-36% of runs (most losses at the boss). A human should do better, but balance is untested with players.
+- Shop and reward cards come from one pool regardless of champion.
+- Map layout uses fixed x/y grid positions; very wide maps scroll.

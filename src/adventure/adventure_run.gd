@@ -1,0 +1,347 @@
+extends RefCounted
+# Adventure run state and rules, with no UI. The whole run is one JSON-safe Dictionary (`state`),
+# so it can be saved at any point and resumed. Randomness comes from a seeded Rng whose state is
+# stored in the run, so the same seed and the same choices give the same adventure.
+const Rng = preload("res://src/engine/rng.gd")
+const VERSION = 1
+const COMBAT_TYPES = ["encounter", "elite", "boss"]
+const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "gold", "event"]
+
+var db
+var state = {}
+var rng
+
+func _init(card_db, saved = null):
+	db = card_db
+	rng = Rng.new(1)
+	if saved != null:
+		state = saved
+		rng.state = int(state["rng"])
+
+# ---------- setup ----------
+func start(adventure_id, deck_id, seed_value):
+	var adv = db.adventures[adventure_id]
+	rng = Rng.new(seed_value)
+	var begin = adv.get("start", {})
+	var nexus = int(begin.get("nexus", 20))
+	state = {"save_version": VERSION, "adventure": adventure_id, "deck_id": deck_id,
+		"champion": db.decks[deck_id].get("champion", ""), "seed": seed_value,
+		"deck": db.deck_list(deck_id), "nexus": nexus, "max_nexus": nexus,
+		"gold": int(begin.get("gold", 0)), "powers": begin.get("powers", []).duplicate(),
+		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
+		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
+		"powers_gained": 0, "damage_taken": 0}}
+	_sync_rng()
+	_log("Adventure started: %s with %s" % [adv["name"], db.decks[deck_id]["name"]])
+
+func adventure():
+	return db.adventures[state["adventure"]]
+
+func node(node_id) -> Variant:
+	for n in adventure()["nodes"]:
+		if n["id"] == node_id:
+			return n
+	return null
+
+func current_node() -> Variant:
+	return node(state["node"])
+
+func is_over():
+	return state["status"] in ["won", "lost"]
+
+func available_nodes():
+	if state["status"] != "map":
+		return []
+	if state["position"] == "":
+		return adventure()["start"]["nodes"].duplicate()
+	return node(state["position"])["next"].duplicate()
+
+func _sync_rng():
+	state["rng"] = rng.state
+
+func _log(line):
+	state["log"].append(line)
+
+# ---------- moving on the map ----------
+func enter(node_id):
+	if not available_nodes().has(node_id):
+		return false
+	var n = node(node_id)
+	state["node"] = node_id
+	state["offer"] = {}
+	match n["type"]:
+		"encounter", "elite", "boss":
+			state["status"] = "combat"
+			state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": []}
+			_log("Battle: " + n.get("name", n["type"]))
+		"shop":
+			state["status"] = "shop"
+			state["offer"] = _make_shop(n.get("shop", {}))
+		"healer":
+			state["status"] = "healer"
+		"card", "power":
+			_grant(n.get("reward", {"choose": n["type"]}))
+		"gold":
+			_grant(n.get("reward", {}))
+		"event":
+			state["status"] = "event"
+		_:
+			return false
+	_sync_rng()
+	return true
+
+# Gives fixed rewards, then opens a choice if the reward has one; otherwise finishes the node.
+func _grant(reward):
+	var gold = int(reward.get("gold", 0))
+	if gold != 0:
+		state["gold"] = max(0, state["gold"] + gold)
+		if gold > 0:
+			state["stats"]["gold_earned"] += gold
+	if reward.has("heal"):
+		heal_nexus(int(reward["heal"]))
+	if reward.has("max_nexus"):
+		state["max_nexus"] += int(reward["max_nexus"])
+		state["nexus"] += int(reward["max_nexus"])
+	for card_id in reward.get("cards", []):
+		_add_card(card_id)
+	for power_id in reward.get("powers", []):
+		_add_power(power_id)
+	var choose = reward.get("choose", "")
+	if choose != "":
+		var options = _roll_choices(choose, int(reward.get("count", 3)), reward.get("pool", ""))
+		if not options.is_empty():
+			state["status"] = "reward"
+			state["offer"] = {"kind": choose, "options": options}
+			_sync_rng()
+			return
+	_finish_node()
+
+func _finish_node():
+	var id = state["node"]
+	if not state["completed"].has(id):
+		state["completed"].append(id)
+	state["position"] = id
+	state["offer"] = {}
+	state["combat"] = {}
+	if node(id)["next"].is_empty():
+		state["status"] = "won"
+		_log("Adventure complete!")
+	else:
+		state["status"] = "map"
+	_sync_rng()
+
+# ---------- combat ----------
+# Builds the Combat.setup() config for the current battle node.
+func encounter_config():
+	var n = current_node()
+	var foe = n["enemy"]
+	var mutators = adventure().get("enemy_powers", [])
+	var enemy_powers = foe.get("powers", []).duplicate()
+	for pw in mutators:
+		if not enemy_powers.has(pw):
+			enemy_powers.append(pw)
+	var enemy = {"nexus": int(foe.get("nexus", 20)), "powers": enemy_powers,
+		"personality": foe.get("personality", "midrange")}
+	if foe.has("cards"):
+		enemy["cards"] = foe["cards"].duplicate()
+	else:
+		enemy["deck"] = foe["deck"]
+	return {"name": n.get("name", "Battle"), "description": n.get("description", ""),
+		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
+			"max_nexus": state["max_nexus"], "powers": state["powers"].duplicate()},
+		"enemy": enemy}
+
+func record_combat(history):
+	if state["status"] == "combat":
+		state["combat"]["history"] = history.duplicate(true)
+
+# winner: 0 = player, 1 = enemy, 2 = draw (counts as a loss).
+func finish_combat(winner, nexus_left):
+	if state["status"] != "combat":
+		return false
+	if winner != 0:
+		state["status"] = "lost"
+		state["combat"] = {}
+		_log("Defeated at " + current_node().get("name", "a battle"))
+		return true
+	state["stats"]["damage_taken"] += max(0, state["nexus"] - nexus_left)
+	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
+	state["stats"]["wins"] += 1
+	state["combat"] = {}
+	_log("Victory: " + current_node().get("name", "battle"))
+	_grant(current_node().get("reward", {}))
+	return true
+
+# ---------- rewards ----------
+func _pool(kind, pool_name):
+	var pools = adventure().get("pools", {})
+	var key = pool_name if pool_name != "" else ("cards" if kind == "card" else "powers")
+	return pools.get(key, [])
+
+func _roll_choices(kind, count, pool_name):
+	var candidates = []
+	for id in _pool(kind, pool_name):
+		if kind == "power" and state["powers"].has(id):
+			continue
+		candidates.append(id)
+	var out = []
+	if kind == "power":
+		# Rarity weights let rarer powers appear less often.
+		var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
+		while out.size() < count and not candidates.is_empty():
+			var total = 0
+			for id in candidates:
+				total += int(weights.get(db.powers[id].get("rarity", "common"), 1))
+			var roll = rng.next_int(max(1, total))
+			for id in candidates:
+				roll -= int(weights.get(db.powers[id].get("rarity", "common"), 1))
+				if roll < 0:
+					out.append(id)
+					candidates.erase(id)
+					break
+	else:
+		rng.shuffle(candidates)
+		out = candidates.slice(0, count)
+	return out
+
+# index -1 skips the reward.
+func choose_reward(index):
+	if state["status"] != "reward":
+		return false
+	var offer = state["offer"]
+	if index >= offer["options"].size():
+		return false
+	if index >= 0:
+		var id = offer["options"][index]
+		if offer["kind"] == "card":
+			_add_card(id)
+		else:
+			_add_power(id)
+	_finish_node()
+	return true
+
+func _add_card(card_id):
+	state["deck"].append(card_id)
+	state["stats"]["cards_added"] += 1
+	_log("Added card: " + db.cards[card_id]["name"])
+
+func _add_power(power_id):
+	if state["powers"].has(power_id):
+		return
+	state["powers"].append(power_id)
+	state["stats"]["powers_gained"] += 1
+	_log("Gained power: " + db.powers[power_id]["name"])
+
+# ---------- shop ----------
+func _make_shop(cfg):
+	var items = []
+	var prices = adventure().get("prices", {})
+	for id in _roll_choices("card", int(cfg.get("cards", 3)), cfg.get("card_pool", "")):
+		items.append({"kind": "card", "id": id, "price": _card_price(id, prices), "sold": false})
+	for id in _roll_choices("power", int(cfg.get("powers", 1)), cfg.get("power_pool", "")):
+		var rarity = db.powers[id].get("rarity", "common")
+		items.append({"kind": "power", "id": id, "price": int(prices.get("power_" + rarity, 40)), "sold": false})
+	return {"items": items, "removal_price": int(prices.get("removal", 25)), "removed": false}
+
+func _card_price(card_id, prices):
+	return int(prices.get("card_base", 10)) + int(prices.get("card_per_mana", 3)) * int(db.cards[card_id]["cost"])
+
+func why_cannot_buy(index):
+	if state["status"] != "shop":
+		return "You are not in a shop."
+	var items = state["offer"]["items"]
+	if index < 0 or index >= items.size():
+		return "No such item."
+	if items[index]["sold"]:
+		return "Already bought."
+	if state["gold"] < items[index]["price"]:
+		return "Not enough gold."
+	return ""
+
+func buy(index):
+	if why_cannot_buy(index) != "":
+		return false
+	var item = state["offer"]["items"][index]
+	state["gold"] -= item["price"]
+	item["sold"] = true
+	if item["kind"] == "card":
+		_add_card(item["id"])
+	else:
+		_add_power(item["id"])
+	return true
+
+# Removes one card from the deck for gold, once per shop. The champion cannot be removed.
+func why_cannot_remove(deck_index):
+	if state["status"] != "shop":
+		return "You are not in a shop."
+	if state["offer"]["removed"]:
+		return "You already removed a card here."
+	if deck_index < 0 or deck_index >= state["deck"].size():
+		return "No such card."
+	if state["deck"][deck_index] == state["champion"]:
+		return "Your champion cannot be removed."
+	if state["gold"] < state["offer"]["removal_price"]:
+		return "Not enough gold."
+	return ""
+
+func remove_card(deck_index):
+	if why_cannot_remove(deck_index) != "":
+		return false
+	state["gold"] -= state["offer"]["removal_price"]
+	state["offer"]["removed"] = true
+	_log("Removed card: " + db.cards[state["deck"][deck_index]]["name"])
+	state["deck"].remove_at(deck_index)
+	state["stats"]["cards_removed"] += 1
+	return true
+
+func leave():
+	if state["status"] not in ["shop", "healer"]:
+		return false
+	_finish_node()
+	return true
+
+# ---------- healer ----------
+func heal_amount():
+	var n = current_node()
+	return int(n.get("heal", adventure().get("healer_amount", 8))) if n != null else 0
+
+func heal_nexus(amount):
+	var before = state["nexus"]
+	state["nexus"] = min(state["max_nexus"], state["nexus"] + max(0, amount))
+	return state["nexus"] - before
+
+func use_healer():
+	if state["status"] != "healer":
+		return false
+	_log("Healed %d" % heal_nexus(heal_amount()))
+	_finish_node()
+	return true
+
+# ---------- events ----------
+func event_options():
+	if state["status"] != "event":
+		return []
+	return current_node()["event"]["options"]
+
+func why_cannot_pick(index):
+	var options = event_options()
+	if index < 0 or index >= options.size():
+		return "No such option."
+	var cost = options[index].get("cost", {})
+	if state["gold"] < int(cost.get("gold", 0)):
+		return "Not enough gold."
+	if state["nexus"] <= int(cost.get("nexus", 0)):
+		return "That would destroy your Nexus."
+	return ""
+
+func pick_event(index):
+	if state["status"] != "event" or why_cannot_pick(index) != "":
+		return false
+	var option = event_options()[index]
+	var cost = option.get("cost", {})
+	state["gold"] -= int(cost.get("gold", 0))
+	state["nexus"] -= int(cost.get("nexus", 0))
+	state["stats"]["damage_taken"] += int(cost.get("nexus", 0))
+	_log("Event: " + option["label"])
+	_grant(option.get("reward", {}))
+	return true

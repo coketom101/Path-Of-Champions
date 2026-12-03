@@ -1,13 +1,14 @@
 extends RefCounted
 # Versioned JSON profiles with a one-step backup.
-const VERSION = 1
+const VERSION = 2
+const RUN_VERSION = 1
 var root = "user://profiles"
 
 func _init(root_dir = "user://profiles"):
 	root = root_dir
 
 func new_profile(profile_name):
-	return {"save_version": VERSION, "name": profile_name, "wins": 0, "losses": 0}
+	return migrate({"save_version": VERSION, "name": profile_name, "wins": 0, "losses": 0})
 
 func _path(id):
 	return "%s/%s.json" % [root, id.validate_filename()]
@@ -51,7 +52,48 @@ func migrate(data) -> Variant:
 		return null  # written by a newer game version; never overwrite blindly
 	if v < 1:
 		data["losses"] = data.get("losses", 0)
+	# Version 2 adds adventure records.
+	var adv = data.get("adventures", {})
+	for key in ["started", "won", "lost"]:
+		adv[key] = int(adv.get(key, 0))
+	var done = adv.get("completed", {})
+	for k in done:
+		done[k] = int(done[k])
+	adv["completed"] = done
+	data["adventures"] = adv
 	data["save_version"] = VERSION
 	for key in ["wins", "losses"]:
 		data[key] = int(data.get(key, 0))
 	return data
+
+# ---------- adventure runs: one active run per profile, in its own file ----------
+func save_run(profile_id, run_state):
+	return save(profile_id + "_run", run_state)
+
+func load_run(profile_id) -> Variant:
+	for path in [_path(profile_id + "_run"), _path(profile_id + "_run") + ".bak"]:
+		var data = _read(path)
+		if data != null and int(data["save_version"]) <= RUN_VERSION and data.has("adventure"):
+			return _ints(data)
+	return null
+
+func delete_run(profile_id):
+	for path in [_path(profile_id + "_run"), _path(profile_id + "_run") + ".bak"]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+
+# JSON numbers load as floats; whole numbers go back to ints.
+func _ints(v) -> Variant:
+	if typeof(v) == TYPE_FLOAT and v == floor(v):
+		return int(v)
+	if typeof(v) == TYPE_DICTIONARY:
+		var d = {}
+		for k in v:
+			d[k] = _ints(v[k])
+		return d
+	if typeof(v) == TYPE_ARRAY:
+		var a = []
+		for x in v:
+			a.append(_ints(x))
+		return a
+	return v

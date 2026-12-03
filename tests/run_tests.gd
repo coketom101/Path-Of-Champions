@@ -67,7 +67,8 @@ func fight(g, a, b = null, challenge = false):
 func test_all_scripts_compile():
 	for path in ["res://src/engine/rng.gd", "res://src/engine/card_db.gd", "res://src/engine/effects.gd",
 			"res://src/engine/combat.gd", "res://src/ai/ai_player.gd", "res://src/save/save_system.gd",
-			"res://src/ui/main.gd", "res://src/ui/card_view.gd"]:
+			"res://src/ui/main.gd", "res://src/ui/card_view.gd", "res://src/adventure/adventure_run.gd",
+			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -499,5 +500,251 @@ func test_ui_clicks():
 	check(ui.blocks.get(foe["uid"], -1) == kael["uid"], "block chosen")
 	ui._on_confirm_blocks()
 	check(g.find_unit(foe["uid"]) == null, "combat resolved")
+	ui.free()
+	completed = true
+
+# ---------- adventure ----------
+const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const ADV = "base:adv_ashen_road"
+
+func new_run(seed_value = 99, deck = "base:starter_veyra"):
+	var run = AdventureRun.new(db)
+	run.start(ADV, deck, seed_value)
+	return run
+
+# Plays the current battle node with the AI on both sides. Returns the finished Combat.
+func play_run_battle(run, player_bot = null) -> Variant:
+	var g = Combat.new(db, run.state["combat"]["seed"])
+	var cfg = run.encounter_config()
+	g.setup(cfg)
+	var bots = [player_bot if player_bot != null else AIPlayer.new("midrange"), AIPlayer.new(cfg["enemy"]["personality"])]
+	var steps = 0
+	while g.phase != "over" and g.error == "" and steps < 3000:
+		steps += 1
+		var p = g.priority
+		if g.phase == "mulligan":
+			p = 0 if not g.players[0]["mulligan_done"] else 1
+		if not g.apply(bots[p].choose(g, p)):
+			break
+	check(g.error == "" and g.phase == "over", "run battle finishes: " + g.error)
+	return g
+
+func test_adventure_starts_on_map():
+	var run = new_run()
+	var s = run.state
+	var size = db.deck_list("base:starter_veyra").size()
+	check(s["status"] == "map" and s["deck"].size() == size and s["nexus"] == 20, "start state")
+	check(run.available_nodes() == ["a1"], "start node offered")
+	check(not run.enter("f1"), "cannot jump to the boss")
+	check(run.enter("a1") and s["status"] == "combat", "battle entered")
+	check(run.available_nodes().is_empty(), "no moving mid-battle")
+	var cfg = run.encounter_config()
+	check(cfg["player"]["cards"].size() == size and cfg["enemy"]["nexus"] == run.node("a1")["enemy"]["nexus"], "battle config uses run deck and enemy stats")
+	completed = true
+
+func test_adventure_victory_gives_rewards_and_loss_ends_run():
+	var run = new_run()
+	run.enter("a1")
+	check(run.finish_combat(0, 14), "win recorded")
+	check(run.state["nexus"] == 14 and run.state["gold"] == 10, "nexus carries over, gold paid")
+	check(run.state["status"] == "reward" and run.state["offer"]["options"].size() == 3, "card choice offered")
+	var pick = run.state["offer"]["options"][1]
+	check(run.choose_reward(1), "reward chosen")
+	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size() + 1 and run.state["deck"].count(pick) > db.deck_list("base:starter_veyra").count(pick), "card added to deck")
+	check(run.state["status"] == "map" and run.available_nodes() == ["b1", "b2"], "branch offered")
+	var lost = new_run()
+	lost.enter("a1")
+	lost.finish_combat(1, 0)
+	check(lost.state["status"] == "lost" and lost.is_over(), "loss ends the run")
+	completed = true
+
+func test_adventure_power_choice_is_not_duplicated():
+	var run = new_run(5)
+	run.enter("a1")
+	run.finish_combat(0, 20)
+	run.choose_reward(-1)
+	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size(), "skipping adds nothing")
+	run.enter("b1")
+	var options = run.state["offer"]["options"]
+	check(run.state["status"] == "reward" and options.size() == 3, "three powers offered")
+	var unique = {}
+	for o in options:
+		unique[o] = true
+		check(db.powers.has(o), "offer is a power")
+	check(unique.size() == 3, "offers are distinct")
+	run.choose_reward(0)
+	check(run.state["powers"] == [options[0]], "power gained")
+	run.enter("c1")
+	check(run.encounter_config()["player"]["powers"] == [options[0]], "power goes into battles")
+	completed = true
+
+func test_adventure_event_costs_and_rewards():
+	var run = new_run(6)
+	run.enter("a1")
+	run.finish_combat(0, 20)
+	run.choose_reward(-1)
+	run.enter("b2")
+	check(run.state["status"] == "event" and run.event_options().size() == 3, "event shown")
+	check(run.why_cannot_pick(1).contains("gold"), "cannot afford offering")
+	check(run.pick_event(0), "bleed option taken")
+	check(run.state["nexus"] == 17 and run.state["status"] == "reward" and run.state["offer"]["kind"] == "power", "cost paid and power offered")
+	run.choose_reward(0)
+	check(run.available_nodes() == ["c1", "c2"], "event leads on")
+	completed = true
+
+func test_adventure_shop_and_healer():
+	var run = new_run(7)
+	run.state["position"] = "c1"
+	run.state["completed"] = ["a1", "b1", "c1"]
+	run.state["gold"] = 100
+	run.state["nexus"] = 5
+	check(run.enter("d1") and run.state["status"] == "shop", "shop entered")
+	var items = run.state["offer"]["items"]
+	check(items.size() == 4, "3 cards and 1 power for sale")
+	var price = items[0]["price"]
+	check(run.buy(0) and run.state["gold"] == 100 - price, "card bought")
+	check(not run.buy(0), "cannot buy twice")
+	check(run.why_cannot_remove(run.state["deck"].find("base:veyra")).contains("champion"), "champion protected")
+	var size = run.state["deck"].size()
+	check(run.remove_card(size - 1) and run.state["deck"].size() == size - 1, "card removed")
+	check(not run.remove_card(0), "one removal per shop")
+	run.state["gold"] = 0
+	check(run.why_cannot_buy(1) == "Not enough gold.", "gold checked")
+	check(run.leave() and run.available_nodes() == ["e1", "e2"], "left shop")
+	run.enter("e1")
+	check(run.use_healer() and run.state["nexus"] == 13, "healer heals 8")
+	check(run.available_nodes() == ["f1"], "boss is next")
+	completed = true
+
+func test_adventure_full_run_is_deterministic():
+	var results = []
+	for attempt in range(2):
+		var run = new_run(1234, "base:starter_orla")
+		var guard = 0
+		while not run.is_over() and guard < 40:
+			guard += 1
+			match run.state["status"]:
+				"map":
+					var opts = run.available_nodes()
+					run.enter(opts[opts.size() - 1])
+				"combat":
+					var g = play_run_battle(run)
+					run.finish_combat(g.winner, g.players[0]["nexus"])
+				"reward":
+					run.choose_reward(0)
+				"shop":
+					for i in range(run.state["offer"]["items"].size()):
+						run.buy(i)
+					run.leave()
+				"healer":
+					run.use_healer()
+				"event":
+					run.pick_event(run.event_options().size() - 1)
+		check(run.is_over(), "run reaches an end")
+		results.append(JSON.stringify(run.state))
+	check(results[0] == results[1], "same seed and choices give the same run")
+	completed = true
+
+func test_run_saves_and_resumes_mid_battle():
+	var saves = SaveSystem.new("user://test_runs")
+	saves.delete_run("t")
+	var run = new_run(77)
+	run.enter("a1")
+	var g = Combat.new(db, run.state["combat"]["seed"])
+	g.setup(run.encounter_config())
+	var bot = AIPlayer.new("midrange")
+	for i in range(25):
+		var p = g.priority
+		if g.phase == "mulligan":
+			p = 0 if not g.players[0]["mulligan_done"] else 1
+		if g.phase == "over" or not g.apply(bot.choose(g, p)):
+			break
+	run.record_combat(g.history)
+	check(saves.save_run("t", run.state), "run saved")
+	var loaded = saves.load_run("t")
+	check(loaded != null and loaded["status"] == "combat", "run loaded")
+	var resumed = AdventureRun.new(db, loaded)
+	var g2 = Combat.new(db, resumed.state["combat"]["seed"])
+	g2.setup(resumed.encounter_config())
+	for a in resumed.state["combat"]["history"]:
+		check(g2.apply(a), "replayed action is legal")
+	check(JSON.stringify(g2.players) == JSON.stringify(g.players) and g2.round_num == g.round_num, "battle restored exactly")
+	saves.delete_run("t")
+	check(saves.load_run("t") == null, "run deleted")
+	completed = true
+
+func test_profile_migrates_to_v2():
+	var saves = SaveSystem.new("user://test_profiles_mig")
+	var old = saves.migrate({"save_version": 1, "name": "x", "wins": 3.0, "losses": 1})
+	check(old["save_version"] == 2 and old["wins"] == 3 and old["adventures"]["won"] == 0, "v1 profile upgraded")
+	check(saves.migrate({"save_version": 9}) == null, "newer saves are refused")
+	completed = true
+
+func make_adventure_ui():
+	var ui = load("res://src/ui/main.gd").new()
+	ui.save_root = "user://test_adv_profiles"
+	ui._ready()
+	return ui
+
+func test_ui_plays_a_whole_adventure_and_resumes():
+	SaveSystem.new("user://test_adv_profiles").delete_run("default")
+	var ui = make_adventure_ui()
+	var started = ui.profile["adventures"]["started"]
+	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 314)
+	check(ui.screen == "adventure" and ui.run.state["status"] == "map", "map shown")
+	var before = ui.render_count
+	ui.adventure_ui._on_node("f1")
+	check(ui.message != "" and ui.run.state["status"] == "map", "unreachable stop refused with a reason")
+	check(ui.render_count > before, "map redrawn")
+	ui.message = ""
+	ui.adventure_ui._on_node("a1")
+	check(ui.screen == "combat" and ui.battle_name == "Roadside Ambush", "battle opened from map")
+	ui._on_confirm_mulligan()
+	# Quit mid-battle, then resume in a fresh UI: the battle must come back exactly.
+	var bot = AIPlayer.new("midrange")
+	for i in range(6):
+		if ui.game.phase != "over":
+			ui._do(bot.choose(ui.game, 0))
+	var snapshot = JSON.stringify(ui.game.players)
+	ui.show_menu()
+	ui.free()
+	ui = make_adventure_ui()
+	check(ui.profile["adventures"]["started"] == started + 1, "run start recorded on profile")
+	ui.resume_adventure()
+	check(ui.screen == "combat" and JSON.stringify(ui.game.players) == snapshot, "battle resumed exactly")
+	var guard = 0
+	while not ui.run.is_over() and guard < 4000:
+		guard += 1
+		var s = ui.run.state["status"]
+		if ui.screen == "combat":
+			if ui.game.phase == "over":
+				ui._on_battle_done()
+			else:
+				var before_step = ui.render_count
+				ui._do(bot.choose(ui.game, 0))
+				if ui.render_count <= before_step or ui.message != "":
+					check(false, "battle UI failed: " + ui.message)
+					break
+		elif s == "map":
+			var opts = ui.run.available_nodes()
+			ui.adventure_ui._on_node(opts[0])
+		elif s == "reward":
+			ui.adventure_ui._on_reward(0)
+		elif s == "shop":
+			ui.adventure_ui._on_buy(0)
+			ui.adventure_ui._on_remove(1)
+			ui.adventure_ui._on_leave()
+		elif s == "healer":
+			ui.adventure_ui._on_heal()
+		elif s == "event":
+			ui.adventure_ui._on_pick(2)
+	check(ui.run.is_over(), "adventure finished through the UI")
+	var won = ui.run.state["status"] == "won"
+	var rec_before = ui.profile["adventures"]["won"] + ui.profile["adventures"]["lost"]
+	ui.end_run()
+	check(ui.screen == "menu" and ui.run == null, "back at menu")
+	check(ui.profile["adventures"]["won"] + ui.profile["adventures"]["lost"] == rec_before + 1, "result recorded")
+	check(not won or ui.profile["adventures"]["completed"].get("base:adv_ashen_road", 0) > 0, "completion counted")
+	check(ui.saves.load_run("default") == null, "finished run removed")
 	ui.free()
 	completed = true

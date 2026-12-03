@@ -13,3 +13,14 @@ Verified: Python tests and content validator. Awaiting: Godot test run.
 
 ## Content coverage
 Fully implemented (verified): none in engine. Partial: items listed above. Missing: all official champions, regions, adventures, progression. Unverified values: all balance numbers are placeholders.
+
+## Version 0.3 (2026-12-03)
+Godot 4.7.2 is now available in the build environment, so engine tests run here.
+- 0.2 checked first: 257 checks, 0 failures. No fixes needed.
+- Added: adventure engine (src/adventure/adventure_run.gd): branching map, battles, elites, boss, card and power rewards with rarity weights, shop (buy cards/powers, remove one card), healer, events with costs, gold, Nexus carry-over, run stats.
+- Saving: one active run per profile, saved after every step. Battles resume exactly by replaying seed + action history. Profile save v2 with adventure records.
+- Content: "The Ashen Road" (9 stops), 2 starter decks (25-26 cards), 2 enemy decks, 8 powers (6 player, 2 enemy).
+- UI: adventure menu (start/continue/abandon), map screen with routes, reward, shop, healer, event and results screens.
+- Tools: simulate_adventure.gd (AI plays whole runs), screenshot.gd. Validator checks adventures and routes.
+- Tests: 44 GDScript tests (359 checks, incl. a whole adventure played through the UI with quit and resume), 18 Python tests.
+Next: champion progression (levels, XP), relics, then expressions/scaling in the effect engine.

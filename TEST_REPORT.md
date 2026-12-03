@@ -1,4 +1,20 @@
 # Test report (2026-12-03)
+## Version 0.3 (build environment, Godot 4.7.2 Linux headless)
+| Suite | Result |
+|---|---|
+| 0.2 tests before any change | 257 checks, 0 failures, 35 tests |
+| tests/run_tests.gd (44 tests) | 359 checks, 0 failures, no script errors |
+| tests/test_content.py (18 tests) | 18 passed |
+| tools/validate_content.py | Content OK |
+| Screens rendered under Xvfb | menu, map, reward, shop, event, adventure battle checked by screenshot |
+
+Adventure simulation (`tools/simulate_adventure.gd -- 100`, AI plays both sides, random routes, always picks the first reward):
+| Starter | Runs won | Most losses |
+|---|---|---|
+| Veyra | 36/100 | boss (45) |
+| Orla | 27/100 | first battle (25), boss (30) |
+Tuning made: starter decks 20 -> 25/26 cards (small decks lost the boss fight to deck-out), boss Nexus 25 -> 16, boss deck lowered in cost.
+
 ## Version 0.2
 | Suite | Where | Result |
 |---|---|---|

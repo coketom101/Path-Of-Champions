@@ -88,3 +88,28 @@ def test_script_resource_paths_exist():
     for f in list(ROOT.rglob("*.gd")) + list(ROOT.rglob("*.tscn")) + [ROOT / "project.godot"]:
         for path in re.findall(r'"res://([^"]+\.(?:gd|tscn))"', f.read_text()):
             assert (ROOT / path).is_file(), path
+
+def adv_docs():
+    return docs() + [load(PACK, "adventures")["adventures"]]
+
+def test_adventure_rejects_broken_route():
+    d = adv_docs(); d[4][0]["nodes"][0]["next"] = ["nowhere"]
+    assert any("nowhere" in e for e in validate(*d))
+
+def test_adventure_rejects_unreachable_and_loops():
+    d = adv_docs(); nodes = d[4][0]["nodes"]
+    nodes.append({"id": "lost", "type": "gold", "x": 0, "y": 5, "next": []})
+    nodes[-2]["next"] = ["a1"]  # boss leads back to the start
+    errs = validate(*d)
+    assert any("cannot be reached" in e for e in errs) and any("loops" in e for e in errs)
+
+def test_adventure_rejects_bad_enemy_and_reward():
+    d = adv_docs(); n = next(x for x in d[4][0]["nodes"] if x["type"] == "boss")
+    n["enemy"]["deck"] = "base:missing"; n["reward"]["choose"] = "relic"
+    errs = validate(*d)
+    assert any("enemy" in e for e in errs) and any("choose" in e for e in errs)
+
+def test_starter_deck_size_rule():
+    d = docs(); deck = next(x for x in d[1] if x.get("format") == "starter")
+    deck["cards"] = {deck["champion"]: 3}
+    assert any("starter" in e for e in validate(*d))

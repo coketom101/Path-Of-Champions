@@ -15,10 +15,13 @@ SaveSystem (user://profiles)
 | Save system | src/save/save_system.gd |
 | UI screens and input | src/ui/main.gd |
 | Card faces, details, styles | src/ui/card_view.gd |
+| Adventure run engine | src/adventure/adventure_run.gd |
+| Adventure screens, map drawing | src/ui/adventure_screens.gd, src/ui/map_view.gd |
 | Validator | tools/validate_content.py |
+| Simulation, screenshots | tools/simulate_adventure.gd, tools/screenshot.gd |
 
 ## Planned modules
-champion, constellation, relic, item, adventure, encounter (phases/special rules), reward, progression, studio, mods. Each gets its own folder under src/ and its own JSON kind and schema.
+champion, constellation, relic, item, encounter (phases/special rules), reward, progression, studio, mods. Each gets its own folder under src/ and its own JSON kind and schema.
 
 ## Decisions
 - Units and landmarks are Dictionaries, so state can be serialised and compared. Landmarks are kept in their own list; equipment is a card id on the wearing unit.
@@ -29,3 +32,6 @@ champion, constellation, relic, item, adventure, encounter (phases/special rules
 - Relics, star powers and adventure powers will all be "powers": ability lists attached to a player.
 - Content is never executed as code.
 - Python is a development tool only. The game will need its own in-engine validator before pack import ships.
+- Adventure runs are one JSON-safe Dictionary with their own seeded RNG state, so a run can be saved after any step. AdventureRun builds the Combat config for each battle; Combat knows nothing about adventures.
+- Mid-battle saves store the battle seed and action history, not the board. Resuming replays the actions (the engine is deterministic), which keeps saves small and avoids a second serialisation format.
+- Enemy mechanics such as "summon a Wisp every round" are ordinary powers on the enemy, not engine code.
