@@ -261,7 +261,9 @@ func loadout(champ_id):
 	var saved = profile["loadouts"].get(champ_id, [])
 	var out = []
 	for i in range(slots):
-		out.append(saved[i] if i < saved.size() else "")
+		var id = saved[i] if i < saved.size() else ""
+		# A relic from a disabled pack shows as an empty slot; the save keeps it for when the pack returns.
+		out.append(id if id == "" or db.relics.has(id) else "")
 	return out
 
 func why_cannot_equip(champ_id, slot, relic_id):
@@ -286,6 +288,11 @@ func equip_relic(champ_id, slot, relic_id):
 	if why_cannot_equip(champ_id, slot, relic_id) != "":
 		return false
 	var current = loadout(champ_id)
+	# Slots holding a relic from a disabled pack keep it in the save.
+	var saved = profile["loadouts"].get(champ_id, [])
+	for i in range(current.size()):
+		if i != slot and current[i] == "" and i < saved.size() and str(saved[i]) != "" and not db.relics.has(saved[i]):
+			current[i] = saved[i]
 	current[slot] = relic_id
 	profile["loadouts"][champ_id] = current
 	return true

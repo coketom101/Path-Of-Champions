@@ -1,4 +1,7 @@
 # Test report (2026-12-03)
+## Version 0.9 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 880 checks, 0 failures, 84 tests (new: sandbox starting state and tools, replay, hotseat, sandbox profile kept separate, pack load order and dependencies, prefix enforcement, override conflicts and validation, circular/missing dependencies, import/update/duplicate/delete, version backups, restore and pruning, unsafe pack ids refused, disabled pack keeps saves and relic loadouts, Packs screen actions). Python: 21 passed. Screens checked by screenshot: sandbox lab, sandbox battle with tools, packs, menu.
+
 ## Version 0.8 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 777 checks, 0 failures, 76 tests (new: studio model, studio screen edit/save/playtest, every form and every rule-builder op and condition drawn, broken user pack reported not fatal, every restyled screen draws, round ring actions). Python: 21 passed. Screens checked by screenshot: menu, cards, battle, victory, champions, constellation, adventures, map, reward, shop, event, studio, studio rule builder.
 

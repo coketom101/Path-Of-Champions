@@ -156,11 +156,14 @@ func show_menu():
 	col.add_theme_constant_override("separation", 4)
 	left.add_child(col)
 	var saved = ui.saves.load_run(ui.PROFILE)
-	if saved != null and db().adventures.has(saved.get("adventure", "")):
-		var name = db().adventures[saved["adventure"]]["name"]
+	if saved != null:
+		var missing = ui.missing_content(saved)
+		var name = db().adventures[saved["adventure"]]["name"] if db().adventures.has(saved.get("adventure", "")) else "?"
 		var champ = db().cards[saved["champion"]]["name"] if db().cards.has(saved.get("champion", "")) else "?"
-		_menu_item(col, "CONTINUE", "%s as %s  -  Nexus %d/%d  -  %d gold" % [name, champ, saved["nexus"], saved["max_nexus"],
-			saved["gold"]], ui.resume_adventure)
+		var caption = "%s as %s  -  Nexus %d/%d  -  %d gold" % [name, champ, saved["nexus"], saved["max_nexus"], saved["gold"]]
+		if not missing.is_empty():
+			caption = "Needs content that is not loaded: enable its pack to continue"
+		_menu_item(col, "CONTINUE", caption, ui.resume_adventure)
 		var ab = ui._add_button(col, "Abandon this run", ui.abandon_run)
 		ab.flat = true
 		ab.custom_minimum_size = Vector2(0, 26)
@@ -174,10 +177,12 @@ func show_menu():
 	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
 	_menu_item(col, "SANDBOX", "Sandbox profile is on" if ui.PROFILE == "sandbox" else "", ui.show_sandbox,
 		"Battle lab with every testing tool, and a separate profile with everything unlocked")
+	var n = ui.packs.pack_ids().size() if ui.packs != null else 0
+	_menu_item(col, "PACKS", ("%d installed" % n) if n > 0 else "", ui.show_packs, "Install, enable, order and back up content packs")
 	if ui.message != "":
 		ui._add_label(left, ui.message, 14, UITheme.GOLD)
 	if not ui.content_problems.is_empty():
-		ui._add_label(left, "%d custom entr%s left out because of problems. Open the studio to fix them." % [ui.content_problems.size(),
+		ui._add_label(left, "%d custom entr%s left out because of problems. Open Packs or the studio to see them." % [ui.content_problems.size(),
 			"y" if ui.content_problems.size() == 1 else "ies"], 13, UITheme.GOLD)
 	# Footer
 	var adv = ui.profile["adventures"]

@@ -27,4 +27,18 @@ Main menu > Studio. Everything you make goes into your own pack at `user://packs
 - Save pack validates and reloads the game's content. Playtest: a card gets a test battle (6 copies in a basic deck); a battle starts as configured.
 - Export writes one JSON file (`{"format":"poc-pack", "content":{...}}`); Import adds entries from such a file after validating each one. Only `custom:` ids are accepted, base content cannot be overwritten, and nothing in a pack is ever run as code.
 
-Not yet available: several packs, enable/disable, pack versions and dependencies, constellation and adventure map editors.
+Not yet available: constellation and adventure map editors.
+
+## Content packs (0.9)
+Main menu > Packs. Each pack is a folder `user://packs/<pack id>/`:
+- `pack.json`: `{"schema_version":1, "id":"frost_tales", "name":"Frost Tales", "version":"1.2.0", "description":"...", "dependencies":["base","other_pack"]}`. The id is lowercase letters, digits and `_`, and cannot be `base`.
+- `cards.json`, `powers.json`, `relics.json`, `decks.json`, `encounters.json`, `champions.json`: `{"schema_version":1, "<kind>":[...]}`. Every entry id must start with `<pack id>:` (for example `frost_tales:wolf`), so packs never clash by accident.
+- `overrides.json` (optional, balance changes to content the pack does not own): `{"cards":[{"id":"base:recruit","power":3}], "relics":[...]}`. Each patch replaces the listed fields; the patched entry is validated and rejected if invalid.
+
+Rules:
+- Load order: base content, then enabled packs in the order shown (Up/Down), with dependencies always loaded before the packs that need them. A pack whose dependency is missing, disabled or circular is left out and reported.
+- Conflicts: when two packs change the same field of the same entry, the pack later in the load order wins and the conflict is listed on the Packs screen.
+- Pack files: Export writes one JSON bundle `{"format":"poc-pack","schema_version":1,"id":...,"manifest":{...},"content":{"cards":[...],...},"overrides":{...}}`. Install adds it as a new pack; Update replaces an installed pack with the same id after backing it up.
+- Versions: every Update, Restore and Delete first copies the pack to `user://packs/_backups/<id>/<date>_v<version>` (the newest 10 are kept). Restore puts a backup back (the current files are backed up first). Saving in the studio backs up the `custom` pack too.
+- Saves: disabling a pack never edits saves. Relics from a disabled pack show as empty slots and come back when it is enabled; an adventure that needs a disabled pack is kept and can be continued once the pack is enabled again.
+- Nothing in a pack is ever run as code.

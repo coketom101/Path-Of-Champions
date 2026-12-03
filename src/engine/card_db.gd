@@ -67,7 +67,8 @@ func ability_source(id) -> Variant:
 # Order matters: an entry is checked only after the kinds it can refer to.
 const USER_KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions"]
 
-func load_user_pack(dir_path) -> Array:
+# `prefix`: when set, every id in the pack must start with it (a pack only adds content in its own namespace).
+func load_user_pack(dir_path, prefix = "") -> Array:
 	var problems = []
 	var incoming = {}
 	for kind in USER_KINDS:
@@ -81,6 +82,9 @@ func load_user_pack(dir_path) -> Array:
 			continue
 		for e in data[kind]:
 			if typeof(e) != TYPE_DICTIONARY or typeof(e.get("id")) != TYPE_STRING:
+				continue
+			if prefix != "" and not e["id"].begins_with(prefix):
+				problems.append("%s: ids in this pack must start with %s" % [e["id"], prefix])
 				continue
 			if get(kind).has(e["id"]):
 				problems.append("%s: id already used by loaded content" % e["id"])

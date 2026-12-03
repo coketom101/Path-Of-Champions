@@ -40,6 +40,8 @@ func load_pack():
 	dirty = false
 
 func save_pack():
+	if DirAccess.dir_exists_absolute(dir()) and FileAccess.file_exists("%s/pack.json" % dir()):
+		load("res://src/packs/pack_manager.gd").new(root).backup(PACK_ID)
 	DirAccess.make_dir_recursive_absolute(dir())
 	var manifest = {"schema_version": 1, "id": PACK_ID, "name": "My Content", "version": "1.0.0", "dependencies": ["base"]}
 	_write("%s/pack.json" % dir(), manifest)

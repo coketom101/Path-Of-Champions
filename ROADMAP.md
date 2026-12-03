@@ -13,9 +13,8 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 6 Studio
 [x] studio model (undo/redo, duplicate, search, filter, validation, save, import/export) [x] card editor [x] power/relic editor [x] deck editor [x] battle (encounter) editor [~] champion editor (basic fields) [x] visual rule builder (trigger, conditions, effects, limits, nested effects, expressions) [x] playtest [ ] constellation editor [ ] adventure map editor [ ] reward editor [ ] card item editor
 ## Phase 7-9
-[~] presentation pass (0.8: new menu, battle board, map, champion and studio screens) [ ] content, pack manager, sandbox, balancing, advanced AI, Windows export
+[~] presentation pass (0.8: new menu, battle board, map, champion and studio screens) [x] pack manager (0.9: several packs, enable/disable, order, dependencies, overrides and conflicts, import/update/duplicate/export, version backups and restore) [x] sandbox (0.9: battle lab, hotseat, tools, replay, state inspector, sandbox profile) [ ] content, balancing, advanced AI, Windows export
 
 ## Next milestone
-1. Sandbox mode, content pack manager (enable/disable, several packs, versions).
-2. Studio: constellation and adventure map editors (drag and drop), reward and card item editors.
-3. Card items, more champions/adventures, attack animations, Windows export.
+1. Studio: constellation and adventure map editors (drag and drop), reward and card item editors.
+2. Card items, more champions/adventures, attack animations, Windows export.

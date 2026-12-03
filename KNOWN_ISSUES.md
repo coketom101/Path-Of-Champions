@@ -2,7 +2,7 @@
 - 0.3 has been tested in Godot on Linux only; not yet played on Windows.
 - AI is a one-step heuristic: no lookahead, little combo or level-up planning. It never swaps equipment and keeps at most 2 landmarks. It reads only its own hand and public state by convention, not enforced.
 - UI: the enemy acts instantly (open the log to read what happened). No attack/strike movement yet.
-- Studio: one custom pack only (user://packs/custom). No editors yet for constellations, adventure maps, rewards or card items (edit JSON for those). The champion editor covers basic fields only. Nested effects deeper than 3 levels and condition-type parameters are shown read-only. Invalid entries stay editable in the studio; the game leaves them out until fixed.
+- Studio: edits only the custom pack (user://packs/custom); other packs are managed on the Packs screen (install, enable, order, back up) but edited as JSON or by exporting and re-importing. No editors yet for constellations, adventure maps, rewards or card items (edit JSON for those). The champion editor covers basic fields only. Nested effects deeper than 3 levels and condition-type parameters are shown read-only. Invalid entries stay editable in the studio; the game leaves them out until fixed.
 - Display font: for an exported Windows build the export filter must include *.ttf, or the UI falls back to the default font.
 - Playing into a full board is blocked instead of offering to replace a card.
 - Level-ups apply to units on board only (not hand/deck), checked after an action finishes.
@@ -22,3 +22,5 @@
 - No attack/strike movement animations yet; damage numbers and summon fade-ins only.
 - Not yet in the effect engine: cost modifiers, Predict/Invoke/Manifest, spell copying, choosing several targets.
 - The AI scores effect data heuristically; it does not plan around alternative victory conditions.
+- Packs: the pack file path is typed in a text field (no file browser yet). Overrides replace whole fields (no partial merges inside effect lists). Constellations and adventures can come only from base content for now (pack kinds: cards, powers, relics, decks, encounters, champions).
+- Sandbox: replay rebuilds the battle from its seed and actions; the tools cannot yet undo a single step. Hotseat hides nothing between the two players.

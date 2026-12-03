@@ -15,12 +15,14 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const StudioScreen = preload("res://src/ui/studio_screen.gd")
 const SandboxScreen = preload("res://src/ui/sandbox_screen.gd")
+const PackManager = preload("res://src/packs/pack_manager.gd")
+const PacksScreen = preload("res://src/ui/packs_screen.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.8.0"
+const VERSION = "0.9.0"
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
 const CARD_WIDTH = 140
@@ -58,6 +60,8 @@ var background
 var show_log = false
 var ai_enabled = true      # false: you play both sides (sandbox hotseat)
 var sandbox_ui = null
+var packs = null
+var packs_ui = null
 var show_tools = false
 var show_state = false
 var replay_queue = []
@@ -106,7 +110,8 @@ func reload_content() -> Variant:
 		return null
 	var base = CardDB.new()
 	base.load_pack("res://content/base")
-	content_problems = fresh.load_user_pack("%s/custom" % packs_root)
+	packs = PackManager.new(packs_root)
+	content_problems = packs.load_into(fresh)
 	db = fresh
 	base_db = base
 	if progression != null:
@@ -129,6 +134,10 @@ func show_menu():
 func start_adventure(adventure_id, who, seed_value = -1):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
+	if saves.load_run(PROFILE) != null:
+		message = "Finish or abandon your current adventure first."
+		show_menu()
+		return
 	if db.champions.has(who) and not progression.is_unlocked(who):
 		message = progression.why_locked(who)
 		menus.show_adventures()
@@ -148,8 +157,29 @@ func resume_adventure():
 	if saved == null:
 		show_menu()
 		return
+	var missing = missing_content(saved)
+	if not missing.is_empty():
+		message = "This adventure uses content that is not loaded (%s). Enable its content pack to continue; the save is kept." % ", ".join(PackedStringArray(missing.slice(0, 3)))
+		show_menu()
+		return
 	run = AdventureRun.new(db, saved)
 	show_run()
+
+# Ids a saved run needs that the loaded content does not have (for example from a disabled pack).
+func missing_content(state):
+	var out = []
+	if not db.adventures.has(state.get("adventure", "")):
+		out.append(str(state.get("adventure", "")))
+	for id in state.get("deck", []):
+		if not db.cards.has(id) and not out.has(id):
+			out.append(id)
+	for id in state.get("powers", []) + state.get("relics", []):
+		if db.ability_source(id) == null and not out.has(id):
+			out.append(id)
+	var champ = state.get("champion_id", "")
+	if champ != "" and not db.champions.has(champ):
+		out.append(champ)
+	return out
 
 func abandon_run():
 	saves.delete_run(PROFILE)
@@ -284,6 +314,11 @@ func use_profile(name):
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
 	run = null
+
+func show_packs():
+	if packs_ui == null:
+		packs_ui = PacksScreen.new(self)
+	packs_ui.show()
 
 func show_sandbox():
 	if sandbox_ui == null:
@@ -1337,6 +1372,32 @@ func screenshot_setup(scenario):
 					"effects": [{"op": "buff", "target": "event_unit", "power": 2, "health": 2},
 					{"op": "drain", "target": "enemy_nexus", "amount": 3}]}]
 				studio.commit()
+		"packs":
+			packs_root = "user://shot_packs_mgr"
+			var pm = PackManager.new(packs_root)
+			for id in pm.pack_ids():
+				pm.delete_pack(id)
+			var wolf = db.cards["base:recruit"].duplicate(true)
+			wolf["id"] = "frost_tales:wolf"
+			wolf["name"] = "Rime Wolf"
+			var bundles = [
+				{"id": "frost_tales", "manifest": {"name": "Frost Tales", "version": "1.2.0", "description": "A winter expansion: new followers and a balance pass."},
+					"content": {"cards": [wolf]}, "overrides": {"cards": [{"id": "base:recruit", "power": 3}]}},
+				{"id": "boss_rush", "manifest": {"name": "Boss Rush Tweaks", "version": "0.3.0", "dependencies": ["base", "frost_tales"],
+					"description": "Harder bosses. Needs Frost Tales."}, "content": {}, "overrides": {"cards": [{"id": "base:recruit", "power": 4}]}}]
+			for b in bundles:
+				b["format"] = "poc-pack"
+				var path = "user://shot_exports/%s.json" % b["id"]
+				DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+				var f = FileAccess.open(path, FileAccess.WRITE)
+				f.store_string(JSON.stringify(b))
+				f.close()
+				pm.import_pack(path)
+			pm.backup("frost_tales")
+			reload_content()
+			show_packs()
+			packs_ui.note = "Installed pack boss_rush."
+			packs_ui.show()
 		"constellation":
 			saves.delete_run(PROFILE)
 			progression.add_currency("fragments:base:champ_veyra", 120)

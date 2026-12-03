@@ -22,6 +22,8 @@ SaveSystem (user://profiles)
 | Theme and background | src/ui/ui_theme.gd, src/ui/starfield.gd |
 | Card drawing, HUD (Nexus orb, mana, damage numbers) | src/ui/card_widget.gd, src/ui/hud_widgets.gd |
 | Vocabulary, in-game validator, rules text | src/content/vocabulary.gd, validator.gd, describe.gd |
+| Content packs (mod manager) | src/packs/pack_manager.gd, src/ui/packs_screen.gd |
+| Sandbox lab and profile | src/ui/sandbox_screen.gd (+ Combat sandbox actions) |
 | Validator (dev, Python) | tools/validate_content.py |
 | Simulation, screenshots | tools/simulate_adventure.gd, tools/screenshot.gd |
 
@@ -45,3 +47,9 @@ champion, constellation, relic, item, encounter (phases/special rules), reward, 
 - src/studio/studio_model.gd: the player's pack (kind -> id -> entry) with undo/redo snapshots, create/duplicate/update/delete, search, validation (content/validator.gd), save to user://packs/custom, import/export bundles. No UI.
 - src/ui/studio_screen.gd: list, forms and the rule builder; every edit calls StudioModel.update (one undo step). Save and Playtest call main.reload_content(), which rebuilds the game database as base content + the user pack (CardDB.load_user_pack drops invalid entries and reports them).
 - UI look lives in src/ui/ui_theme.gd (colours, Cinzel display font, style helpers), starfield.gd (nebula shader), card_widget.gd (drawn cards, backs, art-only panels), hud_widgets.gd (Nexus planets, mana, tokens), pass_ring.gd (round action button), node_button.gd (map and constellation nodes). Screens only read state and call engine/model methods.
+
+## Packs and sandbox (0.9)
+- main.reload_content(): base content -> PackManager.load_into(db): enabled packs in load order (dependencies first) via CardDB.load_user_pack(dir, "<id>:"), then overrides.json patches, each validated; conflicts recorded with the later pack winning. The studio's base_db stays base-only.
+- Version backups are plain folder copies under user://packs/_backups/<id>/; restore and update always back up first, so every change can be undone.
+- Saves never store loaded-content state. Screens hide what is not loaded (relics show as empty slots) and refuse to resume a run with missing content instead of rewriting it.
+- Sandbox battles set config.sandbox; only then does Combat.apply accept sandbox actions, so they go through the same action history and replay. Sandbox battles do not touch profile records.
