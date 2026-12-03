@@ -5,7 +5,7 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 2 Combat prototype
 [x] mana [x] cards/units [x] attack/block [x] spells [x] priority [x] Nexus [x] basic AI [x] test encounter
 ## Phase 3 Effect engine
-[~] triggers/conditions/targets/queue (subset) [~] keywords (subset) [~] champion level-up (3 counters) [x] equipment [x] landmarks/countdown [ ] expressions and scaling [ ] multi-target choice
+[x] triggers/conditions/targets/queue [~] keywords (23 of the brief's list) [~] champion level-up (3 counters) [x] equipment [x] landmarks/countdown [x] expressions and scaling [x] custom counters [ ] multi-target choice [ ] cost modifiers
 ## Phase 4 Path of Champions play
 [~] roster (3 original champions) [ ] star powers [x] relics (inventory, slots, loadouts) [ ] items [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (1, power-based mechanic) [x] events [ ] random maps [ ] revive tokens
 ## Phase 5 Progression
@@ -16,6 +16,6 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 [ ] content, packs, sandbox, balancing, advanced AI, art, Windows export
 
 ## Next milestone
-1. Effect engine: expressions, scaling, custom counters, more triggers and conditions, multi-target choice.
-2. Constellations (star powers) with fragments and star crystals.
-3. More keywords from the requirements list, then the content studio.
+1. Constellations: star powers per champion, bonus nodes, fragments/star crystals, variants.
+2. Content studio editors.
+3. Sandbox, content packs, mod manager.

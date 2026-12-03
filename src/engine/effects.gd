@@ -1,25 +1,147 @@
 extends RefCounted
 # Data-driven effect resolution. No content is executed as code.
-# `c` is the combat engine. `ctx`: {player, source (uid or -1), target, event_unit, noncombat}
+# `c` is the combat engine. `ctx`: {player, source (uid or -1), target, event_unit, event_card, noncombat}
+# Numbers in effects may be plain integers or value expressions (see value()).
+const MAX_REPEAT = 20
+const MAX_DEPTH = 8
 
+# ---------- values ----------
+# Expressions are small JSON objects, never code:
+#   5 | {"counter": name, "scope": "game"|"adventure"} | {"count": what} | {"stat": "power"|"health", "of": target}
+#   {"round": true} | {"nexus": "own"|"enemy"} | {"random": [min, max]}
+#   {"add": [...]} {"mul": [...]} {"sub": [a, b]} {"div": [a, b]} {"min": [...]} {"max": [...]}
+static func value(c, v, ctx, depth = 0) -> int:
+	if typeof(v) == TYPE_INT:
+		return v
+	if typeof(v) == TYPE_FLOAT:
+		return int(v)
+	if typeof(v) != TYPE_DICTIONARY or depth > MAX_DEPTH:
+		return 0
+	var p = ctx["player"]
+	if v.has("counter"):
+		if v.get("scope", "game") == "adventure":
+			return int(c.players[p]["persist"]["counters"].get(v["counter"], 0))
+		return int(c.players[p]["counters"].get(v["counter"], 0))
+	if v.has("count"):
+		return count(c, v["count"], p)
+	if v.has("stat"):
+		var ts = targets(c, v.get("of", "event_unit"), ctx)
+		var u = c.find_unit(ts[0]) if not ts.is_empty() else null
+		if u == null:
+			return 0
+		return c.power_of(u) if v["stat"] == "power" else max(0, c.health_of(u))
+	if v.has("round"):
+		return c.round_num
+	if v.has("nexus"):
+		return c.players[p if v["nexus"] == "own" else 1 - p]["nexus"]
+	if v.has("random"):
+		var lo = value(c, v["random"][0], ctx, depth + 1)
+		var hi = value(c, v["random"][1], ctx, depth + 1)
+		return lo + c.rng.next_int(max(1, hi - lo + 1))
+	for op in ["add", "mul", "min", "max", "sub", "div"]:
+		if v.has(op):
+			var args = []
+			for a in v[op]:
+				args.append(value(c, a, ctx, depth + 1))
+			if args.is_empty():
+				return 0
+			var out = args[0]
+			for i in range(1, args.size()):
+				match op:
+					"add": out += args[i]
+					"mul": out *= args[i]
+					"min": out = min(out, args[i])
+					"max": out = max(out, args[i])
+					"sub": out -= args[i]
+					"div": out = out / args[i] if args[i] != 0 else 0
+			return out
+	c.fail("Unknown value expression: " + str(v))
+	return 0
+
+static func count(c, what, p):
+	match what:
+		"allies": return c.players[p]["board"].size()
+		"enemies": return c.players[1 - p]["board"].size()
+		"hand": return c.players[p]["hand"].size()
+		"deck": return c.players[p]["deck"].size()
+		"enemy_deck": return c.players[1 - p]["deck"].size()
+		"landmarks": return c.players[p]["landmarks"].size()
+		"equipped_allies": return c.equipped_ids(p).size()
+		"dead_allies": return c.players[p]["dead"].size()
+		"spell_mana": return c.players[p]["spell_mana"]
+		"mana": return c.players[p]["mana"]
+		"gems": return c.players[p]["gems"]
+	c.fail("Unknown count: " + str(what))
+	return 0
+
+# ---------- conditions ----------
 static func conditions_met(c, conditions, ctx):
 	for cond in conditions:
-		var ev = c.find_unit(ctx.get("event_unit", -1))
-		match cond["type"]:
-			"damage_is_noncombat":
-				if not ctx.get("noncombat", false):
-					return false
-			"event_unit_is_champion":
-				if ev == null or not c.is_champion(ev):
-					return false
-			"event_unit_has_keyword":
-				if ev == null or not c.has_kw(ev, cond["keyword"]):
-					return false
-			_:
-				c.fail("Unknown condition: " + str(cond["type"]))
-				return false
+		if not condition(c, cond, ctx):
+			return false
 	return true
 
+static func condition(c, cond, ctx):
+	var ev = c.find_unit(ctx.get("event_unit", -1))
+	var p = ctx["player"]
+	match cond["type"]:
+		"damage_is_noncombat":
+			return ctx.get("noncombat", false)
+		"event_unit_is_champion":
+			return ev != null and c.is_champion(ev)
+		"event_unit_has_keyword":
+			return ev != null and c.has_kw(ev, cond["keyword"])
+		"event_is_other":
+			return ctx.get("event_unit", -1) != ctx.get("source", -2)
+		"event_card_is":
+			return _event_card(c, ctx) == cond["card"]
+		"event_card_type":
+			var id = _event_card(c, ctx)
+			return id != "" and c.card(id)["type"] == cond["card_type"]
+		"event_unit_survives":
+			return ev != null and c.health_of(ev) > 0
+		"source_is_champion":
+			var s = c.find_unit(ctx.get("source", -1))
+			return s != null and c.is_champion(s)
+		"champion_on_board":
+			for u in c.players[p]["board"]:
+				if c.is_champion(u) and (not cond.has("card") or u["card"] == cond["card"] or c.card(u["card"]).get("base", "") == cond["card"]):
+					return true
+			return false
+		"compare":
+			var a = value(c, cond["left"], ctx)
+			var b = value(c, cond["right"], ctx)
+			match cond.get("op", ">="):
+				">=": return a >= b
+				">": return a > b
+				"<=": return a <= b
+				"<": return a < b
+				"==": return a == b
+				"!=": return a != b
+			return false
+		"counter_at_least":
+			return value(c, {"counter": cond["counter"], "scope": cond.get("scope", "game")}, ctx) >= value(c, cond["value"], ctx)
+		"round_at_least":
+			return c.round_num >= int(cond["value"])
+		"chance":
+			return c.rng.next_int(100) < int(cond["percent"])
+		"not":
+			return not condition(c, cond["condition"], ctx)
+		"any":
+			for sub in cond["conditions"]:
+				if condition(c, sub, ctx):
+					return true
+			return false
+	c.fail("Unknown condition: " + str(cond["type"]))
+	return false
+
+static func _event_card(c, ctx):
+	if ctx.has("event_card"):
+		return ctx["event_card"]
+	var ev = c.find_unit(ctx.get("event_unit", -1))
+	return ev["card"] if ev != null else ""
+
+# ---------- targets ----------
 static func targets(c, spec, ctx):
 	var p = ctx["player"]
 	match spec:
@@ -33,6 +155,12 @@ static func targets(c, spec, ctx):
 			return c.board_ids(p)
 		"all_enemies":
 			return c.board_ids(1 - p)
+		"all_units":
+			return c.board_ids(p) + c.board_ids(1 - p)
+		"other_allies":
+			var ids = c.board_ids(p)
+			ids.erase(ctx.get("source", -1))
+			return ids
 		"all_equipped_allies":
 			return c.equipped_ids(p)
 		"all_ally_landmarks":
@@ -40,8 +168,17 @@ static func targets(c, spec, ctx):
 		"all_enemy_landmarks":
 			return c.landmark_ids(1 - p)
 		"random_enemy":
-			var ids = c.board_ids(1 - p)
-			return [] if ids.is_empty() else [ids[c.rng.next_int(ids.size())]]
+			return _random_one(c, c.board_ids(1 - p))
+		"random_ally":
+			return _random_one(c, c.board_ids(p))
+		"strongest_ally":
+			return _extreme(c, c.board_ids(p), true)
+		"weakest_ally":
+			return _extreme(c, c.board_ids(p), false)
+		"strongest_enemy":
+			return _extreme(c, c.board_ids(1 - p), true)
+		"weakest_enemy":
+			return _extreme(c, c.board_ids(1 - p), false)
 		"own_nexus":
 			return ["nexus%d" % p]
 		"enemy_nexus":
@@ -49,34 +186,101 @@ static func targets(c, spec, ctx):
 	c.fail("Unknown target: " + str(spec))
 	return []
 
-static func run(c, effect, ctx):
+static func _random_one(c, ids):
+	return [] if ids.is_empty() else [ids[c.rng.next_int(ids.size())]]
+
+# Highest (or lowest) power; ties go to the unit played first, so results are deterministic.
+static func _extreme(c, ids, highest):
+	var best = -1
+	var best_power = 0
+	for uid in ids:
+		var pw = c.power_of(c.find_unit(uid))
+		if best == -1 or (highest and pw > best_power) or (not highest and pw < best_power):
+			best = uid
+			best_power = pw
+	return [] if best == -1 else [best]
+
+# ---------- effects ----------
+const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
+	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats"]
+
+static func run(c, effect, ctx, depth = 0):
+	if depth > MAX_DEPTH:
+		c.fail("Effects nested too deeply")
+		return
 	if not conditions_met(c, effect.get("conditions", []), ctx):
 		return
 	var p = ctx["player"]
-	var amount = int(effect.get("amount", 0))
+	var amount = value(c, effect.get("amount", 0), ctx)
 	match effect["op"]:
 		"draw":
 			for i in range(amount):
 				c.draw_card(p)
 		"summon":
-			c.summon(p, effect["card"])
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				c.summon(p, effect["card"])
 		"create":
-			c.add_to_hand(p, effect["card"])
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				c.add_to_hand(p, effect["card"])
+		"shuffle_into_deck":
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				var deck = c.players[p]["deck"]
+				deck.insert(c.rng.next_int(deck.size() + 1), effect["card"])
 		"rally":
 			c.players[p]["attack_token"] = true
+		"mill":
+			# Removes cards from the top of a deck. An empty deck loses at its next draw.
+			var side = 1 - p if effect.get("side", "enemy") == "enemy" else p
+			for i in range(amount):
+				if c.players[side]["deck"].is_empty():
+					break
+				c.players[side]["deck"].pop_front()
+		"win_game":
+			c.declare_winner(p, effect.get("reason", "special victory"))
 		"refill_mana":
 			c.players[p]["mana"] = min(c.players[p]["gems"], c.players[p]["mana"] + amount)
 		"gain_gem":
 			c.players[p]["gems"] = min(10, c.players[p]["gems"] + amount)
-		"damage", "heal", "drain", "buff", "grant_keyword", "frostbite", "stun", "kill", "advance_countdown", "destroy_landmark":
-			for t in targets(c, effect["target"], ctx):
-				_on_target(c, effect, t, ctx)
+		"gain_spell_mana":
+			c.players[p]["spell_mana"] = min(c.MAX_SPELL_MANA, c.players[p]["spell_mana"] + amount)
+		"revive":
+			# Summons the most recently dead allies, newest first.
+			var dead = c.players[p]["dead"]
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				if dead.is_empty():
+					break
+				c.summon(p, dead.pop_back())
+		"add_counter":
+			if effect.get("scope", "game") == "adventure":
+				var store = c.players[p]["persist"]["counters"]
+				store[effect["counter"]] = int(store.get(effect["counter"], 0)) + amount
+			else:
+				c._count(p, effect["counter"], amount)
+		"repeat":
+			var times = min(MAX_REPEAT, value(c, effect.get("times", 1), ctx))
+			for i in range(times):
+				for e in effect["effects"]:
+					run(c, e, ctx, depth + 1)
+					c._check_deaths()
+		"sequence":
+			for e in effect["effects"]:
+				run(c, e, ctx, depth + 1)
+				c._check_deaths()
+		"choose_random":
+			var options = effect["options"]
+			if not options.is_empty():
+				for e in options[c.rng.next_int(options.size())]:
+					run(c, e, ctx, depth + 1)
 		_:
-			c.fail("Unknown effect: " + str(effect["op"]))
+			if TARGETED_OPS.has(effect["op"]):
+				var list = targets(c, effect["target"], ctx)
+				for t in list:
+					_on_target(c, effect, t, ctx, amount)
+			else:
+				c.fail("Unknown effect: " + str(effect["op"]))
 
-static func _on_target(c, effect, t, ctx):
+static func _on_target(c, effect, t, ctx, amount):
 	var p = ctx["player"]
-	var amount = int(effect.get("amount", 0))
 	if typeof(t) == TYPE_STRING:
 		var side = 0 if t == "nexus0" else 1
 		match effect["op"]:
@@ -105,12 +309,22 @@ static func _on_target(c, effect, t, ctx):
 			c.heal_nexus(p, c.damage_unit(u, amount, true))
 		"buff":
 			var suffix = "" if effect.get("duration", "round") == "permanent" else "_temp"
-			u["power" + suffix] += int(effect.get("power", 0))
-			u["health" + suffix] += int(effect.get("health", 0))
+			u["power" + suffix] += value(c, effect.get("power", 0), ctx)
+			u["health" + suffix] += value(c, effect.get("health", 0), ctx)
+		"set_stats":
+			if effect.has("power"):
+				u["power"] = value(c, effect["power"], ctx)
+				u["power_temp"] = 0
+			if effect.has("health"):
+				u["health"] = max(1, value(c, effect["health"], ctx))
+				u["health_temp"] = 0
+				u["damage"] = 0
 		"grant_keyword":
 			var list = "keywords" if effect.get("duration", "permanent") == "permanent" else "keywords_temp"
 			if not u[list].has(effect["keyword"]):
 				u[list].append(effect["keyword"])
+		"remove_keyword":
+			c._remove_kw(u, effect["keyword"])
 		"frostbite":
 			u["frozen"] = true
 		"stun":
@@ -118,3 +332,13 @@ static func _on_target(c, effect, t, ctx):
 			c.remove_from_combat(u["uid"])
 		"kill":
 			u["doomed"] = true
+		"silence":
+			c.silence(u)
+		"recall":
+			c.recall(u)
+		"obliterate":
+			c.obliterate(u)
+		"transform":
+			c.transform(u, effect["card"])
+		"create_copy":
+			c.add_to_hand(p, u["card"])

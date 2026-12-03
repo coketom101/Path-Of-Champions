@@ -1,22 +1,62 @@
 # Effect engine
-Ability = trigger -> conditions -> effects (each with target and own conditions) -> restriction.
+Ability = TRIGGER -> CONDITIONS -> EFFECTS (each with TARGET, own conditions and values) -> RESTRICTION.
+Cards, equipment, landmarks, adventure powers and relics all use the same format and run through `src/engine/effects.gd`.
+Content is never executed as code: values are small JSON expressions with a fixed vocabulary.
 
 ## Triggers
-- Units and their equipment: on_play, on_summon, on_attack, on_strike, on_nexus_strike, on_kill, on_death, on_survive_damage, on_equip, round_start, round_end.
+- A unit's own (and its equipment's): on_play, on_summon, on_attack, on_strike, on_nexus_strike, on_kill, on_death, on_survive_damage, on_equip, round_start, round_end.
 - Landmarks: on_play, on_summon, on_countdown, on_death, round_start, round_end.
-- Powers: game_start, round_start, round_end, ally_survives_damage, ally_equipped, ally_countdown_completes.
+- Side-wide (reach that side's units, landmarks, powers and relics): ally_summoned, ally_dies (event_card set; the unit is gone), ally_kills, ally_attacks, ally_strikes_nexus, ally_survives_damage, ally_equipped, ally_countdown_completes, spell_cast (event_card = the spell), champion_levels_up.
+- Powers and relics only: game_start, round_start, round_end.
 
 ## Conditions
-damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword.
+damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword {keyword}, event_is_other (event unit is not the ability's source),
+event_card_is {card}, event_card_type {card_type}, event_unit_survives, source_is_champion, champion_on_board {card?},
+compare {left, op, right} (values), counter_at_least {counter, value, scope?}, round_at_least {value}, chance {percent},
+not {condition}, any {conditions}.
 
 ## Targets
-chosen, self, event_unit, all_allies, all_enemies, all_equipped_allies, random_enemy, own_nexus, enemy_nexus, all_ally_landmarks, all_enemy_landmarks.
+chosen, self, event_unit, all_allies, other_allies, all_enemies, all_units, all_equipped_allies, random_ally, random_enemy,
+strongest_ally, weakest_ally, strongest_enemy, weakest_enemy (by power; ties go to the earliest played), own_nexus, enemy_nexus,
+all_ally_landmarks, all_enemy_landmarks.
 
 ## Ops
-damage, heal, drain, buff, grant_keyword, frostbite, stun, kill, draw, summon, create, rally, refill_mana, gain_gem, advance_countdown, destroy_landmark.
+- Damage and healing: damage, heal, drain (unit or Nexus targets).
+- Stats and keywords: buff {power, health, duration round|permanent}, set_stats, grant_keyword, remove_keyword, silence.
+- Control: frostbite, stun, kill, recall (to owner's hand), obliterate (no death triggers), transform {card}.
+- Cards: draw, create, create_copy (copy of target into your hand), summon {count}, revive {count} (newest dead allies first), shuffle_into_deck, mill {side}.
+- Resources: rally, refill_mana, gain_gem, gain_spell_mana.
+- Landmarks: advance_countdown, destroy_landmark.
+- Counters: add_counter {counter, amount, scope game|adventure}.
+- Flow: repeat {times, effects} (capped at 20), sequence {effects}, choose_random {options: [[effects], ...]}.
+- Victory: win_game {reason}.
+
+## Values
+Anywhere a number is expected (amount, power, health, count, times, compare sides) you can write an expression:
+```json
+5
+{"counter": "vow_kills"}                      // this battle; built-in counters: ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast
+{"counter": "blood_tithes", "scope": "adventure"}   // kept across battles in an adventure (also: encounters_won)
+{"count": "allies"}                           // allies, enemies, hand, deck, enemy_deck, landmarks, equipped_allies, dead_allies, spell_mana, mana, gems
+{"stat": "health", "of": "chosen"}            // power or health of a target
+{"round": true}   {"nexus": "own"}   {"random": [1, 3]}
+{"add": [2, {"counter": "shards_detonated"}]}  // also mul, sub, div (whole numbers), min, max
+```
+Example: "Deal damage equal to half the enemy's Health, at least 1":
+`{"op":"damage","target":"chosen","amount":{"max":[1,{"div":[{"stat":"health","of":"chosen"},2]}]}}`
+
+## Restrictions
+`restriction`: per_round, per_game, per_adventure. Round and game limits are tracked per source (each unit separately);
+adventure limits per card/power/relic id, stored in the run.
+
+## Keywords with rules in the engine
+challenger, vulnerable, overwhelm, quick_attack, double_attack, tough, barrier, spellshield, regeneration, lifesteal, elusive,
+fearsome, ephemeral, fury, scout (simplified), immobile, cant_block, deep, attune, hallowed, impact, fated. last_breath is a label.
+Keyword texts are our own wording (content/base/keywords.json).
 
 ## Safety
-Restrictions per_round / per_game are tracked per source. More than `max_effect_steps` (500) chained triggers sets `error` and stops.
+More than `max_effect_steps` (500) chained triggers stops resolution and sets `error`. Expressions and nesting are depth-limited (8).
+Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
-## Missing
-Expressions, scaling, custom counters, nested effects, multi-target selection, hand/deck/everywhere modifiers, card items.
+## Not yet
+Cost modifiers on cards in hand/deck, "everywhere" effects, Predict/Invoke/Manifest choices, spell copying, player-chosen multiple targets, card items.

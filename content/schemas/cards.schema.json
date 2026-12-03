@@ -1,590 +1,1028 @@
 {
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "type": "object",
- "required": [
-  "schema_version",
-  "cards"
- ],
- "additionalProperties": false,
- "properties": {
-  "schema_version": {
-   "const": 1
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "cards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    }
   },
-  "cards": {
-   "type": "array",
-   "items": {
-    "$ref": "#/$defs/card"
-   }
-  }
- },
- "$defs": {
-  "id": {
-   "type": "string",
-   "pattern": "^[a-z0-9_]+:[a-z0-9_]+$"
-  },
-  "keyword": {
-   "enum": [
-    "challenger",
-    "vulnerable",
-    "overwhelm",
-    "quick_attack",
-    "double_attack",
-    "tough",
-    "barrier",
-    "spellshield",
-    "regeneration",
-    "lifesteal",
-    "elusive",
-    "fearsome",
-    "ephemeral",
-    "last_breath",
-    "fury",
-    "scout",
-    "immobile",
-    "cant_block"
-   ]
-  },
-  "condition": {
-   "type": "object",
-   "required": [
-    "type"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "enum": [
-      "damage_is_noncombat",
-      "event_unit_is_champion",
-      "event_unit_has_keyword"
-     ]
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+:[a-z0-9_]+$"
     },
     "keyword": {
-     "$ref": "#/$defs/keyword"
-    }
-   },
-   "if": {
-    "properties": {
-     "type": {
-      "const": "event_unit_has_keyword"
-     }
-    }
-   },
-   "then": {
-    "required": [
-     "keyword"
-    ]
-   }
-  },
-  "effect": {
-   "type": "object",
-   "required": [
-    "op"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "op": {
-     "enum": [
-      "damage",
-      "heal",
-      "drain",
-      "buff",
-      "grant_keyword",
-      "frostbite",
-      "stun",
-      "kill",
-      "draw",
-      "summon",
-      "create",
-      "rally",
-      "refill_mana",
-      "gain_gem",
-      "advance_countdown",
-      "destroy_landmark"
-     ]
+      "enum": [
+        "challenger",
+        "vulnerable",
+        "overwhelm",
+        "quick_attack",
+        "double_attack",
+        "tough",
+        "barrier",
+        "spellshield",
+        "regeneration",
+        "lifesteal",
+        "elusive",
+        "fearsome",
+        "ephemeral",
+        "last_breath",
+        "fury",
+        "scout",
+        "immobile",
+        "cant_block",
+        "deep",
+        "attune",
+        "hallowed",
+        "impact",
+        "fated"
+      ]
     },
-    "target": {
-     "enum": [
-      "chosen",
-      "self",
-      "event_unit",
-      "all_allies",
-      "all_enemies",
-      "random_enemy",
-      "own_nexus",
-      "enemy_nexus",
-      "all_equipped_allies",
-      "all_ally_landmarks",
-      "all_enemy_landmarks"
-     ]
+    "condition": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "damage_is_noncombat",
+            "event_unit_is_champion",
+            "event_unit_has_keyword",
+            "event_is_other",
+            "event_card_is",
+            "event_card_type",
+            "event_unit_survives",
+            "source_is_champion",
+            "champion_on_board",
+            "compare",
+            "counter_at_least",
+            "round_at_least",
+            "chance",
+            "not",
+            "any"
+          ]
+        },
+        "keyword": {
+          "$ref": "#/$defs/keyword"
+        },
+        "card": {
+          "$ref": "#/$defs/id"
+        },
+        "card_type": {
+          "enum": [
+            "unit",
+            "spell",
+            "equipment",
+            "landmark"
+          ]
+        },
+        "left": {
+          "$ref": "#/$defs/value"
+        },
+        "right": {
+          "$ref": "#/$defs/value"
+        },
+        "op": {
+          "enum": [
+            ">=",
+            ">",
+            "<=",
+            "<",
+            "==",
+            "!="
+          ]
+        },
+        "counter": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "game",
+            "adventure"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "condition": {
+          "$ref": "#/$defs/condition"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "event_unit_has_keyword"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "keyword"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "compare"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "counter_at_least"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "counter",
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "round_at_least"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "chance"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "percent"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "not"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "condition"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "any"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "conditions"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "event_card_is"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "card"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "event_card_type"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "card_type"
+            ]
+          }
+        }
+      ]
     },
-    "amount": {
-     "type": "integer",
-     "minimum": 0
+    "effect": {
+      "type": "object",
+      "required": [
+        "op"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "enum": [
+            "damage",
+            "heal",
+            "drain",
+            "buff",
+            "grant_keyword",
+            "frostbite",
+            "stun",
+            "kill",
+            "draw",
+            "summon",
+            "create",
+            "rally",
+            "refill_mana",
+            "gain_gem",
+            "advance_countdown",
+            "destroy_landmark",
+            "remove_keyword",
+            "silence",
+            "recall",
+            "obliterate",
+            "transform",
+            "create_copy",
+            "set_stats",
+            "revive",
+            "add_counter",
+            "shuffle_into_deck",
+            "gain_spell_mana",
+            "repeat",
+            "sequence",
+            "choose_random",
+            "win_game",
+            "mill"
+          ]
+        },
+        "target": {
+          "enum": [
+            "chosen",
+            "self",
+            "event_unit",
+            "all_allies",
+            "all_enemies",
+            "random_enemy",
+            "own_nexus",
+            "enemy_nexus",
+            "all_equipped_allies",
+            "all_ally_landmarks",
+            "all_enemy_landmarks",
+            "all_units",
+            "other_allies",
+            "random_ally",
+            "strongest_ally",
+            "weakest_ally",
+            "strongest_enemy",
+            "weakest_enemy"
+          ]
+        },
+        "amount": {
+          "$ref": "#/$defs/value"
+        },
+        "power": {
+          "$ref": "#/$defs/value"
+        },
+        "health": {
+          "$ref": "#/$defs/value"
+        },
+        "duration": {
+          "enum": [
+            "round",
+            "permanent"
+          ]
+        },
+        "keyword": {
+          "$ref": "#/$defs/keyword"
+        },
+        "card": {
+          "$ref": "#/$defs/id"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "count": {
+          "$ref": "#/$defs/value"
+        },
+        "times": {
+          "$ref": "#/$defs/value"
+        },
+        "counter": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "scope": {
+          "enum": [
+            "game",
+            "adventure"
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          }
+        },
+        "reason": {
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "enemy",
+            "own"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "damage",
+                  "heal",
+                  "drain",
+                  "buff",
+                  "grant_keyword",
+                  "frostbite",
+                  "stun",
+                  "kill",
+                  "advance_countdown",
+                  "destroy_landmark",
+                  "remove_keyword",
+                  "silence",
+                  "recall",
+                  "obliterate",
+                  "transform",
+                  "create_copy",
+                  "set_stats"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "damage",
+                  "heal",
+                  "drain",
+                  "draw",
+                  "refill_mana",
+                  "gain_gem",
+                  "advance_countdown",
+                  "gain_spell_mana",
+                  "add_counter",
+                  "mill"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "amount"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "summon",
+                  "create",
+                  "transform",
+                  "shuffle_into_deck"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "card"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "grant_keyword",
+                  "remove_keyword"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "keyword"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "add_counter"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "counter"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "repeat",
+                  "sequence"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "effects"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "choose_random"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          }
+        }
+      ]
     },
-    "power": {
-     "type": "integer"
-    },
-    "health": {
-     "type": "integer"
-    },
-    "duration": {
-     "enum": [
-      "round",
-      "permanent"
-     ]
-    },
-    "keyword": {
-     "$ref": "#/$defs/keyword"
+    "ability": {
+      "type": "object",
+      "required": [
+        "trigger",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "trigger": {
+          "enum": [
+            "game_start",
+            "round_start",
+            "round_end",
+            "on_play",
+            "on_summon",
+            "on_attack",
+            "on_strike",
+            "on_nexus_strike",
+            "on_kill",
+            "on_death",
+            "on_survive_damage",
+            "ally_survives_damage",
+            "on_equip",
+            "on_countdown",
+            "ally_equipped",
+            "ally_countdown_completes",
+            "ally_summoned",
+            "ally_dies",
+            "ally_kills",
+            "ally_strikes_nexus",
+            "ally_attacks",
+            "spell_cast",
+            "champion_levels_up"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "restriction": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "per_round": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "per_game": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "per_adventure": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      }
     },
     "card": {
-     "$ref": "#/$defs/id"
-    },
-    "conditions": {
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/condition"
-     }
-    }
-   },
-   "allOf": [
-    {
-     "if": {
-      "properties": {
-       "op": {
-        "enum": [
-         "damage",
-         "heal",
-         "drain",
-         "buff",
-         "grant_keyword",
-         "frostbite",
-         "stun",
-         "kill",
-         "advance_countdown",
-         "destroy_landmark"
-        ]
-       }
-      }
-     },
-     "then": {
+      "type": "object",
       "required": [
-       "target"
-      ]
-     }
-    },
-    {
-     "if": {
-      "properties": {
-       "op": {
-        "enum": [
-         "damage",
-         "heal",
-         "drain",
-         "draw",
-         "refill_mana",
-         "gain_gem",
-         "advance_countdown"
-        ]
-       }
-      }
-     },
-     "then": {
-      "required": [
-       "amount"
-      ]
-     }
-    },
-    {
-     "if": {
-      "properties": {
-       "op": {
-        "enum": [
-         "summon",
-         "create"
-        ]
-       }
-      }
-     },
-     "then": {
-      "required": [
-       "card"
-      ]
-     }
-    },
-    {
-     "if": {
-      "properties": {
-       "op": {
-        "const": "grant_keyword"
-       }
-      }
-     },
-     "then": {
-      "required": [
-       "keyword"
-      ]
-     }
-    }
-   ]
-  },
-  "ability": {
-   "type": "object",
-   "required": [
-    "trigger",
-    "effects"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "trigger": {
-     "enum": [
-      "game_start",
-      "round_start",
-      "round_end",
-      "on_play",
-      "on_summon",
-      "on_attack",
-      "on_strike",
-      "on_nexus_strike",
-      "on_kill",
-      "on_death",
-      "on_survive_damage",
-      "ally_survives_damage",
-      "on_equip",
-      "on_countdown",
-      "ally_equipped",
-      "ally_countdown_completes"
-     ]
-    },
-    "conditions": {
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/condition"
-     }
-    },
-    "restriction": {
-     "type": "object",
-     "additionalProperties": false,
-     "properties": {
-      "per_round": {
-       "type": "integer",
-       "minimum": 1
-      },
-      "per_game": {
-       "type": "integer",
-       "minimum": 1
-      }
-     }
-    },
-    "effects": {
-     "type": "array",
-     "minItems": 1,
-     "items": {
-      "$ref": "#/$defs/effect"
-     }
-    }
-   }
-  },
-  "card": {
-   "type": "object",
-   "required": [
-    "id",
-    "name",
-    "type",
-    "cost"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "id": {
-     "$ref": "#/$defs/id"
-    },
-    "name": {
-     "type": "string",
-     "minLength": 1
-    },
-    "type": {
-     "enum": [
-      "unit",
-      "spell",
-      "equipment",
-      "landmark"
-     ]
-    },
-    "cost": {
-     "type": "integer",
-     "minimum": 0
-    },
-    "power": {
-     "type": "integer",
-     "minimum": 0
-    },
-    "health": {
-     "type": "integer",
-     "minimum": 0
-    },
-    "keywords": {
-     "type": "array",
-     "uniqueItems": true,
-     "items": {
-      "$ref": "#/$defs/keyword"
-     }
-    },
-    "abilities": {
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/ability"
-     }
-    },
-    "speed": {
-     "enum": [
-      "burst",
-      "focus",
-      "fast",
-      "slow"
-     ]
-    },
-    "target": {
-     "enum": [
-      "any_unit",
-      "ally_unit",
-      "enemy_unit",
-      "any_landmark",
-      "ally_landmark",
-      "enemy_landmark",
-      "ally_countdown"
-     ]
-    },
-    "effects": {
-     "type": "array",
-     "minItems": 1,
-     "items": {
-      "$ref": "#/$defs/effect"
-     }
-    },
-    "champion": {
-     "type": "boolean"
-    },
-    "token": {
-     "type": "boolean"
-    },
-    "text": {
-     "type": "string"
-    },
-    "level_up": {
-     "type": "object",
-     "required": [
-      "counter",
-      "at_least",
-      "into"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "counter": {
-       "enum": [
-        "self_kills",
-        "ally_kills",
-        "allies_survived_damage",
-        "allies_equipped",
-        "countdowns_completed"
-       ]
-      },
-      "at_least": {
-       "type": "integer",
-       "minimum": 1
-      },
-      "into": {
-       "$ref": "#/$defs/id"
-      }
-     }
-    },
-    "countdown": {
-     "type": "integer",
-     "minimum": 1
-    }
-   },
-   "allOf": [
-    {
-     "if": {
-      "properties": {
-       "type": {
-        "const": "unit"
-       }
-      }
-     },
-     "then": {
-      "required": [
-       "power",
-       "health"
+        "id",
+        "name",
+        "type",
+        "cost"
       ],
+      "additionalProperties": false,
       "properties": {
-       "health": {
-        "minimum": 1
-       }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "unit",
+            "spell",
+            "equipment",
+            "landmark"
+          ]
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "power": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "health": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "keywords": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/keyword"
+          }
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "speed": {
+          "enum": [
+            "burst",
+            "focus",
+            "fast",
+            "slow"
+          ]
+        },
+        "target": {
+          "enum": [
+            "any_unit",
+            "ally_unit",
+            "enemy_unit",
+            "any_landmark",
+            "ally_landmark",
+            "enemy_landmark",
+            "ally_countdown"
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "champion": {
+          "type": "boolean"
+        },
+        "token": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "level_up": {
+          "type": "object",
+          "required": [
+            "counter",
+            "at_least",
+            "into"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "counter": {
+              "enum": [
+                "self_kills",
+                "ally_kills",
+                "allies_survived_damage",
+                "allies_equipped",
+                "countdowns_completed"
+              ]
+            },
+            "at_least": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "into": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "countdown": {
+          "type": "integer",
+          "minimum": 1
+        }
       },
-      "not": {
-       "anyOf": [
+      "allOf": [
         {
-         "required": [
-          "speed"
-         ]
+          "if": {
+            "properties": {
+              "type": {
+                "const": "unit"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "power",
+              "health"
+            ],
+            "properties": {
+              "health": {
+                "minimum": 1
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "speed"
+                  ]
+                },
+                {
+                  "required": [
+                    "effects"
+                  ]
+                },
+                {
+                  "required": [
+                    "target"
+                  ]
+                },
+                {
+                  "required": [
+                    "countdown"
+                  ]
+                }
+              ]
+            }
+          }
         },
         {
-         "required": [
-          "effects"
-         ]
+          "if": {
+            "properties": {
+              "type": {
+                "const": "spell"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "speed",
+              "effects"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "power"
+                  ]
+                },
+                {
+                  "required": [
+                    "health"
+                  ]
+                },
+                {
+                  "required": [
+                    "countdown"
+                  ]
+                }
+              ]
+            }
+          }
         },
         {
-         "required": [
-          "target"
-         ]
+          "if": {
+            "properties": {
+              "type": {
+                "const": "equipment"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "power",
+              "health"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "speed"
+                  ]
+                },
+                {
+                  "required": [
+                    "effects"
+                  ]
+                },
+                {
+                  "required": [
+                    "target"
+                  ]
+                },
+                {
+                  "required": [
+                    "countdown"
+                  ]
+                },
+                {
+                  "required": [
+                    "champion"
+                  ]
+                },
+                {
+                  "required": [
+                    "level_up"
+                  ]
+                }
+              ]
+            }
+          }
         },
         {
-         "required": [
-          "countdown"
-         ]
+          "if": {
+            "properties": {
+              "type": {
+                "const": "landmark"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "speed"
+                  ]
+                },
+                {
+                  "required": [
+                    "effects"
+                  ]
+                },
+                {
+                  "required": [
+                    "target"
+                  ]
+                },
+                {
+                  "required": [
+                    "power"
+                  ]
+                },
+                {
+                  "required": [
+                    "health"
+                  ]
+                },
+                {
+                  "required": [
+                    "keywords"
+                  ]
+                },
+                {
+                  "required": [
+                    "champion"
+                  ]
+                },
+                {
+                  "required": [
+                    "level_up"
+                  ]
+                }
+              ]
+            }
+          }
         }
-       ]
-      }
-     }
+      ]
     },
-    {
-     "if": {
-      "properties": {
-       "type": {
-        "const": "spell"
-       }
-      }
-     },
-     "then": {
-      "required": [
-       "speed",
-       "effects"
-      ],
-      "not": {
-       "anyOf": [
+    "value": {
+      "oneOf": [
         {
-         "required": [
-          "power"
-         ]
+          "type": "integer"
         },
         {
-         "required": [
-          "health"
-         ]
-        },
-        {
-         "required": [
-          "countdown"
-         ]
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 2,
+          "properties": {
+            "counter": {
+              "type": "string"
+            },
+            "scope": {
+              "enum": [
+                "game",
+                "adventure"
+              ]
+            },
+            "count": {
+              "enum": [
+                "allies",
+                "enemies",
+                "hand",
+                "deck",
+                "enemy_deck",
+                "landmarks",
+                "equipped_allies",
+                "dead_allies",
+                "spell_mana",
+                "mana",
+                "gems"
+              ]
+            },
+            "stat": {
+              "enum": [
+                "power",
+                "health"
+              ]
+            },
+            "of": {
+              "enum": [
+                "chosen",
+                "self",
+                "event_unit",
+                "strongest_ally",
+                "weakest_ally",
+                "strongest_enemy",
+                "weakest_enemy"
+              ]
+            },
+            "round": {
+              "const": true
+            },
+            "nexus": {
+              "enum": [
+                "own",
+                "enemy"
+              ]
+            },
+            "random": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "add": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              }
+            },
+            "mul": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              }
+            },
+            "min": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              }
+            },
+            "max": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              }
+            },
+            "sub": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "div": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "additionalProperties": false
         }
-       ]
-      }
-     }
-    },
-    {
-     "if": {
-      "properties": {
-       "type": {
-        "const": "equipment"
-       }
-      }
-     },
-     "then": {
-      "required": [
-       "power",
-       "health"
-      ],
-      "not": {
-       "anyOf": [
-        {
-         "required": [
-          "speed"
-         ]
-        },
-        {
-         "required": [
-          "effects"
-         ]
-        },
-        {
-         "required": [
-          "target"
-         ]
-        },
-        {
-         "required": [
-          "countdown"
-         ]
-        },
-        {
-         "required": [
-          "champion"
-         ]
-        },
-        {
-         "required": [
-          "level_up"
-         ]
-        }
-       ]
-      }
-     }
-    },
-    {
-     "if": {
-      "properties": {
-       "type": {
-        "const": "landmark"
-       }
-      }
-     },
-     "then": {
-      "not": {
-       "anyOf": [
-        {
-         "required": [
-          "speed"
-         ]
-        },
-        {
-         "required": [
-          "effects"
-         ]
-        },
-        {
-         "required": [
-          "target"
-         ]
-        },
-        {
-         "required": [
-          "power"
-         ]
-        },
-        {
-         "required": [
-          "health"
-         ]
-        },
-        {
-         "required": [
-          "keywords"
-         ]
-        },
-        {
-         "required": [
-          "champion"
-         ]
-        },
-        {
-         "required": [
-          "level_up"
-         ]
-        }
-       ]
-      }
-     }
+      ]
     }
-   ]
   }
- }
 }

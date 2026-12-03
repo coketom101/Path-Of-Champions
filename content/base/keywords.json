@@ -90,6 +90,31 @@
       "id": "cant_block",
       "name": "Can't Block",
       "text": "Cannot block."
+    },
+    {
+      "id": "deep",
+      "name": "Deep",
+      "text": "Has +3|+3 while your deck has 15 or fewer cards."
+    },
+    {
+      "id": "attune",
+      "name": "Attune",
+      "text": "When summoned, gain 1 spell mana."
+    },
+    {
+      "id": "hallowed",
+      "name": "Hallowed",
+      "text": "When this dies, your other allies get +1|+0 this round."
+    },
+    {
+      "id": "impact",
+      "name": "Impact",
+      "text": "When this strikes while attacking, deal 1 to the enemy Nexus."
+    },
+    {
+      "id": "fated",
+      "name": "Fated",
+      "text": "The first time each round you target this with a spell, it gets +1|+1."
     }
   ]
 }

@@ -158,14 +158,37 @@
         "base:kael": 2,
         "base:recruit": 3,
         "base:duelist": 3,
-        "base:skirmisher": 3,
-        "base:ranger": 2,
-        "base:horror": 2,
+        "base:shieldbearer": 3,
+        "base:leech": 2,
+        "base:troll": 2,
         "base:brute": 2,
         "base:ward": 2,
         "base:warcry": 2,
-        "base:spark": 2,
-        "base:chill": 2
+        "base:bolt": 2,
+        "base:spark": 2
+      }
+    },
+    {
+      "id": "base:deck_showcase",
+      "name": "Mechanics Showcase",
+      "champion": "base:sable",
+      "cards": {
+        "base:sable": 3,
+        "base:glacier_cairn": 2,
+        "base:memory_thief": 2,
+        "base:blood_tithe": 2,
+        "base:sanguine_rite": 2,
+        "base:shardwright": 2,
+        "base:riposte": 3,
+        "base:forgemaster": 1,
+        "base:iron_edge": 2,
+        "base:hush": 2,
+        "base:homeward": 1,
+        "base:grave_call": 1,
+        "base:abyss_lurker": 2,
+        "base:temple_guard": 2,
+        "base:ram_charger": 2,
+        "base:star_novice": 1
       }
     }
   ]

@@ -60,7 +60,21 @@
           "base:satchel",
           "base:smith",
           "base:shrine",
-          "base:war_drum"
+          "base:war_drum",
+          "base:glacier_cairn",
+          "base:memory_thief",
+          "base:blood_tithe",
+          "base:sanguine_rite",
+          "base:shardwright",
+          "base:riposte",
+          "base:forgemaster",
+          "base:hush",
+          "base:homeward",
+          "base:grave_call",
+          "base:abyss_lurker",
+          "base:temple_guard",
+          "base:ram_charger",
+          "base:star_novice"
         ],
         "powers": [
           "base:power_vanguard",

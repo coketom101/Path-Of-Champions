@@ -7,7 +7,8 @@ SCHEMA = json.loads((ROOT / "content/schemas/cards.schema.json").read_text(encod
 DECK_SIZE = 30
 LANDMARK_OPS = {"advance_countdown", "destroy_landmark"}
 LANDMARK_GROUPS = {"all_ally_landmarks", "all_enemy_landmarks"}
-UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy", "event_unit", "own_nexus", "enemy_nexus"}
+UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy", "event_unit", "own_nexus", "enemy_nexus",
+               "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy"}
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
 NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event"}
@@ -31,7 +32,10 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         cards[c["id"]] = c
     def refs(effects, where, card_target):
         for e in effects:
-            if "card" in e and (e["card"] not in cards or cards[e["card"]]["type"] != "unit" and e["op"] == "summon"):
+            refs(e.get("effects", []), where, card_target)
+            for option in e.get("options", []):
+                refs(option, where, card_target)
+            if "card" in e and (e["card"] not in cards or cards[e["card"]]["type"] != "unit" and e["op"] in ("summon", "transform")):
                 errors.append(f"{where}: bad card reference {e['card']}")
             target = e.get("target")
             on_landmark = e["op"] in LANDMARK_OPS

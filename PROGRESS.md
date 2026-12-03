@@ -32,3 +32,10 @@ Next: champion progression (levels, XP), relics, then expressions/scaling in the
 - Profile save v3 (champions, relics, loadouts). Run results are applied once, even if the game is closed on the results screen.
 - UI restyle: starfield background, gold accent (#e2b85a, from the user's design reference astralab.win), new main menu, adventure select, Champions & relics screen with XP bar, relic slot pickers, inventory, level reward list, starting deck.
 - Tests: 50 GDScript tests (401 checks), 20 Python tests.
+
+## Version 0.5 (2026-12-03)
+- Effect engine: value expressions (counters, counts, stats, arithmetic, random), 12 new conditions incl. not/any/compare, 7 new targets, 15 new ops (silence, recall, obliterate, transform, revive, mill, repeat, choose_random, add_counter, win_game, ...), side-wide triggers (ally_summoned, ally_dies, ally_kills, spell_cast, ...), per_adventure limits and adventure-wide counters carried between battles.
+- Keywords added: Deep, Attune, Hallowed, Impact, Fated.
+- 17 original showcase cards demonstrating the archetypes from the brief (countdown giants + deck destruction, self-damage drain, scaling time shards, four-kill duel victory, forging) and a "Mechanics Showcase" single battle. New cards join the adventure reward pool.
+- AI understands value expressions and the new ops.
+- Tests: 61 GDScript tests (499 checks), 20 Python tests.

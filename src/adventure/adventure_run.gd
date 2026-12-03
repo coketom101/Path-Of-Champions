@@ -37,7 +37,7 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = []):
 	state = {"save_version": VERSION, "adventure": adventure_id, "deck_id": deck_id, "champion_id": champion_id,
 		"champion": db.decks[deck_id].get("champion", ""), "seed": seed_value,
 		"deck": deck, "nexus": nexus, "max_nexus": nexus, "relics": relics.duplicate(), "relics_found": [], "xp": 0,
-		"heal_bonus": int(bonuses.get("heal_bonus", 0)),
+		"heal_bonus": int(bonuses.get("heal_bonus", 0)), "persist": {"counters": {}, "uses": {}},
 		"gold": int(begin.get("gold", 0)) + int(bonuses.get("start_gold", 0)), "powers": powers,
 		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
 		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
@@ -160,7 +160,8 @@ func encounter_config():
 		enemy["deck"] = foe["deck"]
 	return {"name": n.get("name", "Battle"), "description": n.get("description", ""),
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
-			"max_nexus": state["max_nexus"], "powers": state["powers"] + state.get("relics", [])},
+			"max_nexus": state["max_nexus"], "powers": state["powers"] + state.get("relics", []),
+			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 
 func record_combat(history):
@@ -168,9 +169,14 @@ func record_combat(history):
 		state["combat"]["history"] = history.duplicate(true)
 
 # winner: 0 = player, 1 = enemy, 2 = draw (counts as a loss).
-func finish_combat(winner, nexus_left):
+# `persist` is the player's adventure-wide counters and uses after the battle (Combat.players[0]["persist"]).
+func finish_combat(winner, nexus_left, persist = null):
 	if state["status"] != "combat":
 		return false
+	if persist != null:
+		state["persist"] = persist.duplicate(true)
+	if not state.has("persist"):
+		state["persist"] = {"counters": {}, "uses": {}}
 	if winner != 0:
 		state["status"] = "lost"
 		state["combat"] = {}
@@ -179,6 +185,8 @@ func finish_combat(winner, nexus_left):
 	state["stats"]["damage_taken"] += max(0, state["nexus"] - nexus_left)
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
+	var counters = state["persist"]["counters"]
+	counters["encounters_won"] = int(counters.get("encounters_won", 0)) + 1
 	state["xp"] += int(adventure().get("xp", {}).get("per_win", 0))
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))

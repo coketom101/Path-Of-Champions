@@ -1,5 +1,6 @@
 extends RefCounted
 # Heuristic opponent. Reads only public state and its own hand.
+const Effects = preload("res://src/engine/effects.gd")
 var personality = "midrange"
 
 func _init(style = "midrange"):
@@ -86,20 +87,56 @@ func _score_landmark_effect(c, p, e, target):
 			total += 2.5 if mine else -2.5
 	return total if total != 0.0 else -1.0
 
-func _score_effect(c, p, e, target):
+# Amounts may be expressions; they are evaluated read-only (random values are ignored).
+func _amount(c, p, e, target, key = "amount"):
+	var v = e.get(key, 0)
+	if typeof(v) == TYPE_DICTIONARY and JSON.stringify(v).contains("random"):
+		return 1
+	return Effects.value(c, v, {"player": p, "source": -1, "target": target})
+
+func _score_effect(c, p, e, target, depth = 0):
 	var u = c.find_unit(target)
 	var mine = u != null and c.board_ids(p).has(target)
+	if depth > 3:
+		return 0.0
 	match e["op"]:
+		"repeat", "sequence":
+			var inner = 0.0
+			for sub in e["effects"]:
+				inner += _score_effect(c, p, sub, target, depth + 1)
+			return inner * (1 if e["op"] == "sequence" else min(5, _amount(c, p, e, target, "times")))
+		"choose_random":
+			var avg = 0.0
+			for option in e["options"]:
+				for sub in option:
+					avg += _score_effect(c, p, sub, target, depth + 1)
+			return avg / max(1, e["options"].size())
+		"win_game":
+			return 100.0
+		"silence", "recall":
+			if u == null:
+				return -1.0
+			if mine:
+				return -2.0
+			return _value(c, u) * (0.6 if e["op"] == "recall" else 0.3 * c.card(u["card"]).get("abilities", []).size() + 0.5)
+		"obliterate":
+			return -5.0 if (u == null or mine) else _value(c, u)
+		"revive":
+			return 3.0 * min(c.players[p]["dead"].size(), max(1, _amount(c, p, e, target, "count")))
+		"mill":
+			return 0.5 * _amount(c, p, e, target)
+		"gain_spell_mana", "add_counter", "gain_gem", "refill_mana":
+			return 0.5
 		"advance_countdown", "destroy_landmark":
 			return _score_landmark_effect(c, p, e, target)
 		"damage", "drain":
 			if u == null:
-				return e.get("amount", 0) * 0.5
+				return _amount(c, p, e, target) * 0.5
 			if mine:
 				return -5.0
 			if c.has_kw(u, "barrier") or c.has_kw(u, "spellshield"):
 				return -1.0
-			var dealt = e["amount"] - (1 if c.has_kw(u, "tough") else 0)
+			var dealt = _amount(c, p, e, target) - (1 if c.has_kw(u, "tough") else 0)
 			return _value(c, u) if dealt >= c.health_of(u) else 0.0
 		"kill":
 			return -5.0 if (u == null or mine) else _value(c, u)
@@ -118,7 +155,7 @@ func _score_effect(c, p, e, target):
 					return 5.0
 			return -1.0
 		"draw":
-			return 2.5 * e["amount"] if c.players[p]["hand"].size() < 8 else -1.0
+			return 2.5 * _amount(c, p, e, target) if c.players[p]["hand"].size() < 8 else -1.0
 		"buff":
 			return 1.5 * c.players[p]["board"].size() - 1.0
 		"rally":

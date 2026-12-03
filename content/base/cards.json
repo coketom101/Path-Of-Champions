@@ -744,6 +744,357 @@
         }
       ],
       "text": "Destroy an enemy landmark."
+    },
+    {
+      "id": "base:frost_colossus",
+      "name": "Rimebound Colossus",
+      "type": "unit",
+      "cost": 8,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "tough"
+      ],
+      "token": true,
+      "text": "Created by Glacier Cairn."
+    },
+    {
+      "id": "base:glacier_cairn",
+      "name": "Glacier Cairn",
+      "type": "landmark",
+      "cost": 3,
+      "countdown": 3,
+      "text": "Countdown 3: Summon a Rimebound Colossus.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:frost_colossus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:memory_thief",
+      "name": "Memory Thief",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "The enemy discards the top 4 cards of their deck. Draw 1.",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": 4,
+          "side": "enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "base:blood_tithe",
+      "name": "Blood Tithe Priest",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "text": "When an ally survives damage, drain 1 from the enemy Nexus and count it for this adventure.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "drain",
+              "amount": 1,
+              "target": "enemy_nexus"
+            },
+            {
+              "op": "add_counter",
+              "counter": "blood_tithes",
+              "amount": 1,
+              "scope": "adventure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:sanguine_rite",
+      "name": "Sanguine Rite",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 1 to all allies. Draw 1 for each ally that survives.",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 1,
+          "target": "all_allies"
+        },
+        {
+          "op": "draw",
+          "amount": {
+            "count": "allies"
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:ticking_shard",
+      "name": "Ticking Shard",
+      "type": "landmark",
+      "cost": 1,
+      "countdown": 1,
+      "token": true,
+      "text": "Countdown 1: Deal 2 to the enemy Nexus, plus 1 for every shard that went off before.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "add": [
+                  2,
+                  {
+                    "counter": "shards_detonated"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "shards_detonated",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:shardwright",
+      "name": "Shardwright",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "text": "Round Start: Plant a Ticking Shard.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ticking_shard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:sable",
+      "name": "Sable, Fourfold Vow",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "challenger"
+      ],
+      "text": "When I kill an enemy, count it. At 4 kills, you win the game.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vow_kills",
+              "amount": 1
+            },
+            {
+              "op": "win_game",
+              "reason": "Fourfold Vow",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "vow_kills",
+                  "value": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:riposte",
+      "name": "Riposte Cut",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "text": "Deal damage equal to half the enemy's Health (rounded down, at least 1).",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "max": [
+              1,
+              {
+                "div": [
+                  {
+                    "stat": "health",
+                    "of": "chosen"
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:forgemaster",
+      "name": "Ram-Horn Forgemaster",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "text": "Play: Forge: grant your equipped allies +1|+1. Round End: do it again.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "all_equipped_allies"
+            },
+            {
+              "op": "add_counter",
+              "counter": "forges",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "all_equipped_allies"
+            },
+            {
+              "op": "add_counter",
+              "counter": "forges",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:hush",
+      "name": "Hush",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "text": "Silence an enemy.",
+      "effects": [
+        {
+          "op": "silence",
+          "target": "chosen"
+        }
+      ]
+    },
+    {
+      "id": "base:homeward",
+      "name": "Homeward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "any_unit",
+      "text": "Recall a unit to its owner's hand.",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "chosen"
+        }
+      ]
+    },
+    {
+      "id": "base:grave_call",
+      "name": "Grave Call",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Revive your 2 most recently dead allies.",
+      "effects": [
+        {
+          "op": "revive",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "base:abyss_lurker",
+      "name": "Abyss Lurker",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "deep"
+      ]
+    },
+    {
+      "id": "base:temple_guard",
+      "name": "Temple Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hallowed"
+      ]
+    },
+    {
+      "id": "base:ram_charger",
+      "name": "Ram Charger",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "impact"
+      ]
+    },
+    {
+      "id": "base:star_novice",
+      "name": "Star Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "attune",
+        "fated"
+      ]
     }
   ]
 }

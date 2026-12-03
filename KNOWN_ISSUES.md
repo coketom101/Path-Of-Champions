@@ -17,3 +17,5 @@
 - Map layout uses fixed x/y grid positions; very wide maps scroll.
 - Champion progression numbers are placeholders, not official Path of Champions values.
 - No card art yet; the combat board has not been restyled to match the new menus.
+- Not yet in the effect engine: cost modifiers, Predict/Invoke/Manifest, spell copying, choosing several targets.
+- The AI scores effect data heuristically; it does not plan around alternative victory conditions.

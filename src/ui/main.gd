@@ -155,7 +155,7 @@ func start_run_battle():
 	_advance()
 
 func _on_battle_done():
-	run.finish_combat(game.winner, game.players[ME]["nexus"])
+	run.finish_combat(game.winner, game.players[ME]["nexus"], game.players[ME]["persist"])
 	save_run()
 	show_run()
 

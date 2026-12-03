@@ -38,6 +38,23 @@
         "powers": [],
         "personality": "midrange"
       }
+    },
+    {
+      "id": "base:enc_showcase",
+      "name": "Mechanics Showcase",
+      "seed": 777,
+      "description": "Try the 0.5 mechanics: Sable's four-kill victory, Ticking Shards, Glacier Cairns, Silence, Recall, Revive and new keywords.",
+      "player": {
+        "deck": "base:deck_showcase",
+        "nexus": 20,
+        "powers": []
+      },
+      "enemy": {
+        "deck": "base:deck_hollow",
+        "nexus": 20,
+        "powers": [],
+        "personality": "midrange"
+      }
     }
   ]
 }
