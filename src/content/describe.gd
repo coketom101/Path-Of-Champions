@@ -1,0 +1,134 @@
+extends RefCounted
+# Turns ability and effect data into readable text for previews and generated card text.
+const Vocab = preload("res://src/content/vocabulary.gd")
+
+static func value(db, v) -> String:
+	if typeof(v) in [TYPE_INT, TYPE_FLOAT]:
+		return str(int(v))
+	if typeof(v) != TYPE_DICTIONARY:
+		return "?"
+	if v.has("counter"):
+		return "[%s%s]" % [v["counter"], " this adventure" if v.get("scope", "") == "adventure" else ""]
+	if v.has("count"):
+		return "[number of %s]" % str(v["count"]).replace("_", " ")
+	if v.has("stat"):
+		return "[%s of %s]" % [v["stat"], Vocab.TARGETS.get(v.get("of", "event_unit"), "?")]
+	if v.has("round"):
+		return "[round number]"
+	if v.has("nexus"):
+		return "[%s Nexus health]" % ("your" if v["nexus"] == "own" else "enemy")
+	var symbols = {"add": " + ", "mul": " x ", "sub": " - ", "div": " / "}
+	for op in symbols:
+		if v.has(op):
+			var parts = []
+			for x in v[op]:
+				parts.append(value(db, x))
+			return "(" + symbols[op].join(PackedStringArray(parts)) + ")"
+	for op in ["min", "max", "random"]:
+		if v.has(op):
+			var parts = []
+			for x in v[op]:
+				parts.append(value(db, x))
+			return "%s(%s)" % [{"min": "lowest of", "max": "highest of", "random": "random from"}[op], ", ".join(PackedStringArray(parts))]
+	return "?"
+
+static func _card_name(db, id):
+	return db.cards[id]["name"] if db.cards.has(id) else str(id)
+
+static func effect(db, e) -> String:
+	if not Vocab.OPS.has(e.get("op", "")):
+		return "(unknown effect)"
+	var text = Vocab.OPS[e["op"]]["text"]
+	var params = Vocab.OPS[e["op"]]["params"]
+	for name in params:
+		var kind = params[name]
+		var shown = ""
+		var v = e.get(name, null)
+		match kind:
+			"value":
+				shown = value(db, v if v != null else (1 if name in ["count", "times"] else 0))
+				if name == "count" and v == null:
+					shown = "a"
+			"target":
+				shown = Vocab.TARGETS.get(v, "?")
+			"keyword":
+				shown = db.keywords[v]["name"] if db.keywords.has(v) else str(v)
+			"card", "unit_card":
+				shown = _card_name(db, v)
+			"duration":
+				shown = "this round" if v == "round" or (v == null and e["op"] == "buff") else ""
+			"side":
+				shown = "your" if v == "own" else "the enemy's"
+			"effects":
+				shown = effects(db, v if v != null else [])
+			"options":
+				var opts = []
+				for o in (v if v != null else []):
+					opts.append(effects(db, o))
+				shown = " OR ".join(PackedStringArray(opts))
+			_:
+				shown = str(v) if v != null else ""
+		text = text.replace("{%s}" % name, shown)
+	text = text.strip_edges().replace("  ", " ")
+	var conds = e.get("conditions", [])
+	if not conds.is_empty():
+		text = "If %s: %s" % [conditions(db, conds), text]
+	return text
+
+static func effects(db, list) -> String:
+	var out = []
+	for e in list:
+		out.append(effect(db, e))
+	return ". ".join(PackedStringArray(out))
+
+static func condition(db, c) -> String:
+	if not Vocab.CONDITIONS.has(c.get("type", "")):
+		return "(unknown condition)"
+	var text = Vocab.CONDITIONS[c["type"]]["text"]
+	for name in Vocab.CONDITIONS[c["type"]]["params"]:
+		var kind = Vocab.CONDITIONS[c["type"]]["params"][name]
+		var v = c.get(name, null)
+		var shown = str(v) if v != null else ""
+		match kind:
+			"value":
+				shown = value(db, v)
+			"keyword":
+				shown = db.keywords[v]["name"] if db.keywords.has(v) else str(v)
+			"card":
+				shown = _card_name(db, v) if v != null else "any"
+			"condition":
+				shown = condition(db, v if v != null else {})
+			"conditions":
+				var parts = []
+				for sub in (v if v != null else []):
+					parts.append(condition(db, sub))
+				shown = " or ".join(PackedStringArray(parts))
+		text = text.replace("{%s}" % name, shown)
+	return text
+
+static func conditions(db, list) -> String:
+	var out = []
+	for c in list:
+		out.append(condition(db, c))
+	return " and ".join(PackedStringArray(out))
+
+static func ability(db, a) -> String:
+	var text = Vocab.TRIGGERS.get(a.get("trigger", ""), "?")
+	if not a.get("conditions", []).is_empty():
+		text += ", if " + conditions(db, a["conditions"])
+	text += ": " + effects(db, a.get("effects", [])) + "."
+	var limits = []
+	for key in a.get("restriction", {}):
+		limits.append("%d %s" % [int(a["restriction"][key]), Vocab.RESTRICTIONS.get(key, key)])
+	if not limits.is_empty():
+		text += " (" + ", ".join(PackedStringArray(limits)) + ")"
+	return text
+
+# Rules text for a whole card or power: abilities and spell effects.
+static func entry_text(db, entry) -> String:
+	var lines = []
+	if entry.has("effects"):
+		lines.append(effects(db, entry["effects"]) + ".")
+	for a in entry.get("abilities", []):
+		lines.append(ability(db, a))
+	return "\n".join(PackedStringArray(lines))

@@ -69,7 +69,8 @@ func test_all_scripts_compile():
 			"res://src/engine/combat.gd", "res://src/ai/ai_player.gd", "res://src/save/save_system.gd",
 			"res://src/ui/main.gd", "res://src/ui/card_view.gd", "res://src/adventure/adventure_run.gd",
 			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd",
-			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd"]:
+			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd",
+			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -1088,4 +1089,64 @@ func test_run_rewards_currencies():
 	var pr2 = Progression.new(db, fast)
 	pr2.apply_run(run.state)
 	check(pr2.currency("fragments:base:champ_orla") == expected * 5, "accelerated economy multiplies")
+	completed = true
+
+# ---------- content tools ----------
+const Validator = preload("res://src/content/validator.gd")
+const Vocab = preload("res://src/content/vocabulary.gd")
+const Describe = preload("res://src/content/describe.gd")
+
+func test_vocabulary_matches_schema():
+	var schema = JSON.parse_string(FileAccess.get_file_as_string("res://content/schemas/cards.schema.json"))["$defs"]
+	var ops = schema["effect"]["properties"]["op"]["enum"]
+	check(ops.size() == Vocab.OPS.size(), "same number of ops")
+	for op in ops:
+		check(Vocab.OPS.has(op), "vocabulary has op " + op)
+	for t in schema["effect"]["properties"]["target"]["enum"]:
+		check(Vocab.TARGETS.has(t), "vocabulary has target " + t)
+	for t in schema["ability"]["properties"]["trigger"]["enum"]:
+		check(Vocab.TRIGGERS.has(t), "vocabulary has trigger " + t)
+	for t in schema["condition"]["properties"]["type"]["enum"]:
+		check(Vocab.CONDITIONS.has(t), "vocabulary has condition " + t)
+	check(Vocab.TRIGGERS.size() == schema["ability"]["properties"]["trigger"]["enum"].size(), "same triggers")
+	completed = true
+
+func test_in_game_validator_accepts_base_content():
+	var v = Validator.new(db)
+	var bad = []
+	for kind in ["cards", "powers", "relics", "decks", "encounters", "champions"]:
+		var table = db.get(kind)
+		for id in table:
+			bad.append_array(v.validate(kind, table[id]))
+	check(bad.is_empty(), "base content passes: " + str(bad.slice(0, 5)))
+	completed = true
+
+func test_in_game_validator_rejects_bad_content():
+	var v = Validator.new(db)
+	var card = {"id": "custom:x", "name": "X", "type": "spell", "cost": 2, "speed": "fast",
+		"effects": [{"op": "run_script", "code": "OS.execute()"}]}
+	check(not v.validate("cards", card).is_empty(), "unknown op rejected")
+	card["effects"] = [{"op": "damage", "target": "chosen", "amount": 2}]
+	check(v.validate("cards", card).any(func(e): return e.contains("chosen")), "chosen needs a target")
+	card["target"] = "enemy_unit"
+	check(v.validate("cards", card).is_empty(), "fixed card passes")
+	card["effects"][0]["amount"] = {"count": "everything"}
+	check(not v.validate("cards", card).is_empty(), "bad expression rejected")
+	card["effects"][0]["amount"] = {"add": [1, {"counter": "x"}]}
+	check(v.validate("cards", card).is_empty(), "expression accepted")
+	check(not v.validate("cards", {"id": "Bad Id", "name": "", "type": "unit", "cost": -1}).is_empty(), "bad id and fields")
+	var deck = {"id": "custom:d", "name": "D", "cards": {"custom:new": 20}}
+	check(not v.validate("decks", deck).is_empty(), "unknown card in deck")
+	check(v.validate("decks", deck, {"cards": {"custom:new": {"type": "unit"}}}).is_empty() == false, "copies limit still applies")
+	deck["cards"] = {"custom:new": 4, "base:recruit": 6}
+	check(v.validate("decks", deck, {"cards": {"custom:new": {"type": "unit"}}}).is_empty(), "pack-local card accepted")
+	completed = true
+
+func test_describe_generates_text():
+	var t = Describe.entry_text(db, db.cards["base:riposte"])
+	check(t.contains("Deal") and t.contains("health of the chosen target"), "riposte described: " + t)
+	var a = Describe.ability(db, db.powers["base:power_red_harvest"]["abilities"][0])
+	check(a.begins_with("When an ally survives damage") and a.contains("1 times per round"), "power described: " + a)
+	for id in db.cards:
+		check(not Describe.entry_text(db, db.cards[id]).contains("?"), "no unknown parts in " + id)
 	completed = true

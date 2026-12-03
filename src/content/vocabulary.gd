@@ -1,0 +1,136 @@
+extends RefCounted
+# Single in-game source for the effect-engine vocabulary. The studio's rule builder, the in-game
+# validator and the text generator read these tables; a test checks them against the JSON schema.
+# Param kinds: value, int, card, unit_card, keyword, duration, target, counter, scope, side, effects,
+# options, card_type, string, condition, conditions, compare, percent.
+
+const TRIGGERS = {
+	"game_start": "At Game Start", "round_start": "Round Start", "round_end": "Round End",
+	"on_play": "When played", "on_summon": "When summoned", "on_attack": "When I attack", "on_strike": "When I strike",
+	"on_nexus_strike": "When I strike the enemy Nexus", "on_kill": "When I kill a unit", "on_death": "When I die (Last Breath)",
+	"on_survive_damage": "When I survive damage", "on_equip": "When equipped", "on_countdown": "When my countdown ends",
+	"ally_survives_damage": "When an ally survives damage", "ally_equipped": "When you equip an ally",
+	"ally_countdown_completes": "When an allied countdown ends", "ally_summoned": "When you summon an ally",
+	"ally_dies": "When an ally dies", "ally_kills": "When an ally kills a unit", "ally_strikes_nexus": "When an ally strikes the enemy Nexus",
+	"ally_attacks": "When an ally attacks", "spell_cast": "When you cast a spell", "champion_levels_up": "When your champion levels up",
+}
+
+const TARGETS = {
+	"chosen": "the chosen target", "self": "me", "event_unit": "that unit", "all_allies": "all allies", "other_allies": "other allies",
+	"all_enemies": "all enemies", "all_units": "all units", "all_equipped_allies": "equipped allies", "random_ally": "a random ally",
+	"random_enemy": "a random enemy", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
+	"strongest_enemy": "the strongest enemy", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
+	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
+}
+
+const CARD_TARGETS = ["any_unit", "ally_unit", "enemy_unit", "any_landmark", "ally_landmark", "enemy_landmark", "ally_countdown"]
+const CARD_TYPES = ["unit", "spell", "equipment", "landmark"]
+const SPEEDS = ["burst", "focus", "fast", "slow"]
+const RARITIES = ["common", "rare", "epic", "legendary"]
+const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed"]
+const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange"]
+const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems"]
+const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
+
+# op -> {params: {name: kind}, required: [names], text: template}
+const OPS = {
+	"damage": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
+	"heal": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
+	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
+	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
+	"set_stats": {"params": {"target": "target", "power": "value", "health": "value"}, "required": ["target"], "text": "Set {target} to {power}|{health}"},
+	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
+	"remove_keyword": {"params": {"target": "target", "keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
+	"frostbite": {"params": {"target": "target"}, "required": ["target"], "text": "Frostbite {target}"},
+	"stun": {"params": {"target": "target"}, "required": ["target"], "text": "Stun {target}"},
+	"kill": {"params": {"target": "target"}, "required": ["target"], "text": "Kill {target}"},
+	"silence": {"params": {"target": "target"}, "required": ["target"], "text": "Silence {target}"},
+	"recall": {"params": {"target": "target"}, "required": ["target"], "text": "Recall {target}"},
+	"obliterate": {"params": {"target": "target"}, "required": ["target"], "text": "Obliterate {target}"},
+	"transform": {"params": {"target": "target", "card": "unit_card"}, "required": ["target", "card"], "text": "Transform {target} into {card}"},
+	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
+	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
+	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
+	"draw": {"params": {"amount": "value"}, "required": ["amount"], "text": "Draw {amount}"},
+	"summon": {"params": {"card": "unit_card", "count": "value"}, "required": ["card"], "text": "Summon {count} {card}"},
+	"create": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Create {count} {card} in hand"},
+	"shuffle_into_deck": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into your deck"},
+	"revive": {"params": {"count": "value"}, "required": [], "text": "Revive your {count} most recently dead allies"},
+	"mill": {"params": {"amount": "value", "side": "side"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
+	"rally": {"params": {}, "required": [], "text": "Rally"},
+	"refill_mana": {"params": {"amount": "value"}, "required": ["amount"], "text": "Refill {amount} mana"},
+	"gain_gem": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} mana gem(s)"},
+	"gain_spell_mana": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} spell mana"},
+	"add_counter": {"params": {"counter": "counter", "amount": "value", "scope": "scope"}, "required": ["counter", "amount"], "text": "Add {amount} to counter {counter}"},
+	"repeat": {"params": {"times": "value", "effects": "effects"}, "required": ["effects"], "text": "{times} times: {effects}"},
+	"sequence": {"params": {"effects": "effects"}, "required": ["effects"], "text": "{effects}"},
+	"choose_random": {"params": {"options": "options"}, "required": ["options"], "text": "One at random: {options}"},
+	"win_game": {"params": {"reason": "string"}, "required": [], "text": "You win the game"},
+}
+
+const CONDITIONS = {
+	"damage_is_noncombat": {"params": {}, "required": [], "text": "the damage was not from combat"},
+	"event_unit_is_champion": {"params": {}, "required": [], "text": "that unit is a champion"},
+	"event_unit_has_keyword": {"params": {"keyword": "keyword"}, "required": ["keyword"], "text": "that unit has {keyword}"},
+	"event_is_other": {"params": {}, "required": [], "text": "it is another unit"},
+	"event_card_is": {"params": {"card": "card"}, "required": ["card"], "text": "the card is {card}"},
+	"event_card_type": {"params": {"card_type": "card_type"}, "required": ["card_type"], "text": "the card is a {card_type}"},
+	"event_unit_survives": {"params": {}, "required": [], "text": "that unit survives"},
+	"source_is_champion": {"params": {}, "required": [], "text": "I am a champion"},
+	"champion_on_board": {"params": {"card": "card"}, "required": [], "text": "you have a champion on board"},
+	"compare": {"params": {"left": "value", "op": "compare", "right": "value"}, "required": ["left", "right"], "text": "{left} {op} {right}"},
+	"counter_at_least": {"params": {"counter": "counter", "value": "value", "scope": "scope"}, "required": ["counter", "value"], "text": "counter {counter} is at least {value}"},
+	"round_at_least": {"params": {"value": "int"}, "required": ["value"], "text": "it is round {value} or later"},
+	"chance": {"params": {"percent": "percent"}, "required": ["percent"], "text": "{percent}% chance"},
+	"not": {"params": {"condition": "condition"}, "required": ["condition"], "text": "NOT ({condition})"},
+	"any": {"params": {"conditions": "conditions"}, "required": ["conditions"], "text": "any of ({conditions})"},
+}
+
+const RESTRICTIONS = {"per_round": "times per round", "per_game": "times per battle", "per_adventure": "times per adventure"}
+
+# Default values the editor fills in when a new op or condition is picked.
+static func default_effect(op):
+	var e = {"op": op}
+	for name in OPS[op]["required"]:
+		e[name] = default_param(OPS[op]["params"][name])
+	return e
+
+static func default_condition(t):
+	var c = {"type": t}
+	for name in CONDITIONS[t]["required"]:
+		c[name] = default_param(CONDITIONS[t]["params"][name])
+	return c
+
+static func default_param(kind) -> Variant:
+	match kind:
+		"value", "int":
+			return 1
+		"percent":
+			return 50
+		"target":
+			return "random_enemy"
+		"keyword":
+			return "tough"
+		"card", "unit_card":
+			return "base:recruit"
+		"duration":
+			return "permanent"
+		"counter":
+			return "my_counter"
+		"scope":
+			return "game"
+		"side":
+			return "enemy"
+		"effects":
+			return [{"op": "draw", "amount": 1}]
+		"options":
+			return [[{"op": "draw", "amount": 1}], [{"op": "rally"}]]
+		"card_type":
+			return "unit"
+		"compare":
+			return ">="
+		"condition":
+			return {"type": "event_unit_is_champion"}
+		"conditions":
+			return [{"type": "event_unit_is_champion"}]
+	return ""
