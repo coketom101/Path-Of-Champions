@@ -390,6 +390,360 @@
         }
       ],
       "text": "Draw 2."
+    },
+    {
+      "id": "base:iron_edge",
+      "name": "Iron Edge",
+      "type": "equipment",
+      "cost": 1,
+      "power": 2,
+      "health": 0,
+      "keywords": [],
+      "abilities": [],
+      "text": ""
+    },
+    {
+      "id": "base:oath_plate",
+      "name": "Oathbound Plate",
+      "type": "equipment",
+      "cost": 2,
+      "power": 0,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [],
+      "text": ""
+    },
+    {
+      "id": "base:fang",
+      "name": "Hunter's Fang",
+      "type": "equipment",
+      "cost": 3,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [],
+      "text": ""
+    },
+    {
+      "id": "base:charm",
+      "name": "Bloodglass Charm",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [],
+      "text": ""
+    },
+    {
+      "id": "base:satchel",
+      "name": "Courier's Satchel",
+      "type": "equipment",
+      "cost": 2,
+      "power": 0,
+      "health": 1,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Draw 1."
+    },
+    {
+      "id": "base:smith",
+      "name": "Hollow Smith",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Play: Create an Iron Edge in hand."
+    },
+    {
+      "id": "base:acolyte",
+      "name": "Hourglass Acolyte",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "amount": 1,
+              "target": "all_ally_landmarks"
+            }
+          ]
+        }
+      ],
+      "text": "Play: Advance your landmarks 1."
+    },
+    {
+      "id": "base:orla",
+      "name": "Orla, Forge Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Play: Create an Iron Edge in hand. Level up: you equip allies 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "allies_equipped",
+        "at_least": 3,
+        "into": "base:orla_2"
+      }
+    },
+    {
+      "id": "base:orla_2",
+      "name": "Orla, Anvil Saint",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "all_equipped_allies"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your equipped allies +1|+1.",
+      "champion": true,
+      "token": true
+    },
+    {
+      "id": "base:sennet",
+      "name": "Sennet, Keeper of Hours",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "amount": 1,
+              "target": "all_ally_landmarks"
+            }
+          ]
+        }
+      ],
+      "text": "Play: Advance your landmarks 1. Level up: 2 of your countdowns finish.",
+      "champion": true,
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 2,
+        "into": "base:sennet_2"
+      }
+    },
+    {
+      "id": "base:sennet_2",
+      "name": "Sennet, the Last Hour",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "amount": 1,
+              "target": "all_ally_landmarks"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Advance your landmarks 1.",
+      "champion": true,
+      "token": true
+    },
+    {
+      "id": "base:pyre",
+      "name": "Beacon Pyre",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:brute"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Summon a Quarry Brute.",
+      "countdown": 2
+    },
+    {
+      "id": "base:archive",
+      "name": "Dust Archive",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Draw 2.",
+      "countdown": 2
+    },
+    {
+      "id": "base:war_drum",
+      "name": "War Drum",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "target": "all_allies"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 3: Grant your allies +2|+2.",
+      "countdown": 3
+    },
+    {
+      "id": "base:obelisk",
+      "name": "Cinder Obelisk",
+      "type": "landmark",
+      "cost": 4,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 2,
+              "target": "all_enemies"
+            },
+            {
+              "op": "damage",
+              "amount": 3,
+              "target": "enemy_nexus"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 3: Deal 2 to all enemies and 3 to the enemy Nexus.",
+      "countdown": 3
+    },
+    {
+      "id": "base:shrine",
+      "name": "Mending Shrine",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 2,
+              "target": "own_nexus"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Heal your Nexus 2."
+    },
+    {
+      "id": "base:hasten",
+      "name": "Hasten",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_countdown",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "amount": 2,
+          "target": "chosen"
+        }
+      ],
+      "text": "Advance an allied landmark 2."
+    },
+    {
+      "id": "base:demolish",
+      "name": "Demolish",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_landmark",
+      "effects": [
+        {
+          "op": "destroy_landmark",
+          "target": "chosen"
+        }
+      ],
+      "text": "Destroy an enemy landmark."
     }
   ]
 }

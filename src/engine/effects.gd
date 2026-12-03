@@ -33,6 +33,12 @@ static func targets(c, spec, ctx):
 			return c.board_ids(p)
 		"all_enemies":
 			return c.board_ids(1 - p)
+		"all_equipped_allies":
+			return c.equipped_ids(p)
+		"all_ally_landmarks":
+			return c.landmark_ids(p)
+		"all_enemy_landmarks":
+			return c.landmark_ids(1 - p)
 		"random_enemy":
 			var ids = c.board_ids(1 - p)
 			return [] if ids.is_empty() else [ids[c.rng.next_int(ids.size())]]
@@ -62,7 +68,7 @@ static func run(c, effect, ctx):
 			c.players[p]["mana"] = min(c.players[p]["gems"], c.players[p]["mana"] + amount)
 		"gain_gem":
 			c.players[p]["gems"] = min(10, c.players[p]["gems"] + amount)
-		"damage", "heal", "drain", "buff", "grant_keyword", "frostbite", "stun", "kill":
+		"damage", "heal", "drain", "buff", "grant_keyword", "frostbite", "stun", "kill", "advance_countdown", "destroy_landmark":
 			for t in targets(c, effect["target"], ctx):
 				_on_target(c, effect, t, ctx)
 		_:
@@ -80,6 +86,12 @@ static func _on_target(c, effect, t, ctx):
 				c.heal_nexus(side, amount)
 			"drain":
 				c.heal_nexus(p, c.damage_nexus(side, amount))
+		return
+	if effect["op"] == "advance_countdown":
+		c.advance_countdown(c.find_landmark(t), amount)
+		return
+	if effect["op"] == "destroy_landmark":
+		c.destroy_landmark(c.find_landmark(t))
 		return
 	var u = c.find_unit(t)
 	if u == null:

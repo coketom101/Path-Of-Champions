@@ -1,55 +1,98 @@
 extends Control
-# Functional placeholder UI. It only reads engine state and sends actions.
+# Placeholder-art UI. It reads engine state and sends actions; it never changes state itself.
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
+const CardView = preload("res://src/ui/card_view.gd")
 const ME = 0
 const FOE = 1
+const CARD_WIDTH = 140
+const TEXT_COLOR = Color(0.92, 0.90, 0.95)
+const DIM_COLOR = Color(0.62, 0.58, 0.72)
+const PROMPT_COLOR = Color(1.0, 0.88, 0.55)
 
 var db
 var game
 var ai
 var saves
 var profile
-var root_box
+var save_root = "user://profiles"  # tests point this elsewhere
+var screen_root
+var screen = "menu"
+var encounter_id = ""
+var seed_used = 0
 var selected_hand = -1
+var selected_unit = -1
 var mulligan_pick = []
 var attack_group = {}   # attacker uid -> challenged uid or -1
 var blocks = {}         # attacker uid -> blocker uid
-var selected_unit = -1
 var recorded = false
 var message = ""
+var inspect_text = "Hover over any card to see its details."
+var inspect_label
+var render_count = 0    # increases only when a screen finishes drawing
 
 func _ready():
 	var bg = ColorRect.new()
 	bg.color = Color(0.07, 0.06, 0.09)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var scroll = ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(scroll)
-	root_box = VBoxContainer.new()
-	root_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(root_box)
+	var margin = MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for edge in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		margin.add_theme_constant_override(edge, 14)
+	add_child(margin)
+	screen_root = margin
 	db = CardDB.new()
 	if not db.load_pack("res://content/base"):
-		_label("Content errors: " + str(db.errors))
+		_add_label(screen_root, "Content errors: " + str(db.errors))
 		return
-	saves = SaveSystem.new()
+	saves = SaveSystem.new(save_root)
 	profile = saves.load_profile("default")
 	if profile == null:
 		profile = saves.new_profile("default")
-	_new_game()
+	show_menu()
 
-func _new_game():
-	var enc = db.encounters["base:enc_pit"]
-	var seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
+# ---------- menu ----------
+func show_menu():
+	screen = "menu"
+	_clear_screen()
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 16)
+	screen_root.add_child(box)
+	_add_label(box, "PATH OF CHAMPIONS - Offline Edition", 30, PROMPT_COLOR)
+	_add_label(box, "Profile record: %d wins / %d losses" % [profile["wins"], profile["losses"]])
+	_add_label(box, "Choose a battle:", 20)
+	var ids = db.encounters.keys()
+	ids.sort()
+	ids.reverse()
+	for id in ids:
+		var enc = db.encounters[id]
+		var mine = db.decks[enc["player"]["deck"]]
+		var theirs = db.decks[enc["enemy"]["deck"]]
+		var text = "%s\nYou: %s (%s)      Enemy: %s (%s)\n%s" % [enc["name"], mine["name"],
+			db.cards[mine["champion"]]["name"], theirs["name"], db.cards[theirs["champion"]]["name"],
+			enc.get("description", "")]
+		var b = _add_button(box, text, start_game.bind(id))
+		b.custom_minimum_size = Vector2(0, 100)
+	_add_label(box, "All cards are original placeholders. Adventures, relics and the content studio are not built yet.", 13, DIM_COLOR)
+	render_count += 1
+
+# ---------- game flow ----------
+func start_game(id, seed_value = -1):
+	encounter_id = id
+	if seed_value < 0:
+		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
+	seed_used = seed_value
+	var enc = db.encounters[id]
 	game = Combat.new(db, seed_value)
 	game.setup(enc)
 	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"))
+	screen = "combat"
 	recorded = false
-	message = "Seed %d. Pick cards to replace, then confirm." % seed_value
+	message = ""
+	inspect_text = "Hover over any card to see its details."
 	_reset_selection()
 	_advance()
 
@@ -93,159 +136,425 @@ func _do(action):
 		selected_hand = -1
 	_advance()
 
-# ---------- rendering ----------
-func _label(text):
+# ---------- widgets ----------
+func _clear_screen():
+	for child in screen_root.get_children():
+		child.hide()
+		child.queue_free()
+
+func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	var l = Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	root_box.add_child(l)
+	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_color_override("font_color", color)
+	parent.add_child(l)
+	return l
 
-func _row(title):
-	_label(title)
-	var h = HFlowContainer.new()
-	h.custom_minimum_size.y = 90
-	root_box.add_child(h)
-	return h
-
-func _button(parent, text, callback, tip = ""):
+func _add_button(parent, text, callback):
 	var b = Button.new()
 	b.text = text
-	b.tooltip_text = tip
-	b.custom_minimum_size = Vector2(150, 40)
+	b.custom_minimum_size = Vector2(130, 38)
 	b.pressed.connect(callback)
 	parent.add_child(b)
+	return b
 
-func _card_tip(card_id):
-	var c = db.cards[card_id]
-	return "%s\n%s\n%s" % [c["name"], ", ".join(PackedStringArray(c.get("keywords", []))), c.get("text", "")]
+func _add_strip(parent, height):
+	var scroll = ScrollContainer.new()
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size.y = height + 12
+	parent.add_child(scroll)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.custom_minimum_size.y = height
+	scroll.add_child(row)
+	return row
 
-func _unit_text(u):
-	var t = "%s\n%d | %d" % [db.cards[u["card"]]["name"], game.power_of(u), game.health_of(u)]
-	for kw in u["keywords"] + u["keywords_temp"]:
-		t += "\n" + kw
-	if u["frozen"]:
-		t += "\nfrostbitten"
-	if u["stunned"]:
-		t += "\nstunned"
-	for a in game.attacks:
-		if a["attacker"] == u["uid"]:
-			t += "\nATTACKING #%d" % u["uid"]
-		if a["blocker"] == u["uid"]:
-			t += "\nBLOCKING #%d" % a["attacker"]
-	if attack_group.has(u["uid"]):
-		t += "\n[will attack]"
-		if attack_group[u["uid"]] != -1:
-			t += "\nchallenges #%d" % attack_group[u["uid"]]
-	for key in blocks:
-		if blocks[key] == u["uid"]:
-			t += "\n[will block #%d]" % key
-	if selected_unit == u["uid"]:
-		t = "> " + t
-	return "#%d %s" % [u["uid"], t]
+func _add_card(parent, text, kind, mark, height, callback, detail):
+	var b = Button.new()
+	b.text = text
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.custom_minimum_size = Vector2(CARD_WIDTH, height)
+	b.add_theme_font_size_override("font_size", 13)
+	CardView.style(b, kind, mark)
+	b.pressed.connect(callback)
+	b.mouse_entered.connect(_on_inspect.bind(detail))
+	parent.add_child(b)
+	return b
 
-func _hud(p, who):
-	var pl = game.players[p]
-	return "%s  Nexus %d | Mana %d/%d (+%d spell) | Hand %d | Deck %d%s" % [who, pl["nexus"], pl["mana"],
-		pl["gems"], pl["spell_mana"], pl["hand"].size(), pl["deck"].size(),
-		" | ATTACK TOKEN" if pl["attack_token"] else ""]
-
+# ---------- combat screen ----------
 func _refresh():
-	for child in root_box.get_children():
-		child.queue_free()
-	_label("Round %d   Phase: %s   Profile: %d wins / %d losses" % [game.round_num, game.phase,
-		profile["wins"], profile["losses"]])
-	_label(_hud(FOE, "ENEMY"))
-	var foe_row = _row("Enemy board")
-	for u in game.players[FOE]["board"]:
-		_button(foe_row, _unit_text(u), _on_unit.bind(u["uid"], FOE), _card_tip(u["card"]))
-	if not game.stack.is_empty():
-		var names = []
-		for item in game.stack:
-			names.append(db.cards[item["card"]]["name"])
-		_label("Spell stack: " + ", ".join(PackedStringArray(names)))
-	var my_row = _row("Your board")
-	for u in game.players[ME]["board"]:
-		_button(my_row, _unit_text(u), _on_unit.bind(u["uid"], ME), _card_tip(u["card"]))
-	_label(_hud(ME, "YOU"))
-	var hand = _row("Your hand (hover for text)")
-	for i in range(game.players[ME]["hand"].size()):
-		var c = db.cards[game.players[ME]["hand"][i]]
-		var t = "%s\n%d mana" % [c["name"], c["cost"]]
-		t += "\n%d | %d" % [c["power"], c["health"]] if c["type"] == "unit" else "\n%s spell" % c["speed"]
-		if mulligan_pick.has(i):
-			t += "\n[replace]"
-		if selected_hand == i:
-			t = "> " + t
-		_button(hand, t, _on_hand.bind(i), _card_tip(c["id"]))
-	var controls = _row(message)
+	if screen != "combat":
+		return
+	_clear_screen()
+	var columns = HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 14)
+	screen_root.add_child(columns)
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	columns.add_child(scroll)
+	var table = VBoxContainer.new()
+	table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(table)
+	var sidebar = VBoxContainer.new()
+	sidebar.custom_minimum_size.x = 290
+	columns.add_child(sidebar)
+	_build_table(table)
+	_build_sidebar(sidebar)
+	render_count += 1
+
+func _build_table(box):
+	_add_label(box, "%s   -   Round %d" % [db.encounters[encounter_id]["name"], game.round_num], 19, PROMPT_COLOR)
+	_add_label(box, _status_line(FOE, "ENEMY"))
+	_fill_board(_add_strip(box, 148), FOE)
+	_add_label(box, _prompt(), 16, PROMPT_COLOR)
+	var controls = HBoxContainer.new()
+	controls.custom_minimum_size.y = 38
+	box.add_child(controls)
+	_build_controls(controls)
+	_add_label(box, _stack_line(), 13, DIM_COLOR)
+	_fill_board(_add_strip(box, 148), ME)
+	_add_label(box, _status_line(ME, "YOU"))
+	_fill_hand(_add_strip(box, 180))
+
+func _build_sidebar(box):
+	_add_label(box, "CARD DETAILS", 13, DIM_COLOR)
+	var detail_scroll = ScrollContainer.new()
+	detail_scroll.custom_minimum_size.y = 330
+	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(detail_scroll)
+	inspect_label = _add_label(detail_scroll, inspect_text, 13)
+	inspect_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_add_label(box, "COMBAT LOG (newest first)", 13, DIM_COLOR)
+	var log_scroll = ScrollContainer.new()
+	log_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(log_scroll)
+	var log_label = _add_label(log_scroll, _log_text(), 13)
+	log_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_add_label(box, "Seed %d" % seed_used, 12, DIM_COLOR)
+	_add_button(box, "Leave to main menu", show_menu)
+
+func _log_text():
+	var lines = []
+	var first = max(0, game.log_lines.size() - 30)
+	for i in range(game.log_lines.size() - 1, first - 1, -1):
+		lines.append(game.log_lines[i].replace("P0:", "You:").replace("P1:", "Enemy:"))
+	return CardView.join_lines(lines)
+
+func _status_line(p, who):
+	var pl = game.players[p]
+	return "%s    Nexus %d    |    Mana %d/%d    Spell mana %d    |    Hand %d    Deck %d%s" % [who, pl["nexus"],
+		pl["mana"], pl["gems"], pl["spell_mana"], pl["hand"].size(), pl["deck"].size(),
+		"    |    ATTACK TOKEN" if pl["attack_token"] else ""]
+
+func _stack_line():
+	if game.stack.is_empty():
+		return " "
+	var names = []
+	for item in game.stack:
+		var who = "yours" if item["player"] == ME else "enemy"
+		var aim = ""
+		var u = game.find_unit(item["target"])
+		var l = game.find_landmark(item["target"])
+		if u != null:
+			aim = " on " + game.card(u["card"])["name"]
+		elif l != null:
+			aim = " on " + game.card(l["card"])["name"]
+		names.append("%s (%s)%s" % [db.cards[item["card"]]["name"], who, aim])
+	return "Spells waiting: " + CardView.join_lines(names, ", ")
+
+func _defending():
+	return game.phase == "block" and game.stack.is_empty() and game.priority == ME and game.attacking_player == FOE
+
+func _prompt():
+	if message != "":
+		return message
 	if game.phase == "over":
-		_label("DRAW" if game.winner == 2 else ("VICTORY" if game.winner == ME else "DEFEAT"))
-		_button(controls, "Play again", _new_game)
-	elif game.phase == "mulligan":
-		_button(controls, "Confirm mulligan", func(): _do({"type": "mulligan", "player": ME, "indices": mulligan_pick}))
-	elif game.priority == ME:
-		if game.phase == "block" and game.stack.is_empty() and game.attacking_player == FOE:
-			_label("Select your unit, then the attacker it should block.")
-			_button(controls, "Confirm blocks", func(): _do({"type": "block", "player": ME, "blocks": blocks}))
-		else:
-			_button(controls, "Pass / OK", func(): _do({"type": "pass", "player": ME}))
-		if game.can_attack(ME):
-			_label("Click your units to attack. For Challenger, then click an enemy unit.")
-			_button(controls, "Attack", _on_attack)
-	_button(controls, "Clear selection", _on_clear)
-	_label("Combat log\n" + "\n".join(PackedStringArray(game.log_lines.slice(-12))))
-	if game.error != "":
-		_label("ENGINE ERROR: " + game.error)
+		if game.winner == 2:
+			return "DRAW"
+		return "VICTORY!" if game.winner == ME else "DEFEAT"
+	if game.phase == "mulligan":
+		return "Mulligan: click any cards you want to swap, then confirm."
+	if game.priority != ME:
+		return "Waiting for the enemy."
+	if selected_hand != -1:
+		return "Choose a target (blue border) for %s." % game.card(game.players[ME]["hand"][selected_hand])["name"]
+	if _defending():
+		return "Enemy attack! Click your unit, then the attacker it should block."
+	if not game.stack.is_empty():
+		return "A spell is waiting. Respond with a green card, or let it resolve."
+	if game.phase == "combat_response":
+		return "Blocks are set. Play a combat spell, or start the fight."
+	if game.can_attack(ME):
+		return "Your turn: play a green card, choose attackers, or pass."
+	return "Your turn: play a green card, or pass."
+
+func _pass_text():
+	if not game.stack.is_empty():
+		return "Let spell resolve"
+	if game.phase == "combat_response":
+		return "Fight!"
+	if game.phase == "block":
+		return "OK"
+	return "End round" if game.passes >= 1 else "Pass"
+
+func _build_controls(row):
+	if game.phase == "over":
+		_add_button(row, "Play again", start_game.bind(encounter_id))
+		_add_button(row, "Main menu", show_menu)
+		return
+	if game.phase == "mulligan":
+		var keep = "Keep this hand" if mulligan_pick.is_empty() else "Swap %d card(s)" % mulligan_pick.size()
+		_add_button(row, keep, _on_confirm_mulligan)
+		return
+	if game.priority != ME:
+		return
+	if selected_hand != -1:
+		_add_button(row, "Cancel", _on_clear)
+		return
+	if _defending():
+		var text = "No blocks" if blocks.is_empty() else "Confirm %d block(s)" % blocks.size()
+		_add_button(row, text, _on_confirm_blocks)
+	else:
+		_add_button(row, _pass_text(), _on_pass)
+	if game.can_attack(ME):
+		var attack = _add_button(row, "Attack with %d" % attack_group.size(), _on_attack)
+		attack.disabled = attack_group.is_empty()
+		_add_button(row, "Select all attackers", _on_select_all)
+	if not blocks.is_empty() or not attack_group.is_empty():
+		_add_button(row, "Clear", _on_clear)
+
+func _fill_board(row, side):
+	var pl = game.players[side]
+	if pl["board"].is_empty() and pl["landmarks"].is_empty():
+		var empty = _add_label(row, "(enemy board is empty)" if side == FOE else "(your board is empty)", 13, DIM_COLOR)
+		empty.autowrap_mode = TextServer.AUTOWRAP_OFF
+	for u in pl["board"]:
+		var kind = "champion" if game.is_champion(u) else "unit"
+		_add_card(row, CardView.unit_face(game, u, _unit_markers(u)), kind, _unit_mark(u, side), 148,
+			_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
+	for l in pl["landmarks"]:
+		var markers = ["(valid target)"] if _is_target(l["uid"]) else []
+		_add_card(row, CardView.landmark_face(game, l, markers), "landmark", "target" if _is_target(l["uid"]) else "none",
+			148, _on_landmark.bind(l["uid"]), CardView.details(game, side, l["card"]))
+
+func _fill_hand(row):
+	for i in range(game.players[ME]["hand"].size()):
+		var id = game.players[ME]["hand"][i]
+		var text = CardView.face(db, id)
+		var mark = "none"
+		if game.phase == "mulligan":
+			if mulligan_pick.has(i):
+				mark = "committed"
+				text = "SWAP\n" + text
+		elif selected_hand == i:
+			mark = "selected"
+		elif game.can_play(ME, i):
+			mark = "playable"
+		var b = _add_card(row, text, CardView.kind_of(db.cards[id]), mark, 180, _on_hand.bind(i), CardView.details(game, ME, id))
+		if mark == "none" and game.phase != "mulligan":
+			b.modulate = Color(0.70, 0.70, 0.74)
+
+# ---------- highlighting ----------
+func _unit_name(uid):
+	var u = game.find_unit(uid)
+	return "" if u == null else game.card(u["card"])["name"]
+
+func _is_target(uid):
+	if selected_hand == -1:
+		return false
+	var data = game.card(game.players[ME]["hand"][selected_hand])
+	return game.target_options(ME, data).has(uid)
+
+func _in_combat(uid):
+	for a in game.attacks:
+		if a["attacker"] == uid or a["blocker"] == uid:
+			return true
+	return false
+
+func _unit_markers(u):
+	var uid = u["uid"]
+	var out = []
+	for a in game.attacks:
+		if a["attacker"] == uid:
+			out.append("ATTACKING" if a["blocker"] == -1 else "ATTACKING (blocked)")
+		if a["blocker"] == uid:
+			out.append("BLOCKING " + _unit_name(a["attacker"]))
+	if attack_group.has(uid):
+		out.append("WILL ATTACK")
+		if attack_group[uid] != -1:
+			out.append("challenges " + _unit_name(attack_group[uid]))
+	for key in blocks:
+		if blocks[key] == uid:
+			out.append("WILL BLOCK " + _unit_name(key))
+		if key == uid:
+			out.append("blocked by " + _unit_name(blocks[key]))
+	if _is_target(uid):
+		out.append("(valid target)")
+	return out
+
+func _unit_mark(u, side):
+	var uid = u["uid"]
+	if selected_hand != -1:
+		return "target" if _is_target(uid) else "none"
+	if selected_unit == uid:
+		return "selected"
+	var my_turn = game.phase != "mulligan" and game.phase != "over" and game.priority == ME
+	if my_turn and _defending() and side == FOE and selected_unit != -1 and _can_assign_block(selected_unit, uid):
+		return "target"
+	if _in_combat(uid) or attack_group.has(uid) or blocks.values().has(uid):
+		return "committed"
+	if not my_turn:
+		return "none"
+	if _defending():
+		return "playable" if side == ME and _can_block_any(u) else "none"
+	if game.can_attack(ME):
+		if side == ME:
+			return "playable" if game.can_be_attacker(u) else "none"
+		if selected_unit != -1 and _can_challenge(selected_unit, uid):
+			return "target"
+	return "none"
+
+func _can_assign_block(blocker_uid, attacker_uid):
+	var b = game.find_unit(blocker_uid)
+	var att = game.find_unit(attacker_uid)
+	if b == null or att == null:
+		return false
+	var open = false
+	for a in game.attacks:
+		if a["blocker"] == blocker_uid:
+			return false
+		if a["attacker"] == attacker_uid and not a["was_blocked"]:
+			open = true
+	return open and game.can_block(b, att)
+
+func _can_block_any(u):
+	for a in game.attacks:
+		if _can_assign_block(u["uid"], a["attacker"]):
+			return true
+	return false
+
+func _can_challenge(attacker_uid, enemy_uid):
+	var a = game.find_unit(attacker_uid)
+	var d = game.find_unit(enemy_uid)
+	if a == null or d == null or not attack_group.has(attacker_uid):
+		return false
+	for key in attack_group:
+		if key != attacker_uid and attack_group[key] == enemy_uid:
+			return false
+	return game.has_kw(a, "challenger") or game.has_kw(d, "vulnerable")
 
 # ---------- input ----------
+func _on_inspect(text):
+	inspect_text = text
+	if is_instance_valid(inspect_label):
+		inspect_label.text = text
+
 func _on_hand(i):
+	message = ""
 	if game.phase == "mulligan":
 		if mulligan_pick.has(i):
 			mulligan_pick.erase(i)
 		else:
 			mulligan_pick.append(i)
+	elif selected_hand == i:
+		selected_hand = -1
 	elif game.can_play(ME, i):
-		if db.cards[game.players[ME]["hand"][i]].has("target"):
+		if game.needs_target(game.card(game.players[ME]["hand"][i])):
 			selected_hand = i
-			message = "Choose a target."
+			selected_unit = -1
 		else:
 			_do({"type": "play", "player": ME, "index": i})
 			return
 	else:
-		message = "You cannot play that card now."
+		selected_hand = -1
+		message = game.why_not_playable(ME, i)
 	_refresh()
 
 func _on_unit(uid, side):
-	if selected_hand != -1:
-		_do({"type": "play", "player": ME, "index": selected_hand, "target": uid})
+	if game.phase == "over" or game.phase == "mulligan" or game.priority != ME:
 		return
-	if game.phase == "block" and game.attacking_player == FOE:
-		if side == ME:
-			selected_unit = uid
-		elif selected_unit != -1:
-			var b = game.find_unit(selected_unit)
-			if b != null and game.can_block(b, game.find_unit(uid)):
-				for key in blocks.keys():
-					if blocks[key] == selected_unit:
-						blocks.erase(key)
-				blocks[uid] = selected_unit
-			selected_unit = -1
+	message = ""
+	if selected_hand != -1:
+		_pick_target(uid)
+		return
+	if _defending():
+		_click_blocking(uid, side)
 	elif game.can_attack(ME):
-		if side == ME:
-			if attack_group.has(uid):
-				attack_group.erase(uid)
+		_click_attacking(uid, side)
+	_refresh()
+
+func _on_landmark(uid):
+	if game.phase == "over" or game.priority != ME or selected_hand == -1:
+		return
+	message = ""
+	_pick_target(uid)
+
+func _pick_target(uid):
+	if _is_target(uid):
+		_do({"type": "play", "player": ME, "index": selected_hand, "target": uid})
+	else:
+		message = "That is not a valid target."
+		_refresh()
+
+func _click_blocking(uid, side):
+	if side == ME:
+		# Clicking an assigned blocker again removes its block.
+		for key in blocks.keys():
+			if blocks[key] == uid:
+				blocks.erase(key)
 				selected_unit = -1
-			elif game.can_be_attacker(game.find_unit(uid)):
-				attack_group[uid] = -1
-				selected_unit = uid
-		elif selected_unit != -1 and attack_group.has(selected_unit):
-			var a = game.find_unit(selected_unit)
-			if game.has_kw(a, "challenger") or game.has_kw(game.find_unit(uid), "vulnerable"):
-				attack_group[selected_unit] = uid
+				return
+		if _can_block_any(game.find_unit(uid)):
+			selected_unit = uid
+		else:
+			selected_unit = -1
+			message = "That unit can't block any of these attackers."
+	elif selected_unit != -1:
+		if _can_assign_block(selected_unit, uid):
+			blocks[uid] = selected_unit
+			selected_unit = -1
+		else:
+			message = "That unit can't block this attacker."
+
+func _click_attacking(uid, side):
+	if side == ME:
+		if attack_group.has(uid):
+			attack_group.erase(uid)
+			selected_unit = -1
+		elif game.can_be_attacker(game.find_unit(uid)):
+			attack_group[uid] = -1
+			selected_unit = uid
+	elif selected_unit != -1:
+		if _can_challenge(selected_unit, uid):
+			attack_group[selected_unit] = uid
+		else:
+			message = "Only a Challenger can pull that enemy into blocking."
+
+func _on_confirm_mulligan():
+	_do({"type": "mulligan", "player": ME, "indices": mulligan_pick})
+
+func _on_confirm_blocks():
+	_do({"type": "block", "player": ME, "blocks": blocks})
+
+func _on_pass():
+	_do({"type": "pass", "player": ME})
+
+func _on_select_all():
+	for u in game.players[ME]["board"]:
+		if game.can_be_attacker(u) and not attack_group.has(u["uid"]):
+			attack_group[u["uid"]] = -1
+	message = ""
 	_refresh()
 
 func _on_clear():
-	_reset_selection()
+	selected_hand = -1
+	selected_unit = -1
+	attack_group = {}
+	blocks = {}
+	message = ""
 	_refresh()
 
 func _on_attack():

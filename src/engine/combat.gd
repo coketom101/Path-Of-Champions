@@ -1,12 +1,13 @@
 extends RefCounted
 # Deterministic combat engine with no UI dependencies.
-# State changes only through apply(action). Units are plain Dictionaries.
+# State changes only through apply(action). Units and landmarks are plain Dictionaries.
 const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const MAX_BOARD = 6
 const MAX_HAND = 10
 const MAX_GEMS = 10
 const MAX_SPELL_MANA = 3
+const SPELL_MANA_TYPES = ["spell", "equipment"]
 
 var db
 var rng
@@ -40,9 +41,9 @@ func setup(config):
 		if not s.get("no_shuffle", false):
 			rng.shuffle(deck)
 		players.append({"nexus": int(s.get("nexus", 20)), "max_nexus": int(s.get("nexus", 20)),
-			"deck": deck, "hand": [], "board": [], "gems": 0, "mana": 0, "spell_mana": 0,
+			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
-			"counters": {}, "uses": {}, "mulligan_done": false, "decked": false})
+			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false})
 	for p in range(2):
 		for i in range(4):
 			draw_card(p)
@@ -60,58 +61,140 @@ func find_unit(uid) -> Variant:
 				return u
 	return null
 
+func find_landmark(uid) -> Variant:
+	if typeof(uid) != TYPE_INT:
+		return null
+	for pl in players:
+		for l in pl["landmarks"]:
+			if l["uid"] == uid:
+				return l
+	return null
+
 func board_ids(p):
 	var out = []
 	for u in players[p]["board"]:
 		out.append(u["uid"])
 	return out
 
+func equipped_ids(p):
+	var out = []
+	for u in players[p]["board"]:
+		if u["equip"] != "":
+			out.append(u["uid"])
+	return out
+
+func landmark_ids(p):
+	var out = []
+	for l in players[p]["landmarks"]:
+		out.append(l["uid"])
+	return out
+
+func countdown_ids(p):
+	var out = []
+	for l in players[p]["landmarks"]:
+		if l["countdown"] > 0:
+			out.append(l["uid"])
+	return out
+
+# Units and landmarks share the board slots.
+func has_room(p):
+	return players[p]["board"].size() + players[p]["landmarks"].size() < MAX_BOARD
+
 func has_kw(u, kw):
-	return u["keywords"].has(kw) or u["keywords_temp"].has(kw)
+	return u["keywords"].has(kw) or u["keywords_temp"].has(kw) or u["keywords_equip"].has(kw)
+
+func keywords_of(u):
+	var out = []
+	for list_name in ["keywords", "keywords_temp", "keywords_equip"]:
+		for kw in u[list_name]:
+			if not out.has(kw):
+				out.append(kw)
+	return out
 
 func is_champion(u):
 	return card(u["card"]).get("champion", false)
 
+func equip_bonus(u, stat):
+	if u["equip"] == "":
+		return 0
+	return card(u["equip"]).get(stat, 0)
+
 func power_of(u):
 	if u["frozen"]:
 		return 0
-	return max(0, u["power"] + u["power_temp"])
+	return max(0, u["power"] + u["power_temp"] + equip_bonus(u, "power"))
 
 func health_of(u):
-	return u["health"] + u["health_temp"] - u["damage"]
+	return u["health"] + u["health_temp"] + equip_bonus(u, "health") - u["damage"]
+
+func level_progress(p, card_id, kills = 0) -> Variant:
+	var rule = card(card_id).get("level_up", {})
+	if rule.is_empty():
+		return null
+	var value = kills if rule["counter"] == "self_kills" else players[p]["counters"].get(rule["counter"], 0)
+	return {"value": value, "needed": rule["at_least"], "counter": rule["counter"], "into": rule["into"]}
 
 func can_afford(p, c):
 	var pool = players[p]["mana"]
-	if c["type"] == "spell":
+	if c["type"] in SPELL_MANA_TYPES:
 		pool += players[p]["spell_mana"]
 	return pool >= c["cost"]
 
+func target_spec(c):
+	if c["type"] == "equipment":
+		return "ally_unit"
+	return c.get("target", "")
+
+func needs_target(c):
+	return target_spec(c) != ""
+
 func target_options(p, c):
-	match c.get("target", ""):
+	match target_spec(c):
 		"any_unit":
 			return board_ids(p) + board_ids(1 - p)
 		"ally_unit":
 			return board_ids(p)
 		"enemy_unit":
 			return board_ids(1 - p)
+		"any_landmark":
+			return landmark_ids(p) + landmark_ids(1 - p)
+		"ally_landmark":
+			return landmark_ids(p)
+		"enemy_landmark":
+			return landmark_ids(1 - p)
+		"ally_countdown":
+			return countdown_ids(p)
 	return []
 
-func can_play(p, hand_index):
-	if phase == "over" or phase == "mulligan" or p != priority:
-		return false
+# Empty string means the card can be played now; otherwise a reason for the player.
+func why_not_playable(p, hand_index):
+	if phase == "over":
+		return "The game is over."
+	if phase == "mulligan":
+		return "Finish the mulligan first."
+	if p != priority:
+		return "It is not your turn to act."
 	if hand_index < 0 or hand_index >= players[p]["hand"].size():
-		return false
-	var c = card(players[p]["hand"][hand_index])
+		return "No such card."
+	var id = players[p]["hand"][hand_index]
+	var c = card(id)
 	if not can_afford(p, c):
-		return false
+		return "Not enough mana: %s costs %d." % [c["name"], c["cost"]]
 	var quiet = phase == "main" and stack.is_empty()
-	if c["type"] == "unit":
-		return quiet and players[p]["board"].size() < MAX_BOARD
-	if c.has("target") and target_options(p, c).is_empty():
-		return false
-	if c["speed"] in ["slow", "focus"]:
-		return quiet
-	return true
+	if c["type"] != "spell" and not quiet:
+		return "Only spells can be played during combat or while a spell is waiting."
+	if c["type"] == "spell" and c["speed"] in ["slow", "focus"] and not quiet:
+		return "Slow and Focus spells can't be played now."
+	if c["type"] in ["unit", "landmark"] and not has_room(p):
+		return "Your board is full."
+	if c["type"] == "equipment" and players[p]["hand"].count(id) <= players[p]["equip_locked"].get(id, 0):
+		return "That equipment was already played this round."
+	if needs_target(c) and target_options(p, c).is_empty():
+		return "There is no valid target for %s." % c["name"]
+	return ""
+
+func can_play(p, hand_index):
+	return why_not_playable(p, hand_index) == ""
 
 func can_attack(p):
 	if phase != "main" or p != priority or not stack.is_empty() or not players[p]["attack_token"]:
@@ -148,7 +231,7 @@ func legal_actions(p):
 		if not can_play(p, i):
 			continue
 		var c = card(players[p]["hand"][i])
-		if c.has("target"):
+		if needs_target(c):
 			for t in target_options(p, c):
 				out.append({"type": "play", "player": p, "index": i, "target": t})
 		else:
@@ -215,7 +298,7 @@ func _mulligan(p, indices):
 func _pay(p, c):
 	var pl = players[p]
 	var cost = c["cost"]
-	if c["type"] == "spell":
+	if c["type"] in SPELL_MANA_TYPES:
 		var from_bank = min(cost, pl["spell_mana"])
 		pl["spell_mana"] -= from_bank
 		cost -= from_bank
@@ -224,36 +307,50 @@ func _pay(p, c):
 func _play(p, index, target):
 	if not can_play(p, index):
 		return false
-	var c = card(players[p]["hand"][index])
-	if c.has("target") and not target_options(p, c).has(target):
+	var id = players[p]["hand"][index]
+	var c = card(id)
+	if needs_target(c) and not target_options(p, c).has(target):
 		return false
 	_pay(p, c)
 	players[p]["hand"].remove_at(index)
 	passes = 0
-	_log("P%d plays %s" % [p, c["name"]])
+	_log("P%d: played %s" % [p, c["name"]])
 	if c["type"] == "unit":
-		var u = summon(p, c["id"])
+		var u = summon(p, id)
 		_queue_unit(u, "on_play", {})
 		_resolve_events()
 		priority = 1 - p
+	elif c["type"] == "landmark":
+		var l = place_landmark(p, id)
+		_queue_landmark(l, "on_play", {})
+		_resolve_events()
+		priority = 1 - p
+	elif c["type"] == "equipment":
+		equip(find_unit(target), id)
+		_resolve_events()
+		priority = 1 - p
 	elif c["speed"] in ["burst", "focus"]:
-		_cast({"player": p, "card": c["id"], "target": target})
+		_cast({"player": p, "card": id, "target": target})
 	else:
-		stack.append({"player": p, "card": c["id"], "target": target})
+		stack.append({"player": p, "card": id, "target": target})
 		priority = 1 - p
 	return true
 
 func _cast(item):
 	var c = card(item["card"])
 	var t = item["target"]
-	var u = find_unit(t)
-	if c.has("target"):
-		if u == null:
+	if needs_target(c):
+		if target_spec(c).ends_with("_unit"):
+			var u = find_unit(t)
+			if u == null:
+				_log(c["name"] + " fizzles")
+				return
+			if board_ids(1 - item["player"]).has(t) and has_kw(u, "spellshield"):
+				_remove_kw(u, "spellshield")
+				_log("SpellShield blocks " + c["name"])
+				return
+		elif find_landmark(t) == null:
 			_log(c["name"] + " fizzles")
-			return
-		if board_ids(1 - item["player"]).has(t) and has_kw(u, "spellshield"):
-			_remove_kw(u, "spellshield")
-			_log("SpellShield blocks " + c["name"])
 			return
 	var ctx = {"player": item["player"], "source": -1, "target": t}
 	for e in c["effects"]:
@@ -283,8 +380,11 @@ func _attack(p, list):
 			pulled.append(forced)
 		built.append({"attacker": u["uid"], "blocker": forced, "was_blocked": forced != -1, "forced": forced != -1})
 	var all_scout = true
+	var names = []
 	for uid in used:
-		if not has_kw(find_unit(uid), "scout"):
+		var attacker = find_unit(uid)
+		names.append(card(attacker["card"])["name"])
+		if not has_kw(attacker, "scout"):
 			all_scout = false
 	if all_scout and not players[p]["scout_used"]:
 		players[p]["scout_used"] = true  # token is kept for one more attack
@@ -295,10 +395,9 @@ func _attack(p, list):
 	phase = "block"
 	passes = 0
 	priority = 1 - p
+	_log("P%d: attacked with %s" % [p, ", ".join(PackedStringArray(names))])
 	for uid in used:
-		var u = find_unit(uid)
-		if u != null:
-			_queue_unit(u, "on_attack", {})
+		_queue_unit(find_unit(uid), "on_attack", {})
 	_resolve_events()
 	return true
 
@@ -328,6 +427,11 @@ func _block(p, blocks):
 		if plan.has(a["attacker"]):
 			a["blocker"] = plan[a["attacker"]]
 			a["was_blocked"] = true
+			var blocker = find_unit(a["blocker"])
+			var blocked = find_unit(a["attacker"])
+			_log("P%d: %s blocks %s" % [p, card(blocker["card"])["name"], card(blocked["card"])["name"]])
+	if plan.is_empty():
+		_log("P%d: declared no new blocks" % p)
 	phase = "combat_response"
 	priority = attacking_player
 	return true
@@ -353,6 +457,7 @@ func _pass(p):
 	if phase == "combat_response":
 		_resolve_combat()
 		return true
+	_log("P%d: passed" % p)
 	passes += 1
 	if passes >= 2:
 		_end_round()
@@ -440,7 +545,7 @@ func _strike(source, target, amount = -1):
 	_lifesteal(source, dealt)
 	_queue_unit(source, "on_strike", {})
 	if health_of(target) <= 0:
-		_count(_owner(source), "ally_kills", 1)
+		_count(source["owner"], "ally_kills", 1)
 		source["kills"] += 1
 		if has_kw(source, "fury"):
 			source["power"] += 1
@@ -455,20 +560,79 @@ func _after_strike(u):
 
 func _lifesteal(u, dealt):
 	if has_kw(u, "lifesteal") and dealt > 0:
-		heal_nexus(_owner(u), dealt)
+		heal_nexus(u["owner"], dealt)
 
 # ---------- state changes ----------
 func summon(p, card_id) -> Variant:
-	if players[p]["board"].size() >= MAX_BOARD:
+	if not has_room(p):
 		return null
 	var c = card(card_id)
 	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": c["power"], "health": c["health"],
 		"power_temp": 0, "health_temp": 0, "damage": 0, "keywords": c.get("keywords", []).duplicate(),
-		"keywords_temp": [], "frozen": false, "stunned": false, "doomed": false, "kills": 0}
+		"keywords_temp": [], "keywords_equip": [], "equip": "", "equip_round": 0,
+		"frozen": false, "stunned": false, "doomed": false, "kills": 0}
 	next_uid += 1
 	players[p]["board"].append(u)
 	_queue_unit(u, "on_summon", {})
 	return u
+
+# A unit carries one equipment; a replaced one goes back to its owner's hand.
+func equip(u, equip_id):
+	if u == null:
+		return
+	var p = u["owner"]
+	var old_id = u["equip"]
+	var old_round = u["equip_round"]
+	u["equip"] = equip_id
+	u["equip_round"] = round_num
+	u["keywords_equip"] = card(equip_id).get("keywords", []).duplicate()
+	if old_id != "":
+		_return_equipment(p, old_id, old_round)
+		# Swapping equipment never kills the wearer.
+		var max_health = u["health"] + u["health_temp"] + equip_bonus(u, "health")
+		u["damage"] = min(u["damage"], max(0, max_health - 1))
+	_log("P%d: equipped %s on %s" % [p, card(equip_id)["name"], card(u["card"])["name"]])
+	_count(p, "allies_equipped", 1)
+	_queue_unit(u, "on_equip", {})
+	_fire_powers(p, "ally_equipped", {"event_unit": u["uid"]})
+
+func _return_equipment(p, equip_id, equipped_round):
+	if players[p]["hand"].size() >= MAX_HAND:
+		_log("P%d: hand full; %s is lost" % [p, card(equip_id)["name"]])
+		return
+	players[p]["hand"].append(equip_id)
+	# Each equipment can be played at most once per round.
+	if equipped_round == round_num:
+		var locked = players[p]["equip_locked"]
+		locked[equip_id] = locked.get(equip_id, 0) + 1
+
+func place_landmark(p, card_id) -> Variant:
+	if not has_room(p):
+		return null
+	var l = {"uid": next_uid, "owner": p, "card": card_id, "countdown": card(card_id).get("countdown", -1)}
+	next_uid += 1
+	players[p]["landmarks"].append(l)
+	_queue_landmark(l, "on_summon", {})
+	return l
+
+func advance_countdown(l, amount):
+	if l == null or amount <= 0 or l["countdown"] <= 0 or find_landmark(l["uid"]) == null:
+		return
+	l["countdown"] = max(0, l["countdown"] - amount)
+	if l["countdown"] > 0:
+		return
+	var p = l["owner"]
+	_log("P%d: %s finished its countdown" % [p, card(l["card"])["name"]])
+	_count(p, "countdowns_completed", 1)
+	_queue_landmark(l, "on_countdown", {})
+	_fire_powers(p, "ally_countdown_completes", {})
+	destroy_landmark(l)
+
+func destroy_landmark(l):
+	if l == null or find_landmark(l["uid"]) == null:
+		return
+	_queue_landmark(l, "on_death", {})
+	players[l["owner"]]["landmarks"].erase(l)
 
 func add_to_hand(p, card_id):
 	if players[p]["hand"].size() < MAX_HAND:
@@ -483,7 +647,7 @@ func draw_card(p):
 	if pl["hand"].size() < MAX_HAND:
 		pl["hand"].append(id)
 	else:
-		_log("P%d hand full; a card is obliterated" % p)
+		_log("P%d: hand full; a card is obliterated" % p)
 
 func damage_unit(u, amount, noncombat):
 	if amount <= 0 or u["doomed"]:
@@ -498,7 +662,7 @@ func damage_unit(u, amount, noncombat):
 	var dealt = min(amount, max(0, health_of(u)))
 	u["damage"] += amount
 	if health_of(u) > 0:
-		var p = _owner(u)
+		var p = u["owner"]
 		_count(p, "allies_survived_damage", 1)
 		var info = {"event_unit": u["uid"], "noncombat": noncombat}
 		_queue_unit(u, "on_survive_damage", info)
@@ -508,6 +672,8 @@ func damage_unit(u, amount, noncombat):
 func damage_nexus(p, amount):
 	var dealt = min(max(0, amount), players[p]["nexus"])
 	players[p]["nexus"] -= dealt
+	if dealt > 0:
+		_log("P%d: Nexus took %d damage" % [p, dealt])
 	return dealt
 
 func heal_nexus(p, amount):
@@ -516,9 +682,7 @@ func heal_nexus(p, amount):
 func _remove_kw(u, kw):
 	u["keywords"].erase(kw)
 	u["keywords_temp"].erase(kw)
-
-func _owner(u):
-	return u["owner"]
+	u["keywords_equip"].erase(kw)
 
 func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
@@ -534,19 +698,32 @@ func _check_deaths():
 						if a["blocker"] == u["uid"]:
 							a["blocker"] = -1
 				_log("%s dies" % card(u["card"])["name"])
+				if u["equip"] != "":
+					_return_equipment(p, u["equip"], u["equip_round"])
 
 # ---------- triggers ----------
+# A unit triggers both its own abilities and those of its equipment.
 func _queue_unit(u, trigger, info, p = -1):
 	if u == null:
 		return
 	if p == -1:
-		p = _owner(u)
-	var abilities = card(u["card"]).get("abilities", [])
+		p = u["owner"]
+	_queue_abilities(u["card"], trigger, info, p, u["uid"], "u%d" % u["uid"])
+	if u["equip"] != "":
+		_queue_abilities(u["equip"], trigger, info, p, u["uid"], "q%d:%s" % [u["uid"], u["equip"]])
+
+func _queue_landmark(l, trigger, info):
+	if l == null:
+		return
+	_queue_abilities(l["card"], trigger, info, l["owner"], l["uid"], "l%d" % l["uid"])
+
+func _queue_abilities(card_id, trigger, info, p, source, key_prefix):
+	var abilities = card(card_id).get("abilities", [])
 	for i in range(abilities.size()):
 		if abilities[i]["trigger"] == trigger:
-			var ctx = {"player": p, "source": u["uid"], "event_unit": u["uid"]}
+			var ctx = {"player": p, "source": source, "event_unit": source}
 			ctx.merge(info, true)
-			events.append({"ability": abilities[i], "ctx": ctx, "key": "u%d:%d" % [u["uid"], i]})
+			events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [key_prefix, i]})
 
 func _fire_powers(p, trigger, info):
 	for power_id in players[p]["powers"]:
@@ -597,12 +774,9 @@ func _settle():
 	_resolve_events()
 	for p in range(2):
 		for u in players[p]["board"]:
-			var rule = card(u["card"]).get("level_up", {})
-			if rule.is_empty():
-				continue
-			var value = u["kills"] if rule["counter"] == "self_kills" else players[p]["counters"].get(rule["counter"], 0)
-			if value >= rule["at_least"]:
-				_level_up(u, rule["into"])
+			var progress = level_progress(p, u["card"], u["kills"])
+			if progress != null and progress["value"] >= progress["needed"]:
+				_level_up(u, progress["into"])
 	_check_winner()
 
 func _level_up(u, into):
@@ -631,7 +805,7 @@ func _check_winner():
 	else:
 		return
 	phase = "over"
-	_log("Game over: draw" if winner == 2 else "Game over: P%d wins" % winner)
+	_log("Game over: draw" if winner == 2 else "P%d: won the game" % winner)
 
 # ---------- rounds ----------
 func _start_round():
@@ -640,29 +814,39 @@ func _start_round():
 	passes = 0
 	phase = "main"
 	priority = attacker
+	_log("--- Round %d ---" % round_num)
 	for p in range(2):
 		var pl = players[p]
 		pl["gems"] = min(MAX_GEMS, pl["gems"] + 1)
 		pl["mana"] = pl["gems"]
 		pl["attack_token"] = p == attacker
 		pl["scout_used"] = false
+		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
 		for u in pl["board"]:
 			if has_kw(u, "regeneration"):
 				u["damage"] = 0
 		draw_card(p)
-	_log("--- Round %d ---" % round_num)
 	for p in [attacker, 1 - attacker]:
 		for u in players[p]["board"]:
 			_queue_unit(u, "round_start", {})
+		for l in players[p]["landmarks"]:
+			_queue_landmark(l, "round_start", {})
 		_fire_powers(p, "round_start", {})
 	_resolve_events()
+	# Countdowns tick after Round Start abilities.
+	for p in [attacker, 1 - attacker]:
+		for l in players[p]["landmarks"].duplicate():
+			advance_countdown(l, 1)
+			_resolve_events()
 
 func _end_round():
 	for p in range(2):
 		for u in players[p]["board"]:
 			_queue_unit(u, "round_end", {})
+		for l in players[p]["landmarks"]:
+			_queue_landmark(l, "round_end", {})
 		_fire_powers(p, "round_end", {})
 	_resolve_events()
 	for p in range(2):
@@ -682,6 +866,7 @@ func _end_round():
 			u["health_temp"] = 0
 			u["keywords_temp"] = []
 			u["keywords"].erase("barrier")
+			u["keywords_equip"].erase("barrier")
 			u["frozen"] = false
 			u["stunned"] = false
 	_check_winner()

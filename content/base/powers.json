@@ -59,6 +59,29 @@
           ]
         }
       ]
+    },
+    {
+      "id": "base:power_tempered_steel",
+      "name": "Tempered Steel",
+      "rarity": "rare",
+      "text": "The first time each round you equip an ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "restriction": {
+            "per_round": 1
+          },
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

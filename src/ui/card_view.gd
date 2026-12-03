@@ -1,0 +1,127 @@
+extends RefCounted
+# Builds card faces, descriptions and button styles from content data.
+const TYPE_COLORS = {"unit": Color(0.17, 0.14, 0.23), "champion": Color(0.30, 0.21, 0.08),
+	"spell": Color(0.09, 0.17, 0.30), "equipment": Color(0.08, 0.23, 0.19), "landmark": Color(0.27, 0.15, 0.11)}
+# Border colour and width for each highlight.
+const MARKS = {"none": [Color(0.38, 0.35, 0.45), 1], "playable": [Color(0.35, 0.90, 0.45), 3],
+	"selected": [Color(1.0, 0.84, 0.25), 4], "target": [Color(0.35, 0.80, 1.0), 4],
+	"committed": [Color(1.0, 0.52, 0.15), 3]}
+const SPEED_TEXT = {"burst": "Burst: resolves at once and you keep your turn.",
+	"focus": "Focus: resolves at once, but only outside combat with no spell waiting.",
+	"fast": "Fast: the enemy may respond. Can be used in combat.",
+	"slow": "Slow: only outside combat with no spell waiting; the enemy may respond."}
+const COUNTER_TEXT = {"self_kills": "kills by this unit", "ally_kills": "kills by your units",
+	"allies_survived_damage": "times your units survived damage", "allies_equipped": "times you equipped a unit",
+	"countdowns_completed": "countdowns finished"}
+
+static func join_lines(lines, separator = "\n"):
+	return separator.join(PackedStringArray(lines))
+
+static func keyword_names(db, list):
+	var out = []
+	for kw in list:
+		out.append(db.keywords[kw]["name"] if db.keywords.has(kw) else kw)
+	return join_lines(out, ", ")
+
+static func keyword_line(db, kw):
+	if not db.keywords.has(kw):
+		return kw
+	return "%s: %s" % [db.keywords[kw]["name"], db.keywords[kw]["text"]]
+
+static func kind_of(data):
+	return "champion" if data.get("champion", false) else data["type"]
+
+static func face(db, card_id):
+	var data = db.cards[card_id]
+	var lines = [data["name"]]
+	match data["type"]:
+		"unit":
+			lines.append("%d mana%s" % [data["cost"], " - Champion" if data.get("champion", false) else ""])
+			lines.append("%d | %d" % [data["power"], data["health"]])
+		"spell":
+			lines.append("%d mana - %s spell" % [data["cost"], data["speed"].capitalize()])
+		"equipment":
+			lines.append("%d mana - Equipment" % data["cost"])
+			lines.append("+%d | +%d" % [data["power"], data["health"]])
+		"landmark":
+			lines.append("%d mana - Landmark" % data["cost"])
+	if not data.get("keywords", []).is_empty():
+		lines.append(keyword_names(db, data["keywords"]))
+	if data.get("text", "") != "":
+		lines.append(data["text"])
+	return join_lines(lines)
+
+static func unit_face(game, u, markers):
+	var data = game.card(u["card"])
+	var lines = [data["name"], "%d | %d" % [game.power_of(u), game.health_of(u)]]
+	lines.append_array(markers)
+	if u["frozen"]:
+		lines.append("FROSTBITTEN")
+	if u["stunned"]:
+		lines.append("STUNNED")
+	var words = game.keywords_of(u)
+	if not words.is_empty():
+		lines.append(keyword_names(game.db, words))
+	if u["equip"] != "":
+		lines.append("[" + game.card(u["equip"])["name"] + "]")
+	if data.get("text", "") != "":
+		lines.append(data["text"])
+	return join_lines(lines)
+
+static func landmark_face(game, l, markers):
+	var data = game.card(l["card"])
+	var lines = [data["name"], "Landmark"]
+	if l["countdown"] >= 0:
+		lines.append("COUNTDOWN %d" % l["countdown"])
+	lines.append_array(markers)
+	if data.get("text", "") != "":
+		lines.append(data["text"])
+	return join_lines(lines)
+
+static func details(game, p, card_id, kills = 0):
+	var db = game.db
+	var data = db.cards[card_id]
+	var lines = [face(db, card_id)]
+	for kw in data.get("keywords", []):
+		lines.append(keyword_line(db, kw))
+	match data["type"]:
+		"spell":
+			lines.append(SPEED_TEXT[data["speed"]])
+		"equipment":
+			lines.append("Equip to an ally. Returns to your hand if that ally dies. Can be played once per round.")
+		"landmark":
+			lines.append("Takes a board slot. Cannot attack, block or be damaged.")
+	if data.has("countdown"):
+		lines.append("Countdown %d: drops by 1 each Round Start. At 0 the effect happens and the landmark is destroyed." % data["countdown"])
+	var progress = game.level_progress(p, card_id, kills)
+	if progress != null:
+		lines.append("Level up progress: %d / %d %s" % [progress["value"], progress["needed"], COUNTER_TEXT.get(progress["counter"], progress["counter"])])
+		lines.append("Becomes:\n" + face(db, progress["into"]))
+	return join_lines(lines, "\n\n")
+
+static func unit_details(game, u):
+	var data = game.card(u["card"])
+	var lines = [details(game, u["owner"], u["card"], u["kills"])]
+	for kw in game.keywords_of(u):
+		if not data.get("keywords", []).has(kw):
+			lines.append("Gained " + keyword_line(game.db, kw))
+	if u["equip"] != "":
+		lines.append("Equipped:\n" + face(game.db, u["equip"]))
+	return join_lines(lines, "\n\n")
+
+static func style(button, kind, mark):
+	var color = TYPE_COLORS[kind]
+	var border = MARKS[mark]
+	button.add_theme_stylebox_override("normal", _box(color, border[0], border[1]))
+	button.add_theme_stylebox_override("hover", _box(color.lightened(0.10), border[0], border[1]))
+	button.add_theme_stylebox_override("pressed", _box(color.lightened(0.18), border[0], border[1]))
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+static func _box(color, border_color, width):
+	var box = StyleBoxFlat.new()
+	box.bg_color = color
+	box.border_color = border_color
+	box.set_border_width_all(width)
+	box.set_corner_radius_all(8)
+	box.set_content_margin_all(7)
+	return box

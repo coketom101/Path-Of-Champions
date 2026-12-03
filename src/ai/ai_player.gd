@@ -27,30 +27,71 @@ func choose(c, p):
 	return {"type": "pass", "player": p}
 
 func _value(c, u):
-	return c.power_of(u) + c.health_of(u) + 0.5 * u["keywords"].size() + (3.0 if c.is_champion(u) else 0.0)
+	var gear = 1.0 if u["equip"] != "" else 0.0
+	return c.power_of(u) + c.health_of(u) + 0.5 * c.keywords_of(u).size() + gear + (3.0 if c.is_champion(u) else 0.0)
 
 func _best_play(c, p) -> Variant:
 	var best = null
 	for a in c.legal_actions(p):
 		if a["type"] != "play":
 			continue
-		var card = c.card(c.players[p]["hand"][a["index"]])
-		var score = 0.0
-		if card["type"] == "unit":
-			score = 1.0 + card["cost"] + (2.0 if card.get("champion", false) else 0.0)
-		else:
-			# Scored from effect data, so custom spells are understood too.
-			for e in card["effects"]:
-				score += _score_effect(c, p, e, a.get("target", -1))
-			score -= card["cost"] * 0.5
+		var info = c.card(c.players[p]["hand"][a["index"]])
+		var score = _score_play(c, p, info, a.get("target", -1))
 		if best == null or score > best["score"]:
 			best = {"action": a, "score": score}
 	return best
+
+func _score_play(c, p, info, target):
+	match info["type"]:
+		"unit":
+			return 1.0 + info["cost"] + (2.0 if info.get("champion", false) else 0.0)
+		"landmark":
+			# Keep most board slots free for units.
+			if c.players[p]["landmarks"].size() >= 2:
+				return -1.0
+			return 0.5 + info["cost"]
+		"equipment":
+			return _score_equipment(c, info, c.find_unit(target))
+	# Spells are scored from their effect data, so custom spells are understood too.
+	var total = -0.5 * info["cost"]
+	for e in info["effects"]:
+		total += _score_effect(c, p, e, target)
+	return total
+
+func _score_equipment(c, info, u):
+	# Never swaps equipment: the AI only equips bare units.
+	if u == null or u["equip"] != "" or c.has_kw(u, "ephemeral"):
+		return -1.0
+	var score = 1.0 + info["power"] + 0.8 * info["health"]
+	score += info.get("keywords", []).size() + 1.5 * info.get("abilities", []).size()
+	if c.is_champion(u):
+		score += 1.5
+	return score + 0.1 * c.power_of(u)
+
+func _score_landmark_effect(c, p, e, target):
+	var affected = [target]
+	if e["target"] == "all_ally_landmarks":
+		affected = c.landmark_ids(p)
+	elif e["target"] == "all_enemy_landmarks":
+		affected = c.landmark_ids(1 - p)
+	var total = 0.0
+	for uid in affected:
+		var l = c.find_landmark(uid)
+		if l == null:
+			continue
+		var mine = l["owner"] == p
+		if e["op"] == "destroy_landmark":
+			total += -5.0 if mine else 4.0
+		elif l["countdown"] > 0:
+			total += 2.5 if mine else -2.5
+	return total if total != 0.0 else -1.0
 
 func _score_effect(c, p, e, target):
 	var u = c.find_unit(target)
 	var mine = u != null and c.board_ids(p).has(target)
 	match e["op"]:
+		"advance_countdown", "destroy_landmark":
+			return _score_landmark_effect(c, p, e, target)
 		"damage", "drain":
 			if u == null:
 				return e.get("amount", 0) * 0.5

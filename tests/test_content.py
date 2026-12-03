@@ -33,8 +33,49 @@ def test_schema_vocabulary_matches_engine():
     for t in SCHEMA["$defs"]["effect"]["properties"]["target"]["enum"]:
         assert f'"{t}"' in src, t
     engine = (ROOT / "src/engine/combat.gd").read_text()
+    for spec in SCHEMA["$defs"]["card"]["properties"]["target"]["enum"]:
+        assert f'"{spec}"' in engine, spec
     for t in SCHEMA["$defs"]["ability"]["properties"]["trigger"]["enum"]:
         assert f'"{t}"' in engine, t
+
+def card(d, card_id):
+    return next(c for c in d[0]["cards"] if c["id"] == card_id)
+
+def test_rejects_equipment_without_stats():
+    d = docs(); del card(d, "base:iron_edge")["health"]
+    assert validate(*d)
+
+def test_rejects_landmark_with_power():
+    d = docs(); card(d, "base:pyre")["power"] = 3
+    assert validate(*d)
+
+def test_rejects_unit_effect_on_landmark_target():
+    d = docs(); card(d, "base:hasten")["effects"] = [{"op": "damage", "target": "chosen", "amount": 1}]
+    assert any("cannot use" in e for e in validate(*d))
+
+def test_rejects_countdown_trigger_without_countdown():
+    d = docs(); del card(d, "base:pyre")["countdown"]
+    assert any("needs a countdown" in e for e in validate(*d))
+
+def test_every_keyword_has_a_description():
+    described = {k["id"] for k in load(PACK, "keywords")["keywords"]}
+    assert described == set(SCHEMA["$defs"]["keyword"]["enum"])
+
+def defined(path):
+    src = (ROOT / path).read_text()
+    return set(re.findall(r"(?m)^(?:static )?func (\w+)", src)) | set(re.findall(r"(?m)^(?:var|const) (\w+)", src))
+
+def test_cross_script_references_exist():
+    # Catches misspelt method or member names without needing Godot.
+    checks = [("src/engine/combat.gd", r"\b(?:game|g)\.(\w+)", ["src/ui/main.gd", "src/ui/card_view.gd", "tests/run_tests.gd"]),
+              ("src/engine/combat.gd", r"\bc\.(\w+)", ["src/ai/ai_player.gd", "src/engine/effects.gd"]),
+              ("src/ui/card_view.gd", r"\bCardView\.(\w+)", ["src/ui/main.gd"]),
+              ("src/ui/main.gd", r"\bui\.(\w+)", ["tests/run_tests.gd"])]
+    builtin = {"new", "free"}
+    for owner, pattern, users in checks:
+        for user in users:
+            missing = set(re.findall(pattern, (ROOT / user).read_text())) - defined(owner) - builtin
+            assert not missing, f"{user} uses names missing from {owner}: {missing}"
 
 def test_nullable_functions_declare_variant():
     # Godot 4.7 can infer "null" as the return type of an untyped function and then refuse to compile callers.

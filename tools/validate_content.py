@@ -5,6 +5,9 @@ from jsonschema import Draft202012Validator
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "content/schemas/cards.schema.json").read_text(encoding="utf-8"))
 DECK_SIZE = 30
+LANDMARK_OPS = {"advance_countdown", "destroy_landmark"}
+LANDMARK_GROUPS = {"all_ally_landmarks", "all_enemy_landmarks"}
+UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy", "event_unit", "own_nexus", "enemy_nexus"}
 MAX_COPIES = 3
 
 def load(pack, kind):
@@ -22,16 +25,27 @@ def validate(cards_doc, decks, powers, encounters):
         if c["id"] in cards:
             errors.append(f"duplicate card {c['id']}")
         cards[c["id"]] = c
-    def refs(effects, where, has_target):
+    def refs(effects, where, card_target):
         for e in effects:
             if "card" in e and (e["card"] not in cards or cards[e["card"]]["type"] != "unit" and e["op"] == "summon"):
                 errors.append(f"{where}: bad card reference {e['card']}")
-            if e.get("target") == "chosen" and not has_target:
-                errors.append(f"{where}: 'chosen' used without a card target")
+            target = e.get("target")
+            on_landmark = e["op"] in LANDMARK_OPS
+            if target == "chosen":
+                if card_target is None:
+                    errors.append(f"{where}: 'chosen' used without a card target")
+                elif on_landmark == card_target.endswith("_unit"):
+                    errors.append(f"{where}: {e['op']} cannot use a {card_target} target")
+            elif on_landmark and target in UNIT_GROUPS:
+                errors.append(f"{where}: {e['op']} cannot target {target}")
+            elif not on_landmark and target in LANDMARK_GROUPS:
+                errors.append(f"{where}: {e['op']} cannot target {target}")
     for c in cards.values():
-        refs(c.get("effects", []), c["id"], "target" in c)
+        refs(c.get("effects", []), c["id"], c.get("target"))
         for a in c.get("abilities", []):
-            refs(a["effects"], c["id"], False)
+            refs(a["effects"], c["id"], None)
+            if a["trigger"] == "on_countdown" and "countdown" not in c:
+                errors.append(f"{c['id']}: on_countdown needs a countdown")
         if "level_up" in c and c["level_up"]["into"] not in cards:
             errors.append(f"{c['id']}: missing level-up card")
     power_ids = set()
@@ -39,7 +53,7 @@ def validate(cards_doc, decks, powers, encounters):
         power_ids.add(p["id"])
         for a in p["abilities"]:
             sub("ability", a, p["id"])
-            refs(a.get("effects", []), p["id"], False)
+            refs(a.get("effects", []), p["id"], None)
     deck_ids = set()
     for d in decks:
         deck_ids.add(d["id"])

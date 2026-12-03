@@ -1,17 +1,37 @@
 # Rules as implemented
-Values reflect general Runeterra play; simplifications and unverified points are marked.
-- Start: 20 Nexus, 4 cards, one mulligan. 30-card decks, max 3 copies (no champion-copy cap yet).
+All balance numbers are placeholders.
+
+## Basics
+- 20 Nexus, 4 cards, one mulligan. 30-card decks, max 3 copies (no champion-copy cap yet).
 - Round: gems +1 (max 10), mana refills, each player draws 1, attack token alternates.
-- Spell mana: unspent mana banks at round end, max 3, spells only.
-- Board 6, hand 10 (overdraw obliterates). Drawing from an empty deck loses.
+- Spell mana: unspent mana banks at round end, max 3; spells and equipment can use it.
+- Board 6 slots shared by units and landmarks, hand 10. Drawing from an empty deck loses.
 - Two consecutive passes end the round.
-- Units use only mana and pass priority. Burst/Focus resolve at once and keep priority; Slow/Focus need an empty stack outside combat. Fast/Slow use a LIFO stack and the opponent may respond.
-- Combat: attack, defender may respond and then declares blocks, attacker may respond, strikes resolve left to right.
-- SIMPLIFIED: only one response window per side around blocks; attacking with units from hand/Rally edge cases not modelled.
-- SIMPLIFIED: Round Start order is attacker first.
-- UNVERIFIED: Challenger ignores Elusive/Fearsome here.
+- Units, landmarks and equipment pass priority when played. Burst/Focus resolve at once; Slow/Focus need an empty stack outside combat. Fast/Slow use a LIFO stack.
+
+## Equipment
+- Equipped to an ally; grants stats, keywords and abilities. One per unit.
+- Returns to hand when the wearer dies or the equipment is replaced.
+- Each equipment can be played at most once per round.
+- ASSUMED: can only be played outside combat with an empty stack.
+- ASSUMED: replacing equipment never kills the wearer (it is left with at least 1 health).
+
+## Landmarks
+- Take a board slot; cannot attack, block or be damaged. Can be destroyed by effects.
+- Countdown drops by 1 at Round Start; at 0 the effect happens and the landmark is destroyed.
+- ASSUMED: countdowns tick after Round Start abilities; landmarks use normal mana only.
+- NOT IMPLEMENTED: replacing a landmark or unit when the board is full.
+
+## Sources for equipment and landmark rules
+- https://support.riotgames.com/en-us/legends-of-runeterra/gameplay/card-types-and-how-they-work (official: landmarks)
+- https://runeterra-guide.pages.dev/keywords/ (fan guide: equipment, countdown, advance)
+- https://vip-develop.dotesports.com/?p=659544 (press article: equipment uses spell mana, passes priority, one per unit)
+
+## Other simplifications
+- One response window per side around blocks; strikes resolve left to right.
+- Round Start order is attacker first.
+- UNVERIFIED: Challenger ignores Elusive/Fearsome.
 - Frostbite: power 0 this round. Stun: removed from combat, cannot attack or block this round. Barrier expires at round end.
 
 ## Keywords implemented
-challenger, vulnerable, overwhelm, quick_attack, double_attack, tough, barrier, spellshield, regeneration, lifesteal, elusive, fearsome, ephemeral, last_breath (label; use an on_death ability), fury, scout (simplified: first all-Scout attack each round keeps the token), immobile, cant_block.
-All others in the requirements are not implemented.
+See content/base/keywords.json. Scout is simplified; last_breath is a label (use an on_death ability). Others in the requirements are not implemented.

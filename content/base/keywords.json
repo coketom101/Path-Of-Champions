@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "challenger",
+      "name": "Challenger",
+      "text": "When attacking, can choose which enemy must block it."
+    },
+    {
+      "id": "vulnerable",
+      "name": "Vulnerable",
+      "text": "Any attacker can force this unit to block."
+    },
+    {
+      "id": "overwhelm",
+      "name": "Overwhelm",
+      "text": "Excess damage dealt to a blocker hits the enemy Nexus."
+    },
+    {
+      "id": "quick_attack",
+      "name": "Quick Attack",
+      "text": "When attacking, strikes before its blocker."
+    },
+    {
+      "id": "double_attack",
+      "name": "Double Attack",
+      "text": "When attacking, strikes both before and at the same time as its blocker."
+    },
+    {
+      "id": "tough",
+      "name": "Tough",
+      "text": "Takes 1 less damage from each source."
+    },
+    {
+      "id": "barrier",
+      "name": "Barrier",
+      "text": "Negates the next damage taken. Lasts until round end."
+    },
+    {
+      "id": "spellshield",
+      "name": "SpellShield",
+      "text": "Negates the next enemy spell that targets this unit."
+    },
+    {
+      "id": "regeneration",
+      "name": "Regeneration",
+      "text": "Heals fully at Round Start."
+    },
+    {
+      "id": "lifesteal",
+      "name": "Lifesteal",
+      "text": "Damage it strikes with also heals your Nexus."
+    },
+    {
+      "id": "elusive",
+      "name": "Elusive",
+      "text": "Can only be blocked by Elusive units."
+    },
+    {
+      "id": "fearsome",
+      "name": "Fearsome",
+      "text": "Can only be blocked by units with 3 or more Power."
+    },
+    {
+      "id": "ephemeral",
+      "name": "Ephemeral",
+      "text": "Dies after striking or at Round End."
+    },
+    {
+      "id": "last_breath",
+      "name": "Last Breath",
+      "text": "Has an effect when it dies."
+    },
+    {
+      "id": "fury",
+      "name": "Fury",
+      "text": "Gains +1|+1 each time it kills a unit."
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "text": "The first all-Scout attack each round keeps your attack token."
+    },
+    {
+      "id": "immobile",
+      "name": "Immobile",
+      "text": "Cannot attack or block."
+    },
+    {
+      "id": "cant_block",
+      "name": "Can't Block",
+      "text": "Cannot block."
+    }
+  ]
+}

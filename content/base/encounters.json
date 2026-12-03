@@ -17,6 +17,26 @@
         "nexus": 20,
         "powers": [],
         "personality": "aggressive"
+      },
+      "description": "The original fight. Your power: Red Harvest."
+    },
+    {
+      "id": "base:enc_hours",
+      "name": "The Keeper of Hours",
+      "seed": 4321,
+      "description": "Try equipment against landmarks. Your power: Tempered Steel.",
+      "player": {
+        "deck": "base:deck_orla",
+        "nexus": 20,
+        "powers": [
+          "base:power_tempered_steel"
+        ]
+      },
+      "enemy": {
+        "deck": "base:deck_sennet",
+        "nexus": 20,
+        "powers": [],
+        "personality": "midrange"
       }
     }
   ]

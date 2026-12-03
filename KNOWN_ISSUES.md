@@ -1,9 +1,13 @@
 # Known issues and limits
-- UI text sits flush against the left window edge.
-- No mid-combat save/resume; saves hold only win/loss counts. History replay is not exposed.
-- AI is a one-step heuristic: no lookahead, little combo or level-up planning, weak with unusual custom effects. It reads only its own hand and public state by convention, not enforced.
-- UI: no target highlighting, animations or card art; challenger selection is basic.
+- 0.2 has not been run in Godot yet.
+- No mid-combat save/resume; saves hold only win/loss counts.
+- AI is a one-step heuristic: no lookahead, little combo or level-up planning. It never swaps equipment and keeps at most 2 landmarks. It reads only its own hand and public state by convention, not enforced.
+- UI: no animations or card art; the enemy acts instantly (read the log). Long hands scroll sideways.
+- Playing into a full board is blocked instead of offering to replace a card.
 - Level-ups apply to units on board only (not hand/deck), checked after an action finishes.
 - Win condition is not checked between individual triggers.
-- Created cards beyond hand size are silently dropped.
+- Cards that do not fit in a full hand (created or returned equipment) are lost.
+- Equipment cannot be removed or targeted by effects.
+- "summon" effects can only summon units, not landmarks.
+- Balance of the new cards and encounter is untested.
 - Windows export not set up.

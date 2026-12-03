@@ -36,6 +36,43 @@
         "base:chill": 2,
         "base:warcry": 2
       }
+    },
+    {
+      "id": "base:deck_orla",
+      "name": "Anvil Oath",
+      "champion": "base:orla",
+      "cards": {
+        "base:orla": 3,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:smith": 3,
+        "base:iron_edge": 3,
+        "base:oath_plate": 2,
+        "base:fang": 2,
+        "base:charm": 2,
+        "base:satchel": 2,
+        "base:troll": 3,
+        "base:bolt": 2,
+        "base:demolish": 2
+      }
+    },
+    {
+      "id": "base:deck_sennet",
+      "name": "Keepers of the Hour",
+      "champion": "base:sennet",
+      "cards": {
+        "base:sennet": 3,
+        "base:acolyte": 3,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:mourner": 3,
+        "base:pyre": 3,
+        "base:archive": 3,
+        "base:war_drum": 2,
+        "base:shrine": 2,
+        "base:obelisk": 2,
+        "base:hasten": 3
+      }
     }
   ]
 }
