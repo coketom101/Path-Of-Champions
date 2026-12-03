@@ -71,7 +71,7 @@ func test_all_scripts_compile():
 			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd",
 			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd",
 			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd",
-			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd"]:
+			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -1095,6 +1095,7 @@ func test_run_rewards_currencies():
 # ---------- content tools ----------
 const Validator = preload("res://src/content/validator.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
+const UITheme = preload("res://src/ui/ui_theme.gd")
 const Describe = preload("res://src/content/describe.gd")
 
 func test_vocabulary_matches_schema():
@@ -1356,4 +1357,28 @@ func test_studio_bad_pack_is_reported_not_fatal():
 	ui.show_studio()
 	ui.studio.model.load_pack()
 	check(ui.studio.model.get_entry("cards", "custom:broken") != null, "studio still opens the broken entry so it can be fixed")
+	completed = true
+
+func test_every_screen_draws_in_the_new_style():
+	var ui = make_studio_ui("screens")
+	var before = ui.render_count
+	ui.menus.show_menu()
+	ui.menus.show_adventures()
+	ui.menus.show_battles()
+	for tab in ["relics", "rewards", "deck"]:
+		ui.menus._on_champion_tab("base:champ_veyra", tab)
+	ui.menus.show_constellation("base:champ_veyra")
+	check(ui.render_count == before + 7, "menu, adventures, battles, 3 champion tabs and constellation draw: %d" % (ui.render_count - before))
+	check(ui.CardWidget != null and UITheme.display(700, 2) != null, "display font loads from assets/fonts")
+	ui.start_game("base:enc_hours", 5)
+	check(ui._primary()[0] == "KEEP", "ring offers to keep the opening hand")
+	ui._on_hand(0)
+	check(ui._primary()[0] == "SWAP 1", "ring counts mulligan swaps")
+	ui._on_hand(0)
+	ui._on_confirm_mulligan()
+	check(ui._primary()[0] in ["PASS", "END ROUND", "WAIT"], "ring shows pass during the main phase: " + ui._primary()[0])
+	var drawn = ui.render_count
+	ui._on_toggle_log()
+	check(ui.show_log and ui.render_count == drawn + 1, "battle log opens")
+	ui._on_toggle_log()
 	completed = true

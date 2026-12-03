@@ -16,6 +16,7 @@ var kind = "cards"
 var selected = ""
 var working = {}
 var search_text = ""
+var cost_filter = -1
 var filter = ""
 var note = ""
 var io_path = "user://exports/my_content.json"
@@ -36,89 +37,150 @@ func show():
 	ui.screen_root.add_child(page)
 	_toolbar(page)
 	var tabs = HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 6)
+	tabs.add_theme_constant_override("separation", 2)
 	page.add_child(tabs)
 	for k in StudioModel.KINDS:
-		var b = _btn(tabs, KIND_LABELS[k], select_kind.bind(k))
-		b.custom_minimum_size = Vector2(110, 34)
-		if k == kind:
-			b.add_theme_stylebox_override("normal", UITheme.box(UITheme.PANEL_LIGHT, UITheme.GOLD, 2))
+		UITheme.tab(_btn(tabs, KIND_LABELS[k], select_kind.bind(k)), k == kind).custom_minimum_size = Vector2(0, 38)
+	var spacer = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.add_child(spacer)
+	var path = LineEdit.new()
+	path.text = io_path
+	path.custom_minimum_size.x = 260
+	path.tooltip_text = "File used by Export and Import"
+	path.text_changed.connect(func(t): io_path = t)
+	tabs.add_child(path)
+	_bar(tabs, "Export", on_export).tooltip_text = "Write your whole pack to the file on the left"
+	_bar(tabs, "Import", on_import).tooltip_text = "Add entries from a pack file (they are validated first)"
+	var line = ColorRect.new()
+	line.color = Color(UITheme.GOLD, 0.25)
+	line.custom_minimum_size.y = 1
+	page.add_child(line)
 	if note != "":
-		ui._add_label(page, note, 14, UITheme.GOLD)
+		ui._add_label(page, note, 13, UITheme.GOLD)
 	var cols = HBoxContainer.new()
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cols.add_theme_constant_override("separation", 10)
+	cols.add_theme_constant_override("separation", 12)
 	page.add_child(cols)
 	_list_panel(cols)
 	_editor_panel(cols)
 	_preview_panel(cols)
 	ui.render_count += 1
 
+func _bar(parent, text, callback):
+	var b = _btn(parent, text, callback)
+	var f = UITheme.display(700, 2)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", 12)
+	b.custom_minimum_size = Vector2(84, 32)
+	return b
+
 func _toolbar(page):
 	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("separation", 14)
 	page.add_child(row)
-	var title = ui._add_label(row, "CONTENT STUDIO" + ("  *" if model.dirty else ""), 24, UITheme.GOLD)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_btn(row, "Undo", on_undo).disabled = model.undo_stack.is_empty()
-	_btn(row, "Redo", on_redo).disabled = model.redo_stack.is_empty()
-	_btn(row, "Save pack", on_save)
-	_btn(row, "Playtest", on_playtest).disabled = not _can_playtest()
-	_btn(row, "Back", on_back)
-	var io = HBoxContainer.new()
-	io.add_theme_constant_override("separation", 6)
-	page.add_child(io)
-	ui._add_label(io, "Pack file:", 13, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_OFF
-	var path = LineEdit.new()
-	path.text = io_path
-	path.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	path.text_changed.connect(func(t): io_path = t)
-	io.add_child(path)
-	_btn(io, "Export my pack", on_export)
-	_btn(io, "Import pack", on_import)
+	UITheme.back(_btn(row, "Back", on_back)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var title = ui._add_label(row, "STUDIO", 30)
+	UITheme.heading(title, 34, UITheme.GOLD, 6, 700)
+	var status = ui._add_label(row, "UNSAVED CHANGES" if model.dirty else "SAVED", 11)
+	UITheme.heading(status, 11, UITheme.GOLD_BRIGHT if model.dirty else UITheme.FAINT, 3, 700)
+	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_bar(row, "Undo", on_undo).disabled = model.undo_stack.is_empty()
+	_bar(row, "Redo", on_redo).disabled = model.redo_stack.is_empty()
+	UITheme.primary(_bar(row, "Save pack", on_save)).custom_minimum_size.x = 110
+	_bar(row, "Playtest", on_playtest).disabled = not _can_playtest()
 
 func _list_panel(cols):
 	var panel = PanelContainer.new()
-	panel.custom_minimum_size.x = 250
+	panel.custom_minimum_size.x = 260
 	cols.add_child(panel)
 	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
 	var search = LineEdit.new()
-	search.placeholder_text = "Search..."
+	search.placeholder_text = "Search"
 	search.text = search_text
 	search.text_submitted.connect(func(t): search_text = t; show())
 	v.add_child(search)
+	if kind == "cards":
+		UITheme.caption(ui._add_label(v, "COST", 12))
+		var costs = HFlowContainer.new()
+		costs.add_theme_constant_override("h_separation", 4)
+		costs.add_theme_constant_override("v_separation", 4)
+		v.add_child(costs)
+		for c in range(8):
+			var b = _btn(costs, str(c) if c < 7 else "7+", func(): cost_filter = -1 if cost_filter == c else c; show())
+			UITheme.chip(b, cost_filter == c)
+			b.custom_minimum_size.x = 26
 	if kind in ["cards", "powers", "relics"]:
-		var options = [""] + (Vocab.CARD_TYPES if kind == "cards" else Vocab.RARITIES)
-		_option(v, options, filter, func(x): filter = x; show(), "All")
+		UITheme.caption(ui._add_label(v, "TYPE" if kind == "cards" else "RARITY", 12))
+		var types = HFlowContainer.new()
+		types.add_theme_constant_override("h_separation", 4)
+		types.add_theme_constant_override("v_separation", 4)
+		v.add_child(types)
+		for t in (Vocab.CARD_TYPES if kind == "cards" else Vocab.RARITIES):
+			UITheme.chip(_btn(types, t.capitalize(), func(): filter = "" if filter == t else t; show()), filter == t)
 	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
 	v.add_child(row)
-	_btn(row, "New", on_new).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var dup = _btn(row, "Duplicate", on_duplicate)
+	var add = AddTile.new()
+	add.pressed.connect(on_new)
+	add.tooltip_text = "Make a new entry from a template"
+	row.add_child(add)
+	var side = VBoxContainer.new()
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(side)
+	var dup = _bar(side, "Duplicate", on_duplicate)
 	dup.disabled = selected == ""
-	dup.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var del = _btn(row, "Delete", on_delete)
+	dup.tooltip_text = "Copy the selected entry into your pack (works for base content too)"
+	var del = _bar(side, "Delete", on_delete)
 	del.disabled = not model.is_custom(kind, selected)
-	del.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	var list = VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 2)
 	scroll.add_child(list)
 	for id in model.search(kind, search_text, filter):
 		var e = model.get_entry(kind, id)
+		if kind == "cards" and cost_filter >= 0 and (int(e.get("cost", 0)) != cost_filter if cost_filter < 7 else int(e.get("cost", 0)) < 7):
+			continue
 		var custom = model.is_custom(kind, id)
-		var b = _btn(list, "%s%s" % [e.get("name", id), "" if custom else "  (base)"], select_entry.bind(id))
+		var b = _btn(list, "%s%s" % [e.get("name", id), "" if custom else "   base"], select_entry.bind(id))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_override("font", ThemeDB.fallback_font)
 		b.add_theme_font_size_override("font_size", 13)
-		b.custom_minimum_size = Vector2(0, 30)
+		b.custom_minimum_size = Vector2(0, 28)
+		b.clip_text = true
+		var normal = UITheme.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 4)
 		if id == selected:
-			b.add_theme_stylebox_override("normal", UITheme.box(UITheme.PANEL_LIGHT, UITheme.GOLD, 2))
-		elif custom:
-			b.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
+			normal = UITheme.box(Color(UITheme.GOLD, 0.12), UITheme.GOLD, 1, 4)
+		b.add_theme_stylebox_override("normal", normal)
+		b.add_theme_stylebox_override("hover", UITheme.box(Color("#14205a"), Color(0, 0, 0, 0), 0, 4))
+		b.add_theme_color_override("font_color", Color("#f3d48a") if custom else Color("#c8cde6"))
+
+# Dashed "+" tile for creating a new entry.
+class AddTile extends Button:
+	func _init():
+		custom_minimum_size = Vector2(70, 70)
+		flat = true
+		focus_mode = Control.FOCUS_NONE
+		mouse_entered.connect(queue_redraw)
+		mouse_exited.connect(queue_redraw)
+	func _draw():
+		var col = Color("#e2b85a") if is_hovered() else Color(0.72, 0.58, 0.30, 0.8)
+		var r = Rect2(Vector2(2, 2), size - Vector2(4, 4))
+		for edge in [[r.position, Vector2(r.end.x, r.position.y)], [Vector2(r.end.x, r.position.y), r.end],
+				[r.end, Vector2(r.position.x, r.end.y)], [Vector2(r.position.x, r.end.y), r.position]]:
+			draw_dashed_line(edge[0], edge[1], col, 1.2, 4.0)
+		var c = size / 2
+		draw_arc(c, 13, 0, TAU, 32, col, 1.5, true)
+		draw_line(c + Vector2(-6, 0), c + Vector2(6, 0), col, 1.8)
+		draw_line(c + Vector2(0, -6), c + Vector2(0, 6), col, 1.8)
 
 func _editor_panel(cols):
 	var scroll = ScrollContainer.new()
@@ -155,7 +217,7 @@ func _preview_panel(cols):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	panel.add_child(v)
-	ui._add_label(v, "PREVIEW", 12, UITheme.DIM)
+	UITheme.caption(ui._add_label(v, "PREVIEW", 12))
 	if selected == "":
 		return
 	var e = model.get_entry(kind, selected)
@@ -210,6 +272,7 @@ func select_kind(k):
 	kind = k
 	selected = ""
 	filter = ""
+	cost_filter = -1
 	note = ""
 	show()
 
@@ -360,6 +423,8 @@ func _enum(form, label, options, d, key, none_label = ""):
 
 func _option(parent, options, current, on_pick, none_label = ""):
 	var pick = OptionButton.new()
+	pick.add_theme_font_override("font", ThemeDB.fallback_font)
+	pick.add_theme_font_size_override("font_size", 14)
 	pick.fit_to_longest_item = false
 	pick.clip_text = true
 	pick.custom_minimum_size.x = 140
@@ -409,7 +474,9 @@ func _ids_of(table_kind):
 
 func _section(form, title):
 	var l = ui._add_label(form, title, 15, UITheme.GOLD)
-	l.custom_minimum_size.y = 26
+	UITheme.heading(l, 14, UITheme.GOLD, 3, 700)
+	l.custom_minimum_size.y = 30
+	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	return l
 
 # ---------- kind forms ----------
@@ -475,14 +542,18 @@ func _fix_card_shape(d):
 func _keywords(form, d):
 	_section(form, "KEYWORDS")
 	var flow = HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
 	form.add_child(flow)
 	var ids = db().keywords.keys()
 	ids.sort()
 	for kw in ids:
-		var box = CheckBox.new()
+		var box = Button.new()
+		box.toggle_mode = true
 		box.text = db().keywords[kw]["name"]
 		box.tooltip_text = db().keywords[kw]["text"]
 		box.button_pressed = d.get("keywords", []).has(kw)
+		UITheme.chip(box, box.button_pressed)
 		box.toggled.connect(func(on):
 			var list = d.get("keywords", [])
 			if on and not list.has(kw):
@@ -651,6 +722,8 @@ func _abilities_editor(form, d):
 
 func _labeled_option(parent, ids, labels, current, on_pick, none_label = ""):
 	var pick = OptionButton.new()
+	pick.add_theme_font_override("font", ThemeDB.fallback_font)
+	pick.add_theme_font_size_override("font_size", 14)
 	pick.fit_to_longest_item = false
 	pick.clip_text = true
 	pick.custom_minimum_size.x = 140

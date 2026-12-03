@@ -1,13 +1,53 @@
 extends RefCounted
-# Shared look: deep night-sky panels with a gold accent. Colours live here so screens stay consistent.
+# Shared look: deep navy panels, thin blue borders, a gold accent and an engraved serif display face
+# (Cinzel, SIL Open Font License, assets/fonts). Colours and helpers live here so screens stay consistent.
 const GOLD = Color("#e2b85a")
-const GOLD_DIM = Color("#8c7238")
-const TEXT = Color(0.92, 0.90, 0.95)
-const DIM = Color(0.62, 0.60, 0.74)
-const PANEL = Color(0.07, 0.07, 0.14, 0.88)
-const PANEL_LIGHT = Color(0.12, 0.12, 0.22, 0.92)
-const SKY_TOP = Color(0.03, 0.03, 0.08)
-const SKY_BOTTOM = Color(0.09, 0.05, 0.16)
+const GOLD_BRIGHT = Color("#f3d48a")
+const GOLD_DIM = Color("#9a7a3a")
+const GOLD_DEEP = Color("#6e5222")
+const TEXT = Color("#ece6d6")
+const DIM = Color("#8f97b8")
+const FAINT = Color("#5a6390")
+const NAVY = Color(0.035, 0.055, 0.15, 0.90)
+const NAVY_LIGHT = Color(0.065, 0.10, 0.25, 0.95)
+const LINE = Color("#1f2b5e")
+const LINE_BRIGHT = Color("#3a4a8c")
+const PANEL = NAVY
+const PANEL_LIGHT = NAVY_LIGHT
+const SKY_TOP = Color("#03061a")
+const SKY_BOTTOM = Color("#0a0b24")
+const GOOD = Color(0.45, 0.95, 0.60)
+const BAD = Color(1.0, 0.45, 0.45)
+const FONT_PATH = "res://assets/fonts/Cinzel.ttf"
+
+static var _fonts = {}
+
+# The display face at a weight (400-900) and letter spacing in pixels. Null if the font file is missing.
+static func display(weight = 700, spacing = 1) -> Variant:
+	var key = "%d_%d" % [weight, spacing]
+	if _fonts.has(key):
+		return _fonts[key]
+	var base = _base_font()
+	if base == null:
+		return null
+	var v = FontVariation.new()
+	v.base_font = base
+	v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
+	v.spacing_glyph = spacing
+	_fonts[key] = v
+	return v
+
+static func _base_font() -> Variant:
+	if _fonts.has("base"):
+		return _fonts["base"]
+	var f = null
+	if ResourceLoader.exists(FONT_PATH):
+		f = load(FONT_PATH)
+	elif FileAccess.file_exists(FONT_PATH):
+		f = FontFile.new()
+		f.data = FileAccess.get_file_as_bytes(FONT_PATH)
+	_fonts["base"] = f
+	return f
 
 static func box(bg, border, width = 1, radius = 8):
 	var s = StyleBoxFlat.new()
@@ -15,31 +55,157 @@ static func box(bg, border, width = 1, radius = 8):
 	s.border_color = border
 	s.set_border_width_all(width)
 	s.set_corner_radius_all(radius)
-	s.content_margin_left = 10
-	s.content_margin_right = 10
+	s.content_margin_left = 12
+	s.content_margin_right = 12
 	s.content_margin_top = 6
 	s.content_margin_bottom = 6
+	s.anti_aliasing = true
+	return s
+
+static func glow_box(bg, border, glow, width = 1, radius = 8, glow_size = 8):
+	var s = box(bg, border, width, radius)
+	s.shadow_color = glow
+	s.shadow_size = glow_size
+	return s
+
+static func panel_box(radius = 12):
+	var s = box(NAVY, LINE, 1, radius)
+	s.shadow_color = Color(0, 0, 0, 0.45)
+	s.shadow_size = 14
+	s.content_margin_left = 16
+	s.content_margin_right = 16
+	s.content_margin_top = 14
+	s.content_margin_bottom = 14
 	return s
 
 static func build():
 	var t = Theme.new()
+	var btn_font = display(600, 1)
 	t.set_color("font_color", "Label", TEXT)
-	t.set_color("font_color", "Button", TEXT)
-	t.set_color("font_hover_color", "Button", GOLD)
-	t.set_color("font_pressed_color", "Button", GOLD)
-	t.set_color("font_disabled_color", "Button", Color(0.5, 0.48, 0.58))
-	t.set_stylebox("normal", "Button", box(PANEL_LIGHT, Color(0.30, 0.28, 0.42)))
-	t.set_stylebox("hover", "Button", box(Color(0.16, 0.14, 0.26, 0.95), GOLD, 2))
-	t.set_stylebox("pressed", "Button", box(Color(0.20, 0.16, 0.10, 0.95), GOLD, 2))
-	t.set_stylebox("disabled", "Button", box(Color(0.06, 0.06, 0.10, 0.8), Color(0.18, 0.17, 0.24)))
-	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-	t.set_stylebox("panel", "PanelContainer", box(PANEL, Color(0.25, 0.22, 0.36), 1, 10))
-	t.set_color("font_color", "OptionButton", TEXT)
-	t.set_stylebox("normal", "OptionButton", box(PANEL_LIGHT, GOLD_DIM))
-	t.set_stylebox("hover", "OptionButton", box(PANEL_LIGHT, GOLD, 2))
-	t.set_stylebox("normal", "LineEdit", box(Color(0.04, 0.04, 0.09), GOLD_DIM))
-	t.set_stylebox("normal", "TextEdit", box(Color(0.04, 0.04, 0.09), GOLD_DIM))
-	t.set_stylebox("normal", "SpinBox", box(Color(0.04, 0.04, 0.09), GOLD_DIM))
-	t.set_stylebox("background", "ProgressBar", box(Color(0.05, 0.05, 0.1), Color(0.25, 0.22, 0.36), 1, 4))
+	for cls in ["Button", "OptionButton", "CheckBox", "CheckButton"]:
+		t.set_color("font_color", cls, TEXT)
+		t.set_color("font_hover_color", cls, GOLD_BRIGHT)
+		t.set_color("font_pressed_color", cls, GOLD)
+		t.set_color("font_focus_color", cls, TEXT)
+		t.set_color("font_hover_pressed_color", cls, GOLD_BRIGHT)
+		t.set_color("font_disabled_color", cls, Color("#4f5878"))
+		t.set_stylebox("focus", cls, StyleBoxEmpty.new())
+	if btn_font != null:
+		t.set_font("font", "Button", btn_font)
+		t.set_font("font", "OptionButton", btn_font)
+	t.set_font_size("font_size", "Button", 15)
+	t.set_font_size("font_size", "OptionButton", 14)
+	t.set_stylebox("normal", "Button", box(Color("#0b1436"), Color("#2a3770")))
+	t.set_stylebox("hover", "Button", glow_box(Color("#101c48"), GOLD, Color(GOLD, 0.22), 1, 8, 6))
+	t.set_stylebox("pressed", "Button", box(Color("#1d1a24"), GOLD, 2))
+	t.set_stylebox("hover_pressed", "Button", box(Color("#1d1a24"), GOLD_BRIGHT, 2))
+	t.set_stylebox("disabled", "Button", box(Color(0.03, 0.05, 0.14, 0.7), Color("#1a2246")))
+	t.set_stylebox("panel", "PanelContainer", panel_box())
+	t.set_stylebox("normal", "OptionButton", box(Color("#0b1436"), Color("#2a3770")))
+	t.set_stylebox("hover", "OptionButton", box(Color("#101c48"), GOLD))
+	t.set_stylebox("pressed", "OptionButton", box(Color("#101c48"), GOLD))
+	t.set_stylebox("disabled", "OptionButton", box(Color(0.03, 0.05, 0.14, 0.7), Color("#1a2246")))
+	t.set_color("font_disabled_color", "OptionButton", Color("#4f5878"))
+	var popup = box(Color("#0a1230"), LINE_BRIGHT, 1, 6)
+	popup.shadow_color = Color(0, 0, 0, 0.5)
+	popup.shadow_size = 10
+	t.set_stylebox("panel", "PopupMenu", popup)
+	t.set_stylebox("hover", "PopupMenu", box(Color("#18265e"), Color(0, 0, 0, 0), 0, 4))
+	t.set_color("font_color", "PopupMenu", TEXT)
+	t.set_color("font_hover_color", "PopupMenu", GOLD_BRIGHT)
+	for cls in ["LineEdit", "TextEdit"]:
+		t.set_stylebox("normal", cls, box(Color("#060c24"), Color("#24306a"), 1, 6))
+		t.set_stylebox("focus", cls, box(Color("#060c24"), GOLD, 1, 6))
+		t.set_stylebox("read_only", cls, box(Color("#060c24"), LINE, 1, 6))
+		t.set_color("font_color", cls, TEXT)
+		t.set_color("font_placeholder_color", cls, FAINT)
+		t.set_color("caret_color", cls, GOLD)
+		t.set_color("selection_color", cls, Color(GOLD, 0.3))
+	t.set_stylebox("panel", "TooltipPanel", box(Color("#0a1230"), GOLD_DIM, 1, 6))
+	t.set_color("font_color", "TooltipLabel", TEXT)
+	for cls in ["VScrollBar", "HScrollBar"]:
+		t.set_stylebox("scroll", cls, box(Color(0, 0, 0, 0.15), Color(0, 0, 0, 0), 0, 3))
+		t.set_stylebox("grabber", cls, box(Color("#2a3770"), Color(0, 0, 0, 0), 0, 3))
+		t.set_stylebox("grabber_highlight", cls, box(GOLD_DIM, Color(0, 0, 0, 0), 0, 3))
+		t.set_stylebox("grabber_pressed", cls, box(GOLD, Color(0, 0, 0, 0), 0, 3))
+	t.set_stylebox("background", "ProgressBar", box(Color("#060c24"), LINE, 1, 4))
 	t.set_stylebox("fill", "ProgressBar", box(GOLD, GOLD, 0, 4))
+	t.set_color("font_color", "ProgressBar", TEXT)
 	return t
+
+# ---------- styling helpers ----------
+# Engraved serif heading.
+static func heading(label, font_size = 28, color = GOLD, spacing = 3, weight = 700):
+	var f = display(weight, spacing)
+	if f != null:
+		label.add_theme_font_override("font", f)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	if label is Label:
+		label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	return label
+
+# Small spaced caps label used above groups ("MODE", "COST", "FACTION").
+static func caption(label, color = GOLD_DIM):
+	return heading(label, 13, color, 2, 700)
+
+# Underlined tab: gold text and a gold underline when active.
+static func tab(b, active):
+	var on = StyleBoxFlat.new()
+	on.bg_color = Color(0, 0, 0, 0)
+	on.border_color = GOLD if active else Color(0, 0, 0, 0)
+	on.border_width_bottom = 2
+	on.content_margin_left = 14
+	on.content_margin_right = 14
+	on.content_margin_top = 8
+	on.content_margin_bottom = 8
+	var hover = on.duplicate()
+	hover.border_color = GOLD_DIM if not active else GOLD
+	for state in ["normal", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(state, on)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("hover_pressed", hover)
+	b.add_theme_color_override("font_color", GOLD if active else Color("#aab2d4"))
+	var f = display(700, 3)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", 15)
+	return b
+
+# Rounded filter chip ("pill").
+static func chip(b, active):
+	var s = box(Color(GOLD, 0.12) if active else Color(0, 0, 0, 0), GOLD if active else Color("#3a4677"), 1, 14)
+	s.content_margin_left = 10
+	s.content_margin_right = 10
+	s.content_margin_top = 2
+	s.content_margin_bottom = 2
+	var h = s.duplicate()
+	h.border_color = GOLD
+	b.add_theme_stylebox_override("normal", s)
+	b.add_theme_stylebox_override("pressed", s)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("hover_pressed", h)
+	b.add_theme_font_override("font", ThemeDB.fallback_font)
+	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_color_override("font_color", GOLD if active else Color("#c8cde6"))
+	b.custom_minimum_size = Vector2(0, 26)
+	return b
+
+# Compact "< BACK" style button used at the top-left of every screen.
+static func back(b):
+	b.text = "<  BACK"
+	var f = display(700, 3)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_color_override("font_color", Color("#aab2d4"))
+	b.add_theme_stylebox_override("normal", glow_box(Color("#081030"), Color("#2a3770"), Color(0.2, 0.3, 0.8, 0.18), 1, 6, 6))
+	b.custom_minimum_size = Vector2(104, 36)
+	return b
+
+# Big call-to-action (gold border, warm glow).
+static func primary(b):
+	b.add_theme_stylebox_override("normal", glow_box(Color("#1a1608"), GOLD, Color(GOLD, 0.18), 1, 8, 8))
+	b.add_theme_stylebox_override("hover", glow_box(Color("#2a210c"), GOLD_BRIGHT, Color(GOLD, 0.35), 2, 8, 12))
+	b.add_theme_color_override("font_color", GOLD_BRIGHT)
+	return b

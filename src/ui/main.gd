@@ -14,7 +14,12 @@ const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const StudioScreen = preload("res://src/ui/studio_screen.gd")
+const PassRing = preload("res://src/ui/pass_ring.gd")
+const LEFT_W = 160
+const RIGHT_W = 220
+const TABLE_W = 1280 - 28 - 160 - 220 - 20
 const PROFILE = "default"
+const VERSION = "0.8.0"
 const ME = 0
 const FOE = 1
 const CARD_WIDTH = 140
@@ -48,6 +53,9 @@ var battle_name = ""
 var progression
 var menus
 var studio = null
+var background
+var show_log = false
+var inspect_panel = null
 var base_db               # base content only; the studio edits on top of this
 var packs_root = "user://packs"   # tests point this elsewhere
 var content_problems = []
@@ -58,6 +66,7 @@ func _ready():
 	var bg = Starfield.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	background = bg
 	var margin = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for edge in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
@@ -76,6 +85,10 @@ func _ready():
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
 	show_menu()
+
+func set_mood(mood):
+	if background != null:
+		background.set_mood(mood)
 
 # ---------- content ----------
 # Rebuilds the card database from the base pack plus the player's own pack. Entries that fail
@@ -283,6 +296,7 @@ func _do(action):
 
 # ---------- widgets ----------
 func _clear_screen():
+	set_mood("screen")
 	for child in screen_root.get_children():
 		child.hide()
 		child.queue_free()
@@ -293,6 +307,9 @@ func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
+	# Short labels beside other controls would otherwise collapse to one letter per line.
+	if (parent is HBoxContainer or parent is HFlowContainer) and text.length() < 48 and not text.contains("\n"):
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	parent.add_child(l)
 	return l
 
@@ -300,6 +317,10 @@ func _add_button(parent, text, callback):
 	var b = Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(130, 38)
+	# Engraved caps suit short labels; sentences and multi-line buttons read better in the body face.
+	if text.length() > 26 or text.contains("\n"):
+		b.add_theme_font_override("font", ThemeDB.fallback_font)
+		b.add_theme_font_size_override("font_size", 14)
 	b.pressed.connect(callback)
 	parent.add_child(b)
 	return b
@@ -336,79 +357,276 @@ func _refresh():
 	if screen != "combat":
 		return
 	_clear_screen()
-	var columns = HBoxContainer.new()
-	columns.add_theme_constant_override("separation", 12)
-	screen_root.add_child(columns)
+	set_mood("battle")
+	var layout = VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 4)
+	screen_root.add_child(layout)
+	_top_bar(layout)
+	var cols = HBoxContainer.new()
+	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cols.add_theme_constant_override("separation", 10)
+	layout.add_child(cols)
+	var left = VBoxContainer.new()
+	left.custom_minimum_size.x = LEFT_W
+	cols.add_child(left)
 	var table = VBoxContainer.new()
 	table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	table.add_theme_constant_override("separation", 6)
-	columns.add_child(table)
-	var sidebar = VBoxContainer.new()
-	sidebar.custom_minimum_size.x = 270
-	columns.add_child(sidebar)
+	table.add_theme_constant_override("separation", 4)
+	cols.add_child(table)
+	var right = VBoxContainer.new()
+	right.custom_minimum_size.x = RIGHT_W
+	right.add_theme_constant_override("separation", 6)
+	cols.add_child(right)
+	_build_left(left)
 	_build_table(table)
-	_build_sidebar(sidebar)
+	_build_right(right)
+	_build_overlays()
 	_remember_state()
 	render_count += 1
 
-func _build_table(box):
-	_player_bar(box, FOE)
-	_fill_board(_board_zone(box), FOE)
-	var middle = HBoxContainer.new()
-	middle.custom_minimum_size.y = 52
-	middle.add_theme_constant_override("separation", 10)
-	box.add_child(middle)
-	var info = VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_theme_constant_override("separation", 0)
-	middle.add_child(info)
-	_add_label(info, "%s   -   Round %d" % [battle_name, game.round_num], 13, DIM_COLOR)
-	_add_label(info, _prompt(), 16, PROMPT_COLOR)
-	var stack_text = _stack_line()
-	if stack_text.strip_edges() != "":
-		_add_label(info, stack_text, 12, Color(0.75, 0.6, 1.0))
-	var controls = HBoxContainer.new()
-	controls.alignment = BoxContainer.ALIGNMENT_END
-	controls.add_theme_constant_override("separation", 8)
-	controls.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	middle.add_child(controls)
-	_build_controls(controls)
-	_fill_board(_board_zone(box), ME)
-	_player_bar(box, ME)
-	_fill_hand(box)
+func _bar_button(parent, text, callback):
+	var b = _add_button(parent, text, callback)
+	var f = UITheme.display(700, 2)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", 12)
+	b.custom_minimum_size = Vector2(96, 30)
+	return b
 
-func _player_bar(box, side):
+func _top_bar(box):
+	var bar = HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 8)
+	box.add_child(bar)
+	_bar_button(bar, "Save & quit" if run != null else "Menu", show_menu)
+	if run == null and game.phase != "over":
+		_bar_button(bar, "Restart", start_config.bind(battle_config))
+	var log_btn = _bar_button(bar, "Hide log" if show_log else "Log", _on_toggle_log)
+	log_btn.tooltip_text = "Show the battle log"
+	var title = _add_label(bar, battle_name.to_upper(), 13)
+	UITheme.heading(title, 13, UITheme.DIM, 4, 600)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.clip_text = true
+	var seed_label = _add_label(bar, "Seed %d" % seed_used, 11, UITheme.FAINT)
+	seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	seed_label.custom_minimum_size.x = 96
+	seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+func _build_left(box):
+	_side_plate(box, FOE)
+	box.add_child(_nexus_orb(FOE))
+	var gap = Control.new()
+	gap.custom_minimum_size.y = 98
+	box.add_child(gap)
+	var r = _add_label(box, "ROUND %d" % game.round_num, 16)
+	UITheme.heading(r, 16, UITheme.DIM, 4, 700)
+	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var gap2 = Control.new()
+	gap2.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(gap2)
+	box.add_child(_nexus_orb(ME))
+	_side_plate(box, ME)
+
+func _side_plate(box, side):
 	var pl = game.players[side]
 	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 6)
 	box.add_child(row)
+	row.add_child(HudWidgets.token(pl["attack_token"], side == FOE))
+	var name = _add_label(row, "ENEMY" if side == FOE else "YOU", 13)
+	UITheme.heading(name, 13, UITheme.GOLD if pl["attack_token"] else UITheme.TEXT, 3, 700)
+	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+func _nexus_orb(side):
+	var pl = game.players[side]
 	var orb = HudWidgets.nexus(pl["nexus"], pl["max_nexus"], side == FOE)
-	row.add_child(orb)
 	if last_nexus[side] > pl["nexus"]:
 		_float_number(orb, "-%d" % (last_nexus[side] - pl["nexus"]), Color(1.0, 0.4, 0.4))
 	elif last_nexus[side] != -1 and last_nexus[side] < pl["nexus"]:
 		_float_number(orb, "+%d" % (pl["nexus"] - last_nexus[side]), Color(0.5, 1.0, 0.5))
-	var col = VBoxContainer.new()
-	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(col)
-	var who = "ENEMY" if side == FOE else "YOU"
-	var title = _add_label(col, who + ("   -   ATTACK TOKEN" if pl["attack_token"] else ""), 14, PROMPT_COLOR if pl["attack_token"] else TEXT_COLOR)
-	title.autowrap_mode = TextServer.AUTOWRAP_OFF
-	col.add_child(HudWidgets.mana(pl["mana"], pl["gems"], pl["spell_mana"]))
-	var facts = _add_label(col, "Mana %d/%d   Spell mana %d   Hand %d   Deck %d" % [pl["mana"], pl["gems"], pl["spell_mana"],
-		pl["hand"].size(), pl["deck"].size()], 12, DIM_COLOR)
-	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
+	return orb
 
-func _board_zone(box):
+func _build_table(box):
+	_enemy_hand(box)
+	_fill_board(_board_zone(box, FOE), FOE)
+	var middle = PanelContainer.new()
+	var line = StyleBoxFlat.new()
+	line.bg_color = Color(0.02, 0.03, 0.10, 0.55)
+	line.border_color = Color(UITheme.GOLD, 0.25)
+	line.border_width_top = 1
+	line.border_width_bottom = 1
+	line.content_margin_left = 12
+	line.content_margin_right = 12
+	middle.add_theme_stylebox_override("panel", line)
+	middle.custom_minimum_size.y = 50
+	box.add_child(middle)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	middle.add_child(row)
+	var info = VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	info.add_theme_constant_override("separation", 0)
+	row.add_child(info)
+	var prompt = _add_label(info, _prompt(), 15, PROMPT_COLOR)
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var stack_text = _stack_line()
+	if stack_text.strip_edges() != "":
+		var st = _add_label(info, stack_text, 12, Color(0.75, 0.65, 1.0))
+		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fill_board(_board_zone(box, ME), ME)
+	_fill_hand(box)
+
+func _enemy_hand(box):
+	var strip = Control.new()
+	strip.custom_minimum_size.y = 40
+	strip.clip_contents = true
+	strip.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.add_child(strip)
+	var n = game.players[FOE]["hand"].size()
+	var step = 34.0
+	var left = (TABLE_W - (58 + step * max(0, n - 1))) / 2.0
+	strip.tooltip_text = "Enemy hand: %d card(s)" % n
+	for i in range(n):
+		var w = CardWidget.new()
+		w.custom_minimum_size = Vector2(58, 82)
+		w.size = w.custom_minimum_size
+		w.setup({"back": true})
+		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		w.position = Vector2(left + step * i, -46)
+		w.rotation_degrees = (i - (n - 1) / 2.0) * -2.0
+		strip.add_child(w)
+
+func _board_zone(box, side):
 	var panel = PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.05, 0.11, 0.55), Color(0.35, 0.30, 0.50, 0.6), 1, 14))
-	panel.custom_minimum_size.y = 166
+	var s = UITheme.box(Color(0.03, 0.05, 0.14, 0.45), Color(0.30, 0.38, 0.70, 0.35), 1, 16)
+	if side == ME:
+		s.border_color = Color(0.45, 0.55, 0.95, 0.45)
+	panel.add_theme_stylebox_override("panel", s)
+	panel.custom_minimum_size.y = 168
 	box.add_child(panel)
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 12)
 	panel.add_child(row)
 	return row
+
+func _build_right(box):
+	_deck_pile(box, FOE)
+	var em = HudWidgets.mana(game.players[FOE]["mana"], game.players[FOE]["gems"], game.players[FOE]["spell_mana"])
+	box.add_child(em)
+	var gap = Control.new()
+	gap.custom_minimum_size.y = 46
+	box.add_child(gap)
+	var p = _primary()
+	var holder = CenterContainer.new()
+	box.add_child(holder)
+	var ring = PassRing.new()
+	ring.setup(p[0], p[1] != null and game.error == "", p[2], game.round_num)
+	if p[1] != null:
+		ring.pressed.connect(p[1])
+	holder.add_child(ring)
+	var controls = VBoxContainer.new()
+	controls.alignment = BoxContainer.ALIGNMENT_CENTER
+	controls.add_theme_constant_override("separation", 6)
+	box.add_child(controls)
+	_build_controls(controls)
+	var gap2 = Control.new()
+	gap2.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(gap2)
+	box.add_child(HudWidgets.mana(game.players[ME]["mana"], game.players[ME]["gems"], game.players[ME]["spell_mana"]))
+	_deck_pile(box, ME)
+
+func _deck_pile(box, side):
+	var pl = game.players[side]
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	var pile = Control.new()
+	pile.custom_minimum_size = Vector2(50, 66)
+	row.add_child(pile)
+	for i in range(min(3, pl["deck"].size())):
+		var w = CardWidget.new()
+		w.custom_minimum_size = Vector2(44, 60)
+		w.size = w.custom_minimum_size
+		w.setup({"back": true})
+		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		w.position = Vector2(i * 2, 4 - i * 2)
+		pile.add_child(w)
+	var col = VBoxContainer.new()
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	col.add_theme_constant_override("separation", -4)
+	row.add_child(col)
+	var count = _add_label(col, str(pl["deck"].size()), 28)
+	UITheme.heading(count, 28, Color.WHITE, 0, 800)
+	var facts = _add_label(col, "deck  -  hand %d" % pl["hand"].size(), 11, UITheme.DIM)
+	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
+	row.tooltip_text = "%s deck: %d card(s). Hand: %d." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size()]
+
+func _build_overlays():
+	var overlay = Control.new()
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen_root.add_child(overlay)
+	inspect_panel = PanelContainer.new()
+	inspect_panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), UITheme.GOLD_DIM, Color(0, 0, 0, 0.6), 1, 10, 16))
+	inspect_panel.custom_minimum_size = Vector2(300, 0)
+	inspect_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inspect_panel.visible = false
+	overlay.add_child(inspect_panel)
+	inspect_label = _add_label(inspect_panel, inspect_text, 13)
+	inspect_label.custom_minimum_size.x = 276
+	inspect_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if show_log:
+		var logs = PanelContainer.new()
+		logs.position = Vector2(1252 - 380, 44)
+		logs.size = Vector2(380, 560)
+		overlay.add_child(logs)
+		var lv = VBoxContainer.new()
+		logs.add_child(lv)
+		var h = _add_label(lv, "BATTLE LOG", 13)
+		UITheme.caption(h)
+		var log_scroll = ScrollContainer.new()
+		log_scroll.custom_minimum_size = Vector2(348, 500)
+		log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		lv.add_child(log_scroll)
+		var log_label = _add_label(log_scroll, _log_text(), 12)
+		log_label.custom_minimum_size.x = 336
+	if game.phase == "over":
+		var banner = _add_label(overlay, "VICTORY" if game.winner == ME else ("DRAW" if game.winner == 2 else "DEFEAT"), 72)
+		UITheme.heading(banner, 72, UITheme.GOLD_BRIGHT if game.winner == ME else Color(0.85, 0.55, 0.55), 14, 900)
+		banner.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+		banner.add_theme_constant_override("outline_size", 10)
+		banner.add_theme_color_override("font_shadow_color", Color(UITheme.GOLD, 0.35) if game.winner == ME else Color(0, 0, 0, 0.5))
+		banner.add_theme_constant_override("shadow_outline_size", 24)
+		banner.position = Vector2(LEFT_W + 10, 300)
+		banner.size = Vector2(TABLE_W, 100)
+		banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		banner.pivot_offset = banner.size / 2
+		banner.scale = Vector2(0.8, 0.8)
+		banner.modulate.a = 0.0
+		var t = banner.create_tween().set_parallel(true)
+		t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(banner, "modulate:a", 1.0, 0.3)
+
+func _on_toggle_log():
+	show_log = not show_log
+	_refresh()
+
+func _show_inspect(text, w):
+	_on_inspect(text)
+	if not is_instance_valid(inspect_panel) or text == "":
+		return
+	var gp = w.global_position - screen_root.global_position
+	var x = gp.x + w.size.x + 18 if gp.x < 640 else gp.x - 320
+	var y = clamp(gp.y - 40, 40, 520)
+	inspect_panel.position = Vector2(clamp(x, 0, 1252 - 300), y)
+	inspect_panel.reset_size()
+	inspect_panel.visible = true
+
+func _hide_inspect():
+	if is_instance_valid(inspect_panel):
+		inspect_panel.visible = false
 
 func _float_number(parent, text, color):
 	var f = HudWidgets.floating(text, color)
@@ -456,33 +674,6 @@ func _unit_info(u):
 	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
 		"damaged": u["damage"] > 0, "keywords": _kw_names(game.keywords_of(u)), "status": status, "text": data.get("text", "")}
-
-func _build_sidebar(box):
-	var details = PanelContainer.new()
-	box.add_child(details)
-	var dv = VBoxContainer.new()
-	details.add_child(dv)
-	_add_label(dv, "CARD DETAILS", 12, DIM_COLOR)
-	var detail_scroll = ScrollContainer.new()
-	detail_scroll.custom_minimum_size.y = 300
-	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	dv.add_child(detail_scroll)
-	inspect_label = _add_label(detail_scroll, inspect_text, 13)
-	inspect_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var logs = PanelContainer.new()
-	logs.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(logs)
-	var lv = VBoxContainer.new()
-	logs.add_child(lv)
-	_add_label(lv, "BATTLE LOG (newest first)", 12, DIM_COLOR)
-	var log_scroll = ScrollContainer.new()
-	log_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	lv.add_child(log_scroll)
-	var log_label = _add_label(log_scroll, _log_text(), 12)
-	log_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_add_label(box, "Seed %d" % seed_used, 11, DIM_COLOR)
-	_add_button(box, "Save and quit to menu" if run != null else "Leave to main menu", show_menu)
 
 func _log_text():
 	var lines = []
@@ -541,51 +732,61 @@ func _prompt():
 
 func _pass_text():
 	if not game.stack.is_empty():
-		return "Let spell resolve"
+		return "Resolve"
 	if game.phase == "combat_response":
 		return "Fight!"
 	if game.phase == "block":
 		return "OK"
 	return "End round" if game.passes >= 1 else "Pass"
 
-func _build_controls(row):
-	if game.phase == "over" and run != null:
-		_add_button(row, "Continue adventure" if game.winner == ME else "See results", _on_battle_done)
-		return
+# The main action shown on the round ring: [caption, callback or null, highlighted].
+func _primary():
 	if game.phase == "over":
-		_add_button(row, "Play again", start_config.bind(battle_config))
-		if studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
-			_add_button(row, "Back to studio", show_studio)
-		_add_button(row, "Main menu", show_menu)
-		return
+		if run != null:
+			return ["CONTINUE" if game.winner == ME else "RESULTS", _on_battle_done, true]
+		return ["AGAIN", start_config.bind(battle_config), false]
 	if game.phase == "mulligan":
-		var keep = "Keep this hand" if mulligan_pick.is_empty() else "Swap %d card(s)" % mulligan_pick.size()
-		_add_button(row, keep, _on_confirm_mulligan)
-		return
+		return ["KEEP" if mulligan_pick.is_empty() else "SWAP %d" % mulligan_pick.size(), _on_confirm_mulligan, true]
 	if game.priority != ME:
-		return
+		return ["WAIT", null, false]
 	if selected_hand != -1:
-		_add_button(row, "Cancel", _on_clear)
-		return
+		return ["CANCEL", _on_clear, false]
 	if _defending():
-		var text = "No blocks" if blocks.is_empty() else "Confirm %d block(s)" % blocks.size()
-		_add_button(row, text, _on_confirm_blocks)
-	else:
-		_add_button(row, _pass_text(), _on_pass)
-	if game.can_attack(ME):
-		var attack = _add_button(row, "Attack with %d" % attack_group.size(), _on_attack)
-		attack.disabled = attack_group.is_empty()
-		_add_button(row, "Select all attackers", _on_select_all)
+		return ["NO BLOCK" if blocks.is_empty() else "BLOCK %d" % blocks.size(), _on_confirm_blocks, not blocks.is_empty()]
+	if not attack_group.is_empty() and game.can_attack(ME):
+		return ["ATTACK %d" % attack_group.size(), _on_attack, true]
+	return [_pass_text().to_upper(), _on_pass, false]
+
+# Secondary actions under the ring.
+func _build_controls(box):
+	if game.phase == "over":
+		if run == null:
+			if studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
+				_bar_button(box, "Back to studio", show_studio)
+			_bar_button(box, "Main menu", show_menu)
+		return
+	if game.phase == "mulligan" or game.priority != ME or selected_hand != -1:
+		return
+	if not _defending() and game.can_attack(ME):
+		var all = _bar_button(box, "Select all", _on_select_all)
+		all.tooltip_text = "Choose every unit that can attack"
+		if not attack_group.is_empty():
+			_bar_button(box, "Pass instead", _on_clear_and_pass)
 	if not blocks.is_empty() or not attack_group.is_empty():
-		_add_button(row, "Clear", _on_clear)
+		_bar_button(box, "Clear", _on_clear)
+
+func _on_clear_and_pass():
+	attack_group = {}
+	selected_unit = -1
+	_on_pass()
 
 func _fill_board(row, side):
 	var pl = game.players[side]
 	if pl["board"].is_empty() and pl["landmarks"].is_empty():
-		var empty = _add_label(row, "(enemy board is empty)" if side == FOE else "(your board is empty)", 13, DIM_COLOR)
-		empty.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var empty = _add_label(row, "ENEMY BOARD" if side == FOE else "YOUR BOARD", 13)
+		UITheme.heading(empty, 13, Color(UITheme.FAINT, 0.6), 6, 600)
 	for u in pl["board"]:
-		var w = _card_widget(row, _unit_info(u), _unit_mark(u, side), Vector2(112, 150), true,
+		var w = _card_widget(row, _unit_info(u), _unit_mark(u, side), Vector2(112, 152), true,
 			_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
 		if last_health.has(u["uid"]) and last_health[u["uid"]] > game.health_of(u):
 			_float_number(w, "-%d" % (last_health[u["uid"]] - game.health_of(u)), Color(1.0, 0.4, 0.4))
@@ -593,15 +794,17 @@ func _fill_board(row, side):
 			w.scale = Vector2(0.5, 0.5)
 			w.modulate.a = 0.0
 			var t = w.create_tween().set_parallel(true)
-			t.tween_property(w, "scale", Vector2.ONE, 0.18)
+			t.tween_property(w, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			t.tween_property(w, "modulate:a", 1.0, 0.18)
+		if _in_combat(u["uid"]) or attack_group.has(u["uid"]):
+			w.position.y += -10 if side == ME else 10
 	for l in pl["landmarks"]:
 		var info = _card_info(l["card"])
 		info["countdown"] = l["countdown"]
 		info.erase("cost")
 		if _is_target(l["uid"]):
 			info["status"] = ["(valid target)"]
-		_card_widget(row, info, "target" if _is_target(l["uid"]) else "none", Vector2(112, 150), true,
+		_card_widget(row, info, "target" if _is_target(l["uid"]) else "none", Vector2(112, 152), true,
 			_on_landmark.bind(l["uid"]), CardView.details(game, side, l["card"]))
 
 func _card_widget(parent, info, mark, card_size, compact, callback, detail):
@@ -610,7 +813,8 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	w.size = card_size
 	w.setup(info, mark, compact)
 	w.pressed.connect(callback)
-	w.mouse_entered.connect(_on_inspect.bind(detail))
+	w.mouse_entered.connect(func(): _show_inspect(detail, w))
+	w.mouse_exited.connect(_hide_inspect)
 	parent.add_child(w)
 	return w
 
@@ -618,13 +822,13 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 func _fill_hand(box):
 	var hand = game.players[ME]["hand"]
 	var holder = Control.new()
-	holder.custom_minimum_size = Vector2(0, 196)
+	holder.custom_minimum_size = Vector2(0, 206)
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)
-	var card_size = Vector2(128, 180)
-	var avail = 1280 - 2 * 14 - 270 - 12
+	var card_size = Vector2(134, 188)
+	var avail = TABLE_W
 	var n = hand.size()
-	var step = 136.0 if n <= 1 else min(136.0, (avail - card_size.x - 20) / float(n - 1))
+	var step = 142.0 if n <= 1 else min(142.0, (avail - card_size.x - 20) / float(n - 1))
 	var total = card_size.x + step * max(0, n - 1)
 	var left = max(0.0, (avail - total) / 2.0)
 	var mid = (n - 1) / 2.0
@@ -642,8 +846,8 @@ func _fill_hand(box):
 			mark = "playable"
 		var w = _card_widget(holder, info, mark, card_size, false, _on_hand.bind(i), CardView.details(game, ME, id))
 		var offset = i - mid
-		w.position = Vector2(left + step * i, 10 + abs(offset) * abs(offset) * 1.6 - (12 if mark == "selected" else 0))
-		w.rotation_degrees = offset * 2.2
+		w.position = Vector2(left + step * i, 14 + abs(offset) * abs(offset) * 1.8 - (18 if mark == "selected" else 0))
+		w.rotation_degrees = offset * 2.4
 		if mark == "none" and game.phase != "mulligan":
 			w.dim = true
 
@@ -867,6 +1071,14 @@ func screenshot_setup(scenario):
 			while steps < 400 and game.phase != "over" and not (game.round_num >= 5 and game.priority == ME and game.phase == "main"):
 				steps += 1
 				_do(bot.choose(game, ME))
+		"victory":
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			var bot2 = AIPlayer.new("aggressive")
+			var n = 0
+			while n < 2000 and game.phase != "over":
+				n += 1
+				_do(bot2.choose(game, ME))
 		"champions":
 			progression.add_xp("base:champ_veyra", 2500)
 			progression.grant_relic("base:relic_old_tome")
@@ -875,6 +1087,18 @@ func screenshot_setup(scenario):
 			menus.show_champions("base:champ_veyra")
 		"adventures":
 			menus.show_adventures()
+		"cards":
+			_clear_screen()
+			var flow = HFlowContainer.new()
+			flow.add_theme_constant_override("h_separation", 18)
+			flow.add_theme_constant_override("v_separation", 18)
+			screen_root.add_child(flow)
+			for id in ["base:veyra", "base:recruit", "base:bolt", "base:oath_plate", "base:war_drum", "base:frost_colossus", "base:sable", "base:troll"]:
+				if db.cards.has(id):
+					_card_widget(flow, _card_info(id), "playable" if id == "base:bolt" else "none", Vector2(170, 240), false, func(): pass, "")
+			for id in ["base:troll", "base:shieldbearer"]:
+				_card_widget(flow, _card_info(id), "none", Vector2(112, 150), true, func(): pass, "")
+			_card_widget(flow, {"back": true}, "none", Vector2(112, 150), true, func(): pass, "")
 		"studio", "studio_rules":
 			packs_root = "user://shot_packs"
 			reload_content()

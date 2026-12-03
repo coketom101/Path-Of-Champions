@@ -1,21 +1,28 @@
 extends Button
-# A drawn card: frame, cost gem, procedural sigil art, name banner, rules text and stat badges.
+# A drawn card: frame, cost gem, procedural painted art, name plate, keyword tags, rules text and stat badges.
 # Everything is drawn in code from card data, so no image assets are needed (custom art can be added later).
+# info: name, cost, power, health, kind, type, text, keywords, id, base_power, base_health, damaged,
+#       countdown, status, subtitle, back (draw the card back instead).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
-const FRAME_COLORS = {"unit": Color(0.32, 0.26, 0.45), "champion": Color("#e2b85a"), "spell": Color(0.30, 0.52, 0.86),
-	"equipment": Color(0.32, 0.74, 0.60), "landmark": Color(0.78, 0.48, 0.30)}
-const BODY_COLORS = {"unit": Color(0.10, 0.09, 0.17), "champion": Color(0.16, 0.12, 0.07), "spell": Color(0.06, 0.10, 0.20),
-	"equipment": Color(0.05, 0.14, 0.12), "landmark": Color(0.16, 0.09, 0.06)}
+const FRAME_COLORS = {"unit": Color("#7f8bc4"), "champion": Color("#e2b85a"), "spell": Color("#5aa0ff"),
+	"equipment": Color("#5fd0a8"), "landmark": Color("#e08a4a")}
+# Sky palettes for the art: [top, horizon, glow]
+const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
+	"champion": [Color("#2a1a12"), Color("#b8742c"), Color("#ffe2a0")],
+	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
+	"equipment": [Color("#06201e"), Color("#2f8a74"), Color("#c0ffe8")],
+	"landmark": [Color("#24100a"), Color("#a8502a"), Color("#ffc890")]}
 const MARK_COLORS = {"playable": Color(0.40, 0.95, 0.55), "selected": Color("#e2b85a"), "target": Color(0.40, 0.82, 1.0),
 	"committed": Color(1.0, 0.55, 0.18)}
 
-var info = {}          # name, cost, power, health, kind, type, text, keywords, id, base_power, base_health, damaged, countdown, status
+var info = {}
 var mark = "none"
 var compact = false    # board units: no rules text, bigger stats
 var dim = false
 var name_label
 var text_label
+var _art_cache = null  # [size, kind, polys...] recomputed when size changes
 
 func setup(card_info, card_mark = "none", is_compact = false):
 	info = card_info
@@ -25,145 +32,351 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	flat = true
 	focus_mode = Control.FOCUS_NONE
 	clip_contents = false
-	name_label = _label(13 if not compact else 12, Color(0.97, 0.95, 0.90))
+	if info.get("back", false) or info.get("art_only", false):
+		resized.connect(queue_redraw)
+		return self
+	name_label = _label(13 if not compact else 11, Color(0.98, 0.96, 0.90))
+	var f = UITheme.display(700, 0)
+	if f != null:
+		name_label.add_theme_font_override("font", f)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	name_label.text = info.get("name", "")
 	name_label.clip_text = false
 	name_label.max_lines_visible = 2
-	if name_label.text.length() > 14:
-		name_label.add_theme_font_size_override("font_size", 11 if compact else 12)
-	text_label = _label(11, Color(0.86, 0.85, 0.92))
-	text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if name_label.text.length() > 13:
+		name_label.add_theme_font_size_override("font_size", 10 if compact else 11)
+	text_label = RichTextLabel.new()
+	text_label.bbcode_enabled = true
+	text_label.scroll_active = false
+	text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text_label.clip_contents = true
+	var fs = 11 if not compact else 10
+	text_label.add_theme_font_size_override("normal_font_size", fs)
+	text_label.add_theme_font_size_override("bold_font_size", fs)
+	text_label.add_theme_color_override("default_color", Color(0.88, 0.87, 0.93))
+	text_label.add_theme_constant_override("line_separation", -2)
+	add_child(text_label)
 	var lines = []
 	if not info.get("keywords", []).is_empty():
-		lines.append(", ".join(PackedStringArray(info["keywords"])))
+		lines.append("[color=#f3d48a][b]%s[/b][/color]" % _esc("  ".join(PackedStringArray(info["keywords"]))))
 	for s in info.get("status", []):
-		lines.append(s)
+		lines.append("[color=#ffb070]%s[/color]" % _esc(s))
 	if not compact and info.get("text", "") != "":
-		lines.append(info["text"])
-	text_label.text = "\n".join(PackedStringArray(lines))
+		lines.append(_esc(info["text"]))
+	text_label.text = "[center]" + "\n".join(PackedStringArray(lines)) + "[/center]"
 	resized.connect(_layout)
 	mouse_entered.connect(func(): _hover(true))
 	mouse_exited.connect(func(): _hover(false))
 	_layout()
 	return self
 
+static func _esc(t):
+	return str(t).replace("[", "[lb]")
+
 func _label(font_size, color):
 	var l = Label.new()
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	l.add_theme_constant_override("outline_size", 3)
+	l.add_theme_constant_override("line_spacing", -2)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.clip_text = true
 	add_child(l)
 	return l
 
+func _art_bottom():
+	return size.y * (0.50 if not compact else 0.56)
+
 func _layout():
 	var w = size.x
 	var h = size.y
-	var art_bottom = h * (0.42 if not compact else 0.40)
-	name_label.position = Vector2(8, art_bottom + 2)
-	var name_h = 36 if not compact else 34
+	var ab = _art_bottom()
+	var name_h = 30 if not compact else 28
+	name_label.position = Vector2(6, ab - name_h * 0.45)
 	name_label.size = Vector2(w - 12, name_h)
-	name_label.position.x = 6
-	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text_label.position = Vector2(8, art_bottom + name_h)
-	text_label.size = Vector2(w - 16, max(10, h - art_bottom - name_h - 26))
-	text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	text_label.position = Vector2(8, ab + name_h * 0.55)
+	text_label.size = Vector2(w - 16, max(10, h - ab - name_h * 0.55 - (22 if not compact else 14)))
 	pivot_offset = size / 2
+	_art_cache = null
 	queue_redraw()
 
 func _hover(on):
 	var t = create_tween()
-	t.tween_property(self, "scale", Vector2(1.06, 1.06) if on else Vector2.ONE, 0.08)
+	t.tween_property(self, "scale", Vector2(1.07, 1.07) if on else Vector2.ONE, 0.09)
 	z_index = 5 if on else 0
 
 func _kind():
 	return info.get("kind", "unit")
 
 func _draw():
-	var w = size.x
-	var h = size.y
-	var frame = FRAME_COLORS.get(_kind(), FRAME_COLORS["unit"])
-	var body = BODY_COLORS.get(_kind(), BODY_COLORS["unit"])
 	var rect = Rect2(Vector2.ZERO, size)
-	# Highlight glow
 	if MARK_COLORS.has(mark):
 		var glow = MARK_COLORS[mark]
-		for i in range(3):
-			var pad = 6 - i * 2
-			draw_style_box(_rounded(Color(glow, 0.18 + 0.12 * i), Color(0, 0, 0, 0), 0, 12), rect.grow(pad))
-	draw_style_box(_rounded(body, frame, 2 if mark == "none" else 3, 10), rect)
-	# Art window with a procedural sigil
-	var art_bottom = h * (0.42 if not compact else 0.40)
-	var art = Rect2(6, 6, w - 12, art_bottom - 6)
-	_draw_art(art, frame)
-	# Cost gem
+		for i in range(4):
+			draw_style_box(_rounded(Color(glow, 0.10 + 0.08 * i), Color(0, 0, 0, 0), 0, 14), rect.grow(8 - i * 2))
+	if info.get("back", false):
+		_draw_back(rect)
+		return
+	if info.get("art_only", false):
+		_draw_art(rect)
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(UITheme.GOLD, 0.5), 1, 10), rect)
+		return
+	var frame = FRAME_COLORS.get(_kind(), FRAME_COLORS["unit"])
+	var champ = _kind() == "champion"
+	# Shadow, body and frame
+	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, 12), Rect2(3, 5, size.x, size.y))
+	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, 10), rect)
+	var ab = _art_bottom()
+	var art = Rect2(5, 5, size.x - 10, ab - 5)
+	_draw_art(art)
+	# Text panel: dark gradient below the art
+	var panel = Rect2(5, ab, size.x - 10, size.y - ab - 5)
+	for i in range(8):
+		var t = float(i) / 8.0
+		draw_rect(Rect2(panel.position.x, panel.position.y + panel.size.y * t, panel.size.x, panel.size.y / 8.0 + 1),
+			Color("#121a3c").lerp(Color("#070b1e"), t))
+	# Name plate
+	var plate_h = 22 if not compact else 20
+	var plate = Rect2(3, ab - plate_h * 0.5, size.x - 6, plate_h)
+	draw_style_box(_rounded(Color(0.02, 0.03, 0.09, 0.92), Color(frame, 0.75), 1, 4), plate)
+	draw_line(Vector2(plate.position.x + 10, plate.end.y + 2), Vector2(plate.end.x - 10, plate.end.y + 2), Color(frame, 0.35), 1.0)
+	# Frame border (double line for champions)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.95), 2 if not champ else 3, 10), rect)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.10), 1, 8), rect.grow(-4))
+	if champ:
+		_draw_crest(Vector2(size.x / 2, 6), frame)
+	# Cost gem: navy with a gold ring
 	if info.has("cost"):
-		var c = Vector2(16, 16)
-		draw_circle(c, 14, Color(0.06, 0.10, 0.25))
-		draw_circle(c, 12, Color(0.20, 0.45, 0.95))
-		draw_arc(c, 13, 0, TAU, 24, Color(0.75, 0.88, 1.0), 1.5, true)
-		_center_text(str(info["cost"]), c, 15, Color.WHITE)
-	# Countdown badge
+		var c = Vector2(17, 17)
+		draw_circle(c, 15, Color(0, 0, 0, 0.5))
+		draw_circle(c, 14, Color("#0b1640"))
+		draw_circle(c, 11, Color("#14245e"))
+		draw_arc(c, 14, 0, TAU, 32, UITheme.GOLD, 2.0, true)
+		_center_text(str(info["cost"]), c, 16, Color.WHITE, true)
 	if int(info.get("countdown", -1)) >= 0:
-		var cc = Vector2(w - 16, 16)
-		draw_circle(cc, 13, Color(0.35, 0.15, 0.05))
-		draw_arc(cc, 13, 0, TAU, 24, UITheme.GOLD, 2, true)
-		_center_text(str(info["countdown"]), cc, 14, UITheme.GOLD)
+		var cc = Vector2(size.x - 17, 17)
+		draw_circle(cc, 14, Color("#2a1206"))
+		draw_arc(cc, 14, 0, TAU, 32, UITheme.GOLD, 2, true)
+		for k in range(12):
+			var ang = TAU * k / 12.0
+			draw_line(cc + Vector2(cos(ang), sin(ang)) * 10, cc + Vector2(cos(ang), sin(ang)) * 12, Color(UITheme.GOLD, 0.6), 1)
+		_center_text(str(info["countdown"]), cc, 14, UITheme.GOLD_BRIGHT, true)
 	# Stat badges
+	var r = 13 if not compact else 14
 	if info.has("power"):
-		var pc = Vector2(16, h - 16)
+		var pc = Vector2(r + 3, size.y - r - 3)
 		var buffed_p = int(info["power"]) > int(info.get("base_power", info["power"]))
-		draw_circle(pc, 14, Color(0.25, 0.12, 0.04))
-		draw_circle(pc, 12, Color(0.85, 0.52, 0.12))
-		_center_text(str(info["power"]), pc, 15, Color(0.6, 1.0, 0.6) if buffed_p else Color.WHITE)
+		_badge(pc, r, Color("#d88a1e"), Color("#5a3006"))
+		_center_text(str(info["power"]), pc, 15, Color(0.7, 1.0, 0.7) if buffed_p else Color.WHITE, true)
 	if info.has("health"):
-		var hc = Vector2(w - 16, h - 16)
-		draw_circle(hc, 14, Color(0.25, 0.04, 0.06))
-		draw_circle(hc, 12, Color(0.78, 0.15, 0.20))
+		var hc = Vector2(size.x - r - 3, size.y - r - 3)
+		_badge(hc, r, Color("#c42a3a"), Color("#4a0a12"))
 		var col = Color.WHITE
 		if info.get("damaged", false):
-			col = Color(1.0, 0.55, 0.55)
+			col = Color(1.0, 0.6, 0.6)
 		elif int(info["health"]) > int(info.get("base_health", info["health"])):
-			col = Color(0.6, 1.0, 0.6)
-		_center_text(str(info["health"]), hc, 15, col)
-	if info.get("type", "") in ["spell", "landmark", "equipment", "power"] and not compact:
-		_center_text(info.get("subtitle", info["type"].capitalize()), Vector2(w / 2, h - 12), 10, Color(frame, 0.9))
+			col = Color(0.7, 1.0, 0.7)
+		_center_text(str(info["health"]), hc, 15, col, true)
+	var type_line = _type_line()
+	if type_line != "" and not compact:
+		_center_text(type_line, Vector2(size.x / 2, size.y - 10), 9, Color(frame.lightened(0.2), 0.9), true)
 	if dim:
-		draw_rect(rect, Color(0, 0, 0, 0.35))
+		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, 10), rect)
 
-func _draw_art(art, frame):
-	var seed_value = hash(info.get("id", info.get("name", "")))
-	var a = Color(frame.darkened(0.55), 1.0)
-	var b = Color(frame.darkened(0.15), 1.0)
-	var bands = 10
+func _type_line():
+	if info.has("subtitle"):
+		return str(info["subtitle"]).to_upper()
+	var t = info.get("type", "")
+	if t in ["spell", "landmark", "equipment", "power"]:
+		return t.to_upper()
+	if _kind() == "champion" and not info.has("power"):
+		return "CHAMPION"
+	return ""
+
+func _badge(c, r, fill, dark):
+	draw_circle(c + Vector2(0, 1.5), r + 1, Color(0, 0, 0, 0.55))
+	draw_circle(c, r, dark)
+	draw_circle(c, r - 2, fill)
+	draw_circle(c + Vector2(-r * 0.25, -r * 0.3), r * 0.45, Color(1, 1, 1, 0.14))
+	draw_arc(c, r, 0, TAU, 28, Color(1, 0.9, 0.7, 0.55), 1.2, true)
+
+func _draw_crest(at, color):
+	var pts = PackedVector2Array([at + Vector2(-14, 0), at + Vector2(-10, -8), at + Vector2(-5, -2), at + Vector2(0, -11),
+		at + Vector2(5, -2), at + Vector2(10, -8), at + Vector2(14, 0)])
+	var fill = pts.duplicate()
+	fill.append(at + Vector2(14, 3))
+	fill.append(at + Vector2(-14, 3))
+	draw_colored_polygon(fill, Color("#3a2608"))
+	pts.append(at + Vector2(14, 3))
+	pts.append(at + Vector2(-14, 3))
+	pts.append(pts[0])
+	draw_polyline(pts, color, 1.5, true)
+
+func _draw_back(rect):
+	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, 10), Rect2(3, 5, size.x, size.y))
+	draw_style_box(_rounded(Color("#13236a"), Color("#c9a24a"), 2, 10), rect)
+	var inner = rect.grow(-6)
+	for i in range(10):
+		var t = float(i) / 10.0
+		draw_rect(Rect2(inner.position.x, inner.position.y + inner.size.y * t, inner.size.x, inner.size.y / 10.0 + 1),
+			Color("#1a2f86").lerp(Color("#0a1440"), t))
+	var step = 14.0
+	var off = -inner.size.y
+	while off < inner.size.x:
+		var a = inner.position + Vector2(off, 0)
+		var b = a + Vector2(inner.size.y, inner.size.y)
+		var a2 = inner.position + Vector2(off + inner.size.y, 0)
+		var b2 = a2 + Vector2(-inner.size.y, inner.size.y)
+		for seg in [[a, b], [a2, b2]]:
+			var p0 = _clip_point(seg[0], seg[1], inner)
+			var p1 = _clip_point(seg[1], seg[0], inner)
+			if p0 != null and p1 != null:
+				draw_line(p0, p1, Color(0.55, 0.65, 1.0, 0.06), 1.0)
+		off += step
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(UITheme.GOLD, 0.35), 1, 6), inner)
+	var c = rect.get_center()
+	var r = min(rect.size.x, rect.size.y) * 0.18
+	draw_circle(c, r * 1.8, Color(0.4, 0.5, 1.0, 0.08))
+	draw_arc(c, r, 0, TAU, 40, UITheme.GOLD, 2.0, true)
+	draw_arc(c, r * 0.6, 0, TAU, 40, Color(UITheme.GOLD, 0.6), 1.2, true)
+	for k in range(4):
+		var ang = TAU * k / 4.0 + PI / 4
+		draw_line(c + Vector2(cos(ang), sin(ang)) * r * 1.15, c + Vector2(cos(ang), sin(ang)) * r * 1.55, Color(UITheme.GOLD, 0.7), 1.2, true)
+
+# Moves `p` along the segment towards `q` until it is inside `r` (null if the segment misses `r`).
+func _clip_point(p, q, r) -> Variant:
+	for i in range(33):
+		var t = float(i) / 32.0
+		var x = p.lerp(q, t)
+		if r.has_point(x):
+			return x
+	return null
+
+# ---------- procedural art ----------
+# A small painted scene per card, seeded by its id: sky, a glowing moon, stars, layered ridges and a
+# type sigil. Shapes are cached and only rebuilt when the card is resized.
+func _draw_art(art):
+	var kind = _kind()
+	var sky = SKIES.get(kind, SKIES["unit"])
+	var rng = RandomNumberGenerator.new()
+	rng.seed = hash(str(info.get("id", info.get("name", ""))))
+	var hue_shift = 0.0 if kind == "champion" else rng.randf_range(-0.04, 0.04)
+	var top = _shift(sky[0], hue_shift)
+	var horizon = _shift(sky[1], hue_shift)
+	var glow = sky[2]
+	var bands = 14
 	for i in range(bands):
 		var t = float(i) / bands
-		draw_rect(Rect2(art.position.x, art.position.y + art.size.y * t, art.size.x, art.size.y / bands + 1), a.lerp(b, t * t))
-	var center = art.get_center()
-	var r = min(art.size.x, art.size.y) * 0.34
-	var points = 3 + abs(seed_value) % 5
-	var turn = float(abs(seed_value >> 4) % 100) / 100.0 * TAU
-	var glow = Color(1, 1, 1, 0.10)
-	draw_circle(center, r * 1.25, glow)
-	var poly = PackedVector2Array()
-	for i in range(points * 2):
-		var rad = r if i % 2 == 0 else r * 0.45
-		var ang = turn + TAU * i / (points * 2)
-		poly.append(center + Vector2(cos(ang), sin(ang)) * rad)
-	draw_colored_polygon(poly, Color(1, 1, 1, 0.22))
-	poly.append(poly[0])
-	draw_polyline(poly, Color(1, 1, 1, 0.55), 1.5, true)
-	draw_arc(center, r * 0.32, 0, TAU, 20, Color(1, 1, 1, 0.6), 1.5, true)
+		draw_rect(Rect2(art.position.x, art.position.y + art.size.y * t, art.size.x, art.size.y / bands + 1), top.lerp(horizon, pow(t, 1.4)))
+	# Stars
+	for i in range(int(art.size.x * art.size.y / 900.0)):
+		var p = art.position + Vector2(rng.randf() * art.size.x, rng.randf() * art.size.y * 0.55)
+		draw_circle(p, rng.randf_range(0.4, 1.1), Color(1, 1, 1, rng.randf_range(0.25, 0.8)))
+	# Moon or sun with halo
+	var side = rng.randf_range(0.14, 0.30)
+	if rng.randf() < 0.5:
+		side = 1.0 - side
+	var moon = art.position + Vector2(art.size.x * side, art.size.y * rng.randf_range(0.16, 0.32))
+	var mr = art.size.x * rng.randf_range(0.08, 0.14)
+	for k in range(5):
+		draw_circle(moon, mr * (2.6 - k * 0.35), Color(glow, 0.05 + k * 0.02))
+	draw_circle(moon, mr, Color(glow, 0.85))
+	draw_circle(moon + Vector2(mr * 0.35, -mr * 0.2), mr * 0.85, Color(glow.lerp(horizon, 0.35), 0.5))
+	# Ridges, back to front
+	var ridge_cols = [horizon.darkened(0.30).lerp(top, 0.15), horizon.darkened(0.58).lerp(top, 0.35), top.darkened(0.55)]
+	for layer in range(3):
+		var base_y = art.position.y + art.size.y * (0.56 + layer * 0.14)
+		var amp = art.size.y * (0.22 - layer * 0.05)
+		var col = ridge_cols[layer]
+		var pts = PackedVector2Array()
+		pts.append(Vector2(art.position.x, art.end.y))
+		var steps = 16 - layer * 4
+		var y = base_y - rng.randf() * amp * 0.5
+		for s in range(steps + 1):
+			var x = art.position.x + art.size.x * s / steps
+			y = clamp(y + rng.randf_range(-amp, amp) * 0.75, base_y - amp, base_y + amp * 0.35)
+			pts.append(Vector2(x, min(y, art.end.y)))
+		pts.append(Vector2(art.end.x, art.end.y))
+		draw_colored_polygon(pts, col)
+		var rim = PackedVector2Array()
+		for q in range(1, pts.size() - 1):
+			rim.append(pts[q])
+		draw_polyline(rim, Color(glow, 0.12 + 0.05 * (2 - layer)), 1.0, true)
+	# Sigil
+	var center = art.position + Vector2(art.size.x * 0.5, art.size.y * 0.52)
+	var sr = min(art.size.x, art.size.y) * 0.24
+	draw_circle(center, sr * 1.15, Color(glow, 0.08))
+	_draw_sigil(kind, center, sr, Color(glow, 0.85))
+	# Bottom fade into the name plate
+	for i in range(6):
+		var t = float(i) / 6.0
+		draw_rect(Rect2(art.position.x, art.end.y - 14 + 14 * t, art.size.x, 14.0 / 6.0 + 1), Color(0.02, 0.03, 0.09, t * 0.8))
 
-func _center_text(s, at, font_size, color):
-	var font = get_theme_default_font()
+func _shift(c, dh):
+	return Color.from_hsv(fposmod(c.h + dh, 1.0), c.s, c.v)
+
+func _draw_sigil(kind, c, r, col):
+	var lw = 1.6
+	match kind:
+		"unit":   # shield
+			var pts = PackedVector2Array([c + Vector2(-r * 0.7, -r * 0.75), c + Vector2(r * 0.7, -r * 0.75), c + Vector2(r * 0.7, 0),
+				c + Vector2(0, r * 0.9), c + Vector2(-r * 0.7, 0), c + Vector2(-r * 0.7, -r * 0.75)])
+			draw_colored_polygon(pts, Color(0, 0, 0, 0.25))
+			draw_polyline(pts, col, lw, true)
+			draw_line(c + Vector2(0, -r * 0.6), c + Vector2(0, r * 0.6), Color(col, 0.6), lw * 0.8, true)
+			draw_line(c + Vector2(-r * 0.5, -r * 0.2), c + Vector2(r * 0.5, -r * 0.2), Color(col, 0.6), lw * 0.8, true)
+		"champion":   # crown over a star
+			var pts = PackedVector2Array([c + Vector2(-r * 0.8, r * 0.3), c + Vector2(-r * 0.8, -r * 0.45), c + Vector2(-r * 0.4, -r * 0.05),
+				c + Vector2(0, -r * 0.7), c + Vector2(r * 0.4, -r * 0.05), c + Vector2(r * 0.8, -r * 0.45), c + Vector2(r * 0.8, r * 0.3)])
+			pts.append(pts[0])
+			draw_colored_polygon(pts, Color(0, 0, 0, 0.25))
+			draw_polyline(pts, col, lw, true)
+			for x in [-0.8, 0.0, 0.8]:
+				draw_circle(c + Vector2(r * x, -r * (0.45 if x != 0.0 else 0.7) - 3), 2.2, col)
+			draw_line(c + Vector2(-r * 0.8, r * 0.55), c + Vector2(r * 0.8, r * 0.55), col, lw, true)
+		"spell":   # rune circle
+			draw_arc(c, r, 0, TAU, 40, col, lw, true)
+			draw_arc(c, r * 0.72, 0, TAU, 40, Color(col, 0.6), 1.0, true)
+			var tri = PackedVector2Array()
+			for k in range(4):
+				var ang = -PI / 2 + TAU * k / 3.0
+				tri.append(c + Vector2(cos(ang), sin(ang)) * r * 0.72)
+			draw_polyline(tri, col, lw, true)
+			for k in range(8):
+				var ang = TAU * k / 8.0
+				draw_line(c + Vector2(cos(ang), sin(ang)) * r * 0.86, c + Vector2(cos(ang), sin(ang)) * r * 1.0, col, 1.0, true)
+		"equipment":   # sword
+			draw_line(c + Vector2(0, -r), c + Vector2(0, r * 0.45), col, lw * 1.8, true)
+			draw_line(c + Vector2(-r * 0.45, r * 0.45), c + Vector2(r * 0.45, r * 0.45), col, lw * 1.4, true)
+			draw_line(c + Vector2(0, r * 0.45), c + Vector2(0, r * 0.9), col, lw * 1.6, true)
+			draw_circle(c + Vector2(0, r * 0.95), 2.5, col)
+		"landmark":   # tower
+			var pts = PackedVector2Array([c + Vector2(-r * 0.45, r * 0.8), c + Vector2(-r * 0.35, -r * 0.4), c + Vector2(-r * 0.5, -r * 0.4),
+				c + Vector2(-r * 0.5, -r * 0.75), c + Vector2(r * 0.5, -r * 0.75), c + Vector2(r * 0.5, -r * 0.4), c + Vector2(r * 0.35, -r * 0.4),
+				c + Vector2(r * 0.45, r * 0.8)])
+			pts.append(pts[0])
+			draw_colored_polygon(pts, Color(0, 0, 0, 0.25))
+			draw_polyline(pts, col, lw, true)
+			draw_rect(Rect2(c + Vector2(-r * 0.1, r * 0.35), Vector2(r * 0.2, r * 0.45)), Color(col, 0.7))
+		_:   # star (powers, relics)
+			var pts = PackedVector2Array()
+			for i in range(11):
+				var rad = r if i % 2 == 0 else r * 0.42
+				var ang = -PI / 2 + TAU * i / 10.0
+				pts.append(c + Vector2(cos(ang), sin(ang)) * rad)
+			draw_colored_polygon(pts, Color(col, 0.18))
+			draw_polyline(pts, col, lw, true)
+
+func _center_text(s, at, font_size, color, display = false):
+	var font = UITheme.display(800, 0) if display else null
+	if font == null:
+		font = get_theme_default_font()
 	var dims = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
-	var pos = at + Vector2(-dims.x / 2, dims.y / 4 + 1)
-	draw_string_outline(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color(0, 0, 0, 0.8))
+	var pos = at + Vector2(-dims.x / 2, font.get_ascent(font_size) - dims.y / 2)
+	draw_string_outline(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color(0, 0, 0, 0.85))
 	draw_string(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 static func _rounded(bg, border, width, radius):

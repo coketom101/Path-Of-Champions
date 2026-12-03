@@ -3,6 +3,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
+const NodeButton = preload("res://src/ui/node_button.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -31,58 +32,161 @@ func _panel(parent, min_size = Vector2.ZERO):
 
 func _header(title, back = true):
 	ui._clear_screen()
+	ui.set_mood("screen")
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 12)
 	ui.screen_root.add_child(page)
 	var top = HBoxContainer.new()
+	top.add_theme_constant_override("separation", 22)
 	page.add_child(top)
-	var t = ui._add_label(top, title, 28, UITheme.GOLD)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if back:
-		ui._add_button(top, "Back", ui.show_menu)
+		var b = ui._add_button(top, "Back", ui.show_menu)
+		UITheme.back(b)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var t = ui._add_label(top, title.to_upper(), 30, UITheme.GOLD)
+	UITheme.heading(t, 34, UITheme.GOLD, 5, 700)
+	t.autowrap_mode = TextServer.AUTOWRAP_OFF
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_child(_rule())
 	if ui.message != "":
 		ui._add_label(page, ui.message, 15, UITheme.GOLD)
 	return page
+
+# A thin gold line that fades out to the right.
+func _rule():
+	var r = Rule.new()
+	r.custom_minimum_size = Vector2(0, 2)
+	return r
+
+class Rule extends Control:
+	func _draw():
+		var n = 24
+		for i in range(n):
+			var t = float(i) / n
+			draw_rect(Rect2(size.x * t, 0, size.x / n + 1, 1), Color(0.89, 0.72, 0.35, 0.55 * (1.0 - t)))
+
+# Menu entry: an outlined diamond and engraved caps; the diamond fills and the text turns gold on hover.
+class MenuItem extends Button:
+	var caption = ""
+	func _ready():
+		flat = true
+		alignment = HORIZONTAL_ALIGNMENT_LEFT
+		focus_mode = Control.FOCUS_NONE
+		mouse_entered.connect(queue_redraw)
+		mouse_exited.connect(queue_redraw)
+	func _draw():
+		var c = Vector2(10, size.y / 2)
+		var hot = is_hovered() and not disabled
+		var col = Color("#e2b85a") if hot else Color(0.65, 0.55, 0.35, 0.9)
+		var pts = PackedVector2Array([c + Vector2(0, -7), c + Vector2(7, 0), c + Vector2(0, 7), c + Vector2(-7, 0), c + Vector2(0, -7)])
+		if hot:
+			draw_colored_polygon(pts, Color(col, 0.9))
+			draw_line(Vector2(36, size.y - 4), Vector2(size.x * 0.8, size.y - 4), Color(col, 0.35), 1.0)
+		draw_polyline(pts, col, 1.5, true)
+
+func _menu_item(parent, text, caption, callback, tip = ""):
+	var b = MenuItem.new()
+	b.caption = caption
+	b.text = "    " + text
+	b.tooltip_text = tip
+	b.custom_minimum_size = Vector2(460, 50)
+	var f = UITheme.display(700, 4)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", 28)
+	b.add_theme_color_override("font_color", UITheme.TEXT)
+	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
+	b.pressed.connect(callback)
+	parent.add_child(b)
+	if caption != "":
+		var m = MarginContainer.new()
+		m.add_theme_constant_override("margin_left", 46)
+		m.add_theme_constant_override("margin_top", -8)
+		parent.add_child(m)
+		var l = ui._add_label(m, caption, 13, UITheme.GOLD_DIM)
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	return b
 
 # ---------- main menu ----------
 func show_menu():
 	ui.screen = "menu"
 	ui.run = null
-	var page = _header("PATH OF CHAMPIONS", false)
-	ui._add_label(page, "Offline Edition  -  a roguelike card adventure", 16, UITheme.DIM)
-	var adv = ui.profile["adventures"]
-	ui._add_label(page, "Adventures won %d / lost %d     Battles won %d / lost %d     Relics owned %d" % [adv["won"], adv["lost"],
-		ui.profile["wins"], ui.profile["losses"], _relic_count()], 14, UITheme.DIM)
-	var center = CenterContainer.new()
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(center)
+	ui._clear_screen()
+	ui.set_mood("menu")
+	var page = Control.new()
+	page.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui.screen_root.add_child(page)
+	# Fanned champion cards on the right
+	var fan = Control.new()
+	fan.position = Vector2(640, 150)
+	page.add_child(fan)
+	var champs = db().champions.keys()
+	champs.sort()
+	var shown = []
+	for id in champs:
+		var card = db().champions[id].get("card", "")
+		if db().cards.has(card) and shown.size() < 3:
+			shown.append([id, card])
+	var spots = [[Vector2(20, 70), -14.0], [Vector2(330, 70), 14.0], [Vector2(175, 20), 0.0]]
+	for i in range(shown.size()):
+		var w = ui._card_widget(fan, ui._card_info(shown[i][1]), "none", Vector2(220, 308), false,
+			show_champions.bind(shown[i][0]), "")
+		w.position = spots[i][0]
+		w.rotation_degrees = spots[i][1]
+		w.tooltip_text = "Open %s" % db().champions[shown[i][0]]["name"]
+	# Title block
+	var left = VBoxContainer.new()
+	left.position = Vector2(56, 40)
+	left.add_theme_constant_override("separation", 0)
+	page.add_child(left)
+	var t1 = ui._add_label(left, "PATH OF", 40)
+	UITheme.heading(t1, 40, Color("#b48a3c"), 14, 800)
+	var t2 = ui._add_label(left, "CHAMPIONS", 78)
+	UITheme.heading(t2, 78, Color("#d6a64e"), 4, 900)
+	t2.add_theme_color_override("font_outline_color", Color("#2a1a06"))
+	t2.add_theme_constant_override("outline_size", 6)
+	t2.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	t2.add_theme_constant_override("shadow_offset_y", 4)
+	var sub = ui._add_label(left, "OFFLINE EDITION  -  CARD ADVENTURES", 15)
+	UITheme.heading(sub, 15, Color("#9aa3c8"), 6, 600)
+	var spacer = Control.new()
+	spacer.custom_minimum_size.y = 34
+	left.add_child(spacer)
 	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 14)
-	col.custom_minimum_size.x = 520
-	center.add_child(col)
+	col.add_theme_constant_override("separation", 4)
+	left.add_child(col)
 	var saved = ui.saves.load_run(ui.PROFILE)
 	if saved != null and db().adventures.has(saved.get("adventure", "")):
 		var name = db().adventures[saved["adventure"]]["name"]
 		var champ = db().cards[saved["champion"]]["name"] if db().cards.has(saved.get("champion", "")) else "?"
-		_big(col, "CONTINUE ADVENTURE\n%s as %s  -  Nexus %d/%d, %d gold" % [name, champ, saved["nexus"], saved["max_nexus"],
+		_menu_item(col, "CONTINUE", "%s as %s  -  Nexus %d/%d  -  %d gold" % [name, champ, saved["nexus"], saved["max_nexus"],
 			saved["gold"]], ui.resume_adventure)
-		ui._add_button(col, "Abandon this run", ui.abandon_run)
+		var ab = ui._add_button(col, "Abandon this run", ui.abandon_run)
+		ab.flat = true
+		ab.custom_minimum_size = Vector2(0, 26)
+		ab.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		ab.add_theme_font_size_override("font_size", 12)
+		ab.add_theme_color_override("font_color", UITheme.FAINT)
 	else:
-		_big(col, "START ADVENTURE\nChoose an adventure and a champion", show_adventures)
-	_big(col, "CHAMPIONS & RELICS\nLevels, rewards and relic loadouts", show_champions)
-	_big(col, "SINGLE BATTLES\nQuick fights with fixed decks", show_battles)
-	_big(col, "CONTENT STUDIO\nMake cards, powers, relics, decks, battles and champions", ui.show_studio)
+		_menu_item(col, "ADVENTURE", "", show_adventures, "Choose an adventure and a champion")
+	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
+	_menu_item(col, "BATTLES", "", show_battles, "Quick fights with fixed decks")
+	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
+	if ui.message != "":
+		ui._add_label(left, ui.message, 14, UITheme.GOLD)
 	if not ui.content_problems.is_empty():
-		ui._add_label(col, "%d custom entr%s left out because of problems. Open the studio to fix them." % [ui.content_problems.size(),
+		ui._add_label(left, "%d custom entr%s left out because of problems. Open the studio to fix them." % [ui.content_problems.size(),
 			"y" if ui.content_problems.size() == 1 else "ies"], 13, UITheme.GOLD)
-	ui._add_label(page, "All cards, champions and art are original placeholders.", 12, UITheme.DIM)
+	# Footer
+	var adv = ui.profile["adventures"]
+	var stats = ui._add_label(page, "Adventures won %d   -   Battles won %d   -   Relics %d" % [adv["won"], ui.profile["wins"], _relic_count()], 12, UITheme.FAINT)
+	stats.position = Vector2(56, 740)
+	stats.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var mark = ui._add_label(page, "OFFLINE EDITION  %s" % ui.VERSION, 12)
+	UITheme.heading(mark, 12, UITheme.FAINT, 5, 600)
+	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
+	mark.position = Vector2(1000, 740)
 	ui.render_count += 1
-
-func _big(parent, text, callback):
-	var b = ui._add_button(parent, text, callback)
-	b.custom_minimum_size = Vector2(520, 74)
-	b.add_theme_font_size_override("font_size", 17)
-	return b
 
 func _relic_count():
 	var n = 0
@@ -94,148 +198,276 @@ func _relic_count():
 func show_adventures():
 	ui.screen = "adventures"
 	var page = _header("Choose an adventure")
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	var list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 14)
+	scroll.add_child(list)
 	var ids = db().adventures.keys()
 	ids.sort()
 	for id in ids:
 		var adv = db().adventures[id]
-		var box = _panel(page)
-		var stars = ""
-		for i in range(int(adv.get("difficulty", 1))):
-			stars += "*"
-		ui._add_label(box, "%s   %s" % [adv["name"], stars], 20, UITheme.GOLD)
-		ui._add_label(box, adv.get("description", ""), 14)
+		var panel = PanelContainer.new()
+		list.add_child(panel)
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 20)
+		panel.add_child(row)
+		var art = ui.CardWidget.new()
+		art.custom_minimum_size = Vector2(300, 220)
+		art.setup({"art_only": true, "id": id, "kind": "landmark" if int(adv.get("difficulty", 1)) >= 3 else "unit"})
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(art)
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", 6)
+		row.add_child(col)
+		UITheme.heading(ui._add_label(col, adv["name"].to_upper(), 26), 26, UITheme.GOLD, 4, 700)
+		var meta = HBoxContainer.new()
+		meta.add_theme_constant_override("separation", 14)
+		col.add_child(meta)
+		meta.add_child(StarRow.make(int(adv.get("difficulty", 1)), max(3, int(adv.get("difficulty", 1)))))
 		var done = int(ui.profile["adventures"]["completed"].get(id, 0))
-		ui._add_label(box, "Completed %d time(s)." % done if done > 0 else "Not completed yet.", 13, UITheme.DIM)
-		var row = HFlowContainer.new()
-		row.add_theme_constant_override("h_separation", 10)
-		box.add_child(row)
+		ui._add_label(meta, "Completed %d time(s)" % done if done > 0 else "Not completed yet", 13, UITheme.DIM)
+		ui._add_label(col, adv.get("description", ""), 14)
+		UITheme.caption(ui._add_label(col, "CHOOSE YOUR CHAMPION", 13))
+		var champs = HBoxContainer.new()
+		champs.add_theme_constant_override("separation", 14)
+		col.add_child(champs)
 		for champ in adv["champions"]:
 			var why = prog().why_locked(champ)
 			var c = db().champions[champ]
-			var b = ui._add_button(row, "%s\nLevel %d%s" % [c["name"], prog().level(champ), "" if why == "" else "  -  " + why],
-				ui.start_adventure.bind(id, champ))
-			b.custom_minimum_size = Vector2(250, 56)
-			b.disabled = why != ""
+			var holder = VBoxContainer.new()
+			holder.add_theme_constant_override("separation", 2)
+			champs.add_child(holder)
+			var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(96, 132), true,
+				ui.start_adventure.bind(id, champ), "")
+			w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
+			w.dim = why != ""
+			var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
+			UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
+			lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ui.render_count += 1
 
+# A row of drawn stars (difficulty, champion stars).
+class StarRow extends Control:
+	var filled = 0
+	var total = 6
+	static func make(f, t):
+		var r = StarRow.new()
+		r.filled = f
+		r.total = t
+		r.custom_minimum_size = Vector2(t * 22, 20)
+		r.tooltip_text = "%d of %d" % [f, t]
+		return r
+	func _draw():
+		for i in range(total):
+			var c = Vector2(10 + i * 22, 10)
+			var pts = PackedVector2Array()
+			for k in range(11):
+				var rad = 9.0 if k % 2 == 0 else 3.8
+				var ang = -PI / 2 + TAU * k / 10.0
+				pts.append(c + Vector2(cos(ang), sin(ang)) * rad)
+			if i < filled:
+				draw_colored_polygon(pts, Color("#e2b85a"))
+			draw_polyline(pts, Color("#e2b85a") if i < filled else Color("#4a5280"), 1.2, true)
+
 # ---------- champions ----------
+var champion_tab = "relics"
+
 func show_champions(champ_id = ""):
 	ui.screen = "champions"
 	if champ_id != "":
 		selected_champion = champ_id
 	if selected_champion == "" or not db().champions.has(selected_champion):
 		selected_champion = db().champions.keys()[0]
-	var page = _header("Champions & relics")
+	var page = _header("Champions")
 	var cols = HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 14)
+	cols.add_theme_constant_override("separation", 16)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(cols)
-	var list = _panel(cols, Vector2(260, 0))
-	ids_sorted(list)
+	_roster(cols)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cols.add_child(scroll)
 	var detail = VBoxContainer.new()
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	detail.add_theme_constant_override("separation", 10)
+	detail.add_theme_constant_override("separation", 12)
 	scroll.add_child(detail)
 	_champion_detail(detail, selected_champion)
 	ui.render_count += 1
 
-func ids_sorted(list):
-	ui._add_label(list, "ROSTER", 13, UITheme.DIM)
+func _roster(cols):
+	var panel = PanelContainer.new()
+	panel.custom_minimum_size.x = 250
+	cols.add_child(panel)
+	var v = VBoxContainer.new()
+	panel.add_child(v)
+	UITheme.caption(ui._add_label(v, "ROSTER", 13))
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(scroll)
+	var grid = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 8)
+	scroll.add_child(grid)
 	for id in db().champions:
 		var c = db().champions[id]
 		var why = prog().why_locked(id)
-		var b = ui._add_button(list, "%s\nLevel %d%s" % [c["name"], prog().level(id), "" if why == "" else "  (locked)"], show_champions.bind(id))
-		b.custom_minimum_size = Vector2(240, 54)
-		if id == selected_champion:
-			b.add_theme_stylebox_override("normal", UITheme.box(UITheme.PANEL_LIGHT, UITheme.GOLD, 2))
+		var holder = VBoxContainer.new()
+		holder.add_theme_constant_override("separation", 0)
+		grid.add_child(holder)
+		var w = ui._card_widget(holder, ui._card_info(c["card"]), "selected" if id == selected_champion else "none", Vector2(100, 136), true,
+			show_champions.bind(id), "")
+		w.dim = why != ""
+		w.tooltip_text = c["name"] + ("" if why == "" else "\n" + why)
+		var lv = ui._add_label(holder, "LV %d%s" % [prog().level(id), "" if why == "" else "  -  LOCKED"], 11)
+		UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
+		lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+# Kept for older callers and tests.
+func ids_sorted(list):
+	for id in db().champions:
+		ui._add_button(list, db().champions[id]["name"], show_champions.bind(id))
 
 func _champion_detail(box, id):
 	var c = db().champions[id]
-	var top = _panel(box)
-	ui._add_label(top, c["name"], 24, UITheme.GOLD)
-	ui._add_label(top, "%s  -  %s" % [c.get("region", ""), c.get("description", "")], 14, UITheme.DIM)
+	var hero = HBoxContainer.new()
+	hero.add_theme_constant_override("separation", 22)
+	box.add_child(hero)
+	var card_holder = Control.new()
+	card_holder.custom_minimum_size = Vector2(210, 296)
+	hero.add_child(card_holder)
+	ui._card_widget(card_holder, ui._card_info(c["card"]), "none", Vector2(206, 290), false, func(): pass, "")
+	var info = VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_theme_constant_override("separation", 8)
+	hero.add_child(info)
+	UITheme.caption(ui._add_label(info, c.get("region", "").to_upper(), 13))
+	UITheme.heading(ui._add_label(info, c["name"].to_upper(), 30), 30, UITheme.GOLD, 3, 800)
+	ui._add_label(info, c.get("description", ""), 14, UITheme.DIM)
 	var why = prog().why_locked(id)
 	if why != "":
-		ui._add_label(top, "LOCKED: " + why, 15, UITheme.GOLD)
+		ui._add_label(info, "LOCKED: " + why, 15, UITheme.GOLD)
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
-	ui._add_label(top, "Level %d / %d" % [lvl, prog().max_level(id)] + ("" if xp[1] == 0 else "   -   %d / %d XP to next level" % [xp[0], xp[1]]), 16)
+	var lrow = HBoxContainer.new()
+	lrow.add_theme_constant_override("separation", 14)
+	info.add_child(lrow)
+	UITheme.heading(ui._add_label(lrow, "LEVEL %d" % lvl, 24), 24, Color.WHITE, 2, 800)
+	var of = ui._add_label(lrow, "of %d" % prog().max_level(id), 13, UITheme.DIM)
+	of.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var bar = ProgressBar.new()
 	bar.max_value = max(1, xp[1])
 	bar.value = xp[0] if xp[1] > 0 else 1
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 12)
-	top.add_child(bar)
-	var stars_row = HBoxContainer.new()
-	stars_row.add_theme_constant_override("separation", 10)
-	top.add_child(stars_row)
-	var star_text = ""
-	for i in range(6):
-		star_text += "*" if i < prog().stars(id) else "."
-	ui._add_label(stars_row, "Stars  %s   (%d fragments)" % [star_text, prog().currency(prog().currency_key(id, "fragments"))], 16, UITheme.GOLD)
-	ui._add_button(stars_row, "Open constellation", show_constellation.bind(id))
-	ui._add_label(top, "Champion card:\n" + CardView.card_info(db(), c["card"]), 13)
-	# Relic loadout
-	var relics = _panel(box)
-	ui._add_label(relics, "RELIC SLOTS", 13, UITheme.DIM)
+	bar.custom_minimum_size = Vector2(0, 10)
+	info.add_child(bar)
+	ui._add_label(info, "Max level" if xp[1] == 0 else "%d / %d XP to the next level" % [xp[0], xp[1]], 12, UITheme.DIM)
+	var srow = HBoxContainer.new()
+	srow.add_theme_constant_override("separation", 14)
+	info.add_child(srow)
+	srow.add_child(StarRow.make(prog().stars(id), 6))
+	ui._add_label(srow, "%d fragments" % prog().currency(prog().currency_key(id, "fragments")), 13, UITheme.DIM)
+	var crow = HBoxContainer.new()
+	crow.add_theme_constant_override("separation", 10)
+	info.add_child(crow)
+	UITheme.primary(ui._add_button(crow, "Constellation", show_constellation.bind(id))).custom_minimum_size.x = 190
+	var b = prog().start_bonuses(id)
+	ui._add_label(info, "Adventure bonuses: +%d Nexus  -  +%d gold  -  +%d healing  -  %d relic slot(s)" % [b["max_nexus"],
+		b["start_gold"], b["heal_bonus"], b["relic_slots"]], 12, UITheme.GOLD_DIM)
+	# Tabs
+	var tabs = HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 4)
+	box.add_child(tabs)
+	for t in [["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"]]:
+		UITheme.tab(ui._add_button(tabs, t[1], _on_champion_tab.bind(id, t[0])), champion_tab == t[0]).custom_minimum_size = Vector2(0, 36)
+	box.add_child(_rule())
+	var body = VBoxContainer.new()
+	body.add_theme_constant_override("separation", 8)
+	box.add_child(body)
+	match champion_tab:
+		"rewards":
+			for e in prog().all_rewards(id):
+				var got = int(e["level"]) <= lvl
+				var r = HBoxContainer.new()
+				r.add_theme_constant_override("separation", 12)
+				body.add_child(r)
+				var lab = ui._add_label(r, "LV %d" % int(e["level"]), 13)
+				UITheme.heading(lab, 13, UITheme.GOLD if got else UITheme.FAINT, 1, 800)
+				lab.custom_minimum_size.x = 56
+				ui._add_label(r, e.get("text", str(e["reward"])), 13, UITheme.TEXT if got else UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		"deck":
+			var counts = {}
+			for cid in db().deck_list(c["starter_deck"]) + b["cards"]:
+				counts[cid] = counts.get(cid, 0) + 1
+			var ids = counts.keys()
+			ids.sort_custom(func(x, y): return [db().cards[x]["cost"], db().cards[x]["name"]] < [db().cards[y]["cost"], db().cards[y]["name"]])
+			var flow = HFlowContainer.new()
+			flow.add_theme_constant_override("h_separation", 12)
+			flow.add_theme_constant_override("v_separation", 10)
+			body.add_child(flow)
+			for cid in ids:
+				var holder = VBoxContainer.new()
+				holder.add_theme_constant_override("separation", 0)
+				flow.add_child(holder)
+				var w = ui._card_widget(holder, ui._card_info(cid), "none", Vector2(96, 132), true, func(): pass, "")
+				w.tooltip_text = CardView.card_info(db(), cid)
+				var n = ui._add_label(holder, "x%d" % counts[cid], 13)
+				UITheme.heading(n, 13, UITheme.GOLD, 1, 800)
+				n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_:
+			_relic_tab(body, id)
+
+func _on_champion_tab(id, tab):
+	champion_tab = tab
+	show_champions(id)
+
+func _relic_tab(body, id):
 	var slots = prog().loadout(id)
-	for i in range(slots.size()):
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		relics.add_child(row)
-		ui._add_label(row, "Slot %d" % (i + 1), 14).custom_minimum_size.x = 60
+	var slot_row = HBoxContainer.new()
+	slot_row.add_theme_constant_override("separation", 12)
+	body.add_child(slot_row)
+	for i in range(3):
+		var panel = PanelContainer.new()
+		panel.custom_minimum_size = Vector2(250, 120)
+		slot_row.add_child(panel)
+		var v = VBoxContainer.new()
+		panel.add_child(v)
+		UITheme.caption(ui._add_label(v, "SLOT %d" % (i + 1), 12))
+		if i >= slots.size():
+			ui._add_label(v, "Unlocks at a higher level.", 13, UITheme.FAINT)
+			continue
 		var pick = OptionButton.new()
-		pick.custom_minimum_size.x = 320
+		pick.fit_to_longest_item = false
+		pick.clip_text = true
 		pick.add_item("(empty)")
 		pick.set_item_metadata(0, "")
 		var options = [""]
 		for rid in _relic_ids():
 			if rid != slots[i] and prog().why_cannot_equip(id, i, rid) != "":
 				continue
-			pick.add_item("%s (%s)" % [db().relics[rid]["name"], db().relics[rid].get("rarity", "common")])
+			pick.add_item(db().relics[rid]["name"])
 			pick.set_item_metadata(pick.item_count - 1, rid)
 			options.append(rid)
 		pick.select(max(0, options.find(slots[i])))
 		pick.item_selected.connect(_on_relic_picked.bind(id, i, pick))
-		row.add_child(pick)
+		v.add_child(pick)
 		if slots[i] != "":
-			ui._add_label(row, db().relics[slots[i]]["text"], 13).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var total_slots = 3
-	if slots.size() < total_slots:
-		ui._add_label(relics, "More slots unlock at higher levels.", 13, UITheme.DIM)
-	# Inventory
-	var inv = _panel(box)
-	ui._add_label(inv, "RELIC INVENTORY", 13, UITheme.DIM)
+			var r = db().relics[slots[i]]
+			ui._add_label(v, r["text"], 12, RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
+	UITheme.caption(ui._add_label(body, "RELIC INVENTORY", 13))
 	if _relic_ids().is_empty():
-		ui._add_label(inv, "No relics yet. Bosses and some rewards give relics; champion levels unlock signature relics.", 13)
+		ui._add_label(body, "No relics yet. Bosses and some rewards give relics; champion levels unlock signature relics.", 13, UITheme.DIM)
 	for rid in _relic_ids():
 		var r = db().relics[rid]
-		var l = ui._add_label(inv, "%s x%d  (%s)  -  %s" % [r["name"], int(ui.profile["relics"].get(rid, 0)), r.get("rarity", "common"), r["text"]], 13)
+		var l = ui._add_label(body, "%s  x%d   -   %s" % [r["name"], int(ui.profile["relics"].get(rid, 0)), r["text"]], 13)
 		l.add_theme_color_override("font_color", RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
-	# Level rewards
-	var rew = _panel(box)
-	ui._add_label(rew, "LEVEL REWARDS", 13, UITheme.DIM)
-	for e in prog().all_rewards(id):
-		var got = int(e["level"]) <= lvl
-		ui._add_label(rew, "%s Level %d: %s" % ["[x]" if got else "[ ]", int(e["level"]), e.get("text", str(e["reward"]))], 13,
-			UITheme.TEXT if got else UITheme.DIM)
-	var b = prog().start_bonuses(id)
-	ui._add_label(rew, "Current adventure bonuses: +%d Nexus, +%d gold, +%d healing, %d relic slot(s)." % [b["max_nexus"],
-		b["start_gold"], b["heal_bonus"], b["relic_slots"]], 13, UITheme.GOLD)
-	# Starting deck
-	var deck = _panel(box)
-	ui._add_label(deck, "STARTING DECK", 13, UITheme.DIM)
-	var counts = {}
-	for cid in db().deck_list(c["starter_deck"]) + b["cards"]:
-		counts[cid] = counts.get(cid, 0) + 1
-	var lines = []
-	for cid in counts:
-		lines.append("%dx %s (%d)" % [counts[cid], db().cards[cid]["name"], db().cards[cid]["cost"]])
-	ui._add_label(deck, CardView.join_lines(lines), 13)
 
 func _relic_ids():
 	var out = []
@@ -256,17 +488,47 @@ func _on_relic_picked(index, champ_id, slot, pick):
 # ---------- single battles ----------
 func show_battles():
 	ui.screen = "battles"
-	var page = _header("Single battles")
+	var page = _header("Battles")
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	var grid = GridContainer.new()
+	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
+	scroll.add_child(grid)
 	var ids = db().encounters.keys()
 	ids.sort()
 	ids.reverse()
 	for id in ids:
 		var enc = db().encounters[id]
-		var mine = db().decks[enc["player"]["deck"]]
-		var theirs = db().decks[enc["enemy"]["deck"]]
-		var text = "%s\nYou: %s      Enemy: %s\n%s" % [enc["name"], mine["name"], theirs["name"], enc.get("description", "")]
-		var b = ui._add_button(page, text, ui.start_game.bind(id))
-		b.custom_minimum_size = Vector2(0, 90)
+		var mine = db().decks[enc["player"]["deck"]] if db().decks.has(enc["player"].get("deck", "")) else {"name": "Custom"}
+		var theirs = db().decks[enc["enemy"]["deck"]] if db().decks.has(enc["enemy"].get("deck", "")) else {"name": "Custom"}
+		var panel = PanelContainer.new()
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(panel)
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		panel.add_child(row)
+		var art = ui.CardWidget.new()
+		art.custom_minimum_size = Vector2(110, 110)
+		art.setup({"art_only": true, "id": id, "kind": "spell"})
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(art)
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(col)
+		var t = ui._add_label(col, enc["name"].to_upper(), 17)
+		UITheme.heading(t, 17, UITheme.GOLD, 2, 700)
+		t.clip_text = true
+		ui._add_label(col, "%s  vs  %s" % [mine["name"], theirs["name"]], 12, UITheme.DIM)
+		ui._add_label(col, enc.get("description", ""), 12)
+		var go = ui._add_button(row, "Fight", ui.start_game.bind(id))
+		UITheme.primary(go)
+		go.custom_minimum_size = Vector2(90, 40)
+		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui.render_count += 1
 
 # ---------- constellation ----------
@@ -292,7 +554,7 @@ func show_constellation(champ_id):
 	row.add_child(pick)
 	if pick.disabled:
 		ui._add_label(row, "Finish or abandon your adventure to switch variants.", 13, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ui._add_label(page, _currency_line(champ_id), 14)
+	ui._add_label(page, _currency_line(champ_id), 13, UITheme.DIM)
 	var cols = HBoxContainer.new()
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cols.add_theme_constant_override("separation", 14)
@@ -301,41 +563,35 @@ func show_constellation(champ_id):
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cols.add_child(scroll)
 	var detail_box = _panel(cols, Vector2(320, 0))
-	ui._add_label(detail_box, "STAR DETAILS", 13, UITheme.DIM)
-	var detail = ui._add_label(detail_box, "Hover over a star. Click an available star (green) to unlock it.", 14)
+	UITheme.caption(ui._add_label(detail_box, "STAR DETAILS", 13))
+	var detail = ui._add_label(detail_box, "Hover over a star. Click a glowing star to unlock it.", 14)
 	if const_id == "":
 		ui._add_label(page, "This champion has no constellation yet.")
 		ui.render_count += 1
 		return
 	var view = MapView.new()
 	scroll.add_child(view)
-	var size = Vector2(130, 62)
+	var size = Vector2(130, 100)
 	var centers = {}
 	var extent = Vector2.ZERO
 	for n in db().constellations[const_id]["nodes"]:
-		var pos = Vector2(10 + int(n["x"]) * 145, 10 + int(n["y"]) * 120)
-		centers[n["id"]] = pos + size / 2
+		var pos = Vector2(10 + int(n["x"]) * 140, 10 + int(n["y"]) * 118)
+		centers[n["id"]] = pos + Vector2(size.x / 2, 36)
 		extent = extent.max(pos + size + Vector2(10, 10))
 	view.custom_minimum_size = extent
 	for n in db().constellations[const_id]["nodes"]:
 		for req in n.get("requires", []):
 			var lit = prog().node_unlocked(const_id, req) and prog().node_unlocked(const_id, n["id"])
-			view.lines.append([centers[req], centers[n["id"]], UITheme.GOLD if lit else Color(0.35, 0.33, 0.5), 3.0 if lit else 1.5])
+			view.lines.append([centers[req], centers[n["id"]], UITheme.GOLD if lit else Color(0.45, 0.52, 0.85, 0.5), 3.0 if lit else 1.5])
 	for n in db().constellations[const_id]["nodes"]:
-		var b = Button.new()
 		var open = prog().node_unlocked(const_id, n["id"])
 		var why = prog().why_cannot_unlock(const_id, n["id"])
-		b.text = n["name"]
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.position = centers[n["id"]] - size / 2
-		b.size = size
-		b.add_theme_font_size_override("font_size", 12)
-		var mark = "committed" if open else ("playable" if why == "" else "none")
-		CardView.style(b, "champion" if n["kind"] == "star" else "spell", mark)
-		if open:
-			b.add_theme_stylebox_override("normal", UITheme.box(Color(0.30, 0.22, 0.08, 0.95), UITheme.GOLD, 3))
-		elif why != "":
-			b.modulate = Color(0.6, 0.6, 0.7)
+		var b = NodeButton.new()
+		var star = n["kind"] == "star"
+		var parts = n["name"].split(": ", true, 1)
+		b.setup("star" if star else "bonus", "done" if open else ("open" if why == "" else "locked"), parts[0],
+			parts[1] if parts.size() > 1 else "", 28.0 if star else 22.0)
+		b.position = centers[n["id"]] - b.center()
 		b.pressed.connect(_on_star.bind(champ_id, const_id, n["id"]))
 		b.mouse_entered.connect(func(): detail.text = _star_text(const_id, n))
 		view.add_child(b)
