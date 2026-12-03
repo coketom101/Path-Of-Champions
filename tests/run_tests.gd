@@ -46,7 +46,7 @@ func make_game(powers = []):
 		pl["mana"] = 10
 	return g
 
-func put(g, p, id):
+func put(g, p, id) -> Variant:
 	var u = g.summon(p, id)
 	g.events.clear()
 	return u
@@ -61,6 +61,13 @@ func fight(g, a, b = null, challenge = false):
 		blocks[a["uid"]] = b["uid"]
 	check(g.apply({"type": "block", "player": 1, "blocks": blocks}), "block accepted")
 	check(g.apply({"type": "pass", "player": 0}), "combat resolves")
+
+func test_all_scripts_compile():
+	for path in ["res://src/engine/rng.gd", "res://src/engine/card_db.gd", "res://src/engine/effects.gd",
+			"res://src/engine/combat.gd", "res://src/ai/ai_player.gd", "res://src/save/save_system.gd",
+			"res://src/ui/main.gd"]:
+		var script = load(path)
+		check(script != null and script.can_instantiate(), "compiles: " + path)
 
 func test_round_one_and_spell_mana():
 	var g = make_game()

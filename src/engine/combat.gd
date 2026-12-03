@@ -51,7 +51,7 @@ func setup(config):
 func card(card_id):
 	return db.cards[card_id]
 
-func find_unit(uid):
+func find_unit(uid) -> Variant:
 	if typeof(uid) != TYPE_INT:
 		return null
 	for pl in players:
@@ -458,7 +458,7 @@ func _lifesteal(u, dealt):
 		heal_nexus(_owner(u), dealt)
 
 # ---------- state changes ----------
-func summon(p, card_id):
+func summon(p, card_id) -> Variant:
 	if players[p]["board"].size() >= MAX_BOARD:
 		return null
 	var c = card(card_id)

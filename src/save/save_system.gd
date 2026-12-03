@@ -28,14 +28,14 @@ func save(id, data):
 	return DirAccess.rename_absolute(tmp, path) == OK
 
 # Falls back to the backup if the main file is missing or corrupt.
-func load_profile(id):
+func load_profile(id) -> Variant:
 	for path in [_path(id), _path(id) + ".bak"]:
 		var data = _read(path)
 		if data != null:
 			return migrate(data)
 	return null
 
-func _read(path):
+func _read(path) -> Variant:
 	if not FileAccess.file_exists(path):
 		return null
 	var json = JSON.new()
@@ -45,7 +45,7 @@ func _read(path):
 		return null
 	return json.data
 
-func migrate(data):
+func migrate(data) -> Variant:
 	var v = int(data["save_version"])
 	if v > VERSION:
 		return null  # written by a newer game version; never overwrite blindly

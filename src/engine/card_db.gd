@@ -24,7 +24,7 @@ func load_pack(dir_path):
 	return errors.is_empty()
 
 # Godot parses every JSON number as float.
-func _ints(v):
+func _ints(v) -> Variant:
 	if typeof(v) == TYPE_FLOAT and v == floor(v):
 		return int(v)
 	if typeof(v) == TYPE_DICTIONARY:

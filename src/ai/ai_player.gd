@@ -29,7 +29,7 @@ func choose(c, p):
 func _value(c, u):
 	return c.power_of(u) + c.health_of(u) + 0.5 * u["keywords"].size() + (3.0 if c.is_champion(u) else 0.0)
 
-func _best_play(c, p):
+func _best_play(c, p) -> Variant:
 	var best = null
 	for a in c.legal_actions(p):
 		if a["type"] != "play":

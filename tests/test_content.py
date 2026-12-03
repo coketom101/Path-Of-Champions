@@ -36,6 +36,13 @@ def test_schema_vocabulary_matches_engine():
     for t in SCHEMA["$defs"]["ability"]["properties"]["trigger"]["enum"]:
         assert f'"{t}"' in engine, t
 
+def test_nullable_functions_declare_variant():
+    # Godot 4.7 can infer "null" as the return type of an untyped function and then refuse to compile callers.
+    for f in ROOT.rglob("*.gd"):
+        for block in re.split(r"(?m)^(?=(?:static )?func )", f.read_text()):
+            if re.search(r"\breturn null\b", block):
+                assert "-> Variant:" in block.splitlines()[0], f"{f.name}: {block.splitlines()[0]}"
+
 def test_script_resource_paths_exist():
     for f in list(ROOT.rglob("*.gd")) + list(ROOT.rglob("*.tscn")) + [ROOT / "project.godot"]:
         for path in re.findall(r'"res://([^"]+\.(?:gd|tscn))"', f.read_text()):
