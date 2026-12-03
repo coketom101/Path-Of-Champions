@@ -18,7 +18,7 @@ COMBAT_NODES = {"encounter", "elite", "boss"}
 def load(pack, kind):
     return json.loads((pack / f"{kind}.json").read_text(encoding="utf-8"))
 
-def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), champions=(), progression=()):
+def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), champions=(), progression=(), constellations=(), economy=()):
     errors = [f"cards {list(e.path)}: {e.message}" for e in Draft202012Validator(SCHEMA).iter_errors(cards_doc)]
     if errors:
         return errors
@@ -121,6 +121,16 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         errors.extend(f"{cid}: unknown unlock rule {k}" for k in unknown)
     for adv in adventures:
         errors.extend(validate_adventure(adv, cards, deck_ids, power_ids | relic_ids, champ_ids))
+    for con in constellations:
+        errors.extend(validate_constellation(con, cards, power_ids, relic_ids, champ_ids))
+    for eco in economy:
+        for table_name in ("default_rewards",):
+            for outcome in eco.get(table_name, {}).values():
+                errors.extend(f"{eco['id']}: unknown currency {k}" for k in outcome if k not in CURRENCIES)
+        for adv_id, table in eco.get("adventure_rewards", {}).items():
+            for outcome in table.values():
+                errors.extend(f"{eco['id']}/{adv_id}: unknown currency {k}" for k in outcome if k not in CURRENCIES)
+        errors.extend(f"{eco['id']}: unknown currency {k}" for k in eco.get("per_battle_win", {}) if k not in CURRENCIES)
     return errors
 
 LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "powers", "cards", "relics"}
@@ -134,6 +144,45 @@ def check_level_reward(e, where, cards, power_ids, relic_ids):
     errs += [f"{where}: unknown card {x}" for x in r.get("cards", []) if x not in cards]
     errs += [f"{where}: unknown power {x}" for x in r.get("powers", []) if x not in power_ids]
     errs += [f"{where}: unknown relic {x}" for x in r.get("relics", []) if x not in relic_ids]
+    return errs
+
+CURRENCIES = {"fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"}
+NODE_KINDS = {"star", "bonus", "regional", "custom"}
+
+def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
+    cid = con.get("id", "?")
+    errs = []
+    if con.get("champion") not in champ_ids:
+        errs.append(f"{cid}: unknown champion {con.get('champion')}")
+    nodes = {}
+    for n in con.get("nodes", []):
+        if n["id"] in nodes:
+            errs.append(f"{cid}: duplicate node {n['id']}")
+        nodes[n["id"]] = n
+    for n in nodes.values():
+        where = f"{cid}/{n['id']}"
+        if n.get("kind") not in NODE_KINDS:
+            errs.append(f"{where}: unknown kind {n.get('kind')}")
+        errs += [f"{where}: requires unknown node {r}" for r in n.get("requires", []) if r not in nodes]
+        if n.get("replaces") and n["replaces"] not in nodes:
+            errs.append(f"{where}: replaces unknown node {n['replaces']}")
+        errs += [f"{where}: unknown currency {k}" for k in n.get("cost", {}) if k not in CURRENCIES]
+        errs += [f"{where}: negative cost" for v in n.get("cost", {}).values() if int(v) < 0]
+        errs += check_level_reward({"level": 2, "reward": n.get("effect", {})}, where, cards, power_ids, relic_ids)
+    # Prerequisites must not loop.
+    state = {}
+    def visit(nid):
+        if state.get(nid) == 1:
+            errs.append(f"{cid}: prerequisite loop at {nid}")
+            return
+        if state.get(nid) == 2 or nid not in nodes:
+            return
+        state[nid] = 1
+        for r in nodes[nid].get("requires", []):
+            visit(r)
+        state[nid] = 2
+    for nid in nodes:
+        visit(nid)
     return errs
 
 def validate_reward(r, where, cards, power_ids, pools):
@@ -217,7 +266,7 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset()):
 def validate_pack(pack):
     opt = lambda k: load(pack, k)[k] if (pack / f"{k}.json").exists() else []
     return validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
-                    opt("adventures"), opt("relics"), opt("champions"), opt("progression"))
+                    opt("adventures"), opt("relics"), opt("champions"), opt("progression"), opt("constellations"), opt("economy"))
 
 if __name__ == "__main__":
     found = validate_pack(pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "content/base")

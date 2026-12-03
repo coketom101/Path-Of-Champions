@@ -91,17 +91,137 @@ func start_bonuses(champ_id):
 	var lvl = level(champ_id)
 	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "relic_slots": int(template(champ_id).get("base_relic_slots", 1)),
 		"powers": [], "cards": []}
+	var sources = []
 	for e in all_rewards(champ_id):
-		if int(e["level"]) > lvl:
-			continue
-		var r = e["reward"]
+		if int(e["level"]) <= lvl:
+			sources.append(e["reward"])
+	sources.append_array(constellation_effects(champ_id))
+	for r in sources:
 		for key in ["max_nexus", "start_gold", "heal_bonus", "relic_slots"]:
 			b[key] += int(r.get(key, 0))
 		for key in ["powers", "cards"]:
 			for id in r.get(key, []):
-				b[key].append(id)
+				if key == "cards" or not b[key].has(id):
+					b[key].append(id)
 	b["relic_slots"] = min(b["relic_slots"], 3)
 	return b
+
+# ---------- currencies ----------
+# Champion fragments are stored as "fragments:<champion id>"; other currencies by name.
+func currency_key(champ_id, name):
+	return "fragments:" + champ_id if name == "fragments" else name
+
+func currency(key):
+	return int(profile["currencies"].get(key, 0))
+
+func add_currency(key, amount):
+	profile["currencies"][key] = max(0, currency(key) + int(amount))
+
+func economy():
+	var id = profile.get("settings", {}).get("economy", "base:economy_normal")
+	if db.economy.has(id):
+		return db.economy[id]
+	return db.economy.values()[0] if not db.economy.is_empty() else {}
+
+# ---------- constellations ----------
+func constellations_for(champ_id):
+	var out = []
+	for id in db.constellations:
+		if db.constellations[id]["champion"] == champ_id:
+			out.append(id)
+	out.sort()
+	return out
+
+func active_constellation(champ_id):
+	var chosen = profile["active_constellation"].get(champ_id, "")
+	if db.constellations.has(chosen) and db.constellations[chosen]["champion"] == champ_id:
+		return chosen
+	var options = constellations_for(champ_id)
+	for id in options:
+		if db.constellations[id].get("default", false):
+			return id
+	return options[0] if not options.is_empty() else ""
+
+func set_active_constellation(champ_id, const_id):
+	if not constellations_for(champ_id).has(const_id):
+		return false
+	profile["active_constellation"][champ_id] = const_id
+	return true
+
+func const_node(const_id, node_id) -> Variant:
+	for n in db.constellations[const_id]["nodes"]:
+		if n["id"] == node_id:
+			return n
+	return null
+
+func all_stars_free():
+	return profile.get("sandbox", false) or profile.get("settings", {}).get("all_stars", false)
+
+func node_unlocked(const_id, node_id):
+	return all_stars_free() or profile["constellations"].get(const_id, []).has(node_id)
+
+func why_cannot_unlock(const_id, node_id):
+	var n = const_node(const_id, node_id)
+	if n == null:
+		return "No such star."
+	if node_unlocked(const_id, node_id):
+		return "Already unlocked."
+	for req in n.get("requires", []):
+		if not node_unlocked(const_id, req):
+			return "Unlock %s first." % const_node(const_id, req)["name"]
+	var champ = db.constellations[const_id]["champion"]
+	var cost = n.get("cost", {})
+	for name in cost:
+		var need = int(cost[name])
+		var have = currency(currency_key(champ, name))
+		if name == "fragments" and economy().get("wild_fragment_substitute", true):
+			have += currency("wild_fragments")
+		if have < need:
+			return "Not enough %s (%d / %d)." % [name.replace("_", " "), have, need]
+	return ""
+
+func unlock_node(const_id, node_id):
+	if why_cannot_unlock(const_id, node_id) != "":
+		return false
+	var champ = db.constellations[const_id]["champion"]
+	var cost = const_node(const_id, node_id).get("cost", {})
+	for name in cost:
+		var need = int(cost[name])
+		var key = currency_key(champ, name)
+		var own = min(need, currency(key))
+		add_currency(key, -own)
+		if need > own:
+			add_currency("wild_fragments", -(need - own))
+	var list = profile["constellations"].get(const_id, [])
+	list.append(node_id)
+	profile["constellations"][const_id] = list
+	return true
+
+# Effects of the unlocked stars in the champion's active constellation.
+# A star that `replaces` another (e.g. 3-star power replacing the 1-star) hides the replaced star's effect.
+func constellation_effects(champ_id):
+	var const_id = active_constellation(champ_id)
+	if const_id == "":
+		return []
+	var replaced = {}
+	for n in db.constellations[const_id]["nodes"]:
+		if n.has("replaces") and node_unlocked(const_id, n["id"]):
+			replaced[n["replaces"]] = true
+	var out = []
+	for n in db.constellations[const_id]["nodes"]:
+		if node_unlocked(const_id, n["id"]) and not replaced.has(n["id"]):
+			out.append(n.get("effect", {}))
+	return out
+
+func stars(champ_id):
+	var const_id = active_constellation(champ_id)
+	var count = 0
+	if const_id == "":
+		return 0
+	for n in db.constellations[const_id]["nodes"]:
+		if n["kind"] == "star" and node_unlocked(const_id, n["id"]):
+			count = max(count, int(n.get("star", 0)))
+	return count
 
 # ---------- unlocks ----------
 func why_locked(champ_id):
@@ -181,7 +301,21 @@ func apply_run(run_state):
 		adv["lost"] += 1
 	for relic_id in run_state.get("relics_found", []):
 		grant_relic(relic_id)
-	var result = {"xp": int(run_state.get("xp", 0)), "levels": []}
+	var result = {"xp": int(run_state.get("xp", 0)), "levels": [], "currencies": {}}
+	var eco = economy()
+	if not eco.is_empty():
+		var table = eco.get("adventure_rewards", {}).get(run_state["adventure"], eco.get("default_rewards", {}))
+		var gains = table.get("win" if won else "loss", {}).duplicate()
+		var wins = int(run_state.get("stats", {}).get("wins", 0))
+		for name in eco.get("per_battle_win", {}):
+			gains[name] = int(gains.get(name, 0)) + wins * int(eco["per_battle_win"][name])
+		for name in gains:
+			var amount = int(gains[name]) * int(eco.get("multiplier", 1))
+			if amount <= 0:
+				continue
+			var key = currency_key(champ, name) if champ != "" else ("wild_fragments" if name == "fragments" else name)
+			add_currency(key, amount)
+			result["currencies"][name] = amount
 	if champ != "" and db.champions.has(champ):
 		result["levels"] = add_xp(champ, result["xp"])
 		var hist = record(champ)["adventures"]

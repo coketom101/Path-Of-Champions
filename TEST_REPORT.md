@@ -1,4 +1,7 @@
 # Test report (2026-12-03)
+## Version 0.6 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 523 checks, 0 failures, 64 tests. Python: 21 passed. Constellation screen checked by screenshot.
+
 ## Version 0.5 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 499 checks, 0 failures, 61 tests (incl. 40 AI games of the Mechanics Showcase: player 16, enemy 24). Python: 20 passed. Adventure simulation (60 runs each): Veyra 16, Orla 18, Kael 11 wins.
 

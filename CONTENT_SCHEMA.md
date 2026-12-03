@@ -48,6 +48,12 @@ The validator rejects unknown ids, broken links, unreachable nodes and routes th
 - Level reward keys: max_nexus, start_gold, heal_bonus, relic_slots (max 3 total), powers, cards (added to the starting deck), relics (granted once when the level is reached).
 - adventures: `champions` lists champion ids; `xp` {per_win, completion}; reward `choose` may be "relic" (pool `relics`).
 
+## constellations.json, economy.json (0.6)
+- constellation: id, name, champion, default (bool), nodes [{id, name, kind star|bonus|regional|custom, star (1-6), x, y, requires [node ids], cost {currency: amount}, effect (same keys as level rewards), replaces (node id)}].
+- Currencies: fragments (per champion), wild_fragments, star_crystals, nova_crystals, gemstones, stardust.
+- economy: id, name, multiplier, per_battle_win {currency: n}, default_rewards {win, loss}, adventure_rewards {adventure id: {win, loss}}, wild_fragment_substitute.
+- powers: star powers use kind "star_power" and champion.
+
 ## Run saves
 `user://profiles/<profile>_run.json` holds one active run: deck, Nexus, gold, powers, map position, pending offer, RNG state and, during a battle, its seed and action history. Profile saves are version 2 (adds `adventures` {started, won, lost, completed}); version 1 profiles are upgraded on load.
 

@@ -39,3 +39,11 @@ Next: champion progression (levels, XP), relics, then expressions/scaling in the
 - 17 original showcase cards demonstrating the archetypes from the brief (countdown giants + deck destruction, self-damage drain, scaling time shards, four-kill duel victory, forging) and a "Mechanics Showcase" single battle. New cards join the adventure reward pool.
 - AI understands value expressions and the new ops.
 - Tests: 61 GDScript tests (499 checks), 20 Python tests.
+
+## Version 0.6 (2026-12-03)
+- Constellations (content/base/constellations.json): per-champion node graphs with six main stars, bonus stars (Blessing, Bounty, Discovery, Wonder, Legend), prerequisites, costs, `replaces` (3-star power replaces the 1-star power instead of stacking), and saved variants (Veyra has two). Variants switch outside adventures only.
+- Star powers are powers with kind "star_power" (11 original ones for Veyra, Orla, Kael).
+- Currencies: champion fragments, wild fragments (cover missing fragments), star crystals, nova crystals, gemstones, stardust. Earned from adventures through content/base/economy.json (Normal and Accelerated profiles).
+- Profile save v4. Setting `all_stars` (and sandbox) unlocks every star for testing.
+- Constellation screen: variant picker, currency bar, star map with unlock-by-click and details.
+- Tests: 64 GDScript tests (523 checks), 21 Python tests.

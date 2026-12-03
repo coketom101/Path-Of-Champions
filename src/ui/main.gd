@@ -682,6 +682,14 @@ func screenshot_setup(scenario):
 			menus.show_champions("base:champ_veyra")
 		"adventures":
 			menus.show_adventures()
+		"constellation":
+			saves.delete_run(PROFILE)
+			progression.add_currency("fragments:base:champ_veyra", 120)
+			progression.add_currency("star_crystals", 3)
+			progression.add_currency("gemstones", 100)
+			for n in ["s1", "s2", "s3", "b_blessing"]:
+				progression.unlock_node("base:const_veyra", n)
+			menus.show_constellation("base:champ_veyra")
 		"map", "reward", "shop", "event", "adventure_combat":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)

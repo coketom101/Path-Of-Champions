@@ -39,6 +39,9 @@ See content/base/keywords.json. Scout is simplified; last_breath is a label (use
 ## Champions and relics (0.4)
 Placeholder values: XP from level n to n+1 is 100 + 40 x (n - 1); 40 XP per battle win, 300 for completing The Ashen Road. Relic slots: 1 at level 1, 2 at level 4, 3 at level 10. Relics are not used up. A relic found in a run joins the inventory when the run ends, win or lose.
 
+## Constellations (0.6)
+Placeholder costs: stars cost 10/25/50/80/120/200 fragments, with crystals from 3 stars up; bonus stars cost gemstones. Completing The Ashen Road pays 20 fragments, 1 star crystal, 30 gemstones and 50 stardust (loss: 5 fragments, 5 gemstones), plus 2 fragments per battle won.
+
 ## Adventures (0.3)
 Values are our own placeholders, not official Path of Champions numbers.
 - Nexus health carries over between battles (minimum 1 after a win). Max Nexus 20 at the start.

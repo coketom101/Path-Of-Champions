@@ -8,10 +8,12 @@ var adventures = {}
 var relics = {}
 var champions = {}
 var progression = {}
+var constellations = {}
+var economy = {}
 var errors = []
 
 func load_pack(dir_path):
-	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression"]:
+	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy"]:
 		var path = "%s/%s.json" % [dir_path, kind]
 		if not FileAccess.file_exists(path):
 			continue

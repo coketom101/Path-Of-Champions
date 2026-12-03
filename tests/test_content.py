@@ -90,7 +90,7 @@ def test_script_resource_paths_exist():
             assert (ROOT / path).is_file(), path
 
 def adv_docs():
-    return docs() + [load(PACK, k)[k] for k in ("adventures", "relics", "champions", "progression")]
+    return docs() + [load(PACK, k)[k] for k in ("adventures", "relics", "champions", "progression", "constellations", "economy")]
 
 def test_adventure_rejects_broken_route():
     d = adv_docs(); d[4][0]["nodes"][0]["next"] = ["nowhere"]
@@ -126,3 +126,10 @@ def test_rejects_bad_relic_and_champion():
 def test_progression_needs_every_level():
     d = adv_docs(); d[7][0]["xp_to_next"] = d[7][0]["xp_to_next"][:10]
     assert any("xp_to_next" in e for e in validate(*d))
+
+def test_constellation_checks():
+    d = adv_docs(); nodes = d[8][0]["nodes"]
+    nodes[0]["requires"] = ["s6"]  # loop: s1 needs s6, which needs s1 through the chain
+    nodes[1]["cost"] = {"diamonds": 5}
+    errs = validate(*d)
+    assert any("loop" in e for e in errs) and any("diamonds" in e for e in errs)

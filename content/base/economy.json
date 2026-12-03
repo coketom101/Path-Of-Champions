@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "economy": [
+    {
+      "id": "base:economy_normal",
+      "name": "Normal",
+      "adventure_rewards": {
+        "base:adv_ashen_road": {
+          "win": {
+            "fragments": 20,
+            "star_crystals": 1,
+            "gemstones": 30,
+            "stardust": 50
+          },
+          "loss": {
+            "fragments": 5,
+            "gemstones": 5
+          }
+        }
+      },
+      "default_rewards": {
+        "win": {
+          "fragments": 10,
+          "gemstones": 15
+        },
+        "loss": {
+          "fragments": 2
+        }
+      },
+      "per_battle_win": {
+        "fragments": 2
+      },
+      "wild_fragment_substitute": true,
+      "multiplier": 1
+    },
+    {
+      "id": "base:economy_fast",
+      "name": "Accelerated",
+      "multiplier": 5,
+      "per_battle_win": {
+        "fragments": 2
+      },
+      "default_rewards": {
+        "win": {
+          "fragments": 10,
+          "gemstones": 15
+        },
+        "loss": {
+          "fragments": 2
+        }
+      },
+      "adventure_rewards": {
+        "base:adv_ashen_road": {
+          "win": {
+            "fragments": 20,
+            "star_crystals": 1,
+            "gemstones": 30,
+            "stardust": 50
+          },
+          "loss": {
+            "fragments": 5,
+            "gemstones": 5
+          }
+        }
+      },
+      "wild_fragment_substitute": true
+    }
+  ]
+}

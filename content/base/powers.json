@@ -226,6 +226,266 @@
           ]
         }
       ]
+    },
+    {
+      "id": "base:star_veyra_1",
+      "name": "Red Oath I",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_veyra",
+      "text": "Round Start: Deal 1 to your weakest ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "weakest_ally"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_veyra_3",
+      "name": "Red Oath III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_veyra",
+      "text": "Round Start: Deal 1 to your weakest ally and grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "weakest_ally"
+            },
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "weakest_ally"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_veyra_6",
+      "name": "Crimson Covenant",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_veyra",
+      "text": "When an ally survives damage, drain 1 from the enemy Nexus. Three times per round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "drain",
+              "amount": 1,
+              "target": "enemy_nexus"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_veyra_iron_1",
+      "name": "Iron Will I",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_veyra",
+      "text": "Game Start: Summon a Gate Shieldbearer.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:shieldbearer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_veyra_iron_3",
+      "name": "Iron Will III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_veyra",
+      "text": "Game Start: Summon a Gate Shieldbearer and grant it Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:shieldbearer"
+            },
+            {
+              "op": "grant_keyword",
+              "keyword": "regeneration",
+              "target": "weakest_ally"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_orla_1",
+      "name": "Anvil Song I",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_orla",
+      "text": "Game Start: Create an Iron Edge in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_orla_3",
+      "name": "Anvil Song III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_orla",
+      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_orla_6",
+      "name": "Master Forge",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_orla",
+      "text": "Round End: Grant your equipped allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "all_equipped_allies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kael_1",
+      "name": "Blood Sport I",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kael",
+      "text": "When an ally kills an enemy, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kael_3",
+      "name": "Blood Sport III",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kael",
+      "text": "When an ally kills an enemy, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kael_6",
+      "name": "Champion of the Pit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kael",
+      "text": "Round Start: If you have 3 or more allies, Rally. Twice per game.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rally",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "allies"
+                  },
+                  "op": ">=",
+                  "right": 3
+                }
+              ]
+            }
+          ],
+          "restriction": {
+            "per_game": 2
+          }
+        }
+      ]
     }
   ]
 }
