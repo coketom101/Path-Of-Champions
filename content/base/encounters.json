@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "encounters": [
+    {
+      "id": "base:enc_pit",
+      "name": "The Pit Hunter",
+      "seed": 1234,
+      "player": {
+        "deck": "base:deck_veyra",
+        "nexus": 20,
+        "powers": [
+          "base:power_red_harvest"
+        ]
+      },
+      "enemy": {
+        "deck": "base:deck_kael",
+        "nexus": 20,
+        "powers": [],
+        "personality": "aggressive"
+      }
+    }
+  ]
+}

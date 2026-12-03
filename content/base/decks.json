@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "base:deck_veyra",
+      "name": "Red Vow",
+      "champion": "base:veyra",
+      "cards": {
+        "base:veyra": 3,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:leech": 3,
+        "base:mourner": 3,
+        "base:troll": 3,
+        "base:scribe": 2,
+        "base:colossus": 2,
+        "base:spark": 3,
+        "base:bolt": 3,
+        "base:siphon": 2
+      }
+    },
+    {
+      "id": "base:deck_kael",
+      "name": "Pit Hunt",
+      "champion": "base:kael",
+      "cards": {
+        "base:kael": 3,
+        "base:recruit": 3,
+        "base:duelist": 3,
+        "base:skirmisher": 3,
+        "base:moth": 3,
+        "base:ranger": 3,
+        "base:horror": 3,
+        "base:brute": 3,
+        "base:ward": 2,
+        "base:chill": 2,
+        "base:warcry": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:power_red_harvest",
+      "name": "Red Harvest",
+      "rarity": "epic",
+      "text": "When an ally survives non-combat damage, grant it +2|+2 and drain 3 from the enemy Nexus. Draw 1 if it is a champion. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "conditions": [
+            {
+              "type": "damage_is_noncombat"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          },
+          "effects": [
+            {
+              "op": "buff",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "target": "event_unit"
+            },
+            {
+              "op": "drain",
+              "amount": 3,
+              "target": "enemy_nexus"
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "event_unit_is_champion"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_vanguard",
+      "name": "Vanguard",
+      "rarity": "common",
+      "text": "Game Start: Summon an Ashen Recruit.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:recruit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

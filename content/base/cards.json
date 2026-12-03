@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:recruit",
+      "name": "Ashen Recruit",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [],
+      "abilities": []
+    },
+    {
+      "id": "base:shieldbearer",
+      "name": "Gate Shieldbearer",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:duelist",
+      "name": "Thorn Duelist",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:skirmisher",
+      "name": "Dusk Skirmisher",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:moth",
+      "name": "Lantern Moth",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:ranger",
+      "name": "Marsh Ranger",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "scout"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:horror",
+      "name": "Cellar Horror",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:leech",
+      "name": "Crimson Acolyte",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:brute",
+      "name": "Quarry Brute",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:troll",
+      "name": "Mire Troll",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:mourner",
+      "name": "Grave Mourner",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Summon a Wisp."
+    },
+    {
+      "id": "base:wisp",
+      "name": "Wisp",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "ephemeral"
+      ],
+      "abilities": [],
+      "token": true
+    },
+    {
+      "id": "base:scribe",
+      "name": "Wandering Scribe",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Play: Draw 1."
+    },
+    {
+      "id": "base:colossus",
+      "name": "Basalt Colossus",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "overwhelm",
+        "tough"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:veyra",
+      "name": "Veyra, the Red Vow",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "champion": true,
+      "text": "Round Start: Deal 1 to me. Level up: allies survived damage 3 times.",
+      "level_up": {
+        "counter": "allies_survived_damage",
+        "at_least": 3,
+        "into": "base:veyra_2"
+      }
+    },
+    {
+      "id": "base:veyra_2",
+      "name": "Veyra, Oathbound",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "champion": true,
+      "token": true,
+      "text": "Round Start: Deal 1 to me."
+    },
+    {
+      "id": "base:kael",
+      "name": "Kael, Pit Hunter",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [],
+      "champion": true,
+      "text": "Level up: I get 2 kills.",
+      "level_up": {
+        "counter": "self_kills",
+        "at_least": 2,
+        "into": "base:kael_2"
+      }
+    },
+    {
+      "id": "base:kael_2",
+      "name": "Kael, Apex Hunter",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "challenger",
+        "fury"
+      ],
+      "abilities": [],
+      "champion": true,
+      "token": true
+    },
+    {
+      "id": "base:spark",
+      "name": "Spark",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 1,
+          "target": "chosen"
+        }
+      ],
+      "text": "Deal 1 to a unit.",
+      "target": "any_unit"
+    },
+    {
+      "id": "base:bolt",
+      "name": "Cinder Bolt",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "amount": 3,
+          "target": "chosen"
+        }
+      ],
+      "text": "Deal 3 to a unit.",
+      "target": "any_unit"
+    },
+    {
+      "id": "base:ward",
+      "name": "Glass Ward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "keyword": "barrier",
+          "duration": "round",
+          "target": "chosen"
+        }
+      ],
+      "text": "Give an ally Barrier.",
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:chill",
+      "name": "Sudden Chill",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        }
+      ],
+      "text": "Frostbite an enemy.",
+      "target": "enemy_unit"
+    },
+    {
+      "id": "base:siphon",
+      "name": "Siphon",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "drain",
+          "amount": 3,
+          "target": "chosen"
+        }
+      ],
+      "text": "Drain 3 from a unit.",
+      "target": "enemy_unit"
+    },
+    {
+      "id": "base:warcry",
+      "name": "War Cry",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "power": 1,
+          "health": 1,
+          "duration": "round",
+          "target": "all_allies"
+        },
+        {
+          "op": "rally"
+        }
+      ],
+      "text": "Give allies +1|+1 this round. Rally."
+    },
+    {
+      "id": "base:study",
+      "name": "Quiet Study",
+      "type": "spell",
+      "cost": 2,
+      "speed": "focus",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Draw 2."
+    }
+  ]
+}
