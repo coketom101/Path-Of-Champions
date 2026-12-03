@@ -16,6 +16,7 @@
 - Shop and reward cards come from one pool regardless of champion.
 - Map layout uses fixed x/y grid positions; very wide maps scroll.
 - Champion progression numbers are placeholders, not official Path of Champions values.
-- No card art yet; the combat board has not been restyled to match the new menus.
+- Card art is procedural placeholder sigils; custom art files are not supported yet.
+- No attack/strike movement animations yet; damage numbers and summon fade-ins only.
 - Not yet in the effect engine: cost modifiers, Predict/Invoke/Manifest, spell copying, choosing several targets.
 - The AI scores effect data heuristically; it does not plan around alternative victory conditions.

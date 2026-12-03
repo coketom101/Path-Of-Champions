@@ -2,7 +2,8 @@
 - Read PROGRESS.md and KNOWN_ISSUES.md first. Full requirements live in the claude.ai Project instructions.
 - Godot 4 + GDScript. Scripts use `preload` constants, not `class_name`, so headless runs need no editor cache.
 - Godot can be downloaded in the cloud build environment (github.com releases, linux x86_64). Run tests with `godot --headless --path . -s tests/run_tests.gd`; render screens with `xvfb-run -a godot --path . -s tools/screenshot.gd -- <scenario> out.png`.
-- Last verified: 0.6 in Godot 4.7.2 Linux (523 checks, 0 failures). User's Windows PC last ran 0.1.
+- Last verified: 0.7 in Godot 4.7.2 Linux (692 checks, 0 failures).
+- New effect-engine words must be added to src/content/vocabulary.gd too (a test compares it with the schema). User's Windows PC last ran 0.1.
 - Adventure state lives in AdventureRun.state (JSON-safe). Never store engine objects there.
 - Each test must end with `completed = true`.
 - Any function that can `return null` must declare `-> Variant` (Godot 4.7 parse errors otherwise).

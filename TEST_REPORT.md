@@ -1,4 +1,7 @@
 # Test report (2026-12-03)
+## Version 0.7 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 692 checks, 0 failures, 68 tests (includes in-game validator over all base content, vocabulary vs schema). Python: 21 passed. Screens checked by screenshot: battle (round 5), shop, reward.
+
 ## Version 0.6 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 523 checks, 0 failures, 64 tests. Python: 21 passed. Constellation screen checked by screenshot.
 

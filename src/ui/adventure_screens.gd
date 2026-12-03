@@ -171,16 +171,17 @@ func show_reward():
 	main.add_child(row)
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
-		var b
-		if is_card:
-			b = ui._add_card(row, CardView.face(db(), id), CardView.kind_of(db().cards[id]), "playable", 200,
-				_on_reward.bind(i), CardView.card_info(db(), id))
-		else:
-			b = ui._add_card(row, power_face(id), "spell", "playable", 200, _on_reward.bind(i), power_face(id))
-		b.custom_minimum_size.x = 190
-		_hover(b, b.text if not is_card else CardView.card_info(db(), id))
+		var info = ui._card_info(id) if is_card else power_info(id)
+		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
+		var b = ui._card_widget(row, info, "playable", Vector2(180, 250), false, _on_reward.bind(i), detail)
+		_hover(b, detail)
 	ui._add_button(main, "Skip", _on_reward.bind(-1))
 	ui.render_count += 1
+
+func power_info(id):
+	var p = db().ability_source(id)
+	return {"id": id, "name": p["name"], "kind": "champion" if p.get("rarity", "") in ["epic", "legendary"] else "spell",
+		"type": "power", "text": p["text"], "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else " power")}
 
 func power_face(id):
 	var p = db().ability_source(id)
@@ -204,17 +205,17 @@ func show_shop():
 		var item = offer["items"][i]
 		var why = run().why_cannot_buy(i)
 		var price = "SOLD" if item["sold"] else "%d gold" % item["price"]
-		var b
-		if item["kind"] == "card":
-			b = ui._add_card(row, price + "\n" + CardView.face(db(), item["id"]), CardView.kind_of(db().cards[item["id"]]),
-				"playable" if why == "" else "none", 190, _on_buy.bind(i), CardView.card_info(db(), item["id"]))
-			_hover(b, CardView.card_info(db(), item["id"]))
-		else:
-			b = ui._add_card(row, price + "\n" + power_face(item["id"]), "spell", "playable" if why == "" else "none",
-				190, _on_buy.bind(i), power_face(item["id"]))
-			_hover(b, power_face(item["id"]))
+		var is_card = item["kind"] == "card"
+		var info = ui._card_info(item["id"]) if is_card else power_info(item["id"])
+		var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
+		var col = VBoxContainer.new()
+		row.add_child(col)
+		var b = ui._card_widget(col, info, "playable" if why == "" else "none", Vector2(150, 210), false, _on_buy.bind(i), detail)
+		_hover(b, detail)
+		var tag = ui._add_label(col, price, 15, ui.PROMPT_COLOR)
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		if why != "":
-			b.modulate = Color(0.65, 0.65, 0.7)
+			b.dim = true
 	var removed = offer["removed"]
 	ui._add_label(main, "Card removal: already used here." if removed else
 		"Remove a card for %d gold (click one below):" % offer["removal_price"], 15)

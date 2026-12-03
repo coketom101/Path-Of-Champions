@@ -2,7 +2,7 @@
 
 Fan-made, offline roguelike card game. All current cards are original placeholders; no Riot assets or card data are included.
 
-**Version 0.6 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 to 0.6 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.6 has not yet been played on Windows.
+**Version 0.7 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 to 0.7 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.7 has not yet been played on Windows.
 
 ## Run (Windows)
 1. Download Godot 4 (standard build, 4.3 or newer; tested target 4.7.2).

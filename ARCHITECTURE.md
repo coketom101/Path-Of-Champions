@@ -20,7 +20,9 @@ SaveSystem (user://profiles)
 | Champion progression, relic loadouts | src/progression/progression.gd |
 | Menus, champion and constellation screens | src/ui/menu_screens.gd |
 | Theme and background | src/ui/ui_theme.gd, src/ui/starfield.gd |
-| Validator | tools/validate_content.py |
+| Card drawing, HUD (Nexus orb, mana, damage numbers) | src/ui/card_widget.gd, src/ui/hud_widgets.gd |
+| Vocabulary, in-game validator, rules text | src/content/vocabulary.gd, validator.gd, describe.gd |
+| Validator (dev, Python) | tools/validate_content.py |
 | Simulation, screenshots | tools/simulate_adventure.gd, tools/screenshot.gd |
 
 ## Planned modules

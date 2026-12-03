@@ -70,7 +70,8 @@ func test_all_scripts_compile():
 			"res://src/ui/main.gd", "res://src/ui/card_view.gd", "res://src/adventure/adventure_run.gd",
 			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd",
 			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd",
-			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd"]:
+			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd",
+			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true

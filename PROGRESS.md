@@ -47,3 +47,9 @@ Next: champion progression (levels, XP), relics, then expressions/scaling in the
 - Profile save v4. Setting `all_stars` (and sandbox) unlocks every star for testing.
 - Constellation screen: variant picker, currency bar, star map with unlock-by-click and details.
 - Tests: 64 GDScript tests (523 checks), 21 Python tests.
+
+## Version 0.7 (2026-12-03)
+- Presentation: drawn cards (src/ui/card_widget.gd) with frames by type, cost gem, procedural sigil art (original, generated from the card id), name banner, rules text, power/health badges (green when buffed, red when damaged), countdown badge, highlight glow, hover lift. Fanned hand, board zones, Nexus orbs with health rings, mana and spell-mana gem rows, floating damage/heal numbers, summon fade-in. Rewards and shop use the same cards.
+- Studio foundations: src/content/vocabulary.gd (single in-game list of triggers, ops, targets, conditions with parameter kinds), validator.gd (in-game validation of untrusted content), describe.gd (rules text generated from effect data).
+- Design reference: user wants astralab.win's quality bar. The site is blocked by the cloud network policy; the user declined the environment change once (do not re-ask). Asked for screenshots.
+- Tests: 68 GDScript tests (692 checks), 21 Python tests.
