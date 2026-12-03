@@ -40,6 +40,13 @@ func level_for_xp(champ_id, xp):
 func level(champ_id):
 	return level_for_xp(champ_id, record(champ_id)["xp"])
 
+# Sandbox only: jump straight to a level.
+func set_level(champ_id, lvl):
+	if not profile.get("sandbox", false):
+		return false
+	record(champ_id)["xp"] = total_xp_for_level(champ_id, clamp(int(lvl), 1, max_level(champ_id)))
+	return true
+
 func total_xp_for_level(champ_id, lvl):
 	var steps = template(champ_id)["xp_to_next"]
 	var total = 0
@@ -112,6 +119,8 @@ func currency_key(champ_id, name):
 	return "fragments:" + champ_id if name == "fragments" else name
 
 func currency(key):
+	if profile.get("sandbox", false):
+		return 99999
 	return int(profile["currencies"].get(key, 0))
 
 func add_currency(key, amount):

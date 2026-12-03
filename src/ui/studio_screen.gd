@@ -384,7 +384,7 @@ func _row(form, label):
 	row.add_theme_constant_override("separation", 8)
 	form.add_child(row)
 	var l = ui._add_label(row, label, 13, UITheme.DIM)
-	l.custom_minimum_size.x = 120
+	l.custom_minimum_size.x = 150
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	return row
 
@@ -638,6 +638,17 @@ func _encounter_form(form):
 		if side == "enemy":
 			_enum(form, "AI style", Vocab.PERSONALITIES, s, "personality")
 		_id_list(form, "Powers and relics", s, "powers", _ids_of("powers") + _ids_of("relics"))
+		_int(form, "Mana gems at round 1 (0 = normal)", s, "gems", 0, 10)
+		if int(s.get("gems", 0)) == 0:
+			s.erase("gems")
+		_int(form, "Starting spell mana", s, "spell_mana", 0, 3)
+		if int(s.get("spell_mana", 0)) == 0:
+			s.erase("spell_mana")
+		_id_list(form, "Starting hand", s, "hand", _card_ids(), true)
+		_id_list(form, "Starting board", s, "board", _board_ids(), true)
+		for key in ["hand", "board"]:
+			if s.get(key, []).is_empty():
+				s.erase(key)
 
 func _champion_form(form):
 	var d = working
@@ -655,21 +666,32 @@ func _champion_form(form):
 	if int(unlock.get("adventures_won", 0)) == 0:
 		unlock.erase("adventures_won")
 
-func _id_list(form, label, d, key, options):
+func _board_ids():
+	var out = []
+	for id in _card_ids():
+		var c = model.get_entry("cards", id)
+		if c != null and c.get("type", "") in ["unit", "landmark"]:
+			out.append(id)
+	return out
+
+# A list of ids with an "add" picker. `repeats` allows the same id more than once (starting hands).
+func _id_list(form, label, d, key, options, repeats = false):
 	var list = d.get(key, [])
 	d[key] = list
 	var row = _row(form, label)
 	var names = []
 	for id in list:
-		var src = db().ability_source(id)
+		var c = model.get_entry("cards", id)
+		var src = c if c != null else db().ability_source(id)
 		names.append(src["name"] if src != null else id)
 	ui._add_label(row, ", ".join(PackedStringArray(names)) if not names.is_empty() else "(none)", 13).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not list.is_empty():
 		_btn(row, "Clear", func(): list.clear(); commit())
 	var add = _row(form, "")
 	_option(add, [""] + options, "", func(id):
-		if id != "" and not list.has(id):
+		if id != "" and (repeats or not list.has(id)):
 			list.append(id)
+			d[key] = list
 			commit(), "(add one)")
 
 # ---------- rule builder ----------

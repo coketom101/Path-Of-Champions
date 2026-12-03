@@ -84,6 +84,14 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
             if s["deck"] not in deck_ids:
                 errors.append(f"{enc['id']}: unknown deck {s['deck']}")
             errors.extend(f"{enc['id']}: unknown power {p}" for p in s.get("powers", []) if p not in power_ids)
+            if not 0 <= int(s.get("gems", 0)) <= 10:
+                errors.append(f"{enc['id']}: starting mana gems must be 0 to 10")
+            for key in ("hand", "board"):
+                for cid in s.get(key, []):
+                    if cid not in cards:
+                        errors.append(f"{enc['id']}: unknown card {cid} in starting {key}")
+                    elif key == "board" and cards[cid]["type"] not in ("unit", "landmark"):
+                        errors.append(f"{enc['id']}: {cid} cannot start on the board")
     relic_ids = set()
     champ_ids = {c["id"] for c in champions}
     for r in relics:

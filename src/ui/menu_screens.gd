@@ -172,6 +172,8 @@ func show_menu():
 	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
 	_menu_item(col, "BATTLES", "", show_battles, "Quick fights with fixed decks")
 	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
+	_menu_item(col, "SANDBOX", "Sandbox profile is on" if ui.PROFILE == "sandbox" else "", ui.show_sandbox,
+		"Battle lab with every testing tool, and a separate profile with everything unlocked")
 	if ui.message != "":
 		ui._add_label(left, ui.message, 14, UITheme.GOLD)
 	if not ui.content_problems.is_empty():
@@ -362,6 +364,17 @@ func _champion_detail(box, id):
 	UITheme.heading(ui._add_label(lrow, "LEVEL %d" % lvl, 24), 24, Color.WHITE, 2, 800)
 	var of = ui._add_label(lrow, "of %d" % prog().max_level(id), 13, UITheme.DIM)
 	of.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if ui.profile.get("sandbox", false):
+		var set_lvl = SpinBox.new()
+		set_lvl.min_value = 1
+		set_lvl.max_value = prog().max_level(id)
+		set_lvl.value = lvl
+		set_lvl.tooltip_text = "Sandbox: set the level directly"
+		set_lvl.value_changed.connect(func(v):
+			prog().set_level(id, int(v))
+			ui.saves.save(ui.PROFILE, ui.profile)
+			show_champions(id))
+		lrow.add_child(set_lvl)
 	var bar = ProgressBar.new()
 	bar.max_value = max(1, xp[1])
 	bar.value = xp[0] if xp[1] > 0 else 1

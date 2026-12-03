@@ -14,14 +14,15 @@ const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const StudioScreen = preload("res://src/ui/studio_screen.gd")
+const SandboxScreen = preload("res://src/ui/sandbox_screen.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
-const TABLE_W = 1280 - 28 - 160 - 220 - 20
-const PROFILE = "default"
+const TOOLS_W = 300
+var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
 const VERSION = "0.8.0"
-const ME = 0
-const FOE = 1
+var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
+var FOE = 1
 const CARD_WIDTH = 140
 const TEXT_COLOR = Color(0.92, 0.90, 0.95)
 const DIM_COLOR = Color(0.62, 0.58, 0.72)
@@ -55,6 +56,11 @@ var menus
 var studio = null
 var background
 var show_log = false
+var ai_enabled = true      # false: you play both sides (sandbox hotseat)
+var sandbox_ui = null
+var show_tools = false
+var show_state = false
+var replay_queue = []
 var inspect_panel = null
 var base_db               # base content only; the studio edits on top of this
 var packs_root = "user://packs"   # tests point this elsewhere
@@ -234,6 +240,10 @@ func start_game(id, seed_value = -1):
 # Starts a battle from any encounter-shaped config (studio playtests use this directly).
 func start_config(enc, seed_value = -1):
 	_reset_animation_memory()
+	ME = 0
+	FOE = 1
+	ai_enabled = not enc.get("hotseat", false)
+	replay_queue = []
 	encounter_id = ""
 	battle_config = enc
 	if seed_value < 0:
@@ -251,6 +261,105 @@ func start_config(enc, seed_value = -1):
 	_reset_selection()
 	_advance()
 
+# Hotseat: the screen always shows the side that has to act at the bottom.
+func _hotseat_swap():
+	var actor = game.priority
+	if game.phase == "mulligan":
+		actor = 0 if not game.players[0]["mulligan_done"] else 1
+	if actor != ME:
+		ME = actor
+		FOE = 1 - actor
+		_reset_selection()
+		_reset_animation_memory()
+
+# ---------- profiles ----------
+# The sandbox profile is a separate save: everything unlocked, free stars, unlimited currencies.
+func use_profile(name):
+	PROFILE = name
+	profile = saves.load_profile(PROFILE)
+	if profile == null:
+		profile = saves.new_profile(PROFILE)
+	if name == "sandbox":
+		profile["sandbox"] = true
+	saves.save(PROFILE, profile)
+	progression = Progression.new(db, profile)
+	run = null
+
+func show_sandbox():
+	if sandbox_ui == null:
+		sandbox_ui = SandboxScreen.new(self)
+	sandbox_ui.show()
+
+# ---------- sandbox tools in battle ----------
+func sandbox_do(op, side, extra = {}):
+	var action = {"type": "sandbox", "player": side, "op": op}
+	action.merge(extra)
+	if not game.apply(action):
+		message = "That tool can't be used right now."
+	else:
+		message = ""
+		_reset_selection()
+	_advance()
+
+func sandbox_reset():
+	start_config(battle_config, seed_used)
+
+# Restarts the battle with the same seed and plays the recorded actions back one by one.
+func sandbox_replay():
+	var actions = game.history.duplicate(true)
+	var hotseat = not ai_enabled
+	var config = battle_config.duplicate(true)
+	config["hotseat"] = true
+	start_config(config, seed_used)
+	battle_config["hotseat"] = hotseat
+	replay_queue = actions
+	message = "Replaying %d action(s)..." % actions.size()
+	_refresh()
+	if is_inside_tree():
+		get_tree().create_timer(0.4).timeout.connect(replay_step)
+
+func replay_step():
+	if replay_queue.is_empty() or screen != "combat":
+		return
+	if not game.apply(replay_queue.pop_front()):
+		replay_queue = []
+		message = "Replay stopped: an action no longer applies."
+	elif replay_queue.is_empty():
+		message = "Replay finished."
+		ai_enabled = not battle_config.get("hotseat", false)
+	_refresh()
+	if not replay_queue.is_empty() and is_inside_tree():
+		get_tree().create_timer(0.4).timeout.connect(replay_step)
+
+func state_text():
+	var lines = ["Round %d   phase %s   priority P%d   seed %d" % [game.round_num, game.phase, game.priority, seed_used]]
+	for p in range(2):
+		var pl = game.players[p]
+		lines.append("")
+		lines.append("P%d %s  Nexus %d/%d  mana %d/%d  spell %d  deck %d  token %s" % [p, "(you)" if p == ME else "", pl["nexus"], pl["max_nexus"],
+			pl["mana"], pl["gems"], pl["spell_mana"], pl["deck"].size(), str(pl["attack_token"])])
+		var hand = []
+		for id in pl["hand"]:
+			hand.append(db.cards[id]["name"])
+		lines.append("  hand: " + ", ".join(PackedStringArray(hand)))
+		for u in pl["board"]:
+			lines.append("  [%d] %s %d/%d%s %s" % [u["uid"], game.card(u["card"])["name"], game.power_of(u), game.health_of(u),
+				" dmg %d" % u["damage"] if u["damage"] > 0 else "", str(game.keywords_of(u))])
+		for l in pl["landmarks"]:
+			lines.append("  [%d] %s countdown %d" % [l["uid"], game.card(l["card"])["name"], l["countdown"]])
+		if not pl["powers"].is_empty():
+			lines.append("  powers: " + str(pl["powers"]))
+		if not pl["counters"].is_empty():
+			lines.append("  counters: " + str(pl["counters"]))
+	lines.append("")
+	lines.append("Spell stack (top last): " + (str(game.stack) if not game.stack.is_empty() else "empty"))
+	lines.append("Pending triggers: %d" % game.events.size())
+	for e in game.events:
+		lines.append("  " + str(e).left(160))
+	lines.append("Attacks: " + (str(game.attacks) if not game.attacks.is_empty() else "none"))
+	lines.append("Actions so far: %d" % game.history.size())
+	return "\n".join(PackedStringArray(lines))
+
 func _reset_selection():
 	selected_hand = -1
 	selected_unit = -1
@@ -259,7 +368,7 @@ func _reset_selection():
 	blocks = {}
 
 func _ai_must_act():
-	if game.phase == "over" or game.error != "":
+	if not ai_enabled or game.phase == "over" or game.error != "":
 		return false
 	if game.phase == "mulligan":
 		return not game.players[FOE]["mulligan_done"]
@@ -275,11 +384,14 @@ func _advance():
 			break
 	if game.phase == "over" and not recorded:
 		recorded = true
-		if game.winner == ME:
-			profile["wins"] += 1
-		elif game.winner == FOE:
-			profile["losses"] += 1
-		saves.save(PROFILE, profile)
+		if not game.sandbox:
+			if game.winner == 0:
+				profile["wins"] += 1
+			elif game.winner == 1:
+				profile["losses"] += 1
+			saves.save(PROFILE, profile)
+	if not ai_enabled and game.phase != "over":
+		_hotseat_swap()
 	if run != null:
 		run.record_combat(game.history)
 		save_run()
@@ -366,6 +478,8 @@ func _refresh():
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cols.add_theme_constant_override("separation", 10)
 	layout.add_child(cols)
+	if game.sandbox and show_tools:
+		_tools_drawer(cols)
 	var left = VBoxContainer.new()
 	left.custom_minimum_size.x = LEFT_W
 	cols.add_child(left)
@@ -383,6 +497,9 @@ func _refresh():
 	_build_overlays()
 	_remember_state()
 	render_count += 1
+
+func _table_w():
+	return 1280 - 28 - LEFT_W - RIGHT_W - 20 - ((TOOLS_W + 10) if game != null and game.sandbox and show_tools else 0)
 
 func _bar_button(parent, text, callback):
 	var b = _add_button(parent, text, callback)
@@ -402,6 +519,9 @@ func _top_bar(box):
 		_bar_button(bar, "Restart", start_config.bind(battle_config))
 	var log_btn = _bar_button(bar, "Hide log" if show_log else "Log", _on_toggle_log)
 	log_btn.tooltip_text = "Show the battle log"
+	if game.sandbox:
+		UITheme.primary(_bar_button(bar, "Close tools" if show_tools else "Tools", _on_toggle_tools))
+		_bar_button(bar, "Hide state" if show_state else "State", _on_toggle_state).tooltip_text = "Inspect the game state and the effect queue"
 	var title = _add_label(bar, battle_name.to_upper(), 13)
 	UITheme.heading(title, 13, UITheme.DIM, 4, 600)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -485,7 +605,7 @@ func _enemy_hand(box):
 	box.add_child(strip)
 	var n = game.players[FOE]["hand"].size()
 	var step = 34.0
-	var left = (TABLE_W - (58 + step * max(0, n - 1))) / 2.0
+	var left = (_table_w() - (58 + step * max(0, n - 1))) / 2.0
 	strip.tooltip_text = "Enemy hand: %d card(s)" % n
 	for i in range(n):
 		var w = CardWidget.new()
@@ -591,6 +711,19 @@ func _build_overlays():
 		lv.add_child(log_scroll)
 		var log_label = _add_label(log_scroll, _log_text(), 12)
 		log_label.custom_minimum_size.x = 336
+	if game.sandbox and show_state:
+		var sp = PanelContainer.new()
+		sp.position = Vector2(1252 - RIGHT_W - 10 - _table_w(), 44)
+		sp.size = Vector2(560, 600)
+		overlay.add_child(sp)
+		var sv = VBoxContainer.new()
+		sp.add_child(sv)
+		UITheme.caption(_add_label(sv, "GAME STATE AND EFFECT QUEUE", 13))
+		var ss = ScrollContainer.new()
+		ss.custom_minimum_size = Vector2(528, 540)
+		sv.add_child(ss)
+		var st = _add_label(ss, state_text(), 12)
+		st.custom_minimum_size.x = 510
 	if game.phase == "over":
 		var banner = _add_label(overlay, "VICTORY" if game.winner == ME else ("DRAW" if game.winner == 2 else "DEFEAT"), 72)
 		UITheme.heading(banner, 72, UITheme.GOLD_BRIGHT if game.winner == ME else Color(0.85, 0.55, 0.55), 14, 900)
@@ -598,8 +731,8 @@ func _build_overlays():
 		banner.add_theme_constant_override("outline_size", 10)
 		banner.add_theme_color_override("font_shadow_color", Color(UITheme.GOLD, 0.35) if game.winner == ME else Color(0, 0, 0, 0.5))
 		banner.add_theme_constant_override("shadow_outline_size", 24)
-		banner.position = Vector2(LEFT_W + 10, 300)
-		banner.size = Vector2(TABLE_W, 100)
+		banner.position = Vector2(1252 - RIGHT_W - 10 - _table_w(), 300)
+		banner.size = Vector2(_table_w(), 100)
 		banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		banner.pivot_offset = banner.size / 2
@@ -608,6 +741,85 @@ func _build_overlays():
 		var t = banner.create_tween().set_parallel(true)
 		t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.tween_property(banner, "modulate:a", 1.0, 0.3)
+
+var tool_side = 0
+var tool_card = ""
+
+func _on_toggle_tools():
+	show_tools = not show_tools
+	_refresh()
+
+func _on_toggle_state():
+	show_state = not show_state
+	_refresh()
+
+func _tools_drawer(cols):
+	var panel = PanelContainer.new()
+	panel.custom_minimum_size.x = TOOLS_W
+	cols.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+	UITheme.caption(_add_label(v, "SANDBOX TOOLS", 13))
+	var sides = HBoxContainer.new()
+	v.add_child(sides)
+	for side in [0, 1]:
+		UITheme.chip(_add_button(sides, "Bottom side" if side == ME else "Top side", func(): tool_side = side; _refresh()), tool_side == side)
+	if tool_card == "" or not db.cards.has(tool_card):
+		tool_card = db.cards.keys()[0]
+	var pick = OptionButton.new()
+	pick.fit_to_longest_item = false
+	pick.add_theme_font_override("font", ThemeDB.fallback_font)
+	var ids = db.cards.keys()
+	ids.sort_custom(func(a, b): return db.cards[a]["name"] < db.cards[b]["name"])
+	for i in range(ids.size()):
+		pick.add_item("%s  (%d)" % [db.cards[ids[i]]["name"], db.cards[ids[i]]["cost"]])
+		pick.set_item_metadata(i, ids[i])
+	pick.select(max(0, ids.find(tool_card)))
+	pick.item_selected.connect(func(i): tool_card = pick.get_item_metadata(i))
+	v.add_child(pick)
+	var r1 = HBoxContainer.new()
+	v.add_child(r1)
+	_bar_button(r1, "To hand", func(): sandbox_do("add_hand", tool_side, {"card": tool_card}))
+	_bar_button(r1, "To board", func(): sandbox_do("summon", tool_side, {"card": tool_card}))
+	var r2 = HBoxContainer.new()
+	v.add_child(r2)
+	var nexus = SpinBox.new()
+	nexus.min_value = 1
+	nexus.max_value = 999
+	nexus.value = game.players[tool_side]["nexus"]
+	r2.add_child(nexus)
+	_bar_button(r2, "Set Nexus", func(): sandbox_do("set_nexus", tool_side, {"value": int(nexus.value)}))
+	var r3 = HBoxContainer.new()
+	v.add_child(r3)
+	var mana = SpinBox.new()
+	mana.max_value = 10
+	mana.value = game.players[tool_side]["gems"]
+	r3.add_child(mana)
+	_bar_button(r3, "Set mana", func(): sandbox_do("set_mana", tool_side, {"value": int(mana.value), "spell": 3}))
+	var r4 = HFlowContainer.new()
+	v.add_child(r4)
+	_bar_button(r4, "Level up", func(): sandbox_do("level_up", tool_side))
+	_bar_button(r4, "End round", func(): sandbox_do("end_round", tool_side))
+	_bar_button(r4, "Clear board", func(): sandbox_do("clear_board", tool_side))
+	var ai_box = CheckBox.new()
+	ai_box.text = "AI plays the other side"
+	ai_box.button_pressed = ai_enabled
+	ai_box.toggled.connect(func(on):
+		ai_enabled = on
+		battle_config["hotseat"] = not on
+		if on:
+			ME = 0
+			FOE = 1
+			_reset_animation_memory()
+		_advance())
+	v.add_child(ai_box)
+	var r5 = HBoxContainer.new()
+	v.add_child(r5)
+	_bar_button(r5, "Reset", sandbox_reset).tooltip_text = "Start this battle again with the same seed"
+	_bar_button(r5, "Replay", sandbox_replay).tooltip_text = "Start again and play back every action so far"
+	if show_tools and sandbox_ui != null:
+		_bar_button(r5, "Setup", show_sandbox).tooltip_text = "Back to the sandbox battle setup"
 
 func _on_toggle_log():
 	show_log = not show_log
@@ -826,7 +1038,7 @@ func _fill_hand(box):
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)
 	var card_size = Vector2(134, 188)
-	var avail = TABLE_W
+	var avail = _table_w()
 	var n = hand.size()
 	var step = 142.0 if n <= 1 else min(142.0, (avail - card_size.x - 20) / float(n - 1))
 	var total = card_size.x + step * max(0, n - 1)
@@ -1071,6 +1283,17 @@ func screenshot_setup(scenario):
 			while steps < 400 and game.phase != "over" and not (game.round_num >= 5 and game.priority == ME and game.phase == "main"):
 				steps += 1
 				_do(bot.choose(game, ME))
+		"sandbox", "sandbox_battle":
+			show_sandbox()
+			sandbox_ui.load_encounter("base:enc_showcase")
+			sandbox_ui.config["player"]["board"] = ["base:troll", "base:war_drum"]
+			sandbox_ui.config["enemy"]["gems"] = 10
+			sandbox_ui.show()
+			if scenario == "sandbox_battle":
+				sandbox_ui.start()
+				_on_confirm_mulligan()
+				show_state = false
+				_refresh()
 		"victory":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()

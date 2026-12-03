@@ -148,6 +148,22 @@ func _encounter(e, extra):
 		for pw in s.get("powers", []):
 			if not _has(null, pw, extra, "powers") and not _has(null, pw, extra, "relics"):
 				_err("unknown power " + str(pw))
+		if s.has("gems") and (not _is_int(s["gems"]) or int(s["gems"]) < 0 or int(s["gems"]) > 10):
+			_err("%s starting mana gems must be 0 to 10" % side)
+		if s.has("spell_mana") and (not _is_int(s["spell_mana"]) or int(s["spell_mana"]) < 0 or int(s["spell_mana"]) > 3):
+			_err("%s starting spell mana must be 0 to 3" % side)
+		for key in ["hand", "board"]:
+			if typeof(s.get(key, [])) != TYPE_ARRAY:
+				_err("%s %s must be a list of cards" % [side, key])
+				continue
+			if s.get(key, []).size() > (10 if key == "hand" else 6):
+				_err("%s starting %s is too big" % [side, key])
+			for cid in s.get(key, []):
+				_card_ref(cid, extra)
+				if key == "board" and _has(null, cid, extra, "cards"):
+					var t = db.cards.get(cid, extra.get("cards", {}).get(cid, {})).get("type", "")
+					if not t in ["unit", "landmark"]:
+						_err("%s can only start on the board as a unit or landmark" % cid)
 	if not Vocab.PERSONALITIES.has(e.get("enemy", {}).get("personality", "midrange")):
 		_err("unknown AI personality")
 

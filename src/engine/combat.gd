@@ -28,6 +28,7 @@ var log_lines = []
 var error = ""
 var max_effect_steps = 500
 var _resolving = false
+var sandbox = false      # allows "sandbox" actions (testing tools); set from the battle config
 
 func _init(card_db, seed_value = 1):
 	db = card_db
@@ -46,9 +47,27 @@ func setup(config):
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [],
 			"persist": _persist(s.get("persist", {}))})
+	sandbox = config.get("sandbox", false)
+	# Optional starting state (encounters and sandbox): gems at round 1, spell mana, fixed hand, starting board.
 	for p in range(2):
-		for i in range(4):
+		var s = config["player" if p == 0 else "enemy"]
+		var pl = players[p]
+		if s.has("gems"):
+			pl["gems"] = clamp(int(s["gems"]) - 1, 0, MAX_GEMS - 1)
+		pl["spell_mana"] = clamp(int(s.get("spell_mana", 0)), 0, MAX_SPELL_MANA)
+		for id in s.get("hand", []):
+			if db.cards.has(id) and pl["hand"].size() < MAX_HAND:
+				pl["hand"].append(id)
+		for id in s.get("board", []):
+			if db.cards.has(id):
+				var c = card(id)
+				if c["type"] == "unit":
+					summon(p, id)
+				elif c["type"] == "landmark":
+					place_landmark(p, id)
+		for i in range(max(0, 4 - pl["hand"].size())):
 			draw_card(p)
+	events = []   # a starting board does not trigger Summon abilities
 
 # Adventure-wide counters and once-per-adventure uses travel in and out of a battle here.
 func _persist(src):
@@ -275,6 +294,8 @@ func apply(action):
 			ok = _block(p, action.get("blocks", {}))
 		"pass":
 			ok = _pass(p)
+		"sandbox":
+			ok = _sandbox(p, action)
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
@@ -883,6 +904,54 @@ func _level_up(u, into):
 	u["card"] = into
 	_log("Level up: " + next_card["name"])
 	_broadcast(u["owner"], "champion_levels_up", {"event_unit": u["uid"]})
+
+# ---------- sandbox tools ----------
+# Testing tools for sandbox battles. They go through apply() like any action, so they are logged and replay exactly.
+func _sandbox(p, action):
+	if not sandbox:
+		return false
+	var id = action.get("card", "")
+	match action.get("op", ""):
+		"add_hand":
+			if not db.cards.has(id) or players[p]["hand"].size() >= MAX_HAND:
+				return false
+			players[p]["hand"].append(id)
+		"summon":
+			if not db.cards.has(id):
+				return false
+			if card(id)["type"] == "landmark":
+				if place_landmark(p, id) == null:
+					return false
+			elif card(id)["type"] != "unit" or summon(p, id) == null:
+				return false
+		"set_nexus":
+			players[p]["nexus"] = clamp(int(action.get("value", 20)), 1, 999)
+			players[p]["max_nexus"] = max(players[p]["max_nexus"], players[p]["nexus"])
+		"set_mana":
+			players[p]["gems"] = clamp(int(action.get("value", 0)), 0, MAX_GEMS)
+			players[p]["mana"] = players[p]["gems"]
+			players[p]["spell_mana"] = clamp(int(action.get("spell", players[p]["spell_mana"])), 0, MAX_SPELL_MANA)
+		"level_up":
+			var leveled = false
+			for u in players[p]["board"]:
+				var rule = card(u["card"]).get("level_up", {})
+				if is_champion(u) and rule.has("into") and db.cards.has(rule["into"]):
+					_level_up(u, rule["into"])
+					leveled = true
+			if not leveled:
+				return false
+		"end_round":
+			if phase == "mulligan" or not stack.is_empty() or not attacks.is_empty():
+				return false
+			_end_round()
+		"clear_board":
+			for u in players[p]["board"]:
+				u["doomed"] = true
+			_check_deaths()
+		_:
+			return false
+	_log("P%d: [sandbox] %s %s" % [p, action.get("op", ""), card(id)["name"] if db.cards.has(id) else str(action.get("value", ""))])
+	return true
 
 # Alternative victory conditions end the game through here.
 func declare_winner(p, reason):
