@@ -1,7 +1,7 @@
 # Notes for future sessions
 - Read PROGRESS.md and KNOWN_ISSUES.md first. Full requirements live in the claude.ai Project instructions.
 - Godot 4 + GDScript. Scripts use `preload` constants, not `class_name`, so headless runs need no editor cache.
-- First priority: get `tests/run_tests.gd` passing in the user's Godot 4.7.2.
+- Baseline: `tests/run_tests.gd` passes (135 checks) on the user's Godot 4.7.2. Godot changes made without Godot are unverified until re-run.
 - Any function that can `return null` must declare `-> Variant` (Godot 4.7 parse errors otherwise).
 - State changes only through `Combat.apply(action)`. UI and AI never mutate state (tests may).
 - New op/trigger/condition: update effects.gd or combat.gd, the schema, EFFECT_ENGINE.md, and add a test.

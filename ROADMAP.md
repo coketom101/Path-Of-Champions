@@ -1,9 +1,9 @@
 # Roadmap
 Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 1 Foundation
-[~] structure [x] Git [~] architecture docs [~] schemas (cards, abilities only) [~] test runner [~] save foundation [~] Godot UI
+[x] structure [x] Git [x] architecture docs [~] schemas (cards, abilities only) [x] test runner [x] save foundation [x] Godot UI
 ## Phase 2 Combat prototype
-[~] mana [~] cards/units [~] attack/block [~] spells [~] priority [~] Nexus [~] basic AI [~] test encounter
+[x] mana [x] cards/units [x] attack/block [x] spells [x] priority [x] Nexus [x] basic AI [x] test encounter
 ## Phase 3 Effect engine
 [~] triggers/conditions/targets/queue (subset) [~] keywords (subset) [~] champion level-up (3 counters) [ ] equipment [ ] landmarks/countdown [ ] expressions and scaling [ ] multi-target choice
 ## Phase 4 Path of Champions play
@@ -16,6 +16,6 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 [ ] content, packs, sandbox, balancing, advanced AI, art, Windows export
 
 ## Next milestone
-1. Godot tests pass and the encounter is playable by hand.
+1. UI usability pass.
 2. Equipment, landmarks, countdown, expressions.
 3. Run state, adventure map, rewards.

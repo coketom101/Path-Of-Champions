@@ -2,7 +2,7 @@
 
 Fan-made, offline roguelike card game. All current cards are original placeholders; no Riot assets or data are included.
 
-**Status: early prototype (Phases 1-3 partial). The GDScript has not yet passed its tests in Godot** - the first run found a compile error; the fix awaits a re-run. Only the content validator and content tests have been executed.
+**Status: early prototype (Phases 1-3 partial). Engine tests pass on Godot 4.7.2 (Windows)** and a full match has been played.
 
 ## Run (Windows)
 1. Download Godot 4 (standard build, 4.2 or newer) from godotengine.org.
