@@ -153,7 +153,7 @@ func legal_actions(p):
 				out.append({"type": "play", "player": p, "index": i, "target": t})
 		else:
 			out.append({"type": "play", "player": p, "index": i})
-	if phase == "block":
+	if phase == "block" and stack.is_empty() and p != attacking_player:
 		out.append({"type": "block", "player": p, "blocks": {}})
 	else:
 		out.append({"type": "pass", "player": p})
@@ -260,6 +260,7 @@ func _cast(item):
 		Effects.run(self, e, ctx)
 		_check_deaths()
 	_resolve_events()
+	_check_winner()
 
 func _attack(p, list):
 	if not can_attack(p) or list.is_empty() or list.size() > MAX_BOARD:
@@ -332,16 +333,20 @@ func _block(p, blocks):
 	return true
 
 func _pass(p):
-	if p != priority or phase == "mulligan" or phase == "block":
+	if p != priority or phase == "mulligan":
+		return false
+	# The defender must declare blocks (possibly none) instead of passing.
+	if phase == "block" and stack.is_empty() and p != attacking_player:
 		return false
 	if not stack.is_empty():
+		var first_caster = stack[0]["player"]
 		while not stack.is_empty() and phase != "over":
 			_cast(stack.pop_back())
 		passes = 0
 		if phase == "combat_response":
 			_resolve_combat()
 		elif phase == "main":
-			priority = 1 - p
+			priority = 1 - first_caster
 		elif phase == "block":
 			priority = 1 - attacking_player
 		return true
@@ -375,15 +380,15 @@ func _resolve_combat():
 		if att == null:
 			continue
 		var quick = has_kw(att, "quick_attack")
-		var double = has_kw(att, "double_attack")
-		if quick or double:
+		var twice = has_kw(att, "double_attack")
+		if quick or twice:
 			_strike_attacker(a, defender)
 			_check_deaths()
 			att = find_unit(a["attacker"])
 			var blk = find_unit(a["blocker"])
 			if blk != null and att != null:
 				_strike(blk, att)
-			if double and att != null and find_unit(a["attacker"]) != null:
+			if twice and att != null and find_unit(a["attacker"]) != null:
 				_strike_attacker(a, defender)
 		else:
 			var blk = find_unit(a["blocker"])
@@ -393,6 +398,7 @@ func _resolve_combat():
 				_strike(blk, att, back)
 		_check_deaths()
 		_resolve_events()
+		_check_winner()
 	attacks = []
 	attacking_player = -1
 	if phase != "over":
@@ -443,8 +449,9 @@ func _strike(source, target, amount = -1):
 	_after_strike(source)
 
 func _after_strike(u):
+	# Applied at the next death check, so simultaneous strikes still land.
 	if has_kw(u, "ephemeral"):
-		u["doomed"] = true
+		u["spent"] = true
 
 func _lifesteal(u, dealt):
 	if has_kw(u, "lifesteal") and dealt > 0:
@@ -455,7 +462,7 @@ func summon(p, card_id):
 	if players[p]["board"].size() >= MAX_BOARD:
 		return null
 	var c = card(card_id)
-	var u = {"uid": next_uid, "card": card_id, "power": c["power"], "health": c["health"],
+	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": c["power"], "health": c["health"],
 		"power_temp": 0, "health_temp": 0, "damage": 0, "keywords": c.get("keywords", []).duplicate(),
 		"keywords_temp": [], "frozen": false, "stunned": false, "doomed": false, "kills": 0}
 	next_uid += 1
@@ -511,7 +518,7 @@ func _remove_kw(u, kw):
 	u["keywords_temp"].erase(kw)
 
 func _owner(u):
-	return 0 if players[0]["board"].has(u) else 1
+	return u["owner"]
 
 func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
@@ -519,7 +526,7 @@ func _count(p, key, n):
 func _check_deaths():
 	for p in range(2):
 		for u in players[p]["board"].duplicate():
-			if u["doomed"] or health_of(u) <= 0:
+			if u["doomed"] or u["spent"] or health_of(u) <= 0:
 				_queue_unit(u, "on_death", {}, p)
 				players[p]["board"].erase(u)
 				if attacking_player != -1:
@@ -600,14 +607,14 @@ func _settle():
 
 func _level_up(u, into):
 	var old = card(u["card"])
-	var new = card(into)
-	u["power"] += new["power"] - old["power"]
-	u["health"] += new["health"] - old["health"]
-	for kw in new.get("keywords", []):
+	var next_card = card(into)
+	u["power"] += next_card["power"] - old["power"]
+	u["health"] += next_card["health"] - old["health"]
+	for kw in next_card.get("keywords", []):
 		if not u["keywords"].has(kw):
 			u["keywords"].append(kw)
 	u["card"] = into
-	_log("Level up: " + new["name"])
+	_log("Level up: " + next_card["name"])
 
 func _check_winner():
 	if phase == "over":

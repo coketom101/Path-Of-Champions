@@ -12,7 +12,7 @@ func choose(c, p):
 			if c.card(c.players[p]["hand"][i])["cost"] > 3:
 				swap.append(i)
 		return {"type": "mulligan", "player": p, "indices": swap}
-	if c.phase == "block":
+	if c.phase == "block" and c.stack.is_empty() and p != c.attacking_player:
 		var save = _best_play(c, p)
 		if save != null and save["score"] >= 4.0:
 			return save["action"]
