@@ -71,6 +71,10 @@ func show_menu():
 		_big(col, "START ADVENTURE\nChoose an adventure and a champion", show_adventures)
 	_big(col, "CHAMPIONS & RELICS\nLevels, rewards and relic loadouts", show_champions)
 	_big(col, "SINGLE BATTLES\nQuick fights with fixed decks", show_battles)
+	_big(col, "CONTENT STUDIO\nMake cards, powers, relics, decks, battles and champions", ui.show_studio)
+	if not ui.content_problems.is_empty():
+		ui._add_label(col, "%d custom entr%s left out because of problems. Open the studio to fix them." % [ui.content_problems.size(),
+			"y" if ui.content_problems.size() == 1 else "ies"], 13, UITheme.GOLD)
 	ui._add_label(page, "All cards, champions and art are original placeholders.", 12, UITheme.DIM)
 	ui.render_count += 1
 

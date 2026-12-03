@@ -13,6 +13,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
+const StudioScreen = preload("res://src/ui/studio_screen.gd")
 const PROFILE = "default"
 const ME = 0
 const FOE = 1
@@ -46,6 +47,11 @@ var adventure_ui
 var battle_name = ""
 var progression
 var menus
+var studio = null
+var base_db               # base content only; the studio edits on top of this
+var packs_root = "user://packs"   # tests point this elsewhere
+var content_problems = []
+var battle_config = {}    # last battle started outside an adventure, for "Play again"
 
 func _ready():
 	theme = UITheme.build()
@@ -58,8 +64,7 @@ func _ready():
 		margin.add_theme_constant_override(edge, 14)
 	add_child(margin)
 	screen_root = margin
-	db = CardDB.new()
-	if not db.load_pack("res://content/base"):
+	if reload_content() == null:
 		_add_label(screen_root, "Content errors: " + str(db.errors))
 		return
 	saves = SaveSystem.new(save_root)
@@ -71,6 +76,30 @@ func _ready():
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
 	show_menu()
+
+# ---------- content ----------
+# Rebuilds the card database from the base pack plus the player's own pack. Entries that fail
+# validation are left out and reported. Returns the problem list, or null if base content is broken.
+func reload_content() -> Variant:
+	var fresh = CardDB.new()
+	if not fresh.load_pack("res://content/base"):
+		db = fresh
+		return null
+	var base = CardDB.new()
+	base.load_pack("res://content/base")
+	content_problems = fresh.load_user_pack("%s/custom" % packs_root)
+	db = fresh
+	base_db = base
+	if progression != null:
+		progression.db = db
+	if studio != null:
+		studio.model.db = base_db
+	return content_problems
+
+func show_studio():
+	if studio == null:
+		studio = StudioScreen.new(self)
+	studio.show()
 
 # ---------- menu ----------
 func show_menu():
@@ -186,14 +215,19 @@ func _reset_animation_memory():
 	seen_units = {}
 
 func start_game(id, seed_value = -1):
-	_reset_animation_memory()
+	start_config(db.encounters[id], seed_value)
 	encounter_id = id
+
+# Starts a battle from any encounter-shaped config (studio playtests use this directly).
+func start_config(enc, seed_value = -1):
+	_reset_animation_memory()
+	encounter_id = ""
+	battle_config = enc
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	seed_used = seed_value
-	var enc = db.encounters[id]
 	run = null
-	battle_name = enc["name"]
+	battle_name = enc.get("name", "Battle")
 	game = Combat.new(db, seed_value)
 	game.setup(enc)
 	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"))
@@ -519,7 +553,9 @@ func _build_controls(row):
 		_add_button(row, "Continue adventure" if game.winner == ME else "See results", _on_battle_done)
 		return
 	if game.phase == "over":
-		_add_button(row, "Play again", start_game.bind(encounter_id))
+		_add_button(row, "Play again", start_config.bind(battle_config))
+		if studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
+			_add_button(row, "Back to studio", show_studio)
 		_add_button(row, "Main menu", show_menu)
 		return
 	if game.phase == "mulligan":
@@ -839,6 +875,21 @@ func screenshot_setup(scenario):
 			menus.show_champions("base:champ_veyra")
 		"adventures":
 			menus.show_adventures()
+		"studio", "studio_rules":
+			packs_root = "user://shot_packs"
+			reload_content()
+			show_studio()
+			if scenario == "studio":
+				studio.selected = "base:frost_colossus"
+				studio.on_duplicate()
+			else:
+				studio.select_kind("powers")
+				studio.on_new()
+				studio.working["name"] = "Crimson Resolve"
+				studio.working["abilities"] = [{"trigger": "ally_survives_damage", "conditions": [{"type": "damage_is_noncombat"}],
+					"effects": [{"op": "buff", "target": "event_unit", "power": 2, "health": 2},
+					{"op": "drain", "target": "enemy_nexus", "amount": 3}]}]
+				studio.commit()
 		"constellation":
 			saves.delete_run(PROFILE)
 			progression.add_currency("fragments:base:champ_veyra", 120)

@@ -61,3 +61,38 @@ func ability_source(id) -> Variant:
 	if relics.has(id):
 		return relics[id]
 	return null
+
+# Loads a player-made or imported pack. Its content is untrusted: each entry is validated against
+# the already-loaded content plus the pack itself, and only valid entries are added. Returns errors.
+# Order matters: an entry is checked only after the kinds it can refer to.
+const USER_KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions"]
+
+func load_user_pack(dir_path) -> Array:
+	var problems = []
+	var incoming = {}
+	for kind in USER_KINDS:
+		incoming[kind] = {}
+		var path = "%s/%s.json" % [dir_path, kind]
+		if not FileAccess.file_exists(path):
+			continue
+		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if typeof(data) != TYPE_DICTIONARY or typeof(data.get(kind)) != TYPE_ARRAY:
+			problems.append("Invalid file: " + path)
+			continue
+		for e in data[kind]:
+			if typeof(e) != TYPE_DICTIONARY or typeof(e.get("id")) != TYPE_STRING:
+				continue
+			if get(kind).has(e["id"]):
+				problems.append("%s: id already used by loaded content" % e["id"])
+				continue
+			incoming[kind][e["id"]] = _ints(e)
+	var checker = load("res://src/content/validator.gd").new(self)
+	for kind in USER_KINDS:
+		for id in incoming[kind].keys():
+			var errs = checker.validate(kind, incoming[kind][id], incoming)
+			if errs.is_empty():
+				get(kind)[id] = incoming[kind][id]
+			else:
+				problems.append_array(errs)
+				incoming[kind].erase(id)
+	return problems
