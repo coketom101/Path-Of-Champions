@@ -24,3 +24,11 @@ Godot 4.7.2 is now available in the build environment, so engine tests run here.
 - Tools: simulate_adventure.gd (AI plays whole runs), screenshot.gd. Validator checks adventures and routes.
 - Tests: 44 GDScript tests (359 checks, incl. a whole adventure played through the UI with quit and resume), 18 Python tests.
 Next: champion progression (levels, XP), relics, then expressions/scaling in the effect engine.
+
+## Version 0.4 (2026-12-03)
+- Champions (content/base/champions.json): Veyra, Orla, Kael (Kael unlocks after 1 adventure win). Each has a starter deck, progression template, own level rewards, signature relic, unlock rule.
+- Progression (src/progression/progression.gd, content/base/progression.json): levels 1-50 from an editable XP table, template rewards (Nexus, gold, healing, relic slots, starting powers) plus per-champion rewards (cards, relics). XP per battle win and per completed adventure. Adventure history per champion.
+- Relics (content/base/relics.json): 10 original relics (common/rare/epic, 2 champion-only). Inventory, 1-3 slots by level, loadouts per champion, no duplicate equips. Relics use the same ability format as powers. The boss offers a relic choice.
+- Profile save v3 (champions, relics, loadouts). Run results are applied once, even if the game is closed on the results screen.
+- UI restyle: starfield background, gold accent (#e2b85a, from the user's design reference astralab.win), new main menu, adventure select, Champions & relics screen with XP bar, relic slot pickers, inventory, level reward list, starting deck.
+- Tests: 50 GDScript tests (401 checks), 20 Python tests.

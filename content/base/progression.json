@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "progression": [
+    {
+      "id": "base:default_levels",
+      "name": "Default champion levels (placeholder values)",
+      "max_level": 50,
+      "base_relic_slots": 1,
+      "xp_to_next": [
+        100,
+        140,
+        180,
+        220,
+        260,
+        300,
+        340,
+        380,
+        420,
+        460,
+        500,
+        540,
+        580,
+        620,
+        660,
+        700,
+        740,
+        780,
+        820,
+        860,
+        900,
+        940,
+        980,
+        1020,
+        1060,
+        1100,
+        1140,
+        1180,
+        1220,
+        1260,
+        1300,
+        1340,
+        1380,
+        1420,
+        1460,
+        1500,
+        1540,
+        1580,
+        1620,
+        1660,
+        1700,
+        1740,
+        1780,
+        1820,
+        1860,
+        1900,
+        1940,
+        1980,
+        2020
+      ],
+      "rewards": [
+        {
+          "level": 2,
+          "reward": {
+            "start_gold": 10
+          },
+          "text": "Start adventures with +10 gold"
+        },
+        {
+          "level": 3,
+          "reward": {
+            "max_nexus": 2
+          },
+          "text": "+2 starting Nexus health"
+        },
+        {
+          "level": 4,
+          "reward": {
+            "relic_slots": 1
+          },
+          "text": "Second relic slot"
+        },
+        {
+          "level": 6,
+          "reward": {
+            "start_gold": 10
+          },
+          "text": "+10 starting gold"
+        },
+        {
+          "level": 8,
+          "reward": {
+            "max_nexus": 2
+          },
+          "text": "+2 starting Nexus health"
+        },
+        {
+          "level": 10,
+          "reward": {
+            "relic_slots": 1
+          },
+          "text": "Third relic slot"
+        },
+        {
+          "level": 12,
+          "reward": {
+            "heal_bonus": 2
+          },
+          "text": "Healers restore 2 more"
+        },
+        {
+          "level": 15,
+          "reward": {
+            "max_nexus": 3
+          },
+          "text": "+3 starting Nexus health"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "start_gold": 15
+          },
+          "text": "+15 starting gold"
+        },
+        {
+          "level": 21,
+          "reward": {
+            "max_nexus": 3
+          },
+          "text": "+3 starting Nexus health"
+        },
+        {
+          "level": 25,
+          "reward": {
+            "powers": [
+              "base:power_quick_study"
+            ]
+          },
+          "text": "Start adventures with Quick Study"
+        },
+        {
+          "level": 30,
+          "reward": {
+            "start_gold": 20
+          },
+          "text": "+20 starting gold"
+        },
+        {
+          "level": 35,
+          "reward": {
+            "max_nexus": 4
+          },
+          "text": "+4 starting Nexus health"
+        },
+        {
+          "level": 40,
+          "reward": {
+            "heal_bonus": 3
+          },
+          "text": "Healers restore 3 more"
+        },
+        {
+          "level": 45,
+          "reward": {
+            "max_nexus": 5
+          },
+          "text": "+5 starting Nexus health"
+        },
+        {
+          "level": 50,
+          "reward": {
+            "powers": [
+              "base:power_mana_well"
+            ]
+          },
+          "text": "Start adventures with Mana Well"
+        }
+      ]
+    }
+  ]
+}

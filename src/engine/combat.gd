@@ -727,7 +727,11 @@ func _queue_abilities(card_id, trigger, info, p, source, key_prefix):
 
 func _fire_powers(p, trigger, info):
 	for power_id in players[p]["powers"]:
-		var abilities = db.powers[power_id]["abilities"]
+		var source = db.ability_source(power_id)
+		if source == null:
+			fail("Unknown power or relic: " + str(power_id))
+			continue
+		var abilities = source["abilities"]
 		for i in range(abilities.size()):
 			if abilities[i]["trigger"] == trigger:
 				var ctx = {"player": p, "source": -1}

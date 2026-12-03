@@ -41,6 +41,13 @@ Types: encounter, elite, boss (need `enemy`), shop (`shop` {cards, powers, card_
 - event option: label, cost {gold, nexus}, reward.
 The validator rejects unknown ids, broken links, unreachable nodes and routes that loop.
 
+## relics.json, champions.json, progression.json (0.4)
+- relic: id, name, rarity (common/rare/epic/legendary), text, abilities (same as powers). Optional: champion (only that champion may equip), stackable.
+- champion: id, name, card (champion card), region, description, starter_deck, progression (template id), signature_relic, unlock {adventures_won, champion_level {champ: level}}, level_rewards [{level, reward, text}].
+- progression template: id, name, max_level, base_relic_slots, xp_to_next [XP from level n to n+1, one per level], rewards [{level, reward, text}].
+- Level reward keys: max_nexus, start_gold, heal_bonus, relic_slots (max 3 total), powers, cards (added to the starting deck), relics (granted once when the level is reached).
+- adventures: `champions` lists champion ids; `xp` {per_win, completion}; reward `choose` may be "relic" (pool `relics`).
+
 ## Run saves
 `user://profiles/<profile>_run.json` holds one active run: deck, Nexus, gold, powers, map position, pending offer, RNG state and, during a battle, its seed and action history. Profile saves are version 2 (adds `adventures` {started, won, lost, completed}); version 1 profiles are upgraded on load.
 

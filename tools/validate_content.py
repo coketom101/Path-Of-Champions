@@ -10,13 +10,14 @@ LANDMARK_GROUPS = {"all_ally_landmarks", "all_enemy_landmarks"}
 UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy", "event_unit", "own_nexus", "enemy_nexus"}
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
-NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "gold", "event"}
+NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event"}
+RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
 def load(pack, kind):
     return json.loads((pack / f"{kind}.json").read_text(encoding="utf-8"))
 
-def validate(cards_doc, decks, powers, encounters, adventures=()):
+def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), champions=(), progression=()):
     errors = [f"cards {list(e.path)}: {e.message}" for e in Draft202012Validator(SCHEMA).iter_errors(cards_doc)]
     if errors:
         return errors
@@ -79,9 +80,57 @@ def validate(cards_doc, decks, powers, encounters, adventures=()):
             if s["deck"] not in deck_ids:
                 errors.append(f"{enc['id']}: unknown deck {s['deck']}")
             errors.extend(f"{enc['id']}: unknown power {p}" for p in s.get("powers", []) if p not in power_ids)
+    relic_ids = set()
+    champ_ids = {c["id"] for c in champions}
+    for r in relics:
+        if r["id"] in relic_ids or r["id"] in power_ids:
+            errors.append(f"{r['id']}: duplicate relic or power id")
+        relic_ids.add(r["id"])
+        if r.get("rarity") not in RARITIES:
+            errors.append(f"{r['id']}: unknown rarity {r.get('rarity')}")
+        if "champion" in r and r["champion"] not in champ_ids:
+            errors.append(f"{r['id']}: unknown champion {r['champion']}")
+        for a in r["abilities"]:
+            sub("ability", a, r["id"])
+            refs(a.get("effects", []), r["id"], None)
+    templates = {}
+    for t in progression:
+        templates[t["id"]] = t
+        steps = t.get("xp_to_next", [])
+        if len(steps) < int(t.get("max_level", 50)) - 1 or any(int(x) <= 0 for x in steps):
+            errors.append(f"{t['id']}: xp_to_next needs a positive value for every level")
+        for e in t.get("rewards", []):
+            errors.extend(check_level_reward(e, t["id"], cards, power_ids, relic_ids))
+    for c in champions:
+        cid = c["id"]
+        if c.get("card") not in cards or not cards[c["card"]].get("champion"):
+            errors.append(f"{cid}: card must be a champion card")
+        if c.get("starter_deck") not in deck_ids:
+            errors.append(f"{cid}: unknown starter deck")
+        if c.get("progression", "base:default_levels") not in templates:
+            errors.append(f"{cid}: unknown progression template")
+        if c.get("signature_relic") and c["signature_relic"] not in relic_ids:
+            errors.append(f"{cid}: unknown signature relic")
+        for e in c.get("level_rewards", []):
+            errors.extend(check_level_reward(e, cid, cards, power_ids, relic_ids))
+        unknown = set(c.get("unlock", {})) - {"adventures_won", "champion_level"}
+        errors.extend(f"{cid}: unknown unlock rule {k}" for k in unknown)
     for adv in adventures:
-        errors.extend(validate_adventure(adv, cards, deck_ids, power_ids))
+        errors.extend(validate_adventure(adv, cards, deck_ids, power_ids | relic_ids, champ_ids))
     return errors
+
+LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "powers", "cards", "relics"}
+
+def check_level_reward(e, where, cards, power_ids, relic_ids):
+    errs = []
+    if not 2 <= int(e.get("level", 0)) <= 50:
+        errs.append(f"{where}: level reward needs a level from 2 to 50")
+    r = e.get("reward", {})
+    errs += [f"{where}: unknown level reward {k}" for k in r if k not in LEVEL_REWARD_KEYS]
+    errs += [f"{where}: unknown card {x}" for x in r.get("cards", []) if x not in cards]
+    errs += [f"{where}: unknown power {x}" for x in r.get("powers", []) if x not in power_ids]
+    errs += [f"{where}: unknown relic {x}" for x in r.get("relics", []) if x not in relic_ids]
+    return errs
 
 def validate_reward(r, where, cards, power_ids, pools):
     errs = []
@@ -89,13 +138,13 @@ def validate_reward(r, where, cards, power_ids, pools):
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
     errs += [f"{where}: unknown card {c}" for c in r.get("cards", []) if c not in cards]
     errs += [f"{where}: unknown power {p}" for p in r.get("powers", []) if p not in power_ids]
-    if r.get("choose", "") not in ("", "card", "power"):
-        errs.append(f"{where}: choose must be card or power")
+    if r.get("choose", "") not in ("", "card", "power", "relic"):
+        errs.append(f"{where}: choose must be card, power or relic")
     if r.get("pool") and r["pool"] not in pools:
         errs.append(f"{where}: unknown pool {r['pool']}")
     return errs
 
-def validate_adventure(adv, cards, deck_ids, power_ids):
+def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset()):
     aid = adv.get("id", "?")
     errs = []
     for key in ("id", "name", "champions", "start", "nodes", "pools"):
@@ -103,7 +152,7 @@ def validate_adventure(adv, cards, deck_ids, power_ids):
             errs.append(f"{aid}: missing {key}")
     if errs:
         return errs
-    errs += [f"{aid}: unknown starting deck {d}" for d in adv["champions"] if d not in deck_ids]
+    errs += [f"{aid}: unknown champion {d}" for d in adv["champions"] if d not in champ_ids and d not in deck_ids]
     pools = adv["pools"]
     for name, ids in pools.items():
         for i in ids:
@@ -162,8 +211,9 @@ def validate_adventure(adv, cards, deck_ids, power_ids):
     return errs
 
 def validate_pack(pack):
-    adventures = load(pack, "adventures")["adventures"] if (pack / "adventures.json").exists() else []
-    return validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")), adventures)
+    opt = lambda k: load(pack, k)[k] if (pack / f"{k}.json").exists() else []
+    return validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
+                    opt("adventures"), opt("relics"), opt("champions"), opt("progression"))
 
 if __name__ == "__main__":
     found = validate_pack(pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "content/base")

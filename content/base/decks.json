@@ -148,6 +148,25 @@
         "base:skirmisher": 2,
         "base:ranger": 3
       }
+    },
+    {
+      "id": "base:starter_kael",
+      "name": "Pit Hunt (starter)",
+      "champion": "base:kael",
+      "format": "starter",
+      "cards": {
+        "base:kael": 2,
+        "base:recruit": 3,
+        "base:duelist": 3,
+        "base:skirmisher": 3,
+        "base:ranger": 2,
+        "base:horror": 2,
+        "base:brute": 2,
+        "base:ward": 2,
+        "base:warcry": 2,
+        "base:spark": 2,
+        "base:chill": 2
+      }
     }
   ]
 }

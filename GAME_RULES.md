@@ -36,6 +36,9 @@ All balance numbers are placeholders.
 ## Keywords implemented
 See content/base/keywords.json. Scout is simplified; last_breath is a label (use an on_death ability). Others in the requirements are not implemented.
 
+## Champions and relics (0.4)
+Placeholder values: XP from level n to n+1 is 100 + 40 x (n - 1); 40 XP per battle win, 300 for completing The Ashen Road. Relic slots: 1 at level 1, 2 at level 4, 3 at level 10. Relics are not used up. A relic found in a run joins the inventory when the run ends, win or lose.
+
 ## Adventures (0.3)
 Values are our own placeholders, not official Path of Champions numbers.
 - Nexus health carries over between battles (minimum 1 after a win). Max Nexus 20 at the start.

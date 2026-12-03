@@ -7,13 +7,17 @@ const SaveSystem = preload("res://src/save/save_system.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
+const Progression = preload("res://src/progression/progression.gd")
+const MenuScreens = preload("res://src/ui/menu_screens.gd")
+const UITheme = preload("res://src/ui/ui_theme.gd")
+const Starfield = preload("res://src/ui/starfield.gd")
 const PROFILE = "default"
 const ME = 0
 const FOE = 1
 const CARD_WIDTH = 140
 const TEXT_COLOR = Color(0.92, 0.90, 0.95)
 const DIM_COLOR = Color(0.62, 0.58, 0.72)
-const PROMPT_COLOR = Color(1.0, 0.88, 0.55)
+const PROMPT_COLOR = Color("#e2b85a")
 
 var db
 var game
@@ -38,10 +42,12 @@ var render_count = 0    # increases only when a screen finishes drawing
 var run = null          # AdventureRun while an adventure is active
 var adventure_ui
 var battle_name = ""
+var progression
+var menus
 
 func _ready():
-	var bg = ColorRect.new()
-	bg.color = Color(0.07, 0.06, 0.09)
+	theme = UITheme.build()
+	var bg = Starfield.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var margin = MarginContainer.new()
@@ -58,73 +64,30 @@ func _ready():
 	profile = saves.load_profile(PROFILE)
 	if profile == null:
 		profile = saves.new_profile(PROFILE)
+	saves.save(PROFILE, profile)
+	progression = Progression.new(db, profile)
 	adventure_ui = AdventureScreens.new(self)
+	menus = MenuScreens.new(self)
 	show_menu()
 
 # ---------- menu ----------
 func show_menu():
-	screen = "menu"
-	_clear_screen()
-	var box = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 16)
-	screen_root.add_child(box)
-	_add_label(box, "PATH OF CHAMPIONS - Offline Edition", 30, PROMPT_COLOR)
-	var adv_rec = profile["adventures"]
-	_add_label(box, "Battles: %d wins / %d losses    |    Adventures: %d won / %d lost" % [profile["wins"], profile["losses"],
-		adv_rec["won"], adv_rec["lost"]])
-	_build_adventure_menu(box)
-	_add_label(box, "Single battles:", 20)
-	var ids = db.encounters.keys()
-	ids.sort()
-	ids.reverse()
-	for id in ids:
-		var enc = db.encounters[id]
-		var mine = db.decks[enc["player"]["deck"]]
-		var theirs = db.decks[enc["enemy"]["deck"]]
-		var text = "%s\nYou: %s (%s)      Enemy: %s (%s)\n%s" % [enc["name"], mine["name"],
-			db.cards[mine["champion"]]["name"], theirs["name"], db.cards[theirs["champion"]]["name"],
-			enc.get("description", "")]
-		var b = _add_button(box, text, start_game.bind(id))
-		b.custom_minimum_size = Vector2(0, 100)
-	_add_label(box, "All cards are original placeholders. Relics, champion levels and the content studio are not built yet.", 13, DIM_COLOR)
-	render_count += 1
-
-func _build_adventure_menu(box):
-	run = null
-	_add_label(box, "Adventures:", 20)
-	var saved = saves.load_run(PROFILE)
-	if saved != null and db.adventures.has(saved.get("adventure", "")):
-		var adv = db.adventures[saved["adventure"]]
-		var champ = db.cards[saved["champion"]]["name"] if db.cards.has(saved.get("champion", "")) else "?"
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		box.add_child(row)
-		var b = _add_button(row, "Continue: %s as %s    (Nexus %d/%d, %d gold)" % [adv["name"], champ, saved["nexus"],
-			saved["max_nexus"], saved["gold"]], resume_adventure)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.y = 56
-		_add_button(row, "Abandon run", abandon_run)
-		return
-	var ids = db.adventures.keys()
-	ids.sort()
-	for id in ids:
-		var adv = db.adventures[id]
-		_add_label(box, "%s  (difficulty %d)  -  %s" % [adv["name"], int(adv.get("difficulty", 1)), adv.get("description", "")], 15)
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		box.add_child(row)
-		for deck_id in adv["champions"]:
-			var deck = db.decks[deck_id]
-			var b = _add_button(row, "Start as %s\n%s, %d cards" % [db.cards[deck["champion"]]["name"], deck["name"],
-				db.deck_list(deck_id).size()], start_adventure.bind(id, deck_id))
-			b.custom_minimum_size = Vector2(260, 56)
+	menus.show_menu()
 
 # ---------- adventure flow ----------
-func start_adventure(adventure_id, deck_id, seed_value = -1):
+# `who` is a champion id (normal play) or a deck id (tests and sandbox).
+func start_adventure(adventure_id, who, seed_value = -1):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
+	if db.champions.has(who) and not progression.is_unlocked(who):
+		message = progression.why_locked(who)
+		menus.show_adventures()
+		return
 	run = AdventureRun.new(db)
-	run.start(adventure_id, deck_id, seed_value)
+	if db.champions.has(who):
+		run.start(adventure_id, who, seed_value, progression.start_bonuses(who), progression.equipped_relics(who))
+	else:
+		run.start(adventure_id, who, seed_value)
 	profile["adventures"]["started"] += 1
 	saves.save(PROFILE, profile)
 	save_run()
@@ -165,6 +128,7 @@ func show_run():
 		"event":
 			adventure_ui.show_event()
 		"won", "lost":
+			_apply_run_result()
 			adventure_ui.show_end()
 
 # Rebuilds the battle from its seed and replays saved actions, so a battle can be resumed.
@@ -195,16 +159,19 @@ func _on_battle_done():
 	save_run()
 	show_run()
 
-# Records the finished run on the profile and removes its save.
+# Applies XP, relics and records once per finished run. The flag is saved with the run,
+# so quitting on the results screen and coming back does not apply them twice.
+func _apply_run_result():
+	if run.state.get("applied", false):
+		return
+	run.state["result"] = progression.apply_run(run.state)
+	run.state["applied"] = true
+	saves.save(PROFILE, profile)
+	save_run()
+
 func end_run():
 	if run != null and run.is_over():
-		var rec = profile["adventures"]
-		if run.state["status"] == "won":
-			rec["won"] += 1
-			rec["completed"][run.state["adventure"]] = rec["completed"].get(run.state["adventure"], 0) + 1
-		else:
-			rec["lost"] += 1
-		saves.save(PROFILE, profile)
+		_apply_run_result()
 		saves.delete_run(PROFILE)
 	run = null
 	show_menu()
@@ -707,6 +674,14 @@ func screenshot_setup(scenario):
 		"combat":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
+		"champions":
+			progression.add_xp("base:champ_veyra", 2500)
+			progression.grant_relic("base:relic_old_tome")
+			progression.equip_relic("base:champ_veyra", 0, "base:relic_crimson_vial")
+			progression.equip_relic("base:champ_veyra", 1, "base:relic_old_tome")
+			menus.show_champions("base:champ_veyra")
+		"adventures":
+			menus.show_adventures()
 		"map", "reward", "shop", "event", "adventure_combat":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)

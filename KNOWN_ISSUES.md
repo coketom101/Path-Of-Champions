@@ -10,8 +10,10 @@
 - "summon" effects can only summon units, not landmarks.
 - Balance of the new cards and encounter is untested.
 - Windows export not set up.
-- Adventures: one fixed map; no random maps, revive tokens, champion XP or relics yet. Losing a battle ends the run.
+- Adventures: one fixed map; no random maps or revive tokens. Losing a battle ends the run.
 - Resuming a battle replays its saved actions. If content changed since the save, a replay can fail; the battle then restarts from its start (same seed).
 - AI-vs-AI simulation of The Ashen Road wins about 27-36% of runs (most losses at the boss). A human should do better, but balance is untested with players.
 - Shop and reward cards come from one pool regardless of champion.
 - Map layout uses fixed x/y grid positions; very wide maps scroll.
+- Champion progression numbers are placeholders, not official Path of Champions values.
+- No card art yet; the combat board has not been restyled to match the new menus.

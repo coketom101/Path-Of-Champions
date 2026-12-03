@@ -1,6 +1,6 @@
 extends RefCounted
 # Versioned JSON profiles with a one-step backup.
-const VERSION = 2
+const VERSION = 3
 const RUN_VERSION = 1
 var root = "user://profiles"
 
@@ -61,6 +61,10 @@ func migrate(data) -> Variant:
 		done[k] = int(done[k])
 	adv["completed"] = done
 	data["adventures"] = adv
+	# Version 3 adds champion progress, relic inventory and relic loadouts.
+	for key in ["champions", "relics", "loadouts", "settings"]:
+		if typeof(data.get(key)) != TYPE_DICTIONARY:
+			data[key] = {}
 	data["save_version"] = VERSION
 	for key in ["wins", "losses"]:
 		data[key] = int(data.get(key, 0))

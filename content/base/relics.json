@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_whetstone",
+      "name": "Whetstone",
+      "rarity": "common",
+      "text": "Game Start: Create an Iron Edge in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_ember_coal",
+      "name": "Ember Coal",
+      "rarity": "common",
+      "text": "Round Start: Deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "enemy_nexus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_sturdy_boots",
+      "name": "Sturdy Boots",
+      "rarity": "common",
+      "text": "Round End: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 1,
+              "target": "own_nexus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_old_tome",
+      "name": "Old Tome",
+      "rarity": "rare",
+      "text": "Game Start: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_war_horn",
+      "name": "War Horn",
+      "rarity": "rare",
+      "text": "When an ally survives damage, grant it +1|+0. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "target": "event_unit"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:relic_anvil_heart",
+      "name": "Anvil Heart",
+      "rarity": "rare",
+      "text": "When you equip an ally, grant it Tough.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "keyword": "tough",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_hourglass",
+      "name": "Cracked Hourglass",
+      "rarity": "rare",
+      "text": "When an allied countdown completes, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_star_shard",
+      "name": "Star Shard",
+      "rarity": "epic",
+      "text": "Game Start: Gain 1 mana gem.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_crimson_vial",
+      "name": "Crimson Vial",
+      "rarity": "epic",
+      "text": "Veyra only. Round Start: Grant all allies +1|+1, then deal 1 to them.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "all_allies"
+            },
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "all_allies"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_veyra"
+    },
+    {
+      "id": "base:relic_forge_spark",
+      "name": "Forge Spark",
+      "rarity": "epic",
+      "text": "Orla only. Game Start: Create a Hunter's Fang and an Iron Edge in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:fang"
+            },
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_orla"
+    }
+  ]
+}

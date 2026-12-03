@@ -17,6 +17,9 @@ SaveSystem (user://profiles)
 | Card faces, details, styles | src/ui/card_view.gd |
 | Adventure run engine | src/adventure/adventure_run.gd |
 | Adventure screens, map drawing | src/ui/adventure_screens.gd, src/ui/map_view.gd |
+| Champion progression, relic loadouts | src/progression/progression.gd |
+| Menus, champion screen | src/ui/menu_screens.gd |
+| Theme and background | src/ui/ui_theme.gd, src/ui/starfield.gd |
 | Validator | tools/validate_content.py |
 | Simulation, screenshots | tools/simulate_adventure.gd, tools/screenshot.gd |
 

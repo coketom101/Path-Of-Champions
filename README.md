@@ -2,7 +2,7 @@
 
 Fan-made, offline roguelike card game. All current cards are original placeholders; no Riot assets or card data are included.
 
-**Version 0.3 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 and 0.3 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.3 has not yet been played on Windows.
+**Version 0.4 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 to 0.4 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.4 has not yet been played on Windows.
 
 ## Run (Windows)
 1. Download Godot 4 (standard build, 4.3 or newer; tested target 4.7.2).
@@ -15,7 +15,8 @@ Fan-made, offline roguelike card game. All current cards are original placeholde
 - Screenshots (dev): `godot --path . -s tools/screenshot.gd -- map out.png` (scenarios: menu, combat, map, reward, shop, event, adventure_combat)
 
 ## Playing
-- Adventures: pick "Start as ..." in the menu. Click a stop with a green border on the map. Battles, rewards, the shop, the healer and events follow. Your Nexus health carries between battles; losing a battle ends the run. The game saves after every step, including mid-battle, so "Save and quit" and "Continue" pick up where you left off.
+- Champions & relics: see levels and rewards, and equip relics in unlocked slots.
+- Adventures: Start adventure, then pick a champion. Click a stop with a green border on the map. Battles, rewards, the shop, the healer and events follow. Your Nexus health carries between battles; losing a battle ends the run. The game saves after every step, including mid-battle, so "Save and quit" and "Continue" pick up where you left off.
 - Single battles: pick a battle in the menu. "The Keeper of Hours" uses equipment and landmarks.
 - Green border: you can use it now. Blue: valid target. Gold: selected. Orange: attacking, blocking or marked.
 - Equipment or targeted spell: click the card, then a blue target.

@@ -68,7 +68,8 @@ func test_all_scripts_compile():
 	for path in ["res://src/engine/rng.gd", "res://src/engine/card_db.gd", "res://src/engine/effects.gd",
 			"res://src/engine/combat.gd", "res://src/ai/ai_player.gd", "res://src/save/save_system.gd",
 			"res://src/ui/main.gd", "res://src/ui/card_view.gd", "res://src/adventure/adventure_run.gd",
-			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd"]:
+			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd",
+			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -428,9 +429,10 @@ func make_ui(seed_value):
 	var ui = ui_script.new()
 	ui.save_root = "user://test_profiles"
 	ui._ready()
-	check(ui.screen == "menu" and ui.render_count == 1, "menu draws")
+	check(ui.screen == "menu" and ui.render_count >= 1, "menu draws")
+	var drawn = ui.render_count
 	ui.start_game("base:enc_hours", seed_value)
-	check(ui.screen == "combat" and ui.render_count == 2, "board draws")
+	check(ui.screen == "combat" and ui.render_count == drawn + 1, "board draws")
 	return ui
 
 func test_ui_plays_a_full_match():
@@ -673,10 +675,11 @@ func test_run_saves_and_resumes_mid_battle():
 	check(saves.load_run("t") == null, "run deleted")
 	completed = true
 
-func test_profile_migrates_to_v2():
+func test_profile_migrates_to_current():
 	var saves = SaveSystem.new("user://test_profiles_mig")
 	var old = saves.migrate({"save_version": 1, "name": "x", "wins": 3.0, "losses": 1})
-	check(old["save_version"] == 2 and old["wins"] == 3 and old["adventures"]["won"] == 0, "v1 profile upgraded")
+	check(old["save_version"] == SaveSystem.VERSION and old["wins"] == 3 and old["adventures"]["won"] == 0, "v1 profile upgraded")
+	check(old["champions"] == {} and old["relics"] == {} and old["loadouts"] == {}, "v3 fields added")
 	check(saves.migrate({"save_version": 9}) == null, "newer saves are refused")
 	completed = true
 
@@ -741,10 +744,104 @@ func test_ui_plays_a_whole_adventure_and_resumes():
 	check(ui.run.is_over(), "adventure finished through the UI")
 	var won = ui.run.state["status"] == "won"
 	var rec_before = ui.profile["adventures"]["won"] + ui.profile["adventures"]["lost"]
+	check(ui.run.state.get("applied", false), "result applied when the results screen opened")
+	ui._apply_run_result()
 	ui.end_run()
 	check(ui.screen == "menu" and ui.run == null, "back at menu")
-	check(ui.profile["adventures"]["won"] + ui.profile["adventures"]["lost"] == rec_before + 1, "result recorded")
+	check(ui.profile["adventures"]["won"] + ui.profile["adventures"]["lost"] == rec_before, "result recorded once")
 	check(not won or ui.profile["adventures"]["completed"].get("base:adv_ashen_road", 0) > 0, "completion counted")
 	check(ui.saves.load_run("default") == null, "finished run removed")
 	ui.free()
+	completed = true
+
+# ---------- progression and relics ----------
+const Progression = preload("res://src/progression/progression.gd")
+
+func fresh_profile():
+	return SaveSystem.new("user://unused").new_profile("t")
+
+func test_levels_follow_the_xp_table():
+	var pr = Progression.new(db, fresh_profile())
+	var c = "base:champ_veyra"
+	var steps = db.progression["base:default_levels"]["xp_to_next"]
+	check(pr.level(c) == 1, "starts at level 1")
+	var reached = pr.add_xp(c, steps[0] - 1)
+	check(pr.level(c) == 1 and reached.is_empty(), "one XP short")
+	reached = pr.add_xp(c, 1)
+	check(pr.level(c) == 2 and reached == [2], "level 2 reached")
+	pr.add_xp(c, 10000000)
+	check(pr.level(c) == 50, "capped at 50")
+	check(pr.xp_progress(c) == [0, 0], "no next level at max")
+	completed = true
+
+func test_level_rewards_change_adventure_start():
+	var pr = Progression.new(db, fresh_profile())
+	var c = "base:champ_veyra"
+	var base = pr.start_bonuses(c)
+	check(base["relic_slots"] == 1 and base["max_nexus"] == 0, "level 1 bonuses")
+	pr.add_xp(c, pr.total_xp_for_level(c, 10))
+	var b = pr.start_bonuses(c)
+	check(b["relic_slots"] == 3 and b["max_nexus"] > 0 and b["start_gold"] > 0, "level 10 bonuses")
+	check(b["cards"].has("base:leech"), "champion-specific level reward")
+	check(pr.owned("base:relic_crimson_vial") == 1, "signature relic granted on level-up")
+	var run = AdventureRun.new(db)
+	run.start(ADV, c, 3, b, ["base:relic_crimson_vial"])
+	check(run.state["max_nexus"] == 20 + b["max_nexus"] and run.state["gold"] == b["start_gold"], "bonuses applied to the run")
+	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size() + 1, "bonus card in deck")
+	run.enter("a1")
+	check(run.encounter_config()["player"]["powers"].has("base:relic_crimson_vial"), "relic active in battle")
+	completed = true
+
+func test_relic_loadout_rules():
+	var prof = fresh_profile()
+	var pr = Progression.new(db, prof)
+	var c = "base:champ_orla"
+	check(pr.loadout(c) == [""], "one empty slot at level 1")
+	check(pr.why_cannot_equip(c, 0, "base:relic_old_tome").contains("own"), "must own relic")
+	pr.grant_relic("base:relic_old_tome")
+	pr.grant_relic("base:relic_crimson_vial")
+	check(pr.why_cannot_equip(c, 0, "base:relic_crimson_vial").contains("Only"), "champion-only relic")
+	check(pr.why_cannot_equip(c, 1, "base:relic_old_tome").contains("locked"), "slot 2 locked")
+	check(pr.equip_relic(c, 0, "base:relic_old_tome") and pr.equipped_relics(c) == ["base:relic_old_tome"], "equipped")
+	pr.add_xp(c, pr.total_xp_for_level(c, 4))
+	check(pr.loadout(c).size() == 2, "second slot unlocked")
+	check(pr.why_cannot_equip(c, 1, "base:relic_old_tome").contains("already"), "no duplicates")
+	completed = true
+
+func test_relic_works_in_combat():
+	var g = make_game(["base:relic_ember_coal"])
+	var before = g.players[1]["nexus"]
+	end_round(g)
+	check(g.players[1]["nexus"] == before - 1, "relic dealt 1 at Round Start")
+	completed = true
+
+func test_unlock_and_run_result():
+	var prof = fresh_profile()
+	var pr = Progression.new(db, prof)
+	check(pr.why_locked("base:champ_kael") != "", "Kael starts locked")
+	var run = new_run(8, "base:champ_veyra")
+	run.state["status"] = "won"
+	run.state["xp"] = 340
+	run.state["relics_found"] = ["base:relic_old_tome"]
+	var result = pr.apply_run(run.state)
+	check(result["xp"] == 340 and pr.record("base:champ_veyra")["xp"] == 340, "XP added")
+	check(result["levels"].size() >= 1, "levelled up")
+	check(pr.owned("base:relic_old_tome") == 1, "found relic kept")
+	check(pr.is_unlocked("base:champ_kael"), "Kael unlocked by a win")
+	check(pr.record("base:champ_veyra")["adventures"][ADV]["won"] == 1, "champion adventure history")
+	completed = true
+
+func test_boss_gives_relic_choice_and_xp():
+	var run = new_run(9, "base:champ_veyra")
+	run.state["position"] = "e1"
+	run.state["completed"] = ["a1", "b1", "c1", "d1", "e1"]
+	run.enter("f1")
+	run.finish_combat(0, 10)
+	check(run.state["status"] == "reward" and run.state["offer"]["kind"] == "relic", "relic offered by boss")
+	var pick = run.state["offer"]["options"][0]
+	check(db.relics.has(pick) and not db.relics[pick].has("champion"), "only general relics offered")
+	run.choose_reward(0)
+	check(run.state["status"] == "won" and run.state["relics_found"] == [pick], "relic found")
+	var xp = db.adventures[ADV]["xp"]
+	check(run.state["xp"] == xp["per_win"] + xp["completion"], "XP for win and completion")
 	completed = true

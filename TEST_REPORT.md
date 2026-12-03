@@ -1,4 +1,7 @@
 # Test report (2026-12-03)
+## Version 0.4 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 401 checks, 0 failures, 50 tests. tests/test_content.py: 20 passed. Validator: Content OK. Screens checked by screenshot: menu, adventure select, champions, map, adventure battle.
+
 ## Version 0.3 (build environment, Godot 4.7.2 Linux headless)
 | Suite | Result |
 |---|---|

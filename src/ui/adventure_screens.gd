@@ -7,9 +7,9 @@ const NODE_SIZE = Vector2(140, 64)
 const COLUMN_GAP = 154
 const ROW_GAP = 130
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
-	"healer": "Healer", "card": "Card reward", "power": "Power reward", "gold": "Gold", "event": "Event"}
+	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event"}
 const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion", "shop": "equipment",
-	"healer": "equipment", "card": "spell", "power": "spell", "gold": "landmark", "event": "landmark"}
+	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark"}
 
 var ui
 var detail_label
@@ -51,11 +51,11 @@ func _build_sidebar(side):
 	ui._add_label(side, "DETAILS", 13, ui.DIM_COLOR)
 	detail_label = ui._add_label(side, "Hover over anything to see its details.", 13)
 	detail_label.custom_minimum_size.y = 120
-	ui._add_label(side, "POWERS", 13, ui.DIM_COLOR)
-	if s["powers"].is_empty():
+	ui._add_label(side, "POWERS AND RELICS", 13, ui.DIM_COLOR)
+	if s["powers"].is_empty() and s.get("relics", []).is_empty():
 		ui._add_label(side, "(none yet)", 13, ui.DIM_COLOR)
-	for id in s["powers"]:
-		var p = db().powers[id]
+	for id in s["powers"] + s.get("relics", []):
+		var p = db().ability_source(id)
 		ui._add_label(side, "%s (%s): %s" % [p["name"], p.get("rarity", "common"), p["text"]], 13)
 	ui._add_label(side, "DECK", 13, ui.DIM_COLOR)
 	var scroll = ScrollContainer.new()
@@ -163,7 +163,9 @@ func show_reward():
 	var parts = _layout("Reward")
 	var main = parts[0]
 	var is_card = offer["kind"] == "card"
-	ui._add_label(main, "Choose a card to add to your deck." if is_card else "Choose a power for the rest of this adventure.", 18, ui.PROMPT_COLOR)
+	var prompts = {"card": "Choose a card to add to your deck.", "power": "Choose a power for the rest of this adventure.",
+		"relic": "Choose a relic. It goes to your inventory when the adventure ends."}
+	ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	main.add_child(row)
@@ -181,7 +183,7 @@ func show_reward():
 	ui.render_count += 1
 
 func power_face(id):
-	var p = db().powers[id]
+	var p = db().ability_source(id)
 	return "%s\n%s power\n\n%s" % [p["name"], p.get("rarity", "common").capitalize(), p["text"]]
 
 func _on_reward(i):
@@ -297,5 +299,17 @@ func show_end():
 	ui._add_label(main, "You completed the adventure!" if won else "Your adventure has ended.", 20, ui.PROMPT_COLOR)
 	ui._add_label(main, "Battles won: %d\nGold earned: %d\nCards added: %d, removed: %d\nPowers gained: %d\nNexus damage taken: %d" % [
 		st["wins"], st["gold_earned"], st["cards_added"], st["cards_removed"], st["powers_gained"], st["damage_taken"]])
+	var result = run().state.get("result", {})
+	var champ = run().state.get("champion_id", "")
+	if champ != "" and not result.is_empty():
+		var line = "%s gained %d XP." % [db().champions[champ]["name"], int(result["xp"])]
+		if not result["levels"].is_empty():
+			line += "  Reached level %d!" % int(result["levels"][-1])
+			for lvl in result["levels"]:
+				for e in ui.progression.rewards_at(champ, int(lvl)):
+					line += "\n  Level %d reward: %s" % [int(lvl), e.get("text", "")]
+		ui._add_label(main, line, 16, ui.PROMPT_COLOR)
+	for rid in run().state.get("relics_found", []):
+		ui._add_label(main, "Relic added to your inventory: %s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], 15)
 	ui._add_button(main, "Back to main menu", ui.end_run)
 	ui.render_count += 1

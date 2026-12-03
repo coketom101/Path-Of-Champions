@@ -5,7 +5,7 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
-const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "gold", "event"]
+const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event"]
 
 var db
 var state = {}
@@ -19,15 +19,26 @@ func _init(card_db, saved = null):
 		rng.state = int(state["rng"])
 
 # ---------- setup ----------
-func start(adventure_id, deck_id, seed_value):
+# `who` is a champion id (uses its starter deck) or a deck id (tests, sandbox).
+# `bonuses` comes from Progression.start_bonuses(); `relics` are the equipped relic ids.
+func start(adventure_id, who, seed_value, bonuses = {}, relics = []):
 	var adv = db.adventures[adventure_id]
 	rng = Rng.new(seed_value)
 	var begin = adv.get("start", {})
-	var nexus = int(begin.get("nexus", 20))
-	state = {"save_version": VERSION, "adventure": adventure_id, "deck_id": deck_id,
+	var champion_id = who if db.champions.has(who) else ""
+	var deck_id = db.champions[who]["starter_deck"] if champion_id != "" else who
+	var nexus = int(begin.get("nexus", 20)) + int(bonuses.get("max_nexus", 0))
+	var deck = db.deck_list(deck_id)
+	deck.append_array(bonuses.get("cards", []))
+	var powers = begin.get("powers", []).duplicate()
+	for pw in bonuses.get("powers", []):
+		if not powers.has(pw):
+			powers.append(pw)
+	state = {"save_version": VERSION, "adventure": adventure_id, "deck_id": deck_id, "champion_id": champion_id,
 		"champion": db.decks[deck_id].get("champion", ""), "seed": seed_value,
-		"deck": db.deck_list(deck_id), "nexus": nexus, "max_nexus": nexus,
-		"gold": int(begin.get("gold", 0)), "powers": begin.get("powers", []).duplicate(),
+		"deck": deck, "nexus": nexus, "max_nexus": nexus, "relics": relics.duplicate(), "relics_found": [], "xp": 0,
+		"heal_bonus": int(bonuses.get("heal_bonus", 0)),
+		"gold": int(begin.get("gold", 0)) + int(bonuses.get("start_gold", 0)), "powers": powers,
 		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
 		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
 		"powers_gained": 0, "damage_taken": 0}}
@@ -79,7 +90,7 @@ func enter(node_id):
 			state["offer"] = _make_shop(n.get("shop", {}))
 		"healer":
 			state["status"] = "healer"
-		"card", "power":
+		"card", "power", "relic":
 			_grant(n.get("reward", {"choose": n["type"]}))
 		"gold":
 			_grant(n.get("reward", {}))
@@ -125,6 +136,7 @@ func _finish_node():
 	state["combat"] = {}
 	if node(id)["next"].is_empty():
 		state["status"] = "won"
+		state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
 		_log("Adventure complete!")
 	else:
 		state["status"] = "map"
@@ -148,7 +160,7 @@ func encounter_config():
 		enemy["deck"] = foe["deck"]
 	return {"name": n.get("name", "Battle"), "description": n.get("description", ""),
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
-			"max_nexus": state["max_nexus"], "powers": state["powers"].duplicate()},
+			"max_nexus": state["max_nexus"], "powers": state["powers"] + state.get("relics", [])},
 		"enemy": enemy}
 
 func record_combat(history):
@@ -167,6 +179,7 @@ func finish_combat(winner, nexus_left):
 	state["stats"]["damage_taken"] += max(0, state["nexus"] - nexus_left)
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
+	state["xp"] += int(adventure().get("xp", {}).get("per_win", 0))
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
 	_grant(current_node().get("reward", {}))
@@ -175,7 +188,7 @@ func finish_combat(winner, nexus_left):
 # ---------- rewards ----------
 func _pool(kind, pool_name):
 	var pools = adventure().get("pools", {})
-	var key = pool_name if pool_name != "" else ("cards" if kind == "card" else "powers")
+	var key = pool_name if pool_name != "" else {"card": "cards", "power": "powers", "relic": "relics"}[kind]
 	return pools.get(key, [])
 
 func _roll_choices(kind, count, pool_name):
@@ -183,18 +196,20 @@ func _roll_choices(kind, count, pool_name):
 	for id in _pool(kind, pool_name):
 		if kind == "power" and state["powers"].has(id):
 			continue
+		if kind == "relic" and state["relics_found"].has(id):
+			continue
 		candidates.append(id)
 	var out = []
-	if kind == "power":
-		# Rarity weights let rarer powers appear less often.
+	if kind in ["power", "relic"]:
+		# Rarity weights let rarer powers and relics appear less often.
 		var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
 		while out.size() < count and not candidates.is_empty():
 			var total = 0
 			for id in candidates:
-				total += int(weights.get(db.powers[id].get("rarity", "common"), 1))
+				total += int(weights.get(db.ability_source(id).get("rarity", "common"), 1))
 			var roll = rng.next_int(max(1, total))
 			for id in candidates:
-				roll -= int(weights.get(db.powers[id].get("rarity", "common"), 1))
+				roll -= int(weights.get(db.ability_source(id).get("rarity", "common"), 1))
 				if roll < 0:
 					out.append(id)
 					candidates.erase(id)
@@ -215,6 +230,9 @@ func choose_reward(index):
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
 			_add_card(id)
+		elif offer["kind"] == "relic":
+			state["relics_found"].append(id)
+			_log("Found relic: " + db.relics[id]["name"])
 		else:
 			_add_power(id)
 	_finish_node()
@@ -303,7 +321,9 @@ func leave():
 # ---------- healer ----------
 func heal_amount():
 	var n = current_node()
-	return int(n.get("heal", adventure().get("healer_amount", 8))) if n != null else 0
+	if n == null:
+		return 0
+	return int(n.get("heal", adventure().get("healer_amount", 8))) + int(state.get("heal_bonus", 0))
 
 func heal_nexus(amount):
 	var before = state["nexus"]

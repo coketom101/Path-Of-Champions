@@ -7,8 +7,9 @@
       "difficulty": 1,
       "description": "A short first adventure: six stops, a shop, a healer and the Iron Warden at the end.",
       "champions": [
-        "base:starter_veyra",
-        "base:starter_orla"
+        "base:champ_veyra",
+        "base:champ_orla",
+        "base:champ_kael"
       ],
       "start": {
         "nexus": 20,
@@ -71,6 +72,16 @@
           "base:power_quick_study",
           "base:power_war_banner",
           "base:power_mana_well"
+        ],
+        "relics": [
+          "base:relic_whetstone",
+          "base:relic_ember_coal",
+          "base:relic_sturdy_boots",
+          "base:relic_old_tome",
+          "base:relic_war_horn",
+          "base:relic_anvil_heart",
+          "base:relic_hourglass",
+          "base:relic_star_shard"
         ]
       },
       "nodes": [
@@ -251,11 +262,16 @@
             "personality": "midrange"
           },
           "reward": {
-            "gold": 50
+            "gold": 50,
+            "choose": "relic"
           },
           "description": "Boss: summons a Wisp every round."
         }
-      ]
+      ],
+      "xp": {
+        "per_win": 40,
+        "completion": 300
+      }
     }
   ]
 }

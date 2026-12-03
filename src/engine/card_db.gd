@@ -5,10 +5,13 @@ var powers = {}
 var encounters = {}
 var keywords = {}
 var adventures = {}
+var relics = {}
+var champions = {}
+var progression = {}
 var errors = []
 
 func load_pack(dir_path):
-	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures"]:
+	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression"]:
 		var path = "%s/%s.json" % [dir_path, kind]
 		if not FileAccess.file_exists(path):
 			continue
@@ -48,3 +51,11 @@ func deck_list(deck_id):
 		for i in range(counts[card_id]):
 			out.append(card_id)
 	return out
+
+# Powers and relics share one ability format; combat looks both up through here.
+func ability_source(id) -> Variant:
+	if powers.has(id):
+		return powers[id]
+	if relics.has(id):
+		return relics[id]
+	return null

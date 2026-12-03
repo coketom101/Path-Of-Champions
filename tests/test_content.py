@@ -90,7 +90,7 @@ def test_script_resource_paths_exist():
             assert (ROOT / path).is_file(), path
 
 def adv_docs():
-    return docs() + [load(PACK, "adventures")["adventures"]]
+    return docs() + [load(PACK, k)[k] for k in ("adventures", "relics", "champions", "progression")]
 
 def test_adventure_rejects_broken_route():
     d = adv_docs(); d[4][0]["nodes"][0]["next"] = ["nowhere"]
@@ -105,7 +105,7 @@ def test_adventure_rejects_unreachable_and_loops():
 
 def test_adventure_rejects_bad_enemy_and_reward():
     d = adv_docs(); n = next(x for x in d[4][0]["nodes"] if x["type"] == "boss")
-    n["enemy"]["deck"] = "base:missing"; n["reward"]["choose"] = "relic"
+    n["enemy"]["deck"] = "base:missing"; n["reward"]["choose"] = "trinket"
     errs = validate(*d)
     assert any("enemy" in e for e in errs) and any("choose" in e for e in errs)
 
@@ -113,3 +113,16 @@ def test_starter_deck_size_rule():
     d = docs(); deck = next(x for x in d[1] if x.get("format") == "starter")
     deck["cards"] = {deck["champion"]: 3}
     assert any("starter" in e for e in validate(*d))
+
+def test_rejects_bad_relic_and_champion():
+    d = adv_docs()
+    d[5][0]["rarity"] = "mythic"
+    d[6][0]["starter_deck"] = "base:nope"
+    d[6][0]["level_rewards"].append({"level": 60, "reward": {"teleport": 1}})
+    errs = validate(*d)
+    assert any("rarity" in e for e in errs) and any("starter deck" in e for e in errs)
+    assert any("level from 2" in e for e in errs) and any("teleport" in e for e in errs)
+
+def test_progression_needs_every_level():
+    d = adv_docs(); d[7][0]["xp_to_next"] = d[7][0]["xp_to_next"][:10]
+    assert any("xp_to_next" in e for e in validate(*d))

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "base:champ_veyra",
+      "name": "Veyra, the Red Vow",
+      "card": "base:veyra",
+      "region": "Placeholder: Crimson Reach",
+      "description": "Hurts her own allies to make them stronger.",
+      "starter_deck": "base:starter_veyra",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_crimson_vial",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:leech"
+            ]
+          },
+          "text": "Add a Crimson Acolyte to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_crimson_vial"
+            ]
+          },
+          "text": "Unlock the Crimson Vial relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_orla",
+      "name": "Orla, Forge Warden",
+      "card": "base:orla",
+      "region": "Placeholder: Anvil Hold",
+      "description": "Forges and equips weapons for her allies.",
+      "starter_deck": "base:starter_orla",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_forge_spark",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:fang"
+            ]
+          },
+          "text": "Add a Hunter's Fang to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_forge_spark"
+            ]
+          },
+          "text": "Unlock the Forge Spark relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_kael",
+      "name": "Kael, Pit Hunter",
+      "card": "base:kael",
+      "region": "Placeholder: The Pits",
+      "description": "A duelist who grows stronger with every kill.",
+      "starter_deck": "base:starter_kael",
+      "progression": "base:default_levels",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:duelist"
+            ]
+          },
+          "text": "Add a Thorn Duelist to the starting deck"
+        }
+      ]
+    }
+  ]
+}
