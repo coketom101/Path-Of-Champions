@@ -53,3 +53,9 @@ Next: champion progression (levels, XP), relics, then expressions/scaling in the
 - Studio foundations: src/content/vocabulary.gd (single in-game list of triggers, ops, targets, conditions with parameter kinds), validator.gd (in-game validation of untrusted content), describe.gd (rules text generated from effect data).
 - Design reference: user wants astralab.win's quality bar. The site is blocked by the cloud network policy; the user declined the environment change once (do not re-ask). Asked for screenshots.
 - Tests: 68 GDScript tests (692 checks), 21 Python tests.
+
+## Version 0.8 (2026-12-03)
+- Content studio (Phase 6 start): StudioModel (undo/redo, duplicate, search, filter, validation, save, import/export, untrusted imports validated) and an in-game Studio screen with editors for cards, powers, relics, decks, battles and champions, a visual rule builder (trigger, conditions, effects, limits, nested effects, number/expression values), live card preview with generated rules text and problem list, playtest. The game loads base content plus the player's pack; bad entries are left out and reported on the menu.
+- New look, aimed at the user's reference (astralab.win) and Legends of Runeterra presentation, all original: Cinzel display font (OFL), navy/gold theme, animated spiral-nebula background shader, new main menu (title, diamond menu, fanned champion cards), redrawn cards (painted sky/ridges art, cost gem, name plate, gold keywords, stat badges, card backs), battle board (Nexus planets, round PASS ring with the main action, deck piles, enemy hand backs, battle log drawer, hover card details, victory/defeat banner), map and constellation nodes, adventure/battle/champion screens with tabs, filter chips and dashed add tiles.
+- Tests: 76 GDScript tests (777 checks), 21 Python tests.
+Next: sandbox mode and pack manager; constellation and adventure map editors.

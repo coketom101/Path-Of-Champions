@@ -19,4 +19,12 @@ Adventures: add a node to content/base/adventures.json, e.g. an extra battle:
 ```
 Then link to it from another node's `next` and run the validator. See CONTENT_SCHEMA.md for all node types.
 
-Not yet available: separate custom packs, enable/disable, import/export, the in-game studio.
+## In-game studio (0.8)
+Main menu > Studio. Everything you make goes into your own pack at `user://packs/custom` (Windows: `%APPDATA%/Godot/app_userdata/Path of Champions - Offline Edition/packs/custom`). Ids start with `custom:`.
+- Tabs: Cards, Powers, Relics, Decks, Battles, Champions. Search, cost/type/rarity chips, the dashed + tile (new), Duplicate (also copies base content into your pack), Delete.
+- Rule builder: each ability is TRIGGER -> ONLY IF (conditions) -> EFFECTS -> LIMITS (per round / per battle / per adventure). Any number can be switched to an Expression such as `{"count":"allies"}` or `{"add":[1,{"round":true}]}`.
+- Preview shows the drawn card, the generated rules text and any problems. Undo/Redo cover every change (100 steps).
+- Save pack validates and reloads the game's content. Playtest: a card gets a test battle (6 copies in a basic deck); a battle starts as configured.
+- Export writes one JSON file (`{"format":"poc-pack", "content":{...}}`); Import adds entries from such a file after validating each one. Only `custom:` ids are accepted, base content cannot be overwritten, and nothing in a pack is ever run as code.
+
+Not yet available: several packs, enable/disable, pack versions and dependencies, constellation and adventure map editors.

@@ -40,3 +40,8 @@ champion, constellation, relic, item, encounter (phases/special rules), reward, 
 - Adventure runs are one JSON-safe Dictionary with their own seeded RNG state, so a run can be saved after any step. AdventureRun builds the Combat config for each battle; Combat knows nothing about adventures.
 - Mid-battle saves store the battle seed and action history, not the board. Resuming replays the actions (the engine is deterministic), which keeps saves small and avoids a second serialisation format.
 - Enemy mechanics such as "summon a Wisp every round" are ordinary powers on the enemy, not engine code.
+
+## Studio and presentation (0.8)
+- src/studio/studio_model.gd: the player's pack (kind -> id -> entry) with undo/redo snapshots, create/duplicate/update/delete, search, validation (content/validator.gd), save to user://packs/custom, import/export bundles. No UI.
+- src/ui/studio_screen.gd: list, forms and the rule builder; every edit calls StudioModel.update (one undo step). Save and Playtest call main.reload_content(), which rebuilds the game database as base content + the user pack (CardDB.load_user_pack drops invalid entries and reports them).
+- UI look lives in src/ui/ui_theme.gd (colours, Cinzel display font, style helpers), starfield.gd (nebula shader), card_widget.gd (drawn cards, backs, art-only panels), hud_widgets.gd (Nexus planets, mana, tokens), pass_ring.gd (round action button), node_button.gd (map and constellation nodes). Screens only read state and call engine/model methods.

@@ -1,4 +1,7 @@
 # Test report (2026-12-03)
+## Version 0.8 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 777 checks, 0 failures, 76 tests (new: studio model, studio screen edit/save/playtest, every form and every rule-builder op and condition drawn, broken user pack reported not fatal, every restyled screen draws, round ring actions). Python: 21 passed. Screens checked by screenshot: menu, cards, battle, victory, champions, constellation, adventures, map, reward, shop, event, studio, studio rule builder.
+
 ## Version 0.7 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 692 checks, 0 failures, 68 tests (includes in-game validator over all base content, vocabulary vs schema). Python: 21 passed. Screens checked by screenshot: battle (round 5), shop, reward.
 
