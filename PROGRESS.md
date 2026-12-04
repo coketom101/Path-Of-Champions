@@ -589,3 +589,16 @@ Thomas asked for an art list and a free AI art tool.
 - Fixed: the "Mirela of's Path" and "Rhoswen of's Path" names.
 - Verified: tests/suites/quests_challenges.gd (8 tests), plus the 0.19 quest tests.
 
+
+## Modes batch: monthly trial, Nightmare of the week, champion draft, constellation trials, rule twists (2026-12-04, branch claude/project-thread-2x1kxt)
+- The five modes the coordinator listed (endless, boss rush, daily seeded, draft, double champion) already shipped in 0.20/0.21. This batch fixes their weak spots and adds the modes from the spec that were still missing. 12 modes now.
+- Rule twists: modes.json `twists` + `twist_count`, picked by the seed, so everyone gets the same twist that day or month. A twist is adventure mutators (enemy powers, Nexus, items, AI level) and/or start changes (Nexus, gold, revives, rerolls, powers); Modes._apply_rules merges them. Modes can also carry fixed `mutators`/`start`. The Daily Road now has one twist from nine (for example "Lean Road: 4 less Nexus, 60 more gold").
+- Monthly Trial (seed "month", 3 attempts a month): a 10-column map at difficulty 5, enemies on Hard with 4 more Nexus and two curses for the month, plus one legendary blessing.
+- Nightmare of the Week: a copy of one loaded Nightmare adventure picked by the week, open to every champion before its unlock, with one blessing. Counts as a Nightmare win for quests.
+- Wild Draft (champion draft): `champion_offers: 3` offers three random unlocked champions (main.mode_champions; a new set after each run), then a card draft.
+- Draft offers: each offer now holds one of the champion's own cards and one from its region when it can. Draft Road gives 2 rerolls (Wild Draft 3) to spend on new offers, and the screen marks a suggested pick (AdventureRun.draft_suggest, which the simulator bot now uses; pick=first for the old behaviour).
+- Constellation trials (`level`, `stars`, `bonus_nodes`, `relics`): Starfall Trial plays every champion at level 30 with all six stars and every bonus star of its chosen constellation (custom variants too) against Hard enemies; Starless Road plays with no stars, no level rewards and no relics. Progression.start_bonuses(champ, fixed) computes this without touching the profile.
+- Modes screen: the Weekly card no longer wraps its subtitle one letter per line; seeded modes list this period's Nightmare, enemy twist and rule twists.
+- Validator (tools/validate_content.py): new kinds, seed month, twists, mutators/start keys, level/stars/champion_offers ranges.
+- Bot sims (simulate_adventure.gd, 6 champions x 8 runs, level 1): Uncharted Road 21%, Draft Road 19% with suggested picks (22% before with random offers, 5% in 0.21). Level 20 with all stars: Monthly Trial 12/12, Nightmare of the Week 6/12. Starfall Trial 4/12, Starless Road 1/12. Small samples; the monthly could be harder for maxed champions.
+- Verified: tests/suites/modes_extra.gd (7 tests): twists, monthly seed and attempts, the weekly Nightmare copy, fixed level and stars, draft offers and rerolls, Wild Draft offers and the screens.

@@ -506,7 +506,25 @@ def validate_power_levels(levels, keyword_ids):
                     errs.append(f"{lid} {side}: unknown key {k}")
     return errs
 
-MODE_KINDS = {"random", "daily", "weekly", "boss_rush", "endless", "draft", "double"}
+MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial"}
+MODE_START_KEYS = {"nexus", "gold", "revives", "rerolls", "powers"}
+MODE_MUTATOR_KEYS = {"enemy_powers", "player_powers", "enemy_nexus", "enemy_items", "ai_level"}
+
+def _mode_rules(mid, rules, power_ids):
+    """The "mutators" and "start" of a mode or of one of its twists."""
+    errs = []
+    mut, start = rules.get("mutators", {}), rules.get("start", {})
+    errs += [f"{mid}: unknown mutator {k}" for k in mut if k not in MODE_MUTATOR_KEYS]
+    errs += [f"{mid}: unknown start key {k}" for k in start if k not in MODE_START_KEYS]
+    for key in ("enemy_powers", "player_powers"):
+        errs += [f"{mid}: unknown power {p}" for p in mut.get(key, []) if p not in power_ids]
+    errs += [f"{mid}: unknown power {p}" for p in start.get("powers", []) if p not in power_ids]
+    if mut.get("ai_level", "normal") not in ("easy", "normal", "hard"):
+        errs.append(f"{mid}: ai_level must be easy, normal or hard")
+    for k, v in start.items():
+        if k != "powers" and not isinstance(v, int):
+            errs.append(f"{mid}: start {k} must be a whole number")
+    return errs
 
 def validate_modes(modes, power_ids):
     errs = []
@@ -516,10 +534,25 @@ def validate_modes(modes, power_ids):
             errs.append(f"{mid}: unknown kind {m.get('kind')}")
         if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 12:
             errs.append(f"{mid}: difficulty 1-5 and columns 5-12")
-        if m.get("seed", "") not in ("", "day", "week"):
-            errs.append(f"{mid}: seed must be day or week")
+        if m.get("seed", "") not in ("", "day", "week", "month"):
+            errs.append(f"{mid}: seed must be day, week or month")
         for key in ("enemy_power_pool", "player_power_pool"):
             errs += [f"{mid}: unknown power {p}" for p in m.get(key, []) if p not in power_ids]
+        errs += _mode_rules(mid, m, power_ids)
+        for i, t in enumerate(m.get("twists", [])):
+            if not isinstance(t.get("name"), str) or not t["name"]:
+                errs.append(f"{mid}: twist {i + 1} needs a name")
+            if not t.get("mutators") and not t.get("start"):
+                errs.append(f"{mid}: twist {i + 1} changes nothing")
+            errs += _mode_rules(f"{mid} twist {i + 1}", t, power_ids)
+        if not 0 <= int(m.get("twist_count", 0)) <= len(m.get("twists", [])):
+            errs.append(f"{mid}: twist_count is more than the twists")
+        if "level" in m and not 1 <= int(m["level"]) <= 50:
+            errs.append(f"{mid}: level must be 1 to 50")
+        if "stars" in m and not 0 <= int(m["stars"]) <= 6:
+            errs.append(f"{mid}: stars must be 0 to 6")
+        if not 0 <= int(m.get("champion_offers", 0)) <= 10:
+            errs.append(f"{mid}: champion_offers must be 0 to 10")
     return errs
 
 MUSIC_SLOTS = {"menu", "map", "battle", "boss", "final_boss", "victory", "defeat", "shop", "healer"}

@@ -94,13 +94,15 @@ func rewards_at(champ_id, lvl):
 	return out
 
 # Everything a champion's level gives at the start of an adventure.
-func start_bonuses(champ_id):
-	var lvl = level(champ_id)
+# `fixed` (constellation trials, modes.json "level"/"stars"/"bonus_nodes") plays the champion at a set level and
+# star count instead of what the profile has unlocked: {"level": 1-50, "stars": 0-6, "bonus_nodes": bool}.
+func start_bonuses(champ_id, fixed = {}):
+	var lvl = int(fixed["level"]) if fixed.has("level") else level(champ_id)
 	var sources = []
 	for e in all_rewards(champ_id):
 		if int(e["level"]) <= lvl:
 			sources.append(e["reward"])
-	sources.append_array(constellation_effects(champ_id))
+	sources.append_array(constellation_effects(champ_id) if not fixed.has("stars") else fixed_constellation_effects(champ_id, int(fixed["stars"]), fixed.get("bonus_nodes", false)))
 	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
@@ -226,6 +228,29 @@ func constellation_effects(champ_id):
 	var out = []
 	for n in db.constellations[const_id]["nodes"]:
 		if node_unlocked(const_id, n["id"]) and not replaced.has(n["id"]):
+			out.append(n.get("effect", {}))
+	return out
+
+# The effects of the active constellation with every star up to `star_count` (and, if asked, every bonus node),
+# whatever the profile has unlocked. Higher stars that replace lower ones still replace them.
+func fixed_constellation_effects(champ_id, star_count, bonus_nodes = false):
+	var const_id = active_constellation(champ_id)
+	if const_id == "":
+		return []
+	var on = {}
+	for n in db.constellations[const_id]["nodes"]:
+		if n["kind"] == "star":
+			if int(n.get("star", 0)) <= star_count:
+				on[n["id"]] = true
+		elif bonus_nodes:
+			on[n["id"]] = true
+	var replaced = {}
+	for n in db.constellations[const_id]["nodes"]:
+		if n.has("replaces") and on.has(n["id"]):
+			replaced[n["replaces"]] = true
+	var out = []
+	for n in db.constellations[const_id]["nodes"]:
+		if on.has(n["id"]) and not replaced.has(n["id"]):
 			out.append(n.get("effect", {}))
 	return out
 

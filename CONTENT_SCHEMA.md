@@ -90,7 +90,13 @@ Quest fields added in the quests and achievements batch 2:
 legend.json `schedule`: {reset_hour 0-23, week_start "mon".."sun", daily, weekly, monthly (quests shown, replaces `rotation`), rerolls {daily, weekly, monthly: swaps per period}}.
 
 ## modes.json (0.20, base only)
-Mode: id, name, description, kind (random, daily, weekly, boss_rush, endless, draft, double), picks and champion_copies (draft), order, difficulty (1-5: which adventures supply enemies), columns (5-12), seed ("day" or "week": the map comes from the date), attempts (per day or week), unlock {adventures_won}, enemy_power_pool + enemy_powers (how many to pick), player_power_pool + player_powers.
+Mode: id, name, description, kind (random, daily, weekly, monthly, boss_rush, endless, draft, double, nightmare_week, trial), picks and champion_copies (draft), order, difficulty (1-5: which adventures supply enemies), columns (5-12), seed ("day", "week" or "month": the map comes from the date), attempts (per day, week or month), unlock {adventures_won}, enemy_power_pool + enemy_powers (how many to pick), player_power_pool + player_powers.
+Since the modes batch (2026-12-04):
+- `mutators` {enemy_powers, player_powers, enemy_nexus, enemy_items, ai_level} and `start` {nexus, gold, revives, rerolls (whole numbers, may be negative; a run never starts below 0 or 1 Nexus), powers}: rules every run of the mode has, merged into the adventure (powers added once, numbers added, ai_level replaced).
+- `twists` [{name, text (optional; else the powers' text), mutators, start}] and `twist_count`: rule twists picked by the seed, so a seeded mode has the same twists for everyone that day, week or month. The adventure lists the picked names in `twists`.
+- `champion_offers` N (champion draft): the champion picker offers N unlocked champions at random; a new set after each run of the mode.
+- `level` (1-50), `stars` (0-6), `bonus_nodes` (bool) and `relics` (bool, default true): constellation trials play every champion at that level and star count of its active constellation (custom variants too) instead of the profile's progress (Progression.start_bonuses(champ, fixed)).
+- kind `nightmare_week`: a copy of one loaded Nightmare adventure, picked by the week's seed, under the mode's id with `source` naming the original, open to every champion (its unlock is dropped). Falls back to a generated map when no Nightmare is loaded.
 A mode run stores its generated adventure in the run save (`generated`), plus `mode` (kind), `mode_id`, `mode_opts`, `floor` (endless), `draft` {left, options, picked} (status "draft" until the picks are made) and `second_champion` (double). Profiles keep `modes` {mode id: {key, attempts, played, wins, best, period_best}}.
 Generated adventures are normal adventures (they pass the validator) with `generated: true`.
 
