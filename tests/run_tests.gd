@@ -2291,8 +2291,8 @@ func test_items_in_battle_and_through_level_up():
 	var v = put(g, 0, crest)
 	check(g.has_kw(v, "tough") and g.power_of(v) == db.cards["base:veyra"]["power"] + 2, "item stats and keyword in battle")
 	var rule = db.cards[crest]["level_up"]
-	g.players[0]["counters"][rule["counter"]] = 99
-	v["kills"] = 99
+	# exactly the first condition (Veyra has a second level-up further on, tests/suites/level3_forms.gd)
+	g.players[0]["counters"][rule["counter"]] = rule["at_least"]
 	g._settle()
 	check(db.base_of(v["card"]) == db.cards["base:veyra"]["level_up"]["into"], "levels up: " + v["card"])
 	check(v["card"].ends_with("@base:item_champions_crest") and g.has_kw(v, "tough"), "the item stays on after levelling")

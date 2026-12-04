@@ -198,14 +198,29 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gallops",
+              "amount": 1
+            }
+          ]
         }
       ],
-      "text": "When I attack, grant your allies +1|+0 this round. The first time I attack each round, Rally.",
+      "text": "When I attack, grant your allies +1|+0 this round and add 1 Gallop. The first time I attack each round, Rally. Level up: 4 Gallops.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "banner",
         "hue": 25
+      },
+      "level_up": {
+        "counter": "gallops",
+        "at_least": 4,
+        "into": "expansion1:dagny_3"
       }
     },
     {
@@ -488,12 +503,17 @@
           ]
         }
       ],
-      "text": "Challenger, Tough. Round Start: Mark the strongest enemy, then deal 2 to each marked enemy. When a marked enemy dies, collect a Bounty (2 adventure gold), draw 1 and grant me +1|+1.",
+      "text": "Challenger, Tough. Round Start: Mark the strongest enemy, then deal 2 to each marked enemy. When a marked enemy dies, collect a Bounty (2 adventure gold), draw 1 and grant me +1|+1. Level up: 6 Bounties.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "eye",
         "hue": 35
+      },
+      "level_up": {
+        "counter": "bounties",
+        "at_least": 6,
+        "into": "expansion1:quenna_3"
       }
     },
     {
@@ -707,6 +727,11 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "flurries",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -744,12 +769,17 @@
           ]
         }
       ],
-      "text": "When you play your 3rd card in a round: draw 1 and deal 2 to the enemy Nexus (once a round). Each card you play after that this round deals 1 to a random enemy.",
+      "text": "When you play your 3rd card in a round: draw 1, deal 2 to the enemy Nexus and add 1 Flurry (once a round). Each card you play after that this round deals 1 to a random enemy. Level up: 6 Flurries.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "spiral",
         "hue": 45
+      },
+      "level_up": {
+        "counter": "flurries",
+        "at_least": 6,
+        "into": "expansion1:juniper_3"
       }
     }
   ]

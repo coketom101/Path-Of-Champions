@@ -355,8 +355,17 @@
           ],
           "conditions": [
             {
-              "type": "champion_on_board",
-              "card": "base:gorm_2"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:gorm_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:gorm_3"
+                }
+              ]
             }
           ]
         }

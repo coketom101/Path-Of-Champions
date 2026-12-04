@@ -75,6 +75,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "expansion1:quenna_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:quenna_3"
                 }
               ]
             }

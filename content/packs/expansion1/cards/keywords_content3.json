@@ -63,12 +63,17 @@
           ]
         }
       ],
-      "text": "Challenger. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+0.",
+      "text": "Challenger. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+0. Level up: 8 Rivals have been defeated.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "claw",
         "hue": 10
+      },
+      "level_up": {
+        "counter": "rivals_defeated",
+        "at_least": 8,
+        "into": "expansion1:dain_3"
       }
     },
     {
@@ -157,7 +162,7 @@
           ]
         }
       ],
-      "text": "Brood 3. Round Start: Grant your allies Brood 1. When a Broodling dies, deal 1 to the enemy Nexus.",
+      "text": "Brood 3. Round Start: Grant your allies Brood 1. When a Broodling dies, deal 1 to the enemy Nexus. Level up: 10 Broodlings have hatched.",
       "stacks": {
         "brood": 3
       },
@@ -166,6 +171,11 @@
       "art": {
         "motif": "maw",
         "hue": 95
+      },
+      "level_up": {
+        "counter": "broodlings",
+        "at_least": 10,
+        "into": "expansion1:vessa_3"
       }
     },
     {
@@ -242,14 +252,29 @@
               "with_keyword": "legacy"
             }
           ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "oaths",
+              "amount": 1
+            }
+          ]
         }
       ],
-      "text": "Tough. Legacy. When I attack, grant your allies with Oathbound +2|+1 and your allies with Legacy +0|+1.",
+      "text": "Tough. Legacy. When I attack, grant your allies with Oathbound +2|+1 and your allies with Legacy +0|+1. Level up: I've attacked 4 times.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "banner",
         "hue": 120
+      },
+      "level_up": {
+        "counter": "oaths",
+        "at_least": 4,
+        "into": "expansion1:hallam_3"
       }
     },
     {
@@ -326,12 +351,17 @@
           ]
         }
       ],
-      "text": "Round Start: Recruit a unit that costs 2 or less. When I attack, grant your other allies +1|+0 this round.",
+      "text": "Round Start: Recruit a unit that costs 2 or less. When I attack, grant your other allies +1|+0 this round. Level up: you've recruited 9 units.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "banner",
         "hue": 40
+      },
+      "level_up": {
+        "counter": "recruited",
+        "at_least": 9,
+        "into": "expansion1:ebba_3"
       }
     }
   ]

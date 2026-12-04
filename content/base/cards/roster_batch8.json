@@ -326,12 +326,17 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it.",
+      "text": "Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it. Level up: you have paid 11 Toll.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "lantern",
         "hue": 20
+      },
+      "level_up": {
+        "counter": "toll",
+        "at_least": 11,
+        "into": "base:aldous_3"
       }
     },
     {
@@ -553,14 +558,35 @@
               "keyword": "fearsome"
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "fearsome"
+            }
+          ]
         }
       ],
-      "text": "When I attack: Stun the strongest enemy. When an ally with Fearsome strikes the enemy Nexus, deal 1 more to it.",
+      "text": "When I attack: Stun the strongest enemy. When an ally with Fearsome strikes the enemy Nexus, deal 1 more to it and add 1 Dread. Level up: 7 Dread.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "skull",
         "hue": 275
+      },
+      "level_up": {
+        "counter": "dread",
+        "at_least": 7,
+        "into": "base:mordaunt_3"
       }
     },
     {
@@ -882,14 +908,58 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hoard",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<",
+              "right": 5
+            }
+          ]
         }
       ],
-      "text": "Round Start: Grant me +1|+0 this round for each card in your hand (up to +6). When I strike the enemy Nexus, draw 1.",
+      "text": "Round Start: Grant me +1|+0 this round for each card in your hand (up to +6). When I strike the enemy Nexus, draw 1. Round End: If you have 5 or more cards in hand, add 1 Hoard; otherwise draw 1. Level up: 8 Hoard.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "crown",
         "hue": 50
+      },
+      "level_up": {
+        "counter": "hoard",
+        "at_least": 8,
+        "into": "base:corra_3"
       }
     },
     {
@@ -1084,12 +1154,17 @@
           ]
         }
       ],
-      "text": "Augment. When you create a card, reduce its cost by 1 (twice each round). Round Start: Conjure a unit that costs 3 or less.",
+      "text": "Augment. When you create a card, reduce its cost by 1 (twice each round). Round Start: Conjure a unit that costs 3 or less. Level up: you have created 16 cards.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "spiral",
         "hue": 305
+      },
+      "level_up": {
+        "counter": "cards_created",
+        "at_least": 16,
+        "into": "base:liesl_3"
       }
     }
   ]

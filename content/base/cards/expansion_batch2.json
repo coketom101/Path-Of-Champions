@@ -240,14 +240,35 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cornerstones",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ]
         }
       ],
-      "text": "When you play a landmark, grant all allies +1|+1. Round End: Deal 1 to the enemy Nexus for each landmark you have.",
+      "text": "When you play a landmark, grant all allies +1|+1 and add 1 Cornerstone. Round End: Deal 1 to the enemy Nexus for each landmark you have. Level up: 5 Cornerstones.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "anvil",
         "hue": 95
+      },
+      "level_up": {
+        "counter": "cornerstones",
+        "at_least": 5,
+        "into": "base:hollis_3"
       }
     },
     {
@@ -518,12 +539,17 @@
           ]
         }
       ],
-      "text": "When you discard a card, deal 2 to the weakest enemy. Round Start: Discard your cheapest card, then draw 1.",
+      "text": "When you discard a card, deal 2 to the weakest enemy. Round Start: Discard your cheapest card, then draw 1. Level up: you have discarded 9 cards.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "flame",
         "hue": 18
+      },
+      "level_up": {
+        "counter": "cards_discarded",
+        "at_least": 9,
+        "into": "base:vesna_3"
       }
     },
     {
@@ -720,12 +746,17 @@
           }
         }
       ],
-      "text": "When you cast a spell, create a copy of it in hand that costs 1 less. Twice per round.",
+      "text": "When you cast a spell, create a copy of it in hand that costs 1 less. Twice per round. Level up: 7 Refractions.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "mirror",
         "hue": 195
+      },
+      "level_up": {
+        "counter": "refractions",
+        "at_least": 7,
+        "into": "base:caius_3"
       }
     },
     {
@@ -968,12 +999,17 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 2 Thistlings. When I attack, grant all other allies +1|+1 this round.",
+      "text": "Round Start: Summon 2 Thistlings. When I attack, grant all other allies +1|+1 this round. Level up: 14 Thistlings called.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "moon",
         "hue": 108
+      },
+      "level_up": {
+        "counter": "thistlings_called",
+        "at_least": 14,
+        "into": "base:tibbet_3"
       }
     }
   ]

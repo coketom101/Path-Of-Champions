@@ -40,11 +40,16 @@
           ]
         }
       ],
-      "text": "Round Start: Grant other allies +1|+0 this round. When an ally kills a unit, grant me +1|+1.",
+      "text": "Round Start: Grant other allies +1|+0 this round. When an ally kills a unit, grant me +1|+1. Level up: your allies kill 7 units.",
       "flavor": "The crowd stopped chanting his name and started chanting his orders.",
       "art": {
         "motif": "banner",
         "hue": 20
+      },
+      "level_up": {
+        "counter": "ally_kills",
+        "at_least": 7,
+        "into": "base:kael_warlord_3"
       }
     },
     {
@@ -83,11 +88,16 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp. Twice per round.",
+      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp. Twice per round. Level up: 10 enemies die.",
       "flavor": "Every soul pays the toll. Some of them row.",
       "art": {
         "motif": "skull",
         "hue": 175
+      },
+      "level_up": {
+        "counter": "enemies_died",
+        "at_least": 10,
+        "into": "base:corvin_ferryman_3"
       }
     },
     {

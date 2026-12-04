@@ -1,0 +1,1067 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:wynn_3",
+      "name": "Wynn, the Loaded Hand",
+      "type": "unit",
+      "cost": 2,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "random": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "sub": [
+                  21,
+                  {
+                    "counter": "fortune"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">=",
+              "right": 15
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": "<=",
+              "right": 20
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card, add 1 to 3 Fortune at random. Round End: at 15 to 20 Fortune, it becomes 21. Jackpots grant your allies +3|+3. With 4 Jackpots, you win at Round End.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 40
+      }
+    },
+    {
+      "id": "expansion1:corwen_3",
+      "name": "Corwen, the Gate Eternal",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 10,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "guard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_3"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When an ally blocks, grant it +2|+2 this round and add 1 Guard. Round Start: Grant your other allies +0|+1. If both twins are levelled, they get +2|+2 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:ilka_3",
+      "name": "Ilka, the Hunt Unending",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 4,
+      "keywords": [
+        "quick_attack",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_3"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When an ally strikes the enemy Nexus, add 1 Hunt and deal 1 more to it. When I strike the enemy Nexus, grant your champions +2|+2. Round Start: If both twins are levelled, they get +2|+2 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:orrin_3",
+      "name": "Orrin, the Door Opening",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 10,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:wet_ink"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the door opens"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "marks"
+              },
+              "op": ">=",
+              "right": 14
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Wet Ink in hand and grant me Barrier this round. Round End: If all 14 marks are set, you win.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:severine_3",
+      "name": "Severine, Every Debt Called",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 9,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "mul": [
+                  3,
+                  {
+                    "add": [
+                      {
+                        "counter": "owes_blood"
+                      },
+                      {
+                        "counter": "owes_hunger"
+                      },
+                      {
+                        "counter": "owes_stone"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "health": {
+                "add": [
+                  {
+                    "counter": "owes_blood"
+                  },
+                  {
+                    "counter": "owes_hunger"
+                  },
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              },
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "add": [
+                  {
+                    "counter": "owes_blood"
+                  },
+                  {
+                    "counter": "owes_hunger"
+                  },
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:pact_of_blades"
+                  },
+                  {
+                    "op": "reduce_cost",
+                    "cards": "newest_hand_card",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:pact_of_plenty"
+                  },
+                  {
+                    "op": "reduce_cost",
+                    "cards": "newest_hand_card",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:pact_of_stone"
+                  },
+                  {
+                    "op": "reduce_cost",
+                    "cards": "newest_hand_card",
+                    "amount": 3
+                  }
+                ]
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "add": [
+                  {
+                    "counter": "owes_blood"
+                  },
+                  {
+                    "counter": "owes_hunger"
+                  },
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me +3|+1 this round for each Debt you owe. If you owe none, draw 1 and create a random Pact in hand; it costs 3 less. When you repay a Debt, heal your Nexus 3.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 0
+      }
+    },
+    {
+      "id": "expansion1:sola_3",
+      "name": "Sola, the Six-Fruit Tree",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "graft",
+              "target": "weakest_other_ally",
+              "into": "strongest_other_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +2|+2 and Regeneration; once a round, also draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "helix",
+        "hue": 100
+      }
+    },
+    {
+      "id": "expansion1:dagny_3",
+      "name": "Dagny, the Unending Charge",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When I attack, grant your allies +1|+1 this round. The first time I attack each round, Rally and draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 25
+      }
+    },
+    {
+      "id": "expansion1:quenna_3",
+      "name": "Quenna, the Last Warrant",
+      "type": "unit",
+      "cost": 3,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "challenger",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3,
+              "with_keyword": "vulnerable"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "bounties",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "vulnerable"
+            }
+          ]
+        }
+      ],
+      "text": "Challenger, Tough. Round Start: Mark the strongest enemy, then deal 3 to each marked enemy. When a marked enemy dies, collect a Bounty (2 adventure gold), draw 1 and grant your champions +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "expansion1:juniper_3",
+      "name": "Juniper, the Mainspring Unwound",
+      "type": "unit",
+      "cost": 2,
+      "power": 7,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "refill_mana",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "flurries",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "When you play your 3rd card in a round: draw 1, refill 1 mana and deal 2 to the enemy Nexus (once a round). Each card you play after that this round deals 1 to a random enemy and 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:tansy_3",
+      "name": "Tansy, Queen of Every Lock",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "elusive",
+        "pickpocket"
+      ],
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "hand",
+              "amount": 1
+            },
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 2 and grant me +1|+1. Round Start: Filch 1 from the enemy hand and 1 from the top of their deck.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 290
+      }
+    },
+    {
+      "id": "expansion1:seren_3",
+      "name": "Seren, the Thousand Edges",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 4,
+              "power": 2
+            }
+          ]
+        }
+      ],
+      "text": "Quick Attack. When I attack, Volley 4. The blades have +2|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:brannoc_3",
+      "name": "Brannoc, the Forge Unbound",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "overwhelm",
+        "sunder"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "ember",
+              "amount": 3
+            },
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "ember",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Overwhelm. Sunder 3. Round Start: Grant me 3 Ember and your other allies 2 Ember.",
+      "champion": true,
+      "token": true,
+      "stacks": {
+        "sunder": 3
+      },
+      "art": {
+        "motif": "anvil",
+        "hue": 20
+      }
+    },
+    {
+      "id": "expansion1:oriel_3",
+      "name": "Oriel, Season Without End",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 8,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "bloom",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "bloom",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "wither",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Regeneration. Round Start: Grant your allies 1 Bloom and your weakest ally 1 more, and give all enemies 1 Wither.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    },
+    {
+      "id": "expansion1:dain_3",
+      "name": "Dain, the Last Corrowmark",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "challenger",
+        "quick_attack",
+        "rivalry"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_rival_defeated",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Challenger. Quick Attack. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 10
+      }
+    },
+    {
+      "id": "expansion1:vessa_3",
+      "name": "Vessa, the Hive Eternal",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "brood"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "brood",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:broodling"
+            }
+          ]
+        }
+      ],
+      "text": "Brood 4. Round Start: Grant your allies Brood 1. When a Broodling dies, deal 1 to the enemy Nexus and grant your champions +1|+0.",
+      "champion": true,
+      "token": true,
+      "stacks": {
+        "brood": 4
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "expansion1:hallam_3",
+      "name": "Hallam, the Order Reborn",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "tough",
+        "legacy"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "oathbound",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "oathbound"
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "legacy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Tough. Legacy. Round Start: Grant your other allies Oathbound. When I attack, grant your allies with Oathbound +2|+1 and your allies with Legacy +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 120
+      }
+    },
+    {
+      "id": "expansion1:ebba_3",
+      "name": "Ebba, Marshal of Greywall",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 2,
+              "max_cost": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Recruit 2 units that cost 2 or less. When I attack, grant your other allies +1|+1 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 40
+      }
+    }
+  ]
+}

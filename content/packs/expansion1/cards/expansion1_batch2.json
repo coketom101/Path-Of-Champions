@@ -693,12 +693,17 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +2|+1 this round for each Debt you owe. If you owe none, create a random Pact in hand; it costs 3 less. When you repay a Debt, heal your Nexus 3.",
+      "text": "Round Start: Grant me +2|+1 this round for each Debt you owe. If you owe none, create a random Pact in hand; it costs 3 less. When you repay a Debt, heal your Nexus 3. Level up: keep 5 Oaths.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "crown",
         "hue": 0
+      },
+      "level_up": {
+        "counter": "oaths_kept",
+        "at_least": 5,
+        "into": "expansion1:severine_3"
       }
     },
     {
@@ -5866,12 +5871,17 @@
           }
         }
       ],
-      "text": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +1|+1 and draw 1 (once a round).",
+      "text": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +1|+1 and draw 1 (once a round). Level up: 7 Grafts.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "helix",
         "hue": 100
+      },
+      "level_up": {
+        "counter": "grafts",
+        "at_least": 7,
+        "into": "expansion1:sola_3"
       }
     }
   ]

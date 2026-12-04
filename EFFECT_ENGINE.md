@@ -57,7 +57,7 @@ A card in hand whose cost or stats changed is a derived card too: its id gets "~
 Foresee and Conjure ask a player to choose. The engine stores the choice in `choices`; until it is answered only that player can act, with {"type": "choose", "player", "index"} (the other side has no legal actions, and other actions are refused). The rest of the effect list that asked waits and runs after the choice (Seer's Glance: Foresee 3, then draw 1 draws the chosen card). Other queued triggers carry on meanwhile. Priority goes to the chooser and returns to whoever had it. Choices are recorded in the action history, so replays reproduce them. The AI picks the strongest card it can play next round.
 
 ## Level-up chains (0.12)
-A levelled form may have its own level_up. After every action the engine levels each champion as many forms as its counters allow (at most 6 steps, so a chain that loops back cannot spin). Kaito, Specimen V, Grask and Vel'Zhar use 3-4 forms.
+A levelled form may have its own level_up. After every action the engine levels each champion as many forms as its counters allow (at most 6 steps, so a chain that loops back cannot spin). Kaito, Specimen V, Grask and Vel'Zhar use 3-4 forms. Since the second level-ups (tools/level3_forms.py) every champion that levels has at least three forms; counters are cumulative for the battle, so the second condition is a bigger number of the same counter or a new counter the levelled form keeps adding.
 
 ## Branching level-ups (level_paths)
 A champion card may have `level_paths` instead of `level_up`: a list of paths, each `{id, name?, text?, counter, at_least, into, requires_power?, conditions?}`.

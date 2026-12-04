@@ -340,12 +340,17 @@
           ]
         }
       ],
-      "text": "When you play a card, add 1 to 3 Fortune at random. Round End: at 17 to 20 Fortune, flip a coin; on heads it becomes 21. Jackpots grant your allies +3|+3 instead of +1|+1. With 4 Jackpots, you win at Round End.",
+      "text": "When you play a card, add 1 to 3 Fortune at random. Round End: at 17 to 20 Fortune, flip a coin; on heads it becomes 21. Jackpots grant your allies +3|+3 instead of +1|+1. With 4 Jackpots, you win at Round End. Level up: 2 Jackpots.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "skull",
         "hue": 40
+      },
+      "level_up": {
+        "counter": "jackpots",
+        "at_least": 2,
+        "into": "expansion1:wynn_3"
       }
     },
     {
@@ -434,22 +439,45 @@
           ],
           "conditions": [
             {
-              "type": "champion_on_board",
-              "card": "expansion1:corwen_2"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_3"
+                }
+              ]
             },
             {
-              "type": "champion_on_board",
-              "card": "expansion1:ilka_2"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_3"
+                }
+              ]
             }
           ]
         }
       ],
-      "text": "When an ally strikes the enemy Nexus, add 1 Hunt and deal 1 more to it. When I strike the enemy Nexus, grant your champions +1|+1. Round Start: if both twins are levelled, they get +2|+2 this round.",
+      "text": "When an ally strikes the enemy Nexus, add 1 Hunt and deal 1 more to it. When I strike the enemy Nexus, grant your champions +1|+1. Round Start: if both twins are levelled, they get +2|+2 this round. Level up: 9 Guard.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "claw",
         "hue": 215
+      },
+      "level_up": {
+        "counter": "guard",
+        "at_least": 9,
+        "into": "expansion1:ilka_3"
       }
     },
     {
@@ -505,6 +533,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_3"
                 }
               ]
             },
@@ -518,6 +550,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "expansion1:corwen_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_3"
                 }
               ]
             }
@@ -555,6 +591,10 @@
                   {
                     "type": "champion_on_board",
                     "card": "expansion1:ilka_2"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "expansion1:ilka_3"
                   }
                 ]
               }
@@ -576,6 +616,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_3"
                 }
               ]
             }
@@ -722,6 +766,10 @@
                 {
                   "type": "event_card_is",
                   "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:ilka_3"
                 }
               ]
             }
@@ -740,22 +788,45 @@
           ],
           "conditions": [
             {
-              "type": "champion_on_board",
-              "card": "expansion1:corwen_2"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_3"
+                }
+              ]
             },
             {
-              "type": "champion_on_board",
-              "card": "expansion1:ilka_2"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_3"
+                }
+              ]
             }
           ]
         }
       ],
-      "text": "When an ally blocks, grant it +1|+2 this round and add 1 Guard. When Ilka is summoned, give her Barrier this round. Round Start: if both twins are levelled, they get +2|+2 this round.",
+      "text": "When an ally blocks, grant it +1|+2 this round and add 1 Guard. When Ilka is summoned, give her Barrier this round. Round Start: if both twins are levelled, they get +2|+2 this round. Level up: 9 Hunt.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "banner",
         "hue": 210
+      },
+      "level_up": {
+        "counter": "hunt",
+        "at_least": 9,
+        "into": "expansion1:corwen_3"
       }
     },
     {
@@ -1219,12 +1290,17 @@
           ]
         }
       ],
-      "text": "Round Start: If 12 or more marks are set, grant me Barrier this round. Round End: If all 14 marks are set, you win.",
+      "text": "Round Start: If 12 or more marks are set, grant me Barrier this round. Round End: If all 14 marks are set, you win. Level up: 12 marks.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "spiral",
         "hue": 210
+      },
+      "level_up": {
+        "counter": "marks",
+        "at_least": 12,
+        "into": "expansion1:orrin_3"
       }
     }
   ]

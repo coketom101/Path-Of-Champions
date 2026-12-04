@@ -1,0 +1,2242 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:veyra_3",
+      "name": "Veyra, Crimson Sovereign",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "lifesteal",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "text": "Round Start: Deal 1 to all allies. When an ally survives damage, grant it +1|+1 (three times each round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "flame",
+        "hue": 0
+      }
+    },
+    {
+      "id": "base:orla_3",
+      "name": "Orla, Mother of Blades",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Grant your equipped allies +2|+1. When you equip an ally, grant it Quick Attack; the first time each round, also draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:kael_3",
+      "name": "Kael, the Undefeated",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "challenger",
+        "fury",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When I kill a unit, heal me fully. The first time each round, also draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 350
+      }
+    },
+    {
+      "id": "base:kael_warlord_3",
+      "name": "Kael, Arena Sovereign",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "challenger",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant other allies +1|+1 this round. When an ally kills a unit, grant it +1|+0 and me +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:ysolde_3",
+      "name": "Ysolde, the Long Winter",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "frostbitten_enemies",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:frost_obelisk"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Frostbite the strongest enemy and advance your landmarks 1. When an allied countdown ends, deal 2 to each Frostbitten enemy; once each round, also create a Frost Obelisk in hand.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 205
+      }
+    },
+    {
+      "id": "base:tamsin_3",
+      "name": "Tamsin, the Thirteenth Hour",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ticking_shard"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "text": "Round Start: Gain 1 spell mana. When you cast a spell, deal 2 to the enemy Nexus. Twice each round, also create a Ticking Shard in hand.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 175
+      }
+    },
+    {
+      "id": "base:corvin_3",
+      "name": "Corvin, King Beneath the Fen",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When an ally dies, grant me +1|+0; twice each round, also heal your Nexus 1. Round End: Revive your 2 most recently dead allies.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 130
+      }
+    },
+    {
+      "id": "base:corvin_ferryman_3",
+      "name": "Corvin, Toll of the Last River",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:bone_wisp"
+            },
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp and drain 1 from the enemy Nexus. Three times per round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 175
+      }
+    },
+    {
+      "id": "base:nerra_3",
+      "name": "Nerra, Queen of the Open Sea",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "elusive",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally strikes the enemy Nexus, deal 1 more to it. When I strike the enemy Nexus, Rally and grant your other allies Elusive this round. Once per round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:varek_3",
+      "name": "Varek, Pride Unbroken",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "challenger",
+        "quick_attack",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When I attack, grant me +1|+0 and add 1 Pride. When I kill a unit, deal 3 to the enemy Nexus and add 2 Pride; the first time each round, also Rally.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:gorm_3",
+      "name": "Gorm, Maw of the Marsh",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 10,
+      "keywords": [
+        "regeneration",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 3 Morsels. When I kill a unit, heal your Nexus 3.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:sorvane_3",
+      "name": "Sorvane, the Endless Legion",
+      "type": "unit",
+      "cost": 5,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "fearsome",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 3 Legion Soldiers. When an allied Soldier dies, grant your champions +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "base:hessa_3",
+      "name": "Hessa, Flame That Never Cools",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "tough",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "all_equipped_allies",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": 2
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Forge your equipped allies 2. When you equip an ally, Forge it 2 and grant it Overwhelm.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:mirela_3",
+      "name": "Mirela, the Ninth Sky",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            },
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 4
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Foresee 2, then Conjure a spell that costs 4 or less; it costs 2 less. When you Foresee, draw 1 (once per round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "base:lio_3",
+      "name": "Lio, the Endless Chorus",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_spell"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Cast a copy of it (twice per round) and grant me +2|+2 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 160
+      }
+    },
+    {
+      "id": "base:tova_3",
+      "name": "Tova, Marshal of the Reed Line",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "support",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_support",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "command",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Support: Grant it +3|+1 and Overwhelm this round. When I attack, grant other allies +1|+1 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 140
+      }
+    },
+    {
+      "id": "base:skarn_3",
+      "name": "Skarn, Lord of the Heap",
+      "type": "unit",
+      "cost": 2,
+      "power": 7,
+      "health": 6,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus. Twice each round, also draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 75
+      }
+    },
+    {
+      "id": "base:oren_3",
+      "name": "Oren, Every Face",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "quick_attack",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 3,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Wears every great mask at once. When I attack, deal 2 to all enemies. When I strike the enemy Nexus, draw 1 and heal your Nexus 3. When I block, grant me +3|+0 this round. Round Start: Grant my other allies +1|+1 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:brisa_3",
+      "name": "Brisa, Shield of the Village",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "tough",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 3
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell on an ally, grant it +2|+2 and Barrier this round and heal your Nexus 1. Round Start: Heal all allies 3 and grant them +0|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:idris_3",
+      "name": "Idris, the Final Chapter",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_draws",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the last page"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: The enemy discards the top 2 cards of their deck. When they draw a card, deal 1 to their Nexus. Round End: If their deck is empty, you win.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 255
+      }
+    },
+    {
+      "id": "base:sefa_3",
+      "name": "Sefa, Vault of Lanterns",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "rekindled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest other ally Deathless. Round End: Revive your 2 most recently dead allies. When an ally is summoned, grant it +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:hollis_3",
+      "name": "Hollis, Builder of Roads",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "cornerstones",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "mul": [
+                  2,
+                  {
+                    "count": "landmarks"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play a landmark, grant all allies +1|+1 and draw 1. Round End: Deal 2 to the enemy Nexus for each landmark you have.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:vesna_3",
+      "name": "Vesna, the Burning Library",
+      "type": "unit",
+      "cost": 2,
+      "power": 7,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you discard a card, deal 2 to the weakest enemy and 1 to the enemy Nexus. Round Start: Discard your cheapest card, then draw 2.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "base:caius_3",
+      "name": "Caius, the Unending Light",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_to_hand",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "refractions",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "text": "When you cast a spell, create a copy of it in hand that costs 2 less. Three times per round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 195
+      }
+    },
+    {
+      "id": "base:tibbet_3",
+      "name": "Tibbet, Piper of the Moor",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling",
+              "count": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 3 Thistlings. When I attack, grant all other allies +2|+1 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 108
+      }
+    },
+    {
+      "id": "base:rosalind_3",
+      "name": "Rosalind, the Whole Song",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_u",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_u"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "chord_s",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_s"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "chord_done",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_done"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_u",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_s",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_done",
+              "amount": 1
+            },
+            {
+              "op": "rally"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_u"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_s"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_done"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Sings both parts and no longer switches. When you play a unit, grant it +1|+1. When you cast a spell, deal 1 to all enemies (twice each round). Chord (a unit and a spell in one round): Rally and draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:hesper_3",
+      "name": "Hesper, Stormcrown",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 9,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "counter": "charge"
+              }
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "min": [
+                  6,
+                  {
+                    "div": [
+                      {
+                        "counter": "charge"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "charge"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "releases",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "charge"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Add 3 Charge. When you cast a spell, add 1 Charge; twice each round, also deal 1 to the strongest enemy. Round End: With 8 or more Charge, spend it all: deal that much to all enemies and half (up to 6) to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "base:garrow_3",
+      "name": "Garrow, the Last Watch",
+      "type": "unit",
+      "cost": 3,
+      "power": 9,
+      "health": 10,
+      "keywords": [
+        "tough",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 3,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If I'm your only ally, grant me +2|+2 and Barrier this round. When I attack while I'm your only ally, draw 1 and deal 2 to the enemy Nexus. When I block while I'm your only ally, grant me +3|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:ilse_3",
+      "name": "Ilse, Bell of the First Hour",
+      "type": "unit",
+      "cost": 2,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "dawns",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play your first card each round, grant all allies +1|+1 this round, draw 1 and reduce the cost of the costliest card in your hand by 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:kettu_3",
+      "name": "Old Kettu, the Walking Country",
+      "type": "unit",
+      "cost": 4,
+      "power": 10,
+      "health": 10,
+      "keywords": [
+        "titanic",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_units",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "quakes",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Reduce the cost of the units in your hand by 1. When you play a unit that costs 6 or more, grant it +2|+2 and Overwhelm.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 85
+      }
+    },
+    {
+      "id": "base:aldous_3",
+      "name": "Aldous, the Toll Collected",
+      "type": "unit",
+      "cost": 3,
+      "power": 8,
+      "health": 7,
+      "keywords": [
+        "gloom",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "gloom",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "gloom"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your allies Gloom and +1|+0 this round. When an ally with Gloom strikes the enemy Nexus, drain 2 from it.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:mordaunt_3",
+      "name": "Mordaunt, Shepherd of Nightmares",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 9,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "fearsome",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "fearsome"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Stun the strongest enemy and grant my other allies Fearsome this round. When an ally with Fearsome strikes the enemy Nexus, deal 1 more to it.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 275
+      }
+    },
+    {
+      "id": "base:corra_3",
+      "name": "Corra, the Ledger Closed",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 9,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "count": "hand"
+                  },
+                  8
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": {
+                "div": [
+                  {
+                    "count": "hand"
+                  },
+                  3
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hoard",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me +1|+0 this round for each card in your hand (up to +8) and your other allies +1|+0 for every 3. When I strike the enemy Nexus, draw 1. Round End: If you have 5 or more cards in hand, add 1 Hoard; otherwise draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:liesl_3",
+      "name": "Liesl, Loom of the World",
+      "type": "unit",
+      "cost": 2,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "augment"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 4
+            },
+            {
+              "op": "create",
+              "card": "base:loose_thread"
+            }
+          ]
+        }
+      ],
+      "text": "When you create a card, reduce its cost by 1 (three times each round). Round Start: Conjure a unit that costs 4 or less and create a Loose Thread in hand.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 305
+      }
+    },
+    {
+      "id": "base:maren_3",
+      "name": "Maren, Wellspring Unbound",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 3
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When you heal, deal 1 to the enemy Nexus (three times each round). Round End: Heal all allies 3 and your Nexus 2.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "wave",
+        "hue": 175
+      }
+    },
+    {
+      "id": "base:anselm_3",
+      "name": "Anselm, Master of the Flood",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:turning_tide"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another ally, grant it +2|+1. Round End: Create a Turning Tide in hand; it costs 0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:oswin_3",
+      "name": "Oswin, the Abyss Bell",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "deep"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": "<=",
+                  "right": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Toss 2 (not below 8 cards in your deck), then if your deck has 15 or fewer cards, draw 1. When I attack: Grant your other allies +2|+1 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 190
+      }
+    }
+  ]
+}

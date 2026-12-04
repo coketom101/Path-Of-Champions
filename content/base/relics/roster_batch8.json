@@ -78,6 +78,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:mordaunt_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:mordaunt_3"
                 }
               ]
             }

@@ -44,6 +44,20 @@ FORM_LOOKS = {
                           "shields of blue light around kneeling allies on a rainy stone wall, soft rain glowing",
 }
 
+# Final forms from the second level-ups (tools/level3_forms.py): a scene for the champion's usual look ("look"),
+# or a complete look of its own for path forms and pack champions ("form_look").
+FINAL_LOOKS = {}
+try:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from level3_forms import DESIGNS as _FINAL_DESIGNS
+    for _d in _FINAL_DESIGNS:
+        if _d.get("form_look"):
+            FORM_LOOKS[_d["id"]] = _d["form_look"]
+        elif _d.get("look"):
+            FINAL_LOOKS[_d["id"]] = _d["look"]
+except ImportError:
+    pass
+
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
     "base:call_out": "a soldier pointing his sword across a muddy field straight at an enemy knight, both glaring, everyone else stepping back",
@@ -562,10 +576,15 @@ def card_prompt(card, forms):
     t = card.get("type", "unit")
     if card["id"] in forms:
         champ, n = forms[card["id"]]
+        if card["id"] in FORM_LOOKS and champ not in CHAMPION_LOOKS:
+            return join("heroic character portrait of " + FORM_LOOKS[card["id"]], cues, motif, palette, STYLE), "champion"
         if champ in CHAMPION_LOOKS:
             base, up = CHAMPION_LOOKS[champ]
             lead = "heroic character portrait of " if not (n > 0 and champ in FACE_CLEAR) else "heroic character portrait, face clearly visible and well lit, of "
             subject = lead + base + ("" if n == 0 else ", ascended form: " + up + (", even mightier" if n > 1 else ""))
+            if card["id"] in FINAL_LOOKS:
+                # A final form: the same person, in the scene of their last level-up.
+                subject = lead + base + ", final form, one single scene (not a before and after): " + FINAL_LOOKS[card["id"]]
             if card["id"] in FORM_LOOKS:
                 # A branch form is its own complete look (one scene, no before/after of the base form).
                 subject = lead + FORM_LOOKS[card["id"]]
