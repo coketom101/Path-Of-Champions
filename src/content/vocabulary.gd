@@ -20,6 +20,7 @@ const TRIGGERS = {
 	"card_created": "When you create a card", "ally_forged": "When you Forge",
 	"foreseen": "When you Foresee", "landmark_destroyed": "When an allied landmark is destroyed",
 	"enemy_frostbitten": "When you Frostbite an enemy", "on_support": "When I Support an ally (that unit is the ally)",
+	"nexus_half": "When your Nexus first falls to half health (once per battle)",
 }
 
 const TARGETS = {

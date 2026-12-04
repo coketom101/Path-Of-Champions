@@ -38,11 +38,14 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 | power_weights | rarity -> weight for power offers |
 | healer_amount | default heal for healer nodes |
 | enemy_powers | optional powers given to every enemy (adventure mutator) |
+| unlock | (0.17) {adventures_won: n, completed: [adventure ids]}; locked until both are met (sandbox ignores it) |
+| region, nightmare, art | (0.17) display: region name, Nightmare tag (bool), art {motif, hue} |
+| mutators | (0.17) {enemy_powers, player_powers, enemy_nexus (added to every enemy), enemy_items [{card, item}]} |
 | nodes | list of nodes (below) |
 
 Node: id, type, name, x (column), y (row), next [node ids; empty = final node], description.
 Types: encounter, elite, boss (need `enemy`), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}).
-- enemy: deck or cards, nexus, powers, personality.
+- enemy: deck or cards, nexus, powers, personality, items [{card, item}]; 0.17: gems, spell_mana, hand [card ids], board [card ids].
 - reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card" or "power"), count, pool.
 - event option: label, cost {gold, nexus}, reward.
 The validator rejects unknown ids, broken links, unreachable nodes and routes that loop.

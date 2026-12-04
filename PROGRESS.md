@@ -126,3 +126,16 @@ Next (gap audit order): card items and the card item and reward editors, missing
 - AI: Support units attack just before an ally so their Support lands.
 - Tests: 117 GDScript tests (1471 checks), 21 Python tests.
 Next (gap audit order): adventures 2-5 and Nightmare, support champions and revive tokens, quests and challenges.
+
+## Version 0.17 (2026-12-04)
+- Five new adventures (tools/adventures_batch2.py builds them; the JSON is the source of truth after tuning):
+  - Frostmere Crossing (2 stars), Gearhaven Undercity (3, unlocks after 1 adventure win), The Rift Below (4, after 2 wins), Crown of Ash (5, after 3 wins).
+  - Two Nightmare adventures: Nightmare: The Ashen Road (needs The Ashen Road completed and 3 wins) and Nightmare: Crown of Ash (needs Crown of Ash completed). Enemies get extra Nexus, powers and card items.
+- Boss phases: new `nexus_half` trigger fires once per battle when a Nexus first drops to half or less. Five bosses use it (Rime Matron, Brass Foreman, Hollow King, Ash Tyrant, Gatekeeper).
+- Adventure settings: `unlock` (adventures won, adventures completed), `region`, `nightmare`, `art` (emblem and hue), `mutators` (enemy powers, player powers, enemy Nexus, enemy card items).
+- Encounters can set the enemy's starting mana gems, spell mana, hand and board.
+- Adventures screen rebuilt: art, stars, region, NIGHTMARE tag, lock reason; a champion picker screen follows.
+- Fix: enemy card items set on an encounter now reach the battle.
+- Validators (game and Python) check unlocks, mutators and enemy starting setup.
+- Tests: 122 GDScript tests (1513 checks), 21 Python tests.
+Next (gap audit order): support champions, revive tokens, rerolls, saved relic builds; then quests and challenges.

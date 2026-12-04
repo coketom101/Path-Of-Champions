@@ -3329,9 +3329,9 @@
       "id": "base:oathstone_golem",
       "name": "Oathstone Golem",
       "type": "unit",
-      "cost": 4,
+      "cost": 5,
       "power": 1,
-      "health": 6,
+      "health": 5,
       "keywords": [
         "formidable"
       ],
@@ -3487,7 +3487,7 @@
       "id": "base:hearth_smith",
       "name": "Hearth Smith",
       "type": "unit",
-      "cost": 3,
+      "cost": 4,
       "power": 2,
       "health": 3,
       "keywords": [],
@@ -3537,7 +3537,7 @@
       "type": "unit",
       "cost": 2,
       "power": 1,
-      "health": 4,
+      "health": 3,
       "keywords": [],
       "abilities": [
         {
@@ -3662,8 +3662,8 @@
       "name": "Apprentice Smith",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 2,
+      "power": 1,
+      "health": 1,
       "keywords": [],
       "abilities": [
         {
@@ -3683,7 +3683,7 @@
       "id": "base:quench",
       "name": "Quench",
       "type": "spell",
-      "cost": 1,
+      "cost": 2,
       "speed": "burst",
       "text": "Forge an ally 2.",
       "effects": [
@@ -3701,7 +3701,7 @@
       "type": "equipment",
       "cost": 2,
       "power": 1,
-      "health": 1,
+      "health": 0,
       "keywords": [],
       "text": "When equipped: Forge the wearer 1.",
       "abilities": [
@@ -4093,7 +4093,7 @@
       "type": "unit",
       "cost": 3,
       "power": 2,
-      "health": 5,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {

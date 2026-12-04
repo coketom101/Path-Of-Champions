@@ -16,6 +16,79 @@
             "fragments": 5,
             "gemstones": 5
           }
+        },
+        "base:adv_frostmere": {
+          "win": {
+            "fragments": 20,
+            "gemstones": 30,
+            "stardust": 50
+          },
+          "loss": {
+            "fragments": 2,
+            "gemstones": 6
+          }
+        },
+        "base:adv_undercity": {
+          "win": {
+            "fragments": 25,
+            "gemstones": 45,
+            "stardust": 75,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 3,
+            "gemstones": 9
+          }
+        },
+        "base:adv_rift_below": {
+          "win": {
+            "fragments": 30,
+            "gemstones": 60,
+            "stardust": 100,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 4,
+            "gemstones": 12
+          }
+        },
+        "base:adv_crown_of_ash": {
+          "win": {
+            "fragments": 35,
+            "gemstones": 75,
+            "stardust": 125,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 5,
+            "gemstones": 15
+          }
+        },
+        "base:adv_nightmare_ashen_road": {
+          "win": {
+            "fragments": 50,
+            "gemstones": 120,
+            "stardust": 200,
+            "star_crystals": 2,
+            "nova_crystals": 1
+          },
+          "loss": {
+            "fragments": 8,
+            "gemstones": 24
+          }
+        },
+        "base:adv_nightmare_crown": {
+          "win": {
+            "fragments": 60,
+            "gemstones": 150,
+            "stardust": 250,
+            "star_crystals": 2,
+            "nova_crystals": 1
+          },
+          "loss": {
+            "fragments": 10,
+            "gemstones": 30
+          }
         }
       },
       "default_rewards": {
@@ -60,6 +133,79 @@
           "loss": {
             "fragments": 5,
             "gemstones": 5
+          }
+        },
+        "base:adv_frostmere": {
+          "win": {
+            "fragments": 20,
+            "gemstones": 30,
+            "stardust": 50
+          },
+          "loss": {
+            "fragments": 2,
+            "gemstones": 6
+          }
+        },
+        "base:adv_undercity": {
+          "win": {
+            "fragments": 25,
+            "gemstones": 45,
+            "stardust": 75,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 3,
+            "gemstones": 9
+          }
+        },
+        "base:adv_rift_below": {
+          "win": {
+            "fragments": 30,
+            "gemstones": 60,
+            "stardust": 100,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 4,
+            "gemstones": 12
+          }
+        },
+        "base:adv_crown_of_ash": {
+          "win": {
+            "fragments": 35,
+            "gemstones": 75,
+            "stardust": 125,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 5,
+            "gemstones": 15
+          }
+        },
+        "base:adv_nightmare_ashen_road": {
+          "win": {
+            "fragments": 50,
+            "gemstones": 120,
+            "stardust": 200,
+            "star_crystals": 2,
+            "nova_crystals": 1
+          },
+          "loss": {
+            "fragments": 8,
+            "gemstones": 24
+          }
+        },
+        "base:adv_nightmare_crown": {
+          "win": {
+            "fragments": 60,
+            "gemstones": 150,
+            "stardust": 250,
+            "star_crystals": 2,
+            "nova_crystals": 1
+          },
+          "loss": {
+            "fragments": 10,
+            "gemstones": 30
           }
         }
       },

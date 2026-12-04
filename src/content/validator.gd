@@ -424,6 +424,26 @@ func _loops(id, nodes, key, state):
 func _adventure(a, extra):
 	if not _int_range(a.get("difficulty", 1), 0, 10):
 		_err("difficulty must be 0 to 10")
+	var req = a.get("unlock", {})
+	if typeof(req) != TYPE_DICTIONARY:
+		_err("unlock must be an object")
+	else:
+		if req.has("adventures_won") and not _int_range(req["adventures_won"], 0, 99):
+			_err("unlock adventures_won must be 0 to 99")
+		for other in _ids_list(req.get("completed", []), "unlock completed"):
+			if not _has(null, other, extra, "adventures") and other != a.get("id", ""):
+				_err("unlock needs unknown adventure " + str(other))
+	var mut = a.get("mutators", {})
+	if typeof(mut) != TYPE_DICTIONARY:
+		_err("mutators must be an object")
+	else:
+		for key in ["enemy_powers", "player_powers"]:
+			for pw in _ids_list(mut.get(key, []), "mutators " + key):
+				if not _is_power(pw, extra):
+					_err("mutators: unknown power " + str(pw))
+		if mut.has("enemy_nexus") and not _int_range(mut["enemy_nexus"], -50, 100):
+			_err("mutators enemy_nexus must be -50 to 100")
+		_card_items(mut.get("enemy_items", []), "mutators", extra)
 	var champs = a.get("champions", [])
 	if typeof(champs) != TYPE_ARRAY or champs.is_empty():
 		_err("needs at least one champion")
@@ -488,6 +508,16 @@ func _adventure(a, extra):
 			if not Vocab.PERSONALITIES.has(foe.get("personality", "midrange")):
 				_err(w + ": unknown AI personality")
 			_card_items(foe.get("items", []), w, extra)
+			if foe.has("gems") and not _int_range(foe["gems"], 1, 10):
+				_err(w + ": enemy gems must be 1 to 10")
+			if foe.has("spell_mana") and not _int_range(foe["spell_mana"], 0, 3):
+				_err(w + ": enemy spell mana must be 0 to 3")
+			for key in ["hand", "board"]:
+				var ids = _ids_list(foe.get(key, []), w + " " + key)
+				if ids.size() > (10 if key == "hand" else 6):
+					_err("%s: enemy %s is too big" % [w, key])
+				for cid in ids:
+					_card_ref(cid, extra)
 		if n.has("reward"):
 			_reward(n["reward"], w, extra, pools)
 		if t == "healer" and not _int_range(n.get("heal", 0), 0, 200):

@@ -1008,6 +1008,12 @@ func damage_nexus(p, amount):
 	players[p]["nexus"] -= dealt
 	if dealt > 0:
 		_log("P%d: Nexus took %d damage" % [p, dealt])
+		# Boss phases: fires once per battle, the first time the Nexus is at half health or less.
+		var pl = players[p]
+		if not pl.get("half_fired", false) and pl["nexus"] > 0 and pl["nexus"] * 2 <= pl["max_nexus"]:
+			pl["half_fired"] = true
+			_log("P%d: Nexus at half health" % p)
+			_broadcast(p, "nexus_half", {})
 	return dealt
 
 func heal_nexus(p, amount):

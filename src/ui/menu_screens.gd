@@ -30,7 +30,7 @@ func _panel(parent, min_size = Vector2.ZERO):
 	p.add_child(v)
 	return v
 
-func _header(title, back = true):
+func _header(title, back = true, back_to = null):
 	ui._clear_screen()
 	ui.set_mood("screen")
 	var page = VBoxContainer.new()
@@ -40,7 +40,7 @@ func _header(title, back = true):
 	top.add_theme_constant_override("separation", 22)
 	page.add_child(top)
 	if back:
-		var b = ui._add_button(top, "Back", ui.show_menu)
+		var b = ui._add_button(top, "Back", ui.show_menu if back_to == null else back_to)
 		UITheme.back(b)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var t = ui._add_label(top, title.to_upper(), 30, UITheme.GOLD)
@@ -204,6 +204,7 @@ func _relic_count():
 	return n
 
 # ---------- adventure selection ----------
+# The list shows every adventure with its difficulty, region and lock; picking one opens the champion choice.
 func show_adventures():
 	ui.screen = "adventures"
 	var page = _header("Choose an adventure")
@@ -213,51 +214,95 @@ func show_adventures():
 	page.add_child(scroll)
 	var list = VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 14)
+	list.add_theme_constant_override("separation", 12)
 	scroll.add_child(list)
-	var ids = db().adventures.keys()
-	ids.sort()
-	for id in ids:
+	for id in adventure_order():
 		var adv = db().adventures[id]
+		var why = prog().why_adventure_locked(id)
+		var diff = int(adv.get("difficulty", 1))
 		var panel = PanelContainer.new()
 		list.add_child(panel)
 		var row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 20)
 		panel.add_child(row)
 		var art = ui.CardWidget.new()
-		art.custom_minimum_size = Vector2(300, 220)
-		art.setup({"art_only": true, "id": id, "kind": "landmark" if int(adv.get("difficulty", 1)) >= 3 else "unit"})
+		art.custom_minimum_size = Vector2(220, 150)
+		var art_info = {"art_only": true, "id": id, "kind": "landmark" if adv.get("nightmare", false) else ("spell" if diff >= 3 else "unit")}
+		if typeof(adv.get("art")) == TYPE_DICTIONARY:
+			art_info["art"] = adv["art"]
+		art.setup(art_info)
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.dim = why != ""
 		row.add_child(art)
 		var col = VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_theme_constant_override("separation", 6)
+		col.add_theme_constant_override("separation", 5)
 		row.add_child(col)
-		UITheme.heading(ui._add_label(col, adv["name"].to_upper(), 26), 26, UITheme.GOLD, 4, 700)
+		var title = ui._add_label(col, adv["name"].to_upper(), 24)
+		UITheme.heading(title, 24, Color(0.9, 0.45, 0.5) if adv.get("nightmare", false) else UITheme.GOLD, 4, 700)
 		var meta = HBoxContainer.new()
 		meta.add_theme_constant_override("separation", 14)
 		col.add_child(meta)
-		meta.add_child(StarRow.make(int(adv.get("difficulty", 1)), max(3, int(adv.get("difficulty", 1)))))
+		meta.add_child(StarRow.make(diff, max(3, diff)))
+		var tags = []
+		if adv.has("region"):
+			tags.append(adv["region"])
+		if adv.get("nightmare", false):
+			tags.append("NIGHTMARE")
 		var done = int(ui.profile["adventures"]["completed"].get(id, 0))
-		ui._add_label(meta, "Completed %d time(s)" % done if done > 0 else "Not completed yet", 13, UITheme.DIM)
+		tags.append("Completed %d time(s)" % done if done > 0 else "Not completed yet")
+		ui._add_label(meta, "  -  ".join(PackedStringArray(tags)), 13, UITheme.DIM)
 		ui._add_label(col, adv.get("description", ""), 14)
-		UITheme.caption(ui._add_label(col, "CHOOSE YOUR CHAMPION", 13))
-		var champs = HBoxContainer.new()
-		champs.add_theme_constant_override("separation", 14)
-		col.add_child(champs)
-		for champ in adv["champions"]:
-			var why = prog().why_locked(champ)
-			var c = db().champions[champ]
-			var holder = VBoxContainer.new()
-			holder.add_theme_constant_override("separation", 2)
-			champs.add_child(holder)
-			var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(96, 132), true,
-				ui.start_adventure.bind(id, champ), "")
-			w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
-			w.dim = why != ""
-			var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
-			UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
-			lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var foot = HBoxContainer.new()
+		foot.add_theme_constant_override("separation", 14)
+		col.add_child(foot)
+		if why == "":
+			var go = ui._add_button(foot, "Choose champion", show_adventure_champions.bind(id))
+			UITheme.primary(go)
+			ui._add_label(foot, "%d champions can go" % adv["champions"].size(), 12, UITheme.DIM)
+		else:
+			UITheme.heading(ui._add_label(foot, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
+	ui.render_count += 1
+
+# Easiest first; Nightmare versions after the normal ones.
+func adventure_order():
+	var ids = db().adventures.keys()
+	ids.sort_custom(func(a, b):
+		var x = db().adventures[a]
+		var y = db().adventures[b]
+		var kx = [1 if x.get("nightmare", false) else 0, int(x.get("difficulty", 1)), a]
+		var ky = [1 if y.get("nightmare", false) else 0, int(y.get("difficulty", 1)), b]
+		return kx < ky)
+	return ids
+
+func show_adventure_champions(adv_id):
+	ui.screen = "adventure_champions"
+	var adv = db().adventures[adv_id]
+	ui.message = ""
+	var page = _header(adv["name"], true, show_adventures)
+	UITheme.caption(ui._add_label(page, "CHOOSE YOUR CHAMPION", 13))
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	var flow = HFlowContainer.new()
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 16)
+	flow.add_theme_constant_override("v_separation", 12)
+	scroll.add_child(flow)
+	for champ in adv["champions"]:
+		var why = prog().why_locked(champ)
+		var c = db().champions[champ]
+		var holder = VBoxContainer.new()
+		holder.add_theme_constant_override("separation", 2)
+		flow.add_child(holder)
+		var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false,
+			ui.start_adventure.bind(adv_id, champ), "")
+		w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
+		w.dim = why != ""
+		var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
+		UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
+		lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ui.render_count += 1
 
 # A row of drawn stars (difficulty, champion stars).

@@ -158,20 +158,30 @@ func _finish_node():
 func encounter_config():
 	var n = current_node()
 	var foe = n["enemy"]
-	var mutators = adventure().get("enemy_powers", [])
+	var adv = adventure()
+	# Adventure mutators (Nightmare and others): extra enemy powers, Nexus and card items; player curses.
+	var mut = adv.get("mutators", {})
 	var enemy_powers = foe.get("powers", []).duplicate()
-	for pw in mutators:
+	for pw in adv.get("enemy_powers", []) + mut.get("enemy_powers", []):
 		if not enemy_powers.has(pw):
 			enemy_powers.append(pw)
-	var enemy = {"nexus": int(foe.get("nexus", 20)), "powers": enemy_powers,
-		"personality": foe.get("personality", "midrange")}
+	var enemy = {"nexus": int(foe.get("nexus", 20)) + int(mut.get("enemy_nexus", 0)), "powers": enemy_powers,
+		"personality": foe.get("personality", "midrange"), "items": foe.get("items", []) + mut.get("enemy_items", [])}
 	if foe.has("cards"):
 		enemy["cards"] = foe["cards"].duplicate()
 	else:
 		enemy["deck"] = foe["deck"]
+	# Encounter starting state: mana gems, spell mana, a fixed hand and a starting board.
+	for key in ["gems", "spell_mana", "hand", "board"]:
+		if foe.has(key):
+			enemy[key] = foe[key].duplicate() if typeof(foe[key]) == TYPE_ARRAY else foe[key]
+	var player_powers = state["powers"] + state.get("relics", [])
+	for pw in mut.get("player_powers", []):
+		if not player_powers.has(pw):
+			player_powers.append(pw)
 	return {"name": n.get("name", "Battle"), "description": n.get("description", ""),
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
-			"max_nexus": state["max_nexus"], "powers": state["powers"] + state.get("relics", []),
+			"max_nexus": state["max_nexus"], "powers": player_powers,
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 

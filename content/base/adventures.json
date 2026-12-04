@@ -369,6 +369,3199 @@
       "xp": {
         "per_win": 40,
         "completion": 300
+      },
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:adv_frostmere",
+      "name": "Frostmere Crossing",
+      "difficulty": 2,
+      "region": "Frostmere",
+      "description": "Cross the frozen lake to the Rime Matron's hall. Eight stops, two elites and a boss who calls the cold.",
+      "champions": [
+        "base:champ_veyra",
+        "base:champ_orla",
+        "base:champ_kael",
+        "base:champ_ysolde",
+        "base:champ_tamsin",
+        "base:champ_corvin",
+        "base:champ_nerra",
+        "base:champ_kaito",
+        "base:champ_varek",
+        "base:champ_gorm",
+        "base:champ_sorvane",
+        "base:champ_specimen_v",
+        "base:champ_grask",
+        "base:champ_velzhar",
+        "base:champ_hessa",
+        "base:champ_mirela",
+        "base:champ_lio",
+        "base:champ_rhoswen",
+        "base:champ_tova",
+        "base:champ_skarn"
+      ],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "nodes": [
+          "a1"
+        ]
+      },
+      "healer_amount": 8,
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 30,
+        "power_rare": 45,
+        "power_epic": 60,
+        "removal": 25
+      },
+      "power_weights": {
+        "common": 5,
+        "rare": 3,
+        "epic": 2
+      },
+      "pools": {
+        "cards": [
+          "base:shieldbearer",
+          "base:duelist",
+          "base:skirmisher",
+          "base:moth",
+          "base:ranger",
+          "base:horror",
+          "base:leech",
+          "base:brute",
+          "base:troll",
+          "base:mourner",
+          "base:scribe",
+          "base:colossus",
+          "base:spark",
+          "base:bolt",
+          "base:ward",
+          "base:chill",
+          "base:siphon",
+          "base:warcry",
+          "base:study",
+          "base:iron_edge",
+          "base:oath_plate",
+          "base:fang",
+          "base:charm",
+          "base:satchel",
+          "base:smith",
+          "base:shrine",
+          "base:war_drum",
+          "base:glacier_cairn",
+          "base:memory_thief",
+          "base:blood_tithe",
+          "base:sanguine_rite",
+          "base:shardwright",
+          "base:riposte",
+          "base:forgemaster",
+          "base:hush",
+          "base:homeward",
+          "base:grave_call",
+          "base:abyss_lurker",
+          "base:temple_guard",
+          "base:ram_charger",
+          "base:star_novice",
+          "base:rime_lance",
+          "base:snowbound_seer",
+          "base:gear_sprite",
+          "base:static_burst",
+          "base:lantern_keeper",
+          "base:bone_wisp",
+          "base:reef_runner",
+          "base:broadside",
+          "base:sky_monk",
+          "base:palm_strike",
+          "base:ash_guard",
+          "base:prideful_strike",
+          "base:marsh_imp",
+          "base:dominion_recruiter",
+          "base:legion_muster",
+          "base:lab_drone",
+          "base:gene_splice",
+          "base:steppe_hound",
+          "base:scarred_veteran",
+          "base:rift_fragment",
+          "base:rift_touch",
+          "base:oathstone_golem",
+          "base:reedback_colossus",
+          "base:tavern_brawler",
+          "base:undying_squire",
+          "base:lantern_ghost",
+          "base:mourning_knight",
+          "base:tinker_apprentice",
+          "base:tidepool_mimic",
+          "base:reed_stalker",
+          "base:banner_squire",
+          "base:hearth_smith",
+          "base:ash_scrounger",
+          "base:watchful_sentry",
+          "base:echo_scribe",
+          "base:seers_glance",
+          "base:wild_conjuring",
+          "base:haggle",
+          "base:letters_home",
+          "base:clear_the_clutter",
+          "base:apprentice_smith",
+          "base:quench",
+          "base:hearthsteel_hammer",
+          "base:omen_reader",
+          "base:glimpse",
+          "base:star_chart",
+          "base:twin_bolt",
+          "base:chant_of_echoes",
+          "base:echo_novice",
+          "base:greyhollow_sentinel",
+          "base:night_watch",
+          "base:last_watch_bell",
+          "base:drill_sergeant",
+          "base:forward_march",
+          "base:junk_rat",
+          "base:rummage",
+          "base:rubble_golem"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_tempered_steel",
+          "base:power_red_harvest",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner",
+          "base:power_mana_well"
+        ],
+        "relics": [
+          "base:relic_whetstone",
+          "base:relic_ember_coal",
+          "base:relic_sturdy_boots",
+          "base:relic_old_tome",
+          "base:relic_war_horn",
+          "base:relic_anvil_heart",
+          "base:relic_hourglass",
+          "base:relic_star_shard"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Lost Patrol",
+          "x": 0,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "enemy": {
+            "nexus": 7,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:mourner",
+              "base:mourner",
+              "base:mourner",
+              "base:moth",
+              "base:moth",
+              "base:moth",
+              "base:horror",
+              "base:horror",
+              "base:horror",
+              "base:leech",
+              "base:leech",
+              "base:leech",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:siphon",
+              "base:siphon",
+              "base:siphon",
+              "base:chill",
+              "base:chill",
+              "base:chill",
+              "base:spark",
+              "base:spark",
+              "base:spark",
+              "base:scribe",
+              "base:scribe",
+              "base:scribe"
+            ]
+          },
+          "reward": {
+            "gold": 10,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "b1",
+          "type": "card",
+          "name": "Fisher's Cache",
+          "x": 1,
+          "y": 0,
+          "next": [
+            "c1"
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "event",
+          "name": "Frozen Shrine",
+          "x": 1,
+          "y": 2,
+          "next": [
+            "c1",
+            "c2"
+          ],
+          "event": {
+            "text": "A cracked shrine hums with old power.",
+            "options": [
+              {
+                "label": "Bleed on the altar (lose 3 Nexus health, choose a power)",
+                "cost": {
+                  "nexus": 3
+                },
+                "reward": {
+                  "choose": "power"
+                }
+              },
+              {
+                "label": "Leave an offering (pay 20 gold, heal 6)",
+                "cost": {
+                  "gold": 20
+                },
+                "reward": {
+                  "heal": 6
+                }
+              },
+              {
+                "label": "Search the ruins (gain 15 gold)",
+                "reward": {
+                  "gold": 15
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "type": "encounter",
+          "name": "Saltspire Raiders",
+          "x": 2,
+          "y": 0,
+          "next": [
+            "d1"
+          ],
+          "enemy": {
+            "nexus": 7,
+            "powers": [],
+            "personality": "aggressive",
+            "cards": [
+              "base:reef_runner",
+              "base:reef_runner",
+              "base:reef_runner",
+              "base:powder_imp",
+              "base:powder_imp",
+              "base:powder_imp",
+              "base:broadside",
+              "base:broadside",
+              "base:riptide",
+              "base:riptide",
+              "base:riptide",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:ranger",
+              "base:ranger",
+              "base:bolt",
+              "base:bolt",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:troll",
+              "base:troll"
+            ]
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "c2",
+          "type": "elite",
+          "name": "Steppe Warband",
+          "x": 2,
+          "y": 2,
+          "next": [
+            "d1"
+          ],
+          "enemy": {
+            "nexus": 8,
+            "powers": [
+              "base:power_thick_hide"
+            ],
+            "personality": "aggressive",
+            "cards": [
+              "base:steppe_hound",
+              "base:steppe_hound",
+              "base:steppe_hound",
+              "base:scarred_veteran",
+              "base:scarred_veteran",
+              "base:scarred_veteran",
+              "base:war_howl",
+              "base:war_howl",
+              "base:war_howl",
+              "base:trial_pit",
+              "base:trial_pit",
+              "base:troll",
+              "base:troll",
+              "base:brute",
+              "base:brute",
+              "base:sanguine_rite",
+              "base:sanguine_rite",
+              "base:blood_tithe",
+              "base:blood_tithe",
+              "base:recruit",
+              "base:recruit",
+              "base:skirmisher",
+              "base:skirmisher"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          }
+        },
+        {
+          "id": "d1",
+          "type": "shop",
+          "name": "Ice Market",
+          "x": 3,
+          "y": 1,
+          "next": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "shop": {
+            "cards": 3,
+            "powers": 1
+          }
+        },
+        {
+          "id": "e1",
+          "type": "healer",
+          "name": "Hot Spring",
+          "x": 4,
+          "y": 0,
+          "next": [
+            "f1",
+            "f2"
+          ],
+          "heal": 8
+        },
+        {
+          "id": "e2",
+          "type": "encounter",
+          "name": "Grave Tenders",
+          "x": 4,
+          "y": 1,
+          "next": [
+            "f1",
+            "f2"
+          ],
+          "enemy": {
+            "nexus": 7,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:bone_wisp",
+              "base:bone_wisp",
+              "base:bone_wisp",
+              "base:lantern_keeper",
+              "base:lantern_keeper",
+              "base:soul_harvest",
+              "base:soul_harvest",
+              "base:fen_revenant",
+              "base:fen_revenant",
+              "base:mourner",
+              "base:mourner",
+              "base:mourner",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:grave_call",
+              "base:grave_call",
+              "base:troll",
+              "base:troll",
+              "base:spark",
+              "base:spark",
+              "base:horror",
+              "base:horror"
+            ]
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "item"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "relic",
+          "name": "Sunken Reliquary",
+          "x": 4,
+          "y": 2,
+          "next": [
+            "f2"
+          ]
+        },
+        {
+          "id": "f1",
+          "type": "elite",
+          "name": "The Last Watch",
+          "x": 5,
+          "y": 0,
+          "next": [
+            "g1"
+          ],
+          "enemy": {
+            "nexus": 8,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:watchful_sentry",
+              "base:watchful_sentry",
+              "base:watchful_sentry",
+              "base:undying_squire",
+              "base:undying_squire",
+              "base:undying_squire",
+              "base:mourning_knight",
+              "base:mourning_knight",
+              "base:night_watch",
+              "base:night_watch",
+              "base:night_watch",
+              "base:last_watch_bell",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:ward",
+              "base:ward",
+              "base:ward"
+            ]
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "relic"
+          },
+          "description": "Elite: the old wall guard will not fall easily."
+        },
+        {
+          "id": "f2",
+          "type": "encounter",
+          "name": "Frozen Monks",
+          "x": 5,
+          "y": 2,
+          "next": [
+            "g1"
+          ],
+          "enemy": {
+            "nexus": 7,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:sky_monk",
+              "base:sky_monk",
+              "base:sky_monk",
+              "base:mountain_herb",
+              "base:mountain_herb",
+              "base:mountain_herb",
+              "base:palm_strike",
+              "base:palm_strike",
+              "base:palm_strike",
+              "base:summit_dojo",
+              "base:summit_dojo",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:scribe",
+              "base:scribe",
+              "base:ward",
+              "base:ward",
+              "base:leech",
+              "base:leech",
+              "base:recruit"
+            ]
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "g1",
+          "type": "healer",
+          "name": "Matron's Gate",
+          "x": 6,
+          "y": 1,
+          "next": [
+            "h1"
+          ],
+          "heal": 10
+        },
+        {
+          "id": "h1",
+          "type": "boss",
+          "name": "The Rime Matron",
+          "x": 7,
+          "y": 1,
+          "next": [],
+          "enemy": {
+            "deck": "base:starter_ysolde",
+            "nexus": 14,
+            "powers": [
+              "base:boss_rime_matron"
+            ],
+            "personality": "control",
+            "items": [
+              {
+                "card": "base:rime_thrall",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "relic"
+          },
+          "description": "Boss: summons a Rime Thrall every round. At half health she freezes your board and calls a Colossus."
+        }
+      ],
+      "xp": {
+        "per_win": 50,
+        "completion": 400
+      },
+      "art": {
+        "motif": "snowflake",
+        "hue": 205
+      }
+    },
+    {
+      "id": "base:adv_undercity",
+      "name": "Gearhaven Undercity",
+      "difficulty": 3,
+      "region": "Gearhaven",
+      "description": "Below the clock city the Brass Foreman keeps the machines running at any cost. Nine stops with a mid-run miniboss.",
+      "champions": [
+        "base:champ_veyra",
+        "base:champ_orla",
+        "base:champ_kael",
+        "base:champ_ysolde",
+        "base:champ_tamsin",
+        "base:champ_corvin",
+        "base:champ_nerra",
+        "base:champ_kaito",
+        "base:champ_varek",
+        "base:champ_gorm",
+        "base:champ_sorvane",
+        "base:champ_specimen_v",
+        "base:champ_grask",
+        "base:champ_velzhar",
+        "base:champ_hessa",
+        "base:champ_mirela",
+        "base:champ_lio",
+        "base:champ_rhoswen",
+        "base:champ_tova",
+        "base:champ_skarn"
+      ],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "nodes": [
+          "a1",
+          "a2"
+        ]
+      },
+      "healer_amount": 8,
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 30,
+        "power_rare": 45,
+        "power_epic": 60,
+        "removal": 25
+      },
+      "power_weights": {
+        "common": 5,
+        "rare": 3,
+        "epic": 2
+      },
+      "pools": {
+        "cards": [
+          "base:shieldbearer",
+          "base:duelist",
+          "base:skirmisher",
+          "base:moth",
+          "base:ranger",
+          "base:horror",
+          "base:leech",
+          "base:brute",
+          "base:troll",
+          "base:mourner",
+          "base:scribe",
+          "base:colossus",
+          "base:spark",
+          "base:bolt",
+          "base:ward",
+          "base:chill",
+          "base:siphon",
+          "base:warcry",
+          "base:study",
+          "base:iron_edge",
+          "base:oath_plate",
+          "base:fang",
+          "base:charm",
+          "base:satchel",
+          "base:smith",
+          "base:shrine",
+          "base:war_drum",
+          "base:glacier_cairn",
+          "base:memory_thief",
+          "base:blood_tithe",
+          "base:sanguine_rite",
+          "base:shardwright",
+          "base:riposte",
+          "base:forgemaster",
+          "base:hush",
+          "base:homeward",
+          "base:grave_call",
+          "base:abyss_lurker",
+          "base:temple_guard",
+          "base:ram_charger",
+          "base:star_novice",
+          "base:rime_lance",
+          "base:snowbound_seer",
+          "base:gear_sprite",
+          "base:static_burst",
+          "base:lantern_keeper",
+          "base:bone_wisp",
+          "base:reef_runner",
+          "base:broadside",
+          "base:sky_monk",
+          "base:palm_strike",
+          "base:ash_guard",
+          "base:prideful_strike",
+          "base:marsh_imp",
+          "base:dominion_recruiter",
+          "base:legion_muster",
+          "base:lab_drone",
+          "base:gene_splice",
+          "base:steppe_hound",
+          "base:scarred_veteran",
+          "base:rift_fragment",
+          "base:rift_touch",
+          "base:oathstone_golem",
+          "base:reedback_colossus",
+          "base:tavern_brawler",
+          "base:undying_squire",
+          "base:lantern_ghost",
+          "base:mourning_knight",
+          "base:tinker_apprentice",
+          "base:tidepool_mimic",
+          "base:reed_stalker",
+          "base:banner_squire",
+          "base:hearth_smith",
+          "base:ash_scrounger",
+          "base:watchful_sentry",
+          "base:echo_scribe",
+          "base:seers_glance",
+          "base:wild_conjuring",
+          "base:haggle",
+          "base:letters_home",
+          "base:clear_the_clutter",
+          "base:apprentice_smith",
+          "base:quench",
+          "base:hearthsteel_hammer",
+          "base:omen_reader",
+          "base:glimpse",
+          "base:star_chart",
+          "base:twin_bolt",
+          "base:chant_of_echoes",
+          "base:echo_novice",
+          "base:greyhollow_sentinel",
+          "base:night_watch",
+          "base:last_watch_bell",
+          "base:drill_sergeant",
+          "base:forward_march",
+          "base:junk_rat",
+          "base:rummage",
+          "base:rubble_golem"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_tempered_steel",
+          "base:power_red_harvest",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner",
+          "base:power_mana_well"
+        ],
+        "relics": [
+          "base:relic_whetstone",
+          "base:relic_ember_coal",
+          "base:relic_sturdy_boots",
+          "base:relic_old_tome",
+          "base:relic_war_horn",
+          "base:relic_anvil_heart",
+          "base:relic_hourglass",
+          "base:relic_star_shard"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Loose Gears",
+          "x": 0,
+          "y": 0,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "enemy": {
+            "nexus": 8,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:gear_sprite",
+              "base:gear_sprite",
+              "base:gear_sprite",
+              "base:overclock",
+              "base:overclock",
+              "base:overclock",
+              "base:static_burst",
+              "base:static_burst",
+              "base:tinker_bench",
+              "base:tinker_bench",
+              "base:spark",
+              "base:spark",
+              "base:bolt",
+              "base:bolt",
+              "base:shardwright",
+              "base:shardwright",
+              "base:shardwright",
+              "base:scribe",
+              "base:scribe",
+              "base:troll",
+              "base:troll",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 10,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "a2",
+          "type": "encounter",
+          "name": "Vat Leak",
+          "x": 0,
+          "y": 2,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "enemy": {
+            "nexus": 8,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:lab_drone",
+              "base:lab_drone",
+              "base:lab_drone",
+              "base:vat_automaton",
+              "base:vat_automaton",
+              "base:vat_automaton",
+              "base:assimilate",
+              "base:assimilate",
+              "base:assimilate",
+              "base:gene_splice",
+              "base:gene_splice",
+              "base:growth_vat",
+              "base:growth_vat",
+              "base:smith",
+              "base:smith",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:spark",
+              "base:spark",
+              "base:scribe",
+              "base:scribe"
+            ]
+          },
+          "reward": {
+            "gold": 10,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "b1",
+          "type": "item",
+          "name": "Tinker's Bench",
+          "x": 1,
+          "y": 0,
+          "next": [
+            "c1",
+            "c2"
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "event",
+          "name": "Steam Vent",
+          "x": 1,
+          "y": 2,
+          "next": [
+            "c1",
+            "c2"
+          ],
+          "event": {
+            "text": "A broken valve spits scalding steam over a locked chest.",
+            "options": [
+              {
+                "label": "Force the chest (lose 4 Nexus health, gain 40 gold)",
+                "cost": {
+                  "nexus": 4
+                },
+                "reward": {
+                  "gold": 40
+                }
+              },
+              {
+                "label": "Fix the valve (pay 15 gold, choose an item)",
+                "cost": {
+                  "gold": 15
+                },
+                "reward": {
+                  "choose": "item"
+                }
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "type": "elite",
+          "name": "Forge Hall",
+          "x": 2,
+          "y": 0,
+          "next": [
+            "d1",
+            "d2"
+          ],
+          "enemy": {
+            "nexus": 9,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:apprentice_smith",
+              "base:apprentice_smith",
+              "base:apprentice_smith",
+              "base:quench",
+              "base:quench",
+              "base:quench",
+              "base:hearthsteel_hammer",
+              "base:hearthsteel_hammer",
+              "base:hearthsteel_hammer",
+              "base:hearth_smith",
+              "base:hearth_smith",
+              "base:iron_edge",
+              "base:iron_edge",
+              "base:iron_edge",
+              "base:oath_plate",
+              "base:oath_plate",
+              "base:oathstone_golem",
+              "base:oathstone_golem",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          }
+        },
+        {
+          "id": "c2",
+          "type": "encounter",
+          "name": "Clockwork Patrol",
+          "x": 2,
+          "y": 2,
+          "next": [
+            "d1",
+            "d2"
+          ],
+          "enemy": {
+            "nexus": 8,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:gear_sprite",
+              "base:gear_sprite",
+              "base:gear_sprite",
+              "base:overclock",
+              "base:overclock",
+              "base:overclock",
+              "base:static_burst",
+              "base:static_burst",
+              "base:tinker_bench",
+              "base:tinker_bench",
+              "base:spark",
+              "base:spark",
+              "base:bolt",
+              "base:bolt",
+              "base:shardwright",
+              "base:shardwright",
+              "base:shardwright",
+              "base:scribe",
+              "base:scribe",
+              "base:troll",
+              "base:troll",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "d1",
+          "type": "shop",
+          "name": "Scrap Bazaar",
+          "x": 3,
+          "y": 0,
+          "next": [
+            "e1"
+          ],
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          }
+        },
+        {
+          "id": "d2",
+          "type": "power",
+          "name": "Overclock",
+          "x": 3,
+          "y": 2,
+          "next": [
+            "e1"
+          ]
+        },
+        {
+          "id": "e1",
+          "type": "boss",
+          "name": "The Gatekeeper",
+          "x": 4,
+          "y": 1,
+          "next": [
+            "f1",
+            "f2"
+          ],
+          "enemy": {
+            "deck": "base:starter_lio",
+            "nexus": 11,
+            "powers": [
+              "base:boss_gatekeeper"
+            ],
+            "personality": "combo"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "relic"
+          },
+          "description": "Miniboss: chips at your Nexus every round."
+        },
+        {
+          "id": "f1",
+          "type": "healer",
+          "name": "Coolant Pool",
+          "x": 5,
+          "y": 0,
+          "next": [
+            "g1"
+          ],
+          "heal": 10
+        },
+        {
+          "id": "f2",
+          "type": "encounter",
+          "name": "Scrap Pickers",
+          "x": 5,
+          "y": 2,
+          "next": [
+            "g1"
+          ],
+          "enemy": {
+            "nexus": 8,
+            "powers": [],
+            "personality": "aggressive",
+            "cards": [
+              "base:ash_scrounger",
+              "base:ash_scrounger",
+              "base:ash_scrounger",
+              "base:junk_rat",
+              "base:junk_rat",
+              "base:junk_rat",
+              "base:rummage",
+              "base:rummage",
+              "base:rummage",
+              "base:rubble_golem",
+              "base:rubble_golem",
+              "base:clear_the_clutter",
+              "base:clear_the_clutter",
+              "base:brute",
+              "base:brute",
+              "base:spark",
+              "base:spark",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:tavern_brawler",
+              "base:tavern_brawler",
+              "base:tavern_brawler"
+            ]
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "g1",
+          "type": "gold",
+          "name": "Payroll Office",
+          "x": 6,
+          "y": 1,
+          "next": [
+            "h1"
+          ],
+          "reward": {
+            "gold": 35
+          }
+        },
+        {
+          "id": "h1",
+          "type": "boss",
+          "name": "The Brass Foreman",
+          "x": 7,
+          "y": 1,
+          "next": [],
+          "enemy": {
+            "deck": "base:starter_tamsin",
+            "nexus": 16,
+            "powers": [
+              "base:boss_brass_foreman"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 60,
+            "choose": "relic"
+          },
+          "description": "Boss: strengthens his best machine every round, and calls in repairs at half health."
+        }
+      ],
+      "xp": {
+        "per_win": 60,
+        "completion": 500
+      },
+      "unlock": {
+        "adventures_won": 1
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 175
+      }
+    },
+    {
+      "id": "base:adv_rift_below",
+      "name": "The Rift Below",
+      "difficulty": 4,
+      "region": "The Rift",
+      "description": "The Hollow King rules the dead under the Rift and will not let them rest. Ten stops; the dead come back.",
+      "champions": [
+        "base:champ_veyra",
+        "base:champ_orla",
+        "base:champ_kael",
+        "base:champ_ysolde",
+        "base:champ_tamsin",
+        "base:champ_corvin",
+        "base:champ_nerra",
+        "base:champ_kaito",
+        "base:champ_varek",
+        "base:champ_gorm",
+        "base:champ_sorvane",
+        "base:champ_specimen_v",
+        "base:champ_grask",
+        "base:champ_velzhar",
+        "base:champ_hessa",
+        "base:champ_mirela",
+        "base:champ_lio",
+        "base:champ_rhoswen",
+        "base:champ_tova",
+        "base:champ_skarn"
+      ],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "nodes": [
+          "a1"
+        ]
+      },
+      "healer_amount": 8,
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 30,
+        "power_rare": 45,
+        "power_epic": 60,
+        "removal": 25
+      },
+      "power_weights": {
+        "common": 5,
+        "rare": 3,
+        "epic": 2
+      },
+      "pools": {
+        "cards": [
+          "base:shieldbearer",
+          "base:duelist",
+          "base:skirmisher",
+          "base:moth",
+          "base:ranger",
+          "base:horror",
+          "base:leech",
+          "base:brute",
+          "base:troll",
+          "base:mourner",
+          "base:scribe",
+          "base:colossus",
+          "base:spark",
+          "base:bolt",
+          "base:ward",
+          "base:chill",
+          "base:siphon",
+          "base:warcry",
+          "base:study",
+          "base:iron_edge",
+          "base:oath_plate",
+          "base:fang",
+          "base:charm",
+          "base:satchel",
+          "base:smith",
+          "base:shrine",
+          "base:war_drum",
+          "base:glacier_cairn",
+          "base:memory_thief",
+          "base:blood_tithe",
+          "base:sanguine_rite",
+          "base:shardwright",
+          "base:riposte",
+          "base:forgemaster",
+          "base:hush",
+          "base:homeward",
+          "base:grave_call",
+          "base:abyss_lurker",
+          "base:temple_guard",
+          "base:ram_charger",
+          "base:star_novice",
+          "base:rime_lance",
+          "base:snowbound_seer",
+          "base:gear_sprite",
+          "base:static_burst",
+          "base:lantern_keeper",
+          "base:bone_wisp",
+          "base:reef_runner",
+          "base:broadside",
+          "base:sky_monk",
+          "base:palm_strike",
+          "base:ash_guard",
+          "base:prideful_strike",
+          "base:marsh_imp",
+          "base:dominion_recruiter",
+          "base:legion_muster",
+          "base:lab_drone",
+          "base:gene_splice",
+          "base:steppe_hound",
+          "base:scarred_veteran",
+          "base:rift_fragment",
+          "base:rift_touch",
+          "base:oathstone_golem",
+          "base:reedback_colossus",
+          "base:tavern_brawler",
+          "base:undying_squire",
+          "base:lantern_ghost",
+          "base:mourning_knight",
+          "base:tinker_apprentice",
+          "base:tidepool_mimic",
+          "base:reed_stalker",
+          "base:banner_squire",
+          "base:hearth_smith",
+          "base:ash_scrounger",
+          "base:watchful_sentry",
+          "base:echo_scribe",
+          "base:seers_glance",
+          "base:wild_conjuring",
+          "base:haggle",
+          "base:letters_home",
+          "base:clear_the_clutter",
+          "base:apprentice_smith",
+          "base:quench",
+          "base:hearthsteel_hammer",
+          "base:omen_reader",
+          "base:glimpse",
+          "base:star_chart",
+          "base:twin_bolt",
+          "base:chant_of_echoes",
+          "base:echo_novice",
+          "base:greyhollow_sentinel",
+          "base:night_watch",
+          "base:last_watch_bell",
+          "base:drill_sergeant",
+          "base:forward_march",
+          "base:junk_rat",
+          "base:rummage",
+          "base:rubble_golem"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_tempered_steel",
+          "base:power_red_harvest",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner",
+          "base:power_mana_well"
+        ],
+        "relics": [
+          "base:relic_whetstone",
+          "base:relic_ember_coal",
+          "base:relic_sturdy_boots",
+          "base:relic_old_tome",
+          "base:relic_war_horn",
+          "base:relic_anvil_heart",
+          "base:relic_hourglass",
+          "base:relic_star_shard"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Restless Dead",
+          "x": 0,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "enemy": {
+            "nexus": 9,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:bone_wisp",
+              "base:bone_wisp",
+              "base:bone_wisp",
+              "base:lantern_keeper",
+              "base:lantern_keeper",
+              "base:soul_harvest",
+              "base:soul_harvest",
+              "base:fen_revenant",
+              "base:fen_revenant",
+              "base:mourner",
+              "base:mourner",
+              "base:mourner",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:grave_call",
+              "base:grave_call",
+              "base:troll",
+              "base:troll",
+              "base:spark",
+              "base:spark",
+              "base:horror",
+              "base:horror"
+            ]
+          },
+          "reward": {
+            "gold": 12,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "b1",
+          "type": "card",
+          "name": "Bone Library",
+          "x": 1,
+          "y": 0,
+          "next": [
+            "c1"
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "encounter",
+          "name": "Rift Touched",
+          "x": 1,
+          "y": 2,
+          "next": [
+            "c1"
+          ],
+          "enemy": {
+            "nexus": 9,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:rift_fragment",
+              "base:rift_fragment",
+              "base:rift_fragment",
+              "base:rift_fiend",
+              "base:rift_fiend",
+              "base:rift_fiend",
+              "base:rift_touch",
+              "base:rift_touch",
+              "base:rift_touch",
+              "base:unmaking",
+              "base:rift_gate",
+              "base:rift_gate",
+              "base:static_burst",
+              "base:static_burst",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:horror",
+              "base:horror",
+              "base:troll",
+              "base:troll",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist"
+            ]
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "item"
+          }
+        },
+        {
+          "id": "c1",
+          "type": "event",
+          "name": "Whispering Pit",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "d1",
+            "d2"
+          ],
+          "event": {
+            "text": "Voices in the dark offer power for blood.",
+            "options": [
+              {
+                "label": "Listen (lose 5 Nexus health, choose a power)",
+                "cost": {
+                  "nexus": 5
+                },
+                "reward": {
+                  "choose": "power"
+                }
+              },
+              {
+                "label": "Pay them off (pay 25 gold, heal 8)",
+                "cost": {
+                  "gold": 25
+                },
+                "reward": {
+                  "heal": 8
+                }
+              },
+              {
+                "label": "Seal the pit (gain 10 gold)",
+                "reward": {
+                  "gold": 10
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "d1",
+          "type": "elite",
+          "name": "Feeding Grounds",
+          "x": 3,
+          "y": 0,
+          "next": [
+            "e1"
+          ],
+          "enemy": {
+            "nexus": 10,
+            "powers": [
+              "base:power_thick_hide"
+            ],
+            "personality": "aggressive",
+            "cards": [
+              "base:marsh_imp",
+              "base:marsh_imp",
+              "base:marsh_imp",
+              "base:gluttonous_grub",
+              "base:gluttonous_grub",
+              "base:gluttonous_grub",
+              "base:feast",
+              "base:feast",
+              "base:feeding_pit",
+              "base:feeding_pit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:leech",
+              "base:leech",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:bolt",
+              "base:bolt",
+              "base:skirmisher",
+              "base:skirmisher"
+            ]
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "power"
+          }
+        },
+        {
+          "id": "d2",
+          "type": "shop",
+          "name": "Ghost Market",
+          "x": 3,
+          "y": 2,
+          "next": [
+            "e1"
+          ],
+          "shop": {
+            "cards": 3,
+            "powers": 1
+          }
+        },
+        {
+          "id": "e1",
+          "type": "healer",
+          "name": "Lantern Shrine",
+          "x": 4,
+          "y": 1,
+          "next": [
+            "f1"
+          ],
+          "heal": 10
+        },
+        {
+          "id": "f1",
+          "type": "boss",
+          "name": "The Seer Below",
+          "x": 5,
+          "y": 1,
+          "next": [
+            "g1",
+            "g2"
+          ],
+          "enemy": {
+            "deck": "base:starter_mirela",
+            "nexus": 12,
+            "powers": [
+              "base:boss_gatekeeper"
+            ],
+            "personality": "control"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "relic"
+          },
+          "description": "Miniboss: sees your plays coming."
+        },
+        {
+          "id": "g1",
+          "type": "encounter",
+          "name": "Rift Legion",
+          "x": 6,
+          "y": 0,
+          "next": [
+            "h1",
+            "h2"
+          ],
+          "enemy": {
+            "nexus": 9,
+            "powers": [],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "g2",
+          "type": "relic",
+          "name": "Fallen Knight's Grave",
+          "x": 6,
+          "y": 2,
+          "next": [
+            "h1",
+            "h2"
+          ]
+        },
+        {
+          "id": "h1",
+          "type": "shop",
+          "name": "Last Stall",
+          "x": 7,
+          "y": 0,
+          "next": [
+            "i1"
+          ],
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          }
+        },
+        {
+          "id": "h2",
+          "type": "healer",
+          "name": "Still Water",
+          "x": 7,
+          "y": 2,
+          "next": [
+            "i1"
+          ],
+          "heal": 12
+        },
+        {
+          "id": "i1",
+          "type": "boss",
+          "name": "The Hollow King",
+          "x": 8,
+          "y": 1,
+          "next": [],
+          "enemy": {
+            "deck": "base:starter_velzhar",
+            "nexus": 18,
+            "powers": [
+              "base:boss_hollow_king"
+            ],
+            "personality": "control",
+            "gems": 3,
+            "board": [
+              "base:bone_wisp"
+            ]
+          },
+          "reward": {
+            "gold": 70,
+            "choose": "relic"
+          },
+          "description": "Boss: revives his dead every round and corrupts your army at half health."
+        }
+      ],
+      "xp": {
+        "per_win": 70,
+        "completion": 600
+      },
+      "unlock": {
+        "adventures_won": 2
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 265
+      }
+    },
+    {
+      "id": "base:adv_crown_of_ash",
+      "name": "Crown of Ash",
+      "difficulty": 5,
+      "region": "Ashfall Keep",
+      "description": "Storm the Ash Tyrant's keep. Eleven stops, two minibosses and a Titanic final boss.",
+      "champions": [
+        "base:champ_veyra",
+        "base:champ_orla",
+        "base:champ_kael",
+        "base:champ_ysolde",
+        "base:champ_tamsin",
+        "base:champ_corvin",
+        "base:champ_nerra",
+        "base:champ_kaito",
+        "base:champ_varek",
+        "base:champ_gorm",
+        "base:champ_sorvane",
+        "base:champ_specimen_v",
+        "base:champ_grask",
+        "base:champ_velzhar",
+        "base:champ_hessa",
+        "base:champ_mirela",
+        "base:champ_lio",
+        "base:champ_rhoswen",
+        "base:champ_tova",
+        "base:champ_skarn"
+      ],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "nodes": [
+          "a1",
+          "a2"
+        ]
+      },
+      "healer_amount": 8,
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 30,
+        "power_rare": 45,
+        "power_epic": 60,
+        "removal": 25
+      },
+      "power_weights": {
+        "common": 5,
+        "rare": 3,
+        "epic": 2
+      },
+      "pools": {
+        "cards": [
+          "base:shieldbearer",
+          "base:duelist",
+          "base:skirmisher",
+          "base:moth",
+          "base:ranger",
+          "base:horror",
+          "base:leech",
+          "base:brute",
+          "base:troll",
+          "base:mourner",
+          "base:scribe",
+          "base:colossus",
+          "base:spark",
+          "base:bolt",
+          "base:ward",
+          "base:chill",
+          "base:siphon",
+          "base:warcry",
+          "base:study",
+          "base:iron_edge",
+          "base:oath_plate",
+          "base:fang",
+          "base:charm",
+          "base:satchel",
+          "base:smith",
+          "base:shrine",
+          "base:war_drum",
+          "base:glacier_cairn",
+          "base:memory_thief",
+          "base:blood_tithe",
+          "base:sanguine_rite",
+          "base:shardwright",
+          "base:riposte",
+          "base:forgemaster",
+          "base:hush",
+          "base:homeward",
+          "base:grave_call",
+          "base:abyss_lurker",
+          "base:temple_guard",
+          "base:ram_charger",
+          "base:star_novice",
+          "base:rime_lance",
+          "base:snowbound_seer",
+          "base:gear_sprite",
+          "base:static_burst",
+          "base:lantern_keeper",
+          "base:bone_wisp",
+          "base:reef_runner",
+          "base:broadside",
+          "base:sky_monk",
+          "base:palm_strike",
+          "base:ash_guard",
+          "base:prideful_strike",
+          "base:marsh_imp",
+          "base:dominion_recruiter",
+          "base:legion_muster",
+          "base:lab_drone",
+          "base:gene_splice",
+          "base:steppe_hound",
+          "base:scarred_veteran",
+          "base:rift_fragment",
+          "base:rift_touch",
+          "base:oathstone_golem",
+          "base:reedback_colossus",
+          "base:tavern_brawler",
+          "base:undying_squire",
+          "base:lantern_ghost",
+          "base:mourning_knight",
+          "base:tinker_apprentice",
+          "base:tidepool_mimic",
+          "base:reed_stalker",
+          "base:banner_squire",
+          "base:hearth_smith",
+          "base:ash_scrounger",
+          "base:watchful_sentry",
+          "base:echo_scribe",
+          "base:seers_glance",
+          "base:wild_conjuring",
+          "base:haggle",
+          "base:letters_home",
+          "base:clear_the_clutter",
+          "base:apprentice_smith",
+          "base:quench",
+          "base:hearthsteel_hammer",
+          "base:omen_reader",
+          "base:glimpse",
+          "base:star_chart",
+          "base:twin_bolt",
+          "base:chant_of_echoes",
+          "base:echo_novice",
+          "base:greyhollow_sentinel",
+          "base:night_watch",
+          "base:last_watch_bell",
+          "base:drill_sergeant",
+          "base:forward_march",
+          "base:junk_rat",
+          "base:rummage",
+          "base:rubble_golem"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_tempered_steel",
+          "base:power_red_harvest",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner",
+          "base:power_mana_well"
+        ],
+        "relics": [
+          "base:relic_whetstone",
+          "base:relic_ember_coal",
+          "base:relic_sturdy_boots",
+          "base:relic_old_tome",
+          "base:relic_war_horn",
+          "base:relic_anvil_heart",
+          "base:relic_hourglass",
+          "base:relic_star_shard"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Outer Wall",
+          "x": 0,
+          "y": 0,
+          "next": [
+            "b1"
+          ],
+          "enemy": {
+            "nexus": 10,
+            "powers": [],
+            "personality": "aggressive",
+            "cards": [
+              "base:ash_guard",
+              "base:ash_guard",
+              "base:ash_guard",
+              "base:prideful_strike",
+              "base:prideful_strike",
+              "base:prideful_strike",
+              "base:rivals_call",
+              "base:rivals_call",
+              "base:rivals_call",
+              "base:ashen_lance",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:brute",
+              "base:brute",
+              "base:bolt",
+              "base:bolt",
+              "base:iron_edge",
+              "base:iron_edge",
+              "base:recruit",
+              "base:recruit"
+            ]
+          },
+          "reward": {
+            "gold": 12,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "a2",
+          "type": "encounter",
+          "name": "Siege Camp",
+          "x": 0,
+          "y": 2,
+          "next": [
+            "b1"
+          ],
+          "enemy": {
+            "nexus": 10,
+            "powers": [],
+            "personality": "aggressive",
+            "cards": [
+              "base:banner_squire",
+              "base:banner_squire",
+              "base:banner_squire",
+              "base:drill_sergeant",
+              "base:drill_sergeant",
+              "base:drill_sergeant",
+              "base:forward_march",
+              "base:forward_march",
+              "base:forward_march",
+              "base:tavern_brawler",
+              "base:tavern_brawler",
+              "base:tavern_brawler",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:warcry",
+              "base:warcry",
+              "base:ward",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 12,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "b1",
+          "type": "power",
+          "name": "War Council",
+          "x": 1,
+          "y": 1,
+          "next": [
+            "c1"
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "boss",
+          "name": "The Duelist of Ash",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "d1",
+            "d2"
+          ],
+          "enemy": {
+            "deck": "base:starter_varek",
+            "nexus": 13,
+            "powers": [],
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "relic"
+          },
+          "description": "Miniboss: a champion duelist and his banner."
+        },
+        {
+          "id": "d1",
+          "type": "shop",
+          "name": "Keep Armoury",
+          "x": 3,
+          "y": 0,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          }
+        },
+        {
+          "id": "d2",
+          "type": "item",
+          "name": "Smithy",
+          "x": 3,
+          "y": 2,
+          "next": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "e1",
+          "type": "elite",
+          "name": "Dominion Guard",
+          "x": 4,
+          "y": 0,
+          "next": [
+            "f1"
+          ],
+          "enemy": {
+            "nexus": 11,
+            "powers": [
+              "base:power_thick_hide"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "power"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "event",
+          "name": "Throne Room Door",
+          "x": 4,
+          "y": 2,
+          "next": [
+            "f1"
+          ],
+          "event": {
+            "text": "A cracked shrine hums with old power.",
+            "options": [
+              {
+                "label": "Bleed on the altar (lose 3 Nexus health, choose a power)",
+                "cost": {
+                  "nexus": 3
+                },
+                "reward": {
+                  "choose": "power"
+                }
+              },
+              {
+                "label": "Leave an offering (pay 20 gold, heal 6)",
+                "cost": {
+                  "gold": 20
+                },
+                "reward": {
+                  "heal": 6
+                }
+              },
+              {
+                "label": "Search the ruins (gain 15 gold)",
+                "reward": {
+                  "gold": 15
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "f1",
+          "type": "healer",
+          "name": "Field Hospital",
+          "x": 5,
+          "y": 1,
+          "next": [
+            "g1"
+          ],
+          "heal": 12
+        },
+        {
+          "id": "g1",
+          "type": "boss",
+          "name": "The Feast Lord",
+          "x": 6,
+          "y": 1,
+          "next": [
+            "h1",
+            "h2"
+          ],
+          "enemy": {
+            "deck": "base:starter_gorm",
+            "nexus": 13,
+            "powers": [
+              "base:boss_gatekeeper"
+            ],
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "relic"
+          },
+          "description": "Miniboss: eats his own army to grow."
+        },
+        {
+          "id": "h1",
+          "type": "card",
+          "name": "Treasury",
+          "x": 7,
+          "y": 0,
+          "next": [
+            "i1"
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "encounter",
+          "name": "Royal Guard",
+          "x": 7,
+          "y": 2,
+          "next": [
+            "i1"
+          ],
+          "enemy": {
+            "nexus": 10,
+            "powers": [],
+            "personality": "defensive",
+            "cards": [
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:watchful_sentry",
+              "base:watchful_sentry",
+              "base:watchful_sentry",
+              "base:undying_squire",
+              "base:undying_squire",
+              "base:undying_squire",
+              "base:mourning_knight",
+              "base:mourning_knight",
+              "base:night_watch",
+              "base:night_watch",
+              "base:night_watch",
+              "base:last_watch_bell",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:ward",
+              "base:ward",
+              "base:ward"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "item"
+          }
+        },
+        {
+          "id": "i1",
+          "type": "shop",
+          "name": "Black Market",
+          "x": 8,
+          "y": 1,
+          "next": [
+            "j1"
+          ],
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          }
+        },
+        {
+          "id": "j1",
+          "type": "healer",
+          "name": "Last Rest",
+          "x": 9,
+          "y": 1,
+          "next": [
+            "k1"
+          ],
+          "heal": 15
+        },
+        {
+          "id": "k1",
+          "type": "boss",
+          "name": "The Ash Tyrant",
+          "x": 10,
+          "y": 1,
+          "next": [],
+          "enemy": {
+            "deck": "base:starter_grask",
+            "nexus": 20,
+            "powers": [
+              "base:boss_ash_tyrant"
+            ],
+            "personality": "midrange",
+            "gems": 4,
+            "items": [
+              {
+                "card": "base:grask",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "reward": {
+            "gold": 100,
+            "choose": "relic"
+          },
+          "description": "Final boss: every unit he summons is Titanic. At half health a Colossus joins him."
+        }
+      ],
+      "xp": {
+        "per_win": 80,
+        "completion": 700
+      },
+      "unlock": {
+        "adventures_won": 3
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:adv_nightmare_ashen_road",
+      "name": "Nightmare: The Ashen Road",
+      "difficulty": 8,
+      "description": "The first road, twisted. Enemies have +4 Nexus, every enemy unit arrives with +1|+1, and from round 6 the dark bites your Nexus.",
+      "champions": [
+        "base:champ_veyra",
+        "base:champ_orla",
+        "base:champ_kael",
+        "base:champ_ysolde",
+        "base:champ_tamsin",
+        "base:champ_corvin",
+        "base:champ_nerra",
+        "base:champ_kaito",
+        "base:champ_varek",
+        "base:champ_gorm",
+        "base:champ_sorvane",
+        "base:champ_specimen_v",
+        "base:champ_grask",
+        "base:champ_velzhar",
+        "base:champ_hessa",
+        "base:champ_mirela",
+        "base:champ_lio",
+        "base:champ_rhoswen",
+        "base:champ_tova",
+        "base:champ_skarn"
+      ],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "nodes": [
+          "a1"
+        ]
+      },
+      "healer_amount": 8,
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 30,
+        "power_rare": 45,
+        "power_epic": 60,
+        "removal": 25
+      },
+      "power_weights": {
+        "common": 6,
+        "rare": 3,
+        "epic": 1
+      },
+      "pools": {
+        "cards": [
+          "base:shieldbearer",
+          "base:duelist",
+          "base:skirmisher",
+          "base:moth",
+          "base:ranger",
+          "base:horror",
+          "base:leech",
+          "base:brute",
+          "base:troll",
+          "base:mourner",
+          "base:scribe",
+          "base:colossus",
+          "base:spark",
+          "base:bolt",
+          "base:ward",
+          "base:chill",
+          "base:siphon",
+          "base:warcry",
+          "base:study",
+          "base:iron_edge",
+          "base:oath_plate",
+          "base:fang",
+          "base:charm",
+          "base:satchel",
+          "base:smith",
+          "base:shrine",
+          "base:war_drum",
+          "base:glacier_cairn",
+          "base:memory_thief",
+          "base:blood_tithe",
+          "base:sanguine_rite",
+          "base:shardwright",
+          "base:riposte",
+          "base:forgemaster",
+          "base:hush",
+          "base:homeward",
+          "base:grave_call",
+          "base:abyss_lurker",
+          "base:temple_guard",
+          "base:ram_charger",
+          "base:star_novice",
+          "base:rime_lance",
+          "base:snowbound_seer",
+          "base:gear_sprite",
+          "base:static_burst",
+          "base:lantern_keeper",
+          "base:bone_wisp",
+          "base:reef_runner",
+          "base:broadside",
+          "base:sky_monk",
+          "base:palm_strike",
+          "base:ash_guard",
+          "base:prideful_strike",
+          "base:marsh_imp",
+          "base:dominion_recruiter",
+          "base:legion_muster",
+          "base:lab_drone",
+          "base:gene_splice",
+          "base:steppe_hound",
+          "base:scarred_veteran",
+          "base:rift_fragment",
+          "base:rift_touch",
+          "base:oathstone_golem",
+          "base:reedback_colossus",
+          "base:tavern_brawler",
+          "base:undying_squire",
+          "base:lantern_ghost",
+          "base:mourning_knight",
+          "base:tinker_apprentice",
+          "base:tidepool_mimic",
+          "base:reed_stalker",
+          "base:banner_squire",
+          "base:hearth_smith",
+          "base:ash_scrounger",
+          "base:watchful_sentry",
+          "base:echo_scribe",
+          "base:seers_glance",
+          "base:wild_conjuring",
+          "base:haggle",
+          "base:letters_home",
+          "base:clear_the_clutter",
+          "base:apprentice_smith",
+          "base:quench",
+          "base:hearthsteel_hammer",
+          "base:omen_reader",
+          "base:glimpse",
+          "base:star_chart",
+          "base:twin_bolt",
+          "base:chant_of_echoes",
+          "base:echo_novice",
+          "base:greyhollow_sentinel",
+          "base:night_watch",
+          "base:last_watch_bell",
+          "base:drill_sergeant",
+          "base:forward_march",
+          "base:junk_rat",
+          "base:rummage",
+          "base:rubble_golem"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_tempered_steel",
+          "base:power_red_harvest",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner",
+          "base:power_mana_well"
+        ],
+        "relics": [
+          "base:relic_whetstone",
+          "base:relic_ember_coal",
+          "base:relic_sturdy_boots",
+          "base:relic_old_tome",
+          "base:relic_war_horn",
+          "base:relic_anvil_heart",
+          "base:relic_hourglass",
+          "base:relic_star_shard"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Roadside Ambush",
+          "x": 0,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "enemy": {
+            "deck": "base:deck_kael",
+            "nexus": 8,
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 10,
+            "choose": "card"
+          },
+          "description": "Pit hunters wait by the road."
+        },
+        {
+          "id": "b1",
+          "type": "power",
+          "name": "Ember Altar",
+          "x": 1,
+          "y": 0,
+          "next": [
+            "c1"
+          ],
+          "description": "Choose one of three powers."
+        },
+        {
+          "id": "b2",
+          "type": "event",
+          "name": "Wayside Shrine",
+          "x": 1,
+          "y": 2,
+          "next": [
+            "c1",
+            "c2"
+          ],
+          "event": {
+            "text": "A cracked shrine hums with old power.",
+            "options": [
+              {
+                "label": "Bleed on the altar (lose 3 Nexus health, choose a power)",
+                "cost": {
+                  "nexus": 3
+                },
+                "reward": {
+                  "choose": "power"
+                }
+              },
+              {
+                "label": "Leave an offering (pay 20 gold, heal 6)",
+                "cost": {
+                  "gold": 20
+                },
+                "reward": {
+                  "heal": 6
+                }
+              },
+              {
+                "label": "Search the ruins (gain 15 gold)",
+                "reward": {
+                  "gold": 15
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "type": "encounter",
+          "name": "Hollow Choir",
+          "x": 2,
+          "y": 0,
+          "next": [
+            "d1"
+          ],
+          "enemy": {
+            "deck": "base:deck_hollow",
+            "nexus": 12,
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 15,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "c2",
+          "type": "elite",
+          "name": "The Clockkeeper",
+          "x": 2,
+          "y": 2,
+          "next": [
+            "d1"
+          ],
+          "enemy": {
+            "deck": "base:deck_sennet",
+            "nexus": 12,
+            "powers": [
+              "base:power_thick_hide"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "power"
+          },
+          "description": "Elite: enemy allies gain +0|+1 each round."
+        },
+        {
+          "id": "d1",
+          "type": "shop",
+          "name": "Ashen Market",
+          "x": 3,
+          "y": 1,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "shop": {
+            "cards": 3,
+            "powers": 1
+          }
+        },
+        {
+          "id": "e1",
+          "type": "healer",
+          "name": "Quiet Spring",
+          "x": 4,
+          "y": 0,
+          "next": [
+            "f1"
+          ],
+          "heal": 8
+        },
+        {
+          "id": "e2",
+          "type": "encounter",
+          "name": "Pit Veterans",
+          "x": 4,
+          "y": 2,
+          "next": [
+            "f1"
+          ],
+          "enemy": {
+            "deck": "base:deck_kael",
+            "nexus": 12,
+            "powers": [],
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "item"
+          },
+          "description": "Seasoned pit fighters."
+        },
+        {
+          "id": "f1",
+          "type": "boss",
+          "name": "The Iron Warden",
+          "x": 5,
+          "y": 1,
+          "next": [],
+          "enemy": {
+            "deck": "base:deck_warden",
+            "nexus": 16,
+            "powers": [
+              "base:power_wardens_call"
+            ],
+            "personality": "midrange",
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_padded_vest"
+              },
+              {
+                "card": "base:bolt",
+                "item": "base:item_mending_rune"
+              }
+            ]
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "relic"
+          },
+          "description": "Boss: summons a Wisp every round."
+        }
+      ],
+      "xp": {
+        "per_win": 100,
+        "completion": 1000
+      },
+      "nightmare": true,
+      "region": "Placeholder: Crimson Reach",
+      "unlock": {
+        "completed": [
+          "base:adv_ashen_road"
+        ],
+        "adventures_won": 3
+      },
+      "mutators": {
+        "enemy_powers": [
+          "base:nightmare_vigor",
+          "base:nightmare_dread"
+        ],
+        "enemy_nexus": 4
+      },
+      "art": {
+        "motif": "skull",
+        "hue": 350
+      }
+    },
+    {
+      "id": "base:adv_nightmare_crown",
+      "name": "Nightmare: Crown of Ash",
+      "difficulty": 10,
+      "region": "Ashfall Keep",
+      "description": "The keep at full strength. Enemies have +6 Nexus, +1|+1 on every unit and Whetstones on their recruits; the dark bites from round 6.",
+      "champions": [
+        "base:champ_veyra",
+        "base:champ_orla",
+        "base:champ_kael",
+        "base:champ_ysolde",
+        "base:champ_tamsin",
+        "base:champ_corvin",
+        "base:champ_nerra",
+        "base:champ_kaito",
+        "base:champ_varek",
+        "base:champ_gorm",
+        "base:champ_sorvane",
+        "base:champ_specimen_v",
+        "base:champ_grask",
+        "base:champ_velzhar",
+        "base:champ_hessa",
+        "base:champ_mirela",
+        "base:champ_lio",
+        "base:champ_rhoswen",
+        "base:champ_tova",
+        "base:champ_skarn"
+      ],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "nodes": [
+          "a1",
+          "a2"
+        ]
+      },
+      "healer_amount": 8,
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 30,
+        "power_rare": 45,
+        "power_epic": 60,
+        "removal": 25
+      },
+      "power_weights": {
+        "common": 5,
+        "rare": 3,
+        "epic": 2
+      },
+      "pools": {
+        "cards": [
+          "base:shieldbearer",
+          "base:duelist",
+          "base:skirmisher",
+          "base:moth",
+          "base:ranger",
+          "base:horror",
+          "base:leech",
+          "base:brute",
+          "base:troll",
+          "base:mourner",
+          "base:scribe",
+          "base:colossus",
+          "base:spark",
+          "base:bolt",
+          "base:ward",
+          "base:chill",
+          "base:siphon",
+          "base:warcry",
+          "base:study",
+          "base:iron_edge",
+          "base:oath_plate",
+          "base:fang",
+          "base:charm",
+          "base:satchel",
+          "base:smith",
+          "base:shrine",
+          "base:war_drum",
+          "base:glacier_cairn",
+          "base:memory_thief",
+          "base:blood_tithe",
+          "base:sanguine_rite",
+          "base:shardwright",
+          "base:riposte",
+          "base:forgemaster",
+          "base:hush",
+          "base:homeward",
+          "base:grave_call",
+          "base:abyss_lurker",
+          "base:temple_guard",
+          "base:ram_charger",
+          "base:star_novice",
+          "base:rime_lance",
+          "base:snowbound_seer",
+          "base:gear_sprite",
+          "base:static_burst",
+          "base:lantern_keeper",
+          "base:bone_wisp",
+          "base:reef_runner",
+          "base:broadside",
+          "base:sky_monk",
+          "base:palm_strike",
+          "base:ash_guard",
+          "base:prideful_strike",
+          "base:marsh_imp",
+          "base:dominion_recruiter",
+          "base:legion_muster",
+          "base:lab_drone",
+          "base:gene_splice",
+          "base:steppe_hound",
+          "base:scarred_veteran",
+          "base:rift_fragment",
+          "base:rift_touch",
+          "base:oathstone_golem",
+          "base:reedback_colossus",
+          "base:tavern_brawler",
+          "base:undying_squire",
+          "base:lantern_ghost",
+          "base:mourning_knight",
+          "base:tinker_apprentice",
+          "base:tidepool_mimic",
+          "base:reed_stalker",
+          "base:banner_squire",
+          "base:hearth_smith",
+          "base:ash_scrounger",
+          "base:watchful_sentry",
+          "base:echo_scribe",
+          "base:seers_glance",
+          "base:wild_conjuring",
+          "base:haggle",
+          "base:letters_home",
+          "base:clear_the_clutter",
+          "base:apprentice_smith",
+          "base:quench",
+          "base:hearthsteel_hammer",
+          "base:omen_reader",
+          "base:glimpse",
+          "base:star_chart",
+          "base:twin_bolt",
+          "base:chant_of_echoes",
+          "base:echo_novice",
+          "base:greyhollow_sentinel",
+          "base:night_watch",
+          "base:last_watch_bell",
+          "base:drill_sergeant",
+          "base:forward_march",
+          "base:junk_rat",
+          "base:rummage",
+          "base:rubble_golem"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_tempered_steel",
+          "base:power_red_harvest",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner",
+          "base:power_mana_well"
+        ],
+        "relics": [
+          "base:relic_whetstone",
+          "base:relic_ember_coal",
+          "base:relic_sturdy_boots",
+          "base:relic_old_tome",
+          "base:relic_war_horn",
+          "base:relic_anvil_heart",
+          "base:relic_hourglass",
+          "base:relic_star_shard"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Outer Wall",
+          "x": 0,
+          "y": 0,
+          "next": [
+            "b1"
+          ],
+          "enemy": {
+            "nexus": 10,
+            "powers": [],
+            "personality": "aggressive",
+            "cards": [
+              "base:ash_guard",
+              "base:ash_guard",
+              "base:ash_guard",
+              "base:prideful_strike",
+              "base:prideful_strike",
+              "base:prideful_strike",
+              "base:rivals_call",
+              "base:rivals_call",
+              "base:rivals_call",
+              "base:ashen_lance",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:brute",
+              "base:brute",
+              "base:bolt",
+              "base:bolt",
+              "base:iron_edge",
+              "base:iron_edge",
+              "base:recruit",
+              "base:recruit"
+            ]
+          },
+          "reward": {
+            "gold": 12,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "a2",
+          "type": "encounter",
+          "name": "Siege Camp",
+          "x": 0,
+          "y": 2,
+          "next": [
+            "b1"
+          ],
+          "enemy": {
+            "nexus": 10,
+            "powers": [],
+            "personality": "aggressive",
+            "cards": [
+              "base:banner_squire",
+              "base:banner_squire",
+              "base:banner_squire",
+              "base:drill_sergeant",
+              "base:drill_sergeant",
+              "base:drill_sergeant",
+              "base:forward_march",
+              "base:forward_march",
+              "base:forward_march",
+              "base:tavern_brawler",
+              "base:tavern_brawler",
+              "base:tavern_brawler",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:warcry",
+              "base:warcry",
+              "base:ward",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 12,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "b1",
+          "type": "power",
+          "name": "War Council",
+          "x": 1,
+          "y": 1,
+          "next": [
+            "c1"
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "boss",
+          "name": "The Duelist of Ash",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "d1",
+            "d2"
+          ],
+          "enemy": {
+            "deck": "base:starter_varek",
+            "nexus": 13,
+            "powers": [],
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "relic"
+          },
+          "description": "Miniboss: a champion duelist and his banner."
+        },
+        {
+          "id": "d1",
+          "type": "shop",
+          "name": "Keep Armoury",
+          "x": 3,
+          "y": 0,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "shop": {
+            "cards": 4,
+            "powers": 1
+          }
+        },
+        {
+          "id": "d2",
+          "type": "item",
+          "name": "Smithy",
+          "x": 3,
+          "y": 2,
+          "next": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "e1",
+          "type": "elite",
+          "name": "Dominion Guard",
+          "x": 4,
+          "y": 0,
+          "next": [
+            "f1"
+          ],
+          "enemy": {
+            "nexus": 11,
+            "powers": [
+              "base:power_thick_hide"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "power"
+          }
+        },
+        {
+          "id": "e2",
+          "type": "event",
+          "name": "Throne Room Door",
+          "x": 4,
+          "y": 2,
+          "next": [
+            "f1"
+          ],
+          "event": {
+            "text": "A cracked shrine hums with old power.",
+            "options": [
+              {
+                "label": "Bleed on the altar (lose 3 Nexus health, choose a power)",
+                "cost": {
+                  "nexus": 3
+                },
+                "reward": {
+                  "choose": "power"
+                }
+              },
+              {
+                "label": "Leave an offering (pay 20 gold, heal 6)",
+                "cost": {
+                  "gold": 20
+                },
+                "reward": {
+                  "heal": 6
+                }
+              },
+              {
+                "label": "Search the ruins (gain 15 gold)",
+                "reward": {
+                  "gold": 15
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "f1",
+          "type": "healer",
+          "name": "Field Hospital",
+          "x": 5,
+          "y": 1,
+          "next": [
+            "g1"
+          ],
+          "heal": 12
+        },
+        {
+          "id": "g1",
+          "type": "boss",
+          "name": "The Feast Lord",
+          "x": 6,
+          "y": 1,
+          "next": [
+            "h1",
+            "h2"
+          ],
+          "enemy": {
+            "deck": "base:starter_gorm",
+            "nexus": 13,
+            "powers": [
+              "base:boss_gatekeeper"
+            ],
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "relic"
+          },
+          "description": "Miniboss: eats his own army to grow."
+        },
+        {
+          "id": "h1",
+          "type": "card",
+          "name": "Treasury",
+          "x": 7,
+          "y": 0,
+          "next": [
+            "i1"
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "encounter",
+          "name": "Royal Guard",
+          "x": 7,
+          "y": 2,
+          "next": [
+            "i1"
+          ],
+          "enemy": {
+            "nexus": 10,
+            "powers": [],
+            "personality": "defensive",
+            "cards": [
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:greyhollow_sentinel",
+              "base:watchful_sentry",
+              "base:watchful_sentry",
+              "base:watchful_sentry",
+              "base:undying_squire",
+              "base:undying_squire",
+              "base:undying_squire",
+              "base:mourning_knight",
+              "base:mourning_knight",
+              "base:night_watch",
+              "base:night_watch",
+              "base:night_watch",
+              "base:last_watch_bell",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:ward",
+              "base:ward",
+              "base:ward"
+            ]
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "item"
+          }
+        },
+        {
+          "id": "i1",
+          "type": "shop",
+          "name": "Black Market",
+          "x": 8,
+          "y": 1,
+          "next": [
+            "j1"
+          ],
+          "shop": {
+            "cards": 3,
+            "powers": 2
+          }
+        },
+        {
+          "id": "j1",
+          "type": "healer",
+          "name": "Last Rest",
+          "x": 9,
+          "y": 1,
+          "next": [
+            "k1"
+          ],
+          "heal": 15
+        },
+        {
+          "id": "k1",
+          "type": "boss",
+          "name": "The Ash Tyrant",
+          "x": 10,
+          "y": 1,
+          "next": [],
+          "enemy": {
+            "deck": "base:starter_grask",
+            "nexus": 20,
+            "powers": [
+              "base:boss_ash_tyrant"
+            ],
+            "personality": "midrange",
+            "gems": 4,
+            "items": [
+              {
+                "card": "base:grask",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "reward": {
+            "gold": 100,
+            "choose": "relic"
+          },
+          "description": "Final boss: every unit he summons is Titanic. At half health a Colossus joins him."
+        }
+      ],
+      "xp": {
+        "per_win": 140,
+        "completion": 1500
+      },
+      "unlock": {
+        "completed": [
+          "base:adv_crown_of_ash"
+        ]
+      },
+      "nightmare": true,
+      "mutators": {
+        "enemy_powers": [
+          "base:nightmare_vigor",
+          "base:nightmare_dread"
+        ],
+        "enemy_nexus": 6,
+        "enemy_items": [
+          {
+            "card": "base:recruit",
+            "item": "base:item_whetstone"
+          }
+        ]
+      },
+      "art": {
+        "motif": "skull",
+        "hue": 330
       }
     }
   ]

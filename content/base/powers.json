@@ -1665,6 +1665,201 @@
       ],
       "kind": "star_power",
       "champion": "base:champ_skarn"
+    },
+    {
+      "id": "base:boss_rime_matron",
+      "name": "Matron's Chill",
+      "rarity": "epic",
+      "text": "Boss power. Round Start from round 3: Summon a Rime Thrall. At half Nexus health: Frostbite all enemies and summon two Rime Thralls.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:rime_thrall"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            },
+            {
+              "op": "summon",
+              "card": "base:rime_thrall",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_brass_foreman",
+      "name": "Foreman's Shift",
+      "rarity": "epic",
+      "text": "Boss power. Round Start: Grant your strongest ally +1|+1. At half Nexus health: Summon two Gear Sprites and heal your Nexus 6.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:gear_sprite",
+              "count": 2
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_hollow_king",
+      "name": "Crown of Hollows",
+      "rarity": "epic",
+      "text": "Boss power. Round Start: Revive your most recently dead ally. At half Nexus health: Grant all enemies Corrupted.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "corrupted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_ash_tyrant",
+      "name": "Tyrant's Mantle",
+      "rarity": "legendary",
+      "text": "Boss power. Your units are Titanic. At half Nexus health: Summon a Reedback Colossus and grant all allies +2|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "titanic"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:reedback_colossus"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_gatekeeper",
+      "name": "Gatekeeper's Toll",
+      "rarity": "rare",
+      "text": "Miniboss power. Round Start: Deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:nightmare_vigor",
+      "name": "Nightmare: Vigor",
+      "rarity": "legendary",
+      "text": "Nightmare. When an ally is summoned, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:nightmare_dread",
+      "name": "Nightmare: Dread",
+      "rarity": "legendary",
+      "text": "Nightmare. Round Start from round 6: Deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 6
+            }
+          ]
+        }
+      ]
     }
   ]
 }

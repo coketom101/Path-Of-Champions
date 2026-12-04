@@ -1,4 +1,7 @@
 # Test report (2026-12-04)
+## Version 0.17 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 1513 checks, 0 failures, 122 tests (new: nexus_half boss phase fires once; encounter gems, spell mana, hand, board and items reach the battle; adventure mutators reach the battle; adventure unlocks and the champion picker; validator checks for unlocks, mutators and enemy setup; each new adventure can be played through). Python: 21 passed. Simulation, 5 runs per champion (100 runs each): The Ashen Road 13%, Frostmere Crossing 15%, Gearhaven Undercity 6%, The Rift Below about 4%, Crown of Ash about 9%, both Nightmares 0% (the simulation plays with no levels, stars or relics). Screens checked: adventures list, champion picker, Crown of Ash map, boss phase.
+
 ## Version 0.16 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 1471 checks, 0 failures, 117 tests (new: Hessa forges and levels after 5 Forges, levelled Hessa forges equipped allies; Mirela foresees on summon, levels at 4 Foresees, draws on Foresee; Lio levels at 6 spells and copies Twin Bolt; Rhoswen levels at 3 blocks and regains Deathless; Tova's Support and level-up; Skarn discards, levels at 4 discards and burns on discard; all six have a 25-card starter, relic, art, three stars and adventure access). Python: 21 passed. Simulation, 20 runs each: Hessa 7, Mirela 2, Lio 4, Rhoswen 11, Tova 1, Skarn 3 wins (older champions range 1 to 8). Screens checked: batch 3 champion cards, champions screen.
 

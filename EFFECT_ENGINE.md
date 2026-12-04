@@ -11,6 +11,7 @@ Content is never executed as code: values are small JSON expressions with a fixe
 - Added in 0.15:
   - Unit's own: on_block (event_unit = the attacker it blocks), on_damaged (any damage taken, even lethal), on_support (Support keyword; event_unit = the ally to its right).
   - Side-wide: ally_blocks, you_heal (a heal effect healed something of yours; event_unit or -1 for the Nexus), card_drawn (not the opening hand or mulligan), card_discarded, card_created (Create, copies, Conjure), ally_forged, foreseen, landmark_destroyed, enemy_frostbitten.
+- Added in 0.17: nexus_half (powers and relics of the side whose Nexus first drops to half its maximum or less; once per battle). Use it for boss phases.
 
 ## Conditions
 damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword {keyword}, event_is_other (event unit is not the ability's source),

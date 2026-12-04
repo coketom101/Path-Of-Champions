@@ -128,7 +128,7 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         unknown = set(c.get("unlock", {})) - {"adventures_won", "champion_level"}
         errors.extend(f"{cid}: unknown unlock rule {k}" for k in unknown)
     for adv in adventures:
-        errors.extend(validate_adventure(adv, cards, deck_ids, power_ids | relic_ids, champ_ids))
+        errors.extend(validate_adventure(adv, cards, deck_ids, power_ids | relic_ids, champ_ids, {a["id"] for a in adventures}))
     for con in constellations:
         errors.extend(validate_constellation(con, cards, power_ids, relic_ids, champ_ids))
     for eco in economy:
@@ -206,7 +206,7 @@ def validate_reward(r, where, cards, power_ids, pools):
         errs.append(f"{where}: unknown pool {r['pool']}")
     return errs
 
-def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset()):
+def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), adv_ids=frozenset()):
     aid = adv.get("id", "?")
     errs = []
     for key in ("id", "name", "champions", "start", "nodes", "pools"):
@@ -214,6 +214,10 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset()):
             errs.append(f"{aid}: missing {key}")
     if errs:
         return errs
+    errs += [f"{aid}: unlock needs unknown adventure {x}" for x in adv.get("unlock", {}).get("completed", []) if x not in adv_ids]
+    mut = adv.get("mutators", {})
+    for key in ("enemy_powers", "player_powers"):
+        errs += [f"{aid}: mutator {key} has unknown power {p}" for p in mut.get(key, []) if p not in power_ids]
     errs += [f"{aid}: unknown champion {d}" for d in adv["champions"] if d not in champ_ids and d not in deck_ids]
     pools = adv["pools"]
     for name, ids in pools.items():
@@ -243,6 +247,7 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset()):
                 errs.append(f"{where}: enemy needs a known deck or a card list")
             errs += [f"{where}: unknown card {c}" for c in foe.get("cards", []) if c not in cards]
             errs += [f"{where}: unknown power {p}" for p in foe.get("powers", []) if p not in power_ids]
+            errs += [f"{where}: unknown card {c}" for c in foe.get("hand", []) + foe.get("board", []) if c not in cards]
         if "reward" in n:
             errs += validate_reward(n["reward"], where, cards, power_ids, pools)
         if n["type"] == "event":

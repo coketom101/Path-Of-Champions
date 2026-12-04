@@ -251,6 +251,19 @@ func why_locked(champ_id):
 func is_unlocked(champ_id):
 	return why_locked(champ_id) == ""
 
+# Adventures can need wins or finished adventures: "unlock": {"adventures_won": n, "completed": [adventure ids]}.
+func why_adventure_locked(adv_id):
+	var adv = db.adventures.get(adv_id, {})
+	var req = adv.get("unlock", {})
+	if req.is_empty() or profile.get("sandbox", false):
+		return ""
+	if profile["adventures"]["won"] < int(req.get("adventures_won", 0)):
+		return "Win %d adventure(s) to unlock." % int(req["adventures_won"])
+	for other in req.get("completed", []):
+		if int(profile["adventures"]["completed"].get(other, 0)) <= 0:
+			return "Finish %s to unlock." % db.adventures.get(other, {}).get("name", other)
+	return ""
+
 # ---------- relics ----------
 func grant_relic(relic_id):
 	var inv = profile["relics"]

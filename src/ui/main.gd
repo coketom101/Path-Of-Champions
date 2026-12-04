@@ -22,7 +22,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.16.0"
+const VERSION = "0.17.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -142,6 +142,14 @@ func start_adventure(adventure_id, who, seed_value = -1):
 		return
 	if db.champions.has(who) and not progression.is_unlocked(who):
 		message = progression.why_locked(who)
+		menus.show_adventures()
+		return
+	if progression.why_adventure_locked(adventure_id) != "":
+		message = progression.why_adventure_locked(adventure_id)
+		menus.show_adventures()
+		return
+	if db.champions.has(who) and not db.adventures[adventure_id]["champions"].has(who):
+		message = "That champion can't take this adventure."
 		menus.show_adventures()
 		return
 	run = AdventureRun.new(db)
@@ -1480,6 +1488,12 @@ func screenshot_setup(scenario):
 			for id in ["base:kaito_4", "base:varek", "base:gorm", "base:sorvane", "base:specimen_v_3", "base:grask_3", "base:velzhar",
 					"base:legion_soldier", "base:morsel", "base:lab_drone", "base:rift_touch", "base:feast"]:
 				_card_widget(flow2, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"adventures2":
+			profile["adventures"]["won"] = 2
+			profile["adventures"]["completed"] = {"base:adv_ashen_road": 1}
+			menus.show_adventures()
+		"adventure_pick":
+			menus.show_adventure_champions("base:adv_frostmere")
 		"cards3":
 			_clear_screen()
 			var flow4 = HFlowContainer.new()
@@ -1583,6 +1597,20 @@ func screenshot_setup(scenario):
 			for n in ["s1", "s2", "s3", "b_blessing"]:
 				progression.unlock_node("base:const_veyra", n)
 			menus.show_constellation("base:champ_veyra")
+		"map_crown", "boss_phase":
+			saves.delete_run(PROFILE)
+			profile["sandbox"] = true
+			start_adventure("base:adv_crown_of_ash", "base:starter_veyra", 42)
+			if scenario == "boss_phase":
+				run.state["position"] = "j1"
+				run.state["completed"] = ["a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1", "i1", "j1"]
+				run.enter("k1")
+				show_run()
+				_on_confirm_mulligan()
+				game.players[FOE]["nexus"] = game.players[FOE]["max_nexus"] / 2 + 1
+				game.damage_nexus(FOE, 2)
+				game._resolve_events()
+				_refresh()
 		"map", "reward", "shop", "event", "adventure_combat", "item_reward":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)

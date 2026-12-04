@@ -699,7 +699,8 @@
             "foreseen",
             "landmark_destroyed",
             "enemy_frostbitten",
-            "on_support"
+            "on_support",
+            "nexus_half"
           ]
         },
         "conditions": {

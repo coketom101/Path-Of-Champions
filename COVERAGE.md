@@ -16,7 +16,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 
 ## Effect engine
 - Done: trigger/condition/target/effect/limit pipeline with loop guard; per round/battle/adventure limits; expressions, counters, scaling; imports validated, never run.
-- Partial: triggers (35; 0.15 added on block, ally blocks, on damaged, heal, draw, discard, create, Forge, Foresee, landmark destroyed, enemy Frostbitten, Support; missing on battle won, on adventure finished); effects (41; 0.15 added cost changes, hand buffs, give items, discard, Toss, Forge, copy spells, Foresee, Conjure; missing gold in battle, duplicate landmarks).
+- Partial: triggers (36; 0.17 added nexus_half; 0.15 added on block, ally blocks, on damaged, heal, draw, discard, create, Forge, Foresee, landmark destroyed, enemy Frostbitten, Support; missing on battle won, on adventure finished); effects (41; 0.15 added cost changes, hand buffs, give items, discard, Toss, Forge, copy spells, Foresee, Conjure; missing gold in battle, duplicate landmarks).
 
 ## Champions and progression
 - Done: full champion kit for all 7; levels 1-50 with editable rewards and template; XP, fragments, unlock rules.
@@ -31,8 +31,9 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 
 ## Adventures and encounters
 - Done: branching map with 10 stop types and editor; adventure settings; encounters (deck, Nexus, mana, hand, board, powers, AI style) with editor and playtest.
-- Partial: content (1 adventure, difficulty 1); boss phases/objectives (only via powers).
-- Missing: card upgrade, removal, support champion, treasure, secret boss stops; map art, music, region/unlock requirements; random adventures. (Item stops and enemy card items added in 0.13.)
+- Done (0.17): 7 adventures (difficulty 1 to 5, 2 Nightmare), unlock rules (wins, completed adventures), region and map art, mutators (enemy/player powers, enemy Nexus, enemy card items), enemy starting mana, spell mana, hand and board, boss phases at half Nexus (nexus_half).
+- Partial: boss objectives (only via powers); Nightmare tuned for players with progression, not checked by players.
+- Missing: card upgrade, removal, support champion, treasure, secret boss stops; music; random adventures. (Item stops and enemy card items added in 0.13.)
 
 ## Enemy AI
 - Partial: effect-reading AI with 5 styles (one step ahead; weak with spells and sacrifice; no level-up or alt-win planning); hidden info by convention only.
@@ -41,7 +42,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## Studio, sandbox, modes, packs
 - Done: card/power/relic/deck/battle editors with rule builder etc.; constellation and map editors; sandbox lab, tools, replay, state view, profile; normal and custom adventures; pack manager.
 - Partial: champion editor (basic fields); sandbox relic-combination switch and run-deck editing.
-- Done (0.13): card item editor (Items tab). Done (0.14): reward editor (Rewards tab: reward profiles with currencies per battle, per adventure, win and loss, relic payouts, multiplier) and a Settings screen (reward profile, sandbox replay pace, full screen; partial: no audio or key settings yet). Missing: custom art import; weekly, Nightmare, monthly, endless, boss rush, randomised, daily seeded, draft, double champion, constellation challenge modes; art/music/sound in packs; file browser.
+- Done (0.13): card item editor (Items tab). Done (0.14): reward editor (Rewards tab: reward profiles with currencies per battle, per adventure, win and loss, relic payouts, multiplier) and a Settings screen (reward profile, sandbox replay pace, full screen; partial: no audio or key settings yet). Missing: custom art import; weekly, monthly, endless, boss rush, randomised, daily seeded, draft, double champion, constellation challenge modes; art/music/sound in packs; file browser.
 
 ## Interface, saves, testing, release
 - Done: all main screens; saves (profiles, progression, mid-run, backups, migration); tests and seeded simulator; this coverage report.
