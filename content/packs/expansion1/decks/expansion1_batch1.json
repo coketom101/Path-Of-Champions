@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_wynn",
+      "name": "Bone-Caster (starter)",
+      "champion": "expansion1:wynn",
+      "format": "starter",
+      "cards": {
+        "expansion1:wynn": 2,
+        "expansion1:loaded_bone": 3,
+        "expansion1:double_or_nothing": 2,
+        "expansion1:fold": 2,
+        "expansion1:bonecaster_apprentice": 3,
+        "expansion1:high_roller": 2,
+        "base:recruit": 2,
+        "base:duelist": 2,
+        "base:troll": 2,
+        "base:shieldbearer": 3,
+        "base:bolt": 2,
+        "base:scribe": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_twins",
+      "name": "Split Crown (starter)",
+      "champion": "expansion1:corwen",
+      "format": "starter",
+      "cards": {
+        "expansion1:corwen": 2,
+        "expansion1:ilka": 2,
+        "expansion1:call_of_the_twins": 2,
+        "expansion1:half_crown_vow": 3,
+        "expansion1:twin_arrows": 3,
+        "expansion1:twinholt_shieldmaiden": 3,
+        "expansion1:hunt_sworn_ranger": 3,
+        "base:shieldbearer": 2,
+        "base:moth": 2,
+        "base:reef_runner": 2,
+        "base:greyhollow_sentinel": 2,
+        "base:ward": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_orrin",
+      "name": "Sigil-Scribe (starter)",
+      "champion": "expansion1:orrin",
+      "format": "starter",
+      "cards": {
+        "expansion1:orrin": 2,
+        "expansion1:wet_ink": 3,
+        "expansion1:inkblade_duelist": 3,
+        "expansion1:salve_seal": 3,
+        "expansion1:ash_seal": 2,
+        "expansion1:doorframe_golem": 2,
+        "base:shieldbearer": 3,
+        "base:troll": 2,
+        "base:bolt": 2,
+        "base:scribe": 2,
+        "base:greyhollow_sentinel": 2,
+        "base:spark": 2
+      }
+    }
+  ]
+}

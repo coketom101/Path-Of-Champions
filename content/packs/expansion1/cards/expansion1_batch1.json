@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:loaded_bone",
+      "name": "Loaded Bone",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Add 1 Fortune.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "fortune",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 40
+      }
+    },
+    {
+      "id": "expansion1:double_or_nothing",
+      "name": "Double or Nothing",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "If your Fortune is 10 or less, double it. Otherwise draw 1.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "fortune",
+          "amount": {
+            "counter": "fortune"
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">",
+              "right": 20
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:fold",
+      "name": "Fold",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "If your Fortune is over 21, set it to 0. Draw 1.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "fortune",
+          "amount": {
+            "sub": [
+              0,
+              {
+                "counter": "fortune"
+              }
+            ]
+          },
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">",
+              "right": 21
+            }
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:bonecaster_apprentice",
+      "name": "Bonecaster Apprentice",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "random": [
+                  1,
+                  6
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Add 1 to 6 Fortune at random.",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "expansion1:high_roller",
+      "name": "High Roller",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 3,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">=",
+              "right": 15
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If your Fortune is 15 or more, grant me +3|+0 and Overwhelm.",
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:wynn",
+      "name": "Wynn Ashgrave",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "expansion1:power_the_table",
+              "unique": true
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "random": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "sub": [
+                  21,
+                  {
+                    "counter": "fortune"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">=",
+              "right": 17
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": "<=",
+              "right": 20
+            },
+            {
+              "type": "chance",
+              "percent": 50
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Open the Table. When you play a card, add 1 to 3 Fortune at random. Round End: at 17 to 20 Fortune, flip a coin; on heads it becomes 21. Level up: a Jackpot.",
+      "champion": true,
+      "level_up": {
+        "counter": "jackpots",
+        "at_least": 1,
+        "into": "expansion1:wynn_2"
+      },
+      "art": {
+        "motif": "skull",
+        "hue": 40
+      }
+    },
+    {
+      "id": "expansion1:wynn_2",
+      "name": "Wynn, the House Always Wins",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "expansion1:power_the_table",
+              "unique": true
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "random": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "sub": [
+                  21,
+                  {
+                    "counter": "fortune"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">=",
+              "right": 17
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": "<=",
+              "right": 20
+            },
+            {
+              "type": "chance",
+              "percent": 50
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card, add 1 to 3 Fortune at random. Round End: at 17 to 20 Fortune, flip a coin; on heads it becomes 21. Jackpots grant your allies +3|+3 instead of +1|+1. With 4 Jackpots, you win at Round End.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 40
+      }
+    },
+    {
+      "id": "expansion1:ilka",
+      "name": "Ilka Brightwater",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When an ally strikes the enemy Nexus, add 1 Hunt. Level up: 4 Guard.",
+      "champion": true,
+      "level_up": {
+        "counter": "guard",
+        "at_least": 4,
+        "into": "expansion1:ilka_2"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:ilka_2",
+      "name": "Ilka, Rider of the Gate",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 3,
+      "keywords": [
+        "quick_attack",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board",
+              "card": "expansion1:corwen_2"
+            },
+            {
+              "type": "champion_on_board",
+              "card": "expansion1:ilka_2"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally strikes the enemy Nexus, add 1 Hunt and deal 1 more to it. When I strike the enemy Nexus, grant your champions +1|+1. Round Start: if both twins are levelled, they get +2|+2 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:call_of_the_twins",
+      "name": "Call of the Twins",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Draw Corwen and Ilka from your deck.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1,
+          "card": "expansion1:corwen"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "card": "expansion1:ilka"
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:half_crown_vow",
+      "name": "Half-Crown Vow",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +1|+3 this round. If both twins are on the board, draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 3,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_2"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "crown",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:twin_arrows",
+      "name": "Twin Arrows",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy. If Ilka is on the board, deal 3 instead.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "expansion1:ilka"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "expansion1:ilka_2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3,
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:twinholt_shieldmaiden",
+      "name": "Twinholt Shieldmaiden",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "guard",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I block, add 1 Guard.",
+      "art": {
+        "motif": "banner",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:hunt_sworn_ranger",
+      "name": "Hunt-Sworn Ranger",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "expansion1:corwen",
+      "name": "Corwen Brightwater",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "guard",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When an ally blocks, grant it +0|+2 this round and add 1 Guard. Level up: 4 Hunt.",
+      "champion": true,
+      "level_up": {
+        "counter": "hunt",
+        "at_least": 4,
+        "into": "expansion1:corwen_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:corwen_2",
+      "name": "Corwen, Warden of the Gate",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 8,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "guard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:ilka"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:ilka_2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board",
+              "card": "expansion1:corwen_2"
+            },
+            {
+              "type": "champion_on_board",
+              "card": "expansion1:ilka_2"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally blocks, grant it +1|+2 this round and add 1 Guard. When Ilka is summoned, give her Barrier this round. Round Start: if both twins are levelled, they get +2|+2 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:wet_ink",
+      "name": "Wet Ink",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Mark a random sigil (nothing if it is already full).",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_blood"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_blood",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_blood"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ward"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_ward",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ward"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ember"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_ember",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ember"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_tide"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_tide",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_tide"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_crown"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_crown",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_crown"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_star"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_star",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_star"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "add_counter",
+                "counter": "marks",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ash"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              },
+              {
+                "op": "add_counter",
+                "counter": "sigil_ash",
+                "amount": 1,
+                "conditions": [
+                  {
+                    "type": "compare",
+                    "left": {
+                      "counter": "sigil_ash"
+                    },
+                    "op": "<=",
+                    "right": 1
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:inkblade_duelist",
+      "name": "Inkblade Duelist",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "expansion1:salve_seal",
+      "name": "Salve Seal",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Heal an ally 2 and your Nexus 2.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "lantern",
+        "hue": 180
+      }
+    },
+    {
+      "id": "expansion1:ink_shade",
+      "name": "Ink Shade",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "ephemeral"
+      ],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:ash_seal",
+      "name": "Ash Seal",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Summon an Ink Shade (1|1 Ephemeral). Create a Wet Ink in hand.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:ink_shade"
+        },
+        {
+          "op": "create",
+          "card": "expansion1:wet_ink"
+        }
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:doorframe_golem",
+      "name": "Doorframe Golem",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "marks"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If 6 or more marks are set, grant me +3|+3 and Barrier.",
+      "art": {
+        "motif": "anvil",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:orrin",
+      "name": "Orrin Sevenfold",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "expansion1:power_the_door",
+              "unique": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Begin the Door. Level up: 7 marks.",
+      "champion": true,
+      "level_up": {
+        "counter": "marks",
+        "at_least": 7,
+        "into": "expansion1:orrin_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:orrin_2",
+      "name": "Orrin, the Door Ajar",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "expansion1:power_the_door",
+              "unique": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "marks"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the door opens"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "marks"
+              },
+              "op": ">=",
+              "right": 14
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If 12 or more marks are set, grant me Barrier this round. Round End: If all 14 marks are set, you win.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    }
+  ]
+}

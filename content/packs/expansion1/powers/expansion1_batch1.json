@@ -1,0 +1,818 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:power_the_table",
+      "name": "The Table",
+      "rarity": "legendary",
+      "text": "Round End: exactly 21 Fortune is a Jackpot (deal 5 to the enemy Nexus, draw 2, allies get +1|+1, or +3|+3 with levelled Wynn). Over 21 is a Bust (pay 2 from your Nexus). Either way Fortune goes back to 0. Levelled Wynn on the board after 4 Jackpots: you win.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 5
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "jackpots",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:wynn_2"
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "fortune"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": "==",
+              "right": 21
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  2,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "fortune"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">",
+              "right": 21
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the house pays out"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "jackpots"
+              },
+              "op": ">=",
+              "right": 4
+            },
+            {
+              "type": "champion_on_board",
+              "card": "expansion1:wynn_2"
+            }
+          ]
+        }
+      ],
+      "token": true
+    },
+    {
+      "id": "expansion1:star_wynn_1",
+      "name": "Lucky Start I",
+      "rarity": "legendary",
+      "text": "Game Start: Add 5 Fortune.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": 5
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wynn"
+    },
+    {
+      "id": "expansion1:star_wynn_3",
+      "name": "Lucky Start III",
+      "rarity": "legendary",
+      "text": "Game Start: Add 5 Fortune and create a Loaded Bone in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": 5
+            },
+            {
+              "op": "create",
+              "card": "expansion1:loaded_bone"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wynn"
+    },
+    {
+      "id": "expansion1:star_wynn_6",
+      "name": "Close Enough",
+      "rarity": "legendary",
+      "text": "Round End: If your Fortune is 19 or 20, deal 3 to the enemy Nexus and set Fortune to 0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "fortune"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">=",
+              "right": 19
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": "<=",
+              "right": 20
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wynn"
+    },
+    {
+      "id": "expansion1:star_twins_1",
+      "name": "Bond I",
+      "rarity": "legendary",
+      "text": "Game Start: Draw Ilka from your deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "expansion1:ilka"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_twins"
+    },
+    {
+      "id": "expansion1:star_twins_3",
+      "name": "Bond III",
+      "rarity": "legendary",
+      "text": "Game Start: Draw Corwen and Ilka from your deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "expansion1:corwen"
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "expansion1:ilka"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_twins"
+    },
+    {
+      "id": "expansion1:star_twins_6",
+      "name": "One Crown",
+      "rarity": "legendary",
+      "text": "Round Start: If both twins are on the board, grant them +2|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_2"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_twins"
+    },
+    {
+      "id": "expansion1:power_the_door",
+      "name": "The Unfinished Door",
+      "rarity": "legendary",
+      "text": "Seven sigils, each marked twice: Blood (an ally kills), Ward (an ally blocks), Ember (you cast a spell), Tide (you heal), Crown (you play a champion), Star (an ally strikes the enemy Nexus) and Ash (an ally dies).",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "marks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sigil_blood",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "sigil_blood"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "marks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sigil_ward",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "sigil_ward"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "marks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sigil_ember",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "sigil_ember"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "marks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sigil_tide",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "sigil_tide"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "marks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sigil_crown",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "sigil_crown"
+              },
+              "op": "<=",
+              "right": 1
+            },
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "marks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sigil_star",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "sigil_star"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "marks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sigil_ash",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "sigil_ash"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "token": true
+    },
+    {
+      "id": "expansion1:star_orrin_1",
+      "name": "First Strokes I",
+      "rarity": "legendary",
+      "text": "Game Start: Begin the Door.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "expansion1:power_the_door",
+              "unique": true
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_orrin"
+    },
+    {
+      "id": "expansion1:star_orrin_3",
+      "name": "First Strokes III",
+      "rarity": "legendary",
+      "text": "Game Start: Begin the Door and mark a random sigil.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "expansion1:power_the_door",
+              "unique": true
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_blood"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_blood",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_blood"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ward"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ward",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ward"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ember"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ember",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ember"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_tide"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_tide",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_tide"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_crown"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_crown",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_crown"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_star"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_star",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_star"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ash"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ash",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ash"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_orrin"
+    },
+    {
+      "id": "expansion1:star_orrin_6",
+      "name": "The Door Opens",
+      "rarity": "legendary",
+      "text": "Round Start: If 12 or more marks are set, grant your champions Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "marks"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_orrin"
+    }
+  ]
+}
