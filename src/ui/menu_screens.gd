@@ -526,6 +526,7 @@ func _relic_tab(body, id):
 		if slots[i] != "":
 			var r = db().relics[slots[i]]
 			ui._add_label(v, r["text"], 12, RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
+	_builds_section(body, id)
 	UITheme.caption(ui._add_label(body, "RELIC INVENTORY", 13))
 	if _relic_ids().is_empty():
 		ui._add_label(body, "No relics yet. Bosses and some rewards give relics; champion levels unlock signature relics.", 13, UITheme.DIM)
@@ -533,6 +534,53 @@ func _relic_tab(body, id):
 		var r = db().relics[rid]
 		var l = ui._add_label(body, "%s  x%d   -   %s" % [r["name"], int(ui.profile["relics"].get(rid, 0)), r["text"]], 13)
 		l.add_theme_color_override("font_color", RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
+
+# Saved relic builds: name the current loadout and switch between builds outside an adventure.
+func _builds_section(body, id):
+	UITheme.caption(ui._add_label(body, "SAVED BUILDS", 13))
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	body.add_child(row)
+	var name_box = LineEdit.new()
+	name_box.placeholder_text = "Build name"
+	name_box.custom_minimum_size.x = 220
+	name_box.max_length = 30
+	row.add_child(name_box)
+	ui._add_button(row, "Save current relics", _on_save_build.bind(id, name_box))
+	var builds = prog().relic_builds(id)
+	if builds.is_empty():
+		ui._add_label(body, "No saved builds yet. Equip relics, name the build and save it.", 13, UITheme.DIM)
+	for i in range(builds.size()):
+		var b = builds[i]
+		var line = HBoxContainer.new()
+		line.add_theme_constant_override("separation", 8)
+		body.add_child(line)
+		var names = []
+		for rid in b["relics"]:
+			if str(rid) != "":
+				names.append(db().relics.get(rid, {}).get("name", "(missing relic)"))
+		var l = ui._add_label(line, "%s:  %s" % [b["name"], ", ".join(PackedStringArray(names)) if not names.is_empty() else "(no relics)"], 13)
+		l.custom_minimum_size.x = 420
+		ui._add_button(line, "Equip", _on_apply_build.bind(id, i))
+		ui._add_button(line, "Delete", _on_delete_build.bind(id, i))
+
+func _on_save_build(id, name_box):
+	ui.message = prog().save_relic_build(id, name_box.text)
+	if ui.message == "":
+		ui.message = "Build saved."
+		ui.saves.save(ui.PROFILE, ui.profile)
+	show_champions(id)
+
+func _on_apply_build(id, index):
+	var problems = prog().apply_relic_build(id, index)
+	ui.message = "Build equipped." if problems.is_empty() else "Equipped what was possible. " + " ".join(PackedStringArray(problems))
+	ui.saves.save(ui.PROFILE, ui.profile)
+	show_champions(id)
+
+func _on_delete_build(id, index):
+	prog().delete_relic_build(id, index)
+	ui.saves.save(ui.PROFILE, ui.profile)
+	show_champions(id)
 
 func _relic_ids():
 	var out = []

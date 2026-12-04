@@ -42,6 +42,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:siphon",
+        "base:mourner"
       ]
     },
     {
@@ -85,6 +89,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:charm",
+        "base:satchel"
       ]
     },
     {
@@ -120,6 +128,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:warcry",
+        "base:leech"
       ]
     },
     {
@@ -163,6 +175,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:rime_thrall",
+        "base:chill"
       ]
     },
     {
@@ -206,6 +222,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:gear_sprite",
+        "base:overclock"
       ]
     },
     {
@@ -251,6 +271,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:bone_wisp",
+        "base:soul_harvest"
       ]
     },
     {
@@ -296,6 +320,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:powder_imp",
+        "base:reef_runner"
       ]
     },
     {
@@ -339,6 +367,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:mountain_herb",
+        "base:palm_strike"
       ]
     },
     {
@@ -384,6 +416,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:rivals_call",
+        "base:ash_guard"
       ]
     },
     {
@@ -429,6 +465,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:marsh_imp",
+        "base:gluttonous_grub"
       ]
     },
     {
@@ -474,6 +514,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:spend_the_ranks",
+        "base:dominion_recruiter"
       ]
     },
     {
@@ -519,6 +563,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:lab_drone",
+        "base:assimilate"
       ]
     },
     {
@@ -564,6 +612,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:steppe_hound",
+        "base:war_howl"
       ]
     },
     {
@@ -609,6 +661,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:rift_fragment",
+        "base:rift_touch"
       ]
     },
     {
@@ -652,6 +708,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:apprentice_smith",
+        "base:hearthsteel_hammer"
       ]
     },
     {
@@ -695,6 +755,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:seers_glance",
+        "base:lantern_ghost"
       ]
     },
     {
@@ -740,6 +804,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:chant_of_echoes",
+        "base:echo_novice"
       ]
     },
     {
@@ -785,6 +853,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:night_watch",
+        "base:watchful_sentry"
       ]
     },
     {
@@ -830,6 +902,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:banner_squire",
+        "base:forward_march"
       ]
     },
     {
@@ -875,6 +951,10 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
+      ],
+      "support_cards": [
+        "base:junk_rat",
+        "base:rummage"
       ]
     }
   ]

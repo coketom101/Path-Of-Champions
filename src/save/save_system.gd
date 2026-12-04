@@ -63,7 +63,7 @@ func migrate(data) -> Variant:
 	data["adventures"] = adv
 	# Version 3 adds champion progress, relic inventory and relic loadouts.
 	# Version 4 adds currencies and constellations.
-	for key in ["champions", "relics", "loadouts", "settings", "currencies", "constellations", "active_constellation"]:
+	for key in ["champions", "relics", "loadouts", "relic_builds", "settings", "currencies", "constellations", "active_constellation"]:
 		if typeof(data.get(key)) != TYPE_DICTIONARY:
 			data[key] = {}
 	data["save_version"] = VERSION

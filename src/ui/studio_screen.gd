@@ -12,7 +12,7 @@ const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "re
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
-	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item"}
+	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion"}
 const CURRENCY_LABELS = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const MAX_UI_DEPTH = 3
@@ -848,6 +848,9 @@ func _champion_form(form):
 	_enum(form, "Champion card", _card_ids(true), d, "card")
 	_enum(form, "Starting deck", _ids_of("decks"), d, "starter_deck")
 	_enum(form, "Signature relic", [""] + _ids_of("relics"), d, "signature_relic", "(none)")
+	_id_list(form, "Support cards", d, "support_cards", _card_ids(), true)
+	if d.get("support_cards", []).is_empty():
+		d.erase("support_cards")
 	var unlock = d.get("unlock", {})
 	d["unlock"] = unlock
 	_int(form, "Adventure wins to unlock", unlock, "adventures_won", 0, 99)
@@ -1353,6 +1356,8 @@ func _star_form(form, d, n):
 	_int_opt(form, "Starting gold", eff, "start_gold", -100, 100)
 	_int_opt(form, "Healing bonus", eff, "heal_bonus", -50, 50)
 	_int_opt(form, "Relic slots", eff, "relic_slots", 0, 3)
+	_int_opt(form, "Revives", eff, "revives", 0, 5)
+	_int_opt(form, "Rerolls", eff, "rerolls", 0, 9)
 	_id_list(form, "Powers", eff, "powers", _ids_of("powers"))
 	_id_list(form, "Cards in deck", eff, "cards", _card_ids(), true)
 	_id_list(form, "Relics", eff, "relics", _ids_of("relics"))
@@ -1456,9 +1461,11 @@ func _reward_editor(form, owner, key, title):
 	_int_opt(form, "Gold", r, "gold", -999, 999)
 	_int_opt(form, "Heal", r, "heal", 0, 99)
 	_int_opt(form, "Max Nexus", r, "max_nexus", 0, 20)
-	_enum(form, "Choose one", ["", "card", "power", "relic", "item"], r, "choose", "(no choice)")
+	_enum(form, "Choose one", Vocab.REWARD_CHOICES, r, "choose", "(no choice)")
 	if r.get("choose", "") != "":
 		_int_opt(form, "Options shown (0 = 3)", r, "count", 0, 5)
+	if r.get("choose", "") == "champion":
+		_int_opt(form, "Champion copies (0 = 2)", r, "copies", 0, 3)
 
 func _event_editor(form, n):
 	var ev = n.get("event", {"text": "", "options": []})

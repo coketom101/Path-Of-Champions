@@ -5,7 +5,7 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
-const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item"]
+const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"]
 const ITEM_PRICES = {"common": 25, "rare": 40, "epic": 60, "legendary": 80}
 
 var db
@@ -50,6 +50,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = []):
 		"deck": deck, "nexus": nexus, "max_nexus": nexus, "relics": relics.duplicate(), "relics_found": [], "xp": 0,
 		"heal_bonus": int(bonuses.get("heal_bonus", 0)), "persist": {"counters": {}, "uses": {}},
 		"gold": int(begin.get("gold", 0)) + int(bonuses.get("start_gold", 0)), "powers": powers,
+		"revives": int(begin.get("revives", 0)) + int(bonuses.get("revives", 0)),
+		"rerolls": int(begin.get("rerolls", 0)) + int(bonuses.get("rerolls", 0)), "supports": [],
 		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
 		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
 		"powers_gained": 0, "damage_taken": 0}}
@@ -101,7 +103,7 @@ func enter(node_id):
 			state["offer"] = _make_shop(n.get("shop", {}))
 		"healer":
 			state["status"] = "healer"
-		"card", "power", "relic", "item":
+		"card", "power", "relic", "item", "champion":
 			_grant(n.get("reward", {"choose": n["type"]}))
 		"gold":
 			_grant(n.get("reward", {}))
@@ -133,7 +135,8 @@ func _grant(reward):
 		var options = _roll_choices(choose, int(reward.get("count", 3)), reward.get("pool", ""))
 		if not options.is_empty():
 			state["status"] = "reward"
-			state["offer"] = {"kind": choose, "options": options}
+			state["offer"] = {"kind": choose, "options": options, "count": int(reward.get("count", 3)),
+				"pool": reward.get("pool", ""), "copies": int(reward.get("copies", 2))}
 			_sync_rng()
 			return
 	_finish_node()
@@ -199,8 +202,13 @@ func finish_combat(winner, nexus_left, persist = null):
 	if not state.has("persist"):
 		state["persist"] = {"counters": {}, "uses": {}}
 	if winner != 0:
-		state["status"] = "lost"
 		state["combat"] = {}
+		# A revive token restarts this battle (new shuffle, same Nexus as before it) instead of ending the run.
+		if int(state.get("revives", 0)) > 0:
+			state["status"] = "defeated"
+			_log("Defeated at %s (a revive can retry it)" % current_node().get("name", "a battle"))
+			return true
+		state["status"] = "lost"
 		_log("Defeated at " + current_node().get("name", "a battle"))
 		return true
 	state["stats"]["damage_taken"] += max(0, state["nexus"] - nexus_left)
@@ -213,6 +221,84 @@ func finish_combat(winner, nexus_left, persist = null):
 	_log("Victory: " + current_node().get("name", "battle"))
 	_grant(current_node().get("reward", {}))
 	return true
+
+# ---------- revive tokens ----------
+func use_revive():
+	if state["status"] != "defeated" or int(state.get("revives", 0)) <= 0:
+		return false
+	state["revives"] = int(state["revives"]) - 1
+	state["stats"]["revives_used"] = int(state["stats"].get("revives_used", 0)) + 1
+	state["status"] = "combat"
+	state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": []}
+	_log("Revived: retrying " + current_node().get("name", "the battle"))
+	_sync_rng()
+	return true
+
+func give_up():
+	if state["status"] != "defeated":
+		return false
+	state["status"] = "lost"
+	_log("Adventure ended at " + current_node().get("name", "a battle"))
+	return true
+
+# ---------- rerolls ----------
+func why_cannot_reroll():
+	if state["status"] != "reward":
+		return "There is nothing to reroll."
+	if int(state.get("rerolls", 0)) <= 0:
+		return "No rerolls left."
+	return ""
+
+# Spends a reroll for new options. Options just shown are left out when there are enough others.
+func reroll():
+	if why_cannot_reroll() != "":
+		return false
+	var offer = state["offer"]
+	var old = offer["options"]
+	var fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), old)
+	if fresh.size() < old.size():
+		fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""))
+	if fresh.is_empty():
+		return false
+	offer["options"] = fresh
+	state["rerolls"] = int(state["rerolls"]) - 1
+	state["stats"]["rerolls_used"] = int(state["stats"].get("rerolls_used", 0)) + 1
+	_log("Rerolled the reward")
+	_sync_rng()
+	return true
+
+# ---------- support champions ----------
+# A support champion adds `copies` of its champion card and its support cards (champions.json "support_cards").
+func support_cards(champ_id, copies = 2):
+	var c = db.champions[champ_id]
+	var out = []
+	for i in range(copies):
+		out.append(c["card"])
+	for id in c.get("support_cards", []):
+		if db.cards.has(id):
+			out.append(id)
+	return out
+
+func _support_candidates(pool_name):
+	var pools = adventure().get("pools", {})
+	var ids = pools.get(pool_name if pool_name != "" else "champions", [])
+	if ids.is_empty():
+		ids = db.champions.keys()
+		ids.sort()
+	var in_deck = {}
+	for id in state["deck"]:
+		in_deck[db.base_of(id)] = true
+	var out = []
+	for id in ids:
+		if db.champions.has(id) and id != state.get("champion_id", "") and not in_deck.has(db.champions[id]["card"]):
+			out.append(id)
+	return out
+
+func _add_support(champ_id, copies):
+	for id in support_cards(champ_id, copies):
+		state["deck"].append(id)
+	state["supports"] = state.get("supports", []) + [champ_id]
+	_log("Support champion joined: " + db.champions[champ_id]["name"])
 
 # ---------- rewards ----------
 func _pool(kind, pool_name):
@@ -286,11 +372,17 @@ func _apply_item(deck_index, item_id, expected = ""):
 	_log("Item: %s on %s" % [db.items[item_id]["name"], db.cards[id]["name"]])
 	return true
 
-func _roll_choices(kind, count, pool_name):
+func _roll_choices(kind, count, pool_name, exclude = []):
 	if kind == "item":
-		return _roll_item_offers(count, pool_name)
+		var offers = _roll_item_offers(count + exclude.size(), pool_name)
+		var seen = exclude.map(func(o): return o["item"])
+		var kept = offers.filter(func(o): return not seen.has(o["item"]))
+		return kept.slice(0, count)
 	var candidates = []
-	for id in _pool(kind, pool_name):
+	var source = _support_candidates(pool_name) if kind == "champion" else _pool(kind, pool_name)
+	for id in source:
+		if exclude.has(id):
+			continue
 		if kind == "power" and state["powers"].has(id):
 			continue
 		if kind == "relic" and state["relics_found"].has(id):
@@ -327,6 +419,8 @@ func choose_reward(index):
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
 			_add_card(id)
+		elif offer["kind"] == "champion":
+			_add_support(id, int(offer.get("copies", 2)))
 		elif offer["kind"] == "item":
 			_apply_item(int(id["index"]), id["item"], id["card"])
 		elif offer["kind"] == "relic":

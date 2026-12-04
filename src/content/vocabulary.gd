@@ -117,10 +117,11 @@ const ITEM_SLOTS = ["unit", "champion", "spell", "equipment", "landmark"]
 const ART_MOTIFS = ["crown", "flame", "eye", "skull", "gear", "wave", "snowflake", "horns", "blade", "spiral", "sun", "helix", "maw", "banner", "anvil", "moon", "mirror", "lantern", "claw"]
 const CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"]
 const STAR_NODE_KINDS = ["star", "bonus", "regional", "custom"]
-const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "powers", "cards", "relics", "items"]
-const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item"]
+const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"]
+const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"]
+const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion"]
 const COMBAT_NODE_TYPES = ["encounter", "elite", "boss"]
-const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool"]
+const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies"]
 const RESTRICTIONS = {"per_round": "times per round", "per_game": "times per battle", "per_adventure": "times per adventure"}
 
 # Default values the editor fills in when a new op or condition is picked.

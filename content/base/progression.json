@@ -80,11 +80,25 @@
           "text": "Second relic slot"
         },
         {
+          "level": 5,
+          "reward": {
+            "rerolls": 1
+          },
+          "text": "Start adventures with 1 reroll"
+        },
+        {
           "level": 6,
           "reward": {
             "start_gold": 10
           },
           "text": "+10 starting gold"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "revives": 1
+          },
+          "text": "Start adventures with 1 revive"
         },
         {
           "level": 8,
@@ -108,6 +122,13 @@
           "text": "Healers restore 2 more"
         },
         {
+          "level": 14,
+          "reward": {
+            "rerolls": 1
+          },
+          "text": "+1 reroll"
+        },
+        {
           "level": 15,
           "reward": {
             "max_nexus": 3
@@ -129,6 +150,13 @@
           "text": "+3 starting Nexus health"
         },
         {
+          "level": 24,
+          "reward": {
+            "revives": 1
+          },
+          "text": "+1 revive"
+        },
+        {
           "level": 25,
           "reward": {
             "powers": [
@@ -143,6 +171,13 @@
             "start_gold": 20
           },
           "text": "+20 starting gold"
+        },
+        {
+          "level": 33,
+          "reward": {
+            "rerolls": 1
+          },
+          "text": "+1 reroll"
         },
         {
           "level": 35,

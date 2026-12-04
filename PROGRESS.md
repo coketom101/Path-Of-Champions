@@ -139,3 +139,13 @@ Next (gap audit order): adventures 2-5 and Nightmare, support champions and revi
 - Validators (game and Python) check unlocks, mutators and enemy starting setup.
 - Tests: 122 GDScript tests (1513 checks), 21 Python tests.
 Next (gap audit order): support champions, revive tokens, rerolls, saved relic builds; then quests and challenges.
+
+## Version 0.18 (2026-12-04)
+- Revive tokens: losing a battle with a revive left offers "Revive and retry" (the battle restarts with a new shuffle and your Nexus as it was before it) or "End the adventure". Saved mid-defeat too.
+- Rerolls: a Reroll button on every reward choice (cards, powers, relics, items, support champions) gives new options and leaves out the ones just shown where it can.
+- Revives and rerolls come from champion levels (placeholder values: rerolls at 5, 14, 33; revives at 7, 24), constellation stars, or an adventure's start settings. The studio star editor has both.
+- Support champions: new "champion" map stop. Pick one of three other champions; its champion card (2 copies by default) and its support cards join your deck and level up like your own. Every adventure has one support stop. Each champion has two support cards (champions.json `support_cards`, editable in the studio).
+- Saved relic builds: name the current relics on the champion screen, then equip or delete builds later. A build only equips what fits now and says what did not.
+- Simulator: `level=N` and `stars` options play with level bonuses and every star; it uses revives.
+- Tests: 127 GDScript tests (1607 checks), 21 Python tests.
+Next (gap audit order): legend levels, quests, daily/weekly/monthly challenges and achievements.

@@ -21,7 +21,8 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## Champions and progression
 - Done: full champion kit for all 7; levels 1-50 with editable rewards and template; XP, fragments, unlock rules.
 - Partial: roster (20 original champions, 20 factions; 0.12 added 7 from Thomas's concepts, 0.16 added 6 built on the 0.15 rules words); art (procedural, each champion has its own emblem and colour, no image import).
-- Missing: support champions; revive tokens and rerolls; champion achievements and history; legend levels; quests, daily/weekly/monthly challenges, achievements; accelerated profile.
+- Done (0.18): support champions (stop type, support cards per champion), revive tokens, rerolls, saved relic builds.
+- Missing: champion achievements and history; legend levels; quests, daily/weekly/monthly challenges, achievements; accelerated profile.
 
 ## Constellations, relics, items, powers
 - Done: constellations (stars, bonus stars, upgrades, costs, variants, switching); relics (rarities, exclusives, inventory, slots, loadouts); adventure powers (rarities, weights, pools).
@@ -33,7 +34,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 - Done: branching map with 10 stop types and editor; adventure settings; encounters (deck, Nexus, mana, hand, board, powers, AI style) with editor and playtest.
 - Done (0.17): 7 adventures (difficulty 1 to 5, 2 Nightmare), unlock rules (wins, completed adventures), region and map art, mutators (enemy/player powers, enemy Nexus, enemy card items), enemy starting mana, spell mana, hand and board, boss phases at half Nexus (nexus_half).
 - Partial: boss objectives (only via powers); Nightmare tuned for players with progression, not checked by players.
-- Missing: card upgrade, removal, support champion, treasure, secret boss stops; music; random adventures. (Item stops and enemy card items added in 0.13.)
+- Missing: card upgrade, removal, treasure, secret boss stops; music; random adventures. (Item stops and enemy card items added in 0.13.)
 
 ## Enemy AI
 - Partial: effect-reading AI with 5 styles (one step ahead; weak with spells and sacrifice; no level-up or alt-win planning); hidden info by convention only.

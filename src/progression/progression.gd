@@ -96,7 +96,7 @@ func rewards_at(champ_id, lvl):
 # Everything a champion's level gives at the start of an adventure.
 func start_bonuses(champ_id):
 	var lvl = level(champ_id)
-	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "relic_slots": int(template(champ_id).get("base_relic_slots", 1)),
+	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "revives": 0, "rerolls": 0, "relic_slots": int(template(champ_id).get("base_relic_slots", 1)),
 		"powers": [], "cards": [], "items": []}
 	var sources = []
 	for e in all_rewards(champ_id):
@@ -104,7 +104,7 @@ func start_bonuses(champ_id):
 			sources.append(e["reward"])
 	sources.append_array(constellation_effects(champ_id))
 	for r in sources:
-		for key in ["max_nexus", "start_gold", "heal_bonus", "relic_slots"]:
+		for key in ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls"]:
 			b[key] += int(r.get(key, 0))
 		for key in ["powers", "cards"]:
 			for id in r.get(key, []):
@@ -311,6 +311,65 @@ func equip_relic(champ_id, slot, relic_id):
 			current[i] = saved[i]
 	current[slot] = relic_id
 	profile["loadouts"][champ_id] = current
+	return true
+
+# ---------- saved relic builds ----------
+# Named sets of relics per champion, kept on the profile ("relic_builds"). A build only stores ids;
+# applying it equips what is allowed now and reports what could not be equipped.
+const MAX_BUILDS = 8
+
+func relic_builds(champ_id):
+	if typeof(profile.get("relic_builds")) != TYPE_DICTIONARY:
+		profile["relic_builds"] = {}
+	return profile["relic_builds"].get(champ_id, [])
+
+func save_relic_build(champ_id, build_name):
+	var name = str(build_name).strip_edges()
+	if name == "":
+		return "Give the build a name."
+	var builds = relic_builds(champ_id).duplicate(true)
+	var entry = {"name": name.substr(0, 30), "relics": loadout(champ_id)}
+	for i in range(builds.size()):
+		if builds[i]["name"] == entry["name"]:
+			builds[i] = entry
+			profile["relic_builds"][champ_id] = builds
+			return ""
+	if builds.size() >= MAX_BUILDS:
+		return "At most %d builds per champion." % MAX_BUILDS
+	builds.append(entry)
+	profile["relic_builds"][champ_id] = builds
+	return ""
+
+# Returns the problems (relics that could not be equipped); an empty list means the build applied fully.
+func apply_relic_build(champ_id, index):
+	var builds = relic_builds(champ_id)
+	if index < 0 or index >= builds.size():
+		return ["No such build."]
+	var problems = []
+	var want = builds[index]["relics"]
+	var slots = loadout(champ_id).size()
+	# Empty every slot first, so a relic can move to another slot.
+	profile["loadouts"][champ_id] = []
+	for i in range(slots):
+		var rid = str(want[i]) if i < want.size() else ""
+		if rid == "":
+			continue
+		var why = why_cannot_equip(champ_id, i, rid)
+		if why == "":
+			equip_relic(champ_id, i, rid)
+		else:
+			problems.append("%s: %s" % [db.relics.get(rid, {}).get("name", rid), why])
+	for i in range(slots, want.size()):
+		if str(want[i]) != "":
+			problems.append("%s: that relic slot is locked." % db.relics.get(want[i], {}).get("name", want[i]))
+	return problems
+
+func delete_relic_build(champ_id, index):
+	var builds = relic_builds(champ_id).duplicate(true)
+	if index < 0 or index >= builds.size():
+		return false
+	builds.remove_at(index)
+	profile["relic_builds"][champ_id] = builds
 	return true
 
 func equipped_relics(champ_id):

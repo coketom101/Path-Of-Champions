@@ -11,7 +11,7 @@ UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy
                "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy"}
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
-NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item"}
+NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"}
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
@@ -123,6 +123,9 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
             errors.append(f"{cid}: unknown progression template")
         if c.get("signature_relic") and c["signature_relic"] not in relic_ids:
             errors.append(f"{cid}: unknown signature relic")
+        errors.extend(f"{cid}: unknown support card {x}" for x in c.get("support_cards", []) if x not in cards)
+        if len(c.get("support_cards", [])) > 6:
+            errors.append(f"{cid}: at most 6 support cards")
         for e in c.get("level_rewards", []):
             errors.extend(check_level_reward(e, cid, cards, power_ids, relic_ids))
         unknown = set(c.get("unlock", {})) - {"adventures_won", "champion_level"}
@@ -142,7 +145,7 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         errors.extend(f"{eco['id']}: unknown currency {k}" for k in eco.get("per_battle_win", {}) if k not in CURRENCIES)
     return errors
 
-LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "powers", "cards", "relics", "items"}
+LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"}
 
 def check_level_reward(e, where, cards, power_ids, relic_ids):
     errs = []
@@ -196,12 +199,14 @@ def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
 
 def validate_reward(r, where, cards, power_ids, pools):
     errs = []
-    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool"}
+    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies"}
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
     errs += [f"{where}: unknown card {c}" for c in r.get("cards", []) if c not in cards]
     errs += [f"{where}: unknown power {p}" for p in r.get("powers", []) if p not in power_ids]
-    if r.get("choose", "") not in ("", "card", "power", "relic", "item"):
-        errs.append(f"{where}: choose must be card, power, relic or item")
+    if r.get("choose", "") not in ("", "card", "power", "relic", "item", "champion"):
+        errs.append(f"{where}: choose must be card, power, relic, item or champion")
+    if "copies" in r and r["copies"] not in (1, 2, 3):
+        errs.append(f"{where}: copies must be 1 to 3")
     if r.get("pool") and r["pool"] not in pools:
         errs.append(f"{where}: unknown pool {r['pool']}")
     return errs
@@ -223,6 +228,9 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
     for name, ids in pools.items():
         if name == "items":
             continue   # checked by validate_item_refs
+        if name == "champions":
+            errs += [f"{aid}: champion pool has unknown champion {i}" for i in ids if i not in champ_ids]
+            continue
         for i in ids:
             if i not in cards and i not in power_ids:
                 errs.append(f"{aid}: pool {name} has unknown id {i}")

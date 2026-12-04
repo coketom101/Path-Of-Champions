@@ -44,9 +44,11 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 | nodes | list of nodes (below) |
 
 Node: id, type, name, x (column), y (row), next [node ids; empty = final node], description.
-Types: encounter, elite, boss (need `enemy`), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}).
+Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion choice; reward {choose: "champion", count, copies, pool}), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}).
 - enemy: deck or cards, nexus, powers, personality, items [{card, item}]; 0.17: gems, spell_mana, hand [card ids], board [card ids].
-- reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card" or "power"), count, pool.
+- reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card", "power", "relic", "item" or "champion"), count, pool, copies (champion cards added by a support champion, 1-3, default 2).
+- pools: a pool named `champions` limits support champion offers (default: every champion except yours and any already in the deck).
+- start: revives and rerolls can also be set here (added to the champion's level bonuses).
 - event option: label, cost {gold, nexus}, reward.
 The validator rejects unknown ids, broken links, unreachable nodes and routes that loop.
 
@@ -56,6 +58,8 @@ The validator rejects unknown ids, broken links, unreachable nodes and routes th
 - progression template: id, name, max_level, base_relic_slots, xp_to_next [XP from level n to n+1, one per level], rewards [{level, reward, text}].
 - Level reward keys: max_nexus, start_gold, heal_bonus, relic_slots (max 3 total), powers, cards (added to the starting deck), relics (granted once when the level is reached).
 - adventures: `champions` lists champion ids; `xp` {per_win, completion}; reward `choose` may be "relic" (pool `relics`).
+
+- 0.18: champions can list `support_cards` (up to 6 card ids) that join the deck with the champion when it is picked as a support champion. Level rewards and constellation star effects can give `revives` and `rerolls`. Profiles keep `relic_builds` {champion id: [{name, relics}]}.
 
 ## constellations.json, economy.json (0.6)
 - constellation: id, name, champion, default (bool), nodes [{id, name, kind star|bonus|regional|custom, star (1-6), x, y, requires [node ids], cost {currency: amount}, effect (same keys as level rewards), replaces (node id)}].

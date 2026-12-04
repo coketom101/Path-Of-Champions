@@ -131,6 +131,13 @@ func _glyph(c, s, col):
 			draw_line(c + Vector2(-s * 0.85, -s * 0.05), c + Vector2(s * 0.85, -s * 0.05), col, 1.2, true)
 			draw_line(c + Vector2(-s * 0.2, -s * 0.05), c + Vector2(0, s * 0.85), Color(col, 0.7), 1.0, true)
 			draw_line(c + Vector2(s * 0.2, -s * 0.05), c + Vector2(0, s * 0.85), Color(col, 0.7), 1.0, true)
+		"champion":   # two allies, one behind the other
+			draw_circle(c + Vector2(s * 0.35, -s * 0.45), s * 0.26, Color(col, 0.45))
+			draw_arc(c + Vector2(s * 0.35, s * 0.55), s * 0.5, PI, TAU, 16, Color(col, 0.6), 1.4, true)
+			draw_circle(c + Vector2(-s * 0.2, -s * 0.3), s * 0.32, Color(col, 0.35))
+			draw_arc(c + Vector2(-s * 0.2, -s * 0.3), s * 0.32, 0, TAU, 20, col, lw, true)
+			draw_arc(c + Vector2(-s * 0.2, s * 0.85), s * 0.65, PI, TAU, 18, col, lw, true)
+			draw_line(c + Vector2(-s * 0.85, s * 0.85), c + Vector2(s * 0.45, s * 0.85), col, lw, true)
 		"gold":
 			draw_circle(c, s * 0.85, Color(col, 0.25))
 			draw_arc(c, s * 0.85, 0, TAU, 24, col, lw, true)

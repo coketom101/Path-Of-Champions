@@ -8,13 +8,13 @@ const NodeButton = preload("res://src/ui/node_button.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
-	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item"}
+	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion"}
 const COLUMN_GAP = 136
 const ROW_GAP = 130
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
-	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item"}
+	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support champion"}
 const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion", "shop": "equipment",
-	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark", "item": "equipment"}
+	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark", "item": "equipment", "champion": "champion"}
 
 var ui
 var detail_label
@@ -52,7 +52,8 @@ func _layout(title):
 	UITheme.caption(ui._add_label(titles, run().adventure()["name"].to_upper(), 13))
 	UITheme.heading(ui._add_label(titles, title.to_upper(), 30), 30, UITheme.GOLD, 5, 700)
 	for pill in [["NEXUS", "%d / %d" % [s["nexus"], s["max_nexus"]], Color("#ffd27a")], ["GOLD", str(s["gold"]), UITheme.GOLD_BRIGHT],
-			["DECK", str(s["deck"].size()), Color("#a8c4ff")], ["POWERS", str(s["powers"].size() + s.get("relics", []).size()), Color("#d8a8ff")]]:
+			["DECK", str(s["deck"].size()), Color("#a8c4ff")], ["POWERS", str(s["powers"].size() + s.get("relics", []).size()), Color("#d8a8ff")],
+			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
 		_pill(top, pill[0], pill[1], pill[2])
 	var columns = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 14)
@@ -210,7 +211,8 @@ func show_reward():
 	var is_card = offer["kind"] == "card"
 	var prompts = {"card": "Choose a card to add to your deck.", "power": "Choose a power for the rest of this adventure.",
 		"item": "Choose an item. It stays on that card for the rest of this adventure.",
-		"relic": "Choose a relic. It goes to your inventory when the adventure ends."}
+		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
+		"champion": "Choose a support champion. Their card and signature cards join your deck."}
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var gap = Control.new()
@@ -225,6 +227,9 @@ func show_reward():
 		if offer["kind"] == "item":
 			_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286))
 			continue
+		if offer["kind"] == "champion":
+			_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i))
+			continue
 		var info = ui._card_info(id) if is_card else power_info(id)
 		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
 		var b = ui._card_widget(row, info, "playable", Vector2(204, 286), false, _on_reward.bind(i), detail)
@@ -232,10 +237,68 @@ func show_reward():
 	var gap2 = Control.new()
 	gap2.custom_minimum_size.y = 24
 	main.add_child(gap2)
-	var skip_row = CenterContainer.new()
+	var skip_row = HBoxContainer.new()
+	skip_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	skip_row.add_theme_constant_override("separation", 16)
 	main.add_child(skip_row)
+	var left = int(run().state.get("rerolls", 0))
+	var rb = ui._add_button(skip_row, "Reroll (%d left)" % left, _on_reroll)
+	rb.custom_minimum_size.x = 180
+	rb.disabled = run().why_cannot_reroll() != ""
+	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
 	ui.render_count += 1
+
+func _on_reroll():
+	ui.message = "" if run().reroll() else "No rerolls left."
+	ui.save_run()
+	ui.show_run()
+
+# A support champion offer: the champion card, with the cards that join alongside it listed above.
+func _support_offer(parent, champ_id, copies, on_press):
+	var c = db().champions[champ_id]
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	parent.add_child(col)
+	var title = ui._add_label(col, c["name"].to_upper(), 14)
+	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.custom_minimum_size.x = 204
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var names = []
+	for id in c.get("support_cards", []):
+		if db().cards.has(id):
+			names.append(db().cards[id]["name"])
+	var line = "%dx champion" % copies + ("" if names.is_empty() else " + " + ", ".join(PackedStringArray(names)))
+	var sub = ui._add_label(col, line, 12, UITheme.DIM)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.custom_minimum_size.x = 204
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var detail = "%s\n%s\n\nJoins your deck: %s\n\n%s" % [c["name"], c.get("description", ""), line, CardView.card_info(db(), c["card"])]
+	var b = ui._card_widget(col, ui._card_info(c["card"]), "playable", Vector2(204, 286), false, on_press, detail)
+	_hover(b, detail)
+	return b
+
+# ---------- defeat with a revive left ----------
+func show_defeated():
+	var parts = _layout("Defeated")
+	var main = parts[0]
+	var n = run().current_node()
+	var left = int(run().state.get("revives", 0))
+	var box = _scene(main, n.get("name", "Battle"), "Your Nexus fell. Spend a revive to fight this battle again from the start (your Nexus health is as it was before the battle), or end the adventure.", "champion")
+	UITheme.primary(ui._add_button(box, "Revive and retry (%d left)" % left, _on_revive)).custom_minimum_size = Vector2(300, 46)
+	ui._add_button(box, "End the adventure", _on_give_up).custom_minimum_size = Vector2(300, 40)
+	ui.render_count += 1
+
+func _on_revive():
+	run().use_revive()
+	ui.save_run()
+	ui.show_run()
+
+func _on_give_up():
+	run().give_up()
+	ui.save_run()
+	ui.show_run()
 
 # An item offer: the card as it would look with the item, with the item's name and text above it.
 func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable"):

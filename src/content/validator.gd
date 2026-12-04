@@ -324,6 +324,11 @@ func _champion(c, extra):
 		_err("unknown progression template")
 	if c.get("signature_relic", "") != "" and not _has(null, c["signature_relic"], extra, "relics"):
 		_err("unknown signature relic")
+	var support = _ids_list(c.get("support_cards", []), "support cards")
+	if support.size() > 6:
+		_err("at most 6 support cards")
+	for cid in support:
+		_card_ref(cid, extra)
 
 func _is_power(id, extra):
 	return _has(null, id, extra, "powers") or _has(null, id, extra, "relics")
@@ -460,6 +465,9 @@ func _adventure(a, extra):
 			if name == "items":
 				if not _has(null, id, extra, "items"):
 					_err("item pool has unknown item " + str(id))
+			elif name == "champions":
+				if not _has(null, id, extra, "champions"):
+					_err("champion pool has unknown champion " + str(id))
 			elif _has(null, id, extra, "cards"):
 				if db.cards.get(id, extra.get("cards", {}).get(id, {})).get("token", false):
 					_err("pool %s contains token %s" % [name, id])
@@ -575,8 +583,10 @@ func _reward(r, w, extra, pools):
 	for pid in _ids_list(r.get("powers", []), w + " powers"):
 		if not _is_power(pid, extra):
 			_err("%s: unknown power %s" % [w, pid])
-	if not r.get("choose", "") in ["", "card", "power", "relic", "item"]:
-		_err(w + ": choose must be card, power, relic or item")
+	if not Vocab.REWARD_CHOICES.has(r.get("choose", "")):
+		_err(w + ": choose must be card, power, relic, item or champion")
+	if r.has("copies") and not _int_range(r["copies"], 1, 3):
+		_err(w + ": copies must be 1 to 3")
 	if r.get("pool", "") != "" and not pools.has(r["pool"]):
 		_err("%s: unknown pool %s" % [w, r["pool"]])
 	for k in ["gold", "heal", "max_nexus", "count"]:

@@ -22,7 +22,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.17.0"
+const VERSION = "0.18.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -217,6 +217,8 @@ func show_run():
 			adventure_ui.show_healer()
 		"event":
 			adventure_ui.show_event()
+		"defeated":
+			adventure_ui.show_defeated()
 		"won", "lost":
 			_apply_run_result()
 			adventure_ui.show_end()
@@ -1611,6 +1613,31 @@ func screenshot_setup(scenario):
 				game.damage_nexus(FOE, 2)
 				game._resolve_events()
 				_refresh()
+		"support_pick", "revive":
+			saves.delete_run(PROFILE)
+			start_adventure("base:adv_ashen_road", "base:champ_veyra", 42)
+			run.state["revives"] = 1
+			run.state["rerolls"] = 2
+			run.enter("a1")
+			if scenario == "revive":
+				run.finish_combat(1, 0)
+			else:
+				run.finish_combat(0, 15)
+				run.choose_reward(-1)
+				run.enter("b3")
+			show_run()
+		"relic_builds":
+			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots"]:
+				progression.grant_relic(rid)
+			progression.add_xp("base:champ_veyra", 6000)
+			profile["relic_builds"] = {}
+			progression.equip_relic("base:champ_veyra", 0, "base:relic_whetstone")
+			progression.equip_relic("base:champ_veyra", 1, "base:relic_sturdy_boots")
+			progression.save_relic_build("base:champ_veyra", "Sturdy")
+			progression.equip_relic("base:champ_veyra", 1, "base:relic_ember_coal")
+			progression.save_relic_build("base:champ_veyra", "Burn")
+			menus.champion_tab = "relics"
+			menus.show_champions("base:champ_veyra")
 		"map", "reward", "shop", "event", "adventure_combat", "item_reward":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)

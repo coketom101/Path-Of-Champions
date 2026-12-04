@@ -12,7 +12,7 @@
 - "summon" effects can only summon units, not landmarks.
 - Balance of the new cards and encounter is untested.
 - Windows export not set up.
-- Adventures: fixed maps (7); no random maps or revive tokens. Losing a battle ends the run.
+- Adventures: fixed maps (7); no random maps yet. Losing a battle ends the run.
 - Resuming a battle replays its saved actions. If content changed since the save, a replay can fail; the battle then restarts from its start (same seed).
 - AI-vs-AI simulation of The Ashen Road wins about 27-36% of runs (most losses at the boss). A human should do better, but balance is untested with players.
 - Shop and reward cards come from one pool regardless of champion.
@@ -32,5 +32,6 @@
 - Settings (0.14): the AI opponent still acts instantly, so the pace setting only affects sandbox replays. No audio or key binding settings yet.
 - Rules words (0.15): only the effect list that asked for a Foresee or Conjure waits for the choice; other triggers already queued resolve first. Hand changes are lost if a card goes back to the deck. Copies of spells use the original target and fizzle if it is gone. Conjure's pool is every collectible card (no champions or tokens), including champion-specific followers.
 - Balance (0.16): in AI-only simulations Rhoswen wins about half her runs while Tova and Mirela rarely finish; the simulated AI plays both sides, so these numbers only show which champions to look at first.
-- Nightmare adventures: the AI-only simulation (no levels, stars or relics) wins 0% of runs. They are tuned for levelled champions but not yet checked by a player.
+- Nightmare adventures: the AI-only simulation wins 0-6% at level 30 without stars and 43-56% at level 30 with all stars (no relics). Kael, Lio and Skarn won none of their Nightmare runs. Not yet checked by a player.
+- The simulator always takes the first reward and never rerolls; support champion choices are therefore untuned.
 - Fixed in 0.17: enemy card items set on an encounter were not passed to the battle.
