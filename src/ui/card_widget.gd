@@ -26,6 +26,19 @@ var dim = false
 var name_label
 var text_label
 var _art_cache = null  # [size, kind, polys...] recomputed when size changes
+var stat_pop = 0.0:    # 0..1 swell of the health badge as a hit lands (battle_fx.gd)
+	set(v):
+		stat_pop = v
+		queue_redraw()
+var lift_home = null   # hand cards: where the card rests; hovering raises it, straight and in front
+var lift_rot = 0.0
+var held = false       # being dragged: hover does not move it
+var _lift_tween = null
+
+func stop_lift():
+	if _lift_tween != null and _lift_tween.is_valid():
+		_lift_tween.kill()
+	_lift_tween = null
 
 func setup(card_info, card_mark = "none", is_compact = false):
 	info = card_info
@@ -112,6 +125,19 @@ func _layout():
 	queue_redraw()
 
 func _hover(on):
+	if held:
+		return
+	if lift_home != null:
+		# a hand card rises from its bottom edge so the pointer stays on it, straightens and comes to the front
+		pivot_offset = Vector2(size.x / 2, size.y)
+		stop_lift()
+		var lt = create_tween().set_parallel(true)
+		_lift_tween = lt
+		lt.tween_property(self, "scale", Vector2(1.16, 1.16) if on else Vector2.ONE, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		lt.tween_property(self, "position", lift_home + (Vector2(0, -16) if on else Vector2.ZERO), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		lt.tween_property(self, "rotation_degrees", 0.0 if on else lift_rot, 0.11)
+		z_index = 20 if on else 0
+		return
 	var t = create_tween()
 	t.tween_property(self, "scale", Vector2(1.07, 1.07) if on else Vector2.ONE, 0.09)
 	z_index = 5 if on else 0
@@ -196,13 +222,14 @@ func _draw():
 		_center_text(str(info["power"]), pc, 15, Color(0.7, 1.0, 0.7) if buffed_p else Color.WHITE, true)
 	if info.has("health"):
 		var hc = Vector2(size.x - r - 3, size.y - r - 3)
-		_badge(hc, r, Color("#c42a3a"), Color("#4a0a12"))
+		var hr = r * (1.0 + 0.45 * stat_pop)
+		_badge(hc, hr, Color("#c42a3a").lerp(Color("#ff6a5a"), stat_pop), Color("#4a0a12"))
 		var col = Color.WHITE
 		if info.get("damaged", false):
 			col = Color(1.0, 0.6, 0.6)
 		elif int(info["health"]) > int(info.get("base_health", info["health"])):
 			col = Color(0.7, 1.0, 0.7)
-		_center_text(str(info["health"]), hc, 15, col, true)
+		_center_text(str(info["health"]), hc, int(15 * (1.0 + 0.5 * stat_pop)), col, true)
 	var type_line = _type_line()
 	if type_line != "" and not compact:
 		_center_text(type_line, Vector2(size.x / 2, size.y - 10), 9, Color(frame.lightened(0.2), 0.9), true)

@@ -11,6 +11,10 @@ var tint = Color(0.4, 0.7, 1.0)
 var label = ""
 var enemy = false
 var vertical = false
+var pop = 0.0:         # Nexus: 0..1 swell of the number as a hit lands
+	set(v):
+		pop = v
+		queue_redraw()
 
 static func nexus(health, max_health, is_enemy):
 	var w = new()
@@ -57,11 +61,14 @@ static func floating(text, color, font_size = 28):
 
 func _ready():
 	if kind == "float":
+		# punches in big, settles, then drifts up and fades
+		pivot_offset = Vector2(size.y * 0.5, size.y * 0.5)
+		scale = Vector2(1.8, 1.8)
 		var t = create_tween()
 		t.set_parallel(true)
-		t.tween_property(self, "position:y", position.y - 46, 1.0)
-		t.tween_property(self, "scale", Vector2(1.25, 1.25), 0.15)
-		t.tween_property(self, "modulate:a", 0.0, 0.9).set_delay(0.35)
+		t.tween_property(self, "position:y", position.y - 46, 1.0).set_delay(0.12)
+		t.tween_property(self, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(self, "modulate:a", 0.0, 0.9).set_delay(0.45)
 		t.chain().tween_callback(queue_free)
 
 func _draw():
@@ -72,10 +79,11 @@ func _draw():
 		"nexus":
 			_draw_planet(Vector2(44, size.y / 2), 34)
 			var s = str(value)
-			var fs = 40
+			var fs = int(40 * (1.0 + 0.4 * pop))
 			var pos = Vector2(92, size.y / 2 + font.get_ascent(fs) * 0.38)
+			var col = Color.WHITE if value > max_value / 4 else Color(1, 0.55, 0.5)
 			draw_string_outline(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
-			draw_string(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE if value > max_value / 4 else Color(1, 0.55, 0.5))
+			draw_string(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lerp(Color(1, 0.35, 0.3), pop))
 		"mana":
 			for i in range(10):
 				var center = Vector2(8 + i * 14.5, 11)

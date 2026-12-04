@@ -1,0 +1,203 @@
+extends Control
+# The battle screen's pointer layer: the targeting arrow and drag-to-play.
+# - Arrow: while a spell waits for a target, or a chosen attacker (Challenger) or blocker waits for its enemy,
+#   a curved arrow runs from that card to the pointer and snaps to valid targets (gold) or turns red over others.
+# - Drag: press a hand card and move it. A card without a target follows the pointer and is played when dropped
+#   above the hand; a card that needs a target rises in place and aims the arrow, and is played on the target it is
+#   dropped on. Dropping anywhere else puts the card back. Clicking still works as before.
+# It never changes the battle: the host (main.gd) turns a drop into an action and runs it through _do().
+# Host interface: aim_source() -> {"from": Control, "valid": Callable(uid)} or {}; target_widgets (uid -> widget);
+# hand_top() -> global y of the hand; drag_plan(i) -> {"targeted": bool, "valid": Callable(uid)} or {};
+# drop_zone() -> global Rect2 of your board.
+
+const DRAG_START = 12.0          # pixels the pointer must move before a press becomes a drag
+const COL_AIM = Color(0.55, 0.80, 1.0)
+const COL_HOT = Color("#f3d48a")
+const COL_BAD = Color(1.0, 0.42, 0.38)
+
+var host = null
+var pressing = false
+var dragging = false
+var press_at = Vector2.ZERO
+var drag_i = -1
+var drag_w = null
+var drag_targeted = false
+var drag_valid = Callable()
+var grab = Vector2.ZERO
+var hot_uid = -1          # the valid target under the pointer, or -1
+var _phase = 0.0
+
+func _init():
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	z_index = 40
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+
+func _process(delta):
+	_phase = fmod(_phase + delta * 1.6, 1.0)
+	if dragging or not _arrow_source().is_empty():
+		queue_redraw()
+
+# ---------- drag ----------
+func press(i, w, pos):
+	pressing = true
+	dragging = false
+	press_at = pos
+	drag_i = i
+	drag_w = w
+
+func motion(pos):
+	if not pressing or not is_instance_valid(drag_w):
+		return
+	if not dragging:
+		if pos.distance_to(press_at) < DRAG_START:
+			return
+		var plan = host.drag_plan(drag_i) if host != null else {}
+		if plan.is_empty():
+			pressing = false
+			return
+		dragging = true
+		host._hide_inspect()
+		drag_targeted = plan["targeted"]
+		drag_valid = plan["valid"]
+		drag_w.stop_lift()
+		drag_w.held = true
+		drag_w.z_index = 30
+		drag_w.pivot_offset = drag_w.size / 2
+		grab = pos - drag_w.global_position
+		var t = drag_w.create_tween().set_parallel(true)
+		t.tween_property(drag_w, "rotation_degrees", 0.0, 0.08)
+		if drag_targeted:
+			# the card rises out of the hand and the arrow takes over
+			var home = drag_w.lift_home if drag_w.lift_home != null else drag_w.position
+			t.tween_property(drag_w, "position", home + Vector2(0, -44), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			t.tween_property(drag_w, "scale", Vector2(1.12, 1.12), 0.1)
+			for uid in host.target_widgets:
+				var tw = host.target_widgets[uid]
+				if is_instance_valid(tw) and drag_valid.call(uid):
+					tw.mark = "target"
+					tw.queue_redraw()
+		else:
+			t.tween_property(drag_w, "scale", Vector2(0.92, 0.92), 0.08)
+	if dragging and not drag_targeted:
+		drag_w.global_position = pos - grab
+	queue_redraw()
+
+# Ends a drag. Returns the action to run, or {} when the card goes back.
+func release(pos):
+	pressing = false
+	if not dragging:
+		return {}
+	dragging = false
+	var act = {}
+	if drag_targeted:
+		var uid = _target_at(pos)
+		if uid != -1 and drag_valid.call(uid):
+			act = {"type": "play", "player": 0, "index": drag_i, "target": uid}
+	elif host != null and pos.y < host.hand_top():
+		act = {"type": "play", "player": 0, "index": drag_i}
+	if act.is_empty():
+		_put_back()
+	queue_redraw()
+	return act
+
+func over_board(pos):
+	return host != null and pos.y < host.hand_top()
+
+func _put_back():
+	if not is_instance_valid(drag_w):
+		return
+	drag_w.held = false
+	drag_w.z_index = 0
+	var home = drag_w.lift_home if drag_w.lift_home != null else drag_w.position
+	var t = drag_w.create_tween().set_parallel(true)
+	t.tween_property(drag_w, "position", home, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(drag_w, "scale", Vector2.ONE, 0.18)
+	t.tween_property(drag_w, "rotation_degrees", drag_w.lift_rot, 0.18)
+	if drag_targeted and host != null:
+		t.chain().tween_callback(host._refresh)   # clears the target highlights
+
+# ---------- arrow ----------
+# {"from": Control, "valid": Callable} for the arrow now, or {}.
+func _arrow_source():
+	if dragging and drag_targeted and is_instance_valid(drag_w):
+		return {"from": drag_w, "valid": drag_valid}
+	if dragging or host == null:
+		return {}
+	var s = host.aim_source()
+	if s.is_empty() or not is_instance_valid(s.get("from")):
+		return {}
+	return s
+
+func _target_at(pos):
+	if host == null:
+		return -1
+	for uid in host.target_widgets:
+		var w = host.target_widgets[uid]
+		if is_instance_valid(w) and w.is_visible_in_tree() and w.get_global_rect().has_point(pos):
+			return uid
+	return -1
+
+func _draw():
+	var mouse = get_global_mouse_position()
+	if dragging and not drag_targeted and host != null:
+		var zone = host.drop_zone()
+		if zone.size.x > 0:
+			var on = over_board(mouse)
+			var r = Rect2(zone.position - global_position, zone.size).grow(4)
+			var col = COL_HOT if on else COL_AIM
+			for i in range(3):
+				var box = StyleBoxFlat.new()
+				box.draw_center = i == 0
+				box.bg_color = Color(col, 0.06 if on else 0.0)
+				box.border_color = Color(col, (0.55 if on else 0.18) - i * 0.15)
+				box.set_border_width_all(2)
+				box.set_corner_radius_all(18 + i * 3)
+				box.anti_aliasing = true
+				draw_style_box(box, r.grow(i * 4))
+	var src = _arrow_source()
+	if src.is_empty():
+		hot_uid = -1
+		return
+	var from = src["from"].get_global_rect()
+	var a = Vector2(from.get_center().x, from.position.y + min(from.size.y * 0.25, 30.0))
+	var b = mouse
+	var col = COL_AIM
+	hot_uid = -1
+	var under = _target_at(mouse)
+	if under != -1:
+		var tw = host.target_widgets[under]
+		if src["valid"].call(under):
+			hot_uid = under
+			b = tw.get_global_rect().get_center()
+			col = COL_HOT
+			draw_rect(Rect2(tw.get_global_rect().position - global_position, tw.get_global_rect().size).grow(6), Color(COL_HOT, 0.5), false, 3.0)
+		else:
+			col = COL_BAD
+	_arrow(a - global_position, b - global_position, col)
+
+func _arrow(a, b, col):
+	var dist = a.distance_to(b)
+	if dist < 8.0:
+		return
+	var ctrl = (a + b) / 2.0 + Vector2(0, -min(170.0, dist * 0.4))
+	var pts = PackedVector2Array()
+	var n = 28
+	for i in range(n + 1):
+		var t = float(i) / n
+		pts.append(a.lerp(ctrl, t).lerp(ctrl.lerp(b, t), t))
+	# stop the line short of the head
+	var tip_dir = (pts[n] - pts[n - 2]).normalized()
+	var body = pts.slice(0, n - 1)
+	draw_polyline(body, Color(col, 0.16), 14.0, true)
+	draw_polyline(body, Color(col, 0.35), 7.0, true)
+	draw_polyline(body, Color(col.lightened(0.4), 0.95), 3.0, true)
+	# light running along the arrow towards the target
+	for k in range(4):
+		var t = fmod(_phase + k / 4.0, 1.0) * 0.92
+		var p = a.lerp(ctrl, t).lerp(ctrl.lerp(b, t), t)
+		draw_circle(p, 3.5, Color(1, 1, 1, 0.75 * sin(t * PI)))
+	var side = Vector2(-tip_dir.y, tip_dir.x)
+	var head = PackedVector2Array([b + tip_dir * 4.0, b - tip_dir * 20.0 + side * 12.0, b - tip_dir * 14.0, b - tip_dir * 20.0 - side * 12.0])
+	draw_colored_polygon(head, Color(col.lightened(0.3), 0.95))
+	head.append(head[0])
+	draw_polyline(head, Color(0, 0, 0, 0.5), 1.5, true)
