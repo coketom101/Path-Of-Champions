@@ -1645,7 +1645,13 @@ func show_credits():
 		ui._add_label(row, line[0], 15, UITheme.TEXT)
 		ui._add_label(row, line[1], 12, UITheme.DIM)
 	UITheme.caption(ui._add_label(v, "ART", 13))
-	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game. Font: Cinzel, SIL Open Font License.", 12, UITheme.DIM)
+	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game, except the found artworks listed below. Font: Cinzel, SIL Open Font License.", 12, UITheme.DIM)
+	for line in art_credit_lines():
+		var row = VBoxContainer.new()
+		row.add_theme_constant_override("separation", 0)
+		v.add_child(row)
+		ui._add_label(row, line[0], 15, UITheme.TEXT)
+		ui._add_label(row, line[1], 12, UITheme.DIM)
 	UITheme.caption(ui._add_label(v, "BACKGROUNDS", 13))
 	ui._add_label(v, "Screen backgrounds, listed with where they show. Original ones were made for this game; any found art says its licence and source.", 12, UITheme.DIM)
 	for line in background_credit_lines():
@@ -1674,6 +1680,27 @@ func credit_lines():
 # [title line, detail line] for each painted background (assets/backgrounds/backgrounds.json).
 func background_credit_lines():
 	return ui.backgrounds.credit_lines() if ui.backgrounds != null else []
+
+# Found artworks (public domain, CC0) used as card and relic pictures: res://assets/credits/art_*.json, written by the
+# tools that fetched them (tools/art/beyond_art.py). [title line, detail line] each, the line naming the card it shows.
+const ART_CREDIT_DIR = "res://assets/credits"
+
+func art_credit_lines():
+	var out = []
+	if not DirAccess.dir_exists_absolute(ART_CREDIT_DIR):
+		return out
+	var names = Array(DirAccess.get_files_at(ART_CREDIT_DIR)).filter(func(n): return n.begins_with("art_") and n.ends_with(".json"))
+	names.sort()
+	for n in names:
+		var data = JSON.parse_string(FileAccess.get_file_as_string(ART_CREDIT_DIR.path_join(n)))
+		if not data is Dictionary:
+			continue
+		for c in data.get("credits", []):
+			var id = str(c.get("id", ""))
+			var shown = ui.db.cards.get(id, ui.db.relics.get(id, {})).get("name", id) if ui.db != null else id
+			out.append(["%s  -  %s" % [c.get("title", ""), c.get("artist", "")],
+				"%s   -   %s, %s   -   %s   -   %s" % [shown, c.get("source", ""), c.get("date", ""), c.get("license", ""), c.get("page", "")]])
+	return out
 
 # [title line, detail line] for each sound pack in assets/sfx/sfx.json.
 func sfx_credit_lines():

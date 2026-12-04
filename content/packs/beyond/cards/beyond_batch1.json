@@ -1,0 +1,3667 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:ark_sentinel",
+      "name": "Ark Sentinel",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:ark_herald",
+      "name": "Ark Herald",
+      "type": "unit",
+      "cost": 9,
+      "power": 9,
+      "health": 9,
+      "keywords": [
+        "overwhelm",
+        "titanic"
+      ],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:signal_spire",
+      "name": "Signal Spire",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Countdown 3: Summon an Ark Sentinel (5|5 Tough).",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ark_sentinel",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "countdown": 3,
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:descent_beacon",
+      "name": "Descent Beacon",
+      "type": "landmark",
+      "cost": 5,
+      "text": "Countdown 4: Summon the Ark Herald (9|9 Overwhelm, Titanic).",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ark_herald",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "countdown": 4,
+      "art": {
+        "motif": "sun",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:listening_drone",
+      "name": "Listening Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your landmarks 1.",
+      "art": {
+        "motif": "eye",
+        "hue": 230
+      }
+    },
+    {
+      "id": "beyond:tuning_shard",
+      "name": "Tuning Shard",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Advance an allied countdown 1. Draw 1.",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_countdown",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:starwake_choir",
+      "name": "Starwake Choir",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When an allied countdown ends, grant me +2|+2 and heal your Nexus 2.",
+      "art": {
+        "motif": "spiral",
+        "hue": 240
+      }
+    },
+    {
+      "id": "beyond:starlight_relay",
+      "name": "Starlight Relay",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Advance your landmarks 2. Draw 1.",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:call_from_above",
+      "name": "Call From Above",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "text": "Create a Signal Spire in hand. Advance your landmarks 1.",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:signal_spire"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:ixa",
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:ixa",
+      "name": "Ixa Thrumm",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:signal_spire"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Signal Spire in hand. Round Start: Advance your landmarks 1. Level up: 2 allied countdowns end.",
+      "champion": true,
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 2,
+        "into": "beyond:ixa_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:ixa_2",
+      "name": "Ixa, Voice of the Ark",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant your allies +1|+1. Level up: 5 allied countdowns end.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 5,
+        "into": "beyond:ixa_3"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:ixa_3",
+      "name": "Ixa, the Ark Made Flesh",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Advance your landmarks 2. When an allied countdown ends, grant your allies +1|+1 and deal 2 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:hull_drone",
+      "name": "Hull Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:abduct"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 160
+      }
+    },
+    {
+      "id": "beyond:tractor_saucer",
+      "name": "Tractor Saucer",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "beyond:abduct",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 150
+      }
+    },
+    {
+      "id": "beyond:specimen_jar",
+      "name": "Specimen Jar",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Your strongest ally captures an enemy.",
+      "effects": [
+        {
+          "op": "capture",
+          "target": "chosen",
+          "holder": "strongest_ally"
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 170
+      }
+    },
+    {
+      "id": "beyond:probe_technician",
+      "name": "Probe Technician",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you capture a unit, draw 1 (once a round).",
+      "art": {
+        "motif": "gear",
+        "hue": 160
+      }
+    },
+    {
+      "id": "beyond:study_chamber",
+      "name": "Study Chamber",
+      "type": "landmark",
+      "cost": 3,
+      "text": "When you capture a unit, grant the captor +2|+2.",
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 180
+      }
+    },
+    {
+      "id": "beyond:collectors_beam",
+      "name": "The Collector's Beam",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Your champion captures the two weakest enemies.",
+      "effects": [
+        {
+          "op": "capture",
+          "target": "weakest_enemy",
+          "holder": "ally_champions"
+        },
+        {
+          "op": "capture",
+          "target": "weakest_enemy",
+          "holder": "ally_champions"
+        }
+      ],
+      "champion_spell_of": "beyond:quorra",
+      "art": {
+        "motif": "eye",
+        "hue": 160
+      }
+    },
+    {
+      "id": "beyond:quorra",
+      "name": "Quorra-Vel",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:abduct"
+      ],
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you capture a unit, grant me +1|+1. Level up: you've captured 3 units.",
+      "champion": true,
+      "level_up": {
+        "counter": "units_captured",
+        "at_least": 3,
+        "into": "beyond:quorra_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 160
+      }
+    },
+    {
+      "id": "beyond:quorra_2",
+      "name": "Quorra-Vel, Curator of Worlds",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "beyond:abduct"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant me +1|+1 and draw 1 (once a round). Level up: you've captured 7 units.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "units_captured",
+        "at_least": 7,
+        "into": "beyond:quorra_3"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 160
+      }
+    },
+    {
+      "id": "beyond:quorra_3",
+      "name": "Quorra-Vel, the Grand Collection",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 9,
+      "keywords": [
+        "beyond:abduct"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant your allies +1|+1 and draw 1 (once a round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 160
+      }
+    },
+    {
+      "id": "beyond:spore_larva",
+      "name": "Spore Larva",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:mutagen"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "helix",
+        "hue": 110
+      }
+    },
+    {
+      "id": "beyond:gene_weaver",
+      "name": "Gene Weaver",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": 2,
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "weakest_other_ally",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "spellshield",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "elusive",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "fearsome",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "weakest_other_ally",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Mutate your weakest other ally twice.",
+      "art": {
+        "motif": "helix",
+        "hue": 120
+      }
+    },
+    {
+      "id": "beyond:rapid_evolution",
+      "name": "Rapid Evolution",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Mutate an ally twice.",
+      "effects": [
+        {
+          "op": "repeat",
+          "times": 2,
+          "effects": [
+            {
+              "op": "buff",
+              "target": "chosen",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "helix",
+        "hue": 100
+      }
+    },
+    {
+      "id": "beyond:hive_sire",
+      "name": "Hive Sire",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:mutagen"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Mutate your other allies.",
+      "art": {
+        "motif": "maw",
+        "hue": 110
+      }
+    },
+    {
+      "id": "beyond:adaptive_carapace",
+      "name": "Adaptive Carapace",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant an ally +2|+2 and mutate it.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "tough",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "quick_attack",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "overwhelm",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "lifesteal",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "regeneration",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "spellshield",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "elusive",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "fearsome",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "challenger",
+                "duration": "permanent"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "mutations",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "helix",
+        "hue": 130
+      }
+    },
+    {
+      "id": "beyond:brood_pool",
+      "name": "Brood Pool",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Mutate a random ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "beyond:final_form_serum",
+      "name": "Final Form Serum",
+      "type": "spell",
+      "cost": 4,
+      "speed": "burst",
+      "text": "Mutate your champions three times.",
+      "effects": [
+        {
+          "op": "repeat",
+          "times": 3,
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion_spell_of": "beyond:nnel",
+      "art": {
+        "motif": "helix",
+        "hue": 110
+      }
+    },
+    {
+      "id": "beyond:nnel",
+      "name": "Nnel the Many",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:mutagen"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_other_ally",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Mutate your weakest other ally. Level up: your units have mutated 6 times. (Mutate: +1|+1 and a random keyword.)",
+      "champion": true,
+      "level_up": {
+        "counter": "mutations",
+        "at_least": 6,
+        "into": "beyond:nnel_2"
+      },
+      "art": {
+        "motif": "helix",
+        "hue": 110
+      }
+    },
+    {
+      "id": "beyond:nnel_2",
+      "name": "Nnel, Ten Thousand Mouths",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:mutagen"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "other_allies",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Mutate your other allies. Level up: your units have mutated 16 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "mutations",
+        "at_least": 16,
+        "into": "beyond:nnel_3"
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 110
+      }
+    },
+    {
+      "id": "beyond:nnel_3",
+      "name": "Nnel, the Endless Form",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "beyond:mutagen"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": 2,
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "other_allies",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "spellshield",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "elusive",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "fearsome",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "other_allies",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Mutate your other allies twice.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 110
+      }
+    },
+    {
+      "id": "beyond:rain_ronin",
+      "name": "Rain Ronin",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:iai"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:still_water_sentinel",
+      "name": "Still-Water Sentinel",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 5,
+      "keywords": [
+        "beyond:iai"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:sheathed_blade",
+      "name": "Sheathed Blade",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Iai and +0|+2 this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:iai",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:parry_and_riposte",
+      "name": "Parry and Riposte",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant an ally +3|+0 and Iai this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:iai",
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:dojo_master",
+      "name": "Dojo Master",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally blocks, grant it +1|+1.",
+      "art": {
+        "motif": "moon",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:dojo_of_still_rain",
+      "name": "Dojo of Still Rain",
+      "type": "landmark",
+      "cost": 3,
+      "text": "When an ally blocks, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 205
+      }
+    },
+    {
+      "id": "beyond:rainfall_stance",
+      "name": "Rainfall Stance",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "text": "Grant your allies Iai this round. Draw 1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "beyond:iai",
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:hayato",
+      "art": {
+        "motif": "wave",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:hayato",
+      "name": "Hayato Kirisame",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:iai"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I block, grant me +1|+1. Level up: your allies have blocked 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "blocks",
+        "at_least": 4,
+        "into": "beyond:hayato_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:hayato_2",
+      "name": "Hayato, Rain Falls Upward",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "beyond:iai",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I block or attack, grant me +1|+1. Level up: your allies have blocked 10 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "blocks",
+        "at_least": 10,
+        "into": "beyond:hayato_3"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:hayato_3",
+      "name": "Hayato, the Last Downpour",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "beyond:iai",
+        "challenger",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I block or attack, grant me +2|+2. When an ally blocks, deal 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:petal_spirit",
+      "name": "Petal Spirit",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "ephemeral",
+        "beyond:blossom"
+      ],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 330
+      }
+    },
+    {
+      "id": "beyond:blossom_dancer",
+      "name": "Blossom Dancer",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:blossom"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 335
+      }
+    },
+    {
+      "id": "beyond:wind_through_the_garden",
+      "name": "Wind Through the Garden",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Summon two Petal Spirits (2|1 Ephemeral, Blossom).",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:petal_spirit",
+          "count": 2
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 330
+      }
+    },
+    {
+      "id": "beyond:scatter_the_petals",
+      "name": "Scatter the Petals",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Blossom. Draw 1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:blossom",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 340
+      }
+    },
+    {
+      "id": "beyond:garden_keeper",
+      "name": "Garden Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally with Blossom dies, grant me +1|+1.",
+      "art": {
+        "motif": "moon",
+        "hue": 320
+      }
+    },
+    {
+      "id": "beyond:moon_viewing_pavilion",
+      "name": "Moon-Viewing Pavilion",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Summon a Petal Spirit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:petal_spirit",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 325
+      }
+    },
+    {
+      "id": "beyond:hanami_ronin",
+      "name": "Hanami Ronin",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "beyond:blossom",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:petal_spirit",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Petal Spirit.",
+      "art": {
+        "motif": "blade",
+        "hue": 330
+      }
+    },
+    {
+      "id": "beyond:thousand_petal_storm",
+      "name": "Thousand-Petal Storm",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Summon three Petal Spirits.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:petal_spirit",
+          "count": 3
+        }
+      ],
+      "champion_spell_of": "beyond:chiyo",
+      "art": {
+        "motif": "spiral",
+        "hue": 330
+      }
+    },
+    {
+      "id": "beyond:chiyo",
+      "name": "Chiyo Hanabira",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:blossom"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:petal_spirit",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Petal Spirit. Level up: 6 petals have fallen.",
+      "champion": true,
+      "level_up": {
+        "counter": "petals",
+        "at_least": 6,
+        "into": "beyond:chiyo_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 330
+      }
+    },
+    {
+      "id": "beyond:chiyo_2",
+      "name": "Chiyo, Spring Unending",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:blossom"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:petal_spirit",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Petal Spirit. When an ally with Blossom dies, grant me +1|+0. Level up: 15 petals have fallen.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "petals",
+        "at_least": 15,
+        "into": "beyond:chiyo_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 330
+      }
+    },
+    {
+      "id": "beyond:chiyo_3",
+      "name": "Chiyo, the Last Blossom",
+      "type": "unit",
+      "cost": 2,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:blossom",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:petal_spirit",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon two Petal Spirits. When an ally with Blossom dies, grant me +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 330
+      }
+    },
+    {
+      "id": "beyond:shadow_genin",
+      "name": "Shadow Genin",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "lurk",
+        "beyond:ambush"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "moon",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:smoke_runner",
+      "name": "Smoke Runner",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "lurk",
+        "elusive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "moon",
+        "hue": 270
+      }
+    },
+    {
+      "id": "beyond:night_watch_ambusher",
+      "name": "Night-Watch Ambusher",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "lurk",
+        "beyond:ambush"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 265
+      }
+    },
+    {
+      "id": "beyond:shuriken_flurry",
+      "name": "Shuriken Flurry",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Deal 1 to two random enemies.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:vanishing_smoke",
+      "name": "Vanishing Smoke",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Recall an ally. Grant the newest unit in your hand +2|+0.",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "chosen"
+        },
+        {
+          "op": "buff_hand",
+          "cards": "newest_hand_card",
+          "power": 2,
+          "health": 0
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "moon",
+        "hue": 270
+      }
+    },
+    {
+      "id": "beyond:moonless_hideout",
+      "name": "Moonless Hideout",
+      "type": "landmark",
+      "cost": 2,
+      "text": "When an ally attacks, grant the units in your hand +1|+0 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 255
+      }
+    },
+    {
+      "id": "beyond:death_from_the_dark",
+      "name": "Death From the Dark",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "text": "Grant the units in your hand +2|+0. Draw 1.",
+      "effects": [
+        {
+          "op": "buff_hand",
+          "cards": "hand_units",
+          "power": 2,
+          "health": 0
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:kuroha",
+      "art": {
+        "motif": "moon",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:kuroha",
+      "name": "Kuroha",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "lurk",
+        "elusive",
+        "beyond:ambush"
+      ],
+      "abilities": [],
+      "text": "Level up: you've Ambushed 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "ambushes",
+        "at_least": 4,
+        "into": "beyond:kuroha_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:kuroha_2",
+      "name": "Kuroha, Shadow of the Moon",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "lurk",
+        "elusive",
+        "beyond:ambush"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus, grant the units in your hand +1|+0. Level up: you've Ambushed 9 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "ambushes",
+        "at_least": 9,
+        "into": "beyond:kuroha_3"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:kuroha_3",
+      "name": "Kuroha, the Moonless Night",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 6,
+      "keywords": [
+        "lurk",
+        "elusive",
+        "beyond:ambush",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 2,
+              "health": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus, grant the units in your hand +2|+0. Round Start: Deal 1 to the weakest enemy.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:sealing_apprentice",
+      "name": "Sealing Apprentice",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:seal"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:binding_circle",
+      "name": "Binding Circle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Seal and +2|+0 this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:seal",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:card_wardens_owl",
+      "name": "Card Warden's Owl",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:seal",
+        "augment"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:library_golem",
+      "name": "Library Golem",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "beyond:seal",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:release_the_seal",
+      "name": "Release the Seal",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Reduce the cost of the newest card in your hand by 2.",
+      "effects": [
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 2
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 55
+      }
+    },
+    {
+      "id": "beyond:hall_of_sealed_cards",
+      "name": "Hall of Sealed Cards",
+      "type": "landmark",
+      "cost": 3,
+      "text": "When you create a card, grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:wardens_decree",
+      "name": "Warden's Decree",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant your champions Seal and +2|+2 this round. Draw 1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "ally_champions",
+          "keyword": "beyond:seal",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:hoshi",
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:hoshi",
+      "name": "Hoshi Amane",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:seal"
+      ],
+      "abilities": [],
+      "text": "Level up: you've sealed 3 units.",
+      "champion": true,
+      "level_up": {
+        "counter": "seals",
+        "at_least": 3,
+        "into": "beyond:hoshi_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:hoshi_2",
+      "name": "Hoshi, Keeper of a Hundred Cards",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:seal",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Reduce the cost of the newest card in your hand by 1. Level up: you've sealed 7 units.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "seals",
+        "at_least": 7,
+        "into": "beyond:hoshi_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:hoshi_3",
+      "name": "Hoshi, Warden of All Stars",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "beyond:seal",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Reduce the cost of the newest card in your hand by 2. When I kill a unit, grant your allies +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:transfer_student",
+      "name": "Transfer Student",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:bonded"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:club_president",
+      "name": "Club President",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:bonded"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +0|+1.",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:rooftop_promise",
+      "name": "Rooftop Promise",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally and your champions +1|+1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:rival_turned_friend",
+      "name": "Rival Turned Friend",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:bonded",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:power_of_friendship",
+      "name": "Power of Friendship",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Grant your allies +1|+1, and your champions another +1|+1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:class_3b_homeroom",
+      "name": "Class 3-B Homeroom",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: If you have 3 or more allies, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:all_together_now",
+      "name": "All Together Now!",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "text": "Grant your allies +1|+0 this round. Rally.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "rally"
+        }
+      ],
+      "champion_spell_of": "beyond:haru",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:haru",
+      "name": "Haru Kazemiya",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bonded"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon an ally with Bonded, grant me +1|+0. Level up: 4 Bonds have formed.",
+      "champion": true,
+      "level_up": {
+        "counter": "bonds",
+        "at_least": 4,
+        "into": "beyond:haru_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:haru_2",
+      "name": "Haru, Heart of the Class",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bonds",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you summon an ally, grant it +1|+1 and a Bond forms. Level up: 12 Bonds have formed.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "bonds",
+        "at_least": 12,
+        "into": "beyond:haru_3"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:haru_3",
+      "name": "Haru, We Fight Together",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "When you summon an ally, grant it +1|+1 and me +1|+0. Round Start: If you have 4 or more allies, grant your allies +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:defence_force_cadet",
+      "name": "Defence Force Cadet",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I die, gain 1 Light.",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:light_signal",
+      "name": "Light Signal",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Gain 1 Light. Draw 1.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "light",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:beam_of_dawn",
+      "name": "Beam of Dawn",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 3 to an enemy. Gain 1 Light.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "light",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:patrol_mech",
+      "name": "Patrol Mech",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 Light.",
+      "art": {
+        "motif": "gear",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:dawn_vanguard",
+      "name": "Dawn Vanguard",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "grudge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 Light.",
+      "art": {
+        "motif": "banner",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:dawn_observatory",
+      "name": "Dawn Observatory",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round End: Gain 1 Light.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:transformation_device",
+      "name": "Transformation Device",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Gain 2 Light. Grant your champions Barrier this round.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "light",
+          "amount": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "ally_champions",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "champion_spell_of": "beyond:kaiden",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:kaiden_giant",
+      "name": "Kaiden, Giant of Dawn",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "beyond:kaiden"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Shrink back into Kaiden. When you cast a spell or an ally dies, gain 1 Light.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:kaiden_2_giant",
+      "name": "Kaiden, Ascendant Giant",
+      "type": "unit",
+      "cost": 4,
+      "power": 10,
+      "health": 10,
+      "keywords": [
+        "overwhelm",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "beyond:kaiden_2"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Shrink back into Kaiden. When you cast a spell or an ally dies, gain 1 Light.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:kaiden_3_giant",
+      "name": "Kaiden, Everlasting Giant",
+      "type": "unit",
+      "cost": 4,
+      "power": 12,
+      "health": 12,
+      "keywords": [
+        "overwhelm",
+        "lifesteal",
+        "titanic"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "beyond:kaiden_3"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Shrink back into Kaiden. When you cast a spell or an ally dies, gain 1 Light.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:kaiden",
+      "name": "Kaiden Hoshiro",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": -3
+            },
+            {
+              "op": "add_counter",
+              "counter": "giant_forms",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "beyond:kaiden_giant"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "light",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell or an ally dies, gain 1 Light. Round Start: If you have 3 Light, spend it and grow into a 8|8 giant until Round End. Level up: grow twice.",
+      "champion": true,
+      "level_up": {
+        "counter": "giant_forms",
+        "at_least": 2,
+        "into": "beyond:kaiden_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:kaiden_2",
+      "name": "Kaiden, Light Ascendant",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": -2
+            },
+            {
+              "op": "add_counter",
+              "counter": "giant_forms",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "beyond:kaiden_2_giant"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "light",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell or an ally dies, gain 1 Light. Round Start: If you have 2 Light, spend it and grow into a 10|10 giant until Round End. Level up: grow 4 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "giant_forms",
+        "at_least": 4,
+        "into": "beyond:kaiden_3"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:kaiden_3",
+      "name": "Kaiden, Dawn Everlasting",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": -2
+            },
+            {
+              "op": "add_counter",
+              "counter": "giant_forms",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "beyond:kaiden_3_giant"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "light",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell or an ally dies, gain 1 Light. Round Start: If you have 2 Light, spend it and grow into a 12|12 giant until Round End. When I grow, deal 2 to all enemies.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    }
+  ]
+}

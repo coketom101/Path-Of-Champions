@@ -1041,7 +1041,7 @@ func _strike(source, target, amount = -1):
 		if has_kw(source, "fury"):
 			source["power"] += 1
 			source["health"] += 1
-		_queue_unit(source, "on_kill", {})
+		_queue_unit(source, "on_kill", {"event_card": target["card"]})   # the card it killed (Seal copies it)
 		_broadcast(source["owner"], "ally_kills", {"event_unit": source["uid"]})
 	_after_strike(source)
 

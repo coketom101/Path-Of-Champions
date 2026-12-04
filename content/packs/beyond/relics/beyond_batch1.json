@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_crater_glass",
+      "name": "Crater Glass",
+      "rarity": "epic",
+      "text": "Ixa only. When an allied countdown ends, create a Tuning Shard in hand (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:tuning_shard"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_ixa"
+    },
+    {
+      "id": "beyond:relic_silent_hull_key",
+      "name": "Silent Hull Key",
+      "rarity": "epic",
+      "text": "Quorra-Vel only. When you capture a unit, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_quorra"
+    },
+    {
+      "id": "beyond:relic_brood_seed_vial",
+      "name": "Brood-Seed Vial",
+      "rarity": "epic",
+      "text": "Nnel only. Round End: Mutate your weakest ally.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_nnel"
+    },
+    {
+      "id": "beyond:relic_rain_worn_tsuba",
+      "name": "Rain-Worn Tsuba",
+      "rarity": "epic",
+      "text": "Hayato only. When an ally blocks, grant it +1|+1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_hayato"
+    },
+    {
+      "id": "beyond:relic_pressed_blossom_fan",
+      "name": "Pressed-Blossom Fan",
+      "rarity": "epic",
+      "text": "Chiyo only. Round Start: Summon a Petal Spirit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:petal_spirit",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_chiyo"
+    },
+    {
+      "id": "beyond:relic_moonless_kunai",
+      "name": "Moonless Kunai",
+      "rarity": "epic",
+      "text": "Kuroha only. Round Start: Grant the units in your hand +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_kuroha"
+    },
+    {
+      "id": "beyond:relic_wardens_bookmark",
+      "name": "Warden's Bookmark",
+      "rarity": "epic",
+      "text": "Hoshi only. Round Start: Grant your strongest ally Seal this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:seal",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_hoshi"
+    },
+    {
+      "id": "beyond:relic_class_ribbon",
+      "name": "Class Ribbon",
+      "rarity": "epic",
+      "text": "Haru only. When you summon an ally with Bonded, grant it +0|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bonded"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_haru"
+    },
+    {
+      "id": "beyond:relic_dawn_gate_crystal",
+      "name": "Dawn Gate Crystal",
+      "rarity": "epic",
+      "text": "Kaiden only. Game Start: Gain 2 Light.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_kaiden"
+    }
+  ]
+}

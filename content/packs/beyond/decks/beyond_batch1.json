@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_ixa",
+      "name": "Listening Star (starter)",
+      "champion": "beyond:ixa",
+      "format": "starter",
+      "cards": {
+        "beyond:ixa": 2,
+        "beyond:signal_spire": 3,
+        "beyond:listening_drone": 3,
+        "beyond:tuning_shard": 2,
+        "beyond:starwake_choir": 2,
+        "beyond:descent_beacon": 1,
+        "beyond:call_from_above": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_quorra",
+      "name": "Collector (starter)",
+      "champion": "beyond:quorra",
+      "format": "starter",
+      "cards": {
+        "beyond:quorra": 2,
+        "beyond:hull_drone": 3,
+        "beyond:tractor_saucer": 2,
+        "beyond:specimen_jar": 2,
+        "beyond:probe_technician": 3,
+        "beyond:study_chamber": 1,
+        "beyond:collectors_beam": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_nnel",
+      "name": "Many (starter)",
+      "champion": "beyond:nnel",
+      "format": "starter",
+      "cards": {
+        "beyond:nnel": 2,
+        "beyond:spore_larva": 3,
+        "beyond:gene_weaver": 3,
+        "beyond:rapid_evolution": 2,
+        "beyond:hive_sire": 2,
+        "beyond:brood_pool": 1,
+        "beyond:final_form_serum": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_hayato",
+      "name": "Rain-Blade (starter)",
+      "champion": "beyond:hayato",
+      "format": "starter",
+      "cards": {
+        "beyond:hayato": 2,
+        "beyond:rain_ronin": 3,
+        "beyond:still_water_sentinel": 3,
+        "beyond:sheathed_blade": 2,
+        "beyond:dojo_master": 2,
+        "beyond:dojo_of_still_rain": 1,
+        "beyond:rainfall_stance": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_chiyo",
+      "name": "Last Blossom (starter)",
+      "champion": "beyond:chiyo",
+      "format": "starter",
+      "cards": {
+        "beyond:chiyo": 2,
+        "beyond:blossom_dancer": 3,
+        "beyond:wind_through_the_garden": 3,
+        "beyond:scatter_the_petals": 2,
+        "beyond:garden_keeper": 3,
+        "beyond:moon_viewing_pavilion": 1,
+        "beyond:thousand_petal_storm": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 2,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_kuroha",
+      "name": "Moonless Blade (starter)",
+      "champion": "beyond:kuroha",
+      "format": "starter",
+      "cards": {
+        "beyond:kuroha": 2,
+        "beyond:shadow_genin": 3,
+        "beyond:smoke_runner": 3,
+        "beyond:night_watch_ambusher": 3,
+        "beyond:shuriken_flurry": 2,
+        "beyond:vanishing_smoke": 2,
+        "beyond:death_from_the_dark": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 1,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_hoshi",
+      "name": "Card Warden (starter)",
+      "champion": "beyond:hoshi",
+      "format": "starter",
+      "cards": {
+        "beyond:hoshi": 2,
+        "beyond:sealing_apprentice": 3,
+        "beyond:binding_circle": 3,
+        "beyond:card_wardens_owl": 2,
+        "beyond:library_golem": 2,
+        "beyond:release_the_seal": 2,
+        "beyond:wardens_decree": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_haru",
+      "name": "Captain of the Class (starter)",
+      "champion": "beyond:haru",
+      "format": "starter",
+      "cards": {
+        "beyond:haru": 2,
+        "beyond:transfer_student": 3,
+        "beyond:club_president": 3,
+        "beyond:rooftop_promise": 3,
+        "beyond:rival_turned_friend": 2,
+        "beyond:class_3b_homeroom": 1,
+        "beyond:all_together_now": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_kaiden",
+      "name": "Giant of Dawn (starter)",
+      "champion": "beyond:kaiden",
+      "format": "starter",
+      "cards": {
+        "beyond:kaiden": 2,
+        "beyond:defence_force_cadet": 3,
+        "beyond:light_signal": 3,
+        "beyond:beam_of_dawn": 2,
+        "beyond:patrol_mech": 3,
+        "beyond:dawn_observatory": 1,
+        "beyond:transformation_device": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 2,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}
