@@ -1,0 +1,1199 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:rosalind_dirge",
+      "name": "Rosalind, in Dirge",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "harmony",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:rosalind"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "held"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "held",
+              "amount": -1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "held"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "key_change",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "key_change"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:rosalind"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "key_change"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, deal 1 to the weakest enemy and add 1 Harmony. Round End: switch to Anthem unless Held. Level up: 5 Harmony.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "harmony",
+        "at_least": 5,
+        "into": "base:rosalind_dirge_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 270
+      }
+    },
+    {
+      "id": "base:rosalind_dirge_2",
+      "name": "Rosalind, Requiem",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_u",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_u"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "chord_s",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_s"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "chord_done",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_done"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_u",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_s",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_done",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_u"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_s"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_done"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:rosalind_2"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "held"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "held",
+              "amount": -1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "held"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "key_change",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "key_change"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:rosalind_2"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "key_change"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, deal 1 to all enemies (twice each round). Chord (a unit and a spell in one round): draw 1. Round End: switch to Crescendo unless Held.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 270
+      }
+    },
+    {
+      "id": "base:hold_the_note",
+      "name": "Hold the Note",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Rosalind keeps her stance at the next Round End. Draw 1.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "held",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 290
+      }
+    },
+    {
+      "id": "base:duet_busker",
+      "name": "Duet Busker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "any",
+                "conditions": [
+                  {
+                    "type": "champion_on_board",
+                    "card": "base:rosalind"
+                  },
+                  {
+                    "type": "champion_on_board",
+                    "card": "base:rosalind_2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If Rosalind is in Anthem or Crescendo, grant me +1|+1. Otherwise create a Spark in hand.",
+      "art": {
+        "motif": "banner",
+        "hue": 300
+      }
+    },
+    {
+      "id": "base:minor_fall",
+      "name": "Minor Fall",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy. Add 1 Harmony.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "harmony",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "moon",
+        "hue": 240
+      }
+    },
+    {
+      "id": "base:major_lift",
+      "name": "Major Lift",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +2|+2 this round. Add 1 Harmony.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "harmony",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:key_change",
+      "name": "Key Change",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Rosalind switches stance now. Add 1 Harmony.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "key_change",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "harmony",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:rosalind",
+      "name": "Rosalind Vey",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "harmony",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:rosalind_dirge"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "held"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "held",
+              "amount": -1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "held"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "key_change",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "key_change"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:rosalind_dirge"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "key_change"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play a unit, grant it +1|+0 this round and add 1 Harmony. Round End: switch to Dirge unless Held. Level up: 5 Harmony.",
+      "champion": true,
+      "level_up": {
+        "counter": "harmony",
+        "at_least": 5,
+        "into": "base:rosalind_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:rosalind_2",
+      "name": "Rosalind, Crescendo",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_u",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_u"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "chord_s",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_s"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "chord_done",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "chord_done"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_u",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_s",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "chord_done",
+              "amount": 1
+            },
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_u"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_s"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chord_done"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:rosalind_dirge_2"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "held"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "held",
+              "amount": -1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "held"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "key_change",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "key_change"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:rosalind_dirge_2"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "key_change"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play a unit, grant it +1|+1. Chord (a unit and a spell in one round): Rally. Round End: switch to Requiem unless Held.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:open_the_lamp",
+      "name": "Open the Lamp",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Spend all your Charge: deal that much to an enemy and half (up to 5) to the enemy Nexus. If you spent 6 or more, draw 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "charge"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "counter": "charge"
+          }
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": {
+            "min": [
+              5,
+              {
+                "div": [
+                  {
+                    "counter": "charge"
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "charge",
+          "amount": {
+            "sub": [
+              0,
+              {
+                "counter": "charge"
+              }
+            ]
+          }
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "base:catch_the_bolt",
+      "name": "Catch the Bolt",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Add 2 Charge.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "charge",
+          "amount": 2
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 60
+      }
+    },
+    {
+      "id": "base:storm_kite",
+      "name": "Storm Kite",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Add 1 Charge.",
+      "art": {
+        "motif": "wave",
+        "hue": 205
+      }
+    },
+    {
+      "id": "base:copper_rod",
+      "name": "Copper Rod",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 0,
+      "keywords": [],
+      "text": "When equipped: Add 2 Charge.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:lamp_warden",
+      "name": "Lamp Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "charge"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have 5 or more Charge, grant me +2|+0 and Barrier.",
+      "art": {
+        "motif": "lantern",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:hesper",
+      "name": "Hesper Vane",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Add 1 Charge. When you cast a spell, add 1 Charge. Level up: you have 8 Charge stored.",
+      "champion": true,
+      "level_up": {
+        "counter": "charge",
+        "at_least": 8,
+        "into": "base:hesper_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "base:hesper_2",
+      "name": "Hesper, the Lamp Unbound",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "counter": "charge"
+              }
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "min": [
+                  5,
+                  {
+                    "div": [
+                      {
+                        "counter": "charge"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "charge"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "charge"
+              },
+              "op": ">=",
+              "right": 15
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "counter": "charge"
+              }
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "min": [
+                  5,
+                  {
+                    "div": [
+                      {
+                        "counter": "charge"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "charge"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "charge"
+              },
+              "op": ">=",
+              "right": 10
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Add 2 Charge. When you cast a spell, add 1 Charge. Round End: With 10 or more Charge, spend it all: deal that much to the strongest enemy and half (up to 5) to the enemy Nexus. With 15 or more, hit all enemies instead.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    }
+  ]
+}

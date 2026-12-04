@@ -888,6 +888,12 @@ func obliterate(u):
 
 # Becomes a different card: new base stats and keywords, buffs and damage kept.
 func transform(u, into):
+	# A champion changing form (a stance swap) keeps the items on its card.
+	if card(into).get("champion", false):
+		for item_id in db.items_on(u["card"]):
+			var kept = db.with_item(into, item_id)
+			if kept != "":
+				into = kept
 	var old = card(u["card"])
 	var next_card = card(into)
 	_restat(u, u["card"], into)
