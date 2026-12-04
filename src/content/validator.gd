@@ -1305,6 +1305,9 @@ func _param(kind, v, extra, depth):
 		"zone":
 			if not Vocab.ZONES.has(v):
 				_err("from must be one of " + str(Vocab.ZONES.keys()))
+		"season":
+			if not Vocab.SEASON_NAMES.has(v):
+				_err("season must be one of " + str(Vocab.SEASON_NAMES))
 		"knot_pick":
 			if not Vocab.KNOT_PICKS.has(v):
 				_err("pick must be one of " + str(Vocab.KNOT_PICKS.keys()))

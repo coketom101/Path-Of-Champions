@@ -75,10 +75,25 @@ FINAL_LOOKS.update({
                               "already rests, a ring of faint arrows showing the moves she predicted",
     "expansion1:dorrit_3": "in the centre of a vast hall of mirrors where every pane holds a different reflected warrior stepping out of the glass, "
                            "shards of light circling her like a halo",
+    "expansion1:kesh_3": "standing atop a great war drum in the centre of a roaring fighting pit, both mallets raised, the whole crowd and every "
+                         "fighter below moving in one rhythm, dust shaking off the stone walls",
+    "expansion1:almer_3": "standing at the centre of a vast turning wheel of four seasons in a forest clearing, spring blossom, summer sun, "
+                          "autumn leaves and winter snow each filling a quarter of the sky around him, his almanac open and glowing",
 })
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
+    "expansion1:warband_drummer": "a muscular warband drummer pounding a big hide drum at the edge of a dusty fighting pit, warriors charging past",
+    "expansion1:hammer_the_skins": "two heavy mallets slamming down on a war drum, a shockwave of dust bursting outward and knocking a soldier back",
+    "expansion1:change_of_tempo": "a drummer spinning a mallet between his fingers mid-beat, motion trails of light looping around the drum",
+    "expansion1:pit_brawler": "a scarred bare-knuckle brawler in a red sash roaring in a sand fighting pit as the crowd cheers above",
+    "expansion1:crowds_roar": "a packed stone arena crowd on its feet roaring and stamping, fighters below raising their weapons",
+    "expansion1:wheel_sprout": "a small green sprout creature with a leaf hat and twig arms hopping out of fresh soil",
+    "expansion1:midsummer_reveller": "a sun-tanned reveller in a flower crown swinging a scythe in a blazing golden midsummer field",
+    "expansion1:hoarfrost_shepherd": "an old shepherd in a frost-covered fleece cloak leading pale sheep through a frozen meadow, breath misting",
+    "expansion1:turn_of_the_year": "an old hand turning a page of a great illustrated almanac as the forest outside shifts from summer to autumn",
+    "expansion1:spring_sower": "a young farmer scattering glowing seeds across a spring field, tiny sprouts popping up where they land",
+    "expansion1:harvest_feast": "a long wooden harvest table piled with pumpkins, bread and apples under autumn trees, villagers gathering",
     "expansion1:netmender": "an old fisherwoman mending a big net on a dock, quick fingers tying knots, gulls overhead",
     "expansion1:sheepshank_snare": "a rope snare snapping tight around an enemy soldier's ankle on a wet beach, frost creeping up the rope",
     "expansion1:anchor_line": "a huge sailor hauling a ship's anchor on a thick knotted rope over his shoulder, waves crashing",
@@ -444,6 +459,12 @@ CHAMPION_LOOKS = {
     "expansion1:champ_corisande": ("a tall composed middle-aged woman marshal with iron-grey braided hair, a long dark coat over plate armour "
                                    "and a slim officer's pointer, standing over a war table with carved pieces",
                                    "the battlefield beyond the tent opening, faint lines of light tracing the enemy's next moves before they happen"),
+    "expansion1:champ_kesh": ("a broad-shouldered young pit drummer with a shaved head, red war paint stripes and leather bracers, beating a "
+                              "huge hide war drum slung at his hip with two bone mallets",
+                              "a roaring crowd around a sand fighting pit behind him, dust in the torchlight"),
+    "expansion1:champ_almer": ("a kindly stooped old man with a long white beard braided with leaves, a patched green-and-brown robe and a "
+                               "huge leather almanac, turning a page with a wooden wheel charm on his belt",
+                               "a forest hollow behind him split into four seasons, blossom, green, gold leaves and snow"),
     "expansion1:champ_agathe": ("a tall thin middle-aged marsh woman with long dark braids threaded with reeds, a moss-green hooded cloak and a "
                                 "staff hung with small glass lanterns, standing on a rickety stilt walkway over a misty fen at dusk",
                                 "pale will-o-wisps drifting toward her lanterns from across the water, and silhouettes of soldiers following them"),

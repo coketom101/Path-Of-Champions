@@ -20,7 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PLAYSTYLE = {
-    "aggro": ["base:champ_kael", "base:champ_nerra", "base:champ_varek", "base:champ_grask", "base:champ_tova",
+    "aggro": ["expansion1:champ_kesh", "base:champ_kael", "base:champ_nerra", "base:champ_varek", "base:champ_grask", "base:champ_tova",
               "base:champ_sorvane", "base:champ_tamsin", "base:champ_garrow", "expansion1:champ_dagny",
               "expansion1:champ_seren", "expansion1:champ_dain", "expansion1:champ_hallam"],
     "midrange": ["base:champ_veyra", "base:champ_orla", "base:champ_hessa", "base:champ_corvin", "base:champ_gorm",
@@ -28,7 +28,7 @@ PLAYSTYLE = {
                  "base:champ_tibbet", "base:champ_hollis", "expansion1:champ_ebba", "expansion1:champ_vessa",
                  "expansion1:champ_brannoc", "expansion1:champ_nim", "expansion1:champ_sola", "expansion1:champ_twins",
                  "expansion1:champ_gilda", "expansion1:champ_peregrine", "expansion1:champ_dorrit",
-                 "expansion1:champ_corisande"],
+                 "expansion1:champ_corisande", "expansion1:champ_almer"],
     "control": ["expansion1:champ_wenna", "base:champ_ysolde", "base:champ_velzhar", "base:champ_mirela", "base:champ_mordaunt",
                 "base:champ_rhoswen", "base:champ_brisa", "base:champ_maren", "astra_elight:champ_elight_aurelian",
                 "astra_torment:champ_torment_king", "expansion1:champ_oriel"],
@@ -46,7 +46,7 @@ DIFFICULTY = {
                  "base:champ_brisa", "base:champ_garrow", "base:champ_maren", "base:champ_kettu", "base:champ_hessa",
                  "base:champ_tibbet", "astra_elight:champ_elight_aurelian", "expansion1:champ_dagny",
                  "expansion1:champ_seren", "expansion1:champ_hallam", "expansion1:champ_ebba", "expansion1:champ_peregrine"],
-    "expert": ["base:champ_idris", "base:champ_rosalind", "base:champ_caius", "base:champ_lio", "base:champ_vesna",
+    "expert": ["expansion1:champ_kesh", "base:champ_idris", "base:champ_rosalind", "base:champ_caius", "base:champ_lio", "base:champ_vesna",
                "base:champ_skarn", "base:champ_aldous", "base:champ_corra", "base:champ_liesl", "base:champ_oswin",
                "base:champ_anselm", "astra_rev:champ_rev_eternus", "expansion1:champ_wynn", "expansion1:champ_orrin",
                "expansion1:champ_severine", "expansion1:champ_nim", "expansion1:champ_sola", "expansion1:champ_tansy",
@@ -83,6 +83,7 @@ THEMES = {
     "expansion1:champ_agathe": ["swarm", "engine"], "expansion1:champ_dorrit": ["growth", "removal"],
     "expansion1:champ_wenna": ["defence", "engine"], "expansion1:champ_corisande": ["removal", "engine"],
     "expansion1:champ_tessaly": ["spells", "engine"], "expansion1:champ_sabine": ["evasion", "defence"],
+    "expansion1:champ_kesh": ["engine", "growth"], "expansion1:champ_almer": ["swarm", "engine"],
 }
 
 

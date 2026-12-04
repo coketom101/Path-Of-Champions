@@ -29,6 +29,8 @@ const TRIGGERS = {
 	"ally_grafted": "When you Graft (that unit is the receiver)",
 	"ally_honed": "When an item on an ally is Honed (that unit)", "ally_joins": "When a unit crosses to your side (that unit)",
 	"reflection_shatters": "When one of your Reflections dies (that unit is its original)", "talisman_rolled": "When a Talisman lands on an ally (that unit)",
+	"on_beat": "When you play a card On the Beat", "drumroll": "When you play your third card On the Beat in a round",
+	"season_turns": "When the Wheel of seasons starts or turns",
 	"mask_shatters": "When one of your Masks shatters (that unit is its real unit)", "knot_played": "When you play a Knot",
 	"wyrm_wakes_on_enemy": "When the Wyrm wakes on your opponent (the Din reached 20 on their card)", "gambit_pays": "When one of your Gambits comes true (at Round End)",
 }
@@ -51,11 +53,11 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won"]
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
-const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks"]
+const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks", "season"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
@@ -67,6 +69,7 @@ const HAND_CARDS = {
 # Where a summon goes (param kind "summon_side").
 const SUMMON_SIDES = {"own": "your side", "enemy": "the enemy's side", "fewer": "the side with fewer units"}
 # Which hand cards a Knot ties (param kind "knot_pick").
+const SEASON_NAMES = ["spring", "summer", "autumn", "winter"]
 const KNOT_PICKS = {"cheapest": "your two cheapest cards", "unit_and_spell": "your cheapest unit and cheapest spell"}
 const PICKS = {"cheapest": "cheapest first", "costliest": "costliest first", "random": "at random"}
 # Where a stolen card comes from (param kind "zone").
@@ -132,6 +135,7 @@ const OPS = {
 	"volley": {"params": {"count": "value", "card": "unit_card", "power": "value"}, "required": ["count"], "text": "Volley {count}: summon {count} attacking Spectral Blades (+{power}|+0) that vanish after striking"},
 	"reflect": {"params": {"target": "target"}, "required": [], "text": "{target} casts a Reflection onto the enemy's board"},
 	"din": {"params": {"amount": "value", "at_least": "value"}, "required": [], "text": "The Wyrm stirs: the Din rises by {amount} (at least {at_least}, never past 19)"},
+	"season": {"params": {"amount": "value"}, "required": [], "text": "Start the Wheel of seasons, or turn it {amount} seasons on"},
 	"masquerade": {"params": {"target": "target", "count": "value"}, "required": [], "text": "{target} summons {count} Masks of itself"},
 	"knot": {"params": {"pick": "knot_pick"}, "required": [], "text": "Knot {pick} in hand"},
 	"gambit": {"params": {"pay": "effects"}, "required": ["pay"], "text": "Make a Gambit. If it comes true: {pay}"},
@@ -159,6 +163,8 @@ const CONDITIONS = {
 	"compare": {"params": {"left": "value", "op": "compare", "right": "value"}, "required": ["left", "right"], "text": "{left} {op} {right}"},
 	"counter_at_least": {"params": {"counter": "counter", "value": "value", "scope": "scope"}, "required": ["counter", "value"], "text": "counter {counter} is at least {value}"},
 	"round_at_least": {"params": {"value": "int"}, "required": ["value"], "text": "it is round {value} or later"},
+	"on_beat": {"params": {}, "required": [], "text": "this card is On the Beat"},
+	"season_is": {"params": {"season": "season"}, "required": ["season"], "text": "it is {season}"},
 	"event_rarity_at_least": {"params": {"rarity": "rarity"}, "required": ["rarity"], "text": "the Talisman or Hone reached {rarity} or better"},
 	"took_path": {"params": {"path": "string"}, "required": ["path"], "text": "your champion took the {path} path"},
 	"chance": {"params": {"percent": "percent"}, "required": ["percent"], "text": "{percent}% chance"},
@@ -264,6 +270,8 @@ static func default_param(kind) -> Variant:
 			return "own"
 		"knot_pick":
 			return "cheapest"
+		"season":
+			return "spring"
 		"item":
 			return "base:item_whetstone"
 		"compare":

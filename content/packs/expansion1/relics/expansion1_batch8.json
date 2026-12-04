@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_pit_drum",
+      "name": "Pit Drum",
+      "rarity": "epic",
+      "text": "Kesh only. Drumroll: deal 2 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "drumroll",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_kesh"
+    },
+    {
+      "id": "expansion1:relic_pressed_leaf",
+      "name": "Pressed Leaf",
+      "rarity": "epic",
+      "text": "Almer only. Game Start: Start the Wheel.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "season"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_almer"
+    }
+  ]
+}

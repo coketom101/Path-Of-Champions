@@ -660,6 +660,9 @@ func _score_play(c, p, info, target, targets = []):
 	# Din: a card that would wake the Wyrm on you costs Nexus health and your two strongest units' attack.
 	if c.din_wakes(info["id"]):
 		v -= 8.0
+	# Cadence: a card On the Beat sets off Beat clauses and on_beat abilities.
+	if (_listens(c, p, "on_beat") or str(info.get("text", "")).contains("Beat:")) and c.would_be_on_beat(p, info):
+		v += 1.5
 	return v
 
 func _score_play_raw(c, p, info, target, targets = []):
@@ -1123,6 +1126,8 @@ func _score_op(c, p, e, target, depth, source):
 			return 2.0 * max(1, _amount(c, p, e, target, "count")) if not c.players[p]["board"].is_empty() else -1.0
 		"masquerade":
 			return 2.0 if c.has_room(p) else 0.0
+		"season":
+			return 1.0
 		"knot":
 			return 1.0 if c.players[p]["hand"].filter(func(id): return c.db.knot_part_ok(id)).size() >= 2 else 0.0
 		"din":

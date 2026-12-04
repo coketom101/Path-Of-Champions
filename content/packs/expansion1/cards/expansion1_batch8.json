@@ -1,0 +1,874 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:warband_drummer",
+      "name": "Warband Drummer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "on_beat"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Beat: grant your other allies +1|+1 this round.",
+      "art": {
+        "motif": "horns",
+        "hue": 5
+      }
+    },
+    {
+      "id": "expansion1:hammer_the_skins",
+      "name": "Hammer the Skins",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Deal 1 to an enemy. Beat: deal 3 instead.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "on_beat"
+              }
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3,
+          "conditions": [
+            {
+              "type": "on_beat"
+            }
+          ]
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "horns",
+        "hue": 10
+      }
+    },
+    {
+      "id": "expansion1:change_of_tempo",
+      "name": "Change of Tempo",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Your next card is On the Beat. Draw 1.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "beat_wild",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "expansion1:pit_brawler",
+      "name": "Pit Brawler",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "on_beat"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Beat: grant me +2|+2.",
+      "art": {
+        "motif": "claw",
+        "hue": 8
+      }
+    },
+    {
+      "id": "expansion1:crowds_roar",
+      "name": "Crowd's Roar",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant your allies +1|+1 this round. Beat: +2|+2 instead.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "on_beat"
+              }
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "on_beat"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:kesh",
+      "name": "Kesh Thrumhollow",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "drumroll",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card On the Beat (the same type as the card you played in that place last round), grant me +1|+1. Drumroll (3 On the Beat in a round): Rally. Level up: 5 Beats.",
+      "champion": true,
+      "level_up": {
+        "counter": "beats",
+        "at_least": 5,
+        "into": "expansion1:kesh_2"
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 5
+      }
+    },
+    {
+      "id": "expansion1:kesh_2",
+      "name": "Kesh, Heart of the Pit",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "drumroll",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card On the Beat, grant your allies +1|+0 this round. Drumroll: Rally and draw 1. Level up: 14 Beats.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "beats",
+        "at_least": 14,
+        "into": "expansion1:kesh_3"
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 5
+      }
+    },
+    {
+      "id": "expansion1:wheel_sprout",
+      "name": "Wheel Sprout",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 110
+      }
+    },
+    {
+      "id": "expansion1:midsummer_reveller",
+      "name": "Midsummer Reveller",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "summer"
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "summer"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start and when summoned: Summer: grant me +2|+0 and Overwhelm this round.",
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:hoarfrost_shepherd",
+      "name": "Hoarfrost Shepherd",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "season_is",
+                "season": "winter"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "winter"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite the weakest enemy. Winter: the strongest enemy instead.",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:turn_of_the_year",
+      "name": "Turn of the Year",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Start the Wheel, or turn it one season on. Draw 1.",
+      "effects": [
+        {
+          "op": "season",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 90
+      }
+    },
+    {
+      "id": "expansion1:spring_sower",
+      "name": "Spring Sower",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:wheel_sprout",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "season_is",
+                "season": "spring"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:wheel_sprout",
+              "count": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "spring"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: summon a Wheel Sprout. Spring: summon three instead.",
+      "art": {
+        "motif": "sun",
+        "hue": 100
+      }
+    },
+    {
+      "id": "expansion1:harvest_feast",
+      "name": "Harvest Feast",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Draw 1. Autumn: draw 3 instead.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "season_is",
+                "season": "autumn"
+              }
+            }
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 3,
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "autumn"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:almer",
+      "name": "Almer Turnwheel",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "season"
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:wheel_sprout",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:wheel_sprout",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "spring"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "summer"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "autumn"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "winter"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Start the Wheel (Spring; it turns one season each Round Start) and summon a Wheel Sprout. When the Wheel turns, grant me +1|+1. Round Start: Spring: summon two Wheel Sprouts. Summer: grant your allies +1|+1 this round. Autumn: draw 1. Winter: Frostbite the strongest enemy. Level up: the Wheel turns 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "seasons_turned",
+        "at_least": 3,
+        "into": "expansion1:almer_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    },
+    {
+      "id": "expansion1:almer_2",
+      "name": "Almer, Turner of Years",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:wheel_sprout",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "spring"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "summer"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "autumn"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "winter"
+            }
+          ]
+        }
+      ],
+      "text": "When the Wheel turns, grant me +1|+1. Round Start: Spring: summon two Wheel Sprouts. Summer: grant your allies +2|+1 this round. Autumn: draw 2. Winter: Frostbite the two strongest enemies. Level up: the Wheel turns 7 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "seasons_turned",
+        "at_least": 7,
+        "into": "expansion1:almer_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    },
+    {
+      "id": "expansion1:kesh_3",
+      "name": "Kesh, the Unbroken Rhythm",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "drumroll",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card On the Beat, grant your allies +1|+1 this round. Drumroll: Rally and draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 5
+      }
+    },
+    {
+      "id": "expansion1:almer_3",
+      "name": "Almer, Master of the Wheel",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:wheel_sprout",
+              "count": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "spring"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "summer"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            },
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "autumn"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:wheel_sprout",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "winter"
+            }
+          ]
+        }
+      ],
+      "text": "When the Wheel turns, grant me +1|+1. Round Start: Spring: summon two Wheel Sprouts and grant your allies +1|+0 this round. Summer: grant your allies +1|+1 this round and draw 1. Autumn: draw 2 and Frostbite the strongest enemy. Winter: Frostbite the two strongest enemies and summon two Wheel Sprouts.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    }
+  ]
+}
