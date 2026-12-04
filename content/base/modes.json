@@ -17,7 +17,7 @@
       "order": 2,
       "seed": "day",
       "attempts": 1,
-      "description": "Everyone gets the same map and the same battles today. One attempt per day; your best result is kept.",
+      "description": "Everyone gets the same map, battles and rule twist today. One attempt per day; your best result is kept.",
       "difficulty": 3,
       "columns": 8,
       "unlock": {
@@ -29,7 +29,84 @@
         "base:power_deep_roots",
         "base:power_kindling"
       ],
-      "player_powers": 1
+      "player_powers": 1,
+      "twists": [
+        {
+          "name": "Warm Hearth",
+          "start": {
+            "powers": [
+              "base:power_hearthfire"
+            ]
+          }
+        },
+        {
+          "name": "Heavy Purses",
+          "text": "You start with 40 more gold.",
+          "start": {
+            "gold": 40
+          }
+        },
+        {
+          "name": "Thick-Skinned Foes",
+          "mutators": {
+            "enemy_powers": [
+              "base:power_thick_hide"
+            ]
+          }
+        },
+        {
+          "name": "Sharpened Spears",
+          "start": {
+            "powers": [
+              "base:power_sharpened_spears"
+            ]
+          }
+        },
+        {
+          "name": "Lean Road",
+          "text": "You start with 4 less Nexus but 60 more gold.",
+          "start": {
+            "nexus": -4,
+            "gold": 60
+          }
+        },
+        {
+          "name": "Stubborn Foes",
+          "text": "Enemies have 3 more Nexus. You start with 2 more rerolls.",
+          "mutators": {
+            "enemy_nexus": 3
+          },
+          "start": {
+            "rerolls": 2
+          }
+        },
+        {
+          "name": "Second Chance",
+          "text": "You start with a revive.",
+          "start": {
+            "revives": 1
+          }
+        },
+        {
+          "name": "Clever Foes",
+          "text": "Enemies play on Hard. You start with 30 more gold.",
+          "mutators": {
+            "ai_level": "hard"
+          },
+          "start": {
+            "gold": 30
+          }
+        },
+        {
+          "name": "Map of the Road",
+          "start": {
+            "powers": [
+              "base:power_map_of_the_road"
+            ]
+          }
+        }
+      ],
+      "twist_count": 1
     },
     {
       "id": "base:mode_weekly",
@@ -51,10 +128,114 @@
       "enemy_powers": 1
     },
     {
+      "id": "base:mode_monthly",
+      "name": "Monthly Trial",
+      "kind": "monthly",
+      "seed": "month",
+      "attempts": 3,
+      "description": "A long, hard map that changes on the 1st of each month. Enemies play on Hard with two curses picked for the month, and you get one legendary blessing. Three attempts a month.",
+      "difficulty": 4,
+      "columns": 10,
+      "unlock": {
+        "adventures_won": 3
+      },
+      "mutators": {
+        "ai_level": "hard",
+        "enemy_nexus": 2
+      },
+      "player_power_pool": [
+        "base:power_star_well",
+        "base:power_phoenix_ember",
+        "base:power_titans_stride",
+        "base:power_crown_of_conquest",
+        "base:power_library_of_ages"
+      ],
+      "player_powers": 1,
+      "twists": [
+        {
+          "name": "Iron Hide",
+          "mutators": {
+            "enemy_powers": [
+              "base:power_thick_hide"
+            ]
+          }
+        },
+        {
+          "name": "Gatekeepers",
+          "mutators": {
+            "enemy_powers": [
+              "base:boss_gatekeeper"
+            ]
+          }
+        },
+        {
+          "name": "Creeping Dread",
+          "mutators": {
+            "enemy_powers": [
+              "base:nightmare_dread"
+            ]
+          }
+        },
+        {
+          "name": "Vigorous Foes",
+          "mutators": {
+            "enemy_powers": [
+              "base:nightmare_vigor"
+            ]
+          }
+        },
+        {
+          "name": "Warden's Call",
+          "mutators": {
+            "enemy_powers": [
+              "base:power_wardens_call"
+            ]
+          }
+        },
+        {
+          "name": "Hardened",
+          "text": "Enemies have 4 more Nexus.",
+          "mutators": {
+            "enemy_nexus": 4
+          }
+        },
+        {
+          "name": "Thin Purse",
+          "text": "You start with 60 less gold and 1 less reroll.",
+          "start": {
+            "gold": -60,
+            "rerolls": -1
+          }
+        }
+      ],
+      "twist_count": 2,
+      "order": 4
+    },
+    {
+      "id": "base:mode_nightmare_week",
+      "name": "Nightmare of the Week",
+      "kind": "nightmare_week",
+      "seed": "week",
+      "description": "One of the Nightmare adventures, picked for the week, open to every champion even before you unlock it. Its map and bosses stay as they are; you get one blessing to help.",
+      "difficulty": 5,
+      "columns": 9,
+      "unlock": {
+        "adventures_won": 3
+      },
+      "player_power_pool": [
+        "base:power_second_wind",
+        "base:power_unbreaking_oath",
+        "base:power_overflowing_well",
+        "base:power_cartographers_luck"
+      ],
+      "player_powers": 1,
+      "order": 5
+    },
+    {
       "id": "base:mode_boss_rush",
       "name": "Boss Rush",
       "kind": "boss_rush",
-      "order": 4,
+      "order": 6,
       "description": "Only bosses, one after another, with a healer or a reward between them.",
       "difficulty": 2,
       "columns": 8,
@@ -67,7 +248,7 @@
       "id": "base:mode_endless",
       "name": "Endless Road",
       "kind": "endless",
-      "order": 5,
+      "order": 7,
       "description": "Each boss opens a new, harder floor. The run lasts until you fall; your deepest floor is kept.",
       "difficulty": 1,
       "columns": 6,
@@ -79,27 +260,82 @@
       "id": "base:mode_draft",
       "name": "Draft Road",
       "kind": "draft",
-      "order": 6,
-      "description": "Start with only your champion and build the deck yourself: pick one of three cards, 22 times, then take on a random map.",
+      "order": 8,
+      "description": "Start with only your champion and build the deck yourself: pick one of three cards, 22 times, then take on a random map. Each offer has one of your champion's own cards and one from its region; you can spend rerolls on new offers.",
       "difficulty": 2,
       "columns": 7,
       "picks": 22,
       "champion_copies": 3,
       "unlock": {
         "adventures_won": 1
+      },
+      "start": {
+        "rerolls": 2
       }
+    },
+    {
+      "id": "base:mode_wild_draft",
+      "name": "Wild Draft",
+      "kind": "draft",
+      "champion_offers": 3,
+      "description": "Champion draft: the road offers three champions at random and you lead one of them. Then draft the deck card by card, as in the Draft Road. A new set of champions after every run.",
+      "difficulty": 2,
+      "columns": 7,
+      "picks": 22,
+      "champion_copies": 3,
+      "start": {
+        "rerolls": 3
+      },
+      "unlock": {
+        "adventures_won": 1
+      },
+      "order": 9
     },
     {
       "id": "base:mode_double",
       "name": "Twin Banners",
       "kind": "double",
-      "order": 7,
+      "order": 10,
       "description": "Two champions share one deck: your second champion and its signature cards replace the most common cards of the first.",
       "difficulty": 4,
       "columns": 9,
       "unlock": {
         "adventures_won": 2
       }
+    },
+    {
+      "id": "base:mode_starfall",
+      "name": "Starfall Trial",
+      "kind": "trial",
+      "description": "Constellation challenge: every champion plays at level 30 with all six stars and every bonus star of the constellation you chose for them, including your own variants. Enemies play on Hard.",
+      "difficulty": 5,
+      "columns": 9,
+      "level": 30,
+      "stars": 6,
+      "bonus_nodes": true,
+      "mutators": {
+        "ai_level": "hard",
+        "enemy_nexus": 3
+      },
+      "unlock": {
+        "adventures_won": 2
+      },
+      "order": 11
+    },
+    {
+      "id": "base:mode_starless",
+      "name": "Starless Road",
+      "kind": "trial",
+      "description": "Constellation challenge: no stars, no level rewards and no relics. Just the champion's starter deck on a gentle random map.",
+      "difficulty": 1,
+      "columns": 7,
+      "level": 1,
+      "stars": 0,
+      "relics": false,
+      "unlock": {
+        "adventures_won": 1
+      },
+      "order": 12
     }
   ]
 }

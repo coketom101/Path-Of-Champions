@@ -46,7 +46,7 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	var begin = adv.get("start", {})
 	var champion_id = who if db.champions.has(who) else ""
 	var deck_id = db.champions[who]["starter_deck"] if champion_id != "" else who
-	var nexus = int(begin.get("nexus", 20)) + int(bonuses.get("max_nexus", 0))
+	var nexus = max(1, int(begin.get("nexus", 20)) + int(bonuses.get("max_nexus", 0)))
 	var deck = db.deck_list(deck_id)
 	var champ_card = db.decks[deck_id].get("champion", "")
 	if mode == "double":
@@ -71,9 +71,9 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		"champion": db.decks[deck_id].get("champion", ""), "seed": seed_value,
 		"deck": deck, "nexus": nexus, "max_nexus": nexus, "relics": relics.duplicate(), "relics_found": [], "xp": 0,
 		"heal_bonus": int(bonuses.get("heal_bonus", 0)), "persist": {"counters": {}, "uses": {}},
-		"gold": int(begin.get("gold", 0)) + int(bonuses.get("start_gold", 0)), "powers": powers,
-		"revives": int(begin.get("revives", 0)) + int(bonuses.get("revives", 0)),
-		"rerolls": int(begin.get("rerolls", 0)) + int(bonuses.get("rerolls", 0)), "supports": [],
+		"gold": max(0, int(begin.get("gold", 0)) + int(bonuses.get("start_gold", 0))), "powers": powers,
+		"revives": max(0, int(begin.get("revives", 0)) + int(bonuses.get("revives", 0))),
+		"rerolls": max(0, int(begin.get("rerolls", 0)) + int(bonuses.get("rerolls", 0))), "supports": [],
 		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
 		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
 		"powers_gained": 0, "damage_taken": 0}}
@@ -141,10 +141,86 @@ func _draft_pool():
 	out.sort()
 	return out
 
+# Each offer holds, when it can, one card from the champion's own deck and support cards, one from the champion's
+# region and one from anywhere in the pool, in random order, so every draft can follow the champion's plan.
 func _roll_draft():
 	var pool = _draft_pool()
 	rng.shuffle(pool)
-	state["draft"]["options"] = pool.slice(0, 3)
+	var own = {}
+	var champ = state.get("champion_id", "")
+	if db.champions.has(champ):
+		for id in db.champions[champ].get("support_cards", []):
+			own[id] = true
+	if state.get("deck_id", "") != "" and db.decks.has(state["deck_id"]):
+		for id in db.decks[state["deck_id"]]["cards"]:
+			own[id] = true
+	var regions = run_regions()
+	var offer = []
+	for want in ["own", "region"]:
+		for id in pool:
+			if offer.has(id):
+				continue
+			if (want == "own" and own.has(id)) or (want == "region" and regions.has(region_of(id)) and not own.has(id)):
+				offer.append(id)
+				break
+	for id in pool:
+		if offer.size() >= 3:
+			break
+		if not offer.has(id):
+			offer.append(id)
+	rng.shuffle(offer)
+	state["draft"]["options"] = offer
+
+# Spends a reroll for a new draft offer.
+func draft_reroll():
+	if state["status"] != "draft" or int(state.get("rerolls", 0)) <= 0:
+		return false
+	state["rerolls"] = int(state["rerolls"]) - 1
+	_roll_draft()
+	_sync_rng()
+	return true
+
+# The offer a careful player would take (used by the simulator's bot and as a hint): the champion's own cards
+# first, then the champion's region, then whatever fills the mana curve and keeps about 60% units.
+func draft_suggest():
+	var opts = state.get("draft", {}).get("options", [])
+	if opts.is_empty():
+		return -1
+	var own = {}
+	var champ = state.get("champion_id", "")
+	if db.champions.has(champ):
+		for id in db.champions[champ].get("support_cards", []):
+			own[id] = 3.0
+	if state.get("deck_id", "") != "" and db.decks.has(state["deck_id"]):
+		for id in db.decks[state["deck_id"]]["cards"]:
+			own[id] = max(own.get(id, 0.0), 2.0)
+	var curve = {}
+	var units = 0
+	for id in state["deck"]:
+		var c = db.cards.get(db.base_of(id), {})
+		var cost = min(int(c.get("cost", 0)), 6)
+		curve[cost] = curve.get(cost, 0) + 1
+		if c.get("type", "") == "unit":
+			units += 1
+	var target = {0: 1, 1: 3, 2: 5, 3: 5, 4: 4, 5: 3, 6: 2}
+	var unit_share = float(units) / max(1, state["deck"].size())
+	var regions = run_regions()
+	var best = 0
+	var best_score = -999.0
+	for i in range(opts.size()):
+		var c = db.cards[opts[i]]
+		var cost = min(int(c.get("cost", 0)), 6)
+		var score = own.get(opts[i], 0.0)
+		if regions.has(region_of(opts[i])):
+			score += 1.5
+		score += 0.5 * (target.get(cost, 1) - curve.get(cost, 0))
+		if c.get("type", "") == "unit":
+			score += 1.0 if unit_share < 0.6 else -0.5
+		score += 0.3 * c.get("keywords", []).size()
+		if score > best_score:
+			best_score = score
+			best = i
+	return best
 
 func draft_pick(index):
 	if state["status"] != "draft" or index < 0 or index >= state["draft"]["options"].size():

@@ -1,11 +1,13 @@
 extends RefCounted
-# Game modes (modes.json): random maps, the daily and weekly seeded maps, boss rush and endless.
-# A mode builds a generated adventure (MapGenerator) and keeps its records on the profile ("modes").
-# Daily and weekly maps take their seed from the date, so the same day gives the same map and battles.
+# Game modes (modes.json): random maps, the daily, weekly and monthly seeded maps, boss rush, endless, draft,
+# double champion, the Nightmare of the week and constellation trials.
+# A mode builds an adventure (a generated map, or a copy of a Nightmare adventure) and keeps its records on the
+# profile ("modes"). Seeded modes take their seed from the date, so the same day gives the same map, battles and twists.
+# Twists (modes.json "twists", "twist_count") are rule changes picked by the seed: adventure mutators and start bonuses.
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const Goals = preload("res://src/progression/goals.gd")
 const Rng = preload("res://src/engine/rng.gd")
-const KINDS = ["random", "daily", "weekly", "boss_rush", "endless", "draft", "double"]
+const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial"]
 
 var db
 var profile
@@ -33,7 +35,20 @@ func period_key(mode_id, now):
 			return Goals.period_key("daily", now)
 		"week":
 			return Goals.period_key("weekly", now)
+		"month":
+			return Goals.period_key("monthly", now)
 	return ""
+
+# Seconds until a seeded mode changes (0 for modes with a fresh seed every run).
+func seconds_left(mode_id, now):
+	match db.modes[mode_id].get("seed", ""):
+		"day":
+			return Goals.seconds_left("daily", now)
+		"week":
+			return Goals.seconds_left("weekly", now)
+		"month":
+			return Goals.seconds_left("monthly", now)
+	return 0
 
 func why_locked(mode_id, now):
 	var m = db.modes.get(mode_id)
@@ -49,31 +64,152 @@ func why_locked(mode_id, now):
 	if limit > 0:
 		var r = record(mode_id)
 		if r.get("key", "") == period_key(mode_id, now) and int(r.get("attempts", 0)) >= limit:
-			return "No attempts left today. A new map comes at midnight." if m.get("seed", "") == "day" else "No attempts left this week."
+			match m.get("seed", ""):
+				"day":
+					return "No attempts left today. A new map comes at midnight."
+				"month":
+					return "No attempts left this month."
+			return "No attempts left this week."
 	return ""
 
-# Returns {"adventure": generated adventure, "seed": run seed, "opts": generator options}.
+# Returns {"adventure": the adventure to play, "seed": run seed, "opts": generator options, "twists": twists picked}.
 func build(mode_id, now, random_seed):
 	var m = db.modes[mode_id]
+	var kind = m.get("kind", "")
 	var key = period_key(mode_id, now)
 	var seed_value = (abs(hash(mode_id + ":" + key)) % 0x7fffffff + 1) if key != "" else max(1, int(random_seed))
 	var rng = Rng.new(seed_value)
 	var opts = {"id": "mode:" + mode_id.get_slice(":", 1), "name": m["name"] + ("  " + key if m.get("seed", "") == "day" else ""),
 		"description": m.get("description", ""), "difficulty": int(m.get("difficulty", 2)), "columns": int(m.get("columns", 7)),
-		"boss_rush": m.get("kind", "") == "boss_rush", "region": "Uncharted", "enemy_nexus": int(m.get("enemy_nexus", 0))}
-	if m.get("kind", "") == "endless":
+		"boss_rush": kind == "boss_rush", "region": "Uncharted", "enemy_nexus": int(m.get("enemy_nexus", 0))}
+	if kind == "endless":
 		opts["name"] = m["name"]
-	if m.get("kind", "") == "draft":
+	if kind == "draft":
 		opts["picks"] = int(m.get("picks", 20))
 		opts["champion_copies"] = int(m.get("champion_copies", 3))
 	var enemy = _pick(rng, m.get("enemy_power_pool", []), int(m.get("enemy_powers", 0)))
 	if not enemy.is_empty():
 		opts["enemy_powers"] = enemy
-	var adv = MapGenerator.new(db).generate(seed_value, opts)
+	var adv = null
+	if kind == "nightmare_week":
+		adv = _nightmare_copy(rng, opts)
+	if adv == null:
+		adv = MapGenerator.new(db).generate(seed_value, opts)
 	var player = _pick(rng, m.get("player_power_pool", []), int(m.get("player_powers", 0)))
 	if not player.is_empty():
-		adv["start"]["powers"] = player
-	return {"adventure": adv, "seed": seed_value, "opts": opts}
+		adv["start"]["powers"] = adv["start"].get("powers", []) + player
+	# Rules that every run of this mode has, then the twists the seed picked.
+	_apply_rules(adv, m)
+	var twists = []
+	var pool = range(m.get("twists", []).size())
+	rng.shuffle(pool)
+	for i in pool.slice(0, int(m.get("twist_count", 0))):
+		var t = m["twists"][i]
+		if _twist_ok(t):
+			twists.append(t)
+			_apply_rules(adv, t)
+	if not twists.is_empty():
+		adv["twists"] = twists.map(func(t): return t["name"])
+	return {"adventure": adv, "seed": seed_value, "opts": opts, "twists": twists}
+
+# Merges a rule set ({"mutators": {...}, "start": {...}}) into an adventure: powers are added, numbers add up,
+# an AI level replaces the one before.
+static func _apply_rules(adv, rules):
+	var mut = rules.get("mutators", {})
+	if not mut.is_empty():
+		var have = adv.get("mutators", {}).duplicate(true)
+		for k in mut:
+			match k:
+				"enemy_powers", "player_powers", "enemy_items":
+					var list = have.get(k, []).duplicate()
+					for x in mut[k]:
+						if k == "enemy_items" or not list.has(x):
+							list.append(x)
+					have[k] = list
+				"enemy_nexus":
+					have[k] = int(have.get(k, 0)) + int(mut[k])
+				_:
+					have[k] = mut[k]
+		adv["mutators"] = have
+	var start = rules.get("start", {})
+	for k in start:
+		if k == "powers":
+			var list = adv["start"].get("powers", []).duplicate()
+			for x in start[k]:
+				if not list.has(x):
+					list.append(x)
+			adv["start"]["powers"] = list
+		else:
+			adv["start"][k] = int(adv["start"].get(k, 0)) + int(start[k])
+	if adv["start"].has("nexus"):
+		adv["start"]["nexus"] = max(1, int(adv["start"]["nexus"]))
+
+# A twist whose powers are all loaded (a pack that is turned off can take a power away).
+func _twist_ok(t):
+	var mut = t.get("mutators", {})
+	for k in ["enemy_powers", "player_powers"]:
+		for id in mut.get(k, []):
+			if db.ability_source(id) == null:
+				return false
+	for id in t.get("start", {}).get("powers", []):
+		if db.ability_source(id) == null:
+			return false
+	return true
+
+# The words a twist shows: its own text, else the text of its powers.
+func twist_text(t):
+	if t.get("text", "") != "":
+		return t["text"]
+	var parts = []
+	for id in t.get("mutators", {}).get("enemy_powers", []):
+		parts.append("Enemies: " + str(db.ability_source(id).get("text", "")))
+	for id in t.get("mutators", {}).get("player_powers", []) + t.get("start", {}).get("powers", []):
+		parts.append("You: " + str(db.ability_source(id).get("text", "")))
+	return " ".join(PackedStringArray(parts))
+
+# Nightmare of the week: a copy of one of the loaded Nightmare adventures, picked by the week's seed. Its map,
+# enemies and mutators stay as they are; it is saved inside the run like a generated map. null when there is none.
+func _nightmare_copy(rng, opts) -> Variant:
+	var ids = []
+	for id in db.adventures:
+		if db.adventures[id].get("nightmare", false) and not db.adventures[id].get("generated", false):
+			ids.append(id)
+	if ids.is_empty():
+		return null
+	ids.sort()
+	var src = ids[rng.next_int(ids.size())]
+	var adv = db.adventures[src].duplicate(true)
+	adv["id"] = opts["id"]
+	adv["source"] = src
+	adv["champions"] = db.champions.keys()
+	adv.erase("unlock")
+	if opts.has("enemy_powers"):
+		_apply_rules(adv, {"mutators": {"enemy_powers": opts["enemy_powers"]}})
+	return adv
+
+# Champion draft: modes with "champion_offers" let the player choose from a few champions picked at random
+# from `candidates` (the unlocked ones). The offer stays the same until a run of this mode starts.
+func champion_offers(mode_id, now, candidates):
+	var count = int(db.modes[mode_id].get("champion_offers", 0))
+	var list = candidates.duplicate()
+	list.sort()
+	if count <= 0 or list.size() <= count:
+		return list
+	var r = record(mode_id)
+	var rng = Rng.new(abs(hash("%s:%s:%d" % [mode_id, period_key(mode_id, now), int(r.get("played", 0))])) % 0x7fffffff + 1)
+	rng.shuffle(list)
+	return list.slice(0, count)
+
+# Fixed level and stars for constellation trials ({} for modes that use the champion's own progress).
+func fixed_progress(mode_id):
+	var m = db.modes[mode_id]
+	var out = {}
+	for k in ["level", "stars"]:
+		if m.has(k):
+			out[k] = int(m[k])
+	if not out.is_empty():
+		out["bonus_nodes"] = m.get("bonus_nodes", false)
+	return out
 
 func _pick(rng, pool, count):
 	var list = pool.filter(func(id): return db.ability_source(id) != null)

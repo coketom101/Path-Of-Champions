@@ -296,7 +296,8 @@ func _adventure_tabs(page, active):
 	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
 
 # ---------- game modes ----------
-const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "boss_rush": "landmark", "endless": "equipment"}
+const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
+	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic"}
 
 func show_modes():
 	ui.screen = "modes"
@@ -321,6 +322,7 @@ func show_modes():
 		panel.add_child(row)
 		var art = ui.CardWidget.new()
 		art.custom_minimum_size = Vector2(200, 130)
+		art.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		art.setup({"art_only": true, "id": id, "kind": MODE_ART.get(m.get("kind", ""), "unit")})
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		art.dim = why != ""
@@ -335,19 +337,26 @@ func show_modes():
 		col.add_child(meta)
 		meta.add_child(StarRow.make(int(m.get("difficulty", 2)), 5))
 		var key = ui.modes.period_key(id, now)
-		var tags = []
-		if m.get("seed", "") == "day":
-			tags.append("Today's map: " + key)
-		elif m.get("seed", "") == "week":
-			tags.append("This week's map, new in " + _duration(ui.goals.seconds_left("weekly", now)))
-			if why == "":
-				var twist = ui.modes.build(id, now, 1)["adventure"].get("mutators", {}).get("enemy_powers", [])
-				for pw in twist:
-					tags.append("Enemies: " + db().ability_source(pw)["text"])
-		else:
-			tags.append("New map every run")
-		ui._add_label(meta, "  -  ".join(PackedStringArray(tags)), 13, UITheme.DIM)
+		var tag = "New map every run"
+		match m.get("seed", ""):
+			"day":
+				tag = "Today's map: " + key
+			"week":
+				tag = "This week's %s, new in %s" % ["Nightmare" if m.get("kind", "") == "nightmare_week" else "map", _duration(ui.modes.seconds_left(id, now))]
+			"month":
+				tag = "This month's trial, new in " + _duration(ui.modes.seconds_left(id, now))
+		ui._add_label(meta, tag, 13, UITheme.DIM)
 		ui._add_label(col, m.get("description", ""), 14)
+		# What this period's seed picked: the Nightmare, the enemy twist and the rule twists.
+		if why == "" and m.get("seed", "") != "":
+			var built = ui.modes.build(id, now, 1)
+			var adv = built["adventure"]
+			if m.get("kind", "") == "nightmare_week" and adv.has("source"):
+				ui._add_label(col, "This week: " + adv["name"], 13, UITheme.GOLD_DIM)
+			for pw in built["opts"].get("enemy_powers", []):
+				ui._add_label(col, "Enemies: " + str(db().ability_source(pw)["text"]), 13, UITheme.DIM)
+			for t in built["twists"]:
+				ui._add_label(col, "%s: %s" % [t["name"], ui.modes.twist_text(t)], 13, UITheme.DIM)
 		var rec = ui.modes.record(id)
 		var best = rec.get("best", {})
 		if not best.is_empty():
@@ -369,7 +378,7 @@ func show_modes():
 				var left = int(m["attempts"]) - (int(rec.get("attempts", 0)) if rec.get("key", "") == key else 0)
 				ui._add_label(foot, "%d attempt%s left" % [left, "" if left == 1 else "s"], 12, UITheme.DIM)
 		else:
-			UITheme.heading(ui._add_label(foot, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
+			UITheme.heading(ui._add_label(col, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
 	ui.render_count += 1
 
 static func _sorted(list):
@@ -392,13 +401,16 @@ func adventure_order():
 # Double-champion modes ask twice: `first` holds the champion already picked.
 func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	ui.screen = "adventure_champions"
-	var adv = db().adventures[adv_id] if mode_id == "" else {"name": db().modes[mode_id]["name"], "champions": _sorted(db().champions.keys())}
+	var offers = mode_id != "" and int(db().modes[mode_id].get("champion_offers", 0)) > 0
+	var adv = db().adventures[adv_id] if mode_id == "" else {"name": db().modes[mode_id]["name"], "champions": _sorted(ui.mode_champions(mode_id) if offers else db().champions.keys())}
 	var double = mode_id != "" and db().modes[mode_id].get("kind", "") == "double"
 	ui.message = ""
 	var page = _header(adv["name"], true, show_adventures if mode_id == "" else show_modes)
 	var prompt = "CHOOSE YOUR CHAMPION"
 	if double:
 		prompt = "CHOOSE YOUR FIRST CHAMPION" if first == "" else "CHOOSE A SECOND CHAMPION TO JOIN %s" % db().champions[first]["name"].to_upper()
+	elif offers:
+		prompt = "THE ROAD OFFERS %d CHAMPIONS: CHOOSE ONE" % adv["champions"].size()
 	UITheme.caption(ui._add_label(page, prompt, 13))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
