@@ -450,8 +450,8 @@
         "base:spark": 3,
         "base:bolt": 2,
         "base:study": 2,
-        "base:ward": 2,
-        "base:shieldbearer": 3
+        "base:shieldbearer": 3,
+        "base:gear_sprite": 2
       }
     },
     {
@@ -500,10 +500,9 @@
         "base:ash_scrounger": 3,
         "base:junk_rat": 3,
         "base:rummage": 3,
-        "base:rubble_golem": 2,
-        "base:clear_the_clutter": 2,
+        "base:rubble_golem": 3,
         "base:brute": 2,
-        "base:spark": 2,
+        "base:spark": 3,
         "base:shieldbearer": 3,
         "base:tavern_brawler": 3
       }
