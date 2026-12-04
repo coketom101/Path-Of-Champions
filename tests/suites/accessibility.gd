@@ -53,11 +53,6 @@ func test_keyboard_plays_a_battle():
 		guard += 1
 	var hand = ui.game.players[ui.ME]["hand"].size()
 	check(ui.handle_key(_key(KEY_9)) == "" or hand >= 9, "a key past the hand does nothing")
-	var cheap = -1
-	for i in range(hand):
-		if ui.game.can_play(ui.ME, i) if ui.game.has_method("can_play") else false:
-			cheap = i
-			break
 	check(ui.handle_key(_key(KEY_L)) == "log" and ui.show_log, "L opens the log")
 	ui.handle_key(_key(KEY_L))
 	check(not ui.show_log, "and closes it")
