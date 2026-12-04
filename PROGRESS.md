@@ -453,6 +453,11 @@ Thomas asked for an art list and a free AI art tool.
 - Mana: snapshot keeps [mana, gems, spell mana] per side; a "mana" step blends the row from the old values to the new ones: spent gems fade with a glow, refilled and new gems light up, spell mana the same (HudWidgets.hold_mana/play_mana, mana_t).
 - Lesson for tweens: a property tween that shares a parallel step with a callback reads its start value before the callback runs, so start values are given with from().
 
+## Spell target preview (2026-12-04)
+- While you aim a card at a target (drag or click-then-point) or drag an untargeted card over the board, the board shows what it will do before you let go: a skull on units that die, a damage pill on units that live, plus "+N" heals, "+a|+b" stat changes, "Stunned", "Frozen" and "Leaves" (recalled or obliterated), and Nexus damage or LETHAL by the orbs.
+- CombatPreview.predict_play(game, me, action) plays the card on Combat.clone() and lets the other side pass once (public moves only), then CombatPreview.compare() lists the changes. Played during a fight, it includes the fight. main.play_preview(index, target) caches it per card, target and battle step; AimLayer.current_preview() picks it over the fight preview while you aim; AimLayer.marks_for(outcome) turns an outcome into icons (tested).
+- Damage is now measured from the unit's damage counter, so Tough and stat buffs are read correctly (Cinder Bolt on a Tough unit shows -2).
+
 ## Roster batch 10 (2026-12-04): Rosalind, Hesper (base roster complete at 40)
 - The last two base champions, from docs/designs/champion_designs_pipeline2.md, original names, text and looks. Source tools/roster_batch10.py (fragment files content/base/<kind>/roster_batch10.json). A test checks the base game has exactly 40 champions; new ones go into content packs (expansion1).
   - Rosalind Vey of Chorale Hollow (stance swap): four forms. Anthem rewards playing units, Dirge rewards casting spells; she swaps at every Round End unless Held (Hold the Note), and Key Change swaps her at once (a key_change counter her forms read on spell_cast, so no new target was needed). Both add Harmony; at 5 she levels into the matching stance (Crescendo, Requiem), whose Chord (a unit and a spell in the same round) Rallies or draws.

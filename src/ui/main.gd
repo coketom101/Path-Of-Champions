@@ -2335,6 +2335,24 @@ func drop_zone():
 		return row.get_parent().get_global_rect()
 	return Rect2()
 
+# What a hand card would do if played now (on target uid, or -1 for none): CombatPreview.predict_play, cached
+# per card and target until the battle changes. Drawn by aim_layer.gd while you aim or drag the card.
+var _play_preview_key = ""
+var _play_preview = {}
+var _play_preview_game = null
+func play_preview(index, target = -1):
+	if game == null or watching or index < 0:
+		return {}
+	var key = "%d:%d:%d" % [game.history.size(), index, target]
+	if key != _play_preview_key or not is_same(_play_preview_game, game):
+		_play_preview_key = key
+		_play_preview_game = game
+		var act = {"type": "play", "player": ME, "index": index}
+		if target != -1:
+			act["target"] = target
+		_play_preview = CombatPreview.predict_play(game, ME, act)
+	return _play_preview
+
 # Where the targeting arrow starts and which targets it snaps to: {} for no arrow.
 func aim_source():
 	if game == null or watching or game.priority != ME or game.phase == "over":
