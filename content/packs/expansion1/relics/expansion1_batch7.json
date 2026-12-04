@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_tide_knot",
+      "name": "Tide Knot",
+      "rarity": "epic",
+      "text": "Tessaly only. Game Start: Knot your two cheapest cards in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "knot",
+              "pick": "cheapest"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_tessaly"
+    },
+    {
+      "id": "expansion1:relic_star_court_fan",
+      "name": "Star-Court Fan",
+      "rarity": "epic",
+      "text": "Sabine only. When one of your Masks shatters, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "mask_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_sabine"
+    }
+  ]
+}

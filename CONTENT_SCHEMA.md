@@ -167,3 +167,7 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 ## Din and Gambit fields (expansion 1 batch 6)
 - Cards: `clamour` (1-10: extra Din when played). Keywords `hushed` (adds no Din), `clamour`. Call cards base:call_* (content/base/cards/gambit_calls.json).
 - Ops `din {amount, at_least}` and `gambit {pay}`. Count `din`. Triggers `wyrm_wakes_on_enemy`, `gambit_pays`. Counters `wyrm_feasts`, `wyrm_bite`, `din_restart`, `insight`, `units_played`.
+
+## Knot and Masquerade fields (expansion 1 batch 7)
+- Cards: `knotted` (effects used inside a Knot: instead of a spell's own; after a unit's summon, target `summoned`). Keywords `masquerade` (summons two Masks), `mask` (UI only).
+- Ops `knot {pick: cheapest | unit_and_spell}` and `masquerade {target, count}`. Targets `summoned`, `all_ally_masks`. Count `masks`. Triggers `knot_played`, `mask_shatters`. Counters `knots_played`, `knots_tied`, `ruses`, `masks_made`.

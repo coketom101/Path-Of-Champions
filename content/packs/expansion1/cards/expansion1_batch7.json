@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:netmender",
+      "name": "Netmender",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "knot",
+              "pick": "cheapest"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Knot your two cheapest cards in hand.",
+      "art": {
+        "motif": "wave",
+        "hue": 185
+      }
+    },
+    {
+      "id": "expansion1:sheepshank_snare",
+      "name": "Sheepshank Snare",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Stun an enemy. Knotted: also Frostbite it.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        }
+      ],
+      "target": "enemy_unit",
+      "knotted": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 180
+      }
+    },
+    {
+      "id": "expansion1:anchor_line",
+      "name": "Anchor Line",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [],
+      "text": "Knotted: I arrive with Tough and Barrier.",
+      "knotted": [
+        {
+          "op": "grant_keyword",
+          "target": "summoned",
+          "keyword": "tough",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "summoned",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 175
+      }
+    },
+    {
+      "id": "expansion1:bowline_drill",
+      "name": "Bowline Drill",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1 this round. Knotted: +2|+2 for good instead.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "knotted": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:fishers_gamble",
+      "name": "Fisher's Gamble",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Draw 2. Knotted: draw 3.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "knotted": [
+        {
+          "op": "draw",
+          "amount": 3
+        }
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:deckhand_twins",
+      "name": "Deckhand Pair",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [],
+      "text": "Knotted: summon another Deckhand Pair.",
+      "knotted": [
+        {
+          "op": "summon",
+          "card": "expansion1:deckhand_twins"
+        }
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 170
+      }
+    },
+    {
+      "id": "expansion1:tessaly",
+      "name": "Tessaly Hitch",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "knot",
+              "pick": "unit_and_spell"
+            }
+          ]
+        },
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Knot your cheapest unit and cheapest spell in hand (a Knot costs their total minus 2 and plays both). When you play a Knot, grant me +1|+1. Level up: play 2 Knots.",
+      "champion": true,
+      "level_up": {
+        "counter": "knots_played",
+        "at_least": 2,
+        "into": "expansion1:tessaly_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 185
+      }
+    },
+    {
+      "id": "expansion1:tessaly_2",
+      "name": "Tessaly, Weaver of the Tide",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "knot",
+              "pick": "cheapest"
+            }
+          ]
+        },
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Knot your two cheapest cards in hand. When you play a Knot, grant me +1|+1 and draw 1. Level up: play 5 Knots.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "knots_played",
+        "at_least": 5,
+        "into": "expansion1:tessaly_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 185
+      }
+    },
+    {
+      "id": "expansion1:courtier_of_smoke",
+      "name": "Courtier of Smoke",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "masquerade"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 260
+      }
+    },
+    {
+      "id": "expansion1:veiled_duelist",
+      "name": "Veiled Duelist",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "masquerade",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 265
+      }
+    },
+    {
+      "id": "expansion1:gilded_mask",
+      "name": "Gilded Mask",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "An ally summons two Masks of itself.",
+      "effects": [
+        {
+          "op": "masquerade",
+          "target": "chosen",
+          "count": 2
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "expansion1:mask_maker",
+      "name": "Mask-Maker",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "mask_shatters",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When one of your Masks shatters, grant me +1|+1.",
+      "art": {
+        "motif": "eye",
+        "hue": 270
+      }
+    },
+    {
+      "id": "expansion1:curtain_call",
+      "name": "Curtain Call",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Your Masks shatter. Grant your allies +1|+1 for each.",
+      "effects": [
+        {
+          "op": "repeat",
+          "times": {
+            "count": "masks"
+          },
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "op": "kill",
+          "target": "all_ally_masks"
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 280
+      }
+    },
+    {
+      "id": "expansion1:sabine",
+      "name": "Sabine Underveil",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "masquerade"
+      ],
+      "abilities": [],
+      "text": "When one of your Masks shatters, add 1 Ruse. Level up: 4 Ruses.",
+      "champion": true,
+      "level_up": {
+        "counter": "ruses",
+        "at_least": 4,
+        "into": "expansion1:sabine_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 265
+      }
+    },
+    {
+      "id": "expansion1:sabine_2",
+      "name": "Sabine, the Many-Faced",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "masquerade"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "masquerade",
+              "target": "self",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon two Masks of me. When one of your Masks shatters, add 1 Ruse. Level up: 10 Ruses.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "ruses",
+        "at_least": 10,
+        "into": "expansion1:sabine_3"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 265
+      }
+    },
+    {
+      "id": "expansion1:tessaly_3",
+      "name": "Tessaly, Who Binds the Sea",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "knot",
+              "pick": "cheapest"
+            }
+          ]
+        },
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Knot your two cheapest cards in hand. When you play a Knot, grant your allies +1|+1 and draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 185
+      }
+    },
+    {
+      "id": "expansion1:sabine_3",
+      "name": "Sabine, Queen of the Masque",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 6,
+      "keywords": [
+        "masquerade"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "masquerade",
+              "target": "self",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "mask_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon two Masks of me. When one of your Masks shatters, deal 1 to the enemy Nexus and grant the real unit +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 265
+      }
+    }
+  ]
+}

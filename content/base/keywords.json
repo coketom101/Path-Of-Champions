@@ -716,6 +716,30 @@
       "name": "Clamour",
       "ai_value": 0.0,
       "text": "Playing me adds extra Din (the number on my card) on top of my cost."
+    },
+    {
+      "id": "masquerade",
+      "name": "Masquerade",
+      "ai_value": 1.0,
+      "text": "When summoned, I also summon two Masks: copies of me with no abilities. A Mask never deals damage; it shatters when it strikes, is dealt damage or is targeted by an enemy effect. The enemy can't tell us apart.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "masquerade",
+              "target": "self",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "name": "Mask",
+      "ai_value": 0.0,
+      "text": "One of your Masks (only you can see this). It deals no damage and shatters when it strikes, is dealt damage or is targeted by an enemy effect."
     }
   ]
 }

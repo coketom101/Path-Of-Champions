@@ -87,7 +87,9 @@
         "fickle",
         "reflect",
         "hushed",
-        "clamour"
+        "clamour",
+        "masquerade",
+        "mask"
       ]
     },
     "condition": {
@@ -455,7 +457,9 @@
             "talisman",
             "reflect",
             "din",
-            "gambit"
+            "gambit",
+            "masquerade",
+            "knot"
           ]
         },
         "target": {
@@ -487,7 +491,9 @@
             "attacking_allies",
             "strongest_other_ally",
             "weakest_other_ally",
-            "enemy_reflections"
+            "enemy_reflections",
+            "summoned",
+            "all_ally_masks"
           ]
         },
         "into": {
@@ -591,7 +597,8 @@
           "enum": [
             "cheapest",
             "costliest",
-            "random"
+            "random",
+            "unit_and_spell"
           ]
         },
         "max_cost": {
@@ -980,7 +987,9 @@
             "ally_joins",
             "reflection_shatters",
             "wyrm_wakes_on_enemy",
-            "gambit_pays"
+            "gambit_pays",
+            "mask_shatters",
+            "knot_played"
           ]
         },
         "conditions": {
@@ -1298,6 +1307,13 @@
           "minimum": 1,
           "maximum": 10,
           "description": "Clamour: playing this card adds this much extra Din"
+        },
+        "knotted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "description": "Knot: effects used inside a Knot (spells: instead of their own; units: after the unit is summoned, target summoned)"
         }
       },
       "allOf": [

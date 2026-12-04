@@ -65,6 +65,10 @@ FINAL_LOOKS.update({
                               "fate threads running from her needle to distant figures",
     "expansion1:agathe_3": "standing on a stilt walkway above a night marsh holding a huge blazing lantern aloft, a long procession of soldiers, "
                            "wisps and stray creatures crossing the water toward her light",
+    "expansion1:tessaly_3": "standing on the prow of a ship in a storm as glowing ropes knot themselves around the waves, binding the sea "
+                            "into a calm path ahead",
+    "expansion1:sabine_3": "seated on a starlit throne in a vast masked ballroom where every dancer wears her face, one mask in her hand "
+                           "glowing silver",
     "expansion1:wenna_3": "riding the neck of a vast pale ice wyrm as it rises roaring out of a glacier, gold coins and gems spilling from her "
                           "satchel, snow exploding around them",
     "expansion1:corisande_3": "standing calmly on a hilltop over a battle map made real, every enemy column moving exactly where her pointer "
@@ -75,6 +79,17 @@ FINAL_LOOKS.update({
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
+    "expansion1:netmender": "an old fisherwoman mending a big net on a dock, quick fingers tying knots, gulls overhead",
+    "expansion1:sheepshank_snare": "a rope snare snapping tight around an enemy soldier's ankle on a wet beach, frost creeping up the rope",
+    "expansion1:anchor_line": "a huge sailor hauling a ship's anchor on a thick knotted rope over his shoulder, waves crashing",
+    "expansion1:bowline_drill": "two sailors racing to tie a bowline knot on a ship's deck while their captain times them",
+    "expansion1:fishers_gamble": "a fisherman hauling up a net that glitters with fish and lost coins, a storm rolling in",
+    "expansion1:deckhand_twins": "two young deckhands, a brother and sister, swinging on ropes across a ship's rigging together",
+    "expansion1:courtier_of_smoke": "a slim masked courtier in grey silks dissolving at the edges into drifting smoke in a candlelit hall",
+    "expansion1:veiled_duelist": "a duellist in a silver half-mask and dark coat saluting with a rapier, two identical duellists behind",
+    "expansion1:gilded_mask": "an ornate gilded masquerade mask on a velvet cushion, its eyes glowing faintly with starlight",
+    "expansion1:mask_maker": "a small old craftsman painting a porcelain mask at a cluttered workbench full of masks",
+    "expansion1:curtain_call": "a theatre curtain falling as porcelain masks shatter mid-air over a bowing troupe",
     "expansion1:tiptoe_courier": "a small cloaked messenger tiptoeing across a snowfield past a huge sleeping ice wyrm's closed eye",
     "expansion1:snowfield_decoy": "a straw-and-fur decoy soldier standing in deep snow, a real scout slipping away behind it",
     "expansion1:avalanche_horn": "a soldier blowing a huge curled horn on a mountain ridge, a wall of snow breaking loose below",
@@ -417,6 +432,12 @@ CHAMPION_LOOKS = {
                                    "tiny dangling charms, beads and buttons, threading a glowing bead on a needle in a misty fenland hut",
                                    "hundreds of charms on strings swaying around her, a few of them blazing gold and violet with luck, will-o-wisps drifting "
                                    "through the fen outside"),
+    "expansion1:champ_tessaly": ("a weathered middle-aged sea-witch with salt-stiff grey-black curls, a heavy oilskin coat and coils of "
+                                 "knotted rope over both shoulders, tying a glowing knot on a windswept pier",
+                                 "rope knots glowing pale blue all along the pier posts, a dark sea and a lighthouse beam behind her"),
+    "expansion1:champ_sabine": ("an elegant tall woman of the star-court in a midnight gown embroidered with constellations, holding a "
+                                "silver mask to her face, dark hair pinned with starlight",
+                                "a grand masked ball behind her where two other figures wear her exact gown and mask"),
     "expansion1:champ_wenna": ("a small wiry young woman thief with short white-blonde hair, a frost-blue hooded cloak, soft fur boots and a "
                                "satchel of stolen coins, creeping barefoot-quiet across a glittering ice cavern",
                                "the closed eye of a gigantic sleeping ice wyrm filling the cave wall behind her, frost breath drifting past"),

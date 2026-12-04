@@ -1213,6 +1213,8 @@ func _param_editor(form, d, name, kind_name, depth, required):
 			_labeled_option(row, Vocab.ZONES.keys(), Vocab.ZONES, d.get(name, "deck"), func(x): d[name] = x; commit())
 		"rarity":
 			_option(row, Vocab.RARITIES, d.get(name, "common"), func(x): d[name] = x; commit())
+		"knot_pick":
+			_labeled_option(row, Vocab.KNOT_PICKS.keys(), Vocab.KNOT_PICKS, d.get(name, "cheapest"), func(x): d[name] = x; commit())
 		"summon_side":
 			_labeled_option(row, Vocab.SUMMON_SIDES.keys(), Vocab.SUMMON_SIDES, d.get(name, "own"), func(x): d[name] = x; commit())
 		"item":
