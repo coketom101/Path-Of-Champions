@@ -119,7 +119,12 @@
           "text": "Your Bathhouse Orderly cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Wellmoor"
+      "homeland": "Wellmoor",
+      "playstyle": "control",
+      "themes": [
+        "defence"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_anselm",
@@ -239,7 +244,13 @@
           "text": "Your Tide-Pilot cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Ebbmarch"
+      "homeland": "Ebbmarch",
+      "playstyle": "tempo",
+      "themes": [
+        "engine",
+        "defence"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_oswin",
@@ -361,7 +372,13 @@
           "text": "Your Abyssal Diver cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Brinechapel"
+      "homeland": "Brinechapel",
+      "playstyle": "tempo",
+      "themes": [
+        "engine",
+        "growth"
+      ],
+      "difficulty": "expert"
     }
   ]
 }

@@ -121,7 +121,13 @@
           "text": "Your Gloomsworn Reaver cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Duskmarrow"
+      "homeland": "Duskmarrow",
+      "playstyle": "combo",
+      "themes": [
+        "sacrifice",
+        "engine"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_mordaunt",
@@ -243,7 +249,12 @@
           "text": "Your Gloomcaller cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Bleakfold"
+      "homeland": "Bleakfold",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_corra",
@@ -365,7 +376,12 @@
           "text": "Your Brine Swimmer cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Magpie Row"
+      "homeland": "Magpie Row",
+      "playstyle": "combo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_liesl",
@@ -485,7 +501,12 @@
           "text": "Your Tinker Apprentice cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Loomhaven"
+      "homeland": "Loomhaven",
+      "playstyle": "combo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "expert"
     }
   ]
 }

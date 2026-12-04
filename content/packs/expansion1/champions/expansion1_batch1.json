@@ -121,7 +121,12 @@
           "text": "Your Ashen Recruit cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Knucklebone Crossing"
+      "homeland": "Knucklebone Crossing",
+      "playstyle": "combo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "expansion1:champ_twins",
@@ -247,7 +252,12 @@
           "text": "Your Lantern Moth cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Twinholt"
+      "homeland": "Twinholt",
+      "playstyle": "midrange",
+      "themes": [
+        "defence"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "expansion1:champ_orrin",
@@ -369,7 +379,12 @@
           "text": "Your Greyhollow Sentinel cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Inkspire"
+      "homeland": "Inkspire",
+      "playstyle": "combo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "expert"
     }
   ]
 }

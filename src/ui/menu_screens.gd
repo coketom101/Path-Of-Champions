@@ -610,26 +610,45 @@ func _fill_roster(grid):
 # ---------- champion search and filters (Champions roster and adventure champion choice) ----------
 var champion_query = ""    # search text
 var champion_region = ""   # "" = every region
-var champion_style = ""    # "" = every playstyle (ChampionFilters.PLAYSTYLES)
+var champion_style = ""    # "" = every playstyle; a category ("aggro"), or "category/theme" (ChampionFilters)
+var champion_level = ""    # "" = every skill level (ChampionFilters.DIFFICULTIES)
 
 # The champions of `ids` that pass the search and filters, in the same order.
 func shown_champions(ids):
-	return ChampionFilters.filter(db(), ids, champion_query, champion_region, champion_style)
+	return ChampionFilters.filter(db(), ids, champion_query, champion_region, champion_style, champion_level)
 
-func set_champion_filters(query = null, region = null, style = null):
+func set_champion_filters(query = null, region = null, style = null, level = null):
 	if query != null:
 		champion_query = str(query)
 	if region != null:
 		champion_region = str(region)
 	if style != null:
 		champion_style = str(style)
+	if level != null:
+		champion_level = str(level)
 
 func _count_line(label, n, total):
 	if label != null and is_instance_valid(label):
 		label.text = ("%d champions" % total) if n == total else ("%d of %d champions" % [n, total])
 
-# Search box, region and playstyle pickers and a Clear button. `refill` redraws the champion list (the box
-# keeps the keyboard while you type). `narrow` stacks them for the roster column. Returns the count label.
+func _filter_pick(bar, narrow, width):
+	var pick = OptionButton.new()
+	pick.custom_minimum_size.x = 0 if narrow else width
+	pick.fit_to_longest_item = false
+	pick.clip_text = true
+	bar.add_child(pick)
+	return pick
+
+func _pick_item(pick, label, value, tip = "", disabled = false):
+	pick.add_item(label)
+	pick.set_item_metadata(pick.item_count - 1, value)
+	if tip != "":
+		pick.set_item_tooltip(pick.item_count - 1, tip)
+	pick.set_item_disabled(pick.item_count - 1, disabled)
+
+# Search box, region, playstyle and skill level pickers and a Clear button. The playstyle picker lists each
+# category (Aggro, Midrange, ...) with its themes indented under it. `refill` redraws the champion list (the
+# box keeps the keyboard while you type). `narrow` stacks them for the roster column. Returns the count label.
 func _champion_filter_bar(parent, ids, refill, narrow = false):
 	var bar = VBoxContainer.new() if narrow else HFlowContainer.new()
 	bar.add_theme_constant_override("separation", 6)
@@ -641,33 +660,24 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 	search.placeholder_text = "Search champions"
 	search.text = champion_query
 	search.clear_button_enabled = true
-	search.custom_minimum_size.x = 0 if narrow else 260
-	search.tooltip_text = "Search by name, region, playstyle or card text"
+	search.custom_minimum_size.x = 0 if narrow else 240
+	search.tooltip_text = "Search by name, region, playstyle, skill level or card text"
 	bar.add_child(search)
-	var region = OptionButton.new()
-	region.add_item("All regions")
-	region.set_item_metadata(0, "")
+	var region = _filter_pick(bar, narrow, 190)
+	_pick_item(region, "All regions", "")
 	for r in ChampionFilters.regions(db(), ids):
-		region.add_item(r)
-		region.set_item_metadata(region.item_count - 1, r)
-	region.custom_minimum_size.x = 0 if narrow else 220
-	region.fit_to_longest_item = false
-	region.clip_text = true
-	bar.add_child(region)
-	var style = OptionButton.new()
-	style.add_item("All playstyles")
-	style.set_item_metadata(0, "")
-	for st in ChampionFilters.styles_in(db(), ids):
-		style.add_item(ChampionFilters.label_of(st))
-		style.set_item_metadata(style.item_count - 1, st)
-		for p in ChampionFilters.PLAYSTYLES:
-			if p[0] == st:
-				style.set_item_tooltip(style.item_count - 1, p[2])
-	style.custom_minimum_size.x = 0 if narrow else 220
-	style.fit_to_longest_item = false
-	style.clip_text = true
-	bar.add_child(style)
-	for pick in [[region, champion_region], [style, champion_style]]:
+		_pick_item(region, r, r)
+	var style = _filter_pick(bar, narrow, 210)
+	_pick_item(style, "All playstyles", "")
+	for ch in ChampionFilters.style_choices(db(), ids):
+		var theme = ch[0].get_slice("/", 1)
+		_pick_item(style, ("      " + ch[1]) if ch[2] == 1 else ch[1].to_upper(), ch[0],
+			ChampionFilters.hint_of(theme if ch[2] == 1 else ch[0]))
+	var level = _filter_pick(bar, narrow, 170)
+	_pick_item(level, "All skill levels", "")
+	for d in ChampionFilters.DIFFICULTIES:
+		_pick_item(level, d[1], d[0], d[2])
+	for pick in [[region, champion_region], [style, champion_style], [level, champion_level]]:
 		var at = 0
 		for i in range(pick[0].item_count):
 			if pick[0].get_item_metadata(i) == pick[1]:
@@ -681,10 +691,11 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	count.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var clear = ui._add_button(row, "Clear", func():
-		set_champion_filters("", "", "")
+		set_champion_filters("", "", "", "")
 		search.text = ""
 		region.select(0)
 		style.select(0)
+		level.select(0)
 		refill.call())
 	clear.tooltip_text = "Show every champion again"
 	search.text_changed.connect(func(t):
@@ -696,7 +707,45 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 	style.item_selected.connect(func(i):
 		set_champion_filters(null, null, style.get_item_metadata(i))
 		refill.call())
+	level.item_selected.connect(func(i):
+		set_champion_filters(null, null, null, level.get_item_metadata(i))
+		refill.call())
 	return count
+
+const LEVEL_COLOURS = {"beginner": Color("#7fd08a"), "intermediate": Color("#e2b85a"), "expert": Color("#e07a6a")}
+
+# Playstyle, themes and skill level as small tags under a champion's description (Champions page).
+func _profile_tags(parent, id):
+	var row = HFlowContainer.new()
+	row.name = "ProfileTags"
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 6)
+	parent.add_child(row)
+	var style = ChampionFilters.playstyle(db(), id)
+	_tag(row, ChampionFilters.label_of(style).to_upper(), UITheme.GOLD, "Playstyle: " + ChampionFilters.hint_of(style))
+	for t in ChampionFilters.themes(db(), id):
+		_tag(row, ChampionFilters.label_of(t), UITheme.DIM, ChampionFilters.hint_of(t))
+	var lvl = ChampionFilters.difficulty(db(), id)
+	_tag(row, "SKILL: " + ChampionFilters.label_of(lvl).to_upper(), LEVEL_COLOURS.get(lvl, UITheme.GOLD), ChampionFilters.hint_of(lvl))
+
+func _tag(row, text, colour, tip):
+	var p = PanelContainer.new()
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.04, 0.12, 0.7)
+	sb.border_color = Color(colour, 0.7)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(10)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	p.add_theme_stylebox_override("panel", sb)
+	p.tooltip_text = tip
+	row.add_child(p)
+	var l = ui._add_label(p, text, 12, colour)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
 
 # Kept for older callers and tests.
 func ids_sorted(list):
@@ -727,6 +776,7 @@ func _champion_detail(box, id):
 	UITheme.caption(ui._add_label(info, CardLibrary.clean_region(c.get("region", "")).to_upper(), 13))
 	UITheme.heading(ui._add_label(info, c["name"].to_upper(), 30), 30, UITheme.GOLD, 3, 800)
 	ui._add_label(info, c.get("description", ""), 14, UITheme.DIM)
+	_profile_tags(info, id)
 	var why = prog().why_locked(id)
 	if why != "":
 		ui._add_label(info, "LOCKED: " + why, 15, UITheme.GOLD)

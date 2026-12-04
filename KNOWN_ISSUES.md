@@ -158,7 +158,7 @@
 ## Phone fixes (2026-12-04, scrolling/boss HUD thread)
 - The boss HUD fix is a likely cause, not a confirmed one: the HUD stayed on screen in every boss fight under xvfb at PC and phone sizes, so the camera hole and rounded corners of a real phone are the suspects. get_display_safe_area was not tested on a real phone; if part of the HUD is still hidden, Display > Screen edge space > Medium or Large adds room.
 - Touch scrolling was tested with synthetic touch events under xvfb (tools/scroll_check.gd), not on a real phone.
-- Playstyles for the bundled champions are hand-picked labels (PLAYSTYLE_OF); champions from other packs or the studio get a guess unless they set "playstyle". The studio has no field for it yet.
+- Playstyle categories, themes and skill levels for the bundled champions are hand-picked judgements (tools/champion_profiles.py), not measured; champions from other packs get a guessed playstyle and "intermediate" unless they set the fields.
 - The "local" screenshot scenario errors (menus.local is null), a dev-tool issue only.
 
 ## Quenna on Nightmare Crown (2026-12-04)

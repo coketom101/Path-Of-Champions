@@ -2,6 +2,7 @@ extends RefCounted
 # In-game content validator. Imported and studio-made content is untrusted: every entry is checked
 # against the vocabulary and the loaded database before the game uses it. Returns readable errors.
 const Vocab = preload("res://src/content/vocabulary.gd")
+const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const MAX_DEPTH = 8
 
 var db
@@ -643,6 +644,18 @@ func _champion(c, extra):
 	for key in ["region", "homeland", "description"]:
 		if c.has(key) and (typeof(c[key]) != TYPE_STRING or c[key].length() > 300):
 			_err(key + " must be text (up to 300 letters)")
+	# Playstyle category, themes and skill level (src/content/champion_filters.gd).
+	if c.has("playstyle") and not ChampionFilters.ids_of(ChampionFilters.CATEGORIES).has(c["playstyle"]):
+		_err("playstyle must be one of " + ", ".join(PackedStringArray(ChampionFilters.ids_of(ChampionFilters.CATEGORIES))))
+	if c.has("difficulty") and not ChampionFilters.ids_of(ChampionFilters.DIFFICULTIES).has(c["difficulty"]):
+		_err("difficulty must be beginner, intermediate or expert")
+	if c.has("themes"):
+		if typeof(c["themes"]) != TYPE_ARRAY:
+			_err("themes must be a list")
+		else:
+			for t in c["themes"]:
+				if not ChampionFilters.ids_of(ChampionFilters.THEMES).has(t):
+					_err("unknown theme " + str(t))
 	var unlock = c.get("unlock", {})
 	if typeof(unlock) != TYPE_DICTIONARY:
 		_err("unlock must be an object")

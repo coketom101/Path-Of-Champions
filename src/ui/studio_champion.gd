@@ -12,6 +12,7 @@ const StudioModel = preload("res://src/studio/studio_model.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
 const Describe = preload("res://src/content/describe.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const TABS = [["overview", "Overview"], ["cards", "Cards and forms"], ["deck", "Starting deck"], ["levels", "Levels 1-50"],
@@ -157,6 +158,50 @@ func _names_of(kind, ids):
 		out.append(e.get("name", id) if e != null else id)
 	return out
 
+# Playstyle category, themes and skill level (shown on the Champions page and used by its filters).
+func _profile_fields(f, d):
+	s._section(f, "PLAYSTYLE AND SKILL LEVEL")
+	var cats = ChampionFilters.ids_of(ChampionFilters.CATEGORIES)
+	var row = s._row(f, "Playstyle")
+	var pick = s._option(row, [""] + cats, str(d.get("playstyle", "")), func(v):
+		if v == "":
+			d.erase("playstyle")
+		else:
+			d["playstyle"] = v
+		s.commit(), "(guess from the card)")
+	for i in range(1, pick.item_count):
+		pick.set_item_text(i, ChampionFilters.label_of(pick.get_item_metadata(i)))
+		pick.set_item_tooltip(i, ChampionFilters.hint_of(pick.get_item_metadata(i)))
+	var lrow = s._row(f, "Skill level")
+	var levels = ChampionFilters.ids_of(ChampionFilters.DIFFICULTIES)
+	var lpick = s._option(lrow, levels, str(d.get("difficulty", "intermediate")), func(v): d["difficulty"] = v; s.commit())
+	for i in range(lpick.item_count):
+		lpick.set_item_text(i, ChampionFilters.label_of(lpick.get_item_metadata(i)))
+		lpick.set_item_tooltip(i, ChampionFilters.hint_of(lpick.get_item_metadata(i)))
+	var trow = s._row(f, "Themes")
+	var flow = HFlowContainer.new()
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 10)
+	trow.add_child(flow)
+	var have = d.get("themes", [])
+	for t in ChampionFilters.THEMES:
+		var box = CheckBox.new()
+		box.text = t[1]
+		box.tooltip_text = t[2]
+		box.button_pressed = have.has(t[0])
+		box.toggled.connect(func(on):
+			var list = d.get("themes", []).duplicate()
+			if on and not list.has(t[0]):
+				list.append(t[0])
+			elif not on:
+				list.erase(t[0])
+			if list.is_empty():
+				d.erase("themes")
+			else:
+				d["themes"] = list
+			s.commit())
+		flow.add_child(box)
+
 # ---------- overview ----------
 func _overview_tab(f, d):
 	s._section(f, "CHAMPION")
@@ -170,6 +215,7 @@ func _overview_tab(f, d):
 	s._text(f, "Own region name", d, "region").placeholder_text = "or type a new region"
 	s._text(f, "Homeland", d, "homeland").placeholder_text = "flavour: where in the region they come from"
 	s._text(f, "Description", d, "description")
+	_profile_fields(f, d)
 	_portrait(f, d)
 	s._section(f, "UNLOCK")
 	var unlock = d.get("unlock", {})

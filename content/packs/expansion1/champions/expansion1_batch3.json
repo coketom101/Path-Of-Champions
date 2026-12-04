@@ -121,7 +121,12 @@
           "text": "Your Dusk Skirmisher cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Shattered Steppe"
+      "homeland": "Shattered Steppe",
+      "playstyle": "aggro",
+      "themes": [
+        "swarm"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "expansion1:champ_quenna",
@@ -243,7 +248,12 @@
           "text": "Your Ashen Recruit cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Ketchwater"
+      "homeland": "Ketchwater",
+      "playstyle": "tempo",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "expansion1:champ_juniper",
@@ -365,7 +375,12 @@
           "text": "Your Gearwork Tinkerer cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Scraphollow"
+      "homeland": "Scraphollow",
+      "playstyle": "tempo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "intermediate"
     }
   ]
 }

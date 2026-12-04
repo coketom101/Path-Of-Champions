@@ -109,7 +109,12 @@
           "text": "Your Cairn Oaths start with Thrift Rune (costs 1 less)"
         }
       ],
-      "homeland": "Cairnreach"
+      "homeland": "Cairnreach",
+      "playstyle": "aggro",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_ilse",
@@ -229,7 +234,13 @@
           "text": "Your Star-Touched Acolyte cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Lark's Rest"
+      "homeland": "Lark's Rest",
+      "playstyle": "tempo",
+      "themes": [
+        "engine",
+        "growth"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_kettu",
@@ -351,7 +362,12 @@
           "text": "Your Oathstone Golem cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Barrowback Steppe"
+      "homeland": "Barrowback Steppe",
+      "playstyle": "ramp",
+      "themes": [
+        "defence"
+      ],
+      "difficulty": "beginner"
     }
   ]
 }
