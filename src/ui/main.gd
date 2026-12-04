@@ -30,6 +30,7 @@ const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
+const SmokeTest = preload("res://src/build/smoke_test.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -123,6 +124,8 @@ func _ready():
 	screen_root = margin
 	if reload_content() == null:
 		_add_label(screen_root, "Content errors: " + str(db.errors))
+		if SmokeTest.wanted():
+			_smoke_test.call_deferred()
 		return
 	saves = SaveSystem.new(save_root)
 	profile = saves.load_profile(PROFILE)
@@ -138,6 +141,12 @@ func _ready():
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
 	show_menu()
+	if SmokeTest.wanted():
+		_smoke_test.call_deferred()
+
+# Exported-build check: `PathOfChampions.exe --headless -- --smoke-test` (src/build/smoke_test.gd).
+func _smoke_test():
+	get_tree().quit(SmokeTest.new().run(self))
 
 func set_mood(mood):
 	if background != null:

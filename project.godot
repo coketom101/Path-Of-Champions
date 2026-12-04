@@ -2,9 +2,13 @@ config_version=5
 
 [application]
 config/name="Path of Champions - Offline Edition"
+config/description="Offline roguelike card game with a content studio."
+config/version="0.30"
 run/main_scene="res://src/ui/main.tscn"
 config/features=PackedStringArray("4.2")
 config/quit_on_go_back=false
+config/icon="res://assets/icon.png"
+config/windows_native_icon="res://assets/icon.ico"
 
 [display]
 window/size/viewport_width=1280
