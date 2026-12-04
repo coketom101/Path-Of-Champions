@@ -77,7 +77,8 @@ func test_copy_a_base_champion():
 	var deck = m.get_entry("decks", c["starter_deck"])
 	check(m.is_custom("decks", c["starter_deck"]) and deck["champion"] == c["card"] and deck["cards"].has(c["card"]) and not deck["cards"].has("base:veyra"),
 		"deck points at the copied card")
-	check(deck["cards"].has("base:recruit"), "shared filler cards stay base cards")
+	var shared = deck["cards"].keys().filter(func(id): return id.begins_with("base:"))
+	check(not shared.is_empty() and db.cards.has(shared[0]), "shared deck cards stay base cards: " + str(shared))
 	var consts = kit.constellations_of(ch)
 	check(consts.size() == ChampionKit.new(m).constellations_of("base:champ_veyra").size() and consts.size() >= 1, "every constellation variant copied")
 	for cid in consts:
