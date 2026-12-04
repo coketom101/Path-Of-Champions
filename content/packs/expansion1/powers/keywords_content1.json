@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_tansy_1",
+      "name": "Sticky Fingers I",
+      "rarity": "legendary",
+      "text": "Game Start: Filch 1 from the top of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_tansy"
+    },
+    {
+      "id": "expansion1:star_tansy_3",
+      "name": "Sticky Fingers III",
+      "rarity": "legendary",
+      "text": "Game Start: Filch 2 from the top of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_tansy"
+    },
+    {
+      "id": "expansion1:star_tansy_6",
+      "name": "Nothing Is Safe",
+      "rarity": "legendary",
+      "text": "Round Start: Filch 1 from the enemy hand. When you steal a card, reduce its cost by 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "hand",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_tansy"
+    },
+    {
+      "id": "expansion1:star_seren_1",
+      "name": "Gleaming Draw I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Glinting Cut in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:glinting_cut"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_seren"
+    },
+    {
+      "id": "expansion1:star_seren_3",
+      "name": "Gleaming Draw III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Glinting Cut in hand. The first time you attack each round, Volley 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:glinting_cut"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_seren"
+    },
+    {
+      "id": "expansion1:star_seren_6",
+      "name": "Ten Thousand Edges",
+      "rarity": "legendary",
+      "text": "The first time you attack each round, Volley 2 with +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 2,
+              "power": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_seren"
+    },
+    {
+      "id": "expansion1:star_brannoc_1",
+      "name": "Banked Fire I",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your strongest ally 1 Ember.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "ember",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_brannoc"
+    },
+    {
+      "id": "expansion1:star_brannoc_3",
+      "name": "Banked Fire III",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your strongest ally 2 Ember.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "ember",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_brannoc"
+    },
+    {
+      "id": "expansion1:star_brannoc_6",
+      "name": "Heart of the Forge",
+      "rarity": "legendary",
+      "text": "Round Start: Grant all allies 1 Ember and your strongest ally 1 Sunder.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "ember",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "sunder",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_brannoc"
+    },
+    {
+      "id": "expansion1:star_oriel_1",
+      "name": "Green Thumb I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Seedling Sprite in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:seedling_sprite"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_oriel"
+    },
+    {
+      "id": "expansion1:star_oriel_3",
+      "name": "Green Thumb III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Seedling Sprite in hand. Round Start: Grant your weakest ally 1 Bloom.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:seedling_sprite"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_oriel"
+    },
+    {
+      "id": "expansion1:star_oriel_6",
+      "name": "Both Directions",
+      "rarity": "legendary",
+      "text": "Round Start: Grant all allies 1 Bloom and give all enemies 1 Wither.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "bloom",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "wither",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_oriel"
+    }
+  ]
+}

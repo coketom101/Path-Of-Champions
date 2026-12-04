@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_thiefs_glove",
+      "name": "Thief's Glove",
+      "rarity": "rare",
+      "text": "When you steal a card, reduce its cost by 1.",
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        }
+      ],
+      "archetype": "steal"
+    },
+    {
+      "id": "base:relic_borrowed_purse",
+      "name": "Borrowed Purse",
+      "rarity": "common",
+      "text": "Game Start: Filch 1 from the top of the enemy deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "archetype": "steal"
+    },
+    {
+      "id": "base:relic_phantom_quiver",
+      "name": "Phantom Quiver",
+      "rarity": "rare",
+      "text": "Game Start: Create a Glinting Cut in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:glinting_cut"
+            }
+          ]
+        }
+      ],
+      "archetype": "volley"
+    },
+    {
+      "id": "base:relic_oathstone_ring",
+      "name": "Oathstone Ring",
+      "rarity": "common",
+      "text": "The first time your champion attacks each round, grant your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "archetype": "oathbound"
+    },
+    {
+      "id": "base:relic_banked_coals",
+      "name": "Banked Coals",
+      "rarity": "common",
+      "text": "Round Start: Grant your strongest ally 1 Ember.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "ember",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "archetype": "ember"
+    },
+    {
+      "id": "base:relic_splitting_maul",
+      "name": "Splitting Maul",
+      "rarity": "rare",
+      "text": "The first ally you summon each battle gets 1 Sunder.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "sunder",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "archetype": "sunder"
+    },
+    {
+      "id": "base:relic_gardeners_shears",
+      "name": "Gardener's Shears",
+      "rarity": "common",
+      "text": "Round Start: Grant your weakest ally 1 Bloom.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "archetype": "bloom"
+    },
+    {
+      "id": "base:relic_rotting_censer",
+      "name": "Rotting Censer",
+      "rarity": "rare",
+      "text": "Round Start: Give the strongest enemy 1 Wither.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "wither",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "archetype": "wither"
+    }
+  ]
+}

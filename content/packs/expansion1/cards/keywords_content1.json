@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:tansy",
+      "name": "Tansy Gallowglass",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive",
+        "pickpocket"
+      ],
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 1. Level up: you've stolen 5 cards.",
+      "champion": true,
+      "level_up": {
+        "counter": "cards_stolen",
+        "at_least": 5,
+        "into": "expansion1:tansy_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 290
+      }
+    },
+    {
+      "id": "expansion1:tansy_2",
+      "name": "Tansy, Queen of Thieves",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "elusive",
+        "pickpocket"
+      ],
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "hand",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 1 and grant me +1|+0. Round Start: Filch 1 from the enemy hand.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 290
+      }
+    },
+    {
+      "id": "expansion1:seren",
+      "name": "Seren Vael",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, Volley 2. Level up: 6 Spectral Blades have been called.",
+      "champion": true,
+      "level_up": {
+        "counter": "volley_units",
+        "at_least": 6,
+        "into": "expansion1:seren_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:seren_2",
+      "name": "Seren, Edge of the Veil",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 3,
+              "power": 1
+            }
+          ]
+        }
+      ],
+      "text": "Quick Attack. When I attack, Volley 3. The blades have +1|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:brannoc",
+      "name": "Brannoc Emberjaw",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "ember"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "ember",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Ember 1. Round Start: Grant me 2 Ember. Level up: your allies have gained 8 stacks of keywords.",
+      "champion": true,
+      "level_up": {
+        "counter": "stacks_added",
+        "at_least": 8,
+        "into": "expansion1:brannoc_2"
+      },
+      "art": {
+        "motif": "anvil",
+        "hue": 20
+      }
+    },
+    {
+      "id": "expansion1:brannoc_2",
+      "name": "Brannoc, the Living Furnace",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "overwhelm",
+        "sunder"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "ember",
+              "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "ember",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Overwhelm. Sunder 2. Round Start: Grant me 2 Ember and your other allies 1 Ember.",
+      "stacks": {
+        "sunder": 2
+      },
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 20
+      }
+    },
+    {
+      "id": "expansion1:oriel",
+      "name": "Oriel Mossveil",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "wither",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "bloom",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Wither. Round Start: Grant your weakest ally 1 Bloom. Level up: your allies have gained 8 stacks of keywords.",
+      "champion": true,
+      "level_up": {
+        "counter": "stacks_added",
+        "at_least": 8,
+        "into": "expansion1:oriel_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    },
+    {
+      "id": "expansion1:oriel_2",
+      "name": "Oriel, the Turning Season",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "bloom",
+              "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "wither",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Regeneration. Round Start: Grant your weakest ally 2 Bloom and give the strongest enemy 2 Wither.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    }
+  ]
+}

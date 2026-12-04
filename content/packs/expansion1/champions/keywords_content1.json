@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_tansy",
+      "name": "Tansy Gallowglass",
+      "card": "expansion1:tansy",
+      "region": "Gallowmere",
+      "description": "Every lock in Gallowmere has met Tansy at least once. She returns about half of what she takes, always to someone poorer than the owner, and always with a thank-you note.",
+      "starter_deck": "expansion1:starter_tansy",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_gallows_lockpick",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "support_cards": [
+        "base:cutpurse",
+        "base:light_fingers"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:sleight_of_hand"
+            ]
+          },
+          "text": "Add a Sleight of Hand to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_gallows_lockpick"
+            ]
+          },
+          "text": "Unlock the Gallows Lockpick relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tansy",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:alley_fence",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Alley Fences start with Padded Vest"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_seren",
+      "name": "Seren Vael",
+      "card": "expansion1:seren",
+      "region": "Veilspire",
+      "description": "Seren learned the sword from a teacher who had none, only reflections in a frozen lake. Now every swing she makes leaves its own light behind, still cutting.",
+      "starter_deck": "expansion1:starter_seren",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_mirrorsteel_sheath",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:blade_initiate",
+        "base:glinting_cut"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:echo_duelist"
+            ]
+          },
+          "text": "Add a Echo Duelist to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_mirrorsteel_sheath"
+            ]
+          },
+          "text": "Unlock the Mirrorsteel Sheath relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:seren",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:edge_warden",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Edge Wardens start with Whetstone"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_brannoc",
+      "name": "Brannoc Emberjaw",
+      "card": "expansion1:brannoc",
+      "region": "Cinderforge",
+      "description": "Brannoc's jaw was broken by a falling ingot and reset by the smith who dropped it. He kept the scar, the smith, and the habit of hitting things until they agree with him.",
+      "starter_deck": "expansion1:starter_brannoc",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_coalheart_locket",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:bellows_hand",
+        "base:stoke"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:let_it_roar"
+            ]
+          },
+          "text": "Add a Let It Roar to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_coalheart_locket"
+            ]
+          },
+          "text": "Unlock the Coal-Heart Locket relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:brannoc",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:slagbreaker",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Slagbreakers start with Whetstone"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_oriel",
+      "name": "Oriel Mossveil",
+      "card": "expansion1:oriel",
+      "region": "Thornhollow",
+      "description": "Oriel keeps a garden at the edge of the Thornhollow where things grow in both directions: what she loves comes back stronger each spring, and what she doesn't, doesn't come back.",
+      "starter_deck": "expansion1:starter_oriel",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_first_acorn",
+      "unlock": {
+        "adventures_won": 3
+      },
+      "support_cards": [
+        "base:seedling_sprite",
+        "base:rot_whisper"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:blight_tender"
+            ]
+          },
+          "text": "Add a Blight Tender to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_first_acorn"
+            ]
+          },
+          "text": "Unlock the Acorn of the First Grove relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:oriel",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:seedling_sprite",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Seedling Sprites start with Padded Vest"
+        }
+      ]
+    }
+  ]
+}

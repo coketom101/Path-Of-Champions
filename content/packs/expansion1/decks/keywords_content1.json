@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_tansy",
+      "name": "Quickfingers (starter)",
+      "champion": "expansion1:tansy",
+      "format": "starter",
+      "cards": {
+        "expansion1:tansy": 2,
+        "base:light_fingers": 3,
+        "base:cutpurse": 3,
+        "base:rooftop_lookout": 3,
+        "base:alley_fence": 3,
+        "base:sleight_of_hand": 2,
+        "base:grand_heist": 1,
+        "base:moth": 3,
+        "base:skirmisher": 2,
+        "base:bolt": 2,
+        "base:ranger": 1
+      }
+    },
+    {
+      "id": "expansion1:starter_seren",
+      "name": "Thousand Edges (starter)",
+      "champion": "expansion1:seren",
+      "format": "starter",
+      "cards": {
+        "expansion1:seren": 2,
+        "base:glinting_cut": 3,
+        "base:storm_of_edges": 1,
+        "base:blade_initiate": 3,
+        "base:edge_warden": 3,
+        "base:echo_duelist": 2,
+        "base:veil_squire": 3,
+        "base:skirmisher": 2,
+        "base:duelist": 2,
+        "base:shieldbearer": 2,
+        "base:riposte": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_brannoc",
+      "name": "Forge-Breaker (starter)",
+      "champion": "expansion1:brannoc",
+      "format": "starter",
+      "cards": {
+        "expansion1:brannoc": 2,
+        "base:stoke": 3,
+        "base:bellows_hand": 3,
+        "base:slagbreaker": 3,
+        "base:let_it_roar": 2,
+        "base:anvil_oath": 3,
+        "base:cinder_ram": 2,
+        "base:brute": 3,
+        "base:smith": 2,
+        "base:shieldbearer": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_oriel",
+      "name": "Grove Witch (starter)",
+      "champion": "expansion1:oriel",
+      "format": "starter",
+      "cards": {
+        "expansion1:oriel": 2,
+        "base:seedling_sprite": 3,
+        "base:rot_whisper": 3,
+        "base:verdant_rite": 2,
+        "base:blight_tender": 3,
+        "base:spring_cleansing": 2,
+        "base:heartwood_giant": 2,
+        "base:shieldbearer": 3,
+        "base:troll": 3,
+        "base:ranger": 2
+      }
+    }
+  ]
+}

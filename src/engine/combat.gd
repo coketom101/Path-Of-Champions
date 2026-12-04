@@ -237,9 +237,17 @@ func take_stacks(u, kw):
 		u["stacks"].erase(kw)
 	return n
 
-# Stats that stacking keywords give per stack (keywords.json "stat_per_stack": {"power": 1, "health": 0}).
+# Stats that stacking keywords give per stack (keywords.json "stat_per_stack": {"power": 1, "health": 0}),
+# and keywords whose stats follow a count ("stat_from_count": {"count": "hand", "minus": 3, "power": 1, "health": 0}:
+# +power|+health for each of the owner's counted things beyond `minus`).
 func _stack_stat(u, stat):
 	var total = 0
+	for kw in keywords_of(u):
+		var kd = db.keywords.get(kw)
+		if kd != null and kd.has("stat_from_count"):
+			var rule = kd["stat_from_count"]
+			var n = max(0, int(Effects.count(self, rule.get("count", "hand"), u["owner"])) - int(rule.get("minus", 0)))
+			total += n * int(rule.get(stat, 0))
 	for kw in u.get("stacks", {}):
 		var k = db.keywords.get(kw)
 		if k != null and k.has("stat_per_stack"):
@@ -861,6 +869,7 @@ func _strike(source, target, amount = -1):
 	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target)})
 	_lifesteal(source, dealt)
 	_queue_unit(source, "on_strike", {})
+	_queue_unit(target, "on_struck", {"event_unit": source["uid"]})
 	if health_of(target) <= 0:
 		_count(source["owner"], "ally_kills", 1)
 		source["kills"] += 1
@@ -1188,6 +1197,29 @@ func _store_legacy():
 			var old = store.get(key, {"p": 0, "h": 0})
 			store[key] = {"p": max(int(old.get("p", 0)), gained_p), "h": max(int(old.get("h", 0)), gained_h)}
 
+# Summons a fresh copy of a card (Afterimage): optionally Ephemeral and without one keyword (so it can't copy itself again).
+func summon_copy(p, card_id, ephemeral, without) -> Variant:
+	if card_id == "" or not db.materialize(card_id):
+		return null
+	var u = summon(p, db.strip_mods(card_id))
+	if u == null:
+		return null
+	if without != "":
+		_remove_kw(u, without)
+	if ephemeral and not has_kw(u, "ephemeral"):
+		u["keywords"].append("ephemeral")
+	return u
+
+# Mantle: a unit takes the keywords (and stacks) that a dead unit had.
+func inherit(u, keywords, stacks):
+	if u == null:
+		return
+	for kw in keywords:
+		if is_stacking(kw):
+			add_stacks(u, kw, int(stacks.get(kw, 1)))
+		elif not u["keywords"].has(kw):
+			u["keywords"].append(kw)
+
 # Seize: takes control of an enemy unit (it keeps its stats, damage and equipment).
 func steal_unit(p, u):
 	if u == null or u["owner"] == p or not has_room(p):
@@ -1221,7 +1253,7 @@ func steal_card(p, from):
 	players[p]["hand"].append(id)
 	_count(p, "cards_stolen", 1)
 	_log("P%d: stole a card from the enemy %s" % [p, from])
-	_broadcast(p, "you_steal", {"event_card": id})
+	_broadcast(p, "you_steal", {"event_card": id, "event_unit": -1})
 
 # Recruit: summons the first unit in your deck that fits (cost at most max_cost, a subtype), if there is room.
 func recruit(p, max_cost, subtype) -> Variant:
@@ -1400,13 +1432,13 @@ func _check_deaths():
 					u["damage"] = max(0, u["damage"] - (1 - health_of(u)))
 					_log("%s refuses to die" % card(u["card"])["name"])
 					continue
-				_queue_unit(u, "on_death", {"source_stacks": stack_counts(u)}, p)
+				_queue_unit(u, "on_death", {"source_stacks": stack_counts(u), "event_card": u["card"]}, p)
 				players[p]["board"].erase(u)
 				players[p]["dead"].append(u["card"])
 				if has_kw(u, "hallowed"):
 					for ally in players[p]["board"]:
 						ally["power_temp"] += 1
-				var dead_info = {"event_unit": -1, "event_card": u["card"], "event_keywords": keywords_of(u)}
+				var dead_info = {"event_unit": -1, "event_card": u["card"], "event_keywords": keywords_of(u), "event_stacks": stack_counts(u)}
 				_count(p, "allies_died", 1)
 				_count(1 - p, "enemies_died", 1)
 				_broadcast(p, "ally_dies", dead_info)
@@ -1615,6 +1647,7 @@ func _level_up(u, into, path = ""):
 		if str(one["id"]) == path:
 			path_name = str(one.get("name", path))
 	fx.append({"t": "level_up", "uid": u["uid"], "p": u["owner"], "card": into, "from": from_card, "path": path, "path_name": path_name})
+	_count(u["owner"], "champion_levelups", 1)
 	_broadcast(u["owner"], "champion_levels_up", {"event_unit": u["uid"], "path": path})
 
 # ---------- Power Fantasy ----------

@@ -315,3 +315,14 @@ def test_keyword_audit_runs():
     from keyword_audit import audit
     report = audit(str(ROOT / "content/base"))
     assert report.startswith("Keywords:") and "Collectible units with a keyword" in report
+
+
+def test_keyword_icon_list_covers_every_keyword():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("keyword_icons", ROOT / "tools/art/keyword_icons.py")
+    keyword_icons = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(keyword_icons)
+    kws = [k["id"] for k in json.loads((ROOT / "content/base/keywords.json").read_text())["keywords"]]
+    assert sorted(keyword_icons.GLYPHS) == sorted(kws)
+    for k in kws:
+        assert (ROOT / "art/keywords" / ("base--%s.png" % k)).exists(), k
