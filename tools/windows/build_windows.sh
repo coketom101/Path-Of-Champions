@@ -22,9 +22,11 @@ mkdir -p "$DIR"
 test -s "$DIR/PathOfChampions.exe" && test -s "$DIR/PathOfChampions.pck"
 mkdir -p "$DIR/art"
 cp art/README.txt "$DIR/art/"
-for kind in cards relics powers items adventures; do
+# Every art kind ArtFolder reads (cards, relics, powers, items, adventures, keywords, ...).
+for src in art/*/; do
+  kind=$(basename "$src")
   mkdir -p "$DIR/art/$kind"
-  cp art/$kind/* "$DIR/art/$kind/" 2>/dev/null || true
+  cp "$src"* "$DIR/art/$kind/" 2>/dev/null || true
 done
 sed "s/@VERSION@/$VERSION/g" tools/windows/HOW_TO_RUN.txt | sed 's/$/\r/' > "$DIR/HOW TO RUN.txt"
 cp assets/fonts/Cinzel-OFL.txt "$DIR/Cinzel-OFL.txt"

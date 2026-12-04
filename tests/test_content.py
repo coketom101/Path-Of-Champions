@@ -329,3 +329,12 @@ def test_keyword_icon_list_covers_every_keyword():
     assert sorted(keyword_icons.GLYPHS) == sorted(kws)
     for k in kws:
         assert (ROOT / "art/keywords" / ("base--%s.png" % k)).exists(), k
+
+
+def test_windows_build_ships_every_art_kind():
+    # The Windows zip carries art/ beside the .exe; a hard-coded folder list once left out the keyword icons.
+    script = (ROOT / "tools/windows/build_windows.sh").read_text()
+    assert 'for src in art/*/' in script, "build_windows.sh must copy every art/<kind> folder"
+    kinds = re.search(r'const KINDS = \[(.*?)\]', (ROOT / "src/content/art_folder.gd").read_text()).group(1)
+    for kind in re.findall(r'"(\w+)"', kinds):
+        assert (ROOT / "art" / kind).is_dir() or kind not in ("cards", "keywords"), kind

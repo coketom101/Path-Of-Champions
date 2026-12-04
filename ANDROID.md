@@ -41,6 +41,11 @@ in Godot's editor settings: Export > Android). The script stages a copy of the p
 the art folder is packed in as plain files; see tools/android/stage_project.py), imports it and exports the
 "Android" preset from export_presets.cfg.
 
+No Android SDK (the cloud build environment cannot reach dl.google.com)? `tools/android/make_mini_sdk.sh <dir>` makes
+a tiny stand-in: an apksigner built on apksig 2.3.0 from Maven Central (v2 signing only, fine for minSdk 24) and a
+stub adb. Point export/android/android_sdk_path at `<dir>` and build as above; any JDK 17+ works. Release 0.31 was
+built this way. Prefer a real SDK (or the CI artifact) when you have one.
+
 ## Signing
 The APK is signed with a debug key (tools/android/debug.keystore, alias androiddebugkey, password android). It is
 committed on purpose so that every build installs over the last one. It is fine for sideloading; a Play Store
