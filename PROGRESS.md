@@ -533,3 +533,6 @@ Thomas asked for an art list and a free AI art tool.
 - Screens fade in over 0.2 s when the screen changes (main._fade_in; not on battle refreshes, not with Reduce motion or effects off).
 - Check boxes use clear drawn icons (UITheme.check_icon): an outlined box when off, gold with a tick when on.
 - Veyra's region no longer reads "Placeholder: Crimson Reach" on the Champions screen.
+
+## Release 0.31 (2026-12-04, release owner: polish thread)
+- VERSION 0.31 in main.gd and project.godot. Notes in docs/releases/0.31.md. The Windows zip and Android APK come from this PR's CI build artifacts (Build Windows and Android build workflows) and are copied to /mnt/project-files/releases/.
