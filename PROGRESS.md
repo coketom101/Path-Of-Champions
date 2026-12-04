@@ -436,3 +436,9 @@ Thomas asked for an art list and a free AI art tool.
   - Liesl Vantorre of Loomhaven (created cards): Augment champion who Conjures; Loose Threads, Pattern Apprentice and Tapestry Golem make cards, Fray the Edges counts them. Levels at 7 cards created; levelled she makes created cards cheaper and Conjures a unit each Round Start.
 - Tuning from the design (the JSON wins): Mordaunt 4|5 and levels at 3 Dread, cheaper Fog Lullaby, sturdier Fog Lamb and Moor Hound (he won 1 of 60 at first); Corra's threshold is 5 cards, her buff is +1|+1, she draws when short, Magpie Fence replaces a draw spell (0 of 60 at first); Liesl levels at 7 and Tapestry Golem makes one Thread.
 - Bot sims, The Ashen Road, level 10, 60 runs each: Aldous 23, Mordaunt 32, Corra 21, Liesl 36 (roster median about 17).
+
+
+## Draw and mana animations (2026-12-04)
+- Draws: BattleFx.snapshot keeps your hand; new_hand_cards(before, after) finds the cards that joined it (drawn or created). Each one is hidden by hold() and then slides out of your deck pile, small and tilted, turning into its place in the fan (0.12 s apart). Reduced effects fade them in.
+- Mana: snapshot keeps [mana, gems, spell mana] per side; a "mana" step blends the row from the old values to the new ones: spent gems fade with a glow, refilled and new gems light up, spell mana the same (HudWidgets.hold_mana/play_mana, mana_t).
+- Lesson for tweens: a property tween that shares a parallel step with a callback reads its start value before the callback runs, so start values are given with from().
