@@ -42,7 +42,10 @@
         "base:champ_aldous",
         "base:champ_mordaunt",
         "base:champ_corra",
-        "base:champ_liesl"
+        "base:champ_liesl",
+        "base:champ_maren",
+        "base:champ_anselm",
+        "base:champ_oswin"
       ],
       "start": {
         "nexus": 20,
@@ -241,7 +244,22 @@
           "base:pattern_apprentice",
           "base:dream_weft",
           "base:tapestry_golem",
-          "base:fray_the_edges"
+          "base:fray_the_edges",
+          "base:poultice",
+          "base:spring_warden",
+          "base:bathhouse_orderly",
+          "base:scalding_draught",
+          "base:tidewell_rite",
+          "base:turning_tide",
+          "base:dockside_recruiter",
+          "base:tide_pilot",
+          "base:salt_cache",
+          "base:homecoming_feast",
+          "base:tidecell_novice",
+          "base:drowned_choir",
+          "base:sunken_toll",
+          "base:barnacled_abbot",
+          "base:low_tide_prayer"
         ],
         "powers": [
           "base:power_vanguard",
@@ -553,7 +571,10 @@
         "base:champ_aldous",
         "base:champ_mordaunt",
         "base:champ_corra",
-        "base:champ_liesl"
+        "base:champ_liesl",
+        "base:champ_maren",
+        "base:champ_anselm",
+        "base:champ_oswin"
       ],
       "start": {
         "nexus": 20,
@@ -752,7 +773,22 @@
           "base:pattern_apprentice",
           "base:dream_weft",
           "base:tapestry_golem",
-          "base:fray_the_edges"
+          "base:fray_the_edges",
+          "base:poultice",
+          "base:spring_warden",
+          "base:bathhouse_orderly",
+          "base:scalding_draught",
+          "base:tidewell_rite",
+          "base:turning_tide",
+          "base:dockside_recruiter",
+          "base:tide_pilot",
+          "base:salt_cache",
+          "base:homecoming_feast",
+          "base:tidecell_novice",
+          "base:drowned_choir",
+          "base:sunken_toll",
+          "base:barnacled_abbot",
+          "base:low_tide_prayer"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1263,7 +1299,10 @@
         "base:champ_aldous",
         "base:champ_mordaunt",
         "base:champ_corra",
-        "base:champ_liesl"
+        "base:champ_liesl",
+        "base:champ_maren",
+        "base:champ_anselm",
+        "base:champ_oswin"
       ],
       "start": {
         "nexus": 20,
@@ -1463,7 +1502,22 @@
           "base:pattern_apprentice",
           "base:dream_weft",
           "base:tapestry_golem",
-          "base:fray_the_edges"
+          "base:fray_the_edges",
+          "base:poultice",
+          "base:spring_warden",
+          "base:bathhouse_orderly",
+          "base:scalding_draught",
+          "base:tidewell_rite",
+          "base:turning_tide",
+          "base:dockside_recruiter",
+          "base:tide_pilot",
+          "base:salt_cache",
+          "base:homecoming_feast",
+          "base:tidecell_novice",
+          "base:drowned_choir",
+          "base:sunken_toll",
+          "base:barnacled_abbot",
+          "base:low_tide_prayer"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1941,7 +1995,10 @@
         "base:champ_aldous",
         "base:champ_mordaunt",
         "base:champ_corra",
-        "base:champ_liesl"
+        "base:champ_liesl",
+        "base:champ_maren",
+        "base:champ_anselm",
+        "base:champ_oswin"
       ],
       "start": {
         "nexus": 20,
@@ -2140,7 +2197,22 @@
           "base:pattern_apprentice",
           "base:dream_weft",
           "base:tapestry_golem",
-          "base:fray_the_edges"
+          "base:fray_the_edges",
+          "base:poultice",
+          "base:spring_warden",
+          "base:bathhouse_orderly",
+          "base:scalding_draught",
+          "base:tidewell_rite",
+          "base:turning_tide",
+          "base:dockside_recruiter",
+          "base:tide_pilot",
+          "base:salt_cache",
+          "base:homecoming_feast",
+          "base:tidecell_novice",
+          "base:drowned_choir",
+          "base:sunken_toll",
+          "base:barnacled_abbot",
+          "base:low_tide_prayer"
         ],
         "powers": [
           "base:power_vanguard",
@@ -2592,7 +2664,10 @@
         "base:champ_aldous",
         "base:champ_mordaunt",
         "base:champ_corra",
-        "base:champ_liesl"
+        "base:champ_liesl",
+        "base:champ_maren",
+        "base:champ_anselm",
+        "base:champ_oswin"
       ],
       "start": {
         "nexus": 20,
@@ -2792,7 +2867,22 @@
           "base:pattern_apprentice",
           "base:dream_weft",
           "base:tapestry_golem",
-          "base:fray_the_edges"
+          "base:fray_the_edges",
+          "base:poultice",
+          "base:spring_warden",
+          "base:bathhouse_orderly",
+          "base:scalding_draught",
+          "base:tidewell_rite",
+          "base:turning_tide",
+          "base:dockside_recruiter",
+          "base:tide_pilot",
+          "base:salt_cache",
+          "base:homecoming_feast",
+          "base:tidecell_novice",
+          "base:drowned_choir",
+          "base:sunken_toll",
+          "base:barnacled_abbot",
+          "base:low_tide_prayer"
         ],
         "powers": [
           "base:power_vanguard",
@@ -3276,7 +3366,10 @@
         "base:champ_aldous",
         "base:champ_mordaunt",
         "base:champ_corra",
-        "base:champ_liesl"
+        "base:champ_liesl",
+        "base:champ_maren",
+        "base:champ_anselm",
+        "base:champ_oswin"
       ],
       "start": {
         "nexus": 20,
@@ -3475,7 +3568,22 @@
           "base:pattern_apprentice",
           "base:dream_weft",
           "base:tapestry_golem",
-          "base:fray_the_edges"
+          "base:fray_the_edges",
+          "base:poultice",
+          "base:spring_warden",
+          "base:bathhouse_orderly",
+          "base:scalding_draught",
+          "base:tidewell_rite",
+          "base:turning_tide",
+          "base:dockside_recruiter",
+          "base:tide_pilot",
+          "base:salt_cache",
+          "base:homecoming_feast",
+          "base:tidecell_novice",
+          "base:drowned_choir",
+          "base:sunken_toll",
+          "base:barnacled_abbot",
+          "base:low_tide_prayer"
         ],
         "powers": [
           "base:power_vanguard",
@@ -3802,7 +3910,10 @@
         "base:champ_aldous",
         "base:champ_mordaunt",
         "base:champ_corra",
-        "base:champ_liesl"
+        "base:champ_liesl",
+        "base:champ_maren",
+        "base:champ_anselm",
+        "base:champ_oswin"
       ],
       "start": {
         "nexus": 20,
@@ -4002,7 +4113,22 @@
           "base:pattern_apprentice",
           "base:dream_weft",
           "base:tapestry_golem",
-          "base:fray_the_edges"
+          "base:fray_the_edges",
+          "base:poultice",
+          "base:spring_warden",
+          "base:bathhouse_orderly",
+          "base:scalding_draught",
+          "base:tidewell_rite",
+          "base:turning_tide",
+          "base:dockside_recruiter",
+          "base:tide_pilot",
+          "base:salt_cache",
+          "base:homecoming_feast",
+          "base:tidecell_novice",
+          "base:drowned_choir",
+          "base:sunken_toll",
+          "base:barnacled_abbot",
+          "base:low_tide_prayer"
         ],
         "powers": [
           "base:power_vanguard",

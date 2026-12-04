@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_copper_lancet",
+      "name": "Copper Lancet",
+      "rarity": "epic",
+      "text": "Maren only. Game Start: Add 2 Mended. Round Start: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mended",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_maren"
+    },
+    {
+      "id": "base:relic_harbour_logbook",
+      "name": "Harbour Logbook",
+      "rarity": "epic",
+      "text": "Anselm only. Round Start: Gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_anselm"
+    },
+    {
+      "id": "base:relic_cracked_abbey_bell",
+      "name": "Cracked Abbey Bell",
+      "rarity": "epic",
+      "text": "Oswin only. Game Start: Toss 4 and draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 4,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_oswin"
+    }
+  ]
+}

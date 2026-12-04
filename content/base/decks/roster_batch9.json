@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "base:starter_maren",
+      "name": "Tidewell Physician (starter)",
+      "champion": "base:maren",
+      "format": "starter",
+      "cards": {
+        "base:maren": 2,
+        "base:poultice": 3,
+        "base:spring_warden": 3,
+        "base:bathhouse_orderly": 3,
+        "base:scalding_draught": 2,
+        "base:tidewell_rite": 2,
+        "base:leech": 3,
+        "base:troll": 2,
+        "base:warm_meal": 2,
+        "base:hearth_guard": 2,
+        "base:village_lookout": 2,
+        "base:shieldbearer": 2
+      }
+    },
+    {
+      "id": "base:starter_anselm",
+      "name": "Harbourmaster (starter)",
+      "champion": "base:anselm",
+      "format": "starter",
+      "cards": {
+        "base:anselm": 2,
+        "base:turning_tide": 3,
+        "base:dockside_recruiter": 3,
+        "base:tide_pilot": 3,
+        "base:salt_cache": 3,
+        "base:homecoming_feast": 1,
+        "base:homeward": 2,
+        "base:scribe": 3,
+        "base:lantern_ghost": 2,
+        "base:echo_novice": 2
+      }
+    },
+    {
+      "id": "base:starter_oswin",
+      "name": "Bell-Warden (starter)",
+      "champion": "base:oswin",
+      "format": "starter",
+      "cards": {
+        "base:oswin": 2,
+        "base:tidecell_novice": 3,
+        "base:drowned_choir": 3,
+        "base:sunken_toll": 3,
+        "base:barnacled_abbot": 2,
+        "base:low_tide_prayer": 2,
+        "base:abyss_lurker": 3,
+        "base:clear_the_clutter": 3,
+        "base:shieldbearer": 2,
+        "base:troll": 2,
+        "base:scribe": 2
+      }
+    }
+  ]
+}

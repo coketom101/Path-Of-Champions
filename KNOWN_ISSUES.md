@@ -69,3 +69,8 @@
 - Corra relies on holding cards; the bot plays greedily, so her sims undersell her and a human who holds cards will level her faster.
 - Liesl is in the upper part of the roster in bot play (36 of 60); watch her if players find her too strong.
 - Aldous can pay his Nexus down to 1; the bot does not weigh that risk.
+
+## Roster batch 9 (2026-12-04)
+- Oswin's Toss guard checks the deck before tossing: at 9 or 10 cards a Toss 2 can still take it to 7 or 8.
+- Anselm: the bot recalls a unit only when it can afford to replay it right away, so it rarely casts Homecoming Feast.
+

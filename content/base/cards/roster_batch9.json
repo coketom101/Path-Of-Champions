@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:poultice",
+      "name": "Poultice",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Heal an ally 3 and grant it +0|+1.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "lantern",
+        "hue": 170
+      }
+    },
+    {
+      "id": "base:spring_warden",
+      "name": "Spring Warden",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I survive damage, heal your Nexus 1.",
+      "art": {
+        "motif": "wave",
+        "hue": 175
+      }
+    },
+    {
+      "id": "base:bathhouse_orderly",
+      "name": "Bathhouse Orderly",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you heal, grant me +1|+0. Once each round.",
+      "art": {
+        "motif": "lantern",
+        "hue": 160
+      }
+    },
+    {
+      "id": "base:scalding_draught",
+      "name": "Scalding Draught",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 3 to a unit, then heal your Nexus 2.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ],
+      "target": "any_unit",
+      "art": {
+        "motif": "wave",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:tidewell_rite",
+      "name": "Tidewell Rite",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Heal all allies 3 and your Nexus 3, then grant all allies +0|+2.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "all_allies",
+          "amount": 3
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 180
+      }
+    },
+    {
+      "id": "base:maren",
+      "name": "Maren Quillwater",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mended",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you heal an ally or your Nexus, add 1 Mended. Round End: Heal all allies 1. Level up: 6 Mended.",
+      "champion": true,
+      "level_up": {
+        "counter": "mended",
+        "at_least": 6,
+        "into": "base:maren_2"
+      },
+      "art": {
+        "motif": "wave",
+        "hue": 175
+      }
+    },
+    {
+      "id": "base:maren_2",
+      "name": "Maren, the Water Answers",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When you heal, deal 1 to the enemy Nexus (twice each round). Round End: Heal all allies 2.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "wave",
+        "hue": 175
+      }
+    },
+    {
+      "id": "base:turning_tide",
+      "name": "Turning Tide",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Recall an ally. It costs 1 less. Add 1 Return.",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "chosen"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "returns",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:dockside_recruiter",
+      "name": "Dockside Recruiter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest ally +1|+1.",
+      "art": {
+        "motif": "banner",
+        "hue": 205
+      }
+    },
+    {
+      "id": "base:tide_pilot",
+      "name": "Tide-Pilot",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to the strongest enemy.",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:salt_cache",
+      "name": "Salt Cache",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 spell mana.",
+      "art": {
+        "motif": "anvil",
+        "hue": 210
+      }
+    },
+    {
+      "id": "base:homecoming_feast",
+      "name": "Homecoming Feast",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Recall all your other allies and add 1 Return for each. Units in your hand cost 1 less.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "returns",
+          "amount": {
+            "max": [
+              0,
+              {
+                "sub": [
+                  {
+                    "count": "allies"
+                  },
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "recall",
+          "target": "other_allies"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "hand_units",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:anselm",
+      "name": "Anselm Rook",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:turning_tide"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Turning Tide in hand. When you summon another ally, grant me +1|+0 this round. Level up: 3 Returns.",
+      "champion": true,
+      "level_up": {
+        "counter": "returns",
+        "at_least": 3,
+        "into": "base:anselm_2"
+      },
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:anselm_2",
+      "name": "Anselm, High Tide",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:turning_tide"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another ally, grant it +1|+1. Round End: Create a Turning Tide in hand.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:tidecell_novice",
+      "name": "Tide-Cell Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Toss 2 (not below 8 cards in your deck).",
+      "art": {
+        "motif": "wave",
+        "hue": 205
+      }
+    },
+    {
+      "id": "base:drowned_choir",
+      "name": "Drowned Choir",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "deep"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Deep. When summoned: Toss 3 (not below 8 cards in your deck).",
+      "art": {
+        "motif": "lantern",
+        "hue": 195
+      }
+    },
+    {
+      "id": "base:sunken_toll",
+      "name": "Sunken Toll",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy. If your deck has 15 or fewer cards, deal 4 instead.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": ">",
+              "right": 15
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 15
+            }
+          ]
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "wave",
+        "hue": 215
+      }
+    },
+    {
+      "id": "base:barnacled_abbot",
+      "name": "Barnacled Abbot",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "deep"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 4,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Deep. When summoned: Toss 4 (not below 8 cards in your deck).",
+      "art": {
+        "motif": "maw",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:low_tide_prayer",
+      "name": "Low Tide Prayer",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Grant all allies +1|+1. If your deck has 15 or fewer cards, +2|+2 instead.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": ">",
+              "right": 15
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 15
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:oswin",
+      "name": "Oswin Drownbell",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Toss 2 (not below 8 cards in your deck). Level up: you have Tossed 12 cards.",
+      "champion": true,
+      "level_up": {
+        "counter": "cards_tossed",
+        "at_least": 12,
+        "into": "base:oswin_2"
+      },
+      "art": {
+        "motif": "lantern",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:oswin_2",
+      "name": "Oswin, the Bell Below",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "deep"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Deep. Round Start: Toss 2 (not below 8 cards in your deck). When I attack: Grant your other allies +2|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 190
+      }
+    }
+  ]
+}

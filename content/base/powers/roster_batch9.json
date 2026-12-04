@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:star_maren_1",
+      "name": "Mended I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Poultice in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:poultice"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_maren"
+    },
+    {
+      "id": "base:star_maren_3",
+      "name": "Mended III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Poultice in hand. The first time you heal each round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:poultice"
+            }
+          ]
+        },
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_maren"
+    },
+    {
+      "id": "base:star_maren_6",
+      "name": "Spring Eternal",
+      "rarity": "legendary",
+      "text": "When you heal an ally, grant it +1|+0. Twice each round.",
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_ally"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_maren"
+    },
+    {
+      "id": "base:star_anselm_1",
+      "name": "Ebb and Flow I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Turning Tide in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:turning_tide"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_anselm"
+    },
+    {
+      "id": "base:star_anselm_3",
+      "name": "Ebb and Flow III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Turning Tide in hand. When you summon an ally, grant it +0|+1. Once each round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:turning_tide"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_anselm"
+    },
+    {
+      "id": "base:star_anselm_6",
+      "name": "High Water",
+      "rarity": "legendary",
+      "text": "Round End: Create a Turning Tide in hand. It costs 0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:turning_tide"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_anselm"
+    },
+    {
+      "id": "base:star_oswin_1",
+      "name": "Bell Below I",
+      "rarity": "legendary",
+      "text": "Game Start: Toss 3.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_oswin"
+    },
+    {
+      "id": "base:star_oswin_3",
+      "name": "Bell Below III",
+      "rarity": "legendary",
+      "text": "Game Start: Toss 4. Round Start: If your deck has 15 or fewer cards, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 4,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">",
+                  "right": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 15
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_oswin"
+    },
+    {
+      "id": "base:star_oswin_6",
+      "name": "The Tide Keeps Time",
+      "rarity": "legendary",
+      "text": "Round End: If your deck has 5 or fewer cards, shuffle 3 Tide-Cell Novices into it.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "base:tidecell_novice",
+              "count": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_oswin"
+    }
+  ]
+}
