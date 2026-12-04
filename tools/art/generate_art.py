@@ -145,7 +145,8 @@ def make_openai(base, key, row, model, quality, wait_s, tries=5, pause=None):
     delay = 5.0
     for attempt in range(tries):
         try:
-            raw = call(base, "/images/generations", body, timeout=wait_s, headers={"Authorization": "Bearer " + key})
+            auth = {"Authorization": "Bearer " + key} if key else {}  # no key: the network adds it (a proxy secret)
+            raw = call(base, "/images/generations", body, timeout=wait_s, headers=auth)
             data = json.loads(raw).get("data") or []
             if not data or not data[0].get("b64_json"):
                 raise RuntimeError("the API answered without a picture")
@@ -234,6 +235,7 @@ def main(argv=None):
     ap.add_argument("--redo", default="", help="ids to make again even if they exist (comma separated)")
     ap.add_argument("--seed", type=int, default=0, help="added to every picture's seed, for a different take (ComfyUI)")
     ap.add_argument("--wait", type=int, default=600, help="seconds to wait for one picture")
+    ap.add_argument("--key-from-network", action="store_true", help="send no key: a proxy on this network adds it")
     ap.add_argument("--dry-run", action="store_true", help="list what would be made, make nothing")
     args = ap.parse_args(argv)
 
@@ -262,7 +264,7 @@ def main(argv=None):
         base = (args.api_base or os.environ.get("OPENAI_BASE_URL", "") or OPENAI_BASE).rstrip("/")
         print("OpenAI at %s, model %s, quality %s, %d to make (%d already there)"
               % (base, args.openai_model, args.quality, len(todo), skipped))
-        if not key and not args.dry_run:
+        if not key and not args.dry_run and not args.key_from_network:
             print("No API key. Set OPENAI_API_KEY (from platform.openai.com > API keys) and run again.")
             return 1
         make = lambda row, seed: make_openai(base, key, row, args.openai_model, args.quality, args.wait)
