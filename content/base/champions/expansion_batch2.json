@@ -107,7 +107,12 @@
           "text": "Your Root Warden cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Cairnmoor"
+      "homeland": "Cairnmoor",
+      "playstyle": "midrange",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_vesna",
@@ -215,7 +220,12 @@
           "text": "Your Cinder Hound cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Smoulderdeep"
+      "homeland": "Smoulderdeep",
+      "playstyle": "combo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_caius",
@@ -323,7 +333,13 @@
           "text": "Your Glassblower cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Prismhold"
+      "homeland": "Prismhold",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "engine"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_tibbet",
@@ -431,7 +447,12 @@
           "text": "Your Will-o'-the-Hedge cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Burrowmere"
+      "homeland": "Burrowmere",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm"
+      ],
+      "difficulty": "beginner"
     }
   ]
 }

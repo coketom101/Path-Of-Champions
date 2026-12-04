@@ -105,7 +105,12 @@
         "astra_elight:elight_oracle",
         "astra_elight:elight_shield"
       ],
-      "unlock": {}
+      "unlock": {},
+      "playstyle": "control",
+      "themes": [
+        "defence"
+      ],
+      "difficulty": "beginner"
     }
   ],
   "schema_version": 1

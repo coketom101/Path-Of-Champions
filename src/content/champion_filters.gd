@@ -1,81 +1,119 @@
 extends RefCounted
-# Search and filters for the champion roster (Champions screen): free-text search, region and playstyle.
-# No UI here (tested in tests/suites/champion_search.gd); menu_screens._roster draws the controls.
+# Search and filters for the champion roster (Champions screen, adventure champion choice): free-text search,
+# region, playstyle (a category or one of its themes) and skill level.
+# No UI here (tested in tests/suites/champion_search.gd); menu_screens draws the controls.
 #
-# Playstyles: a champion entry may carry "playstyle" (one id or a list) to set its own. The base and bundled
-# champions are listed in PLAYSTYLE_OF below; any other champion (a studio or pack champion without the field)
-# gets one guessed from its champion card's keywords and text, so the filter never hides it completely.
+# Champion data fields (CONTENT_SCHEMA.md; set for bundled champions by tools/champion_profiles.py, editable in
+# the studio's champion editor):
+#   "playstyle":  one CATEGORIES id - how the deck wins
+#   "themes":     THEMES ids - what the deck does along the way
+#   "difficulty": one DIFFICULTIES id - how much there is to learn
+# A champion without them (an older custom one) gets a guess from its champion card, so filters never hide it.
 
-const PLAYSTYLES = [
+const CATEGORIES = [
 	["aggro", "Aggro", "Attacks early and often to race the enemy Nexus"],
-	["control", "Control", "Freezes, stuns and removes enemies to slow them down"],
-	["spells", "Spells", "Wins through casting and copying spells"],
+	["midrange", "Midrange", "Strong units and steady trades that win the long fight"],
+	["control", "Control", "Stops the enemy with removal, freezes and defence, then wins late"],
+	["combo", "Combo", "Builds up a counter, an engine or a combination that pays off big"],
+	["tempo", "Tempo", "Cheap, efficient plays that keep one step ahead every round"],
+	["ramp", "Ramp", "Gains mana fast and plays the biggest cards"],
+]
+
+const THEMES = [
 	["swarm", "Swarm", "Fills the board with many allies"],
 	["growth", "Growth", "One champion or unit grows huge"],
-	["defence", "Defence", "Blocks, protects and heals"],
+	["spells", "Spells", "Casts and copies spells"],
 	["equipment", "Equipment", "Forges and equips gear"],
+	["defence", "Defence", "Blocks, protects and heals"],
+	["removal", "Removal", "Freezes, stuns and kills enemies"],
 	["death", "Death and revival", "Gains from allies dying and brings them back"],
 	["sacrifice", "Sacrifice", "Pays with your own allies or Nexus for power"],
+	["evasion", "Evasion", "Slips past blockers"],
 	["engine", "Card engine", "Draws, creates, discards and builds landmarks"],
-	["ramp", "Ramp", "Gains mana fast and plays big cards"],
 	["alt_win", "Other ways to win", "Can win without bringing the Nexus to 0"],
 ]
 
-const PLAYSTYLE_OF = {
-	"base:champ_veyra": ["sacrifice", "growth"], "base:champ_orla": ["equipment"], "base:champ_kael": ["aggro", "growth"],
-	"base:champ_ysolde": ["control"], "base:champ_tamsin": ["spells", "aggro"], "base:champ_corvin": ["death", "growth"],
-	"base:champ_nerra": ["aggro"], "base:champ_kaito": ["growth", "defence"], "base:champ_varek": ["aggro", "growth"],
-	"base:champ_gorm": ["swarm", "growth"], "base:champ_sorvane": ["swarm", "sacrifice"], "base:champ_specimen_v": ["growth", "death"],
-	"base:champ_grask": ["sacrifice", "growth"], "base:champ_velzhar": ["control", "death"], "base:champ_hessa": ["equipment"],
-	"base:champ_mirela": ["control", "engine"], "base:champ_lio": ["spells"], "base:champ_rhoswen": ["defence"],
-	"base:champ_tova": ["swarm", "aggro"], "base:champ_skarn": ["engine"], "base:champ_oren": ["growth"],
-	"base:champ_brisa": ["defence"], "base:champ_idris": ["alt_win", "control"], "base:champ_sefa": ["death"],
-	"base:champ_hollis": ["engine"], "base:champ_vesna": ["engine"], "base:champ_caius": ["spells", "engine"],
-	"base:champ_tibbet": ["swarm"], "base:champ_rosalind": ["swarm"], "base:champ_hesper": ["spells"],
-	"base:champ_garrow": ["growth", "aggro"], "base:champ_ilse": ["engine", "growth"], "base:champ_kettu": ["ramp", "defence"],
-	"base:champ_aldous": ["sacrifice", "engine"], "base:champ_mordaunt": ["control"], "base:champ_corra": ["engine"],
-	"base:champ_liesl": ["engine"], "base:champ_maren": ["defence"], "base:champ_anselm": ["engine", "defence"],
-	"base:champ_oswin": ["engine", "growth"],
-	"astra_elight:champ_elight_aurelian": ["control", "defence"], "astra_rev:champ_rev_eternus": ["ramp", "alt_win"],
-	"astra_torment:champ_torment_king": ["control"],
-	"expansion1:champ_wynn": ["engine"], "expansion1:champ_twins": ["defence"], "expansion1:champ_orrin": ["engine"],
-	"expansion1:champ_severine": ["growth", "sacrifice"], "expansion1:champ_nim": ["growth"], "expansion1:champ_sola": ["growth"],
-	"expansion1:champ_dagny": ["aggro"], "expansion1:champ_quenna": ["control"], "expansion1:champ_juniper": ["engine"],
-	"expansion1:champ_tansy": ["engine", "control"], "expansion1:champ_seren": ["aggro"], "expansion1:champ_brannoc": ["growth"],
-	"expansion1:champ_oriel": ["control", "growth"], "expansion1:champ_dain": ["aggro"], "expansion1:champ_vessa": ["swarm"],
-	"expansion1:champ_hallam": ["aggro", "swarm"], "expansion1:champ_ebba": ["swarm"],
-}
+const DIFFICULTIES = [
+	["beginner", "Beginner", "A simple plan: easy to pick up"],
+	["intermediate", "Intermediate", "A few moving parts to learn"],
+	["expert", "Expert", "Rewards careful planning and knowing the deck"],
+]
 
-# Words in a champion card's keywords or text that suggest a playstyle (for champions not listed above).
+# Words in a champion card's keywords or text that suggest a theme (champions without "themes").
 const GUESS_WORDS = {
-	"control": ["frostbite", "stun", "freeze", "vulnerable", "silence"],
+	"removal": ["frostbite", "stun", "freeze", "vulnerable", "silence", "kill"],
 	"spells": ["spell"],
 	"swarm": ["summon a", "allies", "rally"],
 	"growth": ["grant me", "grows"],
 	"defence": ["heal", "tough", "barrier", "block"],
 	"equipment": ["forge", "equip"],
 	"death": ["dies", "revive", "last breath"],
+	"evasion": ["elusive", "fearsome"],
 	"engine": ["draw", "create", "discard", "landmark"],
-	"aggro": ["attack", "overwhelm", "quick attack", "elusive"],
 }
 
-static func label_of(style) -> String:
-	for p in PLAYSTYLES:
-		if p[0] == style:
-			return p[1]
-	return str(style)
+static func ids_of(table) -> Array:
+	return table.map(func(p): return p[0])
 
-# The champion's playstyles (ids from PLAYSTYLES).
-static func playstyles(db, id) -> Array:
-	var c = db.champions.get(id, {})
-	var own = c.get("playstyle", null)
-	if typeof(own) == TYPE_STRING and own != "":
-		return [own]
-	if typeof(own) == TYPE_ARRAY and not own.is_empty():
-		return own.duplicate()
-	if PLAYSTYLE_OF.has(id):
-		return PLAYSTYLE_OF[id].duplicate()
+static func _label(table, id) -> String:
+	for p in table:
+		if p[0] == id:
+			return p[1]
+	return str(id)
+
+static func _hint(table, id) -> String:
+	for p in table:
+		if p[0] == id:
+			return p[2]
+	return ""
+
+# Label of a category, theme or skill level id.
+static func label_of(id) -> String:
+	for table in [CATEGORIES, THEMES, DIFFICULTIES]:
+		if ids_of(table).has(id):
+			return _label(table, id)
+	return str(id)
+
+static func hint_of(id) -> String:
+	for table in [CATEGORIES, THEMES, DIFFICULTIES]:
+		if ids_of(table).has(id):
+			return _hint(table, id)
+	return ""
+
+static func is_category(id) -> bool:
+	return ids_of(CATEGORIES).has(id)
+
+# The champion's playstyle category.
+static func playstyle(db, id) -> String:
+	var own = str(db.champions.get(id, {}).get("playstyle", ""))
+	if is_category(own):
+		return own
+	var t = themes(db, id)
+	if t.has("removal") or t.has("defence"):
+		return "control"
+	if t.has("engine") or t.has("spells") or t.has("alt_win"):
+		return "combo"
+	if t.has("evasion"):
+		return "aggro"
+	return "midrange"
+
+# The champion's themes (ids from THEMES).
+static func themes(db, id) -> Array:
+	var own = db.champions.get(id, {}).get("themes", null)
+	if typeof(own) == TYPE_ARRAY:
+		var known = ids_of(THEMES)
+		var out = own.filter(func(x): return known.has(x))
+		if not out.is_empty():
+			return out
 	return guess(db, id)
+
+static func difficulty(db, id) -> String:
+	var own = str(db.champions.get(id, {}).get("difficulty", ""))
+	return own if ids_of(DIFFICULTIES).has(own) else "intermediate"
+
+# Category and themes together (what the playstyle filter matches).
+static func playstyles(db, id) -> Array:
+	return [playstyle(db, id)] + themes(db, id)
 
 static func guess(db, id) -> Array:
 	var c = db.champions.get(id, {})
@@ -83,10 +121,10 @@ static func guess(db, id) -> Array:
 	var text = (" ".join(PackedStringArray(card.get("keywords", []).map(func(k): return str(k).replace("_", " ")))) + " " +
 		str(card.get("text", "")) + " " + str(c.get("description", ""))).to_lower()
 	var out = []
-	for style in GUESS_WORDS:
-		for w in GUESS_WORDS[style]:
+	for theme in GUESS_WORDS:
+		for w in GUESS_WORDS[theme]:
 			if text.contains(w):
-				out.append(style)
+				out.append(theme)
 				break
 	return out.slice(0, 2) if not out.is_empty() else ["growth"]
 
@@ -100,20 +138,45 @@ static func regions(db, ids) -> Array:
 	out.sort()
 	return out
 
-# Playstyles used by champions in `ids`, in PLAYSTYLES order.
+# The playstyle filter's choices for champions in `ids`: each used category followed by the themes its
+# champions use, [[id, label, indent]] (indent 0 = category, 1 = theme under it).
+static func style_choices(db, ids) -> Array:
+	var out = []
+	for cat in CATEGORIES:
+		var members = ids.filter(func(i): return playstyle(db, i) == cat[0])
+		if members.is_empty():
+			continue
+		out.append([cat[0], cat[1], 0])
+		var used = {}
+		for i in members:
+			for t in themes(db, i):
+				used[t] = true
+		for t in THEMES:
+			if used.has(t[0]):
+				out.append([cat[0] + "/" + t[0], t[1], 1])
+	return out
+
+# Playstyle categories used by champions in `ids`, in CATEGORIES order.
 static func styles_in(db, ids) -> Array:
 	var used = {}
 	for id in ids:
-		for s in playstyles(db, id):
-			used[s] = true
-	var out = []
-	for p in PLAYSTYLES:
-		if used.has(p[0]):
-			out.append(p[0])
-	return out
+		used[playstyle(db, id)] = true
+	return ids_of(CATEGORIES).filter(func(c): return used.has(c))
 
-# Does a champion match a search? Matches its name, region, homeland, description, playstyle names and its
-# champion card's name and text, case-insensitively; every word of the search must match somewhere.
+# Does a champion fit a playstyle filter value? "aggro" = the category, "aggro/swarm" = that category with
+# that theme, "swarm" = the theme in any category.
+static func fits_style(db, id, style) -> bool:
+	if style == "":
+		return true
+	var parts = str(style).split("/")
+	if parts.size() == 2:
+		return playstyle(db, id) == parts[0] and themes(db, id).has(parts[1])
+	if is_category(style):
+		return playstyle(db, id) == style
+	return themes(db, id).has(style)
+
+# Does a champion match a search? Matches its name, region, homeland, description, playstyle, themes, skill
+# level and its champion card's name and text, case-insensitively; every word of the search must match.
 static func matches_search(db, id, query) -> bool:
 	var q = str(query).strip_edges().to_lower()
 	if q == "":
@@ -121,7 +184,7 @@ static func matches_search(db, id, query) -> bool:
 	var c = db.champions.get(id, {})
 	var card = db.cards.get(c.get("card", ""), {})
 	var hay = [c.get("name", ""), c.get("region", ""), c.get("homeland", ""), c.get("description", ""),
-		card.get("name", ""), card.get("text", "")]
+		card.get("name", ""), card.get("text", ""), label_of(difficulty(db, id))]
 	for s in playstyles(db, id):
 		hay.append(label_of(s))
 	var text = " ".join(PackedStringArray(hay.map(func(x): return str(x)))).to_lower()
@@ -130,16 +193,18 @@ static func matches_search(db, id, query) -> bool:
 			return false
 	return true
 
-# The champions in `ids` (order kept) that match the search text, the region ("" = any) and the playstyle
-# ("" = any).
-static func filter(db, ids, query = "", region = "", style = "") -> Array:
+# The champions in `ids` (order kept) that match the search text, the region, the playstyle filter value and
+# the skill level ("" = any for each).
+static func filter(db, ids, query = "", region = "", style = "", level = "") -> Array:
 	var out = []
 	for id in ids:
 		if not db.champions.has(id):
 			continue
 		if region != "" and str(db.champions[id].get("region", "")) != region:
 			continue
-		if style != "" and not playstyles(db, id).has(style):
+		if not fits_style(db, id, style):
+			continue
+		if level != "" and difficulty(db, id) != level:
 			continue
 		if not matches_search(db, id, query):
 			continue

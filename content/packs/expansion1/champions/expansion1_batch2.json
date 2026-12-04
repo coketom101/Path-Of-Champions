@@ -121,7 +121,13 @@
           "text": "Your Ash Guard cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Tithemarket"
+      "homeland": "Tithemarket",
+      "playstyle": "combo",
+      "themes": [
+        "growth",
+        "sacrifice"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "expansion1:champ_nim",
@@ -243,7 +249,12 @@
           "text": "Your Ash Guard cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Potter's Deep"
+      "homeland": "Potter's Deep",
+      "playstyle": "midrange",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "expansion1:champ_sola",
@@ -365,7 +376,12 @@
           "text": "Your Ashen Recruit cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Graftholm"
+      "homeland": "Graftholm",
+      "playstyle": "midrange",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "expert"
     }
   ]
 }

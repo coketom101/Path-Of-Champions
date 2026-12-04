@@ -121,7 +121,12 @@
           "text": "Your Banner Squire cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Chorale Hollow"
+      "homeland": "Chorale Hollow",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_hesper",
@@ -243,7 +248,12 @@
           "text": "Your Mire Troll cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
-      "homeland": "Gale Point"
+      "homeland": "Gale Point",
+      "playstyle": "combo",
+      "themes": [
+        "spells"
+      ],
+      "difficulty": "intermediate"
     }
   ]
 }

@@ -120,7 +120,12 @@
           },
           "text": "Your Ash Guard cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
-      ]
+      ],
+      "playstyle": "aggro",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "expansion1:champ_vessa",
@@ -241,7 +246,12 @@
           },
           "text": "Your Bone Wisp cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
-      ]
+      ],
+      "playstyle": "midrange",
+      "themes": [
+        "swarm"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "expansion1:champ_hallam",
@@ -362,7 +372,12 @@
           },
           "text": "Your Edge Warden cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
-      ]
+      ],
+      "playstyle": "aggro",
+      "themes": [
+        "swarm"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "expansion1:champ_ebba",
@@ -483,7 +498,12 @@
           },
           "text": "Your Drill-Yard Sergeant cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
-      ]
+      ],
+      "playstyle": "midrange",
+      "themes": [
+        "swarm"
+      ],
+      "difficulty": "beginner"
     }
   ]
 }

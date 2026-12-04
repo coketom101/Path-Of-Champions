@@ -120,7 +120,13 @@
           },
           "text": "Your Rooftop Lookout cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
-      ]
+      ],
+      "playstyle": "tempo",
+      "themes": [
+        "engine",
+        "evasion"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "expansion1:champ_seren",
@@ -241,7 +247,12 @@
           },
           "text": "Your Thorn Duelist cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
-      ]
+      ],
+      "playstyle": "aggro",
+      "themes": [
+        "evasion"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "expansion1:champ_brannoc",
@@ -362,7 +373,12 @@
           },
           "text": "Your Gate Shieldbearer cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
-      ]
+      ],
+      "playstyle": "midrange",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "expansion1:champ_oriel",
@@ -483,7 +499,13 @@
           },
           "text": "Your Mire Troll cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
-      ]
+      ],
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "intermediate"
     }
   ]
 }

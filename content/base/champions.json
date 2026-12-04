@@ -107,7 +107,13 @@
         "base:siphon",
         "base:mourner"
       ],
-      "homeland": "Crimson Reach"
+      "homeland": "Crimson Reach",
+      "playstyle": "midrange",
+      "themes": [
+        "sacrifice",
+        "growth"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_orla",
@@ -215,7 +221,12 @@
         "base:charm",
         "base:satchel"
       ],
-      "homeland": "Anvil Hold"
+      "homeland": "Anvil Hold",
+      "playstyle": "midrange",
+      "themes": [
+        "equipment"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_kael",
@@ -315,7 +326,12 @@
         "base:warcry",
         "base:leech"
       ],
-      "homeland": "The Pits"
+      "homeland": "The Pits",
+      "playstyle": "aggro",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_ysolde",
@@ -423,7 +439,12 @@
         "base:rime_thrall",
         "base:chill"
       ],
-      "homeland": "Frostmere"
+      "homeland": "Frostmere",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_tamsin",
@@ -531,7 +552,12 @@
         "base:gear_sprite",
         "base:overclock"
       ],
-      "homeland": "Gearhaven"
+      "homeland": "Gearhaven",
+      "playstyle": "aggro",
+      "themes": [
+        "spells"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_corvin",
@@ -641,7 +667,13 @@
         "base:bone_wisp",
         "base:soul_harvest"
       ],
-      "homeland": "Hollowfen"
+      "homeland": "Hollowfen",
+      "playstyle": "midrange",
+      "themes": [
+        "death",
+        "growth"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_nerra",
@@ -751,7 +783,12 @@
         "base:powder_imp",
         "base:reef_runner"
       ],
-      "homeland": "Saltspire"
+      "homeland": "Saltspire",
+      "playstyle": "aggro",
+      "themes": [
+        "evasion"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_kaito",
@@ -859,7 +896,13 @@
         "base:mountain_herb",
         "base:palm_strike"
       ],
-      "homeland": "Skyreach"
+      "homeland": "Skyreach",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "defence"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_varek",
@@ -969,7 +1012,12 @@
         "base:rivals_call",
         "base:ash_guard"
       ],
-      "homeland": "Ashfall Keep"
+      "homeland": "Ashfall Keep",
+      "playstyle": "aggro",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_gorm",
@@ -1079,7 +1127,13 @@
         "base:marsh_imp",
         "base:gluttonous_grub"
       ],
-      "homeland": "Mawfen"
+      "homeland": "Mawfen",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_sorvane",
@@ -1189,7 +1243,13 @@
         "base:spend_the_ranks",
         "base:dominion_recruiter"
       ],
-      "homeland": "Iron Dominion"
+      "homeland": "Iron Dominion",
+      "playstyle": "aggro",
+      "themes": [
+        "swarm",
+        "sacrifice"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_specimen_v",
@@ -1299,7 +1359,13 @@
         "base:lab_drone",
         "base:assimilate"
       ],
-      "homeland": "Vatworks"
+      "homeland": "Vatworks",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "death"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_grask",
@@ -1409,7 +1475,13 @@
         "base:steppe_hound",
         "base:war_howl"
       ],
-      "homeland": "Shattered Steppe"
+      "homeland": "Shattered Steppe",
+      "playstyle": "aggro",
+      "themes": [
+        "sacrifice",
+        "growth"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_velzhar",
@@ -1519,7 +1591,13 @@
         "base:rift_fragment",
         "base:rift_touch"
       ],
-      "homeland": "The Rift"
+      "homeland": "The Rift",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "death"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_hessa",
@@ -1627,7 +1705,12 @@
         "base:apprentice_smith",
         "base:hearthsteel_hammer"
       ],
-      "homeland": "Cinderholt"
+      "homeland": "Cinderholt",
+      "playstyle": "midrange",
+      "themes": [
+        "equipment"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_mirela",
@@ -1735,7 +1818,13 @@
         "base:seers_glance",
         "base:lantern_ghost"
       ],
-      "homeland": "Starweald"
+      "homeland": "Starweald",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "engine"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_lio",
@@ -1845,7 +1934,12 @@
         "base:chant_of_echoes",
         "base:echo_novice"
       ],
-      "homeland": "Mirrorvale"
+      "homeland": "Mirrorvale",
+      "playstyle": "combo",
+      "themes": [
+        "spells"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_rhoswen",
@@ -1955,7 +2049,12 @@
         "base:night_watch",
         "base:watchful_sentry"
       ],
-      "homeland": "Greyhollow"
+      "homeland": "Greyhollow",
+      "playstyle": "control",
+      "themes": [
+        "defence"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_tova",
@@ -2065,7 +2164,12 @@
         "base:banner_squire",
         "base:forward_march"
       ],
-      "homeland": "Harrowgate"
+      "homeland": "Harrowgate",
+      "playstyle": "aggro",
+      "themes": [
+        "swarm"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_skarn",
@@ -2175,7 +2279,12 @@
         "base:junk_rat",
         "base:rummage"
       ],
-      "homeland": "Scraphollow"
+      "homeland": "Scraphollow",
+      "playstyle": "combo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_oren",
@@ -2283,7 +2392,12 @@
         "base:mask_carver",
         "base:thornwild_elk"
       ],
-      "homeland": "Thornwild"
+      "homeland": "Thornwild",
+      "playstyle": "midrange",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "intermediate"
     },
     {
       "id": "base:champ_brisa",
@@ -2391,7 +2505,12 @@
         "base:hearth_guard",
         "base:warm_meal"
       ],
-      "homeland": "Hollowmere"
+      "homeland": "Hollowmere",
+      "playstyle": "control",
+      "themes": [
+        "defence"
+      ],
+      "difficulty": "beginner"
     },
     {
       "id": "base:champ_idris",
@@ -2499,7 +2618,13 @@
         "base:margin_scribbler",
         "base:hush_warden"
       ],
-      "homeland": "The Hushed Stacks"
+      "homeland": "The Hushed Stacks",
+      "playstyle": "combo",
+      "themes": [
+        "alt_win",
+        "removal"
+      ],
+      "difficulty": "expert"
     },
     {
       "id": "base:champ_sefa",
@@ -2607,7 +2732,12 @@
         "base:kindling_acolyte",
         "base:ember_pilgrim"
       ],
-      "homeland": "Embervault"
+      "homeland": "Embervault",
+      "playstyle": "combo",
+      "themes": [
+        "death"
+      ],
+      "difficulty": "intermediate"
     }
   ]
 }

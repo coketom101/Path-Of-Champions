@@ -105,7 +105,12 @@
         "astra_torment:torment_warden",
         "astra_torment:torment_temple"
       ],
-      "unlock": {}
+      "unlock": {},
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate"
     }
   ],
   "schema_version": 1

@@ -105,7 +105,12 @@
         "astra_rev:rev_guardian",
         "astra_rev:rev_prophet"
       ],
-      "unlock": {}
+      "unlock": {},
+      "playstyle": "ramp",
+      "themes": [
+        "alt_win"
+      ],
+      "difficulty": "expert"
     }
   ],
   "schema_version": 1
