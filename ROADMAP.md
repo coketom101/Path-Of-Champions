@@ -15,6 +15,13 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 7-9
 [~] presentation pass (0.8: new menu, battle board, map, champion and studio screens) [x] pack manager (0.9: several packs, enable/disable, order, dependencies, overrides and conflicts, import/update/duplicate/export, version backups and restore) [x] sandbox (0.9: battle lab, hotseat, tools, replay, state inspector, sandbox profile) [ ] content, balancing, advanced AI, Windows export
 
-## Next milestone
-1. Studio: reward and card item editors; random map generation.
-2. Card items, more champions/adventures, attack animations, Windows export.
+## Next milestones (from the 0.11 gap audit, COVERAGE.md)
+1. Card items: item system, starting-deck items, item stops, card item and reward editors.
+2. Missing rules words: cost changes, discard and Toss, several targets, spell copying, Forge effect, Predict-style effects (original names), missing triggers, 10 missing keywords.
+3. Roster batches 2 and 3 (11+ original factions), more relics and adventure powers.
+4. Adventures 2-5 up to Nightmare, boss phases, missing stop types.
+5. Support champions, revive tokens, rerolls, saved relic builds.
+6. Legend levels, quests, daily/weekly/monthly challenges, achievements.
+7. Modes: random maps, daily seeded, weekly, boss rush, endless, draft, double champion.
+8. AI look-ahead, difficulty levels, more styles.
+9. Animations, settings, audio, art import, accessibility, balance reports, Windows build.

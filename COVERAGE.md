@@ -1,0 +1,47 @@
+# Coverage report (gap audit, version 0.11, 2026-12-04)
+78 features from the project brief: 30 done, 16 partial, 32 missing. Checked against the code and tests (92 tests, 1,007 checks).
+All champions, cards and adventures are original (agreed with Thomas); no Riot or fan-site data is used.
+Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg3tLUCDXvBxU9J
+
+## Combat and rules
+- Done: turn structure (mana, spell mana, token, priority, rounds, mulligan, draw, board 6, hand 10, Nexus); attacks, blocks, Rally, Scout, free attacks; spell stack (Burst/Focus/Fast/Slow); equipment, landmarks, Countdown; level-ups (8 counters); transform, create, copy, summon, revive, recall, obliterate, kill; alternative victory, deck exhaustion, seeds and replay.
+- Partial: discard (top of deck only, no discard from hand, no Toss); Forge (buffs only, no Forge effect or trigger).
+- Missing: champion spells; card cost changes; Capture; Predict/Invoke/Manifest/Improvise-style effects; spell copying; choosing several targets.
+
+## Keywords and archetypes
+- Done: 23 keywords (Challenger, Vulnerable, Overwhelm, Quick Attack, Double Attack, Tough, Barrier, SpellShield, Regeneration, Lifesteal, Elusive, Fearsome, Ephemeral, Last Breath, Fury, Scout, Immobile, Can't Block, Deep, Attune, Hallowed, Impact, Fated) plus Frostbite, Stun, Silence effects.
+- Partial: ticking bombs and frozen thralls (original Ticking Shard, Rime Thrall).
+- Missing: Formidable, Lurk, Augment, Evolve, Brash, Deathless, Spirit, Gloom, Titanic, Support; other archetypes (blade dance, celestial, moon weapons, world runes, sand soldiers, darkness, traps, boons, mecha units, stance swaps, weaponmasters, portals, mists, day/night, reputation, plunder, flow).
+
+## Effect engine
+- Done: trigger/condition/target/effect/limit pipeline with loop guard; per round/battle/adventure limits; expressions, counters, scaling; imports validated, never run.
+- Partial: triggers (23; missing on block, on damage, on heal, on draw, on discard, on frostbite, on forge, on landmark destroyed, on battle won, on adventure finished); effects (32; missing cost changes, give items, gold in battle, duplicate landmarks, copy spells).
+
+## Champions and progression
+- Done: full champion kit for all 7; levels 1-50 with editable rewards and template; XP, fragments, unlock rules.
+- Partial: roster (7 original champions, 7 factions); art (procedural, shared crown art).
+- Missing: support champions; revive tokens and rerolls; champion achievements and history; legend levels; quests, daily/weekly/monthly challenges, achievements; accelerated profile.
+
+## Constellations, relics, items, powers
+- Done: constellations (stars, bonus stars, upgrades, costs, variants, switching); relics (rarities, exclusives, inventory, slots, loadouts); adventure powers (rarities, weights, pools).
+- Partial: regional/celestial scopes (kinds only); content volume (14 relics, 11 adventure powers).
+- Missing: several relic builds per champion; card item system; power prerequisites, exclusions, stacking rules.
+
+## Adventures and encounters
+- Done: branching map with 10 stop types and editor; adventure settings; encounters (deck, Nexus, mana, hand, board, powers, AI style) with editor and playtest.
+- Partial: content (1 adventure, difficulty 1); boss phases/objectives (only via powers).
+- Missing: card upgrade, removal, item, support champion, treasure, secret boss stops; map art, music, region/unlock requirements; random adventures; enemy card items.
+
+## Enemy AI
+- Partial: effect-reading AI with 5 styles (one step ahead; weak with spells and sacrifice; no level-up or alt-win planning); hidden info by convention only.
+- Missing: difficulty levels; landmark, equipment, champion, boss styles.
+
+## Studio, sandbox, modes, packs
+- Done: card/power/relic/deck/battle editors with rule builder etc.; constellation and map editors; sandbox lab, tools, replay, state view, profile; normal and custom adventures; pack manager.
+- Partial: champion editor (basic fields); sandbox relic-combination switch and run-deck editing.
+- Missing: reward editor; card item editor; custom art import; weekly, Nightmare, monthly, endless, boss rush, randomised, daily seeded, draft, double champion, constellation challenge modes; art/music/sound in packs; file browser.
+
+## Interface, saves, testing, release
+- Done: all main screens; saves (profiles, progression, mid-run, backups, migration); tests and seeded simulator; this coverage report.
+- Partial: several player profiles (normal and sandbox only).
+- Missing: settings screen; attack/strike animations and effect previews; world map; accessibility; balance reports (star levels, constellations, relic combos, resources); Windows build; music and sound.
