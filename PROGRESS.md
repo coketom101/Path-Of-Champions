@@ -460,4 +460,5 @@ Thomas asked for an art list and a free AI art tool.
 - UI: card details now list the custom counters a card's own rules use ("Your counters: Charge 4"), next to the level-up progress (CardView.counter_lines). Internal helpers (chord_*, gf_*, key_change) are hidden.
 - Tuning from the design (the JSON wins): Rosalind 3|4 (Dirge 2|5), levels at 5 Harmony, sturdier starter deck (5 of 60 at first); Hesper 3|5, levels at 8 Charge instead of a Great Release (the bot spends Charge early and never levelled), Open the Lamp draws instead of counting releases, Storm Kite 2|3, Lamp Warden 4|5 (1 of 60 at first).
 - Bot sims, The Ashen Road, level 10, 60 runs each: Rosalind 26, Hesper 19 (roster median about 17).
+- Art: 24 pictures (cards medium, relics and star powers low); spend logged in /mnt/project-files/art/spend_log.csv.
 
