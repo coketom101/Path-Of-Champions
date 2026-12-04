@@ -689,3 +689,8 @@ Thomas asked for every 6-star power to feel game-changing and build-defining. Al
 - src/ui/backdrop.gd sits over the starfield: covers the window, darkens per mood (menu 0.32 ... battle 0.66), slight desaturation, navy tint and vignette, 0.6 s cross-fade (none with effects off). main.update_backdrop()/backdrop_context() run at the end of the frame like music. ArtFolder kind "backgrounds". Settings > Art > Painted backgrounds turns it off; Credits lists every background.
 - New adventures or packs: add an entry to backgrounds.json (or drop art/backgrounds/<adventure id with -- for :>.jpg), shrink new pictures with tools/art/shrink_backgrounds.py.
 - Verified: tests/suites/backgrounds.gd (4 tests); screenshots of menu, map and battle checked by eye.
+
+
+## Full board replace, release build tools (2026-12-04, polish thread)
+- Full board: a unit or landmark can be played onto a full board by naming one of your own units or landmarks to obliterate first (`"replace": uid` on the play action; Combat.replace_options/needs_replace; can_play/why_not_playable take an optional replace). The battle screen asks for the replacement after you pick the card. The AI does not use it yet. Tests: tests/suites/full_board.gd.
+- Windows zip: build_windows.sh now copies every art/<kind> folder (keyword icons were missing). Android without the SDK: tools/android/make_mini_sdk.sh (see ANDROID.md).

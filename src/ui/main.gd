@@ -62,6 +62,7 @@ var encounter_id = ""
 var seed_used = 0
 var selected_hand = -1
 var picked_targets = []   # targets already chosen for selected_hand when it picks more than one
+var replace_for = {}   # full board: {"hand": i, "uid": chosen ally or -1 while picking}
 var selected_unit = -1
 var mulligan_pick = []
 var attack_group = {}   # attacker uid -> challenged uid or -1
@@ -2547,7 +2548,7 @@ func _fill_hand(box):
 				info["status"] = ["SWAP"]
 		elif selected_hand == i:
 			mark = "selected"
-		elif game.can_play(ME, i):
+		elif game.can_play(ME, i) or game.needs_replace(ME, i):
 			mark = "playable"
 		var w = _card_widget(holder, info, mark, card_size, false, _on_hand.bind(i), CardView.details(game, ME, id))
 		var offset = i - mid
@@ -2567,6 +2568,10 @@ func _unit_name(uid):
 
 func _is_target(uid):
 	if selected_hand == -1:
+		return false
+	if _replacing() and replace_for["uid"] == -1:
+		return game.replace_options(ME).has(uid)
+	if _replacing() and uid == replace_for["uid"]:
 		return false
 	var data = game.card(game.players[ME]["hand"][selected_hand])
 	return game.target_options(ME, data, picked_targets.size()).has(uid) and not picked_targets.has(uid)
@@ -2595,7 +2600,7 @@ func _unit_markers(u):
 		if key == uid:
 			out.append("blocked by " + _unit_name(blocks[key]))
 	if _is_target(uid):
-		out.append("(valid target)")
+		out.append("(replace this)" if _replacing() and replace_for["uid"] == -1 else "(valid target)")
 	if picked_targets.has(uid):
 		out.append("TARGET %d" % (picked_targets.find(uid) + 1))
 	for other in game.players[1 - u["owner"]]["board"]:
@@ -2763,6 +2768,7 @@ func _on_hand(i):
 		selected_hand = -1
 		picked_targets = []
 	elif game.can_play(ME, i):
+		replace_for = {}
 		if game.needs_target(game.card(game.players[ME]["hand"][i])):
 			selected_hand = i
 			selected_unit = -1
@@ -2770,6 +2776,12 @@ func _on_hand(i):
 		else:
 			_do({"type": "play", "player": ME, "index": i})
 			return
+	elif game.needs_replace(ME, i):
+		# A full board: pick one of your own units or landmarks to obliterate for the new card.
+		selected_hand = i
+		selected_unit = -1
+		replace_for = {"hand": i, "uid": -1}
+		message = "Your board is full: choose an ally or landmark to replace."
 	else:
 		selected_hand = -1
 		message = game.why_not_playable(ME, i)
@@ -2794,16 +2806,34 @@ func _on_landmark(uid):
 	message = ""
 	_pick_target(uid)
 
+func _replacing():
+	return selected_hand != -1 and replace_for.get("hand", -2) == selected_hand
+
 func _pick_target(uid):
-	if _is_target(uid):
+	if _replacing() and replace_for["uid"] == -1:
+		if not game.replace_options(ME).has(uid):
+			message = "Choose one of your own units or landmarks to replace."
+		elif game.needs_target(game.card(game.players[ME]["hand"][selected_hand])):
+			replace_for["uid"] = uid
+			message = "Now choose a target."
+		else:
+			_do({"type": "play", "player": ME, "index": selected_hand, "replace": uid})
+			return
+		_refresh()
+	elif _is_target(uid):
 		var picks = game.target_specs(game.card(game.players[ME]["hand"][selected_hand])).size()
+		var act = {"type": "play", "player": ME, "index": selected_hand, "target": uid}
+		if _replacing():
+			act["replace"] = replace_for["uid"]
 		if picks <= 1:
-			_do({"type": "play", "player": ME, "index": selected_hand, "target": uid})
+			_do(act)
 			return
 		picked_targets.append(uid)
 		if picked_targets.size() >= picks:
 			var all = picked_targets.duplicate()
-			_do({"type": "play", "player": ME, "index": selected_hand, "target": all[0], "targets": all})
+			act["target"] = all[0]
+			act["targets"] = all
+			_do(act)
 		else:
 			_refresh()
 	else:

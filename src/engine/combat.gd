@@ -443,7 +443,8 @@ func _options_for(p, spec):
 	return []
 
 # Empty string means the card can be played now; otherwise a reason for the player.
-func why_not_playable(p, hand_index):
+# replace: with a full board, the uid of your own unit or landmark to obliterate to make room (as in "play" actions).
+func why_not_playable(p, hand_index, replace = -1):
 	if phase == "over":
 		return "The game is over."
 	if not choices.is_empty():
@@ -463,8 +464,8 @@ func why_not_playable(p, hand_index):
 		return "Only spells can be played during combat or while a spell is waiting."
 	if c["type"] == "spell" and c["speed"] in ["slow", "focus"] and not quiet:
 		return "Slow and Focus spells can't be played now."
-	if c["type"] in ["unit", "landmark"] and not has_room(p):
-		return "Your board is full."
+	if c["type"] in ["unit", "landmark"] and not has_room(p) and not replace_options(p).has(replace):
+		return "Your board is full: choose an ally to replace."
 	if c["type"] == "equipment" and _hand_count(p, db.strip_mods(id)) <= players[p]["equip_locked"].get(db.strip_mods(id), 0):
 		return "That equipment was already played this round."
 	if needs_target(c) and (target_options(p, c).is_empty() or not _targets_fillable(p, c)):
@@ -486,8 +487,21 @@ func _target_combos(p, c):
 func _hand_count(p, clean_id):
 	return players[p]["hand"].filter(func(x): return db.strip_mods(x) == clean_id).size()
 
-func can_play(p, hand_index):
-	return why_not_playable(p, hand_index) == ""
+func can_play(p, hand_index, replace = -1):
+	return why_not_playable(p, hand_index, replace) == ""
+
+# A full board: what you can obliterate to make room for a new unit or landmark (your units, then landmarks).
+func replace_options(p):
+	if has_room(p):
+		return []
+	return board_ids(p) + players[p]["landmarks"].map(func(l): return l["uid"])
+
+# True when the card at hand_index could be played only by replacing something on a full board.
+func needs_replace(p, hand_index):
+	if has_room(p) or hand_index < 0 or hand_index >= players[p]["hand"].size():
+		return false
+	var opts = replace_options(p)
+	return not can_play(p, hand_index) and not opts.is_empty() and can_play(p, hand_index, opts[0])
 
 func can_attack(p):
 	if not choices.is_empty() or phase != "main" or p != priority or not stack.is_empty() or not players[p]["attack_token"]:
@@ -559,7 +573,7 @@ func apply(action):
 		"mulligan":
 			ok = _mulligan(p, action.get("indices", []))
 		"play":
-			ok = _play(p, action.get("index", -1), action.get("target", -1), action.get("targets", []))
+			ok = _play(p, action.get("index", -1), action.get("target", -1), action.get("targets", []), action.get("replace", -1))
 		"attack":
 			ok = _attack(p, action.get("attackers", []))
 		"block":
@@ -613,8 +627,8 @@ func _pay(p, c):
 		cost -= from_bank
 	pl["mana"] -= cost
 
-func _play(p, index, target, targets = []):
-	if not can_play(p, index):
+func _play(p, index, target, targets = [], replace = -1):
+	if not can_play(p, index, replace):
 		return false
 	var id = players[p]["hand"][index]
 	var c = card(id)
@@ -628,8 +642,19 @@ func _play(p, index, target, targets = []):
 		target = targets[0]
 	else:
 		targets = []
+	if replace != -1 and (target == replace or (typeof(targets) == TYPE_ARRAY and targets.has(replace))):
+		return false
 	if needs_target(c) and not target_options(p, c).has(target):
 		return false
+	# A full board: the chosen ally or landmark is obliterated first (no Last Breath), as the rules for a full board say.
+	if c["type"] in ["unit", "landmark"] and not has_room(p):
+		var gone = find_unit(replace)
+		if gone != null:
+			obliterate(gone)
+		else:
+			var l = find_landmark(replace)
+			players[p]["landmarks"].erase(l)
+			_log("%s is obliterated" % card(l["card"])["name"])
 	_pay(p, c)
 	players[p]["hand"].remove_at(index)
 	# Hand changes end here: a unit keeps its stat changes (see summon); other cards go back to plain.

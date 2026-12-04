@@ -20,7 +20,7 @@ All balance numbers are placeholders.
 - Take a board slot; cannot attack, block or be damaged. Can be destroyed by effects.
 - Countdown drops by 1 at Round Start; at 0 the effect happens and the landmark is destroyed.
 - ASSUMED: countdowns tick after Round Start abilities; landmarks use normal mana only.
-- NOT IMPLEMENTED: replacing a landmark or unit when the board is full.
+- Full board: to play a unit or landmark, choose one of your own units or landmarks to obliterate first (no Last Breath).
 
 ## Sources for equipment and landmark rules
 - https://support.riotgames.com/en-us/legends-of-runeterra/gameplay/card-types-and-how-they-work (official: landmarks)
