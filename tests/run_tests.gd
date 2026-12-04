@@ -25,8 +25,40 @@ func _initialize():
 		call(n)
 		# A script error aborts a test before it can set this flag.
 		check(completed, "test reached its end")
-	print("%d checks, %d failures, %d tests" % [checks, failures, names.size()])
+	var ran = names.size() + _run_suites()
+	print("%d checks, %d failures, %d tests" % [checks, failures, ran])
 	quit(1 if failures > 0 else 0)
+
+# Every tests/suites/*.gd file (extends res://tests/suite.gd) is found and run in name order, so a new
+# batch of tests goes in its own file and branches never edit the same lines. Returns how many ran.
+const SUITES_DIR = "res://tests/suites"
+
+func _run_suites() -> int:
+	var files = []
+	for f in DirAccess.get_files_at(SUITES_DIR):
+		if f.ends_with(".gd"):
+			files.append(f)
+	files.sort()
+	var filter = OS.get_environment("TEST_FILTER")
+	var ran = 0
+	for f in files:
+		var script = load(SUITES_DIR + "/" + f)
+		if script == null:
+			current = f
+			check(false, "suite loads (parse error?)")
+			continue
+		for m in script.get_script_method_list():
+			var n = m["name"]
+			if not n.begins_with("test_") or (filter != "" and not n.contains(filter) and not f.contains(filter)):
+				continue
+			var suite = script.new()
+			suite.runner = self
+			suite.db = db
+			current = f.get_basename() + "." + n
+			suite.call(n)
+			check(suite.completed, "test reached its end")
+			ran += 1
+	return ran
 
 func check(ok, label):
 	checks += 1

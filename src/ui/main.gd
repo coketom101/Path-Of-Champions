@@ -15,6 +15,7 @@ const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const CardText = preload("res://src/ui/card_text.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const StudioScreen = preload("res://src/ui/studio_screen.gd")
 const SandboxScreen = preload("res://src/ui/sandbox_screen.gd")
@@ -167,6 +168,7 @@ func reload_content() -> Variant:
 	content_problems = packs.load_into(fresh)
 	db = fresh
 	base_db = base
+	CardWidget.keyword_names = _all_keyword_names()
 	music_lib = MusicLibrary.new(db)
 	if music != null:
 		music.library = music_lib
@@ -179,6 +181,12 @@ func reload_content() -> Variant:
 	if studio != null:
 		studio.model.db = base_db
 	return content_problems
+
+func _all_keyword_names():
+	var out = []
+	for id in db.keywords:
+		out.append(str(db.keywords[id].get("name", "")))
+	return out
 
 func show_studio():
 	if studio == null:
@@ -1624,6 +1632,12 @@ func _show_inspect(text, w, info = {}):
 		if db.keywords.has(kw):
 			col.add_child(_keyword_box(db.keywords[kw]))
 			shown.append(CardView.keyword_line(db, kw))
+	# Keywords and rules words named in the card's text get a short explanation too (at most three).
+	var extra = 0
+	for e in CardText.glossary(str(info.get("text", "")), db.keywords):
+		if extra < 3 and not info.get("keyword_ids", []).has(e.get("keyword_id", "")):
+			col.add_child(_keyword_box(e))
+			extra += 1
 	# The keyword boxes already explain these, so the details leave them out.
 	var parts = []
 	for para in text.split("\n\n"):

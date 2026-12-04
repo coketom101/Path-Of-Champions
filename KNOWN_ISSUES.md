@@ -83,3 +83,6 @@
 - The AI picks a path by the form's stats and ability count (Hard: one look-ahead); it does not plan which path to steer towards before a level-up.
 - The flip shows the old form's Power from before the move; buffs gained in the same move appear with the new face.
 - Only Kael, Corvin and Rhoswen branch so far; other champions keep a single level-up.
+## Full-art frames (2026-12-04)
+- The frames were checked in screenshots at 1280x800 only (hand, board, library, shop, hover preview), not on a real phone screen. Very long names on small board cards drop to about 7 px; the hover/long-press preview shows them full size.
+- Rules words are highlighted by matching capitalised words, so a card name that contains one (for example a unit called "... Countdown") is highlighted too.

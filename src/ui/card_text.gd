@@ -96,8 +96,11 @@ static func rich(text: String, keyword_names = [], palette = "standard") -> Stri
 		# Leave colour codes and tags alone.
 		if start > 0 and t[start - 1] in ["=", "#", "/"]:
 			continue
-		out += t.substr(last, start - last)
 		var word = m.get_string(1)
+		# A rules word used as a trigger label ("Round Start:") is set in bold below instead.
+		if not kw_set.has(word) and t.substr(m.get_end(), 1) == ":":
+			continue
+		out += t.substr(last, start - last)
 		var col = pal["keyword"] if kw_set.has(word) else pal["term"]
 		out += "[color=%s]%s[/color]" % [col, m.get_string()]
 		last = m.get_end()

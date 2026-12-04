@@ -21,6 +21,27 @@ const BAD = Color(1.0, 0.45, 0.45)
 const FONT_PATH = "res://assets/fonts/Cinzel.ttf"
 
 static var _fonts = {}
+# Accessibility (settings, applied by main.apply_settings):
+static var text_scale = 1.0      # card and panel text size: 1.0, 1.15 or 1.3
+static var colour_safe = false   # blue/orange instead of green/red for gains, losses and playable glows
+static var reduced_motion = false  # no hover tweens, screen fades or shakes
+
+const GOOD_SAFE = Color("#6cc4ff")
+const BAD_SAFE = Color("#ffb347")
+const MARKS = {"playable": Color(0.40, 0.95, 0.55), "selected": Color("#e2b85a"), "target": Color(0.40, 0.82, 1.0),
+	"committed": Color(1.0, 0.55, 0.18)}
+# Colour-safe marks keep playable, target and committed apart by brightness and hue, without red/green.
+const MARKS_SAFE = {"playable": Color("#4fb0ff"), "selected": Color("#ffe08a"), "target": Color("#f0f0ff"),
+	"committed": Color("#ff9a2e")}
+
+static func good() -> Color:
+	return GOOD_SAFE if colour_safe else Color(0.55, 1.0, 0.62)
+
+static func bad() -> Color:
+	return BAD_SAFE if colour_safe else Color(1.0, 0.42, 0.42)
+
+static func mark_color(name) -> Color:
+	return (MARKS_SAFE if colour_safe else MARKS).get(name, Color.WHITE)
 static var touch = false   # set by main on touch screens (TouchInput.is_touch()): taller chips, tabs and Back
                            # buttons; TouchInput.adapt gives every other button at least TouchInput.MIN_BUTTON_H
 
