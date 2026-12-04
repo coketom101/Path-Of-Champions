@@ -1,6 +1,8 @@
 # Content schema (version 1)
 Machine-readable: content/schemas/cards.schema.json. IDs are `pack:name` and must stay stable. 0.2 only adds fields and values; 0.1 content stays valid.
 
+Files: each kind loads from `<kind>.json` and then from every `<kind>/*.json` fragment in the same pack folder, in name order (same format, ids unique across all files). New batches should use their own fragment file so parallel branches do not edit the same file.
+
 ## cards.json
 All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowercase words such as "soldier", shown on the card and checked by the event_card_subtype condition), art (0.12; {motif, hue}: one of crown, flame, eye, skull, gear, wave, snowflake, horns, blade, spiral, sun, helix, maw, banner, anvil, moon, mirror, lantern, claw (0.16), and a hue 0-359 for the painted scene).
 | type | required | optional |
