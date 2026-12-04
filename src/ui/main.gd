@@ -1591,7 +1591,7 @@ func _enemy_hand(box):
 		w.size = w.custom_minimum_size
 		w.setup({"back": true})
 		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		w.position = Vector2(left + step * i, -46)
+		w.position = Vector2(left + step * i, -36)   # a little over half of each card shows below the top bar
 		w.rotation_degrees = (i - (n - 1) / 2.0) * -2.0
 		strip.add_child(w)
 

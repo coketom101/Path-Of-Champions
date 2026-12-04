@@ -913,15 +913,25 @@ static func _dedupe(poly: PackedVector2Array) -> PackedVector2Array:
 		out.remove_at(out.size() - 1)
 	return out
 
+# The card back: deep blue with a gold frame, a fine lattice and a star sigil, with ornaments at the top and
+# bottom edges too, so a card that only peeks into view (the enemy's hand at the top of the table) still reads
+# as a designed back. Drawn to scale from the 44 px deck pile to big previews.
 func _draw_back(rect):
+	var s = max(rect.size.x / 112.0, 0.4)
+	var gold = UITheme.GOLD
 	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, 10), Rect2(3, 5, size.x, size.y))
-	draw_style_box(_rounded(Color("#13236a"), Color("#c9a24a"), 2, 10), rect)
-	var inner = rect.grow(-6)
+	draw_style_box(_rounded(Color("#0d1850"), Color("#c9a24a"), max(1, int(round(2 * s))), int(round(10 * s)) + 2), rect)
+	var inner = rect.grow(-max(3.0, 6.0 * s))
+	# Body: darker at the edges, a soft blue glow in the middle.
 	for i in range(10):
 		var t = float(i) / 10.0
+		var mid = 1.0 - abs(t - 0.5) * 2.0
 		draw_rect(Rect2(inner.position.x, inner.position.y + inner.size.y * t, inner.size.x, inner.size.y / 10.0 + 1),
-			Color("#1a2f86").lerp(Color("#0a1440"), t))
-	var step = 14.0
+			Color("#0a1238").lerp(Color("#1c2f88"), mid * 0.8))
+	var c = inner.get_center()
+	draw_circle(c, min(inner.size.x, inner.size.y) * 0.42, Color(0.35, 0.45, 1.0, 0.10))
+	# Lattice of fine diagonal lines.
+	var step = max(6.0, 12.0 * s)
 	var off = -inner.size.y
 	while off < inner.size.x:
 		var a = inner.position + Vector2(off, 0)
@@ -932,17 +942,41 @@ func _draw_back(rect):
 			var p0 = _clip_point(seg[0], seg[1], inner)
 			var p1 = _clip_point(seg[1], seg[0], inner)
 			if p0 != null and p1 != null:
-				draw_line(p0, p1, Color(0.55, 0.65, 1.0, 0.06), 1.0)
+				draw_line(p0, p1, Color(0.80, 0.70, 0.40, 0.07), 1.0)
 		off += step
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(UITheme.GOLD, 0.35), 1, 6), inner)
-	var c = rect.get_center()
-	var r = min(rect.size.x, rect.size.y) * 0.18
-	draw_circle(c, r * 1.8, Color(0.4, 0.5, 1.0, 0.08))
-	draw_arc(c, r, 0, TAU, 40, UITheme.GOLD, 2.0, true)
-	draw_arc(c, r * 0.6, 0, TAU, 40, Color(UITheme.GOLD, 0.6), 1.2, true)
-	for k in range(4):
-		var ang = TAU * k / 4.0 + PI / 4
-		draw_line(c + Vector2(cos(ang), sin(ang)) * r * 1.15, c + Vector2(cos(ang), sin(ang)) * r * 1.55, Color(UITheme.GOLD, 0.7), 1.2, true)
+	var lw = max(1.0, 1.4 * s)
+	# Inner frame line and corner brackets.
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(gold, 0.45), 1, int(round(6 * s))), inner)
+	var k = 10.0 * s
+	for corner in [inner.position, Vector2(inner.end.x, inner.position.y), Vector2(inner.position.x, inner.end.y), inner.end]:
+		var dx = 1.0 if corner.x < c.x else -1.0
+		var dy = 1.0 if corner.y < c.y else -1.0
+		var p = corner + Vector2(dx, dy) * 3.0 * s
+		draw_polyline(PackedVector2Array([p + Vector2(0, dy * k), p, p + Vector2(dx * k, 0)]), gold, lw, true)
+		draw_circle(p + Vector2(dx, dy) * 4.0 * s, 1.2 * s + 0.4, Color(gold, 0.8))
+	# Top and bottom ornaments: a rule with a diamond in the middle.
+	for edge in [inner.position.y + 13.0 * s, inner.end.y - 13.0 * s]:
+		var half = inner.size.x * 0.30
+		draw_line(Vector2(c.x - half, edge), Vector2(c.x - 6.0 * s, edge), Color(gold, 0.6), lw, true)
+		draw_line(Vector2(c.x + 6.0 * s, edge), Vector2(c.x + half, edge), Color(gold, 0.6), lw, true)
+		var d = 4.5 * s + 1.0
+		var diamond = PackedVector2Array([Vector2(c.x, edge - d), Vector2(c.x + d, edge), Vector2(c.x, edge + d), Vector2(c.x - d, edge)])
+		draw_colored_polygon(diamond, gold)
+	# The sigil: two rings and an eight-pointed star.
+	var r = min(inner.size.x, inner.size.y) * 0.24
+	draw_circle(c, r * 1.05, Color("#0a1238"))
+	draw_arc(c, r * 1.05, 0, TAU, 48, gold, max(1.0, 2.0 * s), true)
+	draw_arc(c, r * 0.82, 0, TAU, 48, Color(gold, 0.55), lw * 0.8, true)
+	var star = PackedVector2Array()
+	for i in range(16):
+		var ang = -PI / 2 + TAU * i / 16.0
+		var rr = r * (0.72 if i % 4 == 0 else (0.46 if i % 2 == 0 else 0.22))
+		star.append(c + Vector2(cos(ang), sin(ang)) * rr)
+	draw_colored_polygon(star, Color(gold, 0.9))
+	draw_circle(c, r * 0.12, Color("#fff3c4"))
+	for i in range(8):
+		var ang = TAU * i / 8.0 + PI / 8
+		draw_line(c + Vector2(cos(ang), sin(ang)) * r * 1.12, c + Vector2(cos(ang), sin(ang)) * r * 1.38, Color(gold, 0.7), lw * 0.8, true)
 
 # Moves `p` along the segment towards `q` until it is inside `r` (null if the segment misses `r`).
 func _clip_point(p, q, r) -> Variant:

@@ -268,6 +268,8 @@ func _preview_panel(cols):
 		champ.preview(v)
 		return
 	var e = model.get_entry(kind, selected)
+	if e == null:
+		return   # gone since it was picked (deleted, or a pack entry no longer loaded after a reload)
 	if kind == "cards" or kind in ["powers", "relics", "items"]:
 		var holder = CenterContainer.new()
 		v.add_child(holder)
@@ -412,6 +414,7 @@ func on_save():
 	var errors = model.validate_all()
 	model.save_pack()
 	var problems = ui.reload_content()
+	_resync()
 	note = "Saved. " + ("All content loaded." if problems.is_empty() and errors.is_empty() else
 		"%d problem(s): entries with problems are left out of the game until fixed." % max(errors.size(), problems.size()))
 	show()
