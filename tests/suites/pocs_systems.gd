@@ -410,11 +410,11 @@ func test_studio_reward_form_edits_the_new_blocks():
 	ui.free()
 	completed = true
 
-func _label_with(ui, text):
-	for l in ui.find_children("*", "Label", true, false):
+func _label_with(root, text):
+	for l in root.find_children("*", "Label", true, false):
 		if l.text.contains(text):
 			return true
 	return false
 
-func _find(ui, node_name) -> Variant:
-	return ui.find_child(node_name, true, false)
+func _find(root, node_name) -> Variant:
+	return root.find_child(node_name, true, false)
