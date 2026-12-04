@@ -59,6 +59,7 @@ var screen = "menu"
 var encounter_id = ""
 var seed_used = 0
 var selected_hand = -1
+var picked_targets = []   # targets already chosen for selected_hand when it picks more than one
 var selected_unit = -1
 var mulligan_pick = []
 var attack_group = {}   # attacker uid -> challenged uid or -1
@@ -655,6 +656,7 @@ func state_text():
 
 func _reset_selection():
 	selected_hand = -1
+	picked_targets = []
 	selected_unit = -1
 	mulligan_pick = []
 	attack_group = {}
@@ -1058,6 +1060,7 @@ func _do(action):
 	else:
 		message = "That action is not legal right now."
 		selected_hand = -1
+		picked_targets = []
 	_advance()
 
 # A sound effect from a screen (adventure stops, rewards, the shop).
@@ -2173,7 +2176,11 @@ func _prompt():
 	if game.priority != ME:
 		return "Waiting for the enemy."
 	if selected_hand != -1:
-		return "Choose a target (blue border) for %s." % game.card(game.players[ME]["hand"][selected_hand])["name"]
+		var chosen = game.card(game.players[ME]["hand"][selected_hand])
+		var picks = game.target_specs(chosen).size()
+		if picks > 1:
+			return "Choose target %d of %d (blue border) for %s." % [picked_targets.size() + 1, picks, chosen["name"]]
+		return "Choose a target (blue border) for %s." % chosen["name"]
 	if _defending():
 		return "Enemy attack! Click your unit, then the attacker it should block."
 	if not game.stack.is_empty():
@@ -2494,7 +2501,7 @@ func _is_target(uid):
 	if selected_hand == -1:
 		return false
 	var data = game.card(game.players[ME]["hand"][selected_hand])
-	return game.target_options(ME, data).has(uid)
+	return game.target_options(ME, data, picked_targets.size()).has(uid) and not picked_targets.has(uid)
 
 func _in_combat(uid):
 	for a in game.attacks:
@@ -2521,6 +2528,8 @@ func _unit_markers(u):
 			out.append("blocked by " + _unit_name(blocks[key]))
 	if _is_target(uid):
 		out.append("(valid target)")
+	if picked_targets.has(uid):
+		out.append("TARGET %d" % (picked_targets.find(uid) + 1))
 	for other in game.players[1 - u["owner"]]["board"]:
 		if game.rival_of(other) == u:
 			out.append("RIVAL of " + _unit_name(other["uid"]))
@@ -2529,6 +2538,8 @@ func _unit_markers(u):
 func _unit_mark(u, side):
 	var uid = u["uid"]
 	if selected_hand != -1:
+		if picked_targets.has(uid):
+			return "selected"
 		return "target" if _is_target(uid) else "none"
 	if selected_unit == uid:
 		return "selected"
@@ -2587,7 +2598,13 @@ func _on_hand_input(event, i, w):
 		elif aim.dragging:
 			w.accept_event()   # a drop is not also a click
 			var act = aim.release(event.global_position)
-			if not act.is_empty():
+			if not act.is_empty() and act.has("target") and game.target_specs(game.card(game.players[ME]["hand"][i])).size() > 1:
+				# a card with more picks: the drop makes the first one, the rest are clicked
+				selected_hand = i
+				selected_unit = -1
+				picked_targets = []
+				_pick_target(act["target"])
+			elif not act.is_empty():
 				_do(act)
 		else:
 			aim.pressing = false
@@ -2621,14 +2638,24 @@ var _play_preview_game = null
 func play_preview(index, target = -1):
 	if game == null or watching or index < 0:
 		return {}
-	var key = "%d:%d:%d" % [game.history.size(), index, target]
+	var key = "%d:%d:%d:%s" % [game.history.size(), index, target, str(picked_targets)]
 	if key != _play_preview_key or not is_same(_play_preview_game, game):
 		_play_preview_key = key
 		_play_preview_game = game
 		var act = {"type": "play", "player": ME, "index": index}
 		if target != -1:
 			act["target"] = target
-		_play_preview = CombatPreview.predict_play(game, ME, act)
+		_play_preview = {}
+		var picks = game.target_specs(game.card(game.players[ME]["hand"][index])).size() if index < game.players[ME]["hand"].size() else 0
+		if picks > 1:
+			# a multi-target card shows its outcome once the last pick is aimed at
+			var all = (picked_targets if index == selected_hand else []) + [target]
+			if target != -1 and all.size() == picks:
+				act["target"] = all[0]
+				act["targets"] = all
+				_play_preview = CombatPreview.predict_play(game, ME, act)
+		else:
+			_play_preview = CombatPreview.predict_play(game, ME, act)
 	return _play_preview
 
 # Where the targeting arrow starts and which targets it snaps to: {} for no arrow.
@@ -2666,10 +2693,12 @@ func _on_hand(i):
 			mulligan_pick.append(i)
 	elif selected_hand == i:
 		selected_hand = -1
+		picked_targets = []
 	elif game.can_play(ME, i):
 		if game.needs_target(game.card(game.players[ME]["hand"][i])):
 			selected_hand = i
 			selected_unit = -1
+			picked_targets = []
 		else:
 			_do({"type": "play", "player": ME, "index": i})
 			return
@@ -2699,7 +2728,16 @@ func _on_landmark(uid):
 
 func _pick_target(uid):
 	if _is_target(uid):
-		_do({"type": "play", "player": ME, "index": selected_hand, "target": uid})
+		var picks = game.target_specs(game.card(game.players[ME]["hand"][selected_hand])).size()
+		if picks <= 1:
+			_do({"type": "play", "player": ME, "index": selected_hand, "target": uid})
+			return
+		picked_targets.append(uid)
+		if picked_targets.size() >= picks:
+			var all = picked_targets.duplicate()
+			_do({"type": "play", "player": ME, "index": selected_hand, "target": all[0], "targets": all})
+		else:
+			_refresh()
 	else:
 		message = "That is not a valid target."
 		_refresh()
@@ -2756,6 +2794,7 @@ func _on_select_all():
 
 func _on_clear():
 	selected_hand = -1
+	picked_targets = []
 	selected_unit = -1
 	attack_group = {}
 	blocks = {}

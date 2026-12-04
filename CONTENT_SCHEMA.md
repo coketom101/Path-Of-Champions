@@ -8,7 +8,7 @@ All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowerc
 | type | required | optional |
 |---|---|---|
 | unit | power, health (1+) | keywords, stacks {stacking keyword: count}, abilities, champion, level_up {counter, at_least, into} or level_paths [{id, name?, text?, counter, at_least, into, requires_power?, conditions?}] (branching level-ups, see EFFECT_ENGINE.md) |
-| spell | speed, effects | target |
+| spell | speed, effects | target, targets (2-3 target kinds, picked in order; effects use chosen, chosen2, chosen3, all_chosen), champion_spell_of (a champion card id) |
 | equipment | power, health (0+) | keywords, abilities |
 | landmark | - | abilities, countdown (1+) |
 

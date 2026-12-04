@@ -537,6 +537,42 @@ func _section(form, title):
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	return l
 
+# Up to three picks: the first is "target"; with a second or third the card also lists them all in "targets"
+# (effects then aim at chosen, chosen2, chosen3 or all_chosen).
+func _spell_targets(form, d):
+	var picks = d.get("targets", [])
+	if typeof(picks) != TYPE_ARRAY or picks.is_empty():
+		picks = [d.get("target", "")]
+	var labels = ["Spell target", "Second target", "Third target"]
+	for slot in range(3):
+		if slot > 0 and (picks.size() < slot or str(picks[slot - 1]) == ""):
+			break
+		var row = _row(form, labels[slot])
+		var at = slot
+		_option(row, [""] + Vocab.CARD_TARGETS, picks[slot] if slot < picks.size() else "", func(v):
+			var next = picks.slice(0, at)
+			if v != "":
+				next.append(v)
+				next.append_array(picks.slice(at + 1).filter(func(x): return x != ""))
+			_set_spell_targets(d, next)
+			commit(), "(no target)" if slot == 0 else "(none)")
+
+static func _set_spell_targets(d, picks):
+	d.erase("targets")
+	d.erase("target")
+	if picks.is_empty():
+		return
+	d["target"] = picks[0]
+	if picks.size() > 1:
+		d["targets"] = picks.slice(0, 3)
+
+func _champion_card_ids():
+	var out = []
+	for id in _card_ids(true):
+		if db().cards.get(id, model.pack["cards"].get(id, {})).get("champion", false):
+			out.append(id)
+	return out
+
 # ---------- kind forms ----------
 func _card_form(form):
 	var d = working
@@ -551,7 +587,8 @@ func _card_form(form):
 		_int(form, "Health", d, "health", 0 if d["type"] == "equipment" else 1, 99)
 	if d["type"] == "spell":
 		_enum(form, "Speed", Vocab.SPEEDS, d, "speed")
-		_enum(form, "Spell target", [""] + Vocab.CARD_TARGETS, d, "target", "(no target)")
+		_spell_targets(form, d)
+		_enum(form, "Champion spell of", [""] + _champion_card_ids(), d, "champion_spell_of", "(not a champion spell)")
 	if d["type"] == "landmark":
 		_int(form, "Countdown (0 = none)", d, "countdown", 0, 20)
 		if int(d.get("countdown", 0)) == 0:
@@ -594,7 +631,7 @@ func _fix_card_shape(d):
 			d["effects"] = [{"op": "draw", "amount": 1}]
 		d.erase("abilities")
 	else:
-		for key in ["speed", "effects", "target"]:
+		for key in ["speed", "effects", "target", "targets", "champion_spell_of"]:
 			d.erase(key)
 	if t != "landmark":
 		d.erase("countdown")

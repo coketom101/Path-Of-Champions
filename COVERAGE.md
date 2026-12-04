@@ -6,7 +6,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## Combat and rules
 - Done: turn structure (mana, spell mana, token, priority, rounds, mulligan, draw, board 6, hand 10, Nexus); attacks, blocks, Rally, Scout, free attacks; spell stack (Burst/Focus/Fast/Slow); equipment, landmarks, Countdown; level-ups (8 counters); transform, create, copy, summon, revive, recall, obliterate, kill; alternative victory, deck exhaustion, seeds and replay.
 - Done (0.15): discard from hand and Toss; Forge effect and trigger; cost changes and buffs for cards in hand; give items to cards in hand; spell copying; Foresee (look at the top cards and choose one) and Conjure (choose 1 of 3 to create), with an in-battle choice picker.
-- Missing: champion spells; Capture; cost changes for cards still in the deck; choosing several targets.
+- Done (multi-target, Capture, champion spells): spells that pick 2 or 3 different targets (card "targets", effect targets chosen2, chosen3, all_chosen; click each in turn on the board), Capture (op capture with a holder; the unit comes back when the holder leaves play), champion spells (card field champion_spell_of moves the champion to the top of the deck or shuffles one in). Cost changes for cards in the deck arrived in 0.23 for named cards.
 
 ## Keywords and archetypes
 - Done: 23 keywords (Challenger, Vulnerable, Overwhelm, Quick Attack, Double Attack, Tough, Barrier, SpellShield, Regeneration, Lifesteal, Elusive, Fearsome, Ephemeral, Last Breath, Fury, Scout, Immobile, Can't Block, Deep, Attune, Hallowed, Impact, Fated) plus Frostbite, Stun, Silence effects.

@@ -114,7 +114,7 @@ func _choose_hard(c, p) -> Variant:
 		if a["type"] != "play":
 			continue
 		var info = c.card(c.players[p]["hand"][a["index"]])
-		plays.append({"action": a, "h": _score_play(c, p, info, a.get("target", -1))})
+		plays.append({"action": a, "h": _score_play(c, p, info, a.get("target", -1), a.get("targets", []))})
 	plays.sort_custom(func(x, y): return x["h"] > y["h"])
 	for entry in plays.slice(0, LOOKAHEAD_CANDIDATES):
 		if entry["h"] < -2.0:
@@ -265,6 +265,7 @@ static func _harmful(c, kw):
 # Targets that are your own side (for effects whose target is a group rather than the chosen unit).
 const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies"]
 const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_enemy"]
+const MULTI_PICKS = {"chosen": 0, "chosen2": 1, "chosen3": 2, "all_chosen": -1}
 
 func _best_play(c, p) -> Variant:
 	var best = null
@@ -272,12 +273,12 @@ func _best_play(c, p) -> Variant:
 		if a["type"] != "play":
 			continue
 		var info = c.card(c.players[p]["hand"][a["index"]])
-		var score = _score_play(c, p, info, a.get("target", -1))
+		var score = _score_play(c, p, info, a.get("target", -1), a.get("targets", []))
 		if best == null or score > best["score"]:
 			best = {"action": a, "score": score}
 	return best
 
-func _score_play(c, p, info, target):
+func _score_play(c, p, info, target, targets = []):
 	match info["type"]:
 		"unit":
 			return 1.0 + info["cost"] + (2.0 if info.get("champion", false) else 0.0)
@@ -291,7 +292,15 @@ func _score_play(c, p, info, target):
 	# Spells are scored from their effect data, so custom spells are understood too.
 	var total = -0.5 * info["cost"]
 	for e in info["effects"]:
-		total += _score_effect(c, p, e, target)
+		if targets.size() > 1 and e.get("target", "") in MULTI_PICKS:
+			# each pick of a multi-target spell is scored as if it were the only target
+			var one = e.duplicate()
+			one["target"] = "chosen"
+			var at = MULTI_PICKS[e["target"]]
+			for t in (targets if at == -1 else ([targets[at]] if at < targets.size() else [])):
+				total += _score_effect(c, p, one, t)
+		else:
+			total += _score_effect(c, p, e, target)
 	return total
 
 func _score_equipment(c, info, u):

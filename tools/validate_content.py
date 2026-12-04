@@ -52,17 +52,25 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
                 errors.append(f"{where}: bad card reference {e['card']}")
             target = e.get("target")
             on_landmark = e["op"] in LANDMARK_OPS
-            if target == "chosen":
-                if card_target is None:
-                    errors.append(f"{where}: 'chosen' used without a card target")
-                elif on_landmark == card_target.endswith("_unit"):
-                    errors.append(f"{where}: {e['op']} cannot use a {card_target} target")
+            picks = card_target if isinstance(card_target, list) else ([] if card_target is None else [card_target])
+            pick_at = {"chosen": [0], "chosen2": [1], "chosen3": [2], "all_chosen": list(range(max(2, len(picks))))}
+            for key in ("target", "holder"):
+                spec = e.get(key)
+                if spec in pick_at and any(i >= len(picks) for i in pick_at[spec]):
+                    errors.append(f"{where}: '{spec}' used without enough card targets")
+            if target in pick_at:
+                for i in pick_at[target]:
+                    if i < len(picks) and on_landmark == picks[i].endswith("_unit"):
+                        errors.append(f"{where}: {e['op']} cannot use a {picks[i]} target")
             elif on_landmark and target in UNIT_GROUPS:
                 errors.append(f"{where}: {e['op']} cannot target {target}")
             elif not on_landmark and target in LANDMARK_GROUPS:
                 errors.append(f"{where}: {e['op']} cannot target {target}")
     for c in cards.values():
-        refs(c.get("effects", []), c["id"], c.get("target"))
+        refs(c.get("effects", []), c["id"], c.get("targets") or c.get("target"))
+        champ = c.get("champion_spell_of")
+        if champ is not None and not cards.get(champ, {}).get("champion"):
+            errors.append(f"{c['id']}: champion_spell_of must name a champion card")
         for a in c.get("abilities", []):
             refs(a["effects"], c["id"], None)
             if a["trigger"] == "on_countdown" and "countdown" not in c:

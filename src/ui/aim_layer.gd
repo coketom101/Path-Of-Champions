@@ -142,6 +142,7 @@ func _target_at(pos):
 func _draw():
 	_draw_clashes()
 	_draw_stack()
+	_draw_picks()
 	_draw_aim()
 	_draw_preview(current_preview())
 
@@ -235,21 +236,42 @@ func _draw_stack():
 	var bottom_y = host.hand_top()
 	var i = 0
 	for item in host.game.stack:
-		var tw = host.target_widgets.get(item.get("target", -1))
-		if not is_instance_valid(tw) or not is_instance_valid(top):
-			i += 1
-			continue
-		var enemy = item["player"] != 0
-		var x = top.get_global_rect().get_center().x + (i - (host.game.stack.size() - 1) / 2.0) * 60.0
-		var from = Vector2(x, top.get_global_rect().position.y - 18) if enemy else Vector2(x, bottom_y)
-		var to = tw.get_global_rect().get_center()
-		var col = COL_ENEMY_SPELL if enemy else COL_AIM
-		_arrow(from - global_position, to - global_position, col)
-		var name = host.db.cards[item["card"]]["name"] if host.db.cards.has(item["card"]) else ""
-		if name != "":
-			var mid = (from + to) / 2.0 - global_position + Vector2(18, 0)
-			_pill(mid, name, col, font)
+		# a multi-target spell points at every pick; the name rides on the first arrow
+		var aims = item.get("targets", [])
+		if aims.size() < 2:
+			aims = [item.get("target", -1)]
+		var named = false
+		for t in aims:
+			var tw = host.target_widgets.get(t)
+			if not is_instance_valid(tw) or not is_instance_valid(top):
+				continue
+			var enemy = item["player"] != 0
+			var x = top.get_global_rect().get_center().x + (i - (host.game.stack.size() - 1) / 2.0) * 60.0
+			var from = Vector2(x, top.get_global_rect().position.y - 18) if enemy else Vector2(x, bottom_y)
+			var to = tw.get_global_rect().get_center()
+			var col = COL_ENEMY_SPELL if enemy else COL_AIM
+			_arrow(from - global_position, to - global_position, col)
+			var name = host.db.cards[item["card"]]["name"] if host.db.cards.has(item["card"]) else ""
+			if name != "" and not named:
+				named = true
+				var mid = (from + to) / 2.0 - global_position + Vector2(18, 0)
+				_pill(mid, name, col, font)
 		i += 1
+
+# ---------- multi-target spells: a numbered gold badge on each target already picked ----------
+func _draw_picks():
+	if host == null or host.game == null or host.picked_targets.is_empty():
+		return
+	var font = ThemeDB.fallback_font
+	for n in range(host.picked_targets.size()):
+		var tw = host.target_widgets.get(host.picked_targets[n])
+		if not is_instance_valid(tw):
+			continue
+		var r = tw.get_global_rect()
+		var c = Vector2(r.position.x + 4, r.position.y + 4) - global_position
+		draw_circle(c, 15, Color(0.08, 0.06, 0.02, 0.95))
+		draw_arc(c, 15, 0, TAU, 32, COL_HOT, 3.0, true)
+		draw_string(font, c + Vector2(-5, 6), str(n + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, COL_HOT)
 
 # ---------- combat outcome preview (combat_preview.gd) ----------
 const COL_DIE = Color(1.0, 0.3, 0.28)
@@ -295,7 +317,7 @@ static func marks_for(o):
 	if o.get("dies", false):
 		out.append(["skull"])
 	elif o.get("gone", false):
-		out.append(["gone", "Leaves", COL_STATUS])
+		out.append(["gone", "Captured" if o.get("captured", false) else "Leaves", COL_STATUS])
 	elif o.get("dmg", 0) > 0:
 		out.append(["dmg", "-%d" % o["dmg"], COL_HURT])
 	if o.get("dies", false) or o.get("gone", false):
