@@ -815,3 +815,6 @@ Thomas, playing 0.32 on his phone: lists often would not scroll (constellations,
 - Sims (level 30, 6 stars, Normal, 20 runs, with the Nightmare enemy scaling): Nightmare Ashen Road 0/10 before, 13/20 now; Nightmare Crown 1/10 before, 4/20 now (most losses are to The Feast Lord at g1, see KNOWN_ISSUES).
 - tools/star_powers_rework.py: 2-star texts that start with "Game Start:" now read "Game Start: Gain 1 mana gem and ..." instead of repeating "Game Start:".
 - Tests: tests/suites/quenna_retune.gd.
+## Modes with painted pictures (astralab look thread, 2026-12-04)
+- Each mode row on the Modes tab is a glass panel with a painted picture reused from the screen backgrounds (menu_screens MODE_PICTURE by kind; a mode can name its own background id with "art"). No new art was generated.
+- Test: tests/suites/astral_screens.gd test_modes_show_painted_pictures.
