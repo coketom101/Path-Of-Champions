@@ -1,0 +1,57 @@
+extends "res://tests/suite.gd"
+# Screens in the astralab.win look: title bars, adventure picture tiles, the run panel's deck rows and the shop counter.
+const SaveSystem = preload("res://src/save/save_system.gd")
+
+func test_adventure_tiles():
+	var ui = runner.make_adventure_ui()
+	ui.menus.show_adventures()
+	check(ui.screen_root.find_child("TitleBar", true, false) != null, "the screen has a title bar")
+	var first = ui.screen_root.find_child("Adventure_base_adv_ashen_road", true, false)
+	check(first != null and not first.disabled and first.locked_reason == "", "the first adventure is an open tile")
+	check(first != null and first.title == "THE ASHEN ROAD" and first.stars >= 1, "it shows its name and difficulty")
+	var locked = []
+	for id in ui.db.adventures:
+		var t = ui.screen_root.find_child("Adventure_" + id.replace(":", "_"), true, false)
+		if t != null and t.locked_reason != "":
+			locked.append(t)
+	check(not locked.is_empty() and locked.all(func(t): return t.disabled), "locked adventures are dimmed tiles that cannot be pressed")
+	if first != null:
+		first.pressed.emit()
+	check(ui.screen == "adventure_champions", "pressing a tile goes on to the champions")
+	completed = true
+
+func test_run_panel_and_shop_counter():
+	SaveSystem.new("user://test_adv_profiles").delete_run("default")
+	var ui = runner.make_adventure_ui()
+	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 314)
+	ui.show_run()
+	var rows = ui.screen_root.find_child("DeckRows", true, false)
+	var lines = ui.adventure_ui.deck_rows()
+	check(rows != null and rows.get_child_count() == lines.size(), "one deck row per different card: %d" % lines.size())
+	var total = 0
+	for l in lines:
+		total += l["copies"]
+	check(total == ui.run.state["deck"].size(), "the rows count every card in the deck")
+	var sorted_ok = true
+	for i in range(1, lines.size()):
+		sorted_ok = sorted_ok and lines[i - 1]["cost"] <= lines[i]["cost"]
+	check(sorted_ok, "rows run from cheap to dear")
+	check(ui.screen_root.find_child("RunPanel", true, false) != null and ui.screen_root.find_child("TitleBar", true, false) != null, "the run panel and title bar are there")
+	# a shop: wares on the counter, each with a price chip
+	var adv = ui.db.adventures["base:adv_ashen_road"].duplicate(true)
+	var shop = adv["nodes"].filter(func(n): return n["type"] == "shop")[0].duplicate(true)
+	shop["x"] = 0
+	shop["y"] = 0
+	shop["next"] = []
+	adv["nodes"] = [shop]
+	adv["start"] = {"nodes": [shop["id"]]}
+	ui.run.state["generated"] = adv
+	ui.run.state["gold"] = 200
+	ui.show_run()
+	ui.adventure_ui._on_node(shop["id"])
+	check(ui.run.state["status"] == "shop", "the shop opens")
+	var counter = ui.screen_root.find_child("ShopCounter", true, false)
+	check(counter != null, "the wares sit on the counter")
+	var prices = counter.find_children("Price", "", true, false) if counter != null else []
+	check(prices.size() == ui.run.state["offer"]["items"].size(), "every ware has a price chip")
+	completed = true

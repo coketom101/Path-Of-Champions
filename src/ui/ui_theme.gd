@@ -195,6 +195,61 @@ static func build():
 
 # ---------- styling helpers ----------
 # Engraved serif heading.
+# The title bar across the top of a screen: a dark strip with a gold hairline along its bottom.
+static func title_bar() -> StyleBoxFlat:
+	var s = StyleBoxFlat.new()
+	s.bg_color = Color(0.02, 0.03, 0.10, 0.78)
+	s.border_color = Color(GOLD, 0.35)
+	s.border_width_bottom = 1
+	s.corner_radius_top_left = 10
+	s.corner_radius_top_right = 10
+	s.content_margin_left = 12
+	s.content_margin_right = 12
+	s.content_margin_top = 8
+	s.content_margin_bottom = 8
+	return s
+
+# A glass panel: dark, see-through, with a thin pale rim (gold and warmer when chosen).
+static func glass(chosen = false, radius = 10) -> StyleBoxFlat:
+	var s = StyleBoxFlat.new()
+	s.bg_color = Color(0.10, 0.08, 0.06, 0.82) if chosen else Color(0.03, 0.04, 0.12, 0.78)
+	s.border_color = Color(GOLD, 0.85) if chosen else Color(0.70, 0.76, 0.95, 0.22)
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(radius)
+	s.shadow_color = Color(0, 0, 0, 0.35)
+	s.shadow_size = 6
+	s.content_margin_left = 16
+	s.content_margin_right = 16
+	s.content_margin_top = 12
+	s.content_margin_bottom = 12
+	s.anti_aliasing = true
+	return s
+
+# A section title: small gold caps with an optional count, and a fine line running on to the right.
+class SectionTitle extends HBoxContainer:
+	func _init(text = "", count = ""):
+		add_theme_constant_override("separation", 10)
+		var l = Label.new()
+		l.text = str(text).to_upper()
+		l.add_theme_font_size_override("font_size", 13)
+		l.add_theme_color_override("font_color", Color("#e2b85a"))
+		var f = preload("res://src/ui/ui_theme.gd").display(700, 3)
+		if f != null:
+			l.add_theme_font_override("font", f)
+		add_child(l)
+		if str(count) != "":
+			var c = Label.new()
+			c.text = str(count)
+			c.add_theme_font_size_override("font_size", 12)
+			c.add_theme_color_override("font_color", Color("#8f97b8"))
+			add_child(c)
+		var line = ColorRect.new()
+		line.color = Color(0.89, 0.72, 0.35, 0.28)
+		line.custom_minimum_size = Vector2(0, 1)
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		add_child(line)
+
 static func heading(label, font_size = 28, color = GOLD, spacing = 3, weight = 700):
 	var f = display(weight, spacing)
 	if f != null:

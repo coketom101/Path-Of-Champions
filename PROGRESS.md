@@ -776,3 +776,11 @@ Thomas asked for an effect on every adventure battle, a fair opening, armed supp
 - Support champion offers now show one framed panel per champion: the champion card, every support card it brings (built as the armed derived card, so its items are on it), each item's icon and name, and a Choose button (adventure_screens._support_offer, last_support_panels for tests).
 - Adventure screens have their own hover overlay (InspectPanel in adventure_screens._layout), so hovering any card in the panel shows the big card preview with its item text.
 - Screenshot scenario `support_hover`; test test_support_offer_panel_shows_armed_cards_and_hover in tests/suites/adventure_flow.gd.
+## Screens in the astralab.win look (2026-12-04, branch claude/project-thread-tnu2or)
+Thomas asked for the other screens to come closer to astralab.win the way the board did. Studied there with Playwright (layout and feel only; no art, code or text taken).
+- Title bars: menu screens (menu_screens._header) and adventure screens (adventure_screens._layout) put Back, the title and (in a run) the stat chips in a dark strip with a gold hairline (UITheme.title_bar(), node "TitleBar").
+- New shared pieces in ui_theme.gd: glass() (dark see-through panel with a thin pale rim, gold when chosen) and SectionTitle (small gold caps, an optional count and a fine line running on).
+- Adventure choice: a grid of picture tiles, three across (src/ui/art_tile.gd: art cover, veil, title, two-line description, stars, region or NIGHTMARE tag, a lock and the reason when locked; gold rim on hover). Click a tile to choose a champion.
+- Run panel (right of every adventure screen): a glass panel with section titles and the deck as rows (cost gem, name, items, xN, tinted by card type; adventure_screens.deck_rows() is the data).
+- Shop: the wares sit on a glass "For sale" counter with gold price chips (coin + price); card removal has a section title.
+- Tests: tests/suites/astral_screens.gd.
