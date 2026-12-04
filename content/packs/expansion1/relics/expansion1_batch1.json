@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_lucky_knucklebone",
+      "name": "Lucky Knucklebone",
+      "rarity": "epic",
+      "text": "Wynn only. Round Start: If your Fortune is 18 or more, set it to 20.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune",
+              "amount": {
+                "sub": [
+                  20,
+                  {
+                    "counter": "fortune"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": ">=",
+              "right": 18
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "fortune"
+              },
+              "op": "<=",
+              "right": 21
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_wynn"
+    },
+    {
+      "id": "expansion1:relic_broken_circlet",
+      "name": "Broken Circlet",
+      "rarity": "epic",
+      "text": "The twins only. Game Start: Add 1 Guard and 1 Hunt.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "guard",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_twins"
+    },
+    {
+      "id": "expansion1:relic_gilded_stylus",
+      "name": "Gilded Stylus",
+      "rarity": "epic",
+      "text": "Orrin only. Game Start: Create a Wet Ink in hand. Round Start: If 7 or more marks are set, draw 1 (once).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:wet_ink"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "marks"
+              },
+              "op": ">=",
+              "right": 7
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "champion": "expansion1:champ_orrin"
+    }
+  ]
+}

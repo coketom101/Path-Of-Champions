@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_wax_sealed_contract",
+      "name": "Wax-Sealed Contract",
+      "rarity": "epic",
+      "text": "Severine only. Game Start: Take the Debt of Blood. Grant the champions in your hand +2|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "debts_taken",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "owes_blood"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "gain_power",
+              "power_id": "expansion1:debt_blood",
+              "unique": true,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "owes_blood"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "owes_blood",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "owes_blood"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "buff_hand",
+              "cards": "hand_champions",
+              "power": 2,
+              "health": 2
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_severine"
+    },
+    {
+      "id": "expansion1:relic_makers_thumbprint",
+      "name": "Maker's Thumbprint",
+      "rarity": "epic",
+      "text": "Nim only. Game Start: Nim learns a random keyword from the ten it can learn (it may know it already).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_barrier",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_barrier",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_barrier",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_elusive",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_elusive",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_elusive",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_overwhelm",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_overwhelm",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_overwhelm",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_quick_attack",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_quick_attack",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_quick_attack",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_lifesteal",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_lifesteal",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_lifesteal",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_tough",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_tough",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_tough",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_regeneration",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_regeneration",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_regeneration",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_spellshield",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_spellshield",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_spellshield",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_fearsome",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_fearsome",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_fearsome",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "lessons",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_challenger",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "learned_challenger",
+                    "amount": 1,
+                    "scope": "adventure",
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "learned_challenger",
+                          "scope": "adventure"
+                        },
+                        "op": "<=",
+                        "right": 0
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_nim"
+    },
+    {
+      "id": "expansion1:relic_waxed_grafting_twine",
+      "name": "Waxed Grafting Twine",
+      "rarity": "epic",
+      "text": "Sola only. Game Start: Count 1 Graft and create a Grafting Knife in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:grafting_knife"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_sola"
+    }
+  ]
+}

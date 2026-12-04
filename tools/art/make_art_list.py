@@ -128,6 +128,31 @@ CARD_LOOKS = {
     "base:storm_kite": "a big diamond-shaped kite of oiled canvas with a copper wire tail, flying in a thunderstorm above sea cliffs as lightning strikes it",
     "base:copper_rod": "a long copper lightning rod with a glass bulb at its tip, crackling with blue-white sparks",
     "base:lamp_warden": "full-body character illustration of a broad lighthouse guard in a storm cape holding a blazing glass lantern shield on a rain-lashed gallery",
+    "expansion1:ilka": "full-body character illustration of a lean young woman archer with long fair hair in a single braid, light leather armour and a "
+                       "recurve bow, wearing one jagged half of a silver crown, riding out of a fortress gate at dawn",
+    "expansion1:ilka_2": "full-body character illustration of a young woman archer on horseback wearing a blazing jagged half crown, arrows of silver "
+                         "light trailing behind her as she gallops from a fortress gate",
+    "expansion1:bonecaster_apprentice": "full-body character illustration of a nervous young apprentice in a coin-scarf shaking carved knucklebones in a cup",
+    "expansion1:high_roller": "full-body character illustration of a big grinning gambler in a gold-trimmed coat with a heap of coins under one arm",
+    "expansion1:twinholt_shieldmaiden": "full-body character illustration of a sturdy young shieldmaiden in blue-steel scale armour behind a tall kite shield",
+    "expansion1:hunt_sworn_ranger": "full-body character illustration of a hooded ranger slipping through tall grass with a short bow, a silver feather token",
+    "expansion1:inkblade_duelist": "full-body character illustration of a scribe-duelist in ink-stained robes holding a slender rapier dripping black ink",
+    "expansion1:ink_shade": "full-body character illustration of a small wispy shadow figure made of spilled black ink, glowing faint blue eyes",
+    "expansion1:doorframe_golem": "full-body character illustration of a towering stone golem shaped like an ancient carved doorframe, sigils glowing on it",
+    "expansion1:tithemarket_bailiff": "full-body character illustration of a stern night-market bailiff in a crimson tabard holding a ledger and an iron-tipped staff, lanterns behind",
+    "expansion1:clay_apprentice": "full-body character illustration of a small child-sized clay figure with a half-smoothed blank face, holding a tiny potter's tool",
+    "expansion1:unfired_golem": "full-body character illustration of a hulking grey clay golem with fingerprints and tool marks all over it, cracks glowing faintly",
+    "expansion1:budding_sapling": "full-body character illustration of a tiny walking sapling creature with leaf ears and bark skin, a green bud on its head",
+    "expansion1:rootstock_guard": "full-body character illustration of a stout guard whose armour is living bark, roots twisting around a round wooden shield",
+    "expansion1:orchard_hound": "full-body character illustration of a lean hound with mossy fur and apple-blossom petals caught in its coat, bounding between fruit trees",
+    "expansion1:hundred_branch_tree": "full-body character illustration of a giant walking tree with many different grafted branches, each bearing a different fruit",
+    "expansion1:horn_bearer": "full-body character illustration of a young steppe rider blowing a curved bone war horn, a tattered red pennant on his back",
+    "expansion1:steppe_outrider": "full-body character illustration of a light cavalry scout on a shaggy pony galloping across open grassland, a short spear lowered",
+    "expansion1:second_wave_lancer": "full-body character illustration of an armoured lancer on a heavy warhorse charging through dust behind a first line of riders",
+    "expansion1:tracker_hound": "full-body character illustration of a lean brindled tracking hound with its nose to the cobbles of a foggy harbour street",
+    "expansion1:bounty_collector": "full-body character illustration of a broad bounty hunter in a long salt-stained coat with manacles and a sheaf of wanted posters",
+    "expansion1:wind_up_sparrow": "full-body character illustration of a small clockwork sparrow of brass and copper with a wind-up key in its back, mid-flight",
+    "expansion1:gearwork_tinkerer": "full-body character illustration of a goggled young tinkerer with a tool belt and a satchel of spare cogs, sparks from a tiny device",
     "base:barrowback_titan": "full-body character illustration of a colossal horned beast of earth and rock with grassy burial mounds on its back, "
                              "striding across a wide steppe as the ground cracks",
 }
@@ -168,6 +193,20 @@ OBJECT_LOOKS = {
     "base:relic_cracked_abbey_bell": "a cracked bronze abbey bell lying on the sea floor, small fish swimming through the crack, green light",
     "base:relic_tuning_fork": "a silver tuning fork humming with visible rings of gold and violet light",
     "base:relic_glass_lamp_heart": "a glass heart-shaped lamp with a tiny trapped bolt of lightning flickering inside it",
+    "expansion1:relic_lucky_knucklebone": "a single carved knucklebone die with gold inlay resting on green felt, a faint lucky shimmer",
+    "expansion1:relic_broken_circlet": "two jagged halves of a silver circlet lying side by side, a thin thread of blue light between them",
+    "expansion1:relic_gilded_stylus": "a gilded writing stylus with a drop of glowing ink at its tip, resting across an open book of sigils",
+    "expansion1:power_the_table": "a round gambling table covered in carved knucklebones and coins, lit by a single lantern",
+    "expansion1:power_the_door": "a tall door outline painted in glowing ink on a stone wall, seven sigils around its frame",
+    "expansion1:relic_wax_sealed_contract": "a rolled parchment contract closed with a cracked red wax seal, a quill and a single gold coin beside it",
+    "expansion1:relic_makers_thumbprint": "a lump of soft grey clay with a single glowing golden thumbprint pressed into it, on a potter's wheel",
+    "expansion1:relic_waxed_grafting_twine": "a spool of waxed green twine wrapped around two different branches bound together, a small grafting knife beside it",
+    "expansion1:debt_blood": "a cracked wax seal of deep red, a thin trickle of red light seeping from the crack",
+    "expansion1:debt_hunger": "a cracked wax seal of amber, an empty bowl reflected in its surface",
+    "expansion1:debt_stone": "a cracked wax seal of grey stone, small pebbles crumbling from its edge",
+    "expansion1:relic_cracked_war_horn": "a curved bone war horn with a long crack mended in bronze, a faded red tassel hanging from it",
+    "expansion1:relic_brass_bounty_ledger": "a slim brass-bound ledger of names with some crossed out in red ink, a few gold coins beside it",
+    "expansion1:relic_pocket_mainspring": "a tightly coiled steel mainspring in a small open brass case, faint golden light glinting on the coils",
     "base:relic_moss_grown_bell": "an old iron bell overgrown with green moss and tiny ferns, hanging from a knotted rope",
     "base:relic_cornerstone_chisel": "a worn steel stonemason's chisel with an amber rune carved into its handle, resting on a block of granite",
     "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
@@ -288,6 +327,34 @@ CHAMPION_LOOKS = {
     "base:champ_hesper": ("a weathered middle-aged woman lighthouse keeper in a heavy oilcloth coat and thick gloves, salt-crusted grey hair tied back, "
                           "holding a long copper rod up toward a storm cloud from the gallery of a stone lighthouse while rain lashes the sea below",
                           "the great lighthouse lamp blazing with captured white-blue lightning, a single bolt arcing from the lamp over the dark sea"),
+    "expansion1:champ_wynn": ("a sharp-featured woman fortune-teller in her fifties with silver-streaked black hair in a long braid, a scarf of coins over "
+                              "a dusty travelling coat, tossing carved knucklebones onto a caravan tabletop by lantern light",
+                              "the knucklebones frozen mid-air and glowing gold, coins and gemstones spilling across the table, her grin wide"),
+    "expansion1:champ_twins": ("a broad-shouldered young man with close-cut fair hair, heavy blue-steel armour and a tall kite shield, wearing one jagged "
+                               "half of a silver crown, standing in a fortress gateway",
+                               "the half crown glowing on his brow, a wall of blue light rising from his shield across the fortress gate"),
+    "expansion1:champ_orrin": ("an elderly scribe man with a bald head, a long grey moustache and ink-stained fingers, layered dark blue robes covered in "
+                               "written symbols, painting a tall glowing door outline onto the stone wall of a candle-lit tower room",
+                               "the painted door half open and pouring white light into the room, seven great sigils glowing around its frame"),
+    "expansion1:champ_severine": ("an elegant woman broker in her forties with ink-black hair in a severe bun, a high-collared crimson coat with brass "
+                                  "buttons, a long scroll of contract unrolling from her gloved hand, standing at a candle-lit night market stall where "
+                                  "shadowy hands reach out of the dark to sign",
+                                  "every signature on the scroll burning gold, the shadowy hands bowing back into the dark, wax seals floating around her like coins"),
+    "expansion1:champ_nim": ("a small faceless figure of unfired grey clay with fingerprints all over it and tool marks on its smooth blank face, standing "
+                             "on a potter's wheel in a warm workshop full of kilns and half-made pots",
+                             "the clay now glazed and kiln-fired in patches of many colours, each patch glowing with a different symbol, a faint face beginning to form"),
+    "expansion1:champ_sola": ("a sturdy young woman orchard-knight with short chestnut hair, green-lacquered armour with bark-like plates, a pruning hook "
+                              "at her belt and twine wound around her forearm, binding two different branches together on a huge tree inside a walled orchard",
+                              "the tree behind her heavy with six different kinds of glowing fruit, roots and branches curling protectively around her armour"),
+    "expansion1:champ_dagny": ("a weathered woman cavalry captain in her forties with wind-burned cheeks and a long copper braid, lamellar armour and a fur "
+                               "mantle, raising a curved bone war horn to her lips on horseback at the head of a column of riders on an open steppe",
+                               "two waves of riders thundering behind her under a stormy sky, the horn's call shown as rings of golden light across the grass"),
+    "expansion1:champ_quenna": ("a lean woman bounty hunter in her thirties with cropped black hair, a scar across one eyebrow, a long salt-stained "
+                                "greatcoat and a crossbow on her back, reading a wanted poster under a harbour lamp on a foggy night",
+                                "a wall of wanted posters behind her, every face crossed out in red, a heavy purse of coins at her belt and the fog parting around her"),
+    "expansion1:champ_juniper": ("a small young woman tinkerer with wild sandy hair, brass goggles pushed up, screws held between her teeth and a tool "
+                                 "in each hand, building a clockwork contraption on a cluttered workbench full of springs and gears",
+                                 "a whirl of clockwork birds and gears spinning around her as she works faster than the eye can follow, sparks like stars"),
     "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
                          "hermit figures, walking slowly across a wide windswept steppe at dawn",
                          "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),

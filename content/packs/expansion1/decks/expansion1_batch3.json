@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_dagny",
+      "name": "Twice-Charging Horn (starter)",
+      "champion": "expansion1:dagny",
+      "format": "starter",
+      "cards": {
+        "expansion1:dagny": 2,
+        "expansion1:horn_bearer": 3,
+        "expansion1:steppe_outrider": 3,
+        "expansion1:second_wave_lancer": 3,
+        "expansion1:call_the_riders": 2,
+        "expansion1:sound_the_horn": 2,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:recruit": 2,
+        "base:skirmisher": 3,
+        "base:bolt": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_quenna",
+      "name": "Bounty Writ (starter)",
+      "champion": "expansion1:quenna",
+      "format": "starter",
+      "cards": {
+        "expansion1:quenna": 2,
+        "expansion1:wanted_poster": 3,
+        "expansion1:tracker_hound": 3,
+        "expansion1:snare_line": 2,
+        "expansion1:dead_or_alive": 2,
+        "expansion1:bounty_collector": 2,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:shieldbearer": 2,
+        "base:recruit": 2,
+        "base:greyhollow_sentinel": 2,
+        "base:bolt": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_juniper",
+      "name": "Springwound Tinker (starter)",
+      "champion": "expansion1:juniper",
+      "format": "starter",
+      "cards": {
+        "expansion1:juniper": 2,
+        "expansion1:spare_cog": 3,
+        "expansion1:clockspring": 2,
+        "expansion1:wind_up_sparrow": 3,
+        "expansion1:gearwork_tinkerer": 3,
+        "expansion1:overclock": 2,
+        "base:spark": 3,
+        "base:recruit": 3,
+        "base:duelist": 2,
+        "base:scribe": 2,
+        "base:troll": 2
+      }
+    }
+  ]
+}

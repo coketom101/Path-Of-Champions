@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_severine",
+      "name": "Severine Marrow",
+      "card": "expansion1:severine",
+      "region": "Hollowfen",
+      "description": "Severine brokers bargains between people and things that should not be bargained with. She always reads the small print aloud. Somehow nobody ever listens.",
+      "starter_deck": "expansion1:starter_severine",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_wax_sealed_contract",
+      "unlock": {
+        "adventures_won": 3
+      },
+      "support_cards": [
+        "expansion1:tithemarket_bailiff",
+        "expansion1:pact_of_blades"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:tithemarket_bailiff"
+            ]
+          },
+          "text": "Add a Tithemarket Bailiff to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_wax_sealed_contract"
+            ]
+          },
+          "text": "Unlock the Wax-Sealed Contract relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:severine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:pact_of_plenty",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pacts of Plenty start with Thrift Rune (cost 1)"
+        }
+      ],
+      "homeland": "Tithemarket"
+    },
+    {
+      "id": "expansion1:champ_nim",
+      "name": "Nim",
+      "card": "expansion1:nim",
+      "region": "Cinderholt",
+      "description": "Nim is a clay figure its maker never finished. It has no face of its own, so it borrows from everything it sees. Each time it comes home from a fight, it has learned something new.",
+      "starter_deck": "expansion1:starter_nim",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_makers_thumbprint",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "support_cards": [
+        "expansion1:clay_apprentice",
+        "expansion1:kiln_lesson"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:clay_apprentice"
+            ]
+          },
+          "text": "Add a Clay Apprentice to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_makers_thumbprint"
+            ]
+          },
+          "text": "Unlock the Maker's Thumbprint relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:nim",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:kiln_lesson",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Kiln Lessons start with Insight Rune (also draw 1)"
+        }
+      ],
+      "homeland": "Potter's Deep"
+    },
+    {
+      "id": "expansion1:champ_sola",
+      "name": "Sola Brindlethorn",
+      "card": "expansion1:sola",
+      "region": "Thornwild",
+      "description": "Sola is the orchard-knight of Graftholm. She grafts living things the way her grandmother grafted apple trees: cut clean, bind tight, and wait. Her proudest tree bears six kinds of fruit. Her proudest soldier used to be two.",
+      "starter_deck": "expansion1:starter_sola",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_waxed_grafting_twine",
+      "unlock": {
+        "adventures_won": 3
+      },
+      "support_cards": [
+        "expansion1:budding_sapling",
+        "expansion1:grafting_knife"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:budding_sapling"
+            ]
+          },
+          "text": "Add a Budding Sapling to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_waxed_grafting_twine"
+            ]
+          },
+          "text": "Unlock the Waxed Grafting Twine relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sola",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:grafting_knife",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Grafting Knives start with Insight Rune (also draw 1)"
+        }
+      ],
+      "homeland": "Graftholm"
+    }
+  ]
+}

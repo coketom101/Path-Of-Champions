@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:debt_blood",
+      "name": "Debt of Blood",
+      "rarity": "legendary",
+      "text": "Round Start: Pay 1 from your Nexus (never below 1). Repaid when an ally kills a unit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_blood"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "lose_power",
+              "power_id": "expansion1:debt_blood"
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths_kept",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:severine_2"
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "owes_blood",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "owes_blood"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_blood"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "token": true
+    },
+    {
+      "id": "expansion1:debt_hunger",
+      "name": "Debt of Hunger",
+      "rarity": "legendary",
+      "text": "Round Start: Discard your cheapest card. Repaid when you play your 3rd card in a round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_hunger"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "lose_power",
+              "power_id": "expansion1:debt_hunger"
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths_kept",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:severine_2"
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "owes_hunger",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "owes_hunger"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_hunger"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "token": true
+    },
+    {
+      "id": "expansion1:debt_stone",
+      "name": "Debt of Stone",
+      "rarity": "legendary",
+      "text": "Round End: Deal 1 to your weakest ally. Repaid when an ally blocks.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_ally",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_stone"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "lose_power",
+              "power_id": "expansion1:debt_stone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths_kept",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:severine_2"
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "owes_stone",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_stone"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "token": true
+    },
+    {
+      "id": "expansion1:star_severine_1",
+      "name": "Fine Print I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Pact of Blades in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:pact_of_blades"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_severine"
+    },
+    {
+      "id": "expansion1:star_severine_3",
+      "name": "Fine Print III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a random Pact in hand. Round Start: If you owe 2 or more Debts, gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:pact_of_blades"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:pact_of_plenty"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:pact_of_stone"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "add": [
+                  {
+                    "counter": "owes_blood"
+                  },
+                  {
+                    "counter": "owes_hunger"
+                  },
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_severine"
+    },
+    {
+      "id": "expansion1:star_severine_6",
+      "name": "Compound Interest",
+      "rarity": "legendary",
+      "text": "Round End: Deal 2 to the enemy Nexus for each Debt you owe.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "mul": [
+                  2,
+                  {
+                    "add": [
+                      {
+                        "counter": "owes_blood"
+                      },
+                      {
+                        "counter": "owes_hunger"
+                      },
+                      {
+                        "counter": "owes_stone"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "add": [
+                  {
+                    "counter": "owes_blood"
+                  },
+                  {
+                    "counter": "owes_hunger"
+                  },
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_severine"
+    },
+    {
+      "id": "expansion1:star_nim_1",
+      "name": "First Lesson I",
+      "rarity": "legendary",
+      "text": "Game Start: If Nim has learned nothing this adventure, it learns Tough.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lessons",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_tough",
+                    "scope": "adventure"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "learned_tough",
+              "amount": 1,
+              "scope": "adventure",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_tough",
+                    "scope": "adventure"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "add": [
+                  {
+                    "counter": "learned_barrier",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_elusive",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_overwhelm",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_quick_attack",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_lifesteal",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_tough",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_regeneration",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_spellshield",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_fearsome",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_challenger",
+                    "scope": "adventure"
+                  }
+                ]
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_nim"
+    },
+    {
+      "id": "expansion1:star_nim_3",
+      "name": "First Lesson III",
+      "rarity": "legendary",
+      "text": "Game Start: Nim learns Tough and Quick Attack (if it doesn't know them yet).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lessons",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_tough",
+                    "scope": "adventure"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "learned_tough",
+              "amount": 1,
+              "scope": "adventure",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_tough",
+                    "scope": "adventure"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "lessons",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_quick_attack",
+                    "scope": "adventure"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "learned_quick_attack",
+              "amount": 1,
+              "scope": "adventure",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_quick_attack",
+                    "scope": "adventure"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_nim"
+    },
+    {
+      "id": "expansion1:star_nim_6",
+      "name": "Graduate",
+      "rarity": "legendary",
+      "text": "Round Start: If Nim has learned 6 or more keywords this adventure, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "add": [
+                  {
+                    "counter": "learned_barrier",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_elusive",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_overwhelm",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_quick_attack",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_lifesteal",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_tough",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_regeneration",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_spellshield",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_fearsome",
+                    "scope": "adventure"
+                  },
+                  {
+                    "counter": "learned_challenger",
+                    "scope": "adventure"
+                  }
+                ]
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_nim"
+    },
+    {
+      "id": "expansion1:star_sola_1",
+      "name": "Clean Cut I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Grafting Knife in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:grafting_knife"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_sola"
+    },
+    {
+      "id": "expansion1:star_sola_3",
+      "name": "Clean Cut III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Grafting Knife in hand and summon a Budding Sapling.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:grafting_knife"
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:budding_sapling"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_sola"
+    },
+    {
+      "id": "expansion1:star_sola_6",
+      "name": "Six Fruits",
+      "rarity": "legendary",
+      "text": "Round End: Grant your strongest ally +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_sola"
+    }
+  ]
+}

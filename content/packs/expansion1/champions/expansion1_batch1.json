@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_wynn",
+      "name": "Wynn Ashgrave",
+      "card": "expansion1:wynn",
+      "region": "Crimson Reach",
+      "description": "Wynn reads the future in thrown knucklebones and has never been wrong about the odds. She has only ever been wrong about what she was willing to bet.",
+      "starter_deck": "expansion1:starter_wynn",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_lucky_knucklebone",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:bonecaster_apprentice",
+        "expansion1:loaded_bone"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:bonecaster_apprentice"
+            ]
+          },
+          "text": "Add a Bonecaster Apprentice to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_lucky_knucklebone"
+            ]
+          },
+          "text": "Unlock the Lucky Knucklebone relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wynn",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fold",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Folds start with Thrift Rune (cost 0)"
+        }
+      ],
+      "homeland": "Knucklebone Crossing"
+    },
+    {
+      "id": "expansion1:champ_twins",
+      "name": "Corwen and Ilka",
+      "card": "expansion1:corwen",
+      "region": "Iron Dominion",
+      "description": "The crown of Twinholt could only go to one of the twins, so their mother broke it in half. Corwen wears the half that guards the gate. Ilka wears the half that rides out from it. Neither has ever needed the whole thing.",
+      "starter_deck": "expansion1:starter_twins",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_broken_circlet",
+      "unlock": {
+        "adventures_won": 3
+      },
+      "support_cards": [
+        "expansion1:twinholt_shieldmaiden",
+        "expansion1:half_crown_vow"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:twinholt_shieldmaiden"
+            ]
+          },
+          "text": "Add a Twinholt Shieldmaiden to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_broken_circlet"
+            ]
+          },
+          "text": "Unlock the Broken Circlet relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:corwen",
+                "item": "base:item_champions_crest"
+              },
+              {
+                "card": "expansion1:ilka",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Corwen and Ilka start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:twin_arrows",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          },
+          "text": "Your Twin Arrows start with Spark Rune (also deal 1 to the enemy Nexus)"
+        }
+      ],
+      "homeland": "Twinholt"
+    },
+    {
+      "id": "expansion1:champ_orrin",
+      "name": "Orrin Sevenfold",
+      "card": "expansion1:orrin",
+      "region": "Starweald",
+      "description": "Orrin is copying a door into the world, one sigil at a time. Each sigil can only be set by a different kind of deed. Nobody knows what is on the other side. Orrin says that is the point of doors.",
+      "starter_deck": "expansion1:starter_orrin",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_gilded_stylus",
+      "unlock": {
+        "adventures_won": 4
+      },
+      "support_cards": [
+        "expansion1:inkblade_duelist",
+        "expansion1:wet_ink"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:salve_seal"
+            ]
+          },
+          "text": "Add a Salve Seal to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_gilded_stylus"
+            ]
+          },
+          "text": "Unlock the Gilded Stylus relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:orrin",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wet_ink",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Wet Inks start with Insight Rune (also draw 1)"
+        }
+      ],
+      "homeland": "Inkspire"
+    }
+  ]
+}

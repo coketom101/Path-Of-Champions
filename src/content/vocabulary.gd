@@ -26,12 +26,14 @@ const TRIGGERS = {
 	"you_steal": "When you steal a card or unit", "you_capture": "When one of your units captures (that unit is the holder)", "on_rival_defeated": "When my Rival dies",
 	"ally_gains_stacks": "When an ally gains stacks of a keyword",
 	"on_struck": "When a unit strikes me (that unit is the striker)",
+	"ally_grafted": "When you Graft (that unit is the receiver)",
 }
 
 const TARGETS = {
 	"chosen": "the chosen target", "chosen2": "the second chosen target", "chosen3": "the third chosen target", "all_chosen": "every chosen target", "self": "me", "event_unit": "that unit", "all_allies": "all allies", "other_allies": "other allies",
 	"all_enemies": "all enemies", "all_units": "all units", "all_equipped_allies": "equipped allies", "random_ally": "a random ally",
 	"random_enemy": "a random enemy", "ally_champions": "your champions", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
+	"strongest_other_ally": "your strongest other ally", "weakest_other_ally": "your weakest other ally",
 	"strongest_enemy": "the strongest enemy", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
 	"frostbitten_enemies": "each Frostbitten enemy", "stunned_enemies": "each Stunned enemy",
 	"attacking_allies": "your attacking allies",
@@ -44,7 +46,7 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups"]
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -93,7 +95,7 @@ const OPS = {
 	"add_counter": {"params": {"counter": "counter", "amount": "value", "scope": "scope"}, "required": ["counter", "amount"], "text": "Add {amount} to counter {counter}"},
 	"repeat": {"params": {"times": "value", "effects": "effects"}, "required": ["effects"], "text": "{times} times: {effects}"},
 	"sequence": {"params": {"effects": "effects"}, "required": ["effects"], "text": "{effects}"},
-	"choose_random": {"params": {"options": "options"}, "required": ["options"], "text": "One at random: {options}"},
+	"choose_random": {"params": {"options": "options", "only_valid": "bool"}, "required": ["options"], "text": "One at random: {options}"},
 	"win_game": {"params": {"reason": "string"}, "required": [], "text": "You win the game"},
 	"reduce_cost": {"params": {"cards": "hand", "amount": "value", "card": "card", "deck": "bool"}, "required": ["cards", "amount"], "text": "Reduce the cost of {cards} by {amount}"},
 	"gain_power": {"params": {"power_id": "power", "unique": "bool"}, "required": ["power_id"], "text": "Gain the power {power_id} for this battle"},
@@ -110,6 +112,8 @@ const OPS = {
 	"spend_stacks": {"params": {"target": "target", "keyword": "keyword", "effects": "effects", "always": "bool"}, "required": ["target", "keyword", "effects"], "text": "Spend all {keyword} on {target}, then (N = the number spent): {effects}"},
 	"cleanse": {"params": {"target": "target"}, "required": ["target"], "text": "Cleanse {target} (remove harmful keywords, Frostbite and Stun)"},
 	"summon_copy": {"params": {"ephemeral": "bool", "without": "keyword"}, "required": [], "text": "Summon a copy of that card (Ephemeral if set, without {without})"},
+	"gain_gold": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} adventure gold (paid if you win the battle)"},
+	"graft": {"params": {"target": "target", "into": "target"}, "required": ["target"], "text": "Graft {target} into {into} (it keeps their Power, Health and keywords)"},
 	"inherit": {"params": {"target": "target"}, "required": ["target"], "text": "{target} take the keywords and stacks of the unit that died"},
 	"steal_unit": {"params": {"target": "target"}, "required": ["target"], "text": "Seize {target} (take control of it)"},
 	"capture": {"params": {"target": "target", "holder": "target"}, "required": ["target"], "text": "{holder} captures {target} (it comes back when {holder} leaves play)"},

@@ -16,7 +16,7 @@ const COUNTER_TEXT = {"self_kills": "kills by this unit", "ally_kills": "kills b
 	"nexus_strikes": "strikes on the enemy Nexus", "enemies_died": "enemy deaths", "cards_played": "cards played",
 	"enemy_cards_played": "cards your opponent played", "cards_drawn": "cards drawn", "cards_discarded": "cards discarded",
 	"cards_created": "cards created", "cards_tossed": "cards tossed", "forges": "Forges", "foresees": "Foresees", "blocks": "blocks",
-	"units_captured": "units captured"}
+	"units_captured": "units captured", "grafts": "Grafts"}
 
 # Built-in counters have their own wording; custom ones ("masks_worn") read as "masks worn".
 static func counter_text(counter):

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_severine",
+      "name": "Oath-Broker (starter)",
+      "champion": "expansion1:severine",
+      "format": "starter",
+      "cards": {
+        "expansion1:severine": 2,
+        "expansion1:pact_of_blades": 3,
+        "expansion1:pact_of_plenty": 2,
+        "expansion1:pact_of_stone": 2,
+        "expansion1:tithemarket_bailiff": 3,
+        "expansion1:settle_accounts": 2,
+        "base:duelist": 3,
+        "base:ash_guard": 2,
+        "base:skirmisher": 2,
+        "base:shieldbearer": 2,
+        "base:greyhollow_sentinel": 2,
+        "base:bolt": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_nim",
+      "name": "the Unfinished (starter)",
+      "champion": "expansion1:nim",
+      "format": "starter",
+      "cards": {
+        "expansion1:nim": 2,
+        "expansion1:kiln_lesson": 3,
+        "expansion1:clay_apprentice": 3,
+        "expansion1:unfired_golem": 2,
+        "expansion1:mirror_glaze": 2,
+        "expansion1:sculptors_patience": 2,
+        "base:bolt": 2,
+        "base:duelist": 3,
+        "base:shieldbearer": 2,
+        "base:troll": 2,
+        "base:greyhollow_sentinel": 2,
+        "base:ash_guard": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_sola",
+      "name": "Graftwarden (starter)",
+      "champion": "expansion1:sola",
+      "format": "starter",
+      "cards": {
+        "expansion1:sola": 2,
+        "expansion1:grafting_knife": 3,
+        "expansion1:budding_sapling": 3,
+        "expansion1:rootstock_guard": 3,
+        "expansion1:orchard_hound": 3,
+        "expansion1:hundred_branch_tree": 2,
+        "base:recruit": 2,
+        "base:moth": 2,
+        "base:steppe_hound": 2,
+        "base:leech": 2,
+        "base:skirmisher": 3
+      }
+    }
+  ]
+}

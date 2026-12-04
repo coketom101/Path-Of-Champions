@@ -237,6 +237,10 @@ static func targets(c, spec, ctx):
 			return _extreme(c, c.board_ids(p), true)
 		"weakest_ally":
 			return _extreme(c, c.board_ids(p), false)
+		"strongest_other_ally":
+			return _extreme(c, _other_allies(c, p, ctx), true)
+		"weakest_other_ally":
+			return _extreme(c, _other_allies(c, p, ctx), false)
 		"strongest_enemy":
 			return _extreme(c, c.board_ids(1 - p), true)
 		"weakest_enemy":
@@ -247,6 +251,11 @@ static func targets(c, spec, ctx):
 			return ["nexus%d" % (1 - p)]
 	c.fail("Unknown target: " + str(spec))
 	return []
+
+# Your units other than the source, the chosen target and (inside a graft) the donor.
+static func _other_allies(c, p, ctx):
+	var skip = [ctx.get("source", -1), ctx.get("target", -1), ctx.get("exclude", -1)]
+	return c.board_ids(p).filter(func(uid): return not skip.has(uid))
 
 static func _random_one(c, ids):
 	return [] if ids.is_empty() else [ids[c.rng.next_int(ids.size())]]
@@ -352,6 +361,11 @@ static func run(c, effect, ctx, depth = 0):
 				if c.players[side]["deck"].is_empty():
 					break
 				c.players[side]["deck"].pop_front()
+		"gain_gold":
+			# Adventure gold, paid after the battle if you win it (AdventureRun.finish_combat); counts gold_gained.
+			var store = c.players[p]["persist"]["counters"]
+			store["gold_won"] = int(store.get("gold_won", 0)) + max(0, amount)
+			c._count(p, "gold_gained", max(0, amount))
 		"win_game":
 			c.declare_winner(p, effect.get("reason", "special victory"))
 		"refill_mana":
@@ -387,6 +401,9 @@ static func run(c, effect, ctx, depth = 0):
 			run_list(c, effect["effects"], ctx, depth + 1)
 		"choose_random":
 			var options = effect["options"]
+			# only_valid: skip options whose first effect's conditions fail (a keyword not learned yet...).
+			if effect.get("only_valid", false):
+				options = options.filter(func(o): return not o.is_empty() and conditions_met(c, o[0].get("conditions", []), ctx))
 			if not options.is_empty():
 				run_list(c, options[c.rng.next_int(options.size())], ctx, depth + 1)
 		"reduce_cost":
@@ -459,6 +476,18 @@ static func run(c, effect, ctx, depth = 0):
 				c.recruit(p, max_cost, effect.get("subtype", ""))
 		"volley":
 			c.volley(p, effect.get("card", ""), max(1, value(c, effect.get("count", 1), ctx)), c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx))
+		"graft":
+			# Fuses each donor (target) into a receiver (into, default your strongest other ally): the donor is
+			# obliterated and the receiver keeps its Power, Health and keywords for good. Nothing happens without a receiver.
+			for d in targets(c, effect.get("target", "chosen"), ctx):
+				var donor = c.find_unit(d)
+				if donor == null or donor["owner"] != p:
+					continue
+				var sub = ctx.duplicate()
+				sub["exclude"] = d
+				var into = targets(c, effect.get("into", "strongest_other_ally"), sub)
+				if not into.is_empty() and into[0] != d:
+					c.graft(donor, c.find_unit(into[0]))
 		"conjure":
 			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1)
 		_:
