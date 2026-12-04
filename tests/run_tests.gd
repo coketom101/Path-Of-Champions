@@ -6235,3 +6235,34 @@ func test_combat_outcome_preview():
 	check(pv.get("mode") == "stack" and pv["units"].get(target["uid"], {}).get("dmg", 0) == 3, "the preview shows the 3 damage coming")
 	check(gm.stack.size() == 1 and gm.health_of(target) == 5, "and changes nothing")
 	completed = true
+
+# ---------- draw and mana animations ----------
+func test_draw_and_mana_animation_plans():
+	check(BattleFx.new_hand_cards(["a", "b", "a"], ["a", "a", "b", "c", "a"]) == [3, 4], "new cards are the ones left over")
+	check(BattleFx.new_hand_cards(["a", "b"], ["b"]).is_empty(), "a played card is not new")
+	var gm = make_game()
+	var before = BattleFx.snapshot(gm)
+	gm.draw_card(0)
+	var steps = BattleFx.plan(before, BattleFx.snapshot(gm), [], "full")
+	var d = _fx_find(steps, "draw")
+	check(d != null and d["index"] == gm.players[0]["hand"].size() - 1 and d["fly"], "a drawn card flies in")
+	check(not _fx_find(BattleFx.plan(before, BattleFx.snapshot(gm), [], "reduced"), "draw")["fly"], "reduced: it fades in")
+	# spending mana
+	gm.players[0]["mana"] = 5
+	gm.players[0]["gems"] = 5
+	before = BattleFx.snapshot(gm)
+	give(gm, "base:recruit", 5)
+	gm.priority = 0
+	play_on(gm)
+	var m = _fx_find(BattleFx.plan(before, BattleFx.snapshot(gm), gm.fx, "full"), "mana", "side", 0)
+	check(m != null and m["from"][0] == 5 and m["to"][0] == 5 - gm.card("base:recruit")["cost"], "spent mana is animated")
+	# hold: the new hand card is hidden and the mana row shows the old values
+	var card_w = CardWidgetT.new()
+	card_w.setup({"name": "X", "cost": 1}, "none", false)
+	var mana_w = HudWidgetsT.mana(3, 5, 0)
+	BattleFx.hold([{"anim": "draw", "index": 0, "side": 0}, {"anim": "mana", "side": 0, "from": [5, 5, 0], "to": [3, 5, 0]}],
+		{}, [null, null], {"hand": [card_w], "mana": [mana_w, null]})
+	check(card_w.modulate.a == 0.0 and mana_w.mana_t == 0.0 and mana_w.mana_from == [5, 5, 0], "held until the animation runs")
+	card_w.free()
+	mana_w.free()
+	completed = true
