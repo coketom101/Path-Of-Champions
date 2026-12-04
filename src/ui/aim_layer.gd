@@ -140,6 +140,7 @@ func _target_at(pos):
 	return -1
 
 func _draw():
+	_draw_clashes()
 	_draw_stack()
 	_draw_aim()
 	_draw_preview(current_preview())
@@ -194,6 +195,34 @@ func _draw_aim():
 		else:
 			col = COL_BAD
 	_arrow(a - global_position, b - global_position, col)
+
+# ---------- battle lane: a crossed-blades mark between each attacker and its blocker ----------
+func _draw_clashes():
+	if host == null or host.game == null or not host.has_method("combat_pairs"):
+		return
+	for p in host.combat_pairs():
+		var a = host.unit_widgets.get(p["a"])
+		var b = host.unit_widgets.get(p["b"])
+		if not is_instance_valid(a) or not is_instance_valid(b):
+			continue
+		var ra = a.get_global_rect()
+		var rb = b.get_global_rect()
+		var top = ra if ra.position.y < rb.position.y else rb
+		# on the top card's bottom edge, between its stat gems, clear of the prompt line
+		var c = Vector2(top.get_center().x, top.end.y + 2) - global_position
+		clash_mark(self, c, 15.0)
+
+# Two crossed blades in a gold-rimmed disc.
+static func clash_mark(ci, c, s):
+	ci.draw_circle(c, s * 1.25, Color(0.05, 0.03, 0.08, 0.92))
+	ci.draw_arc(c, s * 1.25, 0, TAU, 32, COL_HOT, 2.0, true)
+	var steel = Color(0.92, 0.9, 0.86)
+	for d in [Vector2(1, 1), Vector2(-1, 1)]:
+		var n = d.normalized()
+		ci.draw_line(c - n * s * 0.85, c + n * s * 0.7, steel, 2.5, true)
+		var guard = Vector2(-n.y, n.x) * s * 0.32
+		var at = c + n * s * 0.45
+		ci.draw_line(at - guard, at + guard, COL_HOT, 2.0, true)
 
 # ---------- spell telegraphs: an arrow from each waiting spell to its target ----------
 const COL_ENEMY_SPELL = Color(0.82, 0.5, 1.0)

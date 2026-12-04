@@ -5,6 +5,7 @@ const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
@@ -19,6 +20,8 @@ const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion
 
 var ui
 var detail_label
+var revealed_offer = ""     # the reward offer whose cards have already flipped over (shown once per offer)
+var last_reveal_plan = []   # RewardReveal steps of the last reward screen, for tests
 
 func _init(main_ui):
 	ui = main_ui
@@ -224,18 +227,21 @@ func show_reward():
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 34)
 	main.add_child(row)
+	var faces = []
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
 		if offer["kind"] == "item":
-			_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286))
+			faces.append(_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286)))
 			continue
 		if offer["kind"] == "champion":
-			_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i))
+			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i)))
 			continue
 		var info = ui._card_info(id) if is_card else power_info(id)
 		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
 		var b = ui._card_widget(row, info, "playable", Vector2(204, 286), false, _on_reward.bind(i), detail)
 		_hover(b, detail)
+		faces.append(b)
+	_reveal_rewards(offer, faces)
 	var gap2 = Control.new()
 	gap2.custom_minimum_size.y = 24
 	main.add_child(gap2)
@@ -250,6 +256,36 @@ func show_reward():
 	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
 	ui.render_count += 1
+
+# The offered cards flip over the first time this offer is shown (again after a reroll, which makes a new offer).
+func _reveal_rewards(offer, faces):
+	var key = JSON.stringify(offer) + ":" + str(run().state.get("floor", 0)) + ":" + str(run().state.get("node", ""))
+	if key == revealed_offer:
+		last_reveal_plan = []
+		return
+	var rarities = []
+	for id in offer["options"]:
+		rarities.append(reward_rarity(offer["kind"], id))
+	last_reveal_plan = RewardReveal.plan(rarities, ui.effects_level())
+	if last_reveal_plan.is_empty() or not ui.is_inside_tree():
+		revealed_offer = key
+		return
+	revealed_offer = key
+	RewardReveal.hold(faces, last_reveal_plan)
+	RewardReveal.play(faces, last_reveal_plan, ui.sfx)
+
+# How rare an offered reward is: powers, relics and items carry a rarity; champions are legendary; a champion's
+# card is epic and other cards common.
+func reward_rarity(kind, id):
+	match kind:
+		"item":
+			return db().items.get(id["item"], {}).get("rarity", "common")
+		"champion":
+			return "legendary"
+		"card":
+			return "epic" if db().cards.get(id, {}).get("champion", false) else "common"
+	var src = db().ability_source(id)
+	return src.get("rarity", "common") if src != null else "common"
 
 func _on_reroll():
 	ui.message = "" if run().reroll() else "No rerolls left."
