@@ -159,3 +159,7 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - Card items: `ladder` (string; the four rarity versions of one item share it) and `upgrades_to` (the item it becomes when Honed). See EFFECT_ENGINE.md "Item rarity".
 - Cards: `talisman` (true: used the moment it is drawn while you have an ally), `talisman_magnet` (Talismans pick this unit first), `talisman_bonus` (0-3: Talismans roll that many rarities higher on this unit).
 - Effect params: `rarity` (outfit), `each` and `all_items` (hone), `luck` (talisman). Condition `event_rarity_at_least {rarity}`.
+
+## Fickle and Reflect fields (expansion 1 batch 5)
+- Cards: `fickle_anchor` (true: your Fickle units stay on your side while this unit is on the board). Keywords `fickle`, `reflect`; token card base:reflection.
+- Effect params: summon `side` ("own", "enemy", "fewer"); op `reflect`; target `enemy_reflections`. Triggers `ally_joins`, `reflection_shatters`. Counters `units_joined`, `reflections_shattered`, `small_reflections`.

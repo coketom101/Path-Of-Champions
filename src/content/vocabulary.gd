@@ -2,7 +2,7 @@ extends RefCounted
 # Single in-game source for the effect-engine vocabulary. The studio's rule builder, the in-game
 # validator and the text generator read these tables; a test checks them against the JSON schema.
 # Param kinds: value, int, card, unit_card, keyword, duration, target, counter, scope, side, effects,
-# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power, zone, rarity.
+# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power, zone, rarity, summon_side.
 
 const TRIGGERS = {
 	"game_start": "At Game Start", "round_start": "Round Start", "round_end": "Round End",
@@ -27,7 +27,8 @@ const TRIGGERS = {
 	"ally_gains_stacks": "When an ally gains stacks of a keyword",
 	"on_struck": "When a unit strikes me (that unit is the striker)",
 	"ally_grafted": "When you Graft (that unit is the receiver)",
-	"ally_honed": "When an item on an ally is Honed (that unit)", "talisman_rolled": "When a Talisman lands on an ally (that unit)",
+	"ally_honed": "When an item on an ally is Honed (that unit)", "ally_joins": "When a unit crosses to your side (that unit)",
+	"reflection_shatters": "When one of your Reflections dies (that unit is its original)", "talisman_rolled": "When a Talisman lands on an ally (that unit)",
 }
 
 const TARGETS = {
@@ -37,7 +38,7 @@ const TARGETS = {
 	"strongest_other_ally": "your strongest other ally", "weakest_other_ally": "your weakest other ally",
 	"strongest_enemy": "the strongest enemy", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
 	"frostbitten_enemies": "each Frostbitten enemy", "stunned_enemies": "each Stunned enemy",
-	"attacking_allies": "your attacking allies",
+	"attacking_allies": "your attacking allies", "enemy_reflections": "your Reflections on the enemy's board",
 	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
 }
 
@@ -47,7 +48,7 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn"]
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -60,6 +61,8 @@ const HAND_CARDS = {
 	"newest_hand_card": "the newest card in your hand", "costliest_hand_card": "the costliest card in your hand",
 }
 # Which card a discard takes (param kind "pick").
+# Where a summon goes (param kind "summon_side").
+const SUMMON_SIDES = {"own": "your side", "enemy": "the enemy's side", "fewer": "the side with fewer units"}
 const PICKS = {"cheapest": "cheapest first", "costliest": "costliest first", "random": "at random"}
 # Where a stolen card comes from (param kind "zone").
 const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at random)"}
@@ -84,7 +87,7 @@ const OPS = {
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool"}, "required": ["amount"], "text": "Draw {amount}"},
-	"summon": {"params": {"card": "unit_card", "count": "value"}, "required": ["card"], "text": "Summon {count} {card}"},
+	"summon": {"params": {"card": "unit_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},
 	"create": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Create {count} {card} in hand"},
 	"shuffle_into_deck": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into your deck"},
 	"revive": {"params": {"count": "value"}, "required": [], "text": "Revive your {count} most recently dead allies"},
@@ -121,6 +124,7 @@ const OPS = {
 	"steal_card": {"params": {"from": "zone", "amount": "value"}, "required": [], "text": "Filch {amount}: steal from {from} into your hand"},
 	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "string"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
 	"volley": {"params": {"count": "value", "card": "unit_card", "power": "value"}, "required": ["count"], "text": "Volley {count}: summon {count} attacking Spectral Blades (+{power}|+0) that vanish after striking"},
+	"reflect": {"params": {"target": "target"}, "required": [], "text": "{target} casts a Reflection onto the enemy's board"},
 	"outfit": {"params": {"target": "target", "rarity": "rarity"}, "required": ["target"], "text": "Outfit {target} with a random {rarity} item"},
 	"hone": {"params": {"target": "target", "amount": "value", "each": "bool", "all_items": "bool"}, "required": [], "text": "Hone {amount} (raise the lowest-rarity item on {target} a rarity)"},
 	"talisman": {"params": {"count": "value", "luck": "value"}, "required": [], "text": "Talisman: roll a rarity and grant {count} allies its stats and keywords"},
@@ -240,6 +244,8 @@ static func default_param(kind) -> Variant:
 			return "deck"
 		"rarity":
 			return "common"
+		"summon_side":
+			return "own"
 		"item":
 			return "base:item_whetstone"
 		"compare":

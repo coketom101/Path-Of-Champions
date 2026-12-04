@@ -1023,6 +1023,13 @@ func _score_op(c, p, e, target, depth, source):
 		"rally":
 			return 3.0 if not c.players[p]["attack_token"] and c.players[p]["board"].size() >= 2 else -2.0
 		"summon":
+			var side = e.get("side", "own")
+			if side == "fewer" and c.players[1 - p]["board"].size() < c.players[p]["board"].size():
+				side = "enemy"
+			if side == "enemy":
+				# A gift to the enemy: Fickle gifts wander back at Round Start (Agathe), anything else just helps them.
+				var fickle = c.db.cards.has(e.get("card", "")) and c.card(e["card"]).get("keywords", []).has("fickle")
+				return (0.8 if fickle else -1.5) * max(1, _amount(c, p, e, target, "count")) if c.has_room(1 - p) else -1.0
 			if not c.has_room(p):
 				return -1.0
 			var cnt = max(1, _amount(c, p, e, target, "count"))
@@ -1074,6 +1081,13 @@ func _score_op(c, p, e, target, depth, source):
 			return 1.0 * max(1, _amount(c, p, e, target)) if not c.players[p]["board"].is_empty() else 0.0
 		"talisman":
 			return 2.0 * max(1, _amount(c, p, e, target, "count")) if not c.players[p]["board"].is_empty() else -1.0
+		"reflect":
+			# The enemy gets a Vulnerable copy for a while; breaking it pays out the copy's stats and a card.
+			if not c.has_room(1 - p) or c.players[p]["board"].is_empty():
+				return -1.0
+			if u == null:
+				return 1.5 if e.get("target", "self") != "chosen" else -1.0
+			return -1.0 if u["owner"] != p or u.has("reflection_of") else 1.5 + 0.1 * c.power_of(u)
 	return 0.5
 
 # Removal on a small target is worth less to a patient style that saves it for threats.
@@ -1135,6 +1149,14 @@ func _score_grant(c, p, e, target, depth, source):
 	if c.is_stacking(kw):
 		return _score_effect(c, p, {"op": "add_stacks", "target": e.get("target", "chosen"), "keyword": kw, "amount": e.get("amount", 1)}, target, depth + 1, source)
 	var spec = e.get("target", "chosen")
+	if kw == "fickle":
+		# Fickle on an enemy: it crosses over to you once the enemy has more units than you. On your own units: a risk.
+		var ahead = c.players[1 - p]["board"].size() > c.players[p]["board"].size()
+		var gain = 0.0
+		for h in _affected(c, p, e, target, source):
+			if not c.has_kw(h["u"], kw):
+				gain += h["share"] * (0.6 if ahead else 0.3) * _value(c, h["u"]) * (1.0 if h["u"]["owner"] != p else -1.0)
+		return gain if gain != 0.0 else -1.0
 	var permanent = e.get("duration", "permanent") == "permanent"
 	if _harmful(c, kw) and spec != "chosen":
 		var foes = c.board_ids(1 - p).size()

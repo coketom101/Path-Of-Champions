@@ -870,3 +870,12 @@ Two champions from Thomas's own ideas, designed fresh (design doc: Claude Doc "N
 - Engine: src/engine/item_rarity.gd; ops outfit, hone, talisman; triggers ally_honed, talisman_rolled; condition event_rarity_at_least; count fine_items; item fields ladder/upgrades_to; card fields talisman, talisman_magnet, talisman_bonus (schema, vocabulary, validators, describe, studio rarity picker, EFFECT_ENGINE.md, CONTENT_SCHEMA.md). AI scores the new ops.
 - Content: tools/expansion1_batch4.py -> content/packs/expansion1/<kind>/expansion1_batch4.json (16 ladder items, 15 cards, 2 relics, 12 star powers with all six stars). Art: 33 OpenAI pictures ($0.96; the four rarities of a ladder share one picture).
 - Tests: tests/suites/expansion1_batch4.gd (9 tests).
+
+## Expansion 1 batch 5: Agathe and Dorrit (2026-12-04, branch claude/project-thread-tolslr)
+Two champions whose keywords put units on the enemy's side (pipeline 3 design doc).
+- Agathe Gloamwick (Hollowfen, Wickmere): Fickle units cross at Round Start to a side with fewer units and stop being Fickle. Agathe keeps her own Fickle units (fickle_anchor), gifts the enemy Bog Mites, lures enemies with Fickle (Marsh Lantern, Whispered Promise) and grants every unit that crosses to her +2|+2. Levels at 3 and 8 units crossed over.
+- Dorrit Glasswright (Saltspire, Glassmouth): Reflect casts a glass copy (the unit's Power, 1 Health, Vulnerable) onto the enemy's board. When it dies, the original gains its own stats again and you draw 1. Shatterpoint and Hall of Mirrors break them; the final form casts 1|1 Reflections. Levels at 3 and 8 Reflections shattered.
+- Engine: Combat.switch_side, _fickle_drift, reflect, _shatter; summon `side` (own/enemy/fewer); op reflect; target enemy_reflections; triggers ally_joins, reflection_shatters; AI scores gifts, Fickle on enemies and Reflect. Keywords fickle and reflect (icons, board looks).
+- Content: tools/expansion1_batch5.py -> content/packs/expansion1/<kind>/expansion1_batch5.json; token base:reflection in content/base/cards/reflection.json. Art: 36 OpenAI pictures ($1.08).
+- Balance (Ashen Road level 10, 60 runs): Agathe 20, Dorrit 22. First tries were 4 and 4 (full-stat Reflections gave the enemy too much; Fickle swung units back and forth).
+- Tests: tests/suites/expansion1_batch5.gd (11 tests).

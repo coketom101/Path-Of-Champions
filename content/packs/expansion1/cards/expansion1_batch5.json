@@ -1,0 +1,583 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:marsh_lantern",
+      "name": "Marsh Lantern",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "fickle",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant the enemy's weakest unit Fickle.",
+      "art": {
+        "motif": "lantern",
+        "hue": 95
+      }
+    },
+    {
+      "id": "expansion1:bog_mite",
+      "name": "Bog Mite",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "fickle",
+        "vulnerable"
+      ],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "expansion1:fen_wisp",
+      "name": "Fen Wisp",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "fickle"
+      ],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 170
+      }
+    },
+    {
+      "id": "expansion1:bog_gift",
+      "name": "Bog Gift",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Summon two Bog Mites on the enemy's side (1|1 Fickle Vulnerable).",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:bog_mite",
+          "count": 2,
+          "side": "enemy"
+        }
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "expansion1:wisp_procession",
+      "name": "Wisp Procession",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Summon three Fen Wisps (2|2 Fickle) on the side with fewer units.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:fen_wisp",
+          "count": 3,
+          "side": "fewer"
+        }
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 170
+      }
+    },
+    {
+      "id": "expansion1:wisp_herder",
+      "name": "Wisp Herder",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When a unit crosses over to your side, draw 1 (once a round).",
+      "art": {
+        "motif": "lantern",
+        "hue": 120
+      }
+    },
+    {
+      "id": "expansion1:whispered_promise",
+      "name": "Whispered Promise",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an enemy unit Fickle. Draw 1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "fickle",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 270
+      }
+    },
+    {
+      "id": "expansion1:agathe",
+      "name": "Agathe Gloamwick",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:bog_mite",
+              "count": 2,
+              "side": "enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Your Fickle units never leave you. When summoned: Summon two Bog Mites on the enemy's side. When a unit crosses over to your side, grant it +2|+2. Level up: 3 units crossed over to you.",
+      "champion": true,
+      "fickle_anchor": true,
+      "level_up": {
+        "counter": "units_joined",
+        "at_least": 3,
+        "into": "expansion1:agathe_2"
+      },
+      "art": {
+        "motif": "lantern",
+        "hue": 95
+      }
+    },
+    {
+      "id": "expansion1:agathe_2",
+      "name": "Agathe, Light Across the Fen",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "fickle",
+              "duration": "permanent"
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:bog_mite",
+              "count": 1,
+              "side": "enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Your Fickle units never leave you. Round Start: Grant the enemy's weakest unit Fickle and summon a Bog Mite on their side. When a unit crosses over to your side, grant it +3|+3. Level up: 8 units crossed over to you.",
+      "champion": true,
+      "token": true,
+      "fickle_anchor": true,
+      "level_up": {
+        "counter": "units_joined",
+        "at_least": 8,
+        "into": "expansion1:agathe_3"
+      },
+      "art": {
+        "motif": "lantern",
+        "hue": 95
+      }
+    },
+    {
+      "id": "expansion1:silvered_footman",
+      "name": "Silvered Footman",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "reflect"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "mirror",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:mirror_polisher",
+      "name": "Mirror Polisher",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When one of your Reflections shatters, grant me +1|+1.",
+      "art": {
+        "motif": "mirror",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:glass_gaze",
+      "name": "Glass Gaze",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "An ally casts its Reflection onto the enemy's board.",
+      "effects": [
+        {
+          "op": "reflect",
+          "target": "chosen"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shatterpoint",
+      "name": "Shatterpoint",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 3 to each of your Reflections.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "enemy_reflections",
+          "amount": 3
+        }
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:looking_glass_lancer",
+      "name": "Looking-Glass Lancer",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "reflect",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hall_of_mirrors",
+      "name": "Hall of Mirrors",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round End: Deal 1 to each of your Reflections.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_reflections",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "expansion1:dorrit",
+      "name": "Dorrit Glasswright",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "reflect"
+      ],
+      "abilities": [
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When one of your Reflections shatters, grant me +1|+1. Level up: 3 of your Reflections shattered.",
+      "champion": true,
+      "level_up": {
+        "counter": "reflections_shattered",
+        "at_least": 3,
+        "into": "expansion1:dorrit_2"
+      },
+      "art": {
+        "motif": "mirror",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:dorrit_2",
+      "name": "Dorrit, Hall of Glass",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reflect",
+              "target": "weakest_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your weakest ally casts its Reflection. When one of your Reflections shatters, deal 1 to the enemy Nexus. Level up: 8 of your Reflections shattered.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "reflections_shattered",
+        "at_least": 8,
+        "into": "expansion1:dorrit_3"
+      },
+      "art": {
+        "motif": "mirror",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:agathe_3",
+      "name": "Agathe, Beacon of the Lost",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "fickle",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "fickle",
+              "duration": "permanent"
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:bog_mite",
+              "count": 1,
+              "side": "enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Your Fickle units never leave you. Round Start: Grant the enemy's weakest and strongest units Fickle and summon a Bog Mite on their side. When a unit crosses over to your side, grant it +3|+3 and draw 1 (once a round).",
+      "champion": true,
+      "token": true,
+      "fickle_anchor": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 95
+      }
+    },
+    {
+      "id": "expansion1:dorrit_3",
+      "name": "Dorrit, the Unbroken Pane",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "small_reflections",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reflect",
+              "target": "weakest_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Your Reflections are cast as 1|1 but still pay out full stats. Round Start: Your weakest ally casts its Reflection. When one of your Reflections shatters, deal 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 200
+      }
+    }
+  ]
+}

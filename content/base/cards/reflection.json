@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:reflection",
+      "name": "Reflection",
+      "type": "unit",
+      "cost": 0,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "vulnerable"
+      ],
+      "abilities": [],
+      "text": "A glass Reflection of an enemy unit: its Power, 1 Health. When I die, the unit I show gains the Power and Health it had when I was cast, and its owner draws 1.",
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 200
+      }
+    }
+  ]
+}

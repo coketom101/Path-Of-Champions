@@ -1141,6 +1141,9 @@ func _param(kind, v, extra, depth):
 		"zone":
 			if not Vocab.ZONES.has(v):
 				_err("from must be one of " + str(Vocab.ZONES.keys()))
+		"summon_side":
+			if not Vocab.SUMMON_SIDES.has(v):
+				_err("side must be one of " + str(Vocab.SUMMON_SIDES.keys()))
 		"rarity":
 			if not Vocab.RARITIES.has(v):
 				_err("rarity must be one of " + str(Vocab.RARITIES))

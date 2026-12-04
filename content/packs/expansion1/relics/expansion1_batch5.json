@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_wickmere_lamp",
+      "name": "Wickmere Lamp",
+      "rarity": "epic",
+      "text": "Agathe only. Round Start: If the enemy has more units than you, draw 1 and grant their weakest unit Fickle.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "fickle",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": {
+                "add": [
+                  {
+                    "count": "allies"
+                  },
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_agathe"
+    },
+    {
+      "id": "expansion1:relic_cracked_hand_mirror",
+      "name": "Cracked Hand Mirror",
+      "rarity": "epic",
+      "text": "Dorrit only. When one of your Reflections shatters, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_dorrit"
+    }
+  ]
+}
