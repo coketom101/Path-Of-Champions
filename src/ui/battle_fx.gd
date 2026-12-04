@@ -238,13 +238,20 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	for uid in widgets:
 		var w = widgets[uid]
 		if is_instance_valid(w) and old_rects.has(uid):
-			var shift = old_rects[uid].position - w.get_global_rect().position
-			if shift.length() > 2.0:
+			var now = w.get_global_rect()
+			var shift = old_rects[uid].position - now.position
+			# a unit that moves between the bench and the battle lane also changes size: it grows or shrinks on the way
+			var grow = old_rects[uid].size.x / now.size.x if now.size.x > 0 else 1.0
+			if shift.length() > 2.0 or abs(grow - 1.0) > 0.05:
 				var home = w.position
 				w.position = home + shift
-				var t = w.create_tween()
-				t.tween_interval(settle_at)
-				t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+				var t = w.create_tween().set_parallel(true)
+				t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
+				if abs(grow - 1.0) > 0.05:
+					w.pivot_offset = Vector2.ZERO
+					w.scale = Vector2(grow, grow)
+					t.tween_property(w, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
+					t.chain().tween_callback(func(): w.pivot_offset = w.size / 2)
 	var origin_used = false
 	for s in steps:
 		var a = s["anim"]

@@ -468,3 +468,8 @@ Thomas asked for an art list and a free AI art tool.
 - Bot sims, The Ashen Road, level 10, 60 runs each: Rosalind 26, Hesper 19 (roster median about 17).
 - Art: 24 pictures (cards medium, relics and star powers low); spend logged in /mnt/project-files/art/spend_log.csv.
 
+## Battle lane (2026-12-04)
+- While a fight is declared, or you are lining up an attack, the units in it leave the bench and face each other in the lane as big cards (140x192, full card face): each attacker above or below its blocker, or an empty place marked OPEN (attack planning) or UNBLOCKED. A gold crossed-blades mark sits between each attacker and its blocker. Units not in the fight wait on a small bench at the left of each row (overlapping when there are many); both benches have the same width so the pairs line up.
+- main.combat_pairs() lists the pairs (declared attacks with your planned blocks, or attack_group with challenges); _fill_battle_lane builds both rows; lane_card_size(n) shrinks the cards so six pairs still fit; bench_width() follows the fuller side.
+- A finished fight stays in the lane while its blows play out (fight_lane, held for that battle step only and only with effects on), then the survivors glide back to the bench. BattleFx.play now also animates a size change (bench to lane and back), not only the position.
+- The cards use CardWidget, so the full-art frame from the polish thread applies to the lane automatically when it lands.
