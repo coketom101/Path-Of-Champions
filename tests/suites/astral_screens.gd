@@ -124,3 +124,20 @@ func test_champion_page_hero_banner():
 		"the roster and the tab body sit on glass panels")
 	check(ui.menus.roster_grid != null and ui.menus.roster_grid.get_child_count() > 0, "the roster still lists champions")
 	completed = true
+
+func test_modes_show_painted_pictures():
+	const MenuScreens = preload("res://src/ui/menu_screens.gd")
+	var ui = runner.make_adventure_ui()
+	ui.menus.show_modes()
+	var shown = 0
+	for id in ui.modes.order():
+		var m = ui.db.modes[id]
+		check(MenuScreens.mode_picture(m) != "", "%s has a painted picture" % id)
+		var panel = ui.screen_root.find_child("Mode_" + id.replace(":", "_"), true, false)
+		if panel != null:
+			var art = panel.find_child("ModeArt", true, false)
+			if art != null and str(art.info.get("art_file", "")) == MenuScreens.mode_picture(m):
+				shown += 1
+	check(shown == ui.modes.order().size(), "every mode row shows its picture: %d" % shown)
+	check(MenuScreens.mode_picture({"kind": "random", "art": "frostmere"}).ends_with("backgrounds/frostmere.jpg"), "a mode can name its own picture")
+	completed = true

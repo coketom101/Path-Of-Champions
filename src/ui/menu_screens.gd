@@ -302,6 +302,15 @@ func _adventure_tabs(page, active):
 const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
 	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic"}
 
+# A painted picture per mode kind, reused from the screen backgrounds (art/backgrounds/<id>.jpg); a mode can name its own with "art".
+const MODE_PICTURE = {"random": "thornwild", "daily": "starweald", "weekly": "iron_dominion", "monthly": "saltspire",
+	"boss_rush": "cinderholt", "endless": "rift_below", "draft": "hollowfen", "double": "crimson_reach",
+	"nightmare_week": "nightmare", "trial": "frostmere"}
+
+static func mode_picture(m) -> String:
+	var id = str(m.get("art", MODE_PICTURE.get(m.get("kind", ""), "menu")))
+	return ArtFolder.find("backgrounds", id)
+
 func show_modes():
 	ui.screen = "modes"
 	var page = _header("Choose an adventure")
@@ -319,14 +328,17 @@ func show_modes():
 		var m = db().modes[id]
 		var why = ui.modes.why_locked(id, now)
 		var panel = PanelContainer.new()
+		panel.name = "Mode_" + id.replace(":", "_")
+		panel.add_theme_stylebox_override("panel", UITheme.glass())
 		list.add_child(panel)
 		var row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 20)
 		panel.add_child(row)
 		var art = ui.CardWidget.new()
-		art.custom_minimum_size = Vector2(200, 130)
+		art.name = "ModeArt"
+		art.custom_minimum_size = Vector2(240, 150)
 		art.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		art.setup({"art_only": true, "id": id, "kind": MODE_ART.get(m.get("kind", ""), "unit")})
+		art.setup({"art_only": true, "id": id, "kind": MODE_ART.get(m.get("kind", ""), "unit"), "art_file": mode_picture(m)})
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		art.dim = why != ""
 		row.add_child(art)
