@@ -95,3 +95,9 @@
 ## Regional starter decks (2026-12-04)
 - Adventure sim outliers at Ashen Road level 10 (60 runs, after the starter rework; all were outliers before it too): Sefa 51 and Oren 42 wins are high; Varek 5, Tamsin 6, Hollis 6 and Mirela 7 are low. Their decks or kits need their own tuning pass.
 - Rosalind and Hesper starters have no regional cards yet (the champion thread owns them).
+
+## Quests, challenges and achievements batch 2 (2026-12-04)
+- Reward amounts are placeholders, not tuned against a real play rate. Champion achievements pay a Nova crystal at level 50, at 6 stars and for a Nightmare win per champion, so a full roster pays many Nova crystals over time.
+- Battle stats count battles against the AI only (adventures, Play local vs AI, tournaments). Hot-seat, replays, the tutorial and the sandbox don't count.
+- Profile-stat achievements (levels, stars, unlocks) are not listed on the end-of-run screen when a run finishes them; they show as ready on the menu and the Quests screen.
+- The schedule has no editor screen; change legend.json "schedule".

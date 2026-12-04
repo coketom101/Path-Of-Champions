@@ -309,6 +309,36 @@ func _quest(q, extra):
 		_err("unknown champion " + str(q["champion"]))
 	if q.get("adventure", "") != "" and not _has(null, q["adventure"], extra, "adventures"):
 		_err("unknown adventure " + str(q["adventure"]))
+	if q.get("mode", "") != "" and not db.modes.has(q["mode"]):
+		_err("unknown mode " + str(q["mode"]))
+	if q.has("region") and typeof(q["region"]) != TYPE_STRING:
+		_err("region must be text")
+	var period = q.get("period", "")
+	if Vocab.STATE_GOAL_STATS.has(q.get("stat", "")) and period != "achievement":
+		_err("%s can only be counted by an achievement" % q["stat"])
+	if (q.get("region", "") != "" or q.get("mode", "") != "") and (q.get("champion", "") != "" or q.get("adventure", "") != ""):
+		_err("region and mode can't be combined with a champion or adventure")
+	if q.get("region", "") != "" and q.get("mode", "") != "":
+		_err("use region or mode, not both")
+	if q.has("each_champion"):
+		if typeof(q["each_champion"]) != TYPE_BOOL:
+			_err("each_champion must be true or false")
+		elif q["each_champion"] and (period != "achievement" or q.get("champion", "") != ""):
+			_err("each_champion is for achievements without a champion")
+	if q.has("pick"):
+		if not Vocab.QUEST_PICKS.has(q["pick"]):
+			_err("pick must be one of %s" % [Vocab.QUEST_PICKS])
+		elif period == "achievement":
+			_err("pick is for daily, weekly and monthly quests")
+		elif q.get(q["pick"], "") != "":
+			_err("pick %s and a fixed %s can't be used together" % [q["pick"], q["pick"]])
+		elif q["pick"] == "region" and q.get("mode", "") != "" or q["pick"] != "region" and (q.get("region", "") != "" or q.get("mode", "") != ""):
+			_err("pick can't be combined with a region or mode")
+	if q.has("weight") and not _int_range(q["weight"], 1, 100):
+		_err("weight must be 1 to 100")
+	if q.has("weekdays"):
+		if period != "daily" or typeof(q["weekdays"]) != TYPE_ARRAY or q["weekdays"].is_empty() or q["weekdays"].any(func(d): return not Vocab.WEEKDAYS.has(d)):
+			_err("weekdays: a daily quest's list of %s" % [Vocab.WEEKDAYS])
 	var rw = q.get("reward", {})
 	if typeof(rw) != TYPE_DICTIONARY:
 		_err("reward must be an object")
@@ -319,7 +349,7 @@ func _quest(q, extra):
 		rest.erase("legend_xp")
 		_bundle(rest, "reward", extra, true)
 	for key in q:
-		if not key in ["id", "name", "text", "period", "stat", "target", "champion", "adventure", "reward", "order"]:
+		if not key in ["id", "name", "text", "period", "stat", "target", "champion", "adventure", "region", "mode", "each_champion", "pick", "weight", "weekdays", "reward", "order"]:
 			_err("unknown field " + str(key))
 
 func _outcomes(t, w, extra):

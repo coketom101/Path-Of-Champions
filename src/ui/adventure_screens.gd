@@ -555,7 +555,8 @@ func show_end():
 			legend_line += "  Legend level %d!" % int(result["legend_levels"][-1])
 		ui._add_label(main, legend_line, 15, ui.PROMPT_COLOR)
 	for qid in result.get("quests_done", []):
-		if db().quests.has(qid):
-			ui._add_label(main, "Quest complete: %s (claim it on the Quests screen)" % db().quests[qid]["name"], 15, UITheme.GOLD_BRIGHT)
+		if ui.goals.has_quest(qid):
+			var kind = "Achievement" if ui.goals.quest(qid).get("period", "") == "achievement" else "Quest"
+			ui._add_label(main, "%s complete: %s (claim it on the Quests screen)" % [kind, ui.goals.quest(qid)["name"]], 15, UITheme.GOLD_BRIGHT)
 	UITheme.primary(ui._add_button(main, "Back to main menu", ui.end_run)).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	ui.render_count += 1

@@ -148,7 +148,15 @@ const AI_LEVELS = ["easy", "normal", "hard"]
 const QUEST_PERIODS = ["daily", "weekly", "monthly", "achievement"]
 # What quests and achievements count, from finished adventures (Goals.run_stats).
 const GOAL_STATS = ["adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
-	"cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels"]
+	"cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won",
+	# counted from every battle against the AI (Goals.BATTLE_STATS) and from other events
+	"cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won", "tournaments_won",
+	# read from the profile when shown, achievements only (Goals.STATE_STATS)
+	"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"]
+const STATE_GOAL_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"]
+# A rotating quest can pick one of these from the period's seed when it starts.
+const QUEST_PICKS = ["champion", "region", "adventure"]
+const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion"]
 const COMBAT_NODE_TYPES = ["encounter", "elite", "boss"]
 const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies"]
