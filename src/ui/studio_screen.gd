@@ -8,7 +8,7 @@ const Describe = preload("res://src/content/describe.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
-	"constellations": "Stars", "adventures": "Maps"}
+	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -228,6 +228,8 @@ func _editor_panel(cols):
 			_constellation_form(form)
 		"adventures":
 			_adventure_form(form)
+		"economy":
+			_economy_form(form)
 
 func _preview_panel(cols):
 	var panel = PanelContainer.new()
@@ -1438,7 +1440,7 @@ func _reward_editor(form, owner, key, title):
 	_int_opt(form, "Gold", r, "gold", -999, 999)
 	_int_opt(form, "Heal", r, "heal", 0, 99)
 	_int_opt(form, "Max Nexus", r, "max_nexus", 0, 20)
-	_enum(form, "Choose one", ["", "card", "power", "relic"], r, "choose", "(no choice)")
+	_enum(form, "Choose one", ["", "card", "power", "relic", "item"], r, "choose", "(no choice)")
 	if r.get("choose", "") != "":
 		_int_opt(form, "Options shown (0 = 3)", r, "count", 0, 5)
 
@@ -1461,6 +1463,79 @@ func _event_editor(form, n):
 		_int_opt(form, "Costs Nexus health", cost, "nexus", 0, 99)
 		_reward_editor(form, o, "reward", "Option %d reward" % (i + 1))
 	_btn(form, "Add option", func(): opts.append({"label": "Walk away", "reward": {}}); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+# ---------- reward profiles (economy) ----------
+# What adventures pay out after they end: currencies per battle won, per outcome, per adventure, and relics on a win.
+# The player picks the active profile in Settings.
+func _economy_form(form):
+	var d = working
+	_section(form, "REWARD PROFILE")
+	_text(form, "Id", d, "id")
+	_text(form, "Name", d, "name")
+	_int(form, "Multiplier (x)", d, "multiplier", 1, 100)
+	var row = _row(form, "Wild fragments can pay")
+	var box = CheckBox.new()
+	box.button_pressed = d.get("wild_fragment_substitute", true)
+	box.tooltip_text = "Wild fragments can be spent in place of champion fragments on constellation stars."
+	box.toggled.connect(func(on): d["wild_fragment_substitute"] = on; commit())
+	row.add_child(box)
+	_section(form, "EVERY BATTLE WON")
+	_bundle_editor(form, d, "per_battle_win", false)
+	_section(form, "ANY ADVENTURE (DEFAULT)")
+	var dflt = d.get("default_rewards", {})
+	d["default_rewards"] = dflt
+	ui._add_label(form, "Win", 13, UITheme.GOLD)
+	_bundle_editor(form, dflt, "win", true)
+	ui._add_label(form, "Loss", 13, UITheme.GOLD)
+	_bundle_editor(form, dflt, "loss", false)
+	var per = d.get("adventure_rewards", {})
+	d["adventure_rewards"] = per
+	for adv in per.keys():
+		var head = HBoxContainer.new()
+		form.add_child(head)
+		var name = model.get_entry("adventures", adv)
+		var title = ui._add_label(head, (name["name"] if name != null else adv).to_upper(), 14)
+		UITheme.heading(title, 14, UITheme.GOLD, 2, 800)
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_btn(head, "Remove", func(): per.erase(adv); commit())
+		var t = per[adv]
+		ui._add_label(form, "Win", 13, UITheme.GOLD)
+		_bundle_editor(form, t, "win", true)
+		ui._add_label(form, "Loss", 13, UITheme.GOLD)
+		_bundle_editor(form, t, "loss", false)
+	var add = _row(form, "Rewards for one adventure")
+	var choices = _ids_of("adventures").filter(func(a): return not per.has(a))
+	_option(add, [""] + choices, "", func(a):
+		if a != "":
+			per[a] = {"win": dflt.get("win", {}).duplicate(true), "loss": dflt.get("loss", {}).duplicate(true)}
+			commit(), "(add an adventure)")
+
+func _bundle_editor(form, owner, key, relics_ok):
+	var b = owner.get(key, {})
+	owner[key] = b
+	# Three currencies per line keeps a whole profile on one or two screens.
+	var grid = GridContainer.new()
+	grid.columns = 6
+	grid.add_theme_constant_override("h_separation", 8)
+	form.add_child(grid)
+	for c in Vocab.CURRENCIES:
+		var l = ui._add_label(grid, CURRENCY_LABELS.get(c, c), 13, UITheme.DIM)
+		l.custom_minimum_size.x = 110
+		var spin = SpinBox.new()
+		spin.max_value = 99999
+		spin.value = int(b.get(c, 0))
+		spin.custom_minimum_size.x = 96
+		spin.value_changed.connect(func(v):
+			if int(v) == 0:
+				b.erase(c)
+			else:
+				b[c] = int(v)
+			commit())
+		grid.add_child(spin)
+	if relics_ok:
+		_id_list(form, "Relics", b, "relics", _ids_of("relics"), false, "relics")
+		if b.get("relics", []).is_empty():
+			b.erase("relics")
 
 # Saves, then plays the adventure in the sandbox profile (so normal progress is untouched), starting at `stop`
 # when one is selected: the run is placed just before that stop so it is the next choice on the map.

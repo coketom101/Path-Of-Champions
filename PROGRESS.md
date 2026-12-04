@@ -97,4 +97,10 @@ Next (gap audit order): card items and the card item and reward editors, missing
 - Studio: new Items tab with a card item editor (what it goes on, stat changes, keywords, abilities or extra spell effects, generated text, preview); packs can carry items (validated like other content). Studio export/import moved to its own row so the tabs fit the window.
 - UI: item gems and item names on cards, item text in card details, item offers show the card as it will look, deck list shows items, map glyph for item stops.
 - Tests: 107 GDScript tests (1214 checks), 21 Python tests.
-Next (gap audit order): reward editor, missing rules words, more roster batches, adventures 2-5 and Nightmare.
+
+## Version 0.14 (2026-12-04)
+- Studio Rewards tab (reward editor): reward profiles with a multiplier, currencies for each battle won, default win and loss payouts, per-adventure win and loss payouts, relics paid out on a win, and whether wild fragments stand in for champion fragments. Packs can carry reward profiles; they are validated (known currencies, relics and adventures).
+- Settings screen from the main menu: choose the reward profile (normal, accelerated, sandbox or a pack profile), sandbox replay pace and full screen. Settings are saved on the profile.
+- Progression pays out relics from reward bundles.
+- Tests: 108 GDScript tests (1228 checks), 21 Python tests.
+Next (gap audit order): missing rules words, more roster batches, adventures 2-5 and Nightmare.

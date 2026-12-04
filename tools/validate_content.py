@@ -132,12 +132,13 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
     for con in constellations:
         errors.extend(validate_constellation(con, cards, power_ids, relic_ids, champ_ids))
     for eco in economy:
-        for table_name in ("default_rewards",):
-            for outcome in eco.get(table_name, {}).values():
-                errors.extend(f"{eco['id']}: unknown currency {k}" for k in outcome if k not in CURRENCIES)
-        for adv_id, table in eco.get("adventure_rewards", {}).items():
-            for outcome in table.values():
-                errors.extend(f"{eco['id']}/{adv_id}: unknown currency {k}" for k in outcome if k not in CURRENCIES)
+        tables = [("default", eco.get("default_rewards", {}))] + list(eco.get("adventure_rewards", {}).items())
+        for adv_id, table in tables:
+            if adv_id != "default" and adv_id not in {a["id"] for a in adventures}:
+                errors.append(f"{eco['id']}: unknown adventure {adv_id}")
+            for outcome_name, outcome in table.items():
+                errors.extend(f"{eco['id']}/{adv_id}: unknown currency {k}" for k in outcome if k not in CURRENCIES and not (k == "relics" and outcome_name == "win"))
+                errors.extend(f"{eco['id']}/{adv_id}: unknown relic {r}" for r in outcome.get("relics", []) if r not in relic_ids)
         errors.extend(f"{eco['id']}: unknown currency {k}" for k in eco.get("per_battle_win", {}) if k not in CURRENCIES)
     return errors
 

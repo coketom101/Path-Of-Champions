@@ -179,6 +179,8 @@ func show_menu():
 		"Battle lab with every testing tool, and a separate profile with everything unlocked")
 	var n = ui.packs.pack_ids().size() if ui.packs != null else 0
 	_menu_item(col, "PACKS", ("%d installed" % n) if n > 0 else "", ui.show_packs, "Install, enable, order and back up content packs")
+	var eco_name = ui.progression.economy().get("name", "") if ui.progression != null else ""
+	_menu_item(col, "SETTINGS", ("Rewards: " + eco_name) if eco_name != "" else "", show_settings, "Reward profile, display and battle options")
 	if ui.message != "":
 		ui._add_label(left, ui.message, 14, UITheme.GOLD)
 	if not ui.content_problems.is_empty():
@@ -658,3 +660,86 @@ func _on_variant(index, champ_id, pick):
 	prog().set_active_constellation(champ_id, pick.get_item_metadata(index))
 	ui.saves.save(ui.PROFILE, ui.profile)
 	show_constellation(champ_id)
+
+# ---------- settings ----------
+const SPEEDS = {"slow": "Slow", "normal": "Normal", "fast": "Fast"}
+
+func show_settings():
+	ui.screen = "settings"
+	var page = _header("Settings")
+	var settings = ui.profile.get("settings", {})
+	ui.profile["settings"] = settings
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	var v = VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 10)
+	scroll.add_child(v)
+	UITheme.caption(ui._add_label(v, "REWARD PROFILE", 13))
+	ui._add_label(v, "How much adventures pay out in fragments, crystals, gemstones and stardust. Make your own in the studio's Rewards tab.", 13, UITheme.DIM)
+	var grid = GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	v.add_child(grid)
+	var current = ui.progression.economy().get("id", "")
+	var ids = db().economy.keys()
+	ids.sort()
+	for id in ids:
+		var eco = db().economy[id]
+		var b = Button.new()
+		b.toggle_mode = true
+		b.button_pressed = id == current
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.text = "%s\n%s" % [eco.get("name", id), economy_summary(eco)]
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		UITheme.chip(b, id == current)
+		b.custom_minimum_size = Vector2(360, 84)
+		b.pressed.connect(set_economy.bind(id))
+		grid.add_child(b)
+	UITheme.caption(ui._add_label(v, "BATTLES", 13))
+	var speed_row = HBoxContainer.new()
+	speed_row.add_theme_constant_override("separation", 8)
+	v.add_child(speed_row)
+	ui._add_label(speed_row, "Sandbox replay pace", 14).custom_minimum_size.x = 220
+	for key in SPEEDS:
+		var sb = ui._add_button(speed_row, SPEEDS[key], set_setting.bind("speed", key))
+		UITheme.chip(sb, settings.get("speed", "normal") == key)
+	UITheme.caption(ui._add_label(v, "DISPLAY", 13))
+	var fs_row = HBoxContainer.new()
+	v.add_child(fs_row)
+	ui._add_label(fs_row, "Full screen", 14).custom_minimum_size.x = 220
+	var fs = CheckBox.new()
+	fs.button_pressed = settings.get("fullscreen", false)
+	fs.toggled.connect(func(on): set_setting("fullscreen", on))
+	fs_row.add_child(fs)
+	ui.render_count += 1
+
+# "x1 - win: 10 fragments, 15 gemstones - per battle: 2 fragments"
+static func economy_summary(eco):
+	var parts = ["x%d" % int(eco.get("multiplier", 1))]
+	var win = eco.get("default_rewards", {}).get("win", {})
+	var bits = []
+	for k in win:
+		if k != "relics":
+			bits.append("%d %s" % [int(win[k]), k.replace("_", " ")])
+	if not bits.is_empty():
+		parts.append("win: " + ", ".join(PackedStringArray(bits)))
+	var per = eco.get("per_battle_win", {})
+	if not per.is_empty():
+		var pb = []
+		for k in per:
+			pb.append("%d %s" % [int(per[k]), k.replace("_", " ")])
+		parts.append("per battle: " + ", ".join(PackedStringArray(pb)))
+	return "  -  ".join(PackedStringArray(parts))
+
+func set_economy(id):
+	set_setting("economy", id)
+
+func set_setting(key, value):
+	ui.profile["settings"][key] = value
+	ui.save_profile()
+	ui.apply_settings()
+	show_settings()

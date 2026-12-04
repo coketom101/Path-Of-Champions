@@ -55,7 +55,7 @@ The validator rejects unknown ids, broken links, unreachable nodes and routes th
 ## constellations.json, economy.json (0.6)
 - constellation: id, name, champion, default (bool), nodes [{id, name, kind star|bonus|regional|custom, star (1-6), x, y, requires [node ids], cost {currency: amount}, effect (same keys as level rewards), replaces (node id)}].
 - Currencies: fragments (per champion), wild_fragments, star_crystals, nova_crystals, gemstones, stardust.
-- economy: id, name, multiplier, per_battle_win {currency: n}, default_rewards {win, loss}, adventure_rewards {adventure id: {win, loss}}, wild_fragment_substitute.
+- economy: id, name, multiplier, per_battle_win {currency: n}, default_rewards {win, loss}, adventure_rewards {adventure id: {win, loss}}, wild_fragment_substitute. A win or loss bundle may also list relics: ["relic id"] (0.14; relics are granted on a win). Packs can carry economy profiles and the studio Rewards tab edits them.
 - powers: star powers use kind "star_power" and champion.
 
 ## Run saves

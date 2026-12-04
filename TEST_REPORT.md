@@ -1,4 +1,7 @@
 # Test report (2026-12-04)
+## Version 0.14 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 1228 checks, 0 failures, 108 tests (new: reward profile chosen in Settings changes adventure payouts; studio reward profile saved in the user pack and validated; relics paid out on a win; settings saved on the profile). Python: 21 passed, content validator passes. Screens checked: Settings, studio Rewards tab, menu.
+
 ## Version 0.13 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 1214 checks, 0 failures, 107 tests (new: derived item cards with stats, keywords, cost, countdown, Echo Rune doubling, slot rules, 3-item limit, unknown items refused; items in battle and kept through a champion level-up; enemy deck items; item reward offers on different cards, choosing, save/load rebuilding item cards, battle deck carrying items, starting items on every champion copy; shop item still finds its card after a removal; level 13 Champion's Crest; validator checks for items and enemy item pairs; pack items load and bad ones are refused; studio spell item with doubling and generated text). Python: 21 passed, content validator covers items. Simulation (20 runs each) completes with item rewards, shop items and the boss's items. Screens checked: item reward, shop with an item, cards with items, studio Items tab.
 

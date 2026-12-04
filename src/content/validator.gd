@@ -58,6 +58,8 @@ func validate(kind, entry, extra = {}) -> Array:
 			_card(entry, extra)
 		"items":
 			_item(entry, extra)
+		"economy":
+			_economy(entry, extra)
 		"powers", "relics":
 			_power(entry, extra)
 		"decks":
@@ -168,6 +170,55 @@ func _card_items(list, w, extra):
 			var slot = "champion" if c.get("type", "") == "unit" and c.get("champion", false) else c.get("type", "")
 			if not it.get("applies_to", []).has(slot):
 				_err("%s: %s cannot go on %s" % [w, it.get("name", iid), c.get("name", cid)])
+
+# Reward profiles (economy.json): what adventures pay out in currencies and relics.
+func _economy(e, extra):
+	if e.has("multiplier") and not _int_range(e["multiplier"], 1, 100):
+		_err("multiplier must be 1 to 100")
+	if e.has("wild_fragment_substitute") and typeof(e["wild_fragment_substitute"]) != TYPE_BOOL:
+		_err("wild_fragment_substitute must be true or false")
+	_bundle(e.get("per_battle_win", {}), "per battle win", extra, false)
+	var d = e.get("default_rewards", {})
+	if typeof(d) != TYPE_DICTIONARY:
+		_err("default_rewards must be an object")
+	else:
+		_outcomes(d, "default", extra)
+	var per = e.get("adventure_rewards", {})
+	if typeof(per) != TYPE_DICTIONARY:
+		_err("adventure_rewards must be an object")
+		return
+	for adv in per:
+		if not _has(null, adv, extra, "adventures"):
+			_err("unknown adventure " + str(adv))
+		if typeof(per[adv]) != TYPE_DICTIONARY:
+			_err(str(adv) + ": rewards must be an object")
+		else:
+			_outcomes(per[adv], str(adv), extra)
+	for key in e:
+		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards"]:
+			_err("unknown field " + str(key))
+
+func _outcomes(t, w, extra):
+	for k in t:
+		if not k in ["win", "loss"]:
+			_err("%s: outcome must be win or loss, not %s" % [w, k])
+		else:
+			_bundle(t[k], "%s %s" % [w, k], extra, k == "win")
+
+# A payout: currency amounts, plus relic ids on a win.
+func _bundle(b, w, extra, relics_ok):
+	if typeof(b) != TYPE_DICTIONARY:
+		_err(w + ": must be an object")
+		return
+	for k in b:
+		if k == "relics" and relics_ok:
+			for rid in _ids_list(b[k], w + " relics"):
+				if not _has(null, rid, extra, "relics"):
+					_err("%s: unknown relic %s" % [w, rid])
+		elif not Vocab.CURRENCIES.has(k):
+			_err("%s: unknown currency %s" % [w, k])
+		elif not _int_range(b[k], 0, 100000):
+			_err("%s: %s must be 0 to 100000" % [w, k])
 
 func _item(it, extra):
 	if not Vocab.RARITIES.has(it.get("rarity", "")):

@@ -328,6 +328,11 @@ func apply_run(run_state):
 		var wins = int(run_state.get("stats", {}).get("wins", 0))
 		for name in eco.get("per_battle_win", {}):
 			gains[name] = int(gains.get(name, 0)) + wins * int(eco["per_battle_win"][name])
+		for relic_id in gains.get("relics", []):
+			if db.relics.has(relic_id):
+				grant_relic(relic_id)
+				result["relics"] = result.get("relics", []) + [relic_id]
+		gains.erase("relics")
 		for name in gains:
 			var amount = int(gains[name]) * int(eco.get("multiplier", 1))
 			if amount <= 0:

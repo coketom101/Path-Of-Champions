@@ -11,12 +11,12 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 5 Progression
 [x] levels 1-50 (editable table) [x] constellations (variants, bonus stars) [x] currencies [ ] quests/challenges/achievements [ ] legend levels [x] unlocks (rule-based) [x] adventure records on profile [x] mid-run saving
 ## Phase 6 Studio
-[x] studio model (undo/redo, duplicate, search, filter, validation, save, import/export) [x] card editor [x] power/relic editor [x] deck editor [x] battle (encounter) editor [~] champion editor (basic fields) [x] visual rule builder (trigger, conditions, effects, limits, nested effects, expressions) [x] playtest [x] constellation editor (0.10, drag and drop) [x] adventure map editor (0.10, drag and drop, playtest from any stop) [ ] reward editor [x] card item editor (0.13)
+[x] studio model (undo/redo, duplicate, search, filter, validation, save, import/export) [x] card editor [x] power/relic editor [x] deck editor [x] battle (encounter) editor [~] champion editor (basic fields) [x] visual rule builder (trigger, conditions, effects, limits, nested effects, expressions) [x] playtest [x] constellation editor (0.10, drag and drop) [x] adventure map editor (0.10, drag and drop, playtest from any stop) [x] reward editor (0.14) [x] card item editor (0.13) [~] settings screen (0.14: reward profile, replay pace, full screen)
 ## Phase 7-9
 [~] presentation pass (0.8: new menu, battle board, map, champion and studio screens) [x] pack manager (0.9: several packs, enable/disable, order, dependencies, overrides and conflicts, import/update/duplicate/export, version backups and restore) [x] sandbox (0.9: battle lab, hotseat, tools, replay, state inspector, sandbox profile) [ ] content, balancing, advanced AI, Windows export
 
 ## Next milestones (from the 0.11 gap audit, COVERAGE.md)
-1. Card items: item system, starting-deck items, item stops, card item editor (done in 0.13); reward editor (next).
+1. Card items: item system, starting-deck items, item stops, card item editor (done in 0.13); reward editor and settings (done in 0.14).
 2. Missing rules words: cost changes, discard and Toss, several targets, spell copying, Forge effect, Predict-style effects (original names), missing triggers, 10 missing keywords.
 3. Roster batches 2 and 3 (11+ original factions), more relics and adventure powers.
 4. Adventures 2-5 up to Nightmare, boss phases, missing stop types.

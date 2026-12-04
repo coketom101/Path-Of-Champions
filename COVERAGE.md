@@ -40,7 +40,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## Studio, sandbox, modes, packs
 - Done: card/power/relic/deck/battle editors with rule builder etc.; constellation and map editors; sandbox lab, tools, replay, state view, profile; normal and custom adventures; pack manager.
 - Partial: champion editor (basic fields); sandbox relic-combination switch and run-deck editing.
-- Done (0.13): card item editor (Items tab). Missing: reward editor; custom art import; weekly, Nightmare, monthly, endless, boss rush, randomised, daily seeded, draft, double champion, constellation challenge modes; art/music/sound in packs; file browser.
+- Done (0.13): card item editor (Items tab). Done (0.14): reward editor (Rewards tab: reward profiles with currencies per battle, per adventure, win and loss, relic payouts, multiplier) and a Settings screen (reward profile, sandbox replay pace, full screen; partial: no audio or key settings yet). Missing: custom art import; weekly, Nightmare, monthly, endless, boss rush, randomised, daily seeded, draft, double champion, constellation challenge modes; art/music/sound in packs; file browser.
 
 ## Interface, saves, testing, release
 - Done: all main screens; saves (profiles, progression, mid-run, backups, migration); tests and seeded simulator; this coverage report.

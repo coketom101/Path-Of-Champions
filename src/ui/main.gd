@@ -22,7 +22,8 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.13.0"
+const VERSION = "0.14.0"
+var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
 const CARD_WIDTH = 140
@@ -92,6 +93,7 @@ func _ready():
 		profile = saves.new_profile(PROFILE)
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
+	apply_settings()
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
 	show_menu()
@@ -313,7 +315,20 @@ func use_profile(name):
 		profile["sandbox"] = true
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
+	apply_settings()
 	run = null
+
+func save_profile():
+	saves.save(PROFILE, profile)
+
+# Applies profile settings that affect the window and pacing.
+func apply_settings():
+	var settings = profile.get("settings", {})
+	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
+	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
+		var want = DisplayServer.WINDOW_MODE_FULLSCREEN if settings.get("fullscreen", false) else DisplayServer.WINDOW_MODE_WINDOWED
+		if DisplayServer.window_get_mode() != want and (want == DisplayServer.WINDOW_MODE_FULLSCREEN or DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN):
+			DisplayServer.window_set_mode(want)
 
 func show_packs():
 	if packs_ui == null:
@@ -351,7 +366,7 @@ func sandbox_replay():
 	message = "Replaying %d action(s)..." % actions.size()
 	_refresh()
 	if is_inside_tree():
-		get_tree().create_timer(0.4).timeout.connect(replay_step)
+		get_tree().create_timer(step_delay).timeout.connect(replay_step)
 
 func replay_step():
 	if replay_queue.is_empty() or screen != "combat":
@@ -364,7 +379,7 @@ func replay_step():
 		ai_enabled = not battle_config.get("hotseat", false)
 	_refresh()
 	if not replay_queue.is_empty() and is_inside_tree():
-		get_tree().create_timer(0.4).timeout.connect(replay_step)
+		get_tree().create_timer(step_delay).timeout.connect(replay_step)
 
 func state_text():
 	var lines = ["Round %d   phase %s   priority P%d   seed %d" % [game.round_num, game.phase, game.priority, seed_used]]
@@ -1407,6 +1422,16 @@ func screenshot_setup(scenario):
 				studio.selected = "base:adv_ashen_road"
 				studio.on_duplicate()
 				studio.graph_node = "d1"
+			studio.show()
+		"settings":
+			menus.show_settings()
+		"studio_rewards":
+			packs_root = "user://shot_packs"
+			reload_content()
+			show_studio()
+			studio.select_kind("economy")
+			studio.selected = "base:economy_normal"
+			studio.on_duplicate()
 			studio.show()
 		"studio_items":
 			packs_root = "user://shot_packs"
