@@ -1,0 +1,1045 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_ixa",
+      "name": "Ixa Thrumm",
+      "card": "beyond:ixa",
+      "region": "The Starfall",
+      "homeland": "The Glass Crater",
+      "description": "Ixa crawled out of the burning sky-ship with one ear still tuned to the stars. She builds spires out of crater glass and waits for the hum to turn into an answer. Sometimes the answer is very, very large.",
+      "playstyle": "combo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_ixa",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_crater_glass",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:signal_spire",
+        "beyond:listening_drone"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:listening_drone",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Listening Drones start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:starlight_relay"
+            ]
+          },
+          "text": "Add a Starlight Relay to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:starlight_relay",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Starlight Relays start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_crater_glass"
+            ]
+          },
+          "text": "Unlock the Crater Glass relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:starwake_choir",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Starwake Choirs start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ixa",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tuning_shard",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Tuning Shards start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_quorra",
+      "name": "Quorra-Vel",
+      "card": "beyond:quorra",
+      "region": "The Starfall",
+      "homeland": "The Silent Hull",
+      "description": "Quorra-Vel catalogues worlds. She does not conquer them or hate them; she lifts their most interesting residents into the quiet of her hull, labels them neatly, and lets them go when she is done. Usually.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_quorra",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_silent_hull_key",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:hull_drone",
+        "beyond:specimen_jar"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hull_drone",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Hull Drones start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:study_chamber"
+            ]
+          },
+          "text": "Add a Study Chamber to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:specimen_jar",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Specimen Jars start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_silent_hull_key"
+            ]
+          },
+          "text": "Unlock the Silent Hull Key relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:probe_technician",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Probe Technicians start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:quorra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:specimen_jar",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Specimen Jars start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tractor_saucer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Tractor Saucers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_nnel",
+      "name": "Nnel the Many",
+      "card": "beyond:nnel",
+      "region": "The Starfall",
+      "homeland": "The Brood-Seed",
+      "description": "The sky-ship carried one passenger in a sealed jar, and the jar broke. Nnel is a colony that never stops changing: every morning a new shell, a new claw, a new hunger. It is very proud of its children.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_nnel",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_brood_seed_vial",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:spore_larva",
+        "beyond:gene_weaver"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spore_larva",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Spore Larvae start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:adaptive_carapace"
+            ]
+          },
+          "text": "Add a Adaptive Carapace to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rapid_evolution",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rapid Evolutions start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_brood_seed_vial"
+            ]
+          },
+          "text": "Unlock the Brood-Seed Vial relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:gene_weaver",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Gene Weavers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:nnel",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rapid_evolution",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rapid Evolutions start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hive_sire",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Hive Sires start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_hayato",
+      "name": "Hayato Kirisame",
+      "card": "beyond:hayato",
+      "region": "The Moonward Isles",
+      "homeland": "Kirisame Pass",
+      "description": "Hayato never draws first. He stands in the rain at the top of the pass and lets the challengers come, and the rain hides the moment his blade leaves the scabbard. Nobody has ever seen it. Nobody who was close enough.",
+      "playstyle": "control",
+      "themes": [
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_hayato",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_rain_worn_tsuba",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:rain_ronin",
+        "beyond:sheathed_blade"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rain_ronin",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rain Ronin start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:parry_and_riposte"
+            ]
+          },
+          "text": "Add a Parry and Riposte to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sheathed_blade",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sheathed Blades start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_rain_worn_tsuba"
+            ]
+          },
+          "text": "Unlock the Rain-Worn Tsuba relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:still_water_sentinel",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Still-Water Sentinels start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hayato",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:parry_and_riposte",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Parry and Ripostes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:dojo_master",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dojo Masters start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_chiyo",
+      "name": "Chiyo Hanabira",
+      "card": "beyond:chiyo",
+      "region": "The Moonward Isles",
+      "homeland": "Shirozakura Garden",
+      "description": "Chiyo tends the oldest cherry tree in the Isles, and the tree fights beside her. Every petal it drops is a spirit that lives for one breath and dies laughing. The tree has a great many petals.",
+      "playstyle": "aggro",
+      "themes": [
+        "death",
+        "swarm"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_chiyo",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_pressed_blossom_fan",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:blossom_dancer",
+        "beyond:wind_through_the_garden"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:blossom_dancer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Blossom Dancers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:hanami_ronin"
+            ]
+          },
+          "text": "Add a Hanami Ronin to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wind_through_the_garden",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Winds Through the Garden start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_pressed_blossom_fan"
+            ]
+          },
+          "text": "Unlock the Pressed-Blossom Fan relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:garden_keeper",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Garden Keepers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:chiyo",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:scatter_the_petals",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Scatter the Petals start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hanami_ronin",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Hanami Ronin start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_kuroha",
+      "name": "Kuroha",
+      "card": "beyond:kuroha",
+      "region": "The Moonward Isles",
+      "homeland": "Hollow Bamboo Village",
+      "description": "On moonless nights the village of Hollow Bamboo goes quiet, and its children practise being nothing at all. Kuroha was the best of them. You will not see her coming; you will only see who is suddenly missing.",
+      "playstyle": "tempo",
+      "themes": [
+        "evasion",
+        "removal"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_kuroha",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_moonless_kunai",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:shadow_genin",
+        "beyond:smoke_runner"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:shadow_genin",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Shadow Genin start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:moonless_hideout"
+            ]
+          },
+          "text": "Add a Moonless Hideout to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:shuriken_flurry",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Shuriken Flurries start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_moonless_kunai"
+            ]
+          },
+          "text": "Unlock the Moonless Kunai relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:smoke_runner",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Smoke Runners start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:kuroha",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:vanishing_smoke",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Vanishing Smokes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:night_watch_ambusher",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Night-Watch Ambushers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_hoshi",
+      "name": "Hoshi Amane",
+      "card": "beyond:hoshi",
+      "region": "Hikari Academy",
+      "homeland": "The Sealed Library",
+      "description": "Hoshi was the only first-year who could read the old seal-cards in the Academy library, so of course she was the one who opened the box. Now she has to catch every runaway spirit and bind it back into paper. She is starting to enjoy it.",
+      "playstyle": "midrange",
+      "themes": [
+        "removal",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_hoshi",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_wardens_bookmark",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:sealing_apprentice",
+        "beyond:binding_circle"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sealing_apprentice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Sealing Apprentices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:hall_of_sealed_cards"
+            ]
+          },
+          "text": "Add a Hall of Sealed Cards to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:binding_circle",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Binding Circles start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_wardens_bookmark"
+            ]
+          },
+          "text": "Unlock the Warden's Bookmark relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:card_wardens_owl",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Card Warden's Owls start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hoshi",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:release_the_seal",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Release the Seals start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:library_golem",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Library Golems start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_haru",
+      "name": "Haru Kazemiya",
+      "card": "beyond:haru",
+      "region": "Hikari Academy",
+      "homeland": "Class 3-B Rooftop",
+      "description": "Haru is not the strongest student at Hikari Academy, and he will tell you so before you ask. But when he shouts for his friends, every one of them comes running, and somehow that is always enough.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_haru",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_class_ribbon",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:transfer_student",
+        "beyond:club_president"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:transfer_student",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Transfer Students start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:power_of_friendship"
+            ]
+          },
+          "text": "Add a Power of Friendship to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rooftop_promise",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rooftop Promises start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_class_ribbon"
+            ]
+          },
+          "text": "Unlock the Class Ribbon relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:club_president",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Club Presidents start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:haru",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rooftop_promise",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rooftop Promises start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rival_turned_friend",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Rivals Turned Friends start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_kaiden",
+      "name": "Kaiden Hoshiro",
+      "card": "beyond:kaiden",
+      "region": "Hikari Academy",
+      "homeland": "The Dawn Gate",
+      "description": "Kaiden is a perfectly ordinary second-year who is late to class a lot. Nobody at Hikari Academy has worked out why he always vanishes just before the dawn-coloured giant appears over the city wall. Nobody except everybody.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "spells"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_kaiden",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_dawn_gate_crystal",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:defence_force_cadet",
+        "beyond:light_signal"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:defence_force_cadet",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Defence Force Cadets start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:dawn_vanguard"
+            ]
+          },
+          "text": "Add a Dawn Vanguard to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:beam_of_dawn",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Beams of Dawn start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_dawn_gate_crystal"
+            ]
+          },
+          "text": "Unlock the Dawn Gate Crystal relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:patrol_mech",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Patrol Mechs start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:kaiden",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:beam_of_dawn",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Beams of Dawn start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:dawn_vanguard",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dawn Vanguards start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

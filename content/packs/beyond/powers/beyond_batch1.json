@@ -1,0 +1,1398 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_ixa_1",
+      "name": "Faint Signal I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Signal Spire in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:signal_spire"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ixa"
+    },
+    {
+      "id": "beyond:star_ixa_2",
+      "name": "Carrier Wave",
+      "rarity": "legendary",
+      "text": "When an allied countdown ends, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ixa"
+    },
+    {
+      "id": "beyond:star_ixa_3",
+      "name": "Faint Signal III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Signal Spire and a Tuning Shard in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:signal_spire"
+            },
+            {
+              "op": "create",
+              "card": "beyond:tuning_shard"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ixa"
+    },
+    {
+      "id": "beyond:star_ixa_4",
+      "name": "Clear Channel",
+      "rarity": "legendary",
+      "text": "Round Start: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ixa"
+    },
+    {
+      "id": "beyond:star_ixa_5",
+      "name": "Landing Lights",
+      "rarity": "legendary",
+      "text": "When an allied countdown ends, heal your Nexus 2 and grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ixa"
+    },
+    {
+      "id": "beyond:star_ixa_6",
+      "name": "The Ark Answers",
+      "rarity": "legendary",
+      "text": "When an allied countdown ends, summon an Ark Sentinel (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ark_sentinel",
+              "count": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ixa"
+    },
+    {
+      "id": "beyond:star_quorra_1",
+      "name": "First Specimen I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Hull Drone in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hull_drone"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_quorra"
+    },
+    {
+      "id": "beyond:star_quorra_2",
+      "name": "Field Notes",
+      "rarity": "legendary",
+      "text": "When you capture a unit, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_quorra"
+    },
+    {
+      "id": "beyond:star_quorra_3",
+      "name": "First Specimen III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Hull Drone and a Specimen Jar in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hull_drone"
+            },
+            {
+              "op": "create",
+              "card": "beyond:specimen_jar"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_quorra"
+    },
+    {
+      "id": "beyond:star_quorra_4",
+      "name": "Catalogue",
+      "rarity": "legendary",
+      "text": "When you capture a unit, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_quorra"
+    },
+    {
+      "id": "beyond:star_quorra_5",
+      "name": "Containment Field",
+      "rarity": "legendary",
+      "text": "When you capture a unit, grant the captor +1|+2.",
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_quorra"
+    },
+    {
+      "id": "beyond:star_quorra_6",
+      "name": "The Grand Collection",
+      "rarity": "legendary",
+      "text": "Round Start: If you have captured 4 or more units, your strongest ally captures the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy",
+              "holder": "strongest_ally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "units_captured",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_quorra"
+    },
+    {
+      "id": "beyond:star_nnel_1",
+      "name": "First Hatch I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Spore Larva in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:spore_larva"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nnel"
+    },
+    {
+      "id": "beyond:star_nnel_2",
+      "name": "Hardy Strain",
+      "rarity": "legendary",
+      "text": "Round Start: Mutate your weakest ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "weakest_ally",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nnel"
+    },
+    {
+      "id": "beyond:star_nnel_3",
+      "name": "First Hatch III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Spore Larva and a Rapid Evolution in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:spore_larva"
+            },
+            {
+              "op": "create",
+              "card": "beyond:rapid_evolution"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nnel"
+    },
+    {
+      "id": "beyond:star_nnel_4",
+      "name": "Apex Strain",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nnel"
+    },
+    {
+      "id": "beyond:star_nnel_5",
+      "name": "Spore Cloud",
+      "rarity": "legendary",
+      "text": "When an ally dies, mutate a random ally (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "random_ally",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nnel"
+    },
+    {
+      "id": "beyond:star_nnel_6",
+      "name": "Perfect Organism",
+      "rarity": "legendary",
+      "text": "Round Start: Mutate your champions.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "ally_champions",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nnel"
+    },
+    {
+      "id": "beyond:star_hayato_1",
+      "name": "Wet Stone I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Rain Ronin in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:rain_ronin"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hayato"
+    },
+    {
+      "id": "beyond:star_hayato_2",
+      "name": "Patient Guard",
+      "rarity": "legendary",
+      "text": "When an ally blocks, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hayato"
+    },
+    {
+      "id": "beyond:star_hayato_3",
+      "name": "Wet Stone III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Rain Ronin and a Sheathed Blade in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:rain_ronin"
+            },
+            {
+              "op": "create",
+              "card": "beyond:sheathed_blade"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hayato"
+    },
+    {
+      "id": "beyond:star_hayato_4",
+      "name": "Second Cut",
+      "rarity": "legendary",
+      "text": "When an ally blocks, deal 1 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hayato"
+    },
+    {
+      "id": "beyond:star_hayato_5",
+      "name": "Mirror Stance",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your strongest ally Iai.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:iai",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hayato"
+    },
+    {
+      "id": "beyond:star_hayato_6",
+      "name": "The Last Downpour",
+      "rarity": "legendary",
+      "text": "When an ally blocks, grant it +2|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hayato"
+    },
+    {
+      "id": "beyond:star_chiyo_1",
+      "name": "First Bloom I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Blossom Dancer in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:blossom_dancer"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_chiyo"
+    },
+    {
+      "id": "beyond:star_chiyo_2",
+      "name": "Petal Rain",
+      "rarity": "legendary",
+      "text": "When an ally with Blossom dies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_chiyo"
+    },
+    {
+      "id": "beyond:star_chiyo_3",
+      "name": "First Bloom III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Blossom Dancer and a Wind Through the Garden in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:blossom_dancer"
+            },
+            {
+              "op": "create",
+              "card": "beyond:wind_through_the_garden"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_chiyo"
+    },
+    {
+      "id": "beyond:star_chiyo_4",
+      "name": "Spring Wind",
+      "rarity": "legendary",
+      "text": "Round Start: Summon a Petal Spirit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:petal_spirit",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_chiyo"
+    },
+    {
+      "id": "beyond:star_chiyo_5",
+      "name": "Sakura Storm",
+      "rarity": "legendary",
+      "text": "When an ally with Blossom dies, deal 1 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_chiyo"
+    },
+    {
+      "id": "beyond:star_chiyo_6",
+      "name": "Hanami",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your allies Blossom.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:blossom",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_chiyo"
+    },
+    {
+      "id": "beyond:star_kuroha_1",
+      "name": "Silent Steps I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Shadow Genin in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:shadow_genin"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kuroha"
+    },
+    {
+      "id": "beyond:star_kuroha_2",
+      "name": "Patient Shadows",
+      "rarity": "legendary",
+      "text": "Round Start: Grant the units in your hand +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kuroha"
+    },
+    {
+      "id": "beyond:star_kuroha_3",
+      "name": "Silent Steps III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Shadow Genin and a Vanishing Smoke in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:shadow_genin"
+            },
+            {
+              "op": "create",
+              "card": "beyond:vanishing_smoke"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kuroha"
+    },
+    {
+      "id": "beyond:star_kuroha_4",
+      "name": "Taste of Blood",
+      "rarity": "legendary",
+      "text": "When an enemy dies, grant the units in your hand +1|+0 (once a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kuroha"
+    },
+    {
+      "id": "beyond:star_kuroha_5",
+      "name": "Cloak of Night",
+      "rarity": "legendary",
+      "text": "When you summon an ally with Ambush, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:ambush"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kuroha"
+    },
+    {
+      "id": "beyond:star_kuroha_6",
+      "name": "Killing Moon",
+      "rarity": "legendary",
+      "text": "When you summon an ally with Ambush, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:ambush"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kuroha"
+    },
+    {
+      "id": "beyond:star_hoshi_1",
+      "name": "First Page I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Sealing Apprentice in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:sealing_apprentice"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hoshi"
+    },
+    {
+      "id": "beyond:star_hoshi_2",
+      "name": "Bookmark",
+      "rarity": "legendary",
+      "text": "When you create a card, heal your Nexus 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hoshi"
+    },
+    {
+      "id": "beyond:star_hoshi_3",
+      "name": "First Page III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Sealing Apprentice and a Binding Circle in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:sealing_apprentice"
+            },
+            {
+              "op": "create",
+              "card": "beyond:binding_circle"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hoshi"
+    },
+    {
+      "id": "beyond:star_hoshi_4",
+      "name": "Index Card",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your strongest ally Seal this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:seal",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hoshi"
+    },
+    {
+      "id": "beyond:star_hoshi_5",
+      "name": "Open the Book",
+      "rarity": "legendary",
+      "text": "When an ally kills a unit, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hoshi"
+    },
+    {
+      "id": "beyond:star_hoshi_6",
+      "name": "A Hundred Seals",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your allies Seal this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:seal",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hoshi"
+    },
+    {
+      "id": "beyond:star_haru_1",
+      "name": "New Friend I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Transfer Student in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:transfer_student"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_haru"
+    },
+    {
+      "id": "beyond:star_haru_2",
+      "name": "Lunch Together",
+      "rarity": "legendary",
+      "text": "When you summon an ally with Bonded, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bonded"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_haru"
+    },
+    {
+      "id": "beyond:star_haru_3",
+      "name": "New Friend III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Transfer Student and a Rooftop Promise in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:transfer_student"
+            },
+            {
+              "op": "create",
+              "card": "beyond:rooftop_promise"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_haru"
+    },
+    {
+      "id": "beyond:star_haru_4",
+      "name": "Class Photo",
+      "rarity": "legendary",
+      "text": "Round Start: If you have 3 or more allies, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_haru"
+    },
+    {
+      "id": "beyond:star_haru_5",
+      "name": "Study Group",
+      "rarity": "legendary",
+      "text": "When you summon an ally with Bonded, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bonded"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_haru"
+    },
+    {
+      "id": "beyond:star_haru_6",
+      "name": "Graduation Day",
+      "rarity": "legendary",
+      "text": "Round Start: If you have 5 or more allies, grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_haru"
+    },
+    {
+      "id": "beyond:star_kaiden_1",
+      "name": "Morning Bell I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Defence Force Cadet in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:defence_force_cadet"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kaiden"
+    },
+    {
+      "id": "beyond:star_kaiden_2",
+      "name": "Inner Light",
+      "rarity": "legendary",
+      "text": "Game Start: Gain 1 Light.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kaiden"
+    },
+    {
+      "id": "beyond:star_kaiden_3",
+      "name": "Morning Bell III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Defence Force Cadet and a Light Signal in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:defence_force_cadet"
+            },
+            {
+              "op": "create",
+              "card": "beyond:light_signal"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kaiden"
+    },
+    {
+      "id": "beyond:star_kaiden_4",
+      "name": "Sunrise Patrol",
+      "rarity": "legendary",
+      "text": "Round Start: Gain 1 Light.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kaiden"
+    },
+    {
+      "id": "beyond:star_kaiden_5",
+      "name": "Burning Heart",
+      "rarity": "legendary",
+      "text": "When you cast a spell, grant your champions +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kaiden"
+    },
+    {
+      "id": "beyond:star_kaiden_6",
+      "name": "Eternal Dawn",
+      "rarity": "legendary",
+      "text": "Round Start: Gain 1 Light and heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kaiden"
+    }
+  ]
+}

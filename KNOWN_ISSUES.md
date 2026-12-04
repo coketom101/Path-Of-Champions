@@ -183,3 +183,8 @@
 - Journeys only use the base template; no champion has hand-written legs yet, and pack champions use the same template. journeys.json is not loaded from user packs.
 - Library events use pool-less rewards, so a library event's card choice draws from the adventure's default card pool.
 - Burden items have no pictures; a damaged card shows the card's own art with the item's name.
+## Worlds Beyond pack (2026-12-04)
+- Mutations pick from Tough, Quick Attack, Overwhelm, Lifesteal, Regeneration, SpellShield and Challenger; a repeat roll of a keyword the unit already has is wasted.
+- Kaiden's giant forms are champion cards outside the level chain: he levels when he shrinks back (his giant form has no level-up of its own).
+- Iai only fires when the unit blocks, so Hayato depends on the enemy attacking; sims put him at 19/60, at the low end of mid-roster.
+- The pack's art is found art (old prints and paintings), so it looks different from the generated base art by design. Pack keywords have no icons yet (base keyword icons are only required for base keywords).

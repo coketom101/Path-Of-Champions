@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:abduct",
+      "name": "Abduct",
+      "text": "When summoned, I capture the weakest enemy. It comes back when I leave play.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:mutagen",
+      "name": "Mutagen",
+      "text": "When summoned, I mutate (gain a random keyword: Tough, Quick Attack, Overwhelm, Lifesteal, Regeneration, SpellShield or Challenger).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:iai",
+      "name": "Iai",
+      "text": "When I block, I draw and cut first: deal 2 to the attacker.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:blossom",
+      "name": "Blossom",
+      "text": "When I die, a petal falls: deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "petals",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:ambush",
+      "name": "Ambush",
+      "text": "When summoned, deal 1 to the weakest enemy for every 2 Power I have.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": {
+                "div": [
+                  {
+                    "stat": "power",
+                    "of": "self"
+                  },
+                  2
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "ambushes",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "self"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:seal",
+      "name": "Seal",
+      "text": "When I kill a unit, I seal it: create a copy of it in your hand.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "copy_to_hand",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "seals",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:bonded",
+      "name": "Bonded",
+      "text": "When summoned, if you have a champion on board, it and I get +1|+1 (a Bond forms).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bonds",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

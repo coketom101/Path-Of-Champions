@@ -86,6 +86,21 @@ THEMES = {
 }
 
 
+# Worlds Beyond pack (tools/beyond_batch1.py keeps the same table in PROFILE).
+BEYOND = {
+    "ixa": ("combo", ["engine"], "intermediate"), "quorra": ("control", ["removal"], "intermediate"),
+    "nnel": ("midrange", ["growth"], "beginner"), "hayato": ("control", ["defence"], "intermediate"),
+    "chiyo": ("aggro", ["death", "swarm"], "beginner"), "kuroha": ("tempo", ["evasion", "removal"], "expert"),
+    "hoshi": ("midrange", ["removal", "engine"], "intermediate"), "haru": ("midrange", ["swarm", "growth"], "beginner"),
+    "kaiden": ("midrange", ["growth", "spells"], "expert"),
+}
+for _key, (_style, _themes, _level) in BEYOND.items():
+    PLAYSTYLE[_style].append("beyond:champ_" + _key)
+    THEMES["beyond:champ_" + _key] = _themes
+    if _level != "intermediate":
+        DIFFICULTY[_level].append("beyond:champ_" + _key)
+
+
 def profile_of(cid):
     style = next((s for s, ids in PLAYSTYLE.items() if cid in ids), None)
     if style is None:
