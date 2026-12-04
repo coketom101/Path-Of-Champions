@@ -461,7 +461,8 @@ func test_nightmare_enemy_stats_grow_with_powers():
 	var ui = runner.make_adventure_ui()
 	if ui.saves.load_run(ui.PROFILE) != null:
 		ui.saves.delete_run(ui.PROFILE)
-	ui.start_adventure(NM, "base:champ_veyra", 83)
+	ui.start_adventure(ADV, "base:champ_veyra", 83)   # a fresh profile has the Nightmare locked
+	ui.run.state["adventure"] = NM
 	ui.run.state["powers"] = run.state["powers"].duplicate()
 	var text = ui.adventure_ui.node_details(ui.run.node("a1"))
 	check(text.contains("Enemy grows with your powers: stats +56%, effects +28%, +1 starting mana"), "map details show the growth: " + text)
