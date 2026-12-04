@@ -85,6 +85,10 @@ Generated adventures are normal adventures (they pass the validator) with `gener
 
 Decks, powers, encounters, keywords and manifests have no formal schema yet. `text` is not generated from effects.
 
+## 0.25
+- tutorials.json (base content): {"lessons": [{id, name, description, battle: an encounter config (plus `auto_keep`: skip both mulligans), steps: [{text, wait}]}]}. `wait` is one of continue, play_unit, play_spell, attack, block, pass, round, nexus_damage, kill, level_up, win; a step may set `skip_at_round`.
+- Deck codes: "POCDECK1." + base64 of JSON {"name", "cards": {card id: copies}}. Imported codes are untrusted: unknown cards are dropped and copies capped at 3.
+
 ## 0.24
 - Cards (optional): `rarity` (common, rare, epic, legendary; champion cards show as Champion), `region` (text up to 40; else the region of the champion that owns the card, else Neutral), `flavor` (text up to 300, shown in card details).
 

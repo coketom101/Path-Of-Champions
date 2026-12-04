@@ -28,6 +28,9 @@ SaveSystem (user://profiles)
 | Card library (rules / screen) (0.24) | src/content/card_library.gd, src/ui/cards_screen.gd |
 | Play local setup (0.24) | src/ui/local_screen.gd |
 | Sound effects and music, generated in code (0.24) | src/ui/sound.gd |
+| Tutorial lessons (0.25) | src/tutorial/tutorial.gd, content/base/tutorials.json |
+| Bot vs bot simulation (rules / screen) (0.25) | src/sim/batch_sim.gd, src/ui/sim_screen.gd |
+| Deckbuilder (rules / screen) (0.25) | src/content/deck_rules.gd, src/ui/deckbuilder_screen.gd |
 | Validator (dev, Python) | tools/validate_content.py |
 | Simulation, screenshots | tools/simulate_adventure.gd, tools/screenshot.gd |
 

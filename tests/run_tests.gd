@@ -74,7 +74,7 @@ func test_all_scripts_compile():
 			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd",
 			"res://src/progression/goals.gd", "res://src/adventure/map_generator.gd", "res://src/adventure/modes.gd",
 			"res://tools/simulate_adventure.gd", "res://tools/screenshot.gd", "res://src/packs/astralab_import.gd", "res://tools/import_astralab.gd",
-			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd"]:
+			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd", "res://src/tutorial/tutorial.gd", "res://src/sim/batch_sim.gd", "res://src/ui/sim_screen.gd", "res://src/content/deck_rules.gd", "res://src/ui/deckbuilder_screen.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -4136,6 +4136,184 @@ func test_play_local_setup():
 	check(ui.game.phase == "over" and ui.profile["wins"] == wins, "a hotseat game does not change your win record")
 	completed = true
 
+const BatchSim = preload("res://src/sim/batch_sim.gd")
+
+func test_batch_simulation():
+	var db = CardDB.new()
+	db.load_pack("res://content/base")
+	var a = {"deck": "base:starter_oren", "level": "normal", "style": "aggressive"}
+	var b = {"deck": "base:starter_brisa", "level": "easy", "style": "midrange"}
+	var sim = BatchSim.new(db)
+	sim.add_matchup(a, b, 6, 11)
+	check(sim.total_games() == 6 and sim.games_done() == 0 and not sim.is_done(), "a matchup is queued")
+	var frames = 0
+	while not sim.step(5) and frames < 5000:
+		frames += 1
+	check(sim.is_done() and sim.games_done() == 6, "step() plays everything a few ms at a time")
+	var st = sim.stats()
+	check(st["games"] == 6 and st["wins"][0] + st["wins"][1] + st["draws"] == 6, "every game is a win or a draw")
+	check(is_equal_approx(st["win_rate"][0], st["wins"][0] / 6.0) and st["avg_rounds"] >= 1.0, "win rate and rounds")
+	var r = sim.matchups[0]["results"]
+	check(r[0]["a_seat"] == 0 and r[1]["a_seat"] == 1 and r[2]["a_seat"] == 0, "seats swap every other game")
+	check(r[0]["seed"] == 11 and r[5]["seed"] == 16, "seeds count up from the first seed")
+	var loser_hit = true
+	for x in r:
+		if x["winner"] >= 0 and x["damage"][x["winner"]] < 20:
+			loser_hit = false
+	check(loser_hit, "the winner dealt the loser's whole Nexus (20) in damage")
+	check(st["avg_played"][0] > 0 and st["avg_played"][1] > 0, "cards played are counted for both sides")
+	var cards = sim.card_stats(0)
+	check(not cards.is_empty() and cards.all(func(c): return db.cards.has(c["id"]) and c["wins"] <= c["games"] and c["games"] <= 6), "card stats use base card ids")
+	# Same settings, same results.
+	var again = BatchSim.new(db)
+	again.add_matchup(a, b, 6, 11)
+	again.run_all()
+	var same = true
+	for i in range(6):
+		if again.matchups[0]["results"][i]["winner"] != r[i]["winner"] or again.matchups[0]["results"][i]["rounds"] != r[i]["rounds"]:
+			same = false
+	check(same, "seeded games repeat exactly")
+	# Two matchups: totals and per-matchup stats.
+	var two = BatchSim.new(db)
+	two.add_matchup(a, b, 2, 1)
+	two.add_matchup(a, {"deck": "base:starter_veyra", "level": "easy", "style": "midrange"}, 3, 1, 12)
+	two.run_all()
+	check(two.stats(0)["games"] == 2 and two.stats(1)["games"] == 3 and two.stats()["games"] == 5, "stats per matchup and overall")
+	check(two.matchups[1]["results"].all(func(x): return x["winner"] < 0 or x["damage"][x["winner"]] >= 12), "the Nexus setting is used")
+	completed = true
+
+func test_simulation_screen():
+	var ui = make_studio_ui("sim")
+	ui.menus.battles_tab = "sim"
+	ui.menus.show_battles()
+	var sc = ui.menus.sim_screen
+	check(ui.screen == "battles" and sc != null, "Simulation is a Battles tab")
+	var ids = sc.deck_ids()
+	check(ids.size() >= 2 and sc.sides[0]["deck"] == ids[0] and sc.sides[1]["deck"] == ids[1], "two decks are picked to start")
+	check(sc.progress_text() == "", "nothing run yet")
+	sc.sides[0]["deck"] = "base:starter_oren"
+	sc.sides[1]["deck"] = "base:starter_kael"
+	sc.set_level(1, "easy")
+	sc.games = 4
+	sc.first_seed = 3
+	sc.run()
+	check(not sc.running and sc.sim.games_done() == 4 and sc.progress_text() == "4 games played", "Run plays the games")
+	check(sc.sim.matchups[0]["b"]["level"] == "easy" and sc.sim.matchups[0]["first_seed"] == 3, "the settings are used")
+	check(ui.render_count > 0 and ui.screen == "battles", "results are shown")
+	sc.set_results_tab("cards")
+	sc.set_card_side(1)
+	check(sc.results_tab == "cards" and sc.card_side == 1, "card results for either side")
+	sc.set_view("all")
+	sc.games = 1
+	sc.run()
+	check(sc.sim.matchups.size() == ids.size() and sc.sim.games_done() == ids.size(), "All decks plays Side 1 against every deck")
+	var rows = sc.matchup_rows()
+	check(rows.size() == ids.size(), "one row per opponent")
+	var sorted = true
+	for i in range(1, rows.size()):
+		if rows[i]["win_rate"] < rows[i - 1]["win_rate"]:
+			sorted = false
+	check(sorted, "worst matchups first")
+	sc.set_results_tab("results")
+	check(sc.win_bar(sc.sim.stats()).get_child_count() >= 1, "the win bar has a part per outcome")
+	completed = true
+
+const DeckRules = preload("res://src/content/deck_rules.gd")
+
+func test_deck_rules():
+	var db = CardDB.new()
+	db.load_pack("res://content/base")
+	var r = DeckRules.new(db)
+	check(r.size() == 0 and r.pool().size() > 50, "an empty deck and a card pool")
+	check(not r.pool().has("base:veyra_2") and r.pool().has("base:veyra"), "levelled forms and tokens stay out of the pool")
+	check(r.add("base:recruit") and r.add("base:recruit") and r.add("base:recruit") and not r.add("base:recruit"), "up to 3 copies")
+	check(r.why_not("base:recruit") == "Up to 3 copies of a card.", "the reason is given")
+	check(not r.add("base:veyra_2") and r.why_not("nope") != "", "tokens and unknown cards can't be added")
+	var champs = 0
+	for id in r.pool():
+		if db.cards[id].get("champion", false):
+			for i in range(3):
+				if r.add(id):
+					champs += 1
+	check(champs == 6 and r.champion_count() == 6, "up to 6 champion cards")
+	check(r.rows()[0]["id"] != "base:recruit" and db.cards[r.rows()[0]["id"]].get("champion", false), "champions are listed first")
+	var curve = r.curve()
+	var total = 0
+	for n in curve:
+		total += n
+	check(curve.size() == 8 and total == r.size() and curve[int(db.cards["base:recruit"]["cost"])] >= 3, "mana curve")
+	check(r.remove("base:recruit") and r.copies("base:recruit") == 2 and not r.remove("base:spark"), "remove a copy")
+	check(r.notes().has("%d of 40 cards." % r.size()), "notes say how far from 40")
+	r.add("base:spark")
+	r.add("base:spark")
+	check(r.size() == 10 and r.main_champion() != "" and r.can_save(), "a main champion, and it can be saved at 10+ cards")
+	r.deck["name"] = "  "
+	check(not r.can_save(), "a deck needs a name")
+	r.deck["name"] = "Test"
+	var code = DeckRules.export_code(r.deck)
+	check(code.begins_with("POCDECK1."), "deck code")
+	var back = DeckRules.new(db).import_code(code)
+	check(back.has("deck") and back["deck"]["cards"] == r.deck["cards"] and back["deck"]["name"] == "Test" and back["dropped"] == 0, "the code reads back")
+	var bad = {"name": "Bad", "cards": {"base:recruit": 9, "nope:card": 2, "base:veyra_2": 1, "base:spark": "x"}}
+	var odd = DeckRules.new(db).import_code(DeckRules.CODE_PREFIX + Marshalls.utf8_to_base64(JSON.stringify(bad)))
+	check(odd.has("deck") and odd["deck"]["cards"] == {"base:recruit": 3} and odd["dropped"] == 3, "imported codes are checked: unknown cards dropped, copies capped")
+	check(DeckRules.new(db).import_code("hello").has("error") and DeckRules.new(db).import_code("POCDECK1.!!!!").has("error"), "bad codes are refused")
+	completed = true
+
+func test_deckbuilder_screen():
+	var ui = make_studio_ui("decks")
+	ui.show_cards()
+	ui.cards_ui.set_tab("decks")
+	var d = ui.cards_ui.decks
+	check(ui.screen == "cards" and d != null and d.my_deck_ids().is_empty(), "the Deckbuilder tab starts with no decks of your own")
+	d.new_deck()
+	check(d.is_new and d.rules.size() == 0 and not d.pool_ids.is_empty(), "a new deck opens the editor with the card pool")
+	d.filters["kinds"] = ["champion"]
+	d.refresh()
+	check(d.pool_ids.all(func(id): return ui.db.cards[id].get("champion", false)), "the pool filters by type")
+	d.add_card("base:oren")
+	d.add_card("base:oren")
+	d.filters = {"text": "", "costs": [], "kinds": []}
+	for id in ["base:recruit", "base:shieldbearer", "base:spark", "base:troll"]:
+		for i in range(4):
+			d.add_card(id)
+	check(d.rules.size() == 14 and d.note == "Up to 3 copies of a card.", "adding cards, with the limit shown")
+	d.rules.deck["name"] = "My Test Deck"
+	check(d.save() and d.my_deck_ids().size() == 1 and not d.is_new, "the deck is saved to your pack")
+	var id = d.my_deck_ids()[0]
+	check(id.begins_with("custom:") and ui.db.decks.has(id) and ui.db.decks[id]["cards"]["base:oren"] == 2, "and loaded into the game")
+	check(d.note.begins_with("Saved.") and d.note.contains("14 of 40 cards."), "the save says what is left")
+	d.remove_card("base:oren")
+	d.save()
+	check(ui.db.decks[id]["cards"]["base:oren"] == 1 and d.my_deck_ids().size() == 1, "editing saves over the same deck")
+	d.export_deck()
+	var code = d.code
+	d.close_editor()
+	check(d.editing == "" and d.rules == null, "Done goes back to the list")
+	d.import_text = code
+	d.import_deck()
+	check(d.is_new and d.rules.deck["cards"] == ui.db.decks[id]["cards"], "a deck code opens as a new deck")
+	d.close_editor()
+	d.duplicate_deck(id)
+	check(d.my_deck_ids().size() == 2, "copy a deck")
+	d.copy_deck("base:starter_oren")
+	check(d.is_new and d.rules.deck["cards"] == ui.db.decks["base:starter_oren"]["cards"], "start from any deck")
+	d.close_editor()
+	d.delete_deck(id)
+	check(d.my_deck_ids().size() == 2 and d.confirm_delete == id, "delete asks once")
+	d.delete_deck(id)
+	check(d.my_deck_ids().size() == 1 and not ui.db.decks.has(id), "then deletes")
+	var lc = load("res://src/ui/local_screen.gd").new(ui)
+	check(lc.deck_ids().has(d.my_deck_ids()[0]), "your decks can be played in Play local")
+	d.new_deck()
+	d.add_card("base:recruit")
+	check(not d.save() and d.my_deck_ids().size() == 1, "a deck under 10 cards isn't saved")
+	d.close_editor()
+	for x in d.my_deck_ids():
+		d.model().delete("decks", x)
+	d.model().save_pack()
+	completed = true
+
 const Sound = preload("res://src/ui/sound.gd")
 
 func test_sounds_are_made_in_code():
@@ -4173,4 +4351,69 @@ func test_sounds_are_made_in_code():
 	ui._refresh()
 	check(ui.sound.played.size() == n, "only once")
 	ui.free()
+	completed = true
+
+const Tutorial = preload("res://src/tutorial/tutorial.gd")
+
+func test_tutorial_lessons():
+	var d = CardDB.new()
+	d.load_pack("res://content/base")
+	var all = Tutorial.lessons()
+	check(all.size() >= 6, "six lessons")
+	for l in all:
+		check(Tutorial.check(l, d).is_empty(), "lesson %s data is valid: %s" % [l["id"], str(Tutorial.check(l, d))])
+	var ui = make_studio_ui("tutorial")
+	ui.profile["tutorials"] = {}
+	ui.menus.show_tutorials()
+	check(ui.screen == "tutorials", "the lesson list opens")
+	var bot = AIPlayer.new("aggressive", "hard")
+	for l in all:
+		ui.start_tutorial(l["id"])
+		check(ui.tutorial != null and ui.battle_name.begins_with("Tutorial"), "%s starts" % l["id"])
+		if l["battle"].get("auto_keep", false):
+			check(ui.game.phase != "mulligan", "%s skips the mulligan" % l["id"])
+		var steps = 0
+		var seen = {}
+		while not ui.tutorial.finished and ui.game.phase != "over" and steps < 2000:
+			steps += 1
+			seen[ui.tutorial.step] = true
+			if ui.tutorial.current().get("wait", "") == "continue":
+				ui.on_tutorial_continue()
+				continue
+			var p = ui.game.priority if ui.game.phase != "mulligan" else 0
+			if p != 0 and not ui.game.choices.is_empty():
+				p = ui.game.choices[0]["player"]
+			ui._do(bot.choose(ui.game, 0))
+		ui._refresh()
+		if not ui.tutorial.finished:
+			print("LESSON ", l["id"], " nexus ", ui.game.players[0]["nexus"], "/", ui.game.players[1]["nexus"], " winner ", ui.game.winner, " log ", ui.game.log_lines.slice(-8))
+		check(ui.tutorial.finished, "%s can be finished (step %d of %d, round %d)" % [l["id"], ui.tutorial.step, ui.tutorial.steps().size(), ui.game.round_num])
+		check(ui.profile.get("tutorials", {}).has(l["id"]), "%s is marked done" % l["id"])
+	check(ui.next_lesson_id() == "", "the last lesson has no next one")
+	ui.menus.show_menu()
+	completed = true
+
+func test_tutorial_steps_wait_for_the_right_thing():
+	var d = CardDB.new()
+	d.load_pack("res://content/base")
+	var l = Tutorial.find("summoning")
+	var t = Tutorial.new(l)
+	var gm = Combat.new(d, 3)
+	gm.setup(Tutorial.battle_config(l))
+	gm.apply({"type": "mulligan", "player": 0, "indices": []})
+	gm.apply({"type": "mulligan", "player": 1, "indices": []})
+	t.update(gm)
+	check(t.step == 0 and t.current()["wait"] == "continue", "the first tip waits for Continue")
+	t.press_continue(gm)
+	check(t.step == 1 and t.current()["wait"] == "play_unit", "then for a unit")
+	t.update(gm)
+	check(t.step == 1, "nothing happened yet")
+	var i = gm.players[0]["hand"].find("base:recruit")
+	check(gm.apply({"type": "play", "player": 0, "index": i}), "summon the recruit")
+	t.update(gm)
+	check(t.step == 2 and t.current()["wait"] == "pass", "a unit moves it on to passing")
+	check(gm.apply({"type": "pass", "player": 1}), "the enemy answers")
+	check(gm.apply({"type": "pass", "player": 0}), "pass")
+	t.update(gm)
+	check(t.step >= 3, "passing moves on (and round 2 has begun, so that step is already done)")
 	completed = true

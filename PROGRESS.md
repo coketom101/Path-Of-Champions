@@ -233,3 +233,26 @@ Thomas asked to use astralab.win as the baseline. He allowed the site in the clo
 - Cards can now set `rarity`, `region` and `flavor` (schema, validator and studio card editor); flavour text shows in card details. Custom level-up counters read as words ("masks worn").
 - Tests: 158 GDScript tests (2414 checks), 21 Python tests.
 Next: astralab's tutorial (a guided first battle), a Simulation screen (bot vs bot matchups with win rates), a deckbuilder screen, then balance options for the Astralab packs, animations and the Windows build.
+
+## Version 0.25 (2026-12-04): tutorial, Simulation and Deckbuilder
+Three more features from the astralab.win baseline, made in this game's own style with original text.
+- Tutorial (menu > Tutorial; src/tutorial/tutorial.gd + content/base/tutorials.json):
+  - Six lessons: summoning, attacking, blocking, spells, champions, and a first full battle against an easy bot.
+  - A tip panel walks through each lesson. Each step waits for the right move (play a unit, attack, block, cast a spell, pass, damage the Nexus, level up, win) or for Continue, with a step count.
+  - Losing a lesson offers Try again; finishing one offers the next. The menu shows how many lessons are done. Lessons are content, so packs and the studio can add more.
+- Simulation (Battles > Simulation; src/sim/batch_sim.gd + src/ui/sim_screen.gd):
+  - Two bots, each with a level (Easy, Normal, Hard), a style and a deck. Set the number of games, the first seed and the starting Nexus.
+  - Matchup plays one deck against another; All decks plays Side 1's deck against every deck, worst matchups first.
+  - Results: win rates with a win bar, average rounds, Nexus damage dealt, cards played, and how often the first seat won. Seats swap every other game; each side keeps its bot and deck.
+  - Cards: for either side, how many games each card was played in and how often its side won those games.
+  - Games run a few milliseconds per frame, so the screen stays responsive, and can be stopped. The same settings give the same results.
+- Deckbuilder (Cards > Deckbuilder; src/content/deck_rules.gd + src/ui/deckbuilder_screen.gd):
+  - Your own decks as tiles with their champions' art: New deck, copy any deck, edit, copy, delete (asks once).
+  - The editor shows the card pool (search, type and cost filters; click a card to add it, with a copy count on it) beside the deck (name, cards out of 40, champions out of 6, mana curve, card list with - and +).
+  - Limits: up to 3 copies of a card and 6 champion cards; tokens and levelled forms can't be added. A deck can be saved from 10 cards, and the save notes what is left (for example "25 of 40 cards").
+  - Deck codes: "Deck code" copies a code to the clipboard; pasting one imports it as a new deck. Codes are checked as untrusted text (unknown cards dropped, copies capped).
+  - Decks are saved to your own pack and loaded at once, so they appear in Play local, Simulation and the studio.
+- Labels in grids no longer wrap one letter per line.
+- First balance read from the Simulation screen: Ashmask's starter deck on Hard wins 76% against every deck on Normal, but 0% against the three Astralab pack decks.
+- Tests: 164 GDScript tests (2520 checks), 21 Python tests.
+Next: balance options for the Astralab packs and star powers for the imported champions, animations, effects level and playback speed settings, and the Windows build.

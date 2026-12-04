@@ -26,4 +26,4 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 8. AI look-ahead, difficulty levels, paced enemy turns (done in 0.22); more styles next.
 9. Animations, settings, audio (done in 0.24), art import (card images from packs done in 0.23), accessibility, balance reports, Windows build.
 10. Astralab import (done in 0.23); new original champions Oren and Brisa (0.23).
-11. astralab.win baseline (0.24): Cards library, Undo/Redo, Auto pass, keyword hover boxes, card frames per type, Play local, vs splash, sound and music (done). Next from it: tutorial, Simulation screen, deckbuilder.
+11. astralab.win baseline (0.24): Cards library, Undo/Redo, Auto pass, keyword hover boxes, card frames per type, Play local, vs splash, sound and music (done). Tutorial, Simulation screen and Deckbuilder (done in 0.25). Next from it: effects level and playback speed settings.

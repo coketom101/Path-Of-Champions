@@ -5,6 +5,7 @@ const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
+const SimScreen = preload("res://src/ui/sim_screen.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -90,11 +91,11 @@ func _menu_item(parent, text, caption, callback, tip = ""):
 	b.caption = caption
 	b.text = "    " + text
 	b.tooltip_text = tip
-	b.custom_minimum_size = Vector2(460, 38)
+	b.custom_minimum_size = Vector2(460, 34)
 	var f = UITheme.display(700, 4)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", 26)
+	b.add_theme_font_size_override("font_size", 23)
 	b.add_theme_color_override("font_color", UITheme.TEXT)
 	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
 	b.pressed.connect(callback)
@@ -155,7 +156,7 @@ func show_menu():
 	spacer.custom_minimum_size.y = 18
 	left.add_child(spacer)
 	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 4)
+	col.add_theme_constant_override("separation", 0)
 	left.add_child(col)
 	var saved = ui.saves.load_run(ui.PROFILE)
 	if saved != null:
@@ -174,12 +175,16 @@ func show_menu():
 		ab.add_theme_color_override("font_color", UITheme.FAINT)
 	else:
 		_menu_item(col, "ADVENTURE", "", show_adventures, "Choose an adventure or a mode (random maps, daily, weekly, boss rush, endless) and a champion")
+	var lessons_done = ui.profile.get("tutorials", {}).size()
+	var lesson_count = ui.Tutorial.lessons().size()
+	_menu_item(col, "TUTORIAL", "" if lessons_done == 0 or lessons_done >= lesson_count else "%d of %d lessons done" % [lessons_done, lesson_count],
+		show_tutorials, "Short guided lessons: summoning, attacking, blocking, spells, champions and a first battle")
 	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
-	_menu_item(col, "CARDS", "", ui.show_cards, "Every card, with filters for cost, region, type, rarity, set and keyword")
+	_menu_item(col, "CARDS", "", ui.show_cards, "Every card with filters, and the deckbuilder for your own decks")
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
 	_menu_item(col, "QUESTS", "Legend %d%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else ""],
 		show_quests, "Legend level, daily, weekly and monthly quests, and achievements")
-	_menu_item(col, "BATTLES", "", show_battles, "Play local: any two decks, vs the bot or hotseat. Set battles: fixed fights")
+	_menu_item(col, "BATTLES", "", show_battles, "Play local: any two decks, vs the bot or hotseat. Simulation: bots play many games for win rates. Set battles: fixed fights")
 	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
 	_menu_item(col, "SANDBOX", "Sandbox profile is on" if ui.PROFILE == "sandbox" else "", ui.show_sandbox,
 		"Battle lab with every testing tool, and a separate profile with everything unlocked")
@@ -851,18 +856,25 @@ func _on_claim(id):
 # ---------- single battles ----------
 var battles_tab = "local"
 var local = null
+var sim_screen = null
 
 func show_battles():
 	ui.screen = "battles"
 	var page = _header("Battles")
 	var tabs = HBoxContainer.new()
 	page.add_child(tabs)
-	for t in [["local", "Play local"], ["set", "Set battles"]]:
+	for t in [["local", "Play local"], ["sim", "Simulation"], ["set", "Set battles"]]:
 		UITheme.tab(ui._add_button(tabs, t[1], func(): battles_tab = t[0]; show_battles()), battles_tab == t[0]).custom_minimum_size = Vector2(0, 36)
 	if battles_tab == "local":
 		if local == null:
 			local = LocalScreen.new(ui)
 		local.show(page)
+		ui.render_count += 1
+		return
+	if battles_tab == "sim":
+		if sim_screen == null:
+			sim_screen = SimScreen.new(ui)
+		sim_screen.show(page)
 		ui.render_count += 1
 		return
 	var scroll = ScrollContainer.new()
@@ -904,6 +916,45 @@ func show_battles():
 		var go = ui._add_button(row, "Fight", ui.start_game.bind(id))
 		UITheme.primary(go)
 		go.custom_minimum_size = Vector2(90, 40)
+		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ui.render_count += 1
+
+# ---------- tutorial ----------
+func show_tutorials():
+	ui.screen = "tutorials"
+	var page = _header("Tutorial")
+	ui._add_label(page, "Short lessons with a guide at your side. Each one is a small battle; the tips move on as you play.", 14, UITheme.DIM)
+	var done = ui.profile.get("tutorials", {})
+	var all = ui.Tutorial.lessons()
+	var grid = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
+	page.add_child(grid)
+	for i in range(all.size()):
+		var l = all[i]
+		var panel = PanelContainer.new()
+		panel.custom_minimum_size = Vector2(600, 96)
+		grid.add_child(panel)
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 14)
+		panel.add_child(row)
+		var num = ui._add_label(row, str(i + 1), 34)
+		UITheme.heading(num, 34, UITheme.GOLD if done.has(l["id"]) else UITheme.DIM, 0, 800)
+		num.custom_minimum_size.x = 40
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(col)
+		var t = ui._add_label(col, str(l["name"]).to_upper(), 17)
+		UITheme.heading(t, 17, UITheme.GOLD, 2, 700)
+		ui._add_label(col, str(l.get("description", "")), 13, UITheme.DIM)
+		if done.has(l["id"]):
+			ui._add_label(col, "Done", 12, UITheme.GOOD)
+		var go = ui._add_button(row, "Play" if not done.has(l["id"]) else "Again", ui.start_tutorial.bind(l["id"]))
+		if not done.has(l["id"]):
+			UITheme.primary(go)
+		go.custom_minimum_size = Vector2(100, 40)
 		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui.render_count += 1
 

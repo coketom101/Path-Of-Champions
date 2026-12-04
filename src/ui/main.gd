@@ -21,12 +21,13 @@ const PackManager = preload("res://src/packs/pack_manager.gd")
 const PacksScreen = preload("res://src/ui/packs_screen.gd")
 const CardsScreen = preload("res://src/ui/cards_screen.gd")
 const Sound = preload("res://src/ui/sound.gd")
+const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.24.0"
+const VERSION = "0.25.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -73,6 +74,7 @@ var cards_ui = null
 var sound = null         # Sound node: effects and music
 var log_seen = 0         # battle log lines already turned into sounds
 var over_sounded = false
+var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
 var intro = {}           # {names, decks}: a "vs" splash shown once when a local battle starts
 var show_tools = false
 var show_state = false
@@ -290,6 +292,7 @@ func show_run():
 func start_run_battle():
 	_reset_animation_memory()
 	redo_stack = []
+	tutorial = null
 	var cfg = run.encounter_config()
 	game = Combat.new(db, run.state["combat"]["seed"])
 	game.setup(cfg)
@@ -369,6 +372,14 @@ func start_config(enc, seed_value = -1):
 	battle_name = enc.get("name", "Battle")
 	game = Combat.new(db, seed_value)
 	game.setup(enc)
+	tutorial = null
+	if enc.has("tutorial"):
+		var lesson = Tutorial.find(enc["tutorial"])
+		if lesson != null:
+			tutorial = Tutorial.new(lesson)
+	if enc.get("auto_keep", false):
+		for side in range(2):
+			game.apply({"type": "mulligan", "player": side, "indices": []})
 	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"), ai_level(enc["enemy"]))
 	ai_token += 1
 	screen = "combat"
@@ -573,7 +584,7 @@ func _advance():
 		break
 	if game.phase == "over" and not recorded:
 		recorded = true
-		if not game.sandbox and ai_enabled:
+		if not game.sandbox and ai_enabled and tutorial == null:
 			if game.winner == 0:
 				profile["wins"] += 1
 			elif game.winner == 1:
@@ -753,7 +764,7 @@ func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
 	# Short labels beside other controls would otherwise collapse to one letter per line.
-	if (parent is HBoxContainer or parent is HFlowContainer) and text.length() < 48 and not text.contains("\n"):
+	if (parent is HBoxContainer or parent is HFlowContainer or parent is GridContainer) and text.length() < 48 and not text.contains("\n"):
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	parent.add_child(l)
 	return l
@@ -833,6 +844,8 @@ func _refresh():
 	_build_table(table)
 	_build_right(right)
 	_build_overlays()
+	if tutorial != null:
+		_tutorial_panel()
 	_sounds_from_changes()
 	_remember_state()
 	if not intro.is_empty():
@@ -1287,6 +1300,82 @@ func _fit_inspect(row):
 		return
 	var h = row.get_combined_minimum_size().y
 	inspect_panel.position.y = max(0.0, min(inspect_panel.position.y, 772 - h))
+
+# ---------- tutorial ----------
+func start_tutorial(id):
+	var lesson = Tutorial.find(id)
+	if lesson == null:
+		return
+	start_config(Tutorial.battle_config(lesson), 1000 + Tutorial.lessons().find(lesson))
+
+func next_lesson_id():
+	var all = Tutorial.lessons()
+	for i in range(all.size() - 1):
+		if all[i]["id"] == tutorial.lesson["id"]:
+			return all[i + 1]["id"]
+	return ""
+
+func on_tutorial_continue():
+	if tutorial != null:
+		tutorial.press_continue(game)
+		_click()
+		_refresh()
+
+# The lesson card at the top left: lesson name, step count, the tip, and Continue when the step asks for it.
+func _tutorial_panel():
+	tutorial.update(game)
+	if tutorial.finished and not profile.get("tutorials", {}).has(tutorial.lesson["id"]):
+		if not profile.has("tutorials"):
+			profile["tutorials"] = {}
+		profile["tutorials"][tutorial.lesson["id"]] = true
+		save_profile()
+		if sound != null:
+			sound.play("level_up")
+	var panel = PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.97), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
+	panel.position = Vector2(4, 40)
+	panel.custom_minimum_size = Vector2(330, 0)
+	panel.z_index = 10
+	var overlay = Control.new()
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen_root.add_child(overlay)
+	overlay.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+	var head = HBoxContainer.new()
+	v.add_child(head)
+	var t = _add_label(head, str(tutorial.lesson.get("name", "")).to_upper(), 13)
+	UITheme.heading(t, 13, UITheme.GOLD, 3, 700)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var n = tutorial.steps().size()
+	_add_label(head, "%d/%d" % [min(tutorial.step + 1, n), n], 12, UITheme.DIM)
+	if tutorial.finished:
+		_add_label(v, "Lesson complete!", 15, UITheme.GOOD).custom_minimum_size.x = 300
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		v.add_child(row)
+		var next = next_lesson_id()
+		if next != "":
+			UITheme.primary(_bar_button(row, "Next lesson", start_tutorial.bind(next)))
+		_bar_button(row, "Lessons", menus.show_tutorials)
+		return
+	if tutorial.lost(game):
+		_add_label(v, "Not this time. Try the lesson again?", 14, UITheme.BAD).custom_minimum_size.x = 300
+		var row2 = HBoxContainer.new()
+		row2.add_theme_constant_override("separation", 8)
+		v.add_child(row2)
+		UITheme.primary(_bar_button(row2, "Try again", start_tutorial.bind(tutorial.lesson["id"])))
+		_bar_button(row2, "Lessons", menus.show_tutorials)
+		return
+	var tip = _add_label(v, str(tutorial.current().get("text", "")), 14)
+	tip.custom_minimum_size.x = 306
+	if tutorial.current().get("wait", "") == "continue":
+		var b = _bar_button(v, "Continue", on_tutorial_continue)
+		UITheme.primary(b)
+		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	else:
+		_add_label(v, "Do it to go on.", 11, UITheme.FAINT)
 
 # The "vs" splash: both sides' names, decks and champions, then it fades away (or on a click).
 func _show_intro(info):
@@ -1980,6 +2069,43 @@ func screenshot_setup(scenario):
 				_card_widget(flow4, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
 		"library":
 			show_cards()
+		"tutorials":
+			profile["tutorials"] = {"summoning": true}
+			menus.show_tutorials()
+		"tutorial_battle":
+			start_tutorial("summoning")
+			tutorial.press_continue(game)
+			_refresh()
+		"simulation", "simulation_all", "simulation_cards", "simulation_live":
+			menus.battles_tab = "sim"
+			menus.show_battles()
+			var sc = menus.sim_screen
+			sc.sides[0] = {"deck": "base:starter_oren", "level": "hard", "style": "aggressive"}
+			sc.sides[1] = {"deck": "base:starter_brisa", "level": "normal", "style": "midrange"}
+			sc.games = 30 if scenario == "simulation" else 4
+			if scenario == "simulation_all":
+				sc.view = "all"
+			if scenario == "simulation_live":
+				sc.games = 200
+				sc.run()
+				return
+			sc.sim = sc.build()
+			sc.sim.run_all()
+			sc.results_tab = "cards" if scenario == "simulation_cards" else "results"
+			menus.show_battles()
+		"deckbuilder", "deckbuilder_edit":
+			show_cards()
+			cards_ui.set_tab("decks")
+			var d = cards_ui.decks
+			if scenario == "deckbuilder" and d.my_deck_ids().size() < 3:
+				for src in ["base:starter_oren", "base:starter_brisa", "base:starter_veyra"]:
+					d.copy_deck(src)
+					d.save()
+				d.close_editor()
+			if scenario == "deckbuilder_edit":
+				d.copy_deck("base:starter_oren")
+				d.rules.deck["name"] = "Ashmask Tempo"
+				d.refresh()
 		"local":
 			menus.show_battles()
 			menus.local.decks = ["base:starter_oren", "astra_elight:deck"]

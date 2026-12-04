@@ -1,4 +1,13 @@
 # Test report (2026-12-04)
+## Version 0.25 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 2520 checks, 0 failures, 164 tests. New checks:
+- Tutorial: every lesson is played to the end by a bot pressing Continue, and each finishes; steps wait for the right move (a pass only counts when it is yours, a unit only when played), Continue only works on Continue steps, and progress is saved.
+- Simulation: games run a few milliseconds at a time and all finish; every game is a win or a draw; seats swap every other game; seeds count up; the winner dealt the loser's whole Nexus; the Nexus setting is used; cards played are counted; card results use base card ids; seeded runs repeat exactly; per-matchup and overall totals. The screen runs a matchup and All decks (one row per opponent, worst first) and shows card results for either side.
+- Deckbuilder rules: the pool leaves out tokens and levelled forms; 3 copies and 6 champions at most, with the reason shown; champions listed first; mana curve; notes; names required; deck codes round-trip; damaged codes are refused and unknown cards dropped, copies capped.
+- Deckbuilder screen: new deck, pool filters, adding with limits, save to your pack (loaded into the game), editing saves over the same deck, export and import a code, copy, start from any deck, delete asks once, your decks show in Play local, and a deck under 10 cards isn't saved.
+
+Python: 21 passed. Screens checked: Tutorial lessons and a lesson in progress, Simulation (matchup, all decks, cards, a run in progress), Deckbuilder list and editor, Cards library with the new tabs.
+
 ## Version 0.24 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2414 checks, 0 failures, 158 tests. New checks:
 - Undo and Redo: undo takes back your move and the enemy moves after it, and gives back exactly the same state. Redo plays the move again, and a new move clears redo. Undo is off in adventures unless the setting allows it.

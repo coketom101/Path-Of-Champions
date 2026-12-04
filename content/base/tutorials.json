@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "id": "summoning",
+      "name": "Summoning",
+      "description": "Mana, playing units and passing.",
+      "battle": {
+        "player": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:recruit",
+            "base:shieldbearer",
+            "base:duelist",
+            "base:scribe"
+          ],
+          "nexus": 20
+        },
+        "enemy": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:recruit"
+          ],
+          "nexus": 20,
+          "personality": "defensive",
+          "ai_level": "easy"
+        },
+        "auto_keep": true
+      },
+      "steps": [
+        {
+          "text": "Welcome! Each round both players gain a mana gem, up to 10. Your gems are the blue diamonds on the right; filled ones are mana you can spend now.",
+          "wait": "continue"
+        },
+        {
+          "text": "The number in the top-left corner of a card is its mana cost. Cards you can afford glow green. Click Ashen Recruit to summon it to your board.",
+          "wait": "play_unit"
+        },
+        {
+          "text": "Units stay on the board until they die. When you have nothing more to do, press the ring on the right to pass. When both players pass in a row, the round ends.",
+          "wait": "pass"
+        },
+        {
+          "text": "Each new round brings one more mana gem and a new card. Wait for round 2.",
+          "wait": "round",
+          "value": 2
+        },
+        {
+          "text": "Two mana now: summon another unit.",
+          "wait": "play_unit"
+        },
+        {
+          "text": "That's summoning. Unspent mana (up to 3) is saved as spell mana, shown as purple circles, for spells only.",
+          "wait": "continue"
+        }
+      ]
+    },
+    {
+      "id": "attacking",
+      "name": "Attacking",
+      "description": "The attack token, attacking and damaging the enemy Nexus.",
+      "battle": {
+        "player": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:recruit",
+            "base:ranger"
+          ],
+          "board": [
+            "base:duelist",
+            "base:skirmisher"
+          ],
+          "nexus": 20
+        },
+        "enemy": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:recruit"
+          ],
+          "nexus": 10,
+          "personality": "defensive",
+          "ai_level": "easy"
+        },
+        "auto_keep": true
+      },
+      "steps": [
+        {
+          "text": "The sword token beside YOU means you may attack this round. The players take turns holding it: you in odd rounds, the enemy in even ones.",
+          "wait": "continue"
+        },
+        {
+          "text": "Click your units to pick attackers (or press Select all), then press the ring to ATTACK.",
+          "wait": "attack"
+        },
+        {
+          "text": "The enemy may block with its units. Whatever is not blocked strikes the enemy Nexus. Pass to let the fight happen.",
+          "wait": "nexus_damage",
+          "skip_at_round": 3
+        },
+        {
+          "text": "Bring the enemy Nexus to 0 to win. Keep attacking each time you hold the token.",
+          "wait": "win"
+        }
+      ]
+    },
+    {
+      "id": "blocking",
+      "name": "Blocking",
+      "description": "Defending your Nexus and how combat damage works.",
+      "battle": {
+        "player": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:shieldbearer",
+            "base:recruit"
+          ],
+          "board": [
+            "base:troll",
+            "base:shieldbearer"
+          ],
+          "nexus": 20
+        },
+        "enemy": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:recruit"
+          ],
+          "board": [
+            "base:recruit",
+            "base:skirmisher"
+          ],
+          "nexus": 10,
+          "personality": "aggressive",
+          "ai_level": "easy"
+        },
+        "auto_keep": true
+      },
+      "steps": [
+        {
+          "text": "In round 2 the enemy holds the attack token. Pass round 1 to let it come.",
+          "wait": "round",
+          "value": 2
+        },
+        {
+          "text": "When the enemy attacks, click one of your units, then the attacker it should stop, then press the ring to BLOCK. Units deal their Power (orange) as damage and die when damage reaches their Health (red).",
+          "wait": "block",
+          "skip_at_round": 4
+        },
+        {
+          "text": "A blocked attacker can't hurt your Nexus. Tough units take 1 less damage from each strike. Now win the game!",
+          "wait": "win"
+        }
+      ]
+    },
+    {
+      "id": "spells",
+      "name": "Spells",
+      "description": "Spell speeds, targets and removing enemies.",
+      "battle": {
+        "player": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:duelist",
+            "base:duelist",
+            "base:duelist",
+            "base:duelist",
+            "base:duelist",
+            "base:duelist",
+            "base:horror",
+            "base:horror",
+            "base:horror",
+            "base:horror",
+            "base:horror",
+            "base:bolt",
+            "base:bolt",
+            "base:bolt",
+            "base:bolt",
+            "base:bolt"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:spark",
+            "base:bolt",
+            "base:ward",
+            "base:recruit"
+          ],
+          "gems": 4,
+          "nexus": 20
+        },
+        "enemy": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer"
+          ],
+          "no_shuffle": true,
+          "hand": [],
+          "board": [
+            "base:duelist",
+            "base:horror"
+          ],
+          "nexus": 10,
+          "personality": "defensive",
+          "ai_level": "easy"
+        },
+        "auto_keep": true
+      },
+      "steps": [
+        {
+          "text": "Spells have a speed. Burst spells happen at once and you keep your turn. Fast spells can be answered and work during combat. Slow spells only outside combat.",
+          "wait": "continue"
+        },
+        {
+          "text": "Click Spark, then click an enemy unit to deal 1 to it. Blue borders show valid targets.",
+          "wait": "play_spell"
+        },
+        {
+          "text": "Now remove an enemy with Cinder Bolt (deal 3). A unit dies when its damage reaches its Health.",
+          "wait": "kill",
+          "skip_at_round": 3
+        },
+        {
+          "text": "Spells are your answers. Win the game with what you have left.",
+          "wait": "win"
+        }
+      ]
+    },
+    {
+      "id": "champions",
+      "name": "Champions",
+      "description": "Champions grow stronger when their level-up condition is met.",
+      "battle": {
+        "player": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:warm_meal",
+            "base:warm_meal",
+            "base:stand_together",
+            "base:stand_together"
+          ],
+          "board": [
+            "base:brisa"
+          ],
+          "gems": 6,
+          "nexus": 20
+        },
+        "enemy": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer"
+          ],
+          "no_shuffle": true,
+          "hand": [],
+          "nexus": 10,
+          "personality": "defensive",
+          "ai_level": "easy"
+        },
+        "auto_keep": true
+      },
+      "steps": [
+        {
+          "text": "Champions have a crown and a level-up condition. Hover Brisa to read hers: Bond grows each time you cast a spell on an ally.",
+          "wait": "continue"
+        },
+        {
+          "text": "Cast your spells on Brisa or another ally. At 4 Bond she levels up.",
+          "wait": "level_up",
+          "skip_at_round": 5
+        },
+        {
+          "text": "A levelled champion has new stats and a stronger ability. In adventures your champion grows with stars, relics and items too. Finish the battle!",
+          "wait": "win"
+        }
+      ]
+    },
+    {
+      "id": "first_battle",
+      "name": "Your first battle",
+      "description": "A full battle against an easy bot, with everything together.",
+      "battle": {
+        "player": {
+          "deck": "base:starter_veyra",
+          "nexus": 20
+        },
+        "enemy": {
+          "deck": "base:deck_kael",
+          "nexus": 20,
+          "personality": "midrange",
+          "ai_level": "easy"
+        }
+      },
+      "steps": [
+        {
+          "text": "Everything together now, with a starter deck. Start by keeping or swapping cards from your opening hand: click cards to swap, then press KEEP.",
+          "wait": "round",
+          "value": 1
+        },
+        {
+          "text": "Summon, attack on your rounds, block on theirs, and use spells when they help. Hover any card for details. Good luck!",
+          "wait": "win"
+        }
+      ]
+    }
+  ]
+}

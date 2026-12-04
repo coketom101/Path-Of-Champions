@@ -1,10 +1,12 @@
 extends RefCounted
 # The card library: every loaded card with filters for cost, region, type, rarity, set, keyword and
 # collectible, grouping by type, region or cost, and a choice of card size. Clicking a card opens its details.
+# The Deckbuilder tab (src/ui/deckbuilder_screen.gd) makes and edits your own decks.
 # The rules live in src/content/card_library.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
+const DeckbuilderScreen = preload("res://src/ui/deckbuilder_screen.gd")
 
 const SIZES = [140, 170, 200, 240]
 const GROUPS = [["kind", "Type"], ["region", "Region"], ["cost", "Cost"], ["none", "None"]]
@@ -19,6 +21,8 @@ var card_w = 170
 var opened = ""          # card shown in the details panel
 var shown_ids = []       # what the last render showed, in order (tests read it)
 var _search = null
+var tab = "library"      # "library" or "decks" (the deckbuilder)
+var decks = null
 
 func _init(main_ui):
 	ui = main_ui
@@ -27,6 +31,16 @@ func show():
 	ui.screen = "cards"
 	lib = CardLibrary.new(ui.db)
 	var page = ui.menus._header("Cards")
+	var tabs = HBoxContainer.new()
+	page.add_child(tabs)
+	for t in [["library", "Library"], ["decks", "Deckbuilder"]]:
+		UITheme.tab(ui._add_button(tabs, t[1], set_tab.bind(t[0])), tab == t[0]).custom_minimum_size = Vector2(0, 36)
+	if tab == "decks":
+		if decks == null:
+			decks = DeckbuilderScreen.new(ui)
+		decks.show(page)
+		ui.render_count += 1
+		return
 	var body = HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 14)
@@ -227,6 +241,10 @@ func _details_overlay():
 	close_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
 
 # ---------- actions ----------
+func set_tab(t):
+	tab = t
+	show()
+
 func toggle(key, value):
 	if filters[key].has(value):
 		filters[key].erase(value)
