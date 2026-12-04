@@ -11,6 +11,7 @@ func _initialize():
 	var scenario = args[0] if args.size() > 0 else "menu"
 	if args.size() > 1:
 		out = args[1]
+	load("res://src/ui/card_widget.gd").art_budget_usec = 0   # every picture on the first frame
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://shot_profiles"
 	ui.size = Vector2(1280, 800)

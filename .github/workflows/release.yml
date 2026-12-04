@@ -1,0 +1,161 @@
+name: Release
+
+# Publishes a GitHub Release (tag v<version>) with the Windows zip and the Android APK as downloads, so the game can
+# be fetched straight from a phone or PC browser at github.com/<owner>/<repo>/releases.
+# Run it from Actions > Release > Run workflow (or `gh api -X POST .../actions/workflows/release.yml/dispatches`):
+#   version  the version to publish, e.g. 0.31 (must match main.gd VERSION at that ref; notes come from
+#            docs/releases/<version>.md)
+#   ref      the commit or branch to build (default main)
+# The build scripts come from this workflow's own commit, so a fix to them also applies to older refs.
+# Thomas chose GitHub Releases plus small APKs for phone downloads (2026-12-04).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, e.g. 0.31"
+        required: true
+      ref:
+        description: "Commit or branch to build"
+        required: false
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  windows:
+    name: Windows zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+      - name: Use this workflow's build scripts
+        run: |
+          git show ${{ github.sha }}:tools/windows/build_windows.sh > tools/windows/build_windows.sh
+          chmod +x tools/windows/build_windows.sh
+          v=$(sed -n 's/^const VERSION = "\(.*\)"/\1/p' src/ui/main.gd)
+          if [ "$v" != "${{ inputs.version }}" ]; then echo "main.gd VERSION is $v, not ${{ inputs.version }}" >&2; exit 1; fi
+      - name: Cache Godot and export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-linux-windows-templates
+      - name: Download Godot and the Windows export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSLf -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSLf -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          unzip -oqj /tmp/templates.tpz 'templates/version.txt' 'templates/windows_*_x86_64*.exe' -d "$dest"
+          rm /tmp/templates.tpz
+      - name: Build
+        run: tools/windows/build_windows.sh ~/godot/godot build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: build/path-of-champions-*-windows.zip
+          if-no-files-found: error
+          retention-days: 3
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+      - name: Use this workflow's build scripts
+        run: |
+          for f in tools/android/build_apk.sh tools/android/stage_project.py; do
+            git show ${{ github.sha }}:$f > $f
+          done
+          chmod +x tools/android/build_apk.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow   # stage_project.py shrinks the pictures for phones
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Cache Godot and its Android templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-linux-android-templates
+      - name: Download Godot and the Android export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSLf -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSLf -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          unzip -q -j /tmp/templates.tpz templates/android_debug.apk templates/android_release.apk templates/version.txt -d "$dest"
+          rm /tmp/templates.tpz /tmp/godot.zip
+      - name: Point Godot at the runner's Android SDK and JDK
+        run: |
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$sdk" "$JAVA_HOME" > ~/.config/godot/editor_settings-${GODOT_VERSION%.*}.tres
+      - name: Build the APK
+        run: GODOT=~/godot/godot tools/android/build_apk.sh build/path-of-champions-${{ inputs.version }}-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-android
+          path: build/path-of-champions-${{ inputs.version }}-android.apk
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    name: Publish the release
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ inputs.version }}"
+          ls -la dist
+          notes=docs/releases/$v.md
+          [ -f "$notes" ] || { echo "Path of Champions $v" > /tmp/notes.md; notes=/tmp/notes.md; }
+          sha=$(git rev-parse HEAD)
+          if gh release view "v$v" > /dev/null 2>&1; then
+            gh release upload "v$v" dist/* --clobber
+          else
+            gh release create "v$v" dist/* --target "$sha" --title "Path of Champions $v" --notes-file "$notes"
+          fi
+          gh release view "v$v" --json url --jq .url
