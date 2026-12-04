@@ -897,3 +897,8 @@ The last two of the eight pipeline-3 champions Thomas picked.
 - Content: tools/expansion1_batch7.py -> content/packs/expansion1/<kind>/expansion1_batch7.json. Art: 33 OpenAI pictures ($0.98).
 - Balance (Ashen Road level 10, 60 runs): Tessaly 19, Sabine 23 (first runs 14 and 27: Knots now cost 2 less instead of 1, cheaper Tessaly supports; Courtier costs 3, Sabine levels at 4/10 Ruses).
 - Tests: tests/suites/expansion1_batch7.gd (10 tests).
+## Champion tracker and results screen (astralab look thread, 2026-12-04)
+- Thomas asked what astralab.win can bring us closer to Path of Champions. astralab.win has no adventure or progression mode (menus: tutorial, play online/local, tournaments, deckbuilder, match history, sandbox, simulation, workshop, cards), so the useful pieces are its deck-side champion tracker and PoC-style results. The PoC gaps thread owns stop rarity, traders, richer events, first-win rewards, comeback boons and journeys.
+- Champion tracker (src/ui/champion_tracker.gd): beside your deck pile in battle, one round portrait per champion of yours that can still level (board, then hand, then deck), with a ring for its level-up counter and "value/needed". Only your side (the enemy deck is hidden). entries(game, side) is pure data.
+- Results screen (AdventureScreens.show_end): glass hero with the champion's card and painting, VICTORY/DEFEAT, an XP bar that fills (xp_bar_plan; tween only in the scene tree with effects on), a chip per level gained with its rewards, six stat tiles (result_stats) and reward chips (result_lines: currencies, relics, conversions, world, cache, mode, legend, quests). Screenshot scenario "adventure_end".
+- Tests: tests/suites/results_and_tracker.gd. scroll_check (1778x800 touch) and hud_check: 0 problems.

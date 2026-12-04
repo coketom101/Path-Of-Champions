@@ -32,6 +32,7 @@ const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
+const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
@@ -1556,6 +1557,8 @@ func _build_left(box):
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(gap)
+	box.add_child(ChampionTracker.new().setup(game, ME))   # your champions' level-up progress
+	_spacer(box, 4)
 	_deck_pile(box, ME)
 	_spacer(box, 6)
 	_side_plate(box, ME)
@@ -3756,7 +3759,7 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "support_hover", "midboss_reward":
+		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
@@ -3771,7 +3774,12 @@ func screenshot_setup(scenario):
 			run.state["gold"] = 80
 			run.enter("a1")
 			run.finish_combat(0, 15)
-			if scenario == "event":
+			if scenario == "adventure_end":   # the results screen after a won run
+				run.state["status"] = "won"
+				run.state["xp"] = 1400
+				run.state["champion_id"] = "base:champ_veyra"
+				run.state["relics_found"] = ["base:relic_old_tome"]
+			elif scenario == "event":
 				run.choose_reward(0)
 				run.enter("ally0")
 				run.choose_reward(-1)
