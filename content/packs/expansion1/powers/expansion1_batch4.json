@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_gilda_1",
+      "name": "Fresh Stock I",
+      "rarity": "legendary",
+      "text": "The first time you summon an ally each round, Outfit it with a common item.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "event_unit",
+              "rarity": "common"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_gilda"
+    },
+    {
+      "id": "expansion1:star_gilda_2",
+      "name": "Oiled Edges",
+      "rarity": "legendary",
+      "text": "When an item on an ally is Honed, heal that ally 2.",
+      "abilities": [
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_gilda"
+    },
+    {
+      "id": "expansion1:star_gilda_3",
+      "name": "Fresh Stock III",
+      "rarity": "legendary",
+      "text": "The first time you summon an ally each round, Outfit it with a rare item.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "event_unit",
+              "rarity": "rare"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_gilda"
+    },
+    {
+      "id": "expansion1:star_gilda_4",
+      "name": "Proven Gear",
+      "rarity": "legendary",
+      "text": "When an item on an ally becomes epic or better, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "epic"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_gilda"
+    },
+    {
+      "id": "expansion1:star_gilda_5",
+      "name": "Full Kit",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Quartermaster's Crate in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:quartermasters_crate"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_gilda"
+    },
+    {
+      "id": "expansion1:star_gilda_6",
+      "name": "Masterwork",
+      "rarity": "legendary",
+      "text": "Round Start: Hone 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_gilda"
+    },
+    {
+      "id": "expansion1:star_peregrine_1",
+      "name": "Lucky Stitch I",
+      "rarity": "legendary",
+      "text": "Game Start: Gain 1 Luck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "luck",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_peregrine"
+    },
+    {
+      "id": "expansion1:star_peregrine_2",
+      "name": "Safety Net",
+      "rarity": "legendary",
+      "text": "Every fourth Talisman rolls at least epic.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "talisman_pity",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_peregrine"
+    },
+    {
+      "id": "expansion1:star_peregrine_3",
+      "name": "Lucky Stitch III",
+      "rarity": "legendary",
+      "text": "Game Start: Gain 3 Luck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "luck",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_peregrine"
+    },
+    {
+      "id": "expansion1:star_peregrine_4",
+      "name": "Jackpot",
+      "rarity": "legendary",
+      "text": "When a Talisman rolls legendary, every other ally gets the same blessing.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "talisman_legend_all",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_peregrine"
+    },
+    {
+      "id": "expansion1:star_peregrine_5",
+      "name": "Silver Lining",
+      "rarity": "legendary",
+      "text": "When a Talisman rolls epic or better, draw 1 and heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "epic"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_peregrine"
+    },
+    {
+      "id": "expansion1:star_peregrine_6",
+      "name": "Twice Blessed",
+      "rarity": "legendary",
+      "text": "Every Talisman rolls twice and keeps the better result.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "talisman_rolls",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_peregrine"
+    }
+  ]
+}

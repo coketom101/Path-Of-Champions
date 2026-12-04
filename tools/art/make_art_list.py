@@ -57,6 +57,13 @@ try:
             FINAL_LOOKS[_d["id"]] = _d["look"]
 except ImportError:
     pass
+# Final forms made by later batches (their own scripts, not level3_forms.py).
+FINAL_LOOKS.update({
+    "expansion1:gilda_3": "standing before a towering armoury wall where every blade and breastplate glows legendary gold, outfitting a whole "
+                          "army that marches past her stall, a grindstone throwing a fountain of golden sparks",
+    "expansion1:peregrine_3": "floating calmly in the fen night inside a vast spiral of glowing charms and threads, every charm blazing gold and violet, "
+                              "fate threads running from her needle to distant figures",
+})
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
@@ -369,6 +376,14 @@ CHAMPION_LOOKS = {
     "expansion1:champ_juniper": ("a small young woman tinkerer with wild sandy hair, brass goggles pushed up, screws held between her teeth and a tool "
                                  "in each hand, building a clockwork contraption on a cluttered workbench full of springs and gears",
                                  "a whirl of clockwork birds and gears spinning around her as she works faster than the eye can follow, sparks like stars"),
+    "expansion1:champ_gilda": ("a broad-shouldered middle-aged woman quartermaster with soot-dark curls tied back in a scarf, a leather apron full of "
+                               "tools over a riveted brass breastplate, handing a sharpened blade across the counter of a cluttered army supply stall",
+                               "racks of gleaming armour and weapons behind her glowing in four colours from plain iron to radiant gold, sparks from a "
+                               "grindstone circling her like fireflies"),
+    "expansion1:champ_peregrine": ("a wiry elderly charm-maker with a long silver plait and bright mismatched eyes, a patchwork shawl sewn with dozens of "
+                                   "tiny dangling charms, beads and buttons, threading a glowing bead on a needle in a misty fenland hut",
+                                   "hundreds of charms on strings swaying around her, a few of them blazing gold and violet with luck, will-o-wisps drifting "
+                                   "through the fen outside"),
     "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
                          "hermit figures, walking slowly across a wide windswept steppe at dawn",
                          "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),

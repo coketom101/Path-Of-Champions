@@ -2,6 +2,7 @@ extends RefCounted
 # Data-driven effect resolution. No content is executed as code.
 # `c` is the combat engine. `ctx`: {player, source (uid or -1), target, event_unit, event_card, noncombat}
 # Numbers in effects may be plain integers or value expressions (see value()).
+const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const MAX_REPEAT = 20
 const MAX_DEPTH = 8
 
@@ -90,6 +91,7 @@ static func count(c, what, p):
 		"mana": return c.players[p]["mana"]
 		"gems": return c.players[p]["gems"]
 		"levelups": return int(c.players[p]["counters"].get("champion_levelups", 0))
+		"fine_items": return ItemRarity.fine_items(c, p)
 	c.fail("Unknown count: " + str(what))
 	return 0
 
@@ -161,6 +163,9 @@ static func condition(c, cond, ctx):
 			return value(c, {"counter": cond["counter"], "scope": cond.get("scope", "game")}, ctx) >= value(c, cond["value"], ctx)
 		"round_at_least":
 			return c.round_num >= int(cond["value"])
+		"event_rarity_at_least":
+			# A Talisman's roll (talisman_rolled): 0 common, 1 rare, 2 epic, 3 legendary.
+			return int(ctx.get("rarity", -1)) >= ItemRarity.rank(cond.get("rarity", "common"))
 		"took_path":
 			# Branching level-ups: a champion on this side levelled up along that path this battle.
 			return c.players[p].get("paths", []).has(str(cond.get("path", "")))
@@ -488,6 +493,21 @@ static func run(c, effect, ctx, depth = 0):
 				var into = targets(c, effect.get("into", "strongest_other_ally"), sub)
 				if not into.is_empty() and into[0] != d:
 					c.graft(donor, c.find_unit(into[0]))
+		"outfit":
+			# Gives each target unit a random ladder item of that rarity (Gilda's Outfit).
+			for t in targets(c, effect.get("target", "chosen"), ctx):
+				ItemRarity.outfit(c, c.find_unit(t), effect.get("rarity", "common"))
+		"hone":
+			# Raises items on the targets a rarity per step (amount, default 1). See ItemRarity.hone.
+			var hu = []
+			for t in targets(c, effect.get("target", "all_allies"), ctx):
+				var u2 = c.find_unit(t)
+				if u2 != null:
+					hu.append(u2)
+			ItemRarity.hone(c, hu, max(1, amount), effect.get("each", false), effect.get("all_items", false))
+		"talisman":
+			# Rolls a rarity and blesses an ally (count allies) with its stats and keywords. luck: extra Luck for this roll.
+			ItemRarity.use_talisman(c, p, max(1, value(c, effect.get("count", 1), ctx)), value(c, effect.get("luck", 0), ctx))
 		"conjure":
 			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1)
 		_:

@@ -115,7 +115,8 @@
             "source_is_attacking",
             "event_unit_has_stacks",
             "took_path",
-            "event_card_is_champion"
+            "event_card_is_champion",
+            "event_rarity_at_least"
           ]
         },
         "keyword": {
@@ -181,6 +182,14 @@
         "path": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]{0,39}$"
+        },
+        "rarity": {
+          "enum": [
+            "common",
+            "rare",
+            "epic",
+            "legendary"
+          ]
         }
       },
       "allOf": [
@@ -355,6 +364,20 @@
               "path"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "event_rarity_at_least"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rarity"
+            ]
+          }
         }
       ]
     },
@@ -422,7 +445,10 @@
             "inherit",
             "capture",
             "graft",
-            "gain_gold"
+            "gain_gold",
+            "outfit",
+            "hone",
+            "talisman"
           ]
         },
         "target": {
@@ -632,6 +658,27 @@
             "strongest_enemy",
             "weakest_enemy"
           ]
+        },
+        "rarity": {
+          "enum": [
+            "common",
+            "rare",
+            "epic",
+            "legendary"
+          ],
+          "description": "outfit: the rarity of the item given"
+        },
+        "each": {
+          "type": "boolean",
+          "description": "hone: every target gets its own steps"
+        },
+        "all_items": {
+          "type": "boolean",
+          "description": "hone: every item on every target goes up each step"
+        },
+        "luck": {
+          "$ref": "#/$defs/value",
+          "description": "talisman: extra Luck for this roll"
         }
       },
       "allOf": [
@@ -907,7 +954,9 @@
             "on_rival_defeated",
             "ally_gains_stacks",
             "ally_grafted",
-            "on_struck"
+            "on_struck",
+            "ally_honed",
+            "talisman_rolled"
           ]
         },
         "conditions": {
@@ -1201,6 +1250,20 @@
             "minimum": 1,
             "maximum": 20
           }
+        },
+        "talisman": {
+          "type": "boolean",
+          "description": "A Talisman: used the moment it is drawn while you have an ally on board (free), then replaced with another draw"
+        },
+        "talisman_magnet": {
+          "type": "boolean",
+          "description": "Talismans pick this unit first"
+        },
+        "talisman_bonus": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Talismans that land on this unit roll this many rarities higher"
         }
       },
       "allOf": [
@@ -1644,6 +1707,15 @@
         },
         "cast_again": {
           "type": "boolean"
+        },
+        "ladder": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Ladder items (Outfit/Hone): the name shared by the four rarity versions of one item"
+        },
+        "upgrades_to": {
+          "$ref": "#/$defs/id",
+          "description": "Hone: the item this becomes at the next rarity"
         }
       }
     }

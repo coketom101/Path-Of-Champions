@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_quartermasters_ledger",
+      "name": "Quartermaster's Ledger",
+      "rarity": "epic",
+      "text": "Gilda only. Round Start: Outfit your weakest ally with a common item.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "weakest_ally",
+              "rarity": "common"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_gilda"
+    },
+    {
+      "id": "expansion1:relic_lucky_thimble",
+      "name": "Lucky Thimble",
+      "rarity": "epic",
+      "text": "Peregrine only. Game Start: Gain 1 Luck and shuffle 2 Talismans into your deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "luck",
+              "amount": 1
+            },
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:talisman",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_peregrine"
+    }
+  ]
+}

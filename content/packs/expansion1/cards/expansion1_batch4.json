@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:apprentice_fitter",
+      "name": "Apprentice Fitter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "self",
+              "rarity": "common"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Outfit me with a common item.",
+      "art": {
+        "motif": "anvil",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:kitted_veteran",
+      "name": "Kitted Veteran",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "self",
+              "rarity": "common"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Outfit me with a common item. When an item on me is Honed, grant me +1|+1.",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:grindstone_cart",
+      "name": "Grindstone Cart",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Hone 1 (the lowest-rarity item on your allies).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 25
+      }
+    },
+    {
+      "id": "expansion1:masters_seal",
+      "name": "Master's Seal",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Outfit an ally with a common item, then Hone every item on it.",
+      "effects": [
+        {
+          "op": "outfit",
+          "target": "chosen",
+          "rarity": "common"
+        },
+        {
+          "op": "hone",
+          "target": "chosen",
+          "amount": 1,
+          "all_items": true
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "expansion1:quartermasters_crate",
+      "name": "Quartermaster's Crate",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Outfit each of your allies with a common item. Draw 1.",
+      "effects": [
+        {
+          "op": "outfit",
+          "target": "all_allies",
+          "rarity": "common"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 40
+      }
+    },
+    {
+      "id": "expansion1:gilda",
+      "name": "Gilda Rivetbright",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "outfit",
+              "target": "random_ally",
+              "rarity": "common"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "all_allies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "count": "fine_items"
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Outfit a random ally with a common item. Round Start: Hone 1, then grant your allies +1|+0 this round for each epic or legendary item on your board. Level up: 4 Hones.",
+      "champion": true,
+      "level_up": {
+        "counter": "hones",
+        "at_least": 4,
+        "into": "expansion1:gilda_2"
+      },
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "expansion1:gilda_2",
+      "name": "Gilda, Master Quartermaster",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "all_allies",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "count": "fine_items"
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "legendary"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Hone 2, then grant your allies +1|+0 this round for each epic or legendary item on your board. When an item on an ally becomes legendary, grant your allies +1|+1. Level up: 10 Hones.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "hones",
+        "at_least": 10,
+        "into": "expansion1:gilda_3"
+      },
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "expansion1:talisman",
+      "name": "Talisman",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Used the moment you draw it while you have an ally (free; draw a replacement). Roll a rarity and grant an ally its blessing: common +1|+1 and a keyword, rare +2|+2 and a stronger keyword, epic +3|+3 and two keywords, legendary +4|+4, three keywords and Barrier.",
+      "effects": [
+        {
+          "op": "talisman"
+        }
+      ],
+      "talisman": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 280
+      }
+    },
+    {
+      "id": "expansion1:bead_stringer",
+      "name": "Bead-Stringer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:talisman",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 2 Talismans into your deck.",
+      "art": {
+        "motif": "moon",
+        "hue": 290
+      }
+    },
+    {
+      "id": "expansion1:four_leaf_pouch",
+      "name": "Four-Leaf Pouch",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Use a Talisman with +2 Luck.",
+      "effects": [
+        {
+          "op": "talisman",
+          "luck": 2
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 110
+      }
+    },
+    {
+      "id": "expansion1:lucky_hound",
+      "name": "Lucky Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [],
+      "text": "Talismans pick me first and roll one rarity higher on me.",
+      "talisman_magnet": true,
+      "talisman_bonus": 1,
+      "art": {
+        "motif": "claw",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:hedge_charmwife",
+      "name": "Hedge Charmwife",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:talisman",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 2 Talismans into your deck.",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "expansion1:lucky_streak",
+      "name": "Lucky Streak",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Gain 1 Luck for this battle. Use a Talisman on each of up to 2 allies.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "luck",
+          "amount": 1
+        },
+        {
+          "op": "talisman",
+          "count": 2
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 50
+      }
+    },
+    {
+      "id": "expansion1:peregrine",
+      "name": "Peregrine Thimble",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:talisman",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune_threads",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "rare"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 2 Talismans into your deck. Talismans pick me first. When a Talisman rolls rare or better, add 1 Fortune Thread. Level up: 3 Fortune Threads.",
+      "champion": true,
+      "talisman_magnet": true,
+      "level_up": {
+        "counter": "fortune_threads",
+        "at_least": 3,
+        "into": "expansion1:peregrine_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 290
+      }
+    },
+    {
+      "id": "expansion1:peregrine_2",
+      "name": "Peregrine, Weaver of Fortunes",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "luck",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "talisman_targets",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:talisman",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune_threads",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "rare"
+            }
+          ]
+        }
+      ],
+      "text": "When I level up: gain 1 Luck, and your Talismans bless one more ally. Round Start: Shuffle a Talisman into your deck. Talismans pick me first. When a Talisman rolls rare or better, add 1 Fortune Thread. Level up: 6 Fortune Threads.",
+      "champion": true,
+      "token": true,
+      "talisman_magnet": true,
+      "level_up": {
+        "counter": "fortune_threads",
+        "at_least": 6,
+        "into": "expansion1:peregrine_3"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 290
+      }
+    },
+    {
+      "id": "expansion1:gilda_3",
+      "name": "Gilda, Arsenal of the Realm",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "all_allies",
+              "amount": 2
+            },
+            {
+              "op": "outfit",
+              "target": "weakest_ally",
+              "rarity": "rare"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "count": "fine_items"
+              },
+              "health": {
+                "count": "fine_items"
+              },
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "legendary"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Hone 2 and Outfit your weakest ally with a rare item, then grant your allies +1|+1 this round for each epic or legendary item on your board. When an item on an ally becomes legendary, grant your allies +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "expansion1:peregrine_3",
+      "name": "Peregrine, Thread of Fate",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "talisman",
+              "luck": 2
+            }
+          ]
+        },
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "epic"
+            }
+          ]
+        }
+      ],
+      "text": "Talismans pick me first. Round Start: Use a Talisman with +2 Luck. When a Talisman rolls epic or better, draw 1.",
+      "champion": true,
+      "token": true,
+      "talisman_magnet": true,
+      "art": {
+        "motif": "moon",
+        "hue": 290
+      }
+    }
+  ]
+}
