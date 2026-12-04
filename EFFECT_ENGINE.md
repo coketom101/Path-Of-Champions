@@ -123,6 +123,9 @@ Original names and rules. Data keywords (keyword abilities): herald (when summon
 Count keywords (keywords.json `stat_from_count` {count, minus, power, health}: +power|+health per counted thing beyond `minus`): brimming (+1|+0 per card in hand beyond 3), ascendant (+2|+2 per champion level-up this battle, count "levelups").
 New: ops summon_copy {ephemeral?, without?} (a copy of the event card) and inherit {target} (keywords and stacks of the unit that died; ally_dies/enemy_dies carry event_keywords and event_stacks); trigger on_struck (event_unit = the striker); condition event_card_is_champion; count levelups and counter champion_levelups; on_death abilities get event_card (the dying card).
 
+## Target filter: with_keyword
+Targeted ops damage, heal, buff and grant_keyword take an optional `with_keyword` (a keyword id): of the units the target picks, only those with that keyword are affected, so `{"op": "buff", "target": "all_allies", "with_keyword": "legacy", ...}` reads "Grant all allies with Legacy +1|+1". Granting Rivalry marks a Rival straight away (otherwise only on summon and at Round Start).
+
 ## Pack keywords (0.23)
 A pack keyword can carry abilities. Every unit with that keyword runs them like its own card's abilities (limits are kept per unit and keyword), so keywords granted by effects bring their abilities along.
 

@@ -216,7 +216,9 @@
       "cost": 4,
       "power": 3,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "oathbound"
+      ],
       "abilities": [
         {
           "trigger": "on_attack",
@@ -228,7 +230,7 @@
           ]
         }
       ],
-      "text": "When I attack, Volley 1.",
+      "text": "Oathbound. When I attack, Volley 1.",
       "art": {
         "motif": "blade",
         "hue": 195
@@ -241,7 +243,9 @@
       "cost": 2,
       "power": 2,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "oathbound"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -258,7 +262,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Glinting Cut in hand if you have a champion.",
+      "text": "Oathbound. When summoned: Create a Glinting Cut in hand if you have a champion.",
       "art": {
         "motif": "banner",
         "hue": 215
@@ -292,7 +296,9 @@
       "cost": 1,
       "power": 1,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "ember"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -306,10 +312,13 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your strongest ally 1 Ember.",
+      "text": "Ember 1. Round Start: Grant your strongest ally 1 Ember.",
       "art": {
         "motif": "anvil",
         "hue": 25
+      },
+      "stacks": {
+        "ember": 1
       }
     },
     {

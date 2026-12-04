@@ -59,12 +59,12 @@ const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at 
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {
-	"damage": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
-	"heal": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
+	"damage": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
+	"heal": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
 	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
-	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
+	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
 	"set_stats": {"params": {"target": "target", "power": "value", "health": "value"}, "required": ["target"], "text": "Set {target} to {power}|{health}"},
-	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
+	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
 	"remove_keyword": {"params": {"target": "target", "keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
 	"frostbite": {"params": {"target": "target"}, "required": ["target"], "text": "Frostbite {target}"},
 	"stun": {"params": {"target": "target"}, "required": ["target"], "text": "Stun {target}"},

@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_dain_1",
+      "name": "Old Grudges I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Call Out in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:call_out"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dain"
+    },
+    {
+      "id": "expansion1:star_dain_3",
+      "name": "Old Grudges III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Call Out in hand. When you summon an ally with Rivalry, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:call_out"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "rivalry"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dain"
+    },
+    {
+      "id": "expansion1:star_dain_6",
+      "name": "No Equal",
+      "rarity": "legendary",
+      "text": "When you summon an ally with Rivalry, grant it +1|+1. Round Start: Grant your strongest ally Rivalry.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "rivalry"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "rivalry",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dain"
+    },
+    {
+      "id": "expansion1:star_vessa_1",
+      "name": "Teeming I",
+      "rarity": "legendary",
+      "text": "The first ally you summon each round gets Brood 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "brood",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_vessa"
+    },
+    {
+      "id": "expansion1:star_vessa_3",
+      "name": "Teeming III",
+      "rarity": "legendary",
+      "text": "The first ally you summon each round gets Brood 1. Game Start: Create a Lay Eggs in hand.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "brood",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:lay_eggs"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_vessa"
+    },
+    {
+      "id": "expansion1:star_vessa_6",
+      "name": "Endless Hive",
+      "rarity": "legendary",
+      "text": "The first ally you summon each round gets Brood 1. Your Broodlings get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "brood",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:broodling"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_vessa"
+    },
+    {
+      "id": "expansion1:star_hallam_1",
+      "name": "Sworn Company I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Banner of Oaths in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:banner_of_oaths"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_hallam"
+    },
+    {
+      "id": "expansion1:star_hallam_3",
+      "name": "Sworn Company III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Banner of Oaths in hand. Round Start: Grant your weakest ally Oathbound.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:banner_of_oaths"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "oathbound",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_hallam"
+    },
+    {
+      "id": "expansion1:star_hallam_6",
+      "name": "The Order Endures",
+      "rarity": "legendary",
+      "text": "When your champion attacks, grant your allies with Legacy +1|+0. Round Start: Grant your weakest ally Oathbound.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "legacy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "oathbound",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_hallam"
+    },
+    {
+      "id": "expansion1:star_ebba_1",
+      "name": "Standing Levy I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Raw Levy in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:raw_levy"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_ebba"
+    },
+    {
+      "id": "expansion1:star_ebba_3",
+      "name": "Standing Levy III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Muster Horn in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:muster_horn"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_ebba"
+    },
+    {
+      "id": "expansion1:star_ebba_6",
+      "name": "Endless Ranks",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Muster Horn in hand. Round Start: Recruit a unit that costs 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:muster_horn"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_ebba"
+    }
+  ]
+}

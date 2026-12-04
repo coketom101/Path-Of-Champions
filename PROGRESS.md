@@ -514,3 +514,17 @@ Thomas asked for an art list and a free AI art tool.
 - ArtFolder kind "keywords" and ArtFolder.keyword_icon(id) (plain ids are base). The hover keyword boxes show the icon beside the name; Settings counts keyword icons. Card faces still list keywords as text (left for the battle board rework).
 - New keywords need a GLYPHS entry and an icon: run keyword_icons.py, generate_art.py --backend openai --quality low on that CSV, then shrink_art.py --only keywords.
 - Verified: test_keyword_icons_for_every_keyword and test_keyword_icon_list_covers_every_keyword.
+
+## Keywords content 2, keyword spread 1 and content 3 (2026-12-04, branch claude/project-thread-mx4zlp)
+- tools/keywords_content2.py: 35 base cards for the batch 2 keywords (two or more units per keyword, plus Herald's Summons, Fading Double and Briar Coat) and 6 universal relics (Herald's Horn, Saga Medallion, Briar Bracer, Grief Token, Omen Candle, Scavenger's Sack). Fragment files content/base/<kind>/keywords_content2.json; all in every adventure's card and relic pools.
+- tools/keyword_spread1.py: four existing units got the keyword their champion's deck wants (Gluttonous Grub Brood 1, Veil Squire and Echo Duelist Oathbound, Bellows Hand Ember 1). Stats unchanged. A wider spread was dropped because the regional cards (PR 19) already lifted coverage.
+- Coverage (tools/keyword_audit.py), with the regional cards: 255 of 348 collectible base units carry a keyword (73%; target 60-70%, over because every keyword card has one); a Python test keeps it at 60% or more.
+- Verified: test_kwc2_cards_use_their_keywords, test_kwc2_relics, test_keyword_audit_runs.
+- tools/keywords_content3.py: four more Expansion 1 champions for the batch 1 keywords that had none, with supporting base cards (23) and 4 universal relics (Duelist's Tally, Brood Jar, Order Charter, Recruiting Drum):
+  - Dain Corrowmark (Rivalry): Rival kills draw; levels after 3 Rivals defeated; Call Out grants Rivalry, Blood Feud pumps Rivalry allies.
+  - Vessa Hivecroft (Brood): hatches a Broodling when summoned, spreads Brood; levels after 4 Broodlings (the Broodling token now counts "broodlings"); levelled, dying Broodlings hit the enemy Nexus.
+  - Hallam Oakes (Oathbound and Legacy): when he attacks, Oathbound allies get +1|+1 for good (Legacy keeps it for the next battles); levels after 2 attacks.
+  - Ebba Stonemarch (Muster): recruits from the deck at Round End when the board is thin; levels after 5 recruits.
+- Engine: effect field with_keyword (damage, heal, buff, grant_keyword) limits the targets to units with that keyword ("your allies with Legacy"); granting Rivalry marks a Rival at once.
+- Bot sims (Ashen Road, level 10, 60 runs; roster median about 17): Dain 21, Vessa 15, Hallam 21, Ebba 22 (first pass: 31, 3, 7, 55).
+- Verified: test_kwc3_expansion_champions, test_kwc3_level_ups_and_filters.

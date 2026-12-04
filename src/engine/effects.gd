@@ -442,6 +442,11 @@ static func run(c, effect, ctx, depth = 0):
 			if TARGETED_OPS.has(effect["op"]):
 				var list = targets(c, effect["target"], ctx)
 				for t in list:
+					# with_keyword: only the units among the targets that have that keyword.
+					if effect.has("with_keyword") and typeof(t) == TYPE_INT:
+						var tu = c.find_unit(t)
+						if tu == null or not c.has_kw(tu, effect["with_keyword"]):
+							continue
 					_on_target(c, effect, t, ctx, amount)
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
@@ -499,6 +504,8 @@ static func _on_target(c, effect, t, ctx, amount):
 				c.add_stacks(u, effect["keyword"], max(1, value(c, effect.get("amount", 1), ctx)))
 			elif not u[list].has(effect["keyword"]):
 				u[list].append(effect["keyword"])
+			if effect["keyword"] == "rivalry" and c.rival_of(u) == null:
+				c.mark_rival(u)
 		"remove_keyword":
 			c._remove_kw(u, effect["keyword"])
 		"frostbite":
