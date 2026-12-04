@@ -109,3 +109,6 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - `{"schema_version": 1, "music": [track...]}`; base tracks are in assets/music, pack tracks in the pack folder.
 - Track: `id`, `name` (title), `author`, `license` (CC0, CC-BY 3.0/4.0, CC-BY-SA 3.0/4.0, OGA-BY 3.0 or Own work), `source_url`, `file` (relative .ogg path, at most one folder deep), optional `slots` (menu, map, battle, boss, final_boss, victory, defeat, shop, healer), `regions` (adventure region names, any case), `adventures` (adventure ids), `loop` (default true; stingers false), `loop_offset` (seconds), `volume_db` (-24 to 24), `notes`.
 - Adventure `music`: `{"<slot>": "<track id>" or [ids], "region": "<region tag>"}`. Map node or encounter `music`: a track id or a slot name (for example "boss").
+
+## Power Fantasy levels (power_levels.json)
+`{"id", "name", "order", "description", "player": {...}, "enemy": {...}}`. Side keys (all optional): `unit_stats`, `champion_stats`, `effects`, `power_effects`, `nexus`, `level_up_needed` (numbers 0.1-10, default 1) and `level_up` (`{"power", "health", "keywords", "heal"}`). A battle config takes `"power_fantasy": "<level id>"`; a side's own `"power": {...}` block overrides keys of its side. See src/engine/power_fantasy.gd.

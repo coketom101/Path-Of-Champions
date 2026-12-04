@@ -401,6 +401,35 @@ def validate_legend(legend):
             errs += [f"{l.get('id')} level {e.get('level')}: unknown currency {k}" for k in e.get("reward", {}) if k not in CURRENCIES]
     return errs
 
+POWER_NUMBERS = ("unit_stats", "champion_stats", "effects", "power_effects", "nexus", "level_up_needed")
+
+def validate_power_levels(levels, keyword_ids):
+    """Power Fantasy levels (src/engine/power_fantasy.gd): multipliers 0.1-10 and an optional level-up payoff."""
+    errs = []
+    for lvl in levels:
+        lid = lvl.get("id", "?")
+        if not lvl.get("name"):
+            errs.append(f"{lid}: needs a name")
+        for side in ("player", "enemy"):
+            block = lvl.get(side, {})
+            if not isinstance(block, dict):
+                errs.append(f"{lid}: {side} must be an object")
+                continue
+            for k, v in block.items():
+                if k in POWER_NUMBERS:
+                    if not isinstance(v, (int, float)) or not 0.1 <= v <= 10:
+                        errs.append(f"{lid} {side}: {k} must be a number from 0.1 to 10")
+                elif k == "level_up":
+                    for kw in v.get("keywords", []):
+                        if kw not in keyword_ids:
+                            errs.append(f"{lid} {side}: unknown keyword {kw}")
+                    for stat in ("power", "health"):
+                        if not isinstance(v.get(stat, 0), int):
+                            errs.append(f"{lid} {side}: level_up {stat} must be a whole number")
+                else:
+                    errs.append(f"{lid} {side}: unknown key {k}")
+    return errs
+
 MODE_KINDS = {"random", "daily", "weekly", "boss_rush", "endless", "draft", "double"}
 
 def validate_modes(modes, power_ids):
@@ -469,6 +498,7 @@ def validate_pack(pack):
     errors += validate_legend(opt("legend"))
     music_folder = ROOT / "assets/music" if pack.resolve() == (ROOT / "content/base").resolve() else pack
     errors += validate_music(opt("music"), music_folder, opt("adventures"), load(pack, "encounters")["encounters"])
+    errors += validate_power_levels(opt("power_levels"), {k["id"] for k in opt("keywords")})
     errors += validate_modes(opt("modes"), {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")})
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])

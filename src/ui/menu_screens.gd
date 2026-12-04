@@ -9,6 +9,7 @@ const SimScreen = preload("res://src/ui/sim_screen.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HistoryScreen = preload("res://src/ui/history_screen.gd")
 const TournamentScreen = preload("res://src/ui/tournament_screen.gd")
+const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -1123,6 +1124,27 @@ func show_settings():
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 10)
 	scroll.add_child(v)
+	UITheme.caption(ui._add_label(v, "POWER FANTASY", 13))
+	ui._add_label(v, "How mighty your champions and their cards are in adventures and encounters. Enemies grow too, so fights stay a challenge. A battle in progress keeps its level.", 13, UITheme.DIM)
+	var pf_grid = GridContainer.new()
+	pf_grid.columns = 3
+	pf_grid.add_theme_constant_override("h_separation", 12)
+	pf_grid.add_theme_constant_override("v_separation", 12)
+	v.add_child(pf_grid)
+	var pf_now = ui.power_fantasy()
+	for id in PowerFantasy.ordered(db()):
+		var lvl = db().power_levels[id]
+		var pb = Button.new()
+		pb.toggle_mode = true
+		pb.button_pressed = id == pf_now
+		pb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		pb.text = "%s\n%s" % [lvl.get("name", id), PowerFantasy.summary(db(), id)]
+		pb.tooltip_text = lvl.get("description", "")
+		pb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		UITheme.chip(pb, id == pf_now)
+		pb.custom_minimum_size = Vector2(360, 96)
+		pb.pressed.connect(set_setting.bind("power_fantasy", id))
+		pf_grid.add_child(pb)
 	UITheme.caption(ui._add_label(v, "REWARD PROFILE", 13))
 	ui._add_label(v, "How much adventures pay out in fragments, crystals, gemstones and stardust. Make your own in the studio's Rewards tab.", 13, UITheme.DIM)
 	var grid = GridContainer.new()

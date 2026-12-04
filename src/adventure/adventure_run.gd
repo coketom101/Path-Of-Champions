@@ -303,7 +303,9 @@ func encounter_config():
 	for pw in mut.get("player_powers", []):
 		if not player_powers.has(pw):
 			player_powers.append(pw)
-	return {"name": n.get("name", "Battle"), "description": n.get("description", ""),
+	# Power Fantasy: the level frozen into this battle when it started (main.start_run_battle), else the run's.
+	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
+	return {"name": n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers,
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},

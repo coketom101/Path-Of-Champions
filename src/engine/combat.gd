@@ -3,6 +3,7 @@ extends RefCounted
 # State changes only through apply(action). Units and landmarks are plain Dictionaries.
 const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
+const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const MAX_BOARD = 6
 const MAX_HAND = 10
 const MAX_GEMS = 10
@@ -57,6 +58,7 @@ func clone():
 	return c
 
 # config: {player: {deck, nexus, powers}, enemy: {...}}
+# config "power_fantasy": a Power Fantasy level id (see power_fantasy.gd); a side's "power" block overrides its numbers.
 func setup(config):
 	players = []
 	for side in ["player", "enemy"]:
@@ -65,12 +67,16 @@ func setup(config):
 		deck = _with_items(db.materialize_all(deck), s.get("items", []))
 		if not s.get("no_shuffle", false):
 			rng.shuffle(deck)
-		players.append({"nexus": int(s.get("nexus", 20)), "max_nexus": int(s.get("max_nexus", s.get("nexus", 20))),
+		var pf = PowerFantasy.side(db, config.get("power_fantasy", ""), side, s.get("power", {}))
+		players.append({"nexus": PowerFantasy.scale(int(s.get("nexus", 20)), pf["nexus"]),
+			"max_nexus": PowerFantasy.scale(int(s.get("max_nexus", s.get("nexus", 20))), pf["nexus"]), "pf": pf,
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [],
 			"persist": _persist(s.get("persist", {}))})
 	sandbox = config.get("sandbox", false)
+	if players[0]["pf"]["level"] != "":
+		_log("Power Fantasy: " + players[0]["pf"]["name"])
 	# config "first": 0 (you, the default), 1 (the enemy) or "random" (decided by the seed)
 	var first = config.get("first", 0)
 	first_attacker = rng.next_int(2) if str(first) == "random" else clamp(int(first), 0, 1)
@@ -217,7 +223,8 @@ func level_progress(p, card_id, kills = 0) -> Variant:
 	if rule.is_empty():
 		return null
 	var value = kills if rule["counter"] == "self_kills" else players[p]["counters"].get(rule["counter"], 0)
-	return {"value": value, "needed": rule["at_least"], "counter": rule["counter"], "into": rule["into"]}
+	var needed = max(1, PowerFantasy.scale(int(rule["at_least"]), pf(p)["level_up_needed"]))
+	return {"value": value, "needed": needed, "counter": rule["counter"], "into": rule["into"]}
 
 func can_afford(p, c):
 	var pool = players[p]["mana"]
@@ -723,7 +730,9 @@ func summon(p, card_id) -> Variant:
 	var mods = db.mods_of(card_id)
 	card_id = db.strip_mods(card_id)
 	var c = card(card_id)
-	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": max(0, c["power"] + mods["p"]), "health": max(1, c["health"] + mods["h"]),
+	var mult = stat_mult(p, card_id)
+	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": max(0, PowerFantasy.scale(c["power"] + mods["p"], mult)),
+		"health": max(1, PowerFantasy.scale(c["health"] + mods["h"], mult)),
 		"power_temp": 0, "health_temp": 0, "damage": 0, "keywords": c.get("keywords", []).duplicate(),
 		"keywords_temp": [], "keywords_equip": [], "equip": "", "equip_round": 0,
 		"frozen": false, "stunned": false, "doomed": false, "kills": 0, "silenced": false, "forge": 0}
@@ -762,8 +771,7 @@ func obliterate(u):
 func transform(u, into):
 	var old = card(u["card"])
 	var next_card = card(into)
-	u["power"] += next_card.get("power", 0) - old.get("power", 0)
-	u["health"] += next_card.get("health", 0) - old.get("health", 0)
+	_restat(u, u["card"], into)
 	u["keywords"] = next_card.get("keywords", []).duplicate()
 	u["card"] = into
 	u["silenced"] = false
@@ -1258,16 +1266,61 @@ func _check_evolve():
 				_log("%s evolves" % card(u["card"])["name"])
 
 func _level_up(u, into):
-	var old = card(u["card"])
 	var next_card = card(into)
-	u["power"] += next_card["power"] - old["power"]
-	u["health"] += next_card["health"] - old["health"]
+	_restat(u, u["card"], into)
 	for kw in next_card.get("keywords", []):
 		if not u["keywords"].has(kw):
 			u["keywords"].append(kw)
 	u["card"] = into
 	_log("Level up: " + next_card["name"])
+	# Power Fantasy: the side's extra level-up payoff
+	var bonus = pf(u["owner"])["level_up"]
+	u["power"] += bonus["power"]
+	u["health"] += bonus["health"]
+	for kw in bonus["keywords"]:
+		if not u["keywords"].has(kw):
+			u["keywords"].append(kw)
+	if bonus["heal"]:
+		u["damage"] = 0
+	fx.append({"t": "level_up", "uid": u["uid"], "p": u["owner"], "card": into})
 	_broadcast(u["owner"], "champion_levels_up", {"event_unit": u["uid"]})
+
+# ---------- Power Fantasy ----------
+func pf(p):
+	return players[p].get("pf", PowerFantasy.plain()) if p >= 0 and p < players.size() else PowerFantasy.plain()
+
+# The stat multiplier a side applies to a card: champion_stats for champions, unit_stats for the rest.
+func stat_mult(p, card_id):
+	var s = pf(p)
+	return s["champion_stats"] if card(card_id).get("champion", false) else s["unit_stats"]
+
+# Changes a unit's base stats from one card's (scaled) stats to another's; buffs and damage stay.
+func _restat(u, from_id, into):
+	var p = u["owner"]
+	var old = card(from_id)
+	var next_card = card(into)
+	u["power"] += PowerFantasy.scale(next_card.get("power", 0), stat_mult(p, into)) - PowerFantasy.scale(old.get("power", 0), stat_mult(p, from_id))
+	u["health"] += PowerFantasy.scale(next_card.get("health", 0), stat_mult(p, into)) - PowerFantasy.scale(old.get("health", 0), stat_mult(p, from_id))
+
+# A number in one of a side's effects (damage, healing, buffs); powers and relics also get power_effects.
+func effect_amount(p, n, ctx = {}):
+	var s = pf(p)
+	var mult = s["effects"] * (s["power_effects"] if ctx.get("power", "") != "" else 1.0)
+	return PowerFantasy.scale(n, mult)
+
+# The Power and Health a unit card in this side's hand would be summoned with (for the hand display).
+func shown_stats(p, card_id):
+	var c = card(card_id)
+	var mult = stat_mult(p, db.strip_mods(card_id))
+	return [max(0, PowerFantasy.scale(int(c.get("power", 0)), mult)), max(1, PowerFantasy.scale(int(c.get("health", 0)), mult))]
+
+# A side's Nexus without the Power Fantasy multiplier (what an adventure keeps after the battle).
+func base_nexus(p):
+	var n = players[p]["nexus"]
+	var mult = pf(p)["nexus"]
+	if is_equal_approx(mult, 1.0) or n <= 0:
+		return n
+	return max(1, int(ceil(n / mult)))
 
 # ---------- sandbox tools ----------
 # Testing tools for sandbox battles. They go through apply() like any action, so they are logged and replay exactly.

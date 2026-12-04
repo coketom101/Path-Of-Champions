@@ -274,7 +274,9 @@ func _amount(c, p, e, target, key = "amount"):
 	var v = e.get(key, 0)
 	if typeof(v) == TYPE_DICTIONARY and JSON.stringify(v).contains("random"):
 		return 1
-	return Effects.value(c, v, {"player": p, "source": -1, "target": target})
+	var n = Effects.value(c, v, {"player": p, "source": -1, "target": target})
+	# Power Fantasy scales damage and healing sizes (public information)
+	return c.effect_amount(p, n) if key == "amount" and Effects.SCALED_OPS.has(e.get("op", "")) else n
 
 func _score_effect(c, p, e, target, depth = 0):
 	var u = c.find_unit(target)

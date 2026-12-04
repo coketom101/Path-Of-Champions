@@ -2,6 +2,7 @@ extends Control
 # Placeholder-art UI. It reads engine state and sends actions; it never changes state itself.
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
+const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const CardView = preload("res://src/ui/card_view.gd")
@@ -319,6 +320,9 @@ func start_run_battle():
 	skip_pending = false
 	redo_stack = []
 	tutorial = null
+	# The Power Fantasy level is fixed per battle, so resuming and undo replay with the same numbers.
+	if not run.state["combat"].has("power_fantasy"):
+		run.state["combat"]["power_fantasy"] = power_fantasy()
 	var cfg = run.encounter_config()
 	game = Combat.new(db, run.state["combat"]["seed"])
 	game.setup(cfg)
@@ -342,7 +346,7 @@ func start_run_battle():
 	_advance()
 
 func _on_battle_done():
-	run.finish_combat(game.winner, game.players[ME]["nexus"], game.players[ME]["persist"])
+	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"])
 	save_run()
 	show_run()
 
@@ -378,7 +382,10 @@ func _reset_animation_memory():
 	over_sounded = false
 
 func start_game(id, seed_value = -1):
-	start_config(db.encounters[id], seed_value)
+	var enc = db.encounters[id].duplicate(true)
+	if not enc.has("power_fantasy"):
+		enc["power_fantasy"] = power_fantasy()
+	start_config(enc, seed_value)
 	encounter_id = id
 
 # Starts a battle from any encounter-shaped config (studio playtests use this directly).
@@ -657,6 +664,11 @@ func playback_delay():
 func effects_level():
 	var v = str(profile.get("settings", {}).get("effects", "full"))
 	return v if EFFECTS.has(v) else "full"
+
+# The Power Fantasy level id from the settings (adventures and encounters use it; see power_fantasy.gd).
+func power_fantasy():
+	var v = str(profile.get("settings", {}).get("power_fantasy", PowerFantasy.NORMAL))
+	return v if db.power_levels.has(v) else PowerFantasy.NORMAL
 
 func sound_on():
 	return not profile.get("settings", {}).get("muted", false)
@@ -1834,6 +1846,18 @@ func _card_info(id):
 			out["base_health"] = plain["health"]
 	return out
 
+# A unit in hand shows the stats it will be summoned with at this battle's Power Fantasy level.
+func _with_power_fantasy(info, p):
+	if info.get("type", "") != "unit" or game == null:
+		return info
+	var shown = game.shown_stats(p, info["id"])
+	if shown[0] != info["power"] or shown[1] != info["health"]:
+		info["base_power"] = info.get("base_power", info["power"])
+		info["base_health"] = info.get("base_health", info["health"])
+		info["power"] = shown[0]
+		info["health"] = shown[1]
+	return info
+
 # Item gems on a card: [{name, rarity}].
 func _item_marks(list):
 	var out = []
@@ -2039,7 +2063,7 @@ func _fill_hand(box):
 	for i in range(n):
 		var id = hand[i]
 		var mark = "none"
-		var info = _card_info(id)
+		var info = _with_power_fantasy(_card_info(id), ME)
 		if game.phase == "mulligan":
 			if mulligan_pick.has(i):
 				mark = "committed"
@@ -2333,6 +2357,19 @@ func screenshot_setup(scenario):
 		"combat":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
+		"mythic_combat":
+			# Power Fantasy at Mythic: scaled stats in hand and on the board
+			profile["settings"]["power_fantasy"] = "base:power_mythic"
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			game.players[ME]["hand"] = ["base:veyra", "base:recruit", "base:troll", "base:bolt"]
+			for id in ["base:veyra", "base:brute"]:
+				game.summon(ME, id)
+			for id in ["base:troll", "base:recruit"]:
+				game.summon(FOE, id)
+			game.events.clear()
+			profile["settings"]["power_fantasy"] = PowerFantasy.NORMAL
+			_refresh()
 		"battle":
 			# the enemy must answer at once here, or the loop below waits on its paced moves
 			var pace = playback_speed()

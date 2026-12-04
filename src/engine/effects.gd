@@ -210,6 +210,8 @@ static func _extreme(c, ids, highest):
 	return [] if best == -1 else [best]
 
 # ---------- effects ----------
+# Ops whose amount is a size the Power Fantasy level scales (Combat.effect_amount). Draws, mana and counts never scale.
+const SCALED_OPS = ["damage", "heal", "drain", "forge"]
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
 	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge"]
 
@@ -259,6 +261,8 @@ static func run(c, effect, ctx, depth = 0):
 		return
 	var p = ctx["player"]
 	var amount = value(c, effect.get("amount", 0), ctx)
+	if SCALED_OPS.has(effect["op"]):
+		amount = c.effect_amount(p, amount, ctx)
 	match effect["op"]:
 		"draw":
 			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
@@ -338,8 +342,8 @@ static func run(c, effect, ctx, depth = 0):
 			# Removes one copy of a power (default: the power whose ability is running).
 			c.players[p]["powers"].erase(effect.get("power_id", ctx.get("power", "")))
 		"buff_hand":
-			var pw = value(c, effect.get("power", 0), ctx)
-			var hp = value(c, effect.get("health", 0), ctx)
+			var pw = c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx)
+			var hp = c.effect_amount(p, value(c, effect.get("health", 0), ctx), ctx)
 			for i in hand_indices(c, effect.get("cards", "hand"), p):
 				if c.card(c.players[p]["hand"][i])["type"] == "unit":
 					c.change_hand_card(p, i, 0, pw, hp)
@@ -410,8 +414,8 @@ static func _on_target(c, effect, t, ctx, amount):
 			c.heal_nexus(p, c.damage_unit(u, amount, true))
 		"buff":
 			var suffix = "" if effect.get("duration", "round") == "permanent" else "_temp"
-			u["power" + suffix] += value(c, effect.get("power", 0), ctx)
-			u["health" + suffix] += value(c, effect.get("health", 0), ctx)
+			u["power" + suffix] += c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx)
+			u["health" + suffix] += c.effect_amount(p, value(c, effect.get("health", 0), ctx), ctx)
 		"set_stats":
 			if effect.has("power"):
 				u["power"] = value(c, effect["power"], ctx)

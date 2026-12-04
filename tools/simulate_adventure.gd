@@ -4,6 +4,7 @@ extends SceneTree
 # level=N plays each champion with the start bonuses of champion level N (Nexus, gold, revives, rerolls; relic slots stay empty).
 # "stars" adds every constellation star of the champion's default constellation.
 # The packs that ship with the game (content/packs) are loaded too; "nopacks" leaves them out.
+# power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
 # only=a,b plays just those champions (ids or the part after the colon, e.g. only=champ_oren,champ_torment_king).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
@@ -22,6 +23,16 @@ func _initialize():
 		for p in load("res://src/packs/pack_manager.gd").new("user://sim_no_user_packs", "res://content/packs").load_into(db):
 			print("pack problem: ", p)
 	var verbose = args.has("-v")
+	var power = ""
+	for a in args:
+		if a.begins_with("power="):
+			power = a.substr(6)
+			if not power.contains(":"):
+				power = "base:power_" + power
+			if not db.power_levels.has(power):
+				printerr("Unknown Power Fantasy level: " + power)
+				quit(1)
+				return
 	var adv_id = args[1] if args.size() > 1 and args[1].contains(":") else db.adventures.keys()[0]
 	var level = 1
 	for a in args:
@@ -70,6 +81,7 @@ func _initialize():
 				prog.record(deck)["xp"] = prog.total_xp_for_level(deck, level)
 				bonuses = prog.start_bonuses(deck)
 			run.start(target, deck, run_seed, bonuses, [], kind, gen_opts)
+			run.state["power_fantasy"] = power
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 60):
 				guard += 1
@@ -96,7 +108,7 @@ func _initialize():
 						else:
 							if g.winner != 0 and verbose:
 								print("  lost %s round %d: nexus %d decked %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"]])
-							run.finish_combat(g.winner, g.players[0]["nexus"])
+							run.finish_combat(g.winner, g.base_nexus(0))
 					"reward":
 						run.choose_reward(0)
 					"defeated":
@@ -118,5 +130,5 @@ func _initialize():
 			else:
 				var at = run.state["node"]
 				ends[at] = ends.get(at, 0) + 1
-		print("%s%s: won %d/%d, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else ""), won, runs, float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
+		print("%s%s%s: won %d/%d, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else ""), won, runs, float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	quit()
