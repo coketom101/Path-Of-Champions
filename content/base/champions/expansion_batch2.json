@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "base:champ_hollis",
+      "name": "Hollis Cairnwright",
+      "card": "base:hollis",
+      "region": "Cairnmoor",
+      "description": "A mason who never finished an apprenticeship and never stopped building. Wherever Hollis sets a stone, the moor remembers the road.",
+      "starter_deck": "base:starter_hollis",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_cornerstone_chisel",
+      "unlock": {},
+      "support_cards": [
+        "base:masons_apprentice",
+        "base:scaffold_crew"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:beacon_spire"
+            ]
+          },
+          "text": "Add a Beacon Spire to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_cornerstone_chisel"
+            ]
+          },
+          "text": "Unlock the Cornerstone Chisel relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hollis",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_vesna",
+      "name": "Vesna Charwick",
+      "card": "base:vesna",
+      "region": "Smoulderdeep",
+      "description": "A scholar of the deep kilns who learned more from what burned than from what survived. Every page Vesna lets go becomes a spark.",
+      "starter_deck": "base:starter_vesna",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_smouldering_quill",
+      "unlock": {},
+      "support_cards": [
+        "base:ashreader",
+        "base:cinder_hound"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:kindled_script"
+            ]
+          },
+          "text": "Add a Kindled Script to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_smouldering_quill"
+            ]
+          },
+          "text": "Unlock the Smouldering Quill relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:vesna",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_caius",
+      "name": "Caius Prismhand",
+      "card": "base:caius",
+      "region": "Prismhold",
+      "description": "A glass-cutter from a city of mirrored towers, who found that a spell spoken through a perfect lens never quite ends.",
+      "starter_deck": "base:starter_caius",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_faceted_lens",
+      "unlock": {},
+      "support_cards": [
+        "base:lens_adept",
+        "base:glassblower"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:shatterlight"
+            ]
+          },
+          "text": "Add a Shatterlight to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_faceted_lens"
+            ]
+          },
+          "text": "Unlock the Faceted Lens relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:caius",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_tibbet",
+      "name": "Tibbet Moorwhistle",
+      "card": "base:tibbet",
+      "region": "Burrowmere",
+      "description": "A reed-piper from the hedge-burrows of the moor. When Tibbet whistles, the Thistlings come out of every hole at once.",
+      "starter_deck": "base:starter_tibbet",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_reed_whistle",
+      "unlock": {},
+      "support_cards": [
+        "base:burrow_scout",
+        "base:thicket_elder"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:thicket_elder"
+            ]
+          },
+          "text": "Add a Thicket Elder to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_reed_whistle"
+            ]
+          },
+          "text": "Unlock the Reed Whistle relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:tibbet",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    }
+  ]
+}

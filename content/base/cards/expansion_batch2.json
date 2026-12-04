@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:waymarker_stone",
+      "name": "Waymarker Stone",
+      "type": "landmark",
+      "cost": 1,
+      "text": "Countdown 1: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "countdown": 1,
+      "art": {
+        "motif": "sun",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:masons_apprentice",
+      "name": "Mason's Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have a landmark, grant me +2|+1.",
+      "art": {
+        "motif": "anvil",
+        "hue": 90
+      }
+    },
+    {
+      "id": "base:scaffold_crew",
+      "name": "Scaffold Crew",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:waymarker_stone"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Waymarker Stone in hand.",
+      "art": {
+        "motif": "anvil",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:foundation_rite",
+      "name": "Foundation Rite",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1 for each landmark you have.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "count": "landmarks"
+          },
+          "health": {
+            "count": "landmarks"
+          },
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 85
+      }
+    },
+    {
+      "id": "base:beacon_spire",
+      "name": "Beacon Spire",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round End: Deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 70
+      }
+    },
+    {
+      "id": "base:hollis",
+      "name": "Hollis Cairnwright",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:waymarker_stone"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "cornerstones",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Waymarker Stone in hand. When you play a landmark, grant me +1|+1 and add 1 Cornerstone. Level up: 3 Cornerstones.",
+      "champion": true,
+      "level_up": {
+        "counter": "cornerstones",
+        "at_least": 3,
+        "into": "base:hollis_2"
+      },
+      "art": {
+        "motif": "anvil",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:hollis_2",
+      "name": "Hollis, Keeper of Cairns",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "count": "landmarks"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play a landmark, grant all allies +1|+1. Round End: Deal 1 to the enemy Nexus for each landmark you have.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:burn_the_notes",
+      "name": "Burn the Notes",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "text": "Discard your cheapest card to deal 3 to a unit.",
+      "effects": [
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "damage",
+              "target": "chosen",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "target": "any_unit",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:ashreader",
+      "name": "Ashreader",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Discard your cheapest card to grant me +2|+1.",
+      "art": {
+        "motif": "flame",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:kindled_script",
+      "name": "Kindled Script",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Deal 1 to all enemies, plus 1 for every 3 cards you have discarded this battle (at most 3).",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "min": [
+              3,
+              {
+                "add": [
+                  1,
+                  {
+                    "div": [
+                      {
+                        "counter": "cards_discarded"
+                      },
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 10
+      }
+    },
+    {
+      "id": "base:cinder_hound",
+      "name": "Cinder Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  4,
+                  {
+                    "counter": "cards_discarded"
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+0 for each card you have discarded this battle (at most +4).",
+      "art": {
+        "motif": "claw",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:feed_the_flame",
+      "name": "Feed the Flame",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Discard your cheapest other card to refill 2 mana.",
+      "effects": [
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "refill_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:vesna",
+      "name": "Vesna Charwick",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you discard a card, deal 1 to the weakest enemy. Level up: you have discarded 5 cards.",
+      "champion": true,
+      "level_up": {
+        "counter": "cards_discarded",
+        "at_least": 5,
+        "into": "base:vesna_2"
+      },
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "base:vesna_2",
+      "name": "Vesna, Kindled Voice",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you discard a card, deal 2 to the weakest enemy. Round Start: Discard your cheapest card, then draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "base:glint_dart",
+      "name": "Glint Dart",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Deal 1 to a unit and 1 to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        }
+      ],
+      "target": "any_unit",
+      "art": {
+        "motif": "mirror",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:lens_adept",
+      "name": "Lens Adept",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:glint_dart"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Glint Dart in hand.",
+      "art": {
+        "motif": "mirror",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:glassblower",
+      "name": "Glassblower",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_to_hand"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "text": "When you cast a spell, create a copy of it in hand. Once per battle.",
+      "art": {
+        "motif": "mirror",
+        "hue": 180
+      }
+    },
+    {
+      "id": "base:shatterlight",
+      "name": "Shatterlight",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Deal 1 to all enemies and 2 to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        }
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 210
+      }
+    },
+    {
+      "id": "base:facet_ward",
+      "name": "Facet Ward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally Barrier and +1|+0 this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "mirror",
+        "hue": 170
+      }
+    },
+    {
+      "id": "base:caius",
+      "name": "Caius Prismhand",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_to_hand"
+            },
+            {
+              "op": "add_counter",
+              "counter": "refractions",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you cast a spell, create a copy of it in hand and add 1 Refraction. Once per round. Level up: 3 Refractions.",
+      "champion": true,
+      "level_up": {
+        "counter": "refractions",
+        "at_least": 3,
+        "into": "base:caius_2"
+      },
+      "art": {
+        "motif": "mirror",
+        "hue": 195
+      }
+    },
+    {
+      "id": "base:caius_2",
+      "name": "Caius, the Thousand Panes",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_to_hand",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "refractions",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "text": "When you cast a spell, create a copy of it in hand that costs 1 less. Twice per round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 195
+      }
+    },
+    {
+      "id": "base:thistling",
+      "name": "Thistling",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [],
+      "abilities": [],
+      "subtypes": [
+        "thistling"
+      ],
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:burrow_scout",
+      "name": "Burrow Scout",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Thistling.",
+      "art": {
+        "motif": "moon",
+        "hue": 105
+      }
+    },
+    {
+      "id": "base:whistle_up",
+      "name": "Whistle Up",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Summon 2 Thistlings.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "base:thistling",
+          "count": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "thistlings_called",
+          "amount": 2
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 115
+      }
+    },
+    {
+      "id": "base:burrow_warren",
+      "name": "Burrow Warren",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Summon a Thistling.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:thicket_elder",
+      "name": "Thicket Elder",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant other allies +1|+1.",
+      "art": {
+        "motif": "moon",
+        "hue": 120
+      }
+    },
+    {
+      "id": "base:swarming_bite",
+      "name": "Swarming Bite",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal damage to an enemy equal to the number of allies you have.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "count": "allies"
+          }
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "moon",
+        "hue": 112
+      }
+    },
+    {
+      "id": "base:tibbet",
+      "name": "Tibbet Moorwhistle",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and at Round Start: Summon a Thistling. Level up: 6 Thistlings called.",
+      "champion": true,
+      "level_up": {
+        "counter": "thistlings_called",
+        "at_least": 6,
+        "into": "base:tibbet_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 108
+      }
+    },
+    {
+      "id": "base:tibbet_2",
+      "name": "Tibbet of the Thousand Burrows",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 2 Thistlings. When I attack, grant all other allies +1|+1 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 108
+      }
+    }
+  ]
+}

@@ -47,3 +47,4 @@
 - Fixed in 0.17: enemy card items set on an encounter were not passed to the battle.
 - Tournaments (0.28): bot matches play one game at a time in the background only while the Tournament tab is open (leave and come back to carry on). Brackets are single elimination for 4 or 8 decks; a bracket match drawn (stalled) more than 4 extra times goes to the higher seed. You can enter brackets but not round robins.
 - Idris (0.29) beats slow defensive starters almost every time (20-0 against Brisa in sims) because starter decks are 25 cards; adventure decks grow, which softens it. The AI gives deck-discard effects no special value, so it does not hold back cards against Idris.
+- Expansion batch 2: the AI gives landmarks and discards no special value, so it plays Hollis and Vesna less well than a person would (it may discard cards it would have liked to play). In the starter-deck round robin Skarn (3%) and Lio (17%) were far below the rest; not retuned in this batch.
