@@ -1,0 +1,1301 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:power_scarlet_tithe",
+      "name": "Scarlet Tithe",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_veyra",
+      "weight": 3,
+      "text": "Round Start: Deal 1 to your weakest ally, then grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_ally",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_anvil_blessing",
+      "name": "Anvil Blessing",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_orla",
+      "weight": 3,
+      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_pit_bounty",
+      "name": "Pit Bounty",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_kael",
+      "weight": 3,
+      "text": "When you summon Kael, grant him +1|+1 and Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:kael"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_rime_clock",
+      "name": "Rime Clock",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_ysolde",
+      "weight": 3,
+      "text": "Game Start: Create a Frost Obelisk in hand. When an allied countdown ends, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:frost_obelisk"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_spring_wound_hands",
+      "name": "Spring-Wound Hands",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_tamsin",
+      "weight": 3,
+      "text": "Game Start and Round Start in round 3: Create a Spark in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "round": true
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_grave_tenders_lamp",
+      "name": "Grave Tender's Lamp",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_corvin",
+      "weight": 3,
+      "text": "Game Start: Add 1 to allies died (for Corvin's level-up). When an ally dies, heal your Nexus 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "allies_died",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_tide_runner",
+      "name": "Tide Runner",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_nerra",
+      "weight": 3,
+      "text": "Game Start: Create a Reef Runner in hand. When an ally with Elusive strikes the enemy Nexus, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:reef_runner"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "elusive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_summit_breath",
+      "name": "Summit Breath",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_kaito",
+      "weight": 3,
+      "text": "Game Start: Add 1 Ascension. Round Start: If Kaito is on the board, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board",
+              "card": "base:kaito"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_duelists_pride",
+      "name": "Duelist's Pride",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_varek",
+      "weight": 3,
+      "text": "Game Start: Add 1 Pride. When an ally kills a unit, add 1 Pride. Once per round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_bottomless_gullet",
+      "name": "Bottomless Gullet",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_gorm",
+      "weight": 3,
+      "text": "Game Start: Summon a Morsel. When Gorm levels up, heal your Nexus 4.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel"
+            }
+          ]
+        },
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board",
+              "card": "base:gorm_2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_legion_muster",
+      "name": "Legion Muster",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_sorvane",
+      "weight": 3,
+      "text": "Round Start in round 2: Summon 2 Legion Soldiers.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "round": true
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_spare_parts",
+      "name": "Spare Parts",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_specimen_v",
+      "weight": 3,
+      "text": "Round Start in rounds 2 and 4: Summon a Lab Drone.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "round": true
+                  },
+                  "op": "==",
+                  "right": 2
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "round": true
+                  },
+                  "op": "==",
+                  "right": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_boiling_blood",
+      "name": "Boiling Blood",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_grask",
+      "weight": 3,
+      "text": "Game Start: Add 1 Rage. When an ally survives damage, grant it +1|+0 this round. Once per round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_rift_seep",
+      "name": "Rift Seep",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_velzhar",
+      "weight": 3,
+      "text": "Round Start from round 2: Corrupt a random enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_bellows_song",
+      "name": "Bellows Song",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_hessa",
+      "weight": 3,
+      "text": "When you summon an ally, Forge it 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_star_readers_ink",
+      "name": "Star-Reader's Ink",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_mirela",
+      "weight": 3,
+      "text": "When you Foresee, grant your weakest ally +1|+0. Once per round.",
+      "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_second_voice",
+      "name": "Second Voice",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_lio",
+      "weight": 3,
+      "text": "Game Start: Create 2 Sparks in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_last_watch_oath",
+      "name": "Last Watch Oath",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_rhoswen",
+      "weight": 3,
+      "text": "When an ally blocks, grant it +0|+2 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_harbour_drums",
+      "name": "Harbour Drums",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_tova",
+      "weight": 3,
+      "text": "Game Start: Add 1 Command. When an ally with Support attacks, grant it +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "command",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_scrap_heap",
+      "name": "Scrap Heap",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_skarn",
+      "weight": 3,
+      "text": "Game Start: Add 1 to cards discarded (for Skarn's level-up). When you discard a card, grant your weakest ally +1|+0. Once per round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cards_discarded",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_mask_rack",
+      "name": "Mask Rack",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_oren",
+      "weight": 3,
+      "text": "Game Start: Add 1 Mask worn. When you summon Oren, draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:oren"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_hearth_promise",
+      "name": "Hearth Promise",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_brisa",
+      "weight": 3,
+      "text": "Game Start: Create a Ward in hand and add 1 Bond.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ward"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bond",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_unwritten_margins",
+      "name": "Unwritten Margins",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_idris",
+      "weight": 3,
+      "text": "Game Start: The enemy discards the top 3 cards of their deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 3,
+              "side": "enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_ember_vigil",
+      "name": "Ember Vigil",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_sefa",
+      "weight": 3,
+      "text": "Game Start: Add 1 Rekindled. Round End: If Sefa is on the board, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rekindled",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board",
+              "card": "base:sefa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_surveyors_chalk",
+      "name": "Surveyor's Chalk",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_hollis",
+      "weight": 3,
+      "text": "Game Start: Create a Waymarker Stone in hand. When you play a landmark, heal your Nexus 2. Once per round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:waymarker_stone"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_charwick_kindling",
+      "name": "Charwick Kindling",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_vesna",
+      "weight": 3,
+      "text": "Game Start: Create a Rummage in hand. When you discard a card, deal 1 to the enemy Nexus. Once per round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:rummage"
+            }
+          ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_prism_shard",
+      "name": "Prism Shard",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_caius",
+      "weight": 3,
+      "text": "Game Start: Add 1 Refraction and create a Spark in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "refractions",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_thistle_horn",
+      "name": "Thistle Horn",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_tibbet",
+      "weight": 3,
+      "text": "Round Start in round 2: Summon a Thistling and add 1 Thistling called.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling"
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "round": true
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_cairn_silence",
+      "name": "Cairn Silence",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_garrow",
+      "weight": 3,
+      "text": "Round Start: If Garrow is your only ally, grant him Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            },
+            {
+              "type": "champion_on_board",
+              "card": "base:garrow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_larks_promise",
+      "name": "Lark's Promise",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_ilse",
+      "weight": 3,
+      "text": "Game Start: Add 1 Dawn. When you play your first card each round, grant your weakest ally +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dawns",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_steppe_wells",
+      "name": "Steppe Wells",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_kettu",
+      "weight": 3,
+      "text": "Round Start in round 3: Gain 1 mana gem.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "round": true
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_toll_ledger",
+      "name": "Toll Ledger",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_aldous",
+      "weight": 3,
+      "text": "Game Start: Add 2 Toll. When your Nexus first falls to half health, draw 2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_nightmare_bell",
+      "name": "Nightmare Bell",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_mordaunt",
+      "weight": 3,
+      "text": "Game Start: Add 1 Dread. When you summon an ally with Fearsome, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "fearsome"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_magpies_nest",
+      "name": "Magpie's Nest",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_corra",
+      "weight": 3,
+      "text": "Game Start: Add 1 Hoard. Round Start in round 2: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hoard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "round": true
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_spare_spool",
+      "name": "Spare Spool",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_liesl",
+      "weight": 3,
+      "text": "Game Start: Conjure a spell that costs 2 or less (choose 1 of 3 to create in hand).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_wellspring",
+      "name": "Wellspring",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_maren",
+      "weight": 3,
+      "text": "Game Start: Add 1 Mended. Round Start: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mended",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_tide_ledger",
+      "name": "Tide Ledger",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_anselm",
+      "weight": 3,
+      "text": "Game Start: Add 1 Return. When you summon an ally while Anselm is on the board, heal your Nexus 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "returns",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board",
+              "card": "base:anselm"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_bell_below",
+      "name": "Bell Below",
+      "rarity": "rare",
+      "archetype": "champion",
+      "universal": true,
+      "champion": "base:champ_oswin",
+      "weight": 3,
+      "text": "Game Start: Add 3 to cards Tossed (for Oswin's level-up). When you summon an ally with Deep, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cards_tossed",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "deep"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

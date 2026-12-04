@@ -89,10 +89,16 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
                     errors.append(f"{c['id']}: missing level-up card {path['into']} (path {path['id']})")
     power_ids = set()
     for p in powers:
+        if p["id"] in power_ids:
+            errors.append(f"{p['id']}: duplicate power id")
         power_ids.add(p["id"])
-        for a in p["abilities"]:
+        if not p.get("abilities") and not ("on_gain" in p or "after_win" in p):
+            errors.append(f"{p['id']}: needs at least one ability (or on_gain / after_win)")
+        for a in p.get("abilities", []):
             sub("ability", a, p["id"])
             refs(a.get("effects", []), p["id"], None)
+    for p in powers:
+        errors.extend(check_power_rules(p, power_ids))
     deck_ids = set()
     for d in decks:
         deck_ids.add(d["id"])
@@ -182,6 +188,35 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
                 errors.extend(f"{eco['id']}/{adv_id}: unknown relic {r}" for r in outcome.get("relics", []) if r not in relic_ids)
         errors.extend(f"{eco['id']}: unknown currency {k}" for k in eco.get("per_battle_win", {}) if k not in CURRENCIES)
     return errors
+
+POWER_BONUS_KEYS = {"gold", "heal", "max_nexus", "rerolls", "revives"}
+REQUIREMENT_KEYS = {"power", "any_power", "deck", "at_least", "powers_at_least"}
+
+def check_power_rules(p, power_ids):
+    """Adventure power rules: excludes, requires, weight, stack, synergy, on_gain, after_win (see adventure_run.gd)."""
+    errs, where = [], p["id"]
+    errs += [f"{where}: excludes unknown power {x}" for x in p.get("excludes", []) if x not in power_ids]
+    if where in p.get("excludes", []):
+        errs.append(f"{where}: excludes itself")
+    for r in p.get("requires", []):
+        if not isinstance(r, dict) or not r or set(r) - REQUIREMENT_KEYS:
+            errs.append(f"{where}: bad requirement {r}")
+            continue
+        refs = ([r["power"]] if "power" in r else []) + list(r.get("any_power", []))
+        errs += [f"{where}: requires unknown power {x}" for x in refs if x not in power_ids]
+        if where in refs:
+            errs.append(f"{where}: requires itself")
+    for key in ("weight", "stack"):
+        if key in p and not (isinstance(p[key], (int, float)) and p[key] >= 0):
+            errs.append(f"{where}: {key} must be a number of 0 or more")
+    if "synergy" in p and not isinstance(p["synergy"].get("deck"), str):
+        errs.append(f"{where}: synergy needs a deck tag")
+    for key in ("on_gain", "after_win"):
+        for k, v in p.get(key, {}).items():
+            if k not in POWER_BONUS_KEYS or not isinstance(v, int):
+                errs.append(f"{where}: {key}.{k} must be one of {sorted(POWER_BONUS_KEYS)} with a whole number")
+    return errs
+
 
 LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"}
 

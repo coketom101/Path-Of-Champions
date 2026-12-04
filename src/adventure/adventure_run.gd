@@ -480,6 +480,9 @@ func finish_combat(winner, nexus_left, persist = null):
 	state["xp"] += int(adventure().get("xp", {}).get("per_win", 0))
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
+	for pw in state["powers"]:
+		if db.powers.has(pw):
+			_power_bonus(db.powers[pw].get("after_win", {}))
 	_grant(current_node().get("reward", {}))
 	return true
 
@@ -572,7 +575,116 @@ func _pool(kind, pool_name):
 		var all = db.items.keys().filter(func(id): return (db.items[id].get("archetype", "") == "upgrade") == (kind == "upgrade"))
 		all.sort()
 		return all
+	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
+		# Powers marked "universal" join every adventure's power pool (packs' powers too).
+		var out = pools.get(key, []).duplicate()
+		var extra = []
+		for id in db.powers:
+			if db.powers[id].get("universal", false) and not out.has(id):
+				extra.append(id)
+		extra.sort()
+		out.append_array(extra)
+		return out
 	return pools.get(key, [])
+
+# ---------- power rules: champion powers, prerequisites, exclusions, weights, stacking ----------
+# Power fields (all optional): champion / champions (only offered when one of them is your champion or a support),
+# requires [{power} | {any_power: [...]} | {deck: tag, at_least} | {powers_at_least}], excludes [ids] (both ways),
+# weight (times the rarity weight; 0 = never offered at random), synergy {deck: tag, at_least, times} (weight bonus),
+# stack (how many copies you may hold, default 1), on_gain and after_win ({gold, heal, max_nexus, rerolls, revives}).
+func power_copies(id):
+	return state["powers"].count(id)
+
+# Champions whose powers can be offered: yours, the double-mode second and the support champions.
+func run_champions():
+	var out = [state.get("champion_id", "")]
+	if state.has("second_champion"):
+		out.append(state["second_champion"])
+	out.append_array(state.get("supports", []))
+	return out
+
+# Why a power can't be offered or added right now ("" = it can).
+func why_no_power(id):
+	var p = db.powers.get(id)
+	if p == null:
+		return "unknown power"
+	if power_copies(id) >= max(1, int(p.get("stack", 1))):
+		return "already held"
+	var champs = p.get("champions", [])
+	if p.has("champion"):
+		champs = champs + [p["champion"]]
+	if not champs.is_empty():
+		var mine = run_champions()
+		if not champs.any(func(c): return mine.has(c)):
+			return "for another champion"
+	for x in p.get("excludes", []):
+		if state["powers"].has(x):
+			return "excluded by " + db.powers.get(x, {}).get("name", x)
+	for held in state["powers"]:
+		if db.powers.get(held, {}).get("excludes", []).has(id):
+			return "excluded by " + db.powers[held]["name"]
+	for r in p.get("requires", []):
+		if r.has("power") and not state["powers"].has(r["power"]):
+			return "needs " + db.powers.get(r["power"], {}).get("name", r["power"])
+		if r.has("any_power") and not r["any_power"].any(func(x): return state["powers"].has(x)):
+			return "needs a related power"
+		if r.has("deck") and deck_tag_count(r["deck"]) < int(r.get("at_least", 1)):
+			return "needs %d %s cards in your deck" % [int(r.get("at_least", 1)), r["deck"]]
+		if r.has("powers_at_least") and state["powers"].size() < int(r["powers_at_least"]):
+			return "needs %d powers" % int(r["powers_at_least"])
+	return ""
+
+# Offer weight of a power, in hundredths: rarity weight x weight x synergy bonus.
+func power_weight(id, weights):
+	var p = db.ability_source(id)
+	var w = float(weights.get(p.get("rarity", "common"), 1)) * float(p.get("weight", 1.0))
+	var syn = p.get("synergy", {})
+	if not syn.is_empty() and deck_tag_count(syn.get("deck", "")) >= int(syn.get("at_least", 1)):
+		w *= float(syn.get("times", 2))
+	if w <= 0.0:
+		return 0
+	return max(1, int(round(w * 100.0)))
+
+# How many deck cards carry a tag: card type, keyword (or keyword stacks), subtype, or a word its abilities use
+# (an op such as "frostbite", a keyword it grants, a card it makes).
+func deck_tag_count(tag):
+	if tag == "":
+		return 0
+	var n = 0
+	var cache = {}
+	for id in state["deck"]:
+		if not cache.has(id):
+			cache[id] = _card_has_tag(db.cards.get(id, db.cards.get(db.base_of(id), {})), tag)
+		if cache[id]:
+			n += 1
+	return n
+
+func _card_has_tag(c, tag):
+	if c.is_empty():
+		return false
+	if c.get("type", "") == tag or c.get("keywords", []).has(tag) or c.get("stacks", {}).has(tag):
+		return true
+	for s in c.get("subtypes", []):
+		if str(s).to_lower() == tag:
+			return true
+	var quoted = "\"" + tag + "\""
+	return JSON.stringify(c.get("abilities", [])).contains(quoted) or JSON.stringify(c.get("effects", [])).contains(quoted)
+
+# Pick-time and after-battle bonuses of powers ({gold, heal, max_nexus, rerolls, revives}).
+func _power_bonus(b):
+	var gold = int(b.get("gold", 0))
+	if gold > 0:
+		state["gold"] += gold
+		state["stats"]["gold_earned"] += gold
+	if b.has("max_nexus"):
+		state["max_nexus"] += int(b["max_nexus"])
+		state["nexus"] += int(b["max_nexus"])
+	if b.has("heal"):
+		heal_nexus(int(b["heal"]))
+	if b.has("rerolls"):
+		state["rerolls"] = int(state.get("rerolls", 0)) + int(b["rerolls"])
+	if b.has("revives"):
+		state["revives"] = int(state.get("revives", 0)) + int(b["revives"])
 
 # ---------- upgrade stops ----------
 # Up to `count` different cards from the deck, each with an upgrade item that fits it ({"item", "index", "card"}).
@@ -702,7 +814,7 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = ""):
 	for id in source:
 		if exclude.has(id):
 			continue
-		if kind == "power" and state["powers"].has(id):
+		if kind == "power" and (not db.powers.has(id) or why_no_power(id) != ""):
 			continue
 		if kind == "relic" and state["relics_found"].has(id):
 			continue
@@ -713,13 +825,15 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = ""):
 	if kind in ["power", "relic"]:
 		# Rarity weights let rarer powers and relics appear less often.
 		var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
+		if kind == "power":
+			candidates = candidates.filter(func(id): return power_weight(id, weights) > 0)
 		while out.size() < count and not candidates.is_empty():
 			var total = 0
 			for id in candidates:
-				total += int(weights.get(db.ability_source(id).get("rarity", "common"), 1))
+				total += _offer_weight(kind, id, weights)
 			var roll = rng.next_int(max(1, total))
 			for id in candidates:
-				roll -= int(weights.get(db.ability_source(id).get("rarity", "common"), 1))
+				roll -= _offer_weight(kind, id, weights)
 				if roll < 0:
 					out.append(id)
 					candidates.erase(id)
@@ -769,6 +883,12 @@ func _favour_regions(shuffled, count):
 			out.append(id)
 	return out
 
+# Relics keep plain rarity weights; powers add their own weight and synergy (scaled the same way).
+func _offer_weight(kind, id, weights):
+	if kind == "power":
+		return power_weight(id, weights)
+	return int(weights.get(db.ability_source(id).get("rarity", "common"), 1)) * 100
+
 # index -1 skips the reward.
 func choose_reward(index):
 	if state["status"] != "reward":
@@ -798,11 +918,14 @@ func _add_card(card_id):
 	_log("Added card: " + db.cards[card_id]["name"])
 
 func _add_power(power_id):
-	if state["powers"].has(power_id):
+	var p = db.powers.get(power_id, {})
+	if power_copies(power_id) >= max(1, int(p.get("stack", 1))):
 		return
 	state["powers"].append(power_id)
 	state["stats"]["powers_gained"] += 1
-	_log("Gained power: " + db.powers[power_id]["name"])
+	var copies = power_copies(power_id)
+	_log("Gained power: " + p.get("name", power_id) + ("" if copies < 2 else " (x%d)" % copies))
+	_power_bonus(p.get("on_gain", {}))
 
 # ---------- shop ----------
 func _make_shop(cfg):
