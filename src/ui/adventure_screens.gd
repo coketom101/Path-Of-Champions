@@ -597,7 +597,7 @@ func show_defeated():
 	var main = parts[0]
 	var n = run().current_node()
 	var left = int(run().state.get("revives", 0))
-	var box = _scene(main, n.get("name", "Battle"), "Your Nexus fell. Spend a revive to fight this battle again from the start (your Nexus health is as it was before the battle), or end the adventure.", "champion")
+	var box = _scene(main, n.get("name", "Battle"), "Your Nexus fell. Spend a revive to fight this battle again from the start (your Nexus health is as it was before the battle), or end the adventure.", "champion", "defeat")
 	UITheme.primary(ui._add_button(box, "Revive and retry (%d left)" % left, _on_revive)).custom_minimum_size = Vector2(300, 46)
 	ui._add_button(box, "End the adventure", _on_give_up).custom_minimum_size = Vector2(300, 40)
 	ui.render_count += 1
@@ -791,7 +791,7 @@ func show_healer():
 	var parts = _layout("Healer")
 	var main = parts[0]
 	var amount = run().heal_amount()
-	var box = _scene(main, run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment")
+	var box = _scene(main, run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment", scene_id(run().current_node()))
 	UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount, _on_heal)).custom_minimum_size = Vector2(260, 46)
 	ui.render_count += 1
 
@@ -850,8 +850,27 @@ func _on_purge(i):
 		ui.save_run()
 	ui.show_run()
 
+# The painted scene picture for a stop (art/scenes/<id>.jpg): an event's "art", else the stop's own "art", else one
+# picture per stop type ("healer", "event"). A pack names its own scenes "<pack>:<id>".
+static func scene_id(n) -> String:
+	if typeof(n) != TYPE_DICTIONARY:
+		return ""
+	var ev = n.get("event", {})
+	if typeof(ev) == TYPE_DICTIONARY and str(ev.get("art", "")) != "":
+		return str(ev["art"])
+	if str(n.get("art", "")) != "":
+		return str(n["art"])
+	return str(n.get("type", ""))
+
+# The picture file for a scene id, falling back to the stop type's picture ("event" for an unknown event), or "".
+static func scene_file(id, fallback = "") -> String:
+	var hit = ArtFolder.find("scenes", id) if str(id) != "" else ""
+	if hit == "" and fallback != "":
+		hit = ArtFolder.find("scenes", fallback)
+	return hit
+
 # A painted scene with a title and text; returns the column to put choices in.
-func _scene(main, title, text, kind):
+func _scene(main, title, text, kind, scene = ""):
 	var panel = PanelContainer.new()
 	panel.name = "ScenePanel"
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
@@ -860,9 +879,11 @@ func _scene(main, title, text, kind):
 	row.add_theme_constant_override("separation", 24)
 	panel.add_child(row)
 	var art = ui.CardWidget.new()
-	art.custom_minimum_size = Vector2(360, 300)
+	art.name = "SceneArt"
+	art.custom_minimum_size = Vector2(450, 300)
 	art.size = art.custom_minimum_size
-	art.setup({"art_only": true, "id": title, "kind": kind})
+	var picture = scene_file(scene, {"landmark": "event", "equipment": "healer", "champion": "defeat"}.get(kind, ""))
+	art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(art)
 	var col = VBoxContainer.new()
@@ -888,7 +909,7 @@ func show_event():
 	var parts = _layout("Event")
 	var main = parts[0]
 	var n = run().current_node()
-	var box = _scene(main, n.get("name", "Event"), n["event"].get("text", ""), "landmark")
+	var box = _scene(main, n.get("name", "Event"), n["event"].get("text", ""), "landmark", scene_id(n))
 	var options = run().event_options()
 	for i in range(options.size()):
 		var why = run().why_cannot_pick(i)

@@ -908,6 +908,8 @@ func _adventure(a, extra):
 						_err("%s: secret %s must be 0 to 999" % [w, k])
 		if t == "event":
 			var opts = n.get("event", {}).get("options", []) if typeof(n.get("event")) == TYPE_DICTIONARY else []
+			if typeof(n.get("event")) == TYPE_DICTIONARY and n["event"].has("art") and typeof(n["event"]["art"]) != TYPE_STRING:
+				_err(w + ": an event's art must be a scene picture name")
 			if typeof(opts) != TYPE_ARRAY or opts.is_empty():
 				_err(w + ": an event needs options")
 			else:
