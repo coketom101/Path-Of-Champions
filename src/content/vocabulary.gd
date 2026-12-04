@@ -29,6 +29,7 @@ const TRIGGERS = {
 	"ally_grafted": "When you Graft (that unit is the receiver)",
 	"ally_honed": "When an item on an ally is Honed (that unit)", "ally_joins": "When a unit crosses to your side (that unit)",
 	"reflection_shatters": "When one of your Reflections dies (that unit is its original)", "talisman_rolled": "When a Talisman lands on an ally (that unit)",
+	"wyrm_wakes_on_enemy": "When the Wyrm wakes on your opponent (the Din reached 20 on their card)", "gambit_pays": "When one of your Gambits comes true (at Round End)",
 }
 
 const TARGETS = {
@@ -48,11 +49,11 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered"]
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
-const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items"]
+const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
@@ -125,6 +126,8 @@ const OPS = {
 	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "string"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
 	"volley": {"params": {"count": "value", "card": "unit_card", "power": "value"}, "required": ["count"], "text": "Volley {count}: summon {count} attacking Spectral Blades (+{power}|+0) that vanish after striking"},
 	"reflect": {"params": {"target": "target"}, "required": [], "text": "{target} casts a Reflection onto the enemy's board"},
+	"din": {"params": {"amount": "value", "at_least": "value"}, "required": [], "text": "The Wyrm stirs: the Din rises by {amount} (at least {at_least}, never past 19)"},
+	"gambit": {"params": {"pay": "effects"}, "required": ["pay"], "text": "Make a Gambit. If it comes true: {pay}"},
 	"outfit": {"params": {"target": "target", "rarity": "rarity"}, "required": ["target"], "text": "Outfit {target} with a random {rarity} item"},
 	"hone": {"params": {"target": "target", "amount": "value", "each": "bool", "all_items": "bool"}, "required": [], "text": "Hone {amount} (raise the lowest-rarity item on {target} a rarity)"},
 	"talisman": {"params": {"count": "value", "luck": "value"}, "required": [], "text": "Talisman: roll a rarity and grant {count} allies its stats and keywords"},

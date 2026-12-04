@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_wenna",
+      "name": "Wyrm-Thief (starter)",
+      "champion": "expansion1:wenna",
+      "format": "starter",
+      "cards": {
+        "expansion1:wenna": 2,
+        "expansion1:tiptoe_courier": 3,
+        "expansion1:snowfield_decoy": 3,
+        "expansion1:avalanche_horn": 2,
+        "expansion1:quiet_theft": 3,
+        "expansion1:rime_prowler": 2,
+        "expansion1:wyrm_bell": 2,
+        "expansion1:hoard_sentinel": 2,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:bolt": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_corisande",
+      "name": "Marshal (starter)",
+      "champion": "expansion1:corisande",
+      "format": "starter",
+      "cards": {
+        "expansion1:corisande": 2,
+        "expansion1:feint_captain": 3,
+        "expansion1:read_the_field": 3,
+        "expansion1:bait_banner": 2,
+        "expansion1:called_shot": 3,
+        "expansion1:pike_sergeant": 3,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 3,
+        "base:bolt": 2
+      }
+    }
+  ]
+}

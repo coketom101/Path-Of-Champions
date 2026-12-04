@@ -704,6 +704,18 @@
           ]
         }
       ]
+    },
+    {
+      "id": "hushed",
+      "name": "Hushed",
+      "ai_value": 0.2,
+      "text": "Playing me adds no Din, so I never wake the Wyrm."
+    },
+    {
+      "id": "clamour",
+      "name": "Clamour",
+      "ai_value": 0.0,
+      "text": "Playing me adds extra Din (the number on my card) on top of my cost."
     }
   ]
 }

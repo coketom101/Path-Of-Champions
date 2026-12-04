@@ -65,12 +65,32 @@ FINAL_LOOKS.update({
                               "fate threads running from her needle to distant figures",
     "expansion1:agathe_3": "standing on a stilt walkway above a night marsh holding a huge blazing lantern aloft, a long procession of soldiers, "
                            "wisps and stray creatures crossing the water toward her light",
+    "expansion1:wenna_3": "riding the neck of a vast pale ice wyrm as it rises roaring out of a glacier, gold coins and gems spilling from her "
+                          "satchel, snow exploding around them",
+    "expansion1:corisande_3": "standing calmly on a hilltop over a battle map made real, every enemy column moving exactly where her pointer "
+                              "already rests, a ring of faint arrows showing the moves she predicted",
     "expansion1:dorrit_3": "in the centre of a vast hall of mirrors where every pane holds a different reflected warrior stepping out of the glass, "
                            "shards of light circling her like a halo",
 })
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
+    "expansion1:tiptoe_courier": "a small cloaked messenger tiptoeing across a snowfield past a huge sleeping ice wyrm's closed eye",
+    "expansion1:snowfield_decoy": "a straw-and-fur decoy soldier standing in deep snow, a real scout slipping away behind it",
+    "expansion1:avalanche_horn": "a soldier blowing a huge curled horn on a mountain ridge, a wall of snow breaking loose below",
+    "expansion1:quiet_theft": "a gloved hand lifting a gold goblet off a pile of frosted treasure without a sound, an icy claw nearby",
+    "expansion1:rime_prowler": "a lean white snow lynx with frost on its whiskers creeping silently along an icy ledge",
+    "expansion1:wyrm_bell": "an old bronze bell hanging over a frozen chasm, frost-covered, a faint glow from the depths below",
+    "expansion1:hoard_sentinel": "an armoured guard in white fur standing watch over a frozen treasure hoard in an ice cave",
+    "expansion1:feint_captain": "a smirking armoured captain pretending to retreat while her soldiers wait in ambush behind a ridge",
+    "expansion1:read_the_field": "a commander leaning over a war table map with carved pieces, studying the enemy's markers by lamplight",
+    "expansion1:bait_banner": "a lone war banner planted in an open field as bait, hidden pikemen lying in the tall grass around it",
+    "expansion1:called_shot": "an archer pointing at a distant target before loosing an arrow, the arrow already halfway there",
+    "expansion1:pike_sergeant": "a stern veteran sergeant with a long pike, grey moustache and dented helmet, drilling recruits",
+    "base:call_attack": "a carved war-table token shaped like a charging rider, glowing red on a dark map",
+    "base:call_spell": "a carved war-table token shaped like a swirling rune, glowing violet on a dark map",
+    "base:call_unit": "a carved war-table token shaped like a standing soldier, glowing amber on a dark map",
+    "base:call_quiet": "a carved war-table token shaped like a closed eye, glowing pale blue on a dark map",
     "expansion1:bog_mite": "a tiny round marsh beetle with a faintly glowing back, wandering across a mossy log toward a distant lantern",
     "expansion1:fen_wisp": "a small pale-green will-o-wisp spirit with a wispy tail drifting over dark fen water at night",
     "expansion1:bog_gift": "a wicker basket of glowing marsh beetles left on the doorstep of an enemy camp at dusk",
@@ -397,6 +417,12 @@ CHAMPION_LOOKS = {
                                    "tiny dangling charms, beads and buttons, threading a glowing bead on a needle in a misty fenland hut",
                                    "hundreds of charms on strings swaying around her, a few of them blazing gold and violet with luck, will-o-wisps drifting "
                                    "through the fen outside"),
+    "expansion1:champ_wenna": ("a small wiry young woman thief with short white-blonde hair, a frost-blue hooded cloak, soft fur boots and a "
+                               "satchel of stolen coins, creeping barefoot-quiet across a glittering ice cavern",
+                               "the closed eye of a gigantic sleeping ice wyrm filling the cave wall behind her, frost breath drifting past"),
+    "expansion1:champ_corisande": ("a tall composed middle-aged woman marshal with iron-grey braided hair, a long dark coat over plate armour "
+                                   "and a slim officer's pointer, standing over a war table with carved pieces",
+                                   "the battlefield beyond the tent opening, faint lines of light tracing the enemy's next moves before they happen"),
     "expansion1:champ_agathe": ("a tall thin middle-aged marsh woman with long dark braids threaded with reeds, a moss-green hooded cloak and a "
                                 "staff hung with small glass lanterns, standing on a rickety stilt walkway over a misty fen at dusk",
                                 "pale will-o-wisps drifting toward her lanterns from across the water, and silhouettes of soldiers following them"),

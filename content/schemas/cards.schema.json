@@ -85,7 +85,9 @@
         "ascendant",
         "inspire",
         "fickle",
-        "reflect"
+        "reflect",
+        "hushed",
+        "clamour"
       ]
     },
     "condition": {
@@ -451,7 +453,9 @@
             "outfit",
             "hone",
             "talisman",
-            "reflect"
+            "reflect",
+            "din",
+            "gambit"
           ]
         },
         "target": {
@@ -684,6 +688,17 @@
         "luck": {
           "$ref": "#/$defs/value",
           "description": "talisman: extra Luck for this roll"
+        },
+        "at_least": {
+          "$ref": "#/$defs/value",
+          "description": "din: the Din starts at least this high"
+        },
+        "pay": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "description": "gambit: effects that run at Round End if the call came true"
         }
       },
       "allOf": [
@@ -963,7 +978,9 @@
             "ally_honed",
             "talisman_rolled",
             "ally_joins",
-            "reflection_shatters"
+            "reflection_shatters",
+            "wyrm_wakes_on_enemy",
+            "gambit_pays"
           ]
         },
         "conditions": {
@@ -1275,6 +1292,12 @@
         "fickle_anchor": {
           "type": "boolean",
           "description": "Fickle units on this unit's side don't cross over while it is on the board"
+        },
+        "clamour": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Clamour: playing this card adds this much extra Din"
         }
       },
       "allOf": [

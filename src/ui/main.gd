@@ -1486,10 +1486,46 @@ func _top_bar(box):
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_effect_chip(bar)
+	_din_chip(bar)
+	_gambit_chip(bar)
 	var seed_label = _add_label(bar, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
 	seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	seed_label.custom_minimum_size.x = 130
 	seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+# Din (Wenna): once the Wyrm has stirred, the shared meter shows in the top bar; red when one more card could wake it.
+func _din_chip(bar) -> Variant:
+	if game == null or game.din < 0:
+		return null
+	var chip = Button.new()
+	chip.text = "DIN %d / %d" % [game.din, game.DIN_WAKE]
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(1.0, 0.45, 0.4) if game.din >= game.DIN_WAKE - 6 else Color(0.6, 0.85, 1.0))
+	var text = "Din\nEvery card played adds its cost to the Din (Hushed cards add none, Clamour adds more). When it reaches %d the Wyrm wakes: 6 damage to the Nexus of whoever played the card, and their two strongest units are Stunned." % game.DIN_WAKE
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	chip.name = "DinChip"
+	bar.add_child(chip)
+	return chip
+
+# Your own secret Gambit calls this round (the enemy's stay hidden).
+func _gambit_chip(bar) -> Variant:
+	if game == null or game.players[ME].get("gambits", []).is_empty():
+		return null
+	var names = []
+	for gb in game.players[ME]["gambits"]:
+		names.append(str(game.card(gb["call"])["name"]).replace("Call: ", ""))
+	var chip = Button.new()
+	chip.text = "GAMBIT: " + ", ".join(PackedStringArray(names)).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", UITheme.GOLD)
+	chip.tooltip_text = "Your secret calls. Each one that comes true pays at Round End."
+	chip.name = "GambitChip"
+	bar.add_child(chip)
+	return chip
 
 # The enemy effect of this adventure stop, as a chip in the top bar; hover shows what it does.
 func _effect_chip(bar) -> Variant:
@@ -1802,8 +1838,9 @@ func _choice_panel(overlay):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
-	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH"}
+	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH", "gambit": "GAMBIT"}
 	var hints = {"top": "Choose the card to put on top of your deck.", "create": "Choose a card to create in your hand.",
+		"gambit": "Secretly call what the enemy does before Round End. If you are right, the Gambit pays.",
 		"path": "Your champion is ready to level up. Choose the form it becomes."}
 	var title = _add_label(v, titles.get(ch["kind"], "CHOOSE"), 24)
 	UITheme.heading(title, 24)

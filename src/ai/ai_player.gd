@@ -554,6 +554,8 @@ func _block_options(c, p, limit = 5):
 func _pick_option(c, p, choice, deep = true):
 	if choice.get("kind", "") == "path":
 		return _pick_path(c, p, choice, deep)
+	if choice.get("kind", "") == "gambit":
+		return choice["options"].find(gambit_call(c, p))
 	var best = 0
 	var best_score = -999.0
 	var mana_next = min(c.MAX_GEMS, c.players[p]["gems"] + 1)
@@ -571,6 +573,19 @@ func _pick_option(c, p, choice, deep = true):
 			best = i
 			best_score = score
 	return best
+
+# Gambit: a simple read of the enemy from public information (board, attack token, hand size, what it has played).
+static func gambit_call(c, p):
+	var e = 1 - p
+	var foe = c.players[e]
+	if foe["attack_token"] and not foe["board"].is_empty() and not c.players[e].get("scout_used", false):
+		return "base:call_attack"
+	if foe["hand"].is_empty():
+		return "base:call_quiet"
+	var k = foe["counters"]
+	if int(k.get("spells_cast", 0)) > int(k.get("units_played", 0)) or c.has_room(e) == false:
+		return "base:call_spell"
+	return "base:call_unit"
 
 # How much the AI likes a champion form, from its card data, so custom champions work too.
 func path_score(c, card_id):
@@ -641,6 +656,13 @@ func _best_play(c, p) -> Variant:
 	return best
 
 func _score_play(c, p, info, target, targets = []):
+	var v = _score_play_raw(c, p, info, target, targets)
+	# Din: a card that would wake the Wyrm on you costs Nexus health and your two strongest units' attack.
+	if c.din_wakes(info["id"]):
+		v -= 8.0
+	return v
+
+func _score_play_raw(c, p, info, target, targets = []):
 	match info["type"]:
 		"unit":
 			var v = 1.0 + 0.5 * _card_unit_value(c, p, info["id"]) * float(_w["board"]) + 0.4 * float(info["cost"])
@@ -1081,6 +1103,10 @@ func _score_op(c, p, e, target, depth, source):
 			return 1.0 * max(1, _amount(c, p, e, target)) if not c.players[p]["board"].is_empty() else 0.0
 		"talisman":
 			return 2.0 * max(1, _amount(c, p, e, target, "count")) if not c.players[p]["board"].is_empty() else -1.0
+		"din":
+			return 1.0
+		"gambit":
+			return 2.0
 		"reflect":
 			# The enemy gets a Vulnerable copy for a while; breaking it pays out the copy's stats and a card.
 			if not c.has_room(1 - p) or c.players[p]["board"].is_empty():

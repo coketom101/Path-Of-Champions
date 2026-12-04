@@ -44,6 +44,10 @@ const EVOLVE_KEYWORDS = 6
 const LEGACY_CAP = 10    # Legacy remembers at most this much extra Power and Health per card
 const VOLLEY_CARD = "base:volley_blade"
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
+const DIN_WAKE = 20      # Din: the sleeping Wyrm wakes when the Din reaches this
+const WYRM_BITE = 6      # ...and deals this much to the Nexus of the player whose card woke it
+const GAMBIT_CALLS = ["base:call_attack", "base:call_spell", "base:call_unit", "base:call_quiet"]
+var din = -1   # the shared Din meter (Wenna); -1 while the Wyrm has not stirred this battle
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -53,7 +57,7 @@ func _init(card_db, seed_value = 1):
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker"]
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -712,6 +716,10 @@ func _note_play(p, id, uid = -1):
 	for key in ["cards_played", "cards_played_round"]:
 		_count(p, key, 1)
 		_count(1 - p, "enemy_" + key, 1)
+	if db.cards.has(id) and card(id)["type"] == "unit":
+		_count(p, "units_played", 1)
+	if din >= 0:
+		_add_din(p, din_of(id))
 	var info = {"event_card": id, "event_unit": uid}
 	_broadcast(p, "card_played", info)
 	_broadcast(1 - p, "enemy_plays", info.duplicate())
@@ -1495,6 +1503,87 @@ func _shatter(r):
 	draw_card(p)
 	_broadcast(p, "reflection_shatters", info)
 
+# ---------- Din (Wenna) ----------
+# How much Din a played card adds: its cost plus Clamour (card field "clamour"); Hushed cards add none.
+func din_of(card_id):
+	if not db.cards.has(card_id):
+		return 0
+	var c = card(db.strip_mods(card_id))
+	if c.get("keywords", []).has("hushed"):
+		return 0
+	return max(0, int(c.get("cost", 0)) + int(c.get("clamour", 0)))
+
+# Would playing this card wake the Wyrm on its player? (The AI checks this.)
+func din_wakes(card_id):
+	return din >= 0 and din + din_of(card_id) >= DIN_WAKE and din_of(card_id) > 0
+
+# A played card adds Din; at DIN_WAKE the Wyrm wakes on the player who played it.
+func _add_din(p, n):
+	if n <= 0:
+		return
+	din += n
+	if din >= DIN_WAKE:
+		_wyrm_wakes(p)
+
+# Effects stir the Wyrm (the Din starts, at least `at_least`) and move the Din by `amount`. Effects alone never wake
+# it: the Din stops at DIN_WAKE - 1, so only a played card can tip it.
+func stir_din(amount, at_least = 0):
+	din = clamp(max(max(din, 0) + amount, at_least), 0, DIN_WAKE - 1)
+	_log("The Din is %d" % din)
+
+func _wyrm_wakes(victim):
+	var other = 1 - victim
+	_log("The Wyrm wakes on P%d!" % victim)
+	fx.append({"t": "wyrm", "p": victim})
+	damage_nexus(victim, WYRM_BITE + int(players[other]["counters"].get("wyrm_bite", 0)))
+	var units = players[victim]["board"].filter(func(x): return not has_kw(x, "titanic"))
+	units.sort_custom(func(a, b): return power_of(a) > power_of(b))
+	for u in units.slice(0, 2):
+		u["stunned"] = true
+		remove_from_combat(u["uid"])
+	din = max(int(players[0]["counters"].get("din_restart", 0)), int(players[1]["counters"].get("din_restart", 0)))
+	_count(other, "wyrm_feasts", 1)
+	_broadcast(other, "wyrm_wakes_on_enemy", {})
+	_check_winner()
+
+# ---------- Gambit (Corisande) ----------
+# A Gambit asks its player to call, in secret, what the enemy does before Round End (one of GAMBIT_CALLS).
+func ask_gambit(p, pay, ctx):
+	choices.append({"player": p, "kind": "gambit", "options": GAMBIT_CALLS.duplicate(), "then": [], "resume": -1, "open": true,
+		"pay": pay, "source": ctx.get("source", -1)})
+
+func _gambit_snapshot(p):
+	var k = players[p]["counters"]
+	return [int(k.get("attacks", 0)), int(k.get("spells_cast", 0)), int(k.get("units_played", 0)), int(k.get("cards_played", 0))]
+
+# Did the enemy of p do what the call says since the snapshot?
+func gambit_came_true(p, call, snap):
+	var now = _gambit_snapshot(1 - p)
+	match call:
+		"base:call_attack": return now[0] > snap[0]
+		"base:call_spell": return now[1] > snap[1]
+		"base:call_unit": return now[2] > snap[2]
+		"base:call_quiet": return now[0] == snap[0] and now[3] == snap[3]
+	return false
+
+# Round End: each Gambit that came true pays (its effects run), adds 1 Insight and fires gambit_pays.
+func _settle_gambits():
+	for p in range(2):
+		var list = players[p].get("gambits", [])
+		players[p]["gambits"] = []
+		for gb in list:
+			var name = card(gb["call"])["name"] if db.cards.has(gb["call"]) else gb["call"]
+			if gambit_came_true(p, gb["call"], gb["snap"]):
+				_log("P%d: Gambit pays (%s)" % [p, name])
+				_count(p, "insight", 1)
+				fx.append({"t": "gambit", "p": p, "call": gb["call"], "paid": true})
+				var src = gb["source"] if find_unit(gb["source"]) != null else -1
+				Effects.run_list(self, gb["pay"], {"player": p, "source": src})
+				_broadcast(p, "gambit_pays", {"event_unit": src})
+			else:
+				_log("P%d: Gambit misses (%s)" % [p, name])
+	_resolve_events()
+
 # Capture: the holder takes another unit off the board and keeps it inside itself (u["captured"]).
 # The captured unit comes back to its owner's board when the holder dies, is recalled or obliterated.
 func capture(holder, u):
@@ -1632,6 +1721,12 @@ func _choose(p, index):
 				deck.remove_at(at)
 				deck.push_front(picked)
 			_log("P%d: put a card on top of the deck" % p)
+		"gambit":
+			# The call stays secret: the log only says a Gambit was made.
+			var list = players[p].get("gambits", [])
+			list.append({"call": picked, "pay": ch.get("pay", []), "source": ch.get("source", -1), "snap": _gambit_snapshot(1 - p)})
+			players[p]["gambits"] = list
+			_log("P%d: makes a Gambit" % p)
 		"path":
 			# The champion may have left the board (or changed form) while the choice waited.
 			var u = find_unit(ch.get("uid", -1))
@@ -2122,6 +2217,7 @@ func _start_round():
 
 func _end_round():
 	_store_legacy()
+	_settle_gambits()
 	for p in range(2):
 		for u in players[p]["board"]:
 			_queue_unit(u, "round_end", {})

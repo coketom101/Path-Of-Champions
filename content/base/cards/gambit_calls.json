@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:call_attack",
+      "name": "Call: Attack",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "gambit_calls",
+          "amount": 0
+        }
+      ],
+      "text": "Gambit call: the enemy attacks before Round End.",
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 10
+      }
+    },
+    {
+      "id": "base:call_spell",
+      "name": "Call: Spell",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "gambit_calls",
+          "amount": 0
+        }
+      ],
+      "text": "Gambit call: the enemy casts a spell before Round End.",
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 270
+      }
+    },
+    {
+      "id": "base:call_unit",
+      "name": "Call: Unit",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "gambit_calls",
+          "amount": 0
+        }
+      ],
+      "text": "Gambit call: the enemy plays a unit before Round End.",
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:call_quiet",
+      "name": "Call: Quiet",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "gambit_calls",
+          "amount": 0
+        }
+      ],
+      "text": "Gambit call: the enemy plays no card and does not attack before Round End.",
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 200
+      }
+    }
+  ]
+}
