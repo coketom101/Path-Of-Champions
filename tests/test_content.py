@@ -72,6 +72,9 @@ def test_cross_script_references_exist():
               ("src/ui/card_view.gd", r"\bCardView\.(\w+)", ["src/ui/main.gd"]),
               ("src/ui/main.gd", r"\bui\.(\w+)", ["tests/run_tests.gd"])]
     builtin = {"new", "free"}
+    suites = [str(f.relative_to(ROOT)) for f in sorted((ROOT / "tests" / "suites").glob("*.gd"))]
+    checks[0][2].extend(suites)
+    checks[3][2].extend(suites)
     for owner, pattern, users in checks:
         for user in users:
             missing = set(re.findall(pattern, (ROOT / user).read_text())) - defined(owner) - builtin
@@ -312,3 +315,14 @@ def test_keyword_audit_runs():
     from keyword_audit import audit
     report = audit(str(ROOT / "content/base"))
     assert report.startswith("Keywords:") and "Collectible units with a keyword" in report
+
+
+def test_keyword_icon_list_covers_every_keyword():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("keyword_icons", ROOT / "tools/art/keyword_icons.py")
+    keyword_icons = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(keyword_icons)
+    kws = [k["id"] for k in json.loads((ROOT / "content/base/keywords.json").read_text())["keywords"]]
+    assert sorted(keyword_icons.GLYPHS) == sorted(kws)
+    for k in kws:
+        assert (ROOT / "art/keywords" / ("base--%s.png" % k)).exists(), k

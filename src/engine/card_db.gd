@@ -99,23 +99,22 @@ func load_user_pack(dir_path, prefix = "") -> Array:
 	var incoming = {}
 	for kind in USER_KINDS:
 		incoming[kind] = {}
-		var path = "%s/%s.json" % [dir_path, kind]
-		if not FileAccess.file_exists(path):
-			continue
-		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
-		if typeof(data) != TYPE_DICTIONARY or typeof(data.get(kind)) != TYPE_ARRAY:
-			problems.append("Invalid file: " + path)
-			continue
-		for e in data[kind]:
-			if typeof(e) != TYPE_DICTIONARY or typeof(e.get("id")) != TYPE_STRING:
+		# <kind>.json, then fragment files <kind>/*.json in name order (as for the base game)
+		for path in content_files(dir_path, kind):
+			var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if typeof(data) != TYPE_DICTIONARY or typeof(data.get(kind)) != TYPE_ARRAY:
+				problems.append("Invalid file: " + path)
 				continue
-			if prefix != "" and not e["id"].begins_with(prefix):
-				problems.append("%s: ids in this pack must start with %s" % [e["id"], prefix])
-				continue
-			if get(kind).has(e["id"]):
-				problems.append("%s: id already used by loaded content" % e["id"])
-				continue
-			incoming[kind][e["id"]] = _ints(e)
+			for e in data[kind]:
+				if typeof(e) != TYPE_DICTIONARY or typeof(e.get("id")) != TYPE_STRING:
+					continue
+				if prefix != "" and not e["id"].begins_with(prefix):
+					problems.append("%s: ids in this pack must start with %s" % [e["id"], prefix])
+					continue
+				if get(kind).has(e["id"]) or incoming[kind].has(e["id"]):
+					problems.append("%s: id already used by loaded content" % e["id"])
+					continue
+				incoming[kind][e["id"]] = _ints(e)
 	var checker = load("res://src/content/validator.gd").new(self)
 	for kind in USER_KINDS:
 		for id in incoming[kind].keys():

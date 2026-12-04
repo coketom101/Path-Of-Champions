@@ -118,6 +118,11 @@ New ops: add_stacks {target, keyword, amount} (negative removes), spend_stacks {
 New values: `{"stacks": kw, "of": target}` (default self), `{"spent": true}`, `{"stat": "cost", "of": target}`. New conditions: source_is_attacking, event_unit_has_stacks {keyword, value}. New triggers: you_steal, on_rival_defeated, ally_gains_stacks. New counters: cards_stolen, units_stolen, recruited, volley_units, rivals_defeated, stacks_added.
 `python tools/keyword_audit.py` reports keyword counts and card coverage against the target (60-75 keywords, 60-70% of units).
 
+## Keywords batch 2 (champion keywords and more)
+Original names and rules. Data keywords (keyword abilities): herald (when summoned, draw a champion from your deck: draw {champion: true}), echo_of_legend (+2|+2 when one of your champions levels up), mantle (when an allied champion dies, take its keywords and stacks with op inherit, and +1|+1), warcry (+1|+1 this round when one of your champions attacks), afterimage (when it dies, summon_copy {ephemeral, without: afterimage}), undertow (when it blocks a unit with less Power, recall it), grudge (+1|+0 when another ally dies), momentum (+1|+0 for good when it attacks), thorns N (stacking; on_struck: deal N to the striker), martyr (when it dies, champions +2|+2), scavenger (+1|+1 when an enemy dies), omen (when summoned, Foresee 2), spellbound (+1|+0 this round when you cast a spell), inspire (when summoned, champions +1|+1).
+Count keywords (keywords.json `stat_from_count` {count, minus, power, health}: +power|+health per counted thing beyond `minus`): brimming (+1|+0 per card in hand beyond 3), ascendant (+2|+2 per champion level-up this battle, count "levelups").
+New: ops summon_copy {ephemeral?, without?} (a copy of the event card) and inherit {target} (keywords and stacks of the unit that died; ally_dies/enemy_dies carry event_keywords and event_stacks); trigger on_struck (event_unit = the striker); condition event_card_is_champion; count levelups and counter champion_levelups; on_death abilities get event_card (the dying card).
+
 ## Pack keywords (0.23)
 A pack keyword can carry abilities. Every unit with that keyword runs them like its own card's abilities (limits are kept per unit and keyword), so keywords granted by effects bring their abilities along.
 

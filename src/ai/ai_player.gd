@@ -418,6 +418,10 @@ func _score_effect(c, p, e, target, depth = 0):
 				if _harmful(c, kw):
 					bad += 1.5 * (c.stacks_of(u, kw) if c.is_stacking(kw) else 1)
 			return bad if bad > 0.0 else -1.0
+		"summon_copy":
+			return 2.0 if c.has_room(p) else -1.0
+		"inherit":
+			return 1.5
 		"steal_unit":
 			if u == null or mine or not c.has_room(p):
 				return -5.0

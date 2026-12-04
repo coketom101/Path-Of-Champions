@@ -46,6 +46,15 @@ FORM_LOOKS = {
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
+    "base:volley_blade": "a single floating sword made of pale blue light, translucent and glowing, slashing through the night air, motion trail",
+    "base:broodling": "full-body character illustration of a small green-shelled hatchling creature with too many legs, just cracked out of a leathery egg in a damp burrow",
+    "base:light_fingers": "close-up of a gloved hand lifting a card from the top of a stack on a candlelit tavern table, the other player looking away",
+    "base:let_it_roar": "a burly smith opening a huge furnace door, a wave of fire and sparks roaring out across a dark forge",
+    "base:rot_whisper": "a hooded witch's lips close to a withering armoured warrior's ear, grey-green spores drifting from her breath, his armour rusting",
+    "base:spring_cleansing": "a figure kneeling in a forest spring at dawn, clear water washing grey rot from their arms, new shoots sprouting",
+    "base:glinting_cut": "two pale blue blades of light slicing through the air in an arc, sparks of light where they cut, dark battlefield",
+    "base:storm_of_edges": "a whirlwind of dozens of glowing spectral swords descending on a battlefield from a stormy sky",
+
     "base:thistling": "full-body character illustration of a small round moor creature covered in thistle burrs and soft down, "
                       "bright black eyes and tiny paws, peeking out of a burrow in the heather",
     "base:burrow_scout": "full-body character illustration of a small round moor creature covered in thistle burrs, wearing a tiny "
@@ -105,6 +114,19 @@ CARD_LOOKS = {
 
 # Relics and powers whose name alone reads badly as a picture prompt (or names something else).
 OBJECT_LOOKS = {
+    "expansion1:relic_gallows_lockpick": "a set of slim silver lockpicks on a leather roll, one shaped like a tiny gallows, a gold coin beside them",
+    "expansion1:relic_mirrorsteel_sheath": "an ornate sword sheath of polished mirror-bright steel, reflections of floating blades in its surface",
+    "expansion1:relic_coalheart_locket": "a heavy iron locket with a glowing coal visible through its cracked lid, warm orange light",
+    "expansion1:relic_first_acorn": "a large golden acorn with tiny green leaves sprouting from its cap, resting on moss",
+    "base:relic_thiefs_glove": "a soft black leather glove with silver-tipped fingers, a stolen coin between two fingers",
+    "base:relic_borrowed_purse": "a small velvet coin purse with a cut drawstring, coins spilling out",
+    "base:relic_phantom_quiver": "an empty quiver from which pale blue spectral sword hilts rise like arrows",
+    "base:relic_oathstone_ring": "a heavy silver ring set with a grey stone carved with a kneeling knight",
+    "base:relic_banked_coals": "an iron brazier of banked glowing coals with a thin curl of smoke",
+    "base:relic_splitting_maul": "a heavy two-handed splitting maul with a cracked stone head glowing with orange seams",
+    "base:relic_gardeners_shears": "a pair of old bronze garden shears with ivy wound around the handles and a single blooming flower",
+    "base:relic_rotting_censer": "a hanging brass censer leaking grey-green spores, a withered leaf on its chain",
+
     "base:relic_cairnstone_shard": "a flat grey shard of cairn stone carved with a watchtower rune, a faint blue ward glowing around it",
     "base:relic_bronze_matin_bell": "a small bronze hand bell with a worn wooden handle, warm sunrise light glinting on its rim",
     "base:relic_bridge_keepers_ledger": "a thick leather ledger with a tarnished brass clasp, pages of names, a single grey feather marking a page",
@@ -178,6 +200,19 @@ OBJECT_LOOKS = {
 }
 
 CHAMPION_LOOKS = {
+    "expansion1:champ_tansy": ("a nimble young woman thief with a short dark auburn bob, freckles and a sly grin, in a patched charcoal hooded coat with many pockets, "
+                               "crouched on a slate rooftop at night above a crooked canal city, a stolen silver key twirling on one finger",
+                               "standing tall on the highest spire, coat flared, dozens of stolen trinkets and glittering cards orbiting her, the city lights below"),
+    "expansion1:champ_seren": ("a calm swordswoman with long silver-white braided hair and a pale grey high-collared coat, holding a slender single-edged sword, "
+                               "standing on a frozen lake at dusk, faint blue light-blades hovering beside her",
+                               "rising above the frozen lake with a ring of dozens of glowing spectral swords circling her, the ice cracking with blue light"),
+    "expansion1:champ_brannoc": ("a huge bald blacksmith man with a scarred, crooked jaw, a thick black beard braided with iron rings and a leather apron over bare arms, "
+                                 "a glowing hammer resting on his shoulder in a dark forge full of embers",
+                                 "his skin cracked with glowing furnace light, fire pouring from his eyes and hammer, molten metal raining around him"),
+    "expansion1:champ_oriel": ("an elderly woman witch with long grey hair woven with leaves and berries, a moss-green shawl and bare feet, half her garden blooming "
+                               "with flowers and half rotting into grey mushrooms, in a misty thorn forest",
+                               "seated on a living throne of roots, one hand raising blossoms and the other withering a grey thicket, seasons swirling around her"),
+
     "base:champ_garrow": ("a towering grey-bearded sentinel man in battered steel scale armour and a long fur-lined cloak, a tall shield planted "
                           "in the snow, standing alone in a narrow mountain pass lined with hundreds of stone cairns at dusk",
                           "every cairn behind him lit by a small watchfire, faint shapes of armoured comrades standing in the firelight, his shield glowing"),
