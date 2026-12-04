@@ -1,0 +1,149 @@
+extends RefCounted
+# Player settings: defaults, allowed values, checks and old-save migration. Pure data and functions (tested);
+# main.apply_settings() applies them and menu_screens.show_settings() edits them. Settings live in the profile
+# (profile["settings"]), so they are saved with it and come back on the next start.
+#
+# Older saves used "fullscreen" (bool) and "colour_safe" (bool); migrate() turns them into "window_mode" and
+# "colour_mode" and keeps the old keys in step, so older builds reading the same save still see them.
+
+# Choice settings: key -> [[value, label], ...]. The first value is not always the default; see DEFAULTS.
+const CHOICES = {
+	"text_size": [["normal", "Normal"], ["large", "Large"], ["larger", "Largest"]],
+	"ui_text_size": [["small", "Small"], ["normal", "Normal"], ["large", "Large"], ["larger", "Largest"]],
+	"colour_mode": [["standard", "Standard"], ["red_green", "Red-green safe"], ["blue_yellow", "Blue-yellow safe"], ["high_contrast", "High contrast"]],
+	"anim_speed": [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"], ["fastest", "Fastest"]],
+	"window_mode": [["windowed", "Window"], ["borderless", "Borderless full screen"], ["fullscreen", "Exclusive full screen"]],
+	"max_fps": [[30, "30"], [60, "60"], [120, "120"], [144, "144"], [0, "No limit"]],
+	"touch_layout": [["auto", "Automatic"], ["on", "Always"], ["off", "Never"]],
+	"long_press": [["short", "Short"], ["normal", "Normal"], ["long", "Long"]],
+}
+
+const DEFAULTS = {
+	"master_volume": 100, "sfx_volume": 70, "music_volume": 40, "muted": false,
+	"text_size": "normal", "ui_text_size": "normal", "colour_mode": "standard", "reduced_motion": false,
+	"screen_shake": true, "flashes": true, "anim_speed": "normal",
+	"window_mode": "windowed", "window_size": "1280x800", "vsync": true, "max_fps": 0,
+	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
+}
+
+# Windowed sizes offered on desktop (the layout is drawn for 1280x800 and stretches to any of them).
+const WINDOW_SIZES = ["1280x800", "1366x768", "1440x900", "1600x900", "1680x1050", "1920x1080", "1920x1200", "2560x1440", "3840x2160"]
+
+const CARD_TEXT_SCALES = {"normal": 1.0, "large": 1.15, "larger": 1.3}
+const UI_TEXT_SCALES = {"small": 0.9, "normal": 1.0, "large": 1.12, "larger": 1.25}
+const ANIM_SPEEDS = {"slow": 0.7, "normal": 1.0, "fast": 1.5, "fastest": 2.2}
+const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
+
+# Which settings each tab of the Settings screen resets with "Restore defaults".
+const TAB_KEYS = {
+	"sound": ["master_volume", "sfx_volume", "music_volume", "muted"],
+	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds"],
+	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
+	"controls": ["keys", "touch_layout", "long_press", "vibrate"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "undo_in_runs"],
+}
+
+static func default_of(key) -> Variant:
+	return DEFAULTS.get(key)
+
+# The setting's value: the saved one when it is allowed, else the default.
+static func value(settings, key) -> Variant:
+	var d = DEFAULTS.get(key)
+	if typeof(settings) != TYPE_DICTIONARY or not settings.has(key):
+		return d
+	var v = settings[key]
+	if CHOICES.has(key):
+		for c in CHOICES[key]:
+			if typeof(c[0]) == TYPE_INT and (typeof(v) == TYPE_INT or typeof(v) == TYPE_FLOAT) and int(v) == c[0]:
+				return c[0]
+			if typeof(c[0]) == TYPE_STRING and str(v) == c[0]:
+				return c[0]
+		return d
+	if key == "window_size":
+		return str(v) if parse_size(v) != Vector2i.ZERO else d
+	if typeof(d) == TYPE_BOOL:
+		return bool(v) if typeof(v) in [TYPE_BOOL, TYPE_INT, TYPE_FLOAT] else d
+	if typeof(d) == TYPE_INT:
+		return clamp(int(v), 0, 100) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else d
+	return v
+
+# "1600x900" -> Vector2i(1600, 900); anything else -> Vector2i.ZERO.
+static func parse_size(text) -> Vector2i:
+	var parts = str(text).split("x")
+	if parts.size() != 2 or not parts[0].is_valid_int() or not parts[1].is_valid_int():
+		return Vector2i.ZERO
+	var s = Vector2i(int(parts[0]), int(parts[1]))
+	return s if s.x >= 640 and s.y >= 400 else Vector2i.ZERO
+
+# Window sizes that fit on a screen of `screen` pixels (always at least the smallest one).
+static func sizes_for(screen) -> Array:
+	var out = []
+	for s in WINDOW_SIZES:
+		var v = parse_size(s)
+		if screen == null or (v.x <= screen.x and v.y <= screen.y):
+			out.append(s)
+	if out.is_empty():
+		out.append(WINDOW_SIZES[0])
+	return out
+
+# Brings an older save's settings up to date (in place) and returns them.
+static func migrate(settings) -> Dictionary:
+	if typeof(settings) != TYPE_DICTIONARY:
+		return {}
+	if not settings.has("window_mode") and settings.has("fullscreen"):
+		settings["window_mode"] = "borderless" if bool(settings["fullscreen"]) else "windowed"
+	if not settings.has("colour_mode") and settings.has("colour_safe"):
+		settings["colour_mode"] = "red_green" if bool(settings["colour_safe"]) else "standard"
+	sync_legacy(settings)
+	return settings
+
+# Keeps the old keys that older builds read in step with the new ones.
+static func sync_legacy(settings):
+	if settings.has("window_mode"):
+		settings["fullscreen"] = value(settings, "window_mode") != "windowed"
+	if settings.has("colour_mode"):
+		settings["colour_safe"] = value(settings, "colour_mode") != "standard"
+
+# Puts one tab's settings back to their defaults (by removing them). Returns how many were set.
+static func reset_tab(settings, tab) -> int:
+	var n = 0
+	for key in TAB_KEYS.get(tab, []):
+		if settings.has(key):
+			settings.erase(key)
+			n += 1
+	return n
+
+static func card_text_scale(settings) -> float:
+	return CARD_TEXT_SCALES.get(value(settings, "text_size"), 1.0)
+
+static func ui_text_scale(settings) -> float:
+	return UI_TEXT_SCALES.get(value(settings, "ui_text_size"), 1.0)
+
+# Animation speed multiplier (2.0 = animations take half as long).
+static func anim_speed(settings) -> float:
+	return ANIM_SPEEDS.get(value(settings, "anim_speed"), 1.0)
+
+static func long_press_seconds(settings) -> float:
+	return LONG_PRESS_SECONDS.get(value(settings, "long_press"), 0.45)
+
+# Effective volumes 0-100 after the master volume and the mute switch: [effects, music].
+static func volumes(settings) -> Array:
+	if value(settings, "muted"):
+		return [0, 0]
+	var m = value(settings, "master_volume") / 100.0
+	return [int(round(value(settings, "sfx_volume") * m)), int(round(value(settings, "music_volume") * m))]
+
+# Whether touch-screen layout is on: "auto" follows the device.
+static func touch_on(settings, device_is_touch) -> bool:
+	match value(settings, "touch_layout"):
+		"on":
+			return true
+		"off":
+			return false
+	return bool(device_is_touch)
+
+static func label_of(key, v) -> String:
+	for c in CHOICES.get(key, []):
+		if c[0] == v:
+			return c[1]
+	return str(v)

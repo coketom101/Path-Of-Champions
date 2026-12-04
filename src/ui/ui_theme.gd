@@ -22,8 +22,10 @@ const FONT_PATH = "res://assets/fonts/Cinzel.ttf"
 
 static var _fonts = {}
 # Accessibility (settings, applied by main.apply_settings):
-static var text_scale = 1.0      # card and panel text size: 1.0, 1.15 or 1.3
-static var colour_safe = false   # blue/orange instead of green/red for gains, losses and playable glows
+static var text_scale = 1.0      # card text size: 1.0, 1.15 or 1.3
+static var ui_scale = 1.0        # menu and panel text size (labels, buttons): 0.9 to 1.25
+static var colour_mode = "standard"   # standard, red_green, blue_yellow or high_contrast (settings_model.gd)
+static var colour_safe = false   # any palette other than standard: gains, losses and glows avoid red/green pairs
 static var reduced_motion = false  # no hover tweens, screen fades or shakes
 
 const GOOD_SAFE = Color("#6cc4ff")
@@ -33,15 +35,37 @@ const MARKS = {"playable": Color(0.40, 0.95, 0.55), "selected": Color("#e2b85a")
 # Colour-safe marks keep playable, target and committed apart by brightness and hue, without red/green.
 const MARKS_SAFE = {"playable": Color("#4fb0ff"), "selected": Color("#ffe08a"), "target": Color("#f0f0ff"),
 	"committed": Color("#ff9a2e")}
+# Blue-yellow safe (tritan): red and cyan stay apart where blue/yellow and blue/green do not.
+const PALETTES = {
+	"red_green": {"good": GOOD_SAFE, "bad": BAD_SAFE, "marks": MARKS_SAFE},
+	"blue_yellow": {"good": Color("#3fe0e0"), "bad": Color("#ff5a7a"),
+		"marks": {"playable": Color("#3fe0e0"), "selected": Color("#ff9ad0"), "target": Color("#ffffff"), "committed": Color("#ff4060")}},
+	"high_contrast": {"good": Color("#7dff9a"), "bad": Color("#ff6060"),
+		"marks": {"playable": Color("#00ff66"), "selected": Color("#ffff00"), "target": Color("#00e5ff"), "committed": Color("#ff3d00")}},
+}
+
+static func set_colour_mode(mode):
+	colour_mode = mode if PALETTES.has(mode) else "standard"
+	colour_safe = colour_mode != "standard"
 
 static func good() -> Color:
+	if PALETTES.has(colour_mode):
+		return PALETTES[colour_mode]["good"]
 	return GOOD_SAFE if colour_safe else Color(0.55, 1.0, 0.62)
 
 static func bad() -> Color:
+	if PALETTES.has(colour_mode):
+		return PALETTES[colour_mode]["bad"]
 	return BAD_SAFE if colour_safe else Color(1.0, 0.42, 0.42)
 
 static func mark_color(name) -> Color:
+	if PALETTES.has(colour_mode):
+		return PALETTES[colour_mode]["marks"].get(name, Color.WHITE)
 	return (MARKS_SAFE if colour_safe else MARKS).get(name, Color.WHITE)
+
+# A menu font size after the interface text size setting.
+static func fs(size) -> int:
+	return int(round(size * ui_scale))
 static var touch = false   # set by main on touch screens (TouchInput.is_touch()): taller chips, tabs and Back
                            # buttons; TouchInput.adapt gives every other button at least TouchInput.MIN_BUTTON_H
 
@@ -116,8 +140,9 @@ static func build():
 	if btn_font != null:
 		t.set_font("font", "Button", btn_font)
 		t.set_font("font", "OptionButton", btn_font)
-	t.set_font_size("font_size", "Button", 15)
-	t.set_font_size("font_size", "OptionButton", 14)
+	t.set_font_size("font_size", "Button", fs(15))
+	t.set_font_size("font_size", "OptionButton", fs(14))
+	t.set_default_font_size(fs(16))
 	t.set_stylebox("normal", "Button", box(Color("#0b1436"), Color("#2a3770")))
 	t.set_stylebox("hover", "Button", glow_box(Color("#101c48"), GOLD, Color(GOLD, 0.22), 1, 8, 6))
 	t.set_stylebox("pressed", "Button", box(Color("#1d1a24"), GOLD, 2))
@@ -174,7 +199,7 @@ static func heading(label, font_size = 28, color = GOLD, spacing = 3, weight = 7
 	var f = display(weight, spacing)
 	if f != null:
 		label.add_theme_font_override("font", f)
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_size_override("font_size", fs(font_size))
 	label.add_theme_color_override("font_color", color)
 	if label is Label:
 		label.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -204,7 +229,7 @@ static func tab(b, active):
 	var f = display(700, 3)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", 15)
+	b.add_theme_font_size_override("font_size", fs(15))
 	return b
 
 # Rounded filter chip ("pill").
@@ -221,7 +246,7 @@ static func chip(b, active):
 	b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("hover_pressed", h)
 	b.add_theme_font_override("font", ThemeDB.fallback_font)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", fs(13))
 	b.add_theme_color_override("font_color", GOLD if active else Color("#c8cde6"))
 	b.custom_minimum_size = Vector2(0, 40 if touch else 26)
 	return b
@@ -233,7 +258,7 @@ static func back(b):
 	var f = display(700, 3)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", fs(13))
 	b.add_theme_color_override("font_color", Color("#aab2d4"))
 	b.add_theme_stylebox_override("normal", glow_box(Color("#081030"), Color("#2a3770"), Color(0.2, 0.3, 0.8, 0.18), 1, 6, 6))
 	b.custom_minimum_size = Vector2(120, 48) if touch else Vector2(104, 36)

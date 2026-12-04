@@ -4,10 +4,15 @@ extends RefCounted
 # (Stun, Recall, Foresee...) in blue and stat changes (+2|+1) in green or red. glossary() lists the
 # keywords and rules words a text names, so hover panels can explain them. Pure functions, tested.
 
-# Colours per palette. "colour_safe" avoids red/green pairs (blue for gains, orange for losses).
+# Colours per palette. "colour_safe" (the red-green safe setting) avoids red/green pairs (blue for gains, orange
+# for losses); "blue_yellow" avoids blue/yellow pairs; "high_contrast" uses the brightest colours.
 const PALETTES = {
 	"standard": {"keyword": "#f3d48a", "trigger": "#ffffff", "term": "#9fd2ff", "gain": "#8ff0a4", "loss": "#ff9a8a"},
 	"colour_safe": {"keyword": "#ffd166", "trigger": "#ffffff", "term": "#a8d8ff", "gain": "#6cc4ff", "loss": "#ffb347"},
+	# Blue-yellow safe: cyan gains and pink-red losses; rules words in light violet instead of blue.
+	"blue_yellow": {"keyword": "#ffd9a0", "trigger": "#ffffff", "term": "#e0c8ff", "gain": "#3fe0e0", "loss": "#ff6a8a"},
+	# High contrast: pure, bright colours on the dark card.
+	"high_contrast": {"keyword": "#ffff00", "trigger": "#ffffff", "term": "#00e5ff", "gain": "#7dff9a", "loss": "#ff7070"},
 }
 
 # Rules words that are actions rather than unit keywords, with a short explanation for hover panels.

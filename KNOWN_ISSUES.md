@@ -128,3 +128,8 @@
 - Nim only learns from units that die while it is on the board; sandbox has no button to set adventure counters yet, so late-run Nim is tested by tests only.
 - Grafting moves the donor's temporary (this round) stats permanently.
 - Balance under the smarter enemy AI (PR 36) is not retuned: Wynn, Juniper, Dagny and Nim won 2-4 of 40 Ashen Road runs and Severine 22 of 40. Measure the base roster median under the new AI first, then retune these.
+
+## Full settings (2026-12-04)
+- Window mode, window size, vsync and the frame cap were checked under xvfb on Linux only, not on a real Windows PC. Phones always fill the screen and hide the window options.
+- Menu text size scales text made through the shared helpers (most screens). A few labels with hand-set font sizes (some battle HUD numbers) keep their size; very large menu text can crowd the 1280x800 layout.
+- Vibrate only works on Android builds (Input.vibrate_handheld) (the Android preset now asks for the VIBRATE permission, a normal permission with no prompt).

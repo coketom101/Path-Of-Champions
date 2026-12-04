@@ -125,6 +125,8 @@ func body_bbcode() -> String:
 	return "[center]" + "\n".join(PackedStringArray(lines)) + "[/center]"
 
 static func palette():
+	if UITheme.colour_mode in ["blue_yellow", "high_contrast"]:
+		return UITheme.colour_mode
 	return "colour_safe" if UITheme.colour_safe else "standard"
 
 static func _esc(t):
