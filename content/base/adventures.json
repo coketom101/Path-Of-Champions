@@ -875,7 +875,7 @@
             "powers": [
               "base:power_wardens_call"
             ],
-            "personality": "midrange",
+            "personality": "boss",
             "items": [
               {
                 "card": "base:duelist",
@@ -3080,7 +3080,7 @@
             "powers": [
               "base:boss_brass_foreman"
             ],
-            "personality": "midrange"
+            "personality": "boss"
           },
           "reward": {
             "gold": 60,
@@ -5193,7 +5193,7 @@
             "powers": [
               "base:boss_ash_tyrant"
             ],
-            "personality": "midrange",
+            "personality": "boss",
             "gems": 4,
             "items": [
               {
@@ -6095,7 +6095,7 @@
             "powers": [
               "base:power_wardens_call"
             ],
-            "personality": "midrange",
+            "personality": "boss",
             "items": [
               {
                 "card": "base:duelist",
@@ -7187,7 +7187,7 @@
             "powers": [
               "base:boss_ash_tyrant"
             ],
-            "personality": "midrange",
+            "personality": "boss",
             "gems": 4,
             "items": [
               {
