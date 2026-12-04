@@ -12,7 +12,7 @@
 - "summon" effects can only summon units, not landmarks.
 - Balance of the new cards and encounter is untested.
 - Windows export not set up.
-- Adventures: fixed maps (7); no random maps yet. Losing a battle ends the run.
+- Adventures: 7 fixed maps plus generated maps in the modes (0.20). Generated maps reuse the enemies and events of the loaded adventures, so a pack that adds adventures also widens the random maps. Losing a battle ends the run unless a revive is left.
 - Resuming a battle replays its saved actions. If content changed since the save, a replay can fail; the battle then restarts from its start (same seed).
 - AI-vs-AI simulation of The Ashen Road wins about 27-36% of runs (most losses at the boss). A human should do better, but balance is untested with players.
 - Shop and reward cards come from one pool regardless of champion.

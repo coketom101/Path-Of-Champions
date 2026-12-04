@@ -3,6 +3,7 @@ extends RefCounted
 # so it can be saved at any point and resumed. Randomness comes from a seeded Rng whose state is
 # stored in the run, so the same seed and the same choices give the same adventure.
 const Rng = preload("res://src/engine/rng.gd")
+const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"]
@@ -25,8 +26,14 @@ func _init(card_db, saved = null):
 # ---------- setup ----------
 # `who` is a champion id (uses its starter deck) or a deck id (tests, sandbox).
 # `bonuses` comes from Progression.start_bonuses(); `relics` are the equipped relic ids.
-func start(adventure_id, who, seed_value, bonuses = {}, relics = []):
-	var adv = db.adventures[adventure_id]
+# `adventure_id` can also be a generated adventure Dictionary (random maps and modes); it is kept in the save.
+# `mode` names the game mode ("" for a normal adventure); `mode_opts` are the generator options for endless floors.
+func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", mode_opts = {}):
+	var generated = null
+	if typeof(adventure_id) == TYPE_DICTIONARY:
+		generated = adventure_id
+		adventure_id = generated["id"]
+	var adv = generated if generated != null else db.adventures[adventure_id]
 	rng = Rng.new(seed_value)
 	var begin = adv.get("start", {})
 	var champion_id = who if db.champions.has(who) else ""
@@ -55,10 +62,18 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = []):
 		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
 		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
 		"powers_gained": 0, "damage_taken": 0}}
+	if generated != null:
+		state["generated"] = generated
+	if mode != "":
+		state["mode"] = mode
+		state["mode_opts"] = mode_opts.duplicate(true)
+		state["floor"] = 1
 	_sync_rng()
 	_log("Adventure started: %s with %s" % [adv["name"], db.decks[deck_id]["name"]])
 
 func adventure():
+	if state.has("generated"):
+		return state["generated"]
 	return db.adventures[state["adventure"]]
 
 func node(node_id) -> Variant:
@@ -148,13 +163,33 @@ func _finish_node():
 	state["position"] = id
 	state["offer"] = {}
 	state["combat"] = {}
-	if node(id)["next"].is_empty():
+	if node(id)["next"].is_empty() and state.get("mode", "") == "endless":
+		_next_floor()
+	elif node(id)["next"].is_empty():
 		state["status"] = "won"
 		state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
 		_log("Adventure complete!")
 	else:
 		state["status"] = "map"
 	_sync_rng()
+
+# Endless: the last boss of a floor leads to a new, harder floor instead of ending the run.
+func _next_floor():
+	state["floor"] = int(state.get("floor", 1)) + 1
+	var opts = state.get("mode_opts", {}).duplicate(true)
+	var f = int(state["floor"])
+	opts["difficulty"] = min(5, int(opts.get("difficulty", 1)) + (f - 1) / 2)
+	opts["enemy_nexus"] = int(opts.get("enemy_nexus", 0)) + 2 * (f - 1)
+	opts["name"] = "%s - Floor %d" % [state.get("mode_opts", {}).get("name", "Endless Road"), f]
+	opts["id"] = state["adventure"]
+	state["generated"] = MapGenerator.new(db).generate(rng.next_int(0x7fffffff), opts)
+	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
+	state["position"] = ""
+	state["completed"] = []
+	state["node"] = ""
+	state["status"] = "map"
+	heal_nexus(int(adventure().get("healer_amount", 8)))
+	_log("Floor %d begins." % f)
 
 # ---------- combat ----------
 # Builds the Combat.setup() config for the current battle node.

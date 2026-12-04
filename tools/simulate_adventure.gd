@@ -9,6 +9,7 @@ const AIPlayer = preload("res://src/ai/ai_player.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const Progression = preload("res://src/progression/progression.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
+const Modes = preload("res://src/adventure/modes.gd")
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -24,19 +25,35 @@ func _initialize():
 	var profile = SaveSystem.new().new_profile("sim")
 	profile["settings"]["all_stars"] = args.has("stars")
 	var prog = Progression.new(db, profile)
-	for deck in db.adventures[adv_id]["champions"]:
+	# A mode id (base:mode_random, base:mode_endless, ...) plays a generated map per run.
+	var mode_id = adv_id if db.modes.has(adv_id) else ""
+	var modes = Modes.new(db, profile)
+	var floors = 0
+	var champs = db.champions.keys() if mode_id != "" else db.adventures[adv_id]["champions"]
+	for deck in champs:
+		floors = 0
 		var won = 0
 		var ends = {}
 		var nexus_total = 0
 		for seed_value in range(1, runs + 1):
 			var run = AdventureRun.new(db)
+			var target = adv_id
+			var kind = ""
+			var gen_opts = {}
+			var run_seed = seed_value
+			if mode_id != "":
+				var built = modes.build(mode_id, 1796342400 + seed_value * 86400, seed_value)
+				target = built["adventure"]
+				kind = db.modes[mode_id].get("kind", "")
+				gen_opts = built["opts"]
+				run_seed = built["seed"]
+			var bonuses = {}
 			if db.champions.has(deck) and (level > 1 or args.has("stars")):
 				prog.record(deck)["xp"] = prog.total_xp_for_level(deck, level)
-				run.start(adv_id, deck, seed_value, prog.start_bonuses(deck))
-			else:
-				run.start(adv_id, deck, seed_value)
+				bonuses = prog.start_bonuses(deck)
+			run.start(target, deck, run_seed, bonuses, [], kind, gen_opts)
 			var guard = 0
-			while not run.is_over() and guard < 60:
+			while not run.is_over() and guard < (400 if kind == "endless" else 60):
 				guard += 1
 				match run.state["status"]:
 					"map":
@@ -74,11 +91,12 @@ func _initialize():
 						run.use_healer()
 					"event":
 						run.pick_event(run.event_options().size() - 1)
+			floors += int(run.state.get("floor", 1))
 			if run.state["status"] == "won":
 				won += 1
 				nexus_total += run.state["nexus"]
 			else:
 				var at = run.state["node"]
 				ends[at] = ends.get(at, 0) + 1
-		print("%s%s: won %d/%d, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else ""), won, runs, float(nexus_total) / max(1, won), str(ends)])
+		print("%s%s: won %d/%d, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else ""), won, runs, float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	quit()

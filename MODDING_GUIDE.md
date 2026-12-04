@@ -45,6 +45,8 @@ Boss phase and adventure settings (0.17): a boss power with
 `"mutators":{"enemy_nexus":4,"enemy_powers":["base:nightmare_vigor"],"enemy_items":[{"card":"base:recruit","item":"base:item_whetstone"}]}`.
 An enemy can start with `"gems":4,"spell_mana":1,"hand":[...],"board":[...]`.
 
+Generated maps (0.20) take their enemies and events from every loaded adventure, so a pack that adds adventures also adds variety to the random modes.
+
 A quest (0.19), in quests.json (packs can add their own; the studio has a Quests tab):
 ```json
 {"id":"custom:q_three_bosses","name":"Crown Collector","text":"Defeat 3 bosses with Veyra.","period":"weekly","stat":"bosses_won","target":3,

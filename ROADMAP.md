@@ -7,7 +7,7 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 3 Effect engine
 [x] triggers/conditions/targets/queue [x] keywords (34; the brief's list done in 0.15) [~] champion level-up (3 counters) [x] equipment [x] landmarks/countdown [x] expressions and scaling [x] custom counters [ ] multi-target choice [x] cost modifiers in hand (0.15) [x] discard/Toss/Forge/spell copies/Foresee/Conjure (0.15)
 ## Phase 4 Path of Champions play
-[~] roster (20 original champions; batch 1 in 0.11, batch 2 from Thomas's concepts in 0.12, batch 3 in 0.16) [x] star powers [x] relics (inventory, slots, loadouts, saved builds) [x] items (0.13) [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (6; phases at half Nexus, 0.17) [x] events [x] adventures (7, unlocks, mutators, Nightmare; 0.17) [ ] random maps [x] revive tokens and rerolls (0.18) [x] support champions (0.18)
+[~] roster (20 original champions; batch 1 in 0.11, batch 2 from Thomas's concepts in 0.12, batch 3 in 0.16) [x] star powers [x] relics (inventory, slots, loadouts, saved builds) [x] items (0.13) [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (6; phases at half Nexus, 0.17) [x] events [x] adventures (7, unlocks, mutators, Nightmare; 0.17) [x] random maps (0.20) [x] revive tokens and rerolls (0.18) [x] support champions (0.18)
 ## Phase 5 Progression
 [x] levels 1-50 (editable table) [x] constellations (variants, bonus stars) [x] currencies [x] quests/challenges/achievements (0.19) [x] legend levels (0.19) [x] unlocks (rule-based) [x] adventure records on profile [x] mid-run saving
 ## Phase 6 Studio
@@ -22,6 +22,6 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 4. Adventures 2-5 up to Nightmare, boss phases (done in 0.17: 7 adventures, 2 Nightmare); missing stop types next.
 5. Support champions, revive tokens, rerolls, saved relic builds (done in 0.18).
 6. Legend levels, quests, daily/weekly/monthly challenges, achievements (done in 0.19).
-7. Modes: random maps, daily seeded, weekly, boss rush, endless, draft, double champion.
+7. Modes: random maps, daily seeded, weekly, boss rush, endless (done in 0.20); draft and double champion next.
 8. AI look-ahead, difficulty levels, more styles.
 9. Animations, settings, audio, art import, accessibility, balance reports, Windows build.

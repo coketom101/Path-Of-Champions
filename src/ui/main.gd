@@ -9,6 +9,7 @@ const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
 const Progression = preload("res://src/progression/progression.gd")
 const Goals = preload("res://src/progression/goals.gd")
+const Modes = preload("res://src/adventure/modes.gd")
 const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
@@ -23,7 +24,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.19.0"
+const VERSION = "0.20.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -57,6 +58,7 @@ var adventure_ui
 var battle_name = ""
 var progression
 var goals          # legend level, quests, challenges and achievements
+var modes          # random maps, daily/weekly maps, boss rush, endless
 var menus
 var studio = null
 var background
@@ -97,6 +99,7 @@ func _ready():
 	progression = Progression.new(db, profile)
 	goals = Goals.new(db, profile, progression)
 	goals.refresh(local_now())
+	modes = Modes.new(db, profile)
 	apply_settings()
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
@@ -124,6 +127,8 @@ func reload_content() -> Variant:
 		progression.db = db
 	if goals != null:
 		goals.db = db
+	if modes != null:
+		modes.db = db
 	if studio != null:
 		studio.model.db = base_db
 	return content_problems
@@ -168,6 +173,35 @@ func start_adventure(adventure_id, who, seed_value = -1):
 	save_run()
 	show_run()
 
+# Starts a game mode run: the mode builds a generated map (seeded by the date for daily and weekly).
+func start_mode(mode_id, who, seed_value = -1):
+	if seed_value < 0:
+		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
+	if saves.load_run(PROFILE) != null:
+		message = "Finish or abandon your current adventure first."
+		show_menu()
+		return
+	var why = modes.why_locked(mode_id, local_now())
+	if why == "" and db.champions.has(who) and not progression.is_unlocked(who):
+		why = progression.why_locked(who)
+	if why != "":
+		message = why
+		menus.show_modes()
+		return
+	var built = modes.build(mode_id, local_now(), seed_value)
+	run = AdventureRun.new(db)
+	var kind = db.modes[mode_id].get("kind", "random")
+	if db.champions.has(who):
+		run.start(built["adventure"], who, built["seed"], progression.start_bonuses(who), progression.equipped_relics(who), kind, built["opts"])
+	else:
+		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
+	run.state["mode_id"] = mode_id
+	modes.start_attempt(mode_id, local_now())
+	profile["adventures"]["started"] += 1
+	saves.save(PROFILE, profile)
+	save_run()
+	show_run()
+
 func resume_adventure():
 	var saved = saves.load_run(PROFILE)
 	if saved == null:
@@ -184,7 +218,7 @@ func resume_adventure():
 # Ids a saved run needs that the loaded content does not have (for example from a disabled pack).
 func missing_content(state):
 	var out = []
-	if not db.adventures.has(state.get("adventure", "")):
+	if not state.has("generated") and not db.adventures.has(state.get("adventure", "")):
 		out.append(str(state.get("adventure", "")))
 	for id in state.get("deck", []):
 		if not db.cards.has(id) and not out.has(id):
@@ -268,6 +302,8 @@ func _apply_run_result():
 	run.state["result"]["quests_done"] = g["quests_done"]
 	run.state["result"]["legend_levels"] = g["legend_levels"]
 	run.state["result"]["legend_xp"] = g["legend_xp"]
+	if run.state.has("mode_id"):
+		run.state["result"]["mode"] = modes.finish(run.state)
 	run.state["applied"] = true
 	saves.save(PROFILE, profile)
 	save_run()
@@ -1644,6 +1680,16 @@ func screenshot_setup(scenario):
 				run.choose_reward(-1)
 				run.enter("b3")
 			show_run()
+		"modes", "random_map":
+			profile["adventures"]["won"] = 3
+			clock_override = 1796342400
+			if scenario == "modes":
+				modes.record("base:mode_endless")["best"] = {"floor": 4, "won": false, "battles": 11, "champion": "base:champ_orla"}
+				modes.record("base:mode_endless")["played"] = 3
+				menus.show_modes()
+			else:
+				saves.delete_run(PROFILE)
+				start_mode("base:mode_weekly", "base:champ_veyra", 5)
 		"quests":
 			profile["goals"] = {}
 			goals = Goals.new(db, profile, progression)

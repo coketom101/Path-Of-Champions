@@ -388,6 +388,22 @@ def validate_legend(legend):
             errs += [f"{l.get('id')} level {e.get('level')}: unknown currency {k}" for k in e.get("reward", {}) if k not in CURRENCIES]
     return errs
 
+MODE_KINDS = {"random", "daily", "weekly", "boss_rush", "endless"}
+
+def validate_modes(modes, power_ids):
+    errs = []
+    for m in modes:
+        mid = m.get("id", "?")
+        if m.get("kind") not in MODE_KINDS:
+            errs.append(f"{mid}: unknown kind {m.get('kind')}")
+        if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 12:
+            errs.append(f"{mid}: difficulty 1-5 and columns 5-12")
+        if m.get("seed", "") not in ("", "day", "week"):
+            errs.append(f"{mid}: seed must be day or week")
+        for key in ("enemy_power_pool", "player_power_pool"):
+            errs += [f"{mid}: unknown power {p}" for p in m.get(key, []) if p not in power_ids]
+    return errs
+
 def validate_pack(pack):
     opt = lambda k: load(pack, k)[k] if (pack / f"{k}.json").exists() else []
     errors = validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
@@ -399,6 +415,7 @@ def validate_pack(pack):
     errors += validate_quests(opt("quests"), {c["id"] for c in opt("champions")}, {a["id"] for a in opt("adventures")},
                               {r["id"] for r in opt("relics")})
     errors += validate_legend(opt("legend"))
+    errors += validate_modes(opt("modes"), {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")})
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])
 

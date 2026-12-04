@@ -158,3 +158,17 @@ Next (gap audit order): legend levels, quests, daily/weekly/monthly challenges a
 - The end-of-adventure screen shows legend XP and quests completed. Main menu: new Quests entry, tighter spacing.
 - Tests: 131 GDScript tests (1721 checks), 21 Python tests.
 Next (gap audit order): modes (random maps, daily seeded, weekly, boss rush, endless, draft, double champion).
+
+## Version 0.20 (2026-12-04)
+- Map generator (src/adventure/map_generator.gd): random branching maps from a seed, built from the enemies, events, reward pools and prices of the loaded adventures. Routes never cross; every map has a shop, a support champion stop, rest before the boss and one final boss. Every generated map passes the content validator (tested over 120 seeds and all difficulties).
+- Modes (modes.json, src/adventure/modes.gd), on a new Modes tab of the adventure screen:
+  - Uncharted Road: a new random map each run.
+  - Daily Road: the same map and battles for everyone today, one attempt per day, a daily blessing power.
+  - Weekly Gauntlet: a harder map that changes on Monday, with an enemy twist for the week.
+  - Boss Rush: bosses back to back with a healer or reward between them.
+  - Endless Road: each boss opens a new, harder floor until you fall.
+  Records per mode: best result, deepest endless floor, times played. Generated maps are saved inside the run, so mode runs resume exactly.
+- Simulator: pass a mode id to play generated maps.
+- Boss rush starts with two reward columns and its bosses have 3 less Nexus; tuned with the simulator.
+- Tests: 136 GDScript tests (1957 checks), 21 Python tests.
+Next: draft and double-champion modes, then AI improvements, polish and the Windows build.

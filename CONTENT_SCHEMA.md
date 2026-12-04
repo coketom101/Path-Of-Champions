@@ -74,6 +74,11 @@ Champion quests pay "fragments" as that champion's fragments; without a champion
 legend.json (base only): {id: "base:legend", max_level, xp_to_next [per level], xp {adventure_won, adventure_lost, per_battle_win}, rotation {daily, weekly, monthly: quests shown}, rewards [{level, reward {currencies, relics}, text}]}.
 Profiles keep `goals`: {legend_xp, lifetime {stat or stat@champion or stat@adventure: total}, periods {daily/weekly/monthly: {key, quests, progress, claimed}}, achievements [claimed ids]}.
 
+## modes.json (0.20, base only)
+Mode: id, name, description, kind (random, daily, weekly, boss_rush, endless), order, difficulty (1-5: which adventures supply enemies), columns (5-12), seed ("day" or "week": the map comes from the date), attempts (per day or week), unlock {adventures_won}, enemy_power_pool + enemy_powers (how many to pick), player_power_pool + player_powers.
+A mode run stores its generated adventure in the run save (`generated`), plus `mode` (kind), `mode_id`, `mode_opts` and `floor` (endless). Profiles keep `modes` {mode id: {key, attempts, played, wins, best, period_best}}.
+Generated adventures are normal adventures (they pass the validator) with `generated: true`.
+
 ## Run saves
 `user://profiles/<profile>_run.json` holds one active run: deck, Nexus, gold, powers, map position, pending offer, RNG state and, during a battle, its seed and action history. Profile saves are version 2 (adds `adventures` {started, won, lost, completed}); version 1 profiles are upgraded on load.
 

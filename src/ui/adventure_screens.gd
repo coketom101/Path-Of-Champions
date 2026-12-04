@@ -492,6 +492,12 @@ func show_end():
 		ui._add_label(main, line, 16, ui.PROMPT_COLOR)
 	for rid in run().state.get("relics_found", []):
 		ui._add_label(main, "Relic added to your inventory: %s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], 15)
+	var mode = result.get("mode", {})
+	if not mode.is_empty():
+		var mline = "Floor reached: %d." % int(mode.get("floor", 1)) if run().state.get("mode", "") == "endless" else "Battles won: %d." % int(mode.get("battles", 0))
+		if mode.get("new_best", false):
+			mline += "  New best!"
+		ui._add_label(main, mline, 16, UITheme.GOLD_BRIGHT)
 	if int(result.get("legend_xp", 0)) > 0:
 		var legend_line = "Legend XP +%d." % int(result["legend_xp"])
 		if not result.get("legend_levels", []).is_empty():

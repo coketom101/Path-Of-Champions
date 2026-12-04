@@ -158,7 +158,7 @@ func show_menu():
 	var saved = ui.saves.load_run(ui.PROFILE)
 	if saved != null:
 		var missing = ui.missing_content(saved)
-		var name = db().adventures[saved["adventure"]]["name"] if db().adventures.has(saved.get("adventure", "")) else "?"
+		var name = saved["generated"].get("name", "?") if saved.has("generated") else (db().adventures[saved["adventure"]]["name"] if db().adventures.has(saved.get("adventure", "")) else "?")
 		var champ = db().cards[saved["champion"]]["name"] if db().cards.has(saved.get("champion", "")) else "?"
 		var caption = "%s as %s  -  Nexus %d/%d  -  %d gold" % [name, champ, saved["nexus"], saved["max_nexus"], saved["gold"]]
 		if not missing.is_empty():
@@ -171,7 +171,7 @@ func show_menu():
 		ab.add_theme_font_size_override("font_size", 12)
 		ab.add_theme_color_override("font_color", UITheme.FAINT)
 	else:
-		_menu_item(col, "ADVENTURE", "", show_adventures, "Choose an adventure and a champion")
+		_menu_item(col, "ADVENTURE", "", show_adventures, "Choose an adventure or a mode (random maps, daily, weekly, boss rush, endless) and a champion")
 	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
 	_menu_item(col, "QUESTS", "Legend %d%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else ""],
@@ -211,6 +211,7 @@ func _relic_count():
 func show_adventures():
 	ui.screen = "adventures"
 	var page = _header("Choose an adventure")
+	_adventure_tabs(page, "adventures")
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -267,6 +268,95 @@ func show_adventures():
 			UITheme.heading(ui._add_label(foot, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
 	ui.render_count += 1
 
+func _adventure_tabs(page, active):
+	var tabs = HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 6)
+	page.add_child(tabs)
+	UITheme.tab(ui._add_button(tabs, "Adventures", show_adventures), active == "adventures").custom_minimum_size = Vector2(170, 36)
+	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
+
+# ---------- game modes ----------
+const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "boss_rush": "landmark", "endless": "equipment"}
+
+func show_modes():
+	ui.screen = "modes"
+	var page = _header("Choose an adventure")
+	_adventure_tabs(page, "modes")
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	var list = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 12)
+	scroll.add_child(list)
+	var now = ui.local_now()
+	for id in ui.modes.order():
+		var m = db().modes[id]
+		var why = ui.modes.why_locked(id, now)
+		var panel = PanelContainer.new()
+		list.add_child(panel)
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 20)
+		panel.add_child(row)
+		var art = ui.CardWidget.new()
+		art.custom_minimum_size = Vector2(200, 130)
+		art.setup({"art_only": true, "id": id, "kind": MODE_ART.get(m.get("kind", ""), "unit")})
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.dim = why != ""
+		row.add_child(art)
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", 5)
+		row.add_child(col)
+		UITheme.heading(ui._add_label(col, m["name"].to_upper(), 24), 24, UITheme.GOLD, 4, 700)
+		var meta = HBoxContainer.new()
+		meta.add_theme_constant_override("separation", 14)
+		col.add_child(meta)
+		meta.add_child(StarRow.make(int(m.get("difficulty", 2)), 5))
+		var key = ui.modes.period_key(id, now)
+		var tags = []
+		if m.get("seed", "") == "day":
+			tags.append("Today's map: " + key)
+		elif m.get("seed", "") == "week":
+			tags.append("This week's map, new in " + _duration(ui.goals.seconds_left("weekly", now)))
+			if why == "":
+				var twist = ui.modes.build(id, now, 1)["adventure"].get("mutators", {}).get("enemy_powers", [])
+				for pw in twist:
+					tags.append("Enemies: " + db().ability_source(pw)["text"])
+		else:
+			tags.append("New map every run")
+		ui._add_label(meta, "  -  ".join(PackedStringArray(tags)), 13, UITheme.DIM)
+		ui._add_label(col, m.get("description", ""), 14)
+		var rec = ui.modes.record(id)
+		var best = rec.get("best", {})
+		if not best.is_empty():
+			var line = "Best: "
+			if m.get("kind", "") == "endless":
+				line += "floor %d" % int(best.get("floor", 1))
+			else:
+				line += ("won" if best.get("won", false) else "%d battles won" % int(best.get("battles", 0)))
+			if db().champions.has(best.get("champion", "")):
+				line += " with " + db().champions[best["champion"]]["name"]
+			line += "   -   played %d time(s)" % int(rec.get("played", 0))
+			ui._add_label(col, line, 12, UITheme.GOLD_DIM)
+		var foot = HBoxContainer.new()
+		foot.add_theme_constant_override("separation", 14)
+		col.add_child(foot)
+		if why == "":
+			UITheme.primary(ui._add_button(foot, "Choose champion", show_adventure_champions.bind("", id)))
+			if int(m.get("attempts", 0)) > 0:
+				var left = int(m["attempts"]) - (int(rec.get("attempts", 0)) if rec.get("key", "") == key else 0)
+				ui._add_label(foot, "%d attempt%s left" % [left, "" if left == 1 else "s"], 12, UITheme.DIM)
+		else:
+			UITheme.heading(ui._add_label(foot, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
+	ui.render_count += 1
+
+static func _sorted(list):
+	var out = list.duplicate()
+	out.sort()
+	return out
+
 # Easiest first; Nightmare versions after the normal ones.
 func adventure_order():
 	var ids = db().adventures.keys()
@@ -278,11 +368,12 @@ func adventure_order():
 		return kx < ky)
 	return ids
 
-func show_adventure_champions(adv_id):
+# Champion choice for an adventure, or for a game mode when `mode_id` is set (every champion can play a mode).
+func show_adventure_champions(adv_id, mode_id = ""):
 	ui.screen = "adventure_champions"
-	var adv = db().adventures[adv_id]
+	var adv = db().adventures[adv_id] if mode_id == "" else {"name": db().modes[mode_id]["name"], "champions": _sorted(db().champions.keys())}
 	ui.message = ""
-	var page = _header(adv["name"], true, show_adventures)
+	var page = _header(adv["name"], true, show_adventures if mode_id == "" else show_modes)
 	UITheme.caption(ui._add_label(page, "CHOOSE YOUR CHAMPION", 13))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -299,8 +390,8 @@ func show_adventure_champions(adv_id):
 		var holder = VBoxContainer.new()
 		holder.add_theme_constant_override("separation", 2)
 		flow.add_child(holder)
-		var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false,
-			ui.start_adventure.bind(adv_id, champ), "")
+		var go = ui.start_adventure.bind(adv_id, champ) if mode_id == "" else ui.start_mode.bind(mode_id, champ)
+		var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false, go, "")
 		w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
 		w.dim = why != ""
 		var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)

@@ -222,7 +222,7 @@ static func _counter_key(q):
 func run_stats(run_state, levels_gained):
 	var won = run_state.get("status", "") == "won"
 	var st = run_state.get("stats", {})
-	var adv = db.adventures.get(run_state.get("adventure", ""), {})
+	var adv = run_state.get("generated", db.adventures.get(run_state.get("adventure", ""), {}))
 	var kinds = {}
 	for n in adv.get("nodes", []):
 		kinds[n["id"]] = n["type"]

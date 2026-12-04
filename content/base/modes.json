@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "modes": [
+    {
+      "id": "base:mode_random",
+      "name": "Uncharted Road",
+      "kind": "random",
+      "order": 1,
+      "description": "A new random map every time: battles, shops, events and a boss drawn from every adventure you can play.",
+      "difficulty": 2,
+      "columns": 7
+    },
+    {
+      "id": "base:mode_daily",
+      "name": "Daily Road",
+      "kind": "daily",
+      "order": 2,
+      "seed": "day",
+      "attempts": 1,
+      "description": "Everyone gets the same map and the same battles today. One attempt per day; your best result is kept.",
+      "difficulty": 3,
+      "columns": 8,
+      "unlock": {
+        "adventures_won": 1
+      },
+      "player_power_pool": [
+        "base:power_vanguard",
+        "base:power_ember",
+        "base:power_deep_roots",
+        "base:power_kindling"
+      ],
+      "player_powers": 1
+    },
+    {
+      "id": "base:mode_weekly",
+      "name": "Weekly Gauntlet",
+      "kind": "weekly",
+      "order": 3,
+      "seed": "week",
+      "description": "A harder map that changes every Monday, with enemy twists picked for the week.",
+      "difficulty": 3,
+      "columns": 9,
+      "unlock": {
+        "adventures_won": 2
+      },
+      "enemy_power_pool": [
+        "base:power_thick_hide",
+        "base:boss_gatekeeper",
+        "base:nightmare_dread"
+      ],
+      "enemy_powers": 1
+    },
+    {
+      "id": "base:mode_boss_rush",
+      "name": "Boss Rush",
+      "kind": "boss_rush",
+      "order": 4,
+      "description": "Only bosses, one after another, with a healer or a reward between them.",
+      "difficulty": 2,
+      "columns": 8,
+      "unlock": {
+        "adventures_won": 2
+      },
+      "enemy_nexus": -3
+    },
+    {
+      "id": "base:mode_endless",
+      "name": "Endless Road",
+      "kind": "endless",
+      "order": 5,
+      "description": "Each boss opens a new, harder floor. The run lasts until you fall; your deepest floor is kept.",
+      "difficulty": 1,
+      "columns": 6,
+      "unlock": {
+        "adventures_won": 1
+      }
+    }
+  ]
+}
