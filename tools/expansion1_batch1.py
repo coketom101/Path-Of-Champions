@@ -217,6 +217,12 @@ champion("orrin", "Orrin Sevenfold", "Sigil-Scribe", "Inkspire",
          ["base:inkblade_duelist", "base:wet_ink"],
          ("base:wet_ink", "base:item_insight_rune", "Your Wet Inks start with Insight Rune (also draw 1)"))
 
+# The nine broad regions (tools/regional_cards_batch1.py); the champion's own land stays as its homeland.
+REGION_OF = {"wynn": "Crimson Reach", "twins": "Iron Dominion", "orrin": "Starweald"}
+for ch in CHAMPS:
+    ch["homeland"] = ch["region"]
+    ch["region"] = REGION_OF[ch["id"].split("champ_")[1]]
+
 # Everything this batch made moves to the pack's own ids; base cards and items keep theirs.
 NEW_IDS = {x["id"] for x in CARDS + POWERS + RELICS + DECKS + CHAMPS + CONSTS}
 

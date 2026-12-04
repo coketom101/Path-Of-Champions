@@ -420,7 +420,8 @@
             "volley",
             "summon_copy",
             "inherit",
-            "capture"
+            "capture",
+            "graft"
           ]
         },
         "target": {
@@ -449,7 +450,22 @@
             "weakest_enemy",
             "frostbitten_enemies",
             "stunned_enemies",
-            "attacking_allies"
+            "attacking_allies",
+            "strongest_other_ally",
+            "weakest_other_ally"
+          ]
+        },
+        "into": {
+          "description": "graft: the receiver (default strongest_other_ally)",
+          "enum": [
+            "self",
+            "chosen",
+            "event_unit",
+            "random_ally",
+            "strongest_ally",
+            "weakest_ally",
+            "strongest_other_ally",
+            "weakest_other_ally"
           ]
         },
         "amount": {
@@ -562,6 +578,10 @@
         "unique": {
           "type": "boolean"
         },
+        "only_valid": {
+          "description": "choose_random: pick only among options whose first effect's conditions pass",
+          "type": "boolean"
+        },
         "power_id": {
           "$ref": "#/$defs/id"
         },
@@ -641,7 +661,8 @@
                   "cleanse",
                   "steal_unit",
                   "inherit",
-                  "capture"
+                  "capture",
+                  "graft"
                 ]
               }
             }
@@ -883,6 +904,7 @@
             "you_capture",
             "on_rival_defeated",
             "ally_gains_stacks",
+            "ally_grafted",
             "on_struck"
           ]
         },
@@ -1035,7 +1057,7 @@
             "counter": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]{0,39}$",
-              "description": "Built-in: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks; or any custom counter raised with add_counter"
+              "description": "Built-in: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks, grafts; or any custom counter raised with add_counter"
             },
             "at_least": {
               "type": "integer",

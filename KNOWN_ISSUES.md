@@ -122,3 +122,8 @@
 - The 0.31 APK was built with tools/android/make_mini_sdk.sh (v2 signature only, same debug key as 0.30) because the cloud environment cannot download the Android SDK or CI artifacts. It verifies, but has not been installed on a phone yet.
 - Older notes above that described 0.3-era gaps (no Windows export, procedural-only art, no key bindings, the *.ttf filter) were removed: those are done. The display font is an imported resource inside the .pck.
 - Card pictures (performance pass): on a slow device a screen full of new cards shows dark art windows for a few frames while pictures decode (6 ms a frame). Small cards use a 352 px copy; the speed-up has been measured on the cloud CPU only (about 9 ms per picture there), not on a phone.
+
+## Expansion 1 champions (2026-12-04)
+- The AI plays Severine's Pacts as pure upside (it does not weigh the Debt) and does not plan repayments.
+- Nim only learns from enemies that die while it is on the board; sandbox has no button to set adventure counters yet, so late-run Nim is tested by tests only.
+- Grafting moves the donor's temporary (this round) stats permanently.

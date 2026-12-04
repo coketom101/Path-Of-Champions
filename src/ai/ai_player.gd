@@ -625,7 +625,7 @@ func _mulligan(c, p):
 
 # ---------- heuristic play scoring ----------
 # Targets that are your own side (for effects whose target is a group rather than the chosen unit).
-const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies", "attacking_allies"]
+const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies", "attacking_allies", "strongest_other_ally", "weakest_other_ally"]
 const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_enemy", "frostbitten_enemies", "stunned_enemies"]
 const MULTI_PICKS = {"chosen": 0, "chosen2": 1, "chosen3": 2, "all_chosen": -1}
 
@@ -868,6 +868,16 @@ func _score_op(c, p, e, target, depth, source):
 			for kw in c.keywords_of(u):
 				lost += max(0.0, CMath.keyword_worth(c, kw))
 			return lost * 0.6
+		"graft":
+			# Fusing loses a body but keeps its stats: worth it for keywords the receiver lacks or to free a full board.
+			if e.get("target", "chosen") != "chosen":
+				return 1.0 if c.board_ids(p).size() >= 2 else 0.0
+			if u == null or not mine or c.board_ids(p).size() < 2:
+				return -2.0
+			var gain = 0.5 + (1.5 if not c.has_room(p) else 0.0)
+			for kw in c.keywords_of(u):
+				gain += 0.0 if kw == "ephemeral" else 1.0
+			return gain
 		"revive":
 			var dead = c.players[p]["dead"]
 			var count = min(dead.size(), max(1, _amount(c, p, e, target, "count")))

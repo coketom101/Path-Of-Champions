@@ -139,6 +139,13 @@ CARD_LOOKS = {
     "expansion1:inkblade_duelist": "full-body character illustration of a scribe-duelist in ink-stained robes holding a slender rapier dripping black ink",
     "expansion1:ink_shade": "full-body character illustration of a small wispy shadow figure made of spilled black ink, glowing faint blue eyes",
     "expansion1:doorframe_golem": "full-body character illustration of a towering stone golem shaped like an ancient carved doorframe, sigils glowing on it",
+    "expansion1:tithemarket_bailiff": "full-body character illustration of a stern night-market bailiff in a crimson tabard holding a ledger and an iron-tipped staff, lanterns behind",
+    "expansion1:clay_apprentice": "full-body character illustration of a small child-sized clay figure with a half-smoothed blank face, holding a tiny potter's tool",
+    "expansion1:unfired_golem": "full-body character illustration of a hulking grey clay golem with fingerprints and tool marks all over it, cracks glowing faintly",
+    "expansion1:budding_sapling": "full-body character illustration of a tiny walking sapling creature with leaf ears and bark skin, a green bud on its head",
+    "expansion1:rootstock_guard": "full-body character illustration of a stout guard whose armour is living bark, roots twisting around a round wooden shield",
+    "expansion1:orchard_hound": "full-body character illustration of a lean hound with mossy fur and apple-blossom petals caught in its coat, bounding between fruit trees",
+    "expansion1:hundred_branch_tree": "full-body character illustration of a giant walking tree with many different grafted branches, each bearing a different fruit",
     "base:barrowback_titan": "full-body character illustration of a colossal horned beast of earth and rock with grassy burial mounds on its back, "
                              "striding across a wide steppe as the ground cracks",
 }
@@ -184,6 +191,12 @@ OBJECT_LOOKS = {
     "expansion1:relic_gilded_stylus": "a gilded writing stylus with a drop of glowing ink at its tip, resting across an open book of sigils",
     "expansion1:power_the_table": "a round gambling table covered in carved knucklebones and coins, lit by a single lantern",
     "expansion1:power_the_door": "a tall door outline painted in glowing ink on a stone wall, seven sigils around its frame",
+    "expansion1:relic_wax_sealed_contract": "a rolled parchment contract closed with a cracked red wax seal, a quill and a single gold coin beside it",
+    "expansion1:relic_makers_thumbprint": "a lump of soft grey clay with a single glowing golden thumbprint pressed into it, on a potter's wheel",
+    "expansion1:relic_waxed_grafting_twine": "a spool of waxed green twine wrapped around two different branches bound together, a small grafting knife beside it",
+    "expansion1:debt_blood": "a cracked wax seal of deep red, a thin trickle of red light seeping from the crack",
+    "expansion1:debt_hunger": "a cracked wax seal of amber, an empty bowl reflected in its surface",
+    "expansion1:debt_stone": "a cracked wax seal of grey stone, small pebbles crumbling from its edge",
     "base:relic_moss_grown_bell": "an old iron bell overgrown with green moss and tiny ferns, hanging from a knotted rope",
     "base:relic_cornerstone_chisel": "a worn steel stonemason's chisel with an amber rune carved into its handle, resting on a block of granite",
     "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
@@ -313,6 +326,16 @@ CHAMPION_LOOKS = {
     "expansion1:champ_orrin": ("an elderly scribe man with a bald head, a long grey moustache and ink-stained fingers, layered dark blue robes covered in "
                                "written symbols, painting a tall glowing door outline onto the stone wall of a candle-lit tower room",
                                "the painted door half open and pouring white light into the room, seven great sigils glowing around its frame"),
+    "expansion1:champ_severine": ("an elegant woman broker in her forties with ink-black hair in a severe bun, a high-collared crimson coat with brass "
+                                  "buttons, a long scroll of contract unrolling from her gloved hand, standing at a candle-lit night market stall where "
+                                  "shadowy hands reach out of the dark to sign",
+                                  "every signature on the scroll burning gold, the shadowy hands bowing back into the dark, wax seals floating around her like coins"),
+    "expansion1:champ_nim": ("a small faceless figure of unfired grey clay with fingerprints all over it and tool marks on its smooth blank face, standing "
+                             "on a potter's wheel in a warm workshop full of kilns and half-made pots",
+                             "the clay now glazed and kiln-fired in patches of many colours, each patch glowing with a different symbol, a faint face beginning to form"),
+    "expansion1:champ_sola": ("a sturdy young woman orchard-knight with short chestnut hair, green-lacquered armour with bark-like plates, a pruning hook "
+                              "at her belt and twine wound around her forearm, binding two different branches together on a huge tree inside a walled orchard",
+                              "the tree behind her heavy with six different kinds of glowing fruit, roots and branches curling protectively around her armour"),
     "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
                          "hermit figures, walking slowly across a wide windswept steppe at dawn",
                          "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),

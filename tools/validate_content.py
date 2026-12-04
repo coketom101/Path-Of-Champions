@@ -8,7 +8,8 @@ DECK_SIZE = 30
 LANDMARK_OPS = {"advance_countdown", "destroy_landmark"}
 LANDMARK_GROUPS = {"all_ally_landmarks", "all_enemy_landmarks"}
 UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy", "event_unit", "own_nexus", "enemy_nexus",
-               "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy"}
+               "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy",
+               "strongest_other_ally", "weakest_other_ally"}
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
 NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",

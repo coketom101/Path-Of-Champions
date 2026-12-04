@@ -5,7 +5,7 @@
       "id": "expansion1:champ_wynn",
       "name": "Wynn Ashgrave",
       "card": "expansion1:wynn",
-      "region": "Knucklebone Crossing",
+      "region": "Crimson Reach",
       "description": "Wynn reads the future in thrown knucklebones and has never been wrong about the odds. She has only ever been wrong about what she was willing to bet.",
       "starter_deck": "expansion1:starter_wynn",
       "progression": "base:default_levels",
@@ -60,13 +60,14 @@
           },
           "text": "Your Folds start with Thrift Rune (cost 0)"
         }
-      ]
+      ],
+      "homeland": "Knucklebone Crossing"
     },
     {
       "id": "expansion1:champ_twins",
       "name": "Corwen and Ilka",
       "card": "expansion1:corwen",
-      "region": "Twinholt",
+      "region": "Iron Dominion",
       "description": "The crown of Twinholt could only go to one of the twins, so their mother broke it in half. Corwen wears the half that guards the gate. Ilka wears the half that rides out from it. Neither has ever needed the whole thing.",
       "starter_deck": "expansion1:starter_twins",
       "progression": "base:default_levels",
@@ -125,13 +126,14 @@
           },
           "text": "Your Twin Arrows start with Spark Rune (also deal 1 to the enemy Nexus)"
         }
-      ]
+      ],
+      "homeland": "Twinholt"
     },
     {
       "id": "expansion1:champ_orrin",
       "name": "Orrin Sevenfold",
       "card": "expansion1:orrin",
-      "region": "Inkspire",
+      "region": "Starweald",
       "description": "Orrin is copying a door into the world, one sigil at a time. Each sigil can only be set by a different kind of deed. Nobody knows what is on the other side. Orrin says that is the point of doors.",
       "starter_deck": "expansion1:starter_orrin",
       "progression": "base:default_levels",
@@ -186,7 +188,8 @@
           },
           "text": "Your Wet Inks start with Insight Rune (also draw 1)"
         }
-      ]
+      ],
+      "homeland": "Inkspire"
     }
   ]
 }

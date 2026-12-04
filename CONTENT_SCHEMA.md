@@ -13,7 +13,7 @@ All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowerc
 | landmark | - | abilities, countdown (1+) |
 
 Spell targets: any_unit, ally_unit, enemy_unit, any_landmark, ally_landmark, enemy_landmark, ally_countdown.
-Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks (0.15), or any custom counter name (lowercase letter first, then a-z, 0-9, _; up to 40 characters) that add_counter raises. A levelled form may level up again.
+Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks (0.15), grafts (expansion 1), or any custom counter name (lowercase letter first, then a-z, 0-9, _; up to 40 characters) that add_counter raises. A levelled form may level up again.
 
 Effect params added in 0.15: cards (hand pick: hand, hand_units, hand_spells, hand_champions, random_hand_card, newest_hand_card, costliest_hand_card), item (item id), pick (cheapest, costliest, random), max_cost (value), subtype (text), card_type (unit, spell, equipment, landmark). Card ids may not contain "@" or "~" (those mark derived cards).
 

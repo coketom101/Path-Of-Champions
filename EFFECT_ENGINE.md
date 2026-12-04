@@ -152,3 +152,8 @@ Unknown ops, targets, conditions or expressions set `error` instead of crashing.
 
 ## Not yet
 "Everywhere" effects. (Cost changes for cards in the deck arrived in 0.23 for named cards.)
+
+## Graft (expansion 1, Sola)
+Op `graft {target, into}`: fuses one of your units into another. `target` is the donor (default `chosen`); `into` is the receiver (default `strongest_other_ally`). The donor is obliterated (no Last Breath, no death triggers; its equipment goes back to hand). The receiver keeps the donor's current Power and Health (damage taken off) as a permanent buff, and its keywords and stacks for good, except Ephemeral and equipment keywords. With no receiver nothing happens. Each graft adds 1 to the built-in counter `grafts` and fires `ally_grafted` (event_unit = the receiver).
+New targets `strongest_other_ally` and `weakest_other_ally`: your units other than the source, the chosen target and (inside a graft) the donor.
+`choose_random` takes `only_valid: true` to pick only among options whose first effect's conditions pass (Nim's Finished Thought picks a keyword it has learned).
