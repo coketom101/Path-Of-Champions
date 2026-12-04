@@ -12,6 +12,8 @@ extends RefCounted
 # Combat.setup takes config "power_fantasy": a level id; a side's own "power" block overrides keys of its side.
 
 const NORMAL = "base:power_normal"
+const DEFAULT = "base:power_story"   # what a new profile plays at (Thomas asked for an easier game, 2026-12-04)
+const DEFAULT_AI = "easy"
 const NUMBERS = {"unit_stats": 1.0, "champion_stats": 1.0, "effects": 1.0, "power_effects": 1.0, "nexus": 1.0,
 	"level_up_needed": 1.0}
 const LIMITS = [0.1, 10.0]   # every multiplier is clamped to this range

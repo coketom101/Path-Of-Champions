@@ -42,7 +42,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.31"
+const VERSION = "0.32"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -729,7 +729,7 @@ func _ai_must_act():
 
 # How hard the AI plays: the battle's own "ai_level" if it sets one, else the player's setting.
 func ai_level(enemy_cfg):
-	return enemy_cfg.get("ai_level", profile.get("settings", {}).get("ai_difficulty", "normal"))
+	return enemy_cfg.get("ai_level", profile.get("settings", {}).get("ai_difficulty", PowerFantasy.DEFAULT_AI))
 
 # Watching enemy turns: in the running game the AI makes one move at a time with a pause between moves.
 # Tests and the headless tools are not in the scene tree, so the AI acts at once there.
@@ -819,8 +819,10 @@ func effects_level():
 
 # The Power Fantasy level id from the settings (adventures and encounters use it; see power_fantasy.gd).
 func power_fantasy():
-	var v = str(profile.get("settings", {}).get("power_fantasy", PowerFantasy.NORMAL))
-	return v if db.power_levels.has(v) else PowerFantasy.NORMAL
+	var v = str(profile.get("settings", {}).get("power_fantasy", PowerFantasy.DEFAULT))
+	if db.power_levels.has(v):
+		return v
+	return PowerFantasy.DEFAULT if db.power_levels.has(PowerFantasy.DEFAULT) else PowerFantasy.NORMAL
 
 func sound_on():
 	return not profile.get("settings", {}).get("muted", false)

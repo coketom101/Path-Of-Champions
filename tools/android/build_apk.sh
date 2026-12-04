@@ -27,7 +27,7 @@ if [ ! -s "$OUT" ]; then
 	exit 1
 fi
 # The pictures must be inside (a missing art folder would silently fall back to drawn art).
-PICS=$(unzip -l "$OUT" | grep -cE "assets/art/.*\.(jpg|png|webp)$" || true)
+PICS=$(unzip -l "$OUT" | grep -cE "assets/art/.*\.(jpg|png|webp)\.import$" || true)
 if command -v apksigner > /dev/null; then
 	apksigner verify --print-certs "$OUT" | grep -m1 "certificate SHA-256" || true
 fi

@@ -62,7 +62,9 @@ func _check_art(db):
 	var path = db.art_file("base:brute") if db != null else ""
 	var tex = CardWidget.texture(path)
 	check("art pictures", total > 300, "%d found in %s" % [total, ArtFolder.main_folder()])
-	check("art loads", tex != null and tex.get_width() > 0, path)
+	check("art loads", tex is Texture2D and tex.get_width() > 0, path)
+	var small = CardWidget.card_texture(path, 140)
+	check("card picture draws", small != null and small.get_width() > 0, "%s small copy" % path)
 	# A bundled pack picture comes through Godot's importer (inside the PCK).
 	var pack_tex = null
 	if db != null:

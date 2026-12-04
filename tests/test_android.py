@@ -15,7 +15,8 @@ def _write(path, text="x"):
         f.write(text)
 
 
-def test_stage_keeps_pictures_as_plain_files(tmp_path):
+def test_stage_imports_pictures_as_textures(tmp_path):
+    # 0.31 packed the pictures as plain "keep" files and phones showed no art; they are textures now.
     proj = tmp_path / "proj"
     _write(str(proj / "project.godot"), "config_version=5\n")
     _write(str(proj / "art" / ".gdignore"), "")
@@ -32,8 +33,10 @@ def test_stage_keeps_pictures_as_plain_files(tmp_path):
     assert n == 2
     assert not (stage / "art" / ".gdignore").exists()
     assert (proj / "art" / ".gdignore").exists(), "the real project is never changed"
-    keep = (stage / "art" / "cards" / "base--a.jpg.import").read_text()
-    assert 'importer="keep"' in keep
+    imp = (stage / "art" / "cards" / "base--a.jpg.import").read_text()
+    assert 'importer="texture"' in imp and "keep" not in imp
+    assert "compress/mode=1" in imp, "painted art is lossy-compressed"
+    assert "mipmaps/generate=false" in imp
     assert (stage / "art" / "relics" / "base--b.PNG.import").exists()
     assert not (stage / "art" / "README.txt.import").exists()
     assert (stage / "content" / "base" / "cards.json").exists()
@@ -57,11 +60,13 @@ def test_stage_shrinks_pictures_for_phones(tmp_path):
     stage = tmp_path / "stage"
     n = stage_project.stage(str(stage), str(proj), shrink=True)
     assert n == 3
-    small = stage / "art" / "cards" / "base--a.webp"
+    small = stage / "art" / "cards" / "base--a.png"
     assert small.exists() and not (stage / "art" / "cards" / "base--a.jpg").exists()
-    assert Image.open(str(small)).size == (448, 576)
-    assert (stage / "art" / "cards" / "base--a.webp.import").exists()
+    assert Image.open(str(small)).size == (352, 452)
+    assert (stage / "art" / "cards" / "base--a.png.import").exists()
     assert (stage / "art" / "keywords" / "base--k.png").exists(), "keyword icons are already small"
+    icon = (stage / "art" / "keywords" / "base--k.png.import").read_text()
+    assert "compress/mode=0" in icon, "keyword icons stay lossless"
     assert (stage / "art" / "cards" / "base--broken.jpg").exists(), "unreadable files are left alone"
     text = (stage / "content" / "packs" / "p" / "images" / "x.webp.import").read_text()
     assert "compress/mode=1" in text and "process/size_limit=640" in text

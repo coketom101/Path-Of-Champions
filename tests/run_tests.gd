@@ -3625,7 +3625,7 @@ func test_hard_ai_uses_only_public_information():
 func test_ai_level_settings_and_pacing():
 	var ui = make_studio_ui("v022")
 	ui.profile["settings"].erase("ai_difficulty")
-	check(ui.ai_level({}) == "normal", "normal by default")
+	check(ui.ai_level({}) == "easy", "easy by default (2026-12-04: Thomas asked for an easier game)")
 	ui.profile["settings"]["ai_difficulty"] = "hard"
 	check(ui.ai_level({}) == "hard" and ui.ai_level({"ai_level": "easy"}) == "easy", "setting, and a battle's own level wins")
 	ui.start_config(db.encounters.values()[0].duplicate(true), 7)
@@ -5771,7 +5771,7 @@ func pf_game(player_power = {}, enemy_power = {}, level = ""):
 	return g
 
 func test_power_fantasy_levels_load_in_order():
-	check(PowerFantasy.ordered(db) == ["base:power_normal", "base:power_heroic", "base:power_mythic"], "three levels in order: " + str(PowerFantasy.ordered(db)))
+	check(PowerFantasy.ordered(db) == ["base:power_story", "base:power_normal", "base:power_heroic", "base:power_mythic"], "four levels in order: " + str(PowerFantasy.ordered(db)))
 	var normal = PowerFantasy.side(db, "base:power_normal", "player")
 	check(normal["unit_stats"] == 1.0 and normal["effects"] == 1.0 and normal["level_up"]["power"] == 0, "Normal changes nothing")
 	for id in ["base:power_heroic", "base:power_mythic"]:

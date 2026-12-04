@@ -159,7 +159,7 @@ func _gameplay(v):
 	UITheme.caption(ui._add_label(v, "POWER FANTASY", 13))
 	_hint(v, "How mighty your champions and their cards are in adventures and encounters. Enemies grow too, so fights stay a challenge. A battle in progress keeps its level.")
 	var pf_grid = GridContainer.new()
-	pf_grid.columns = 3
+	pf_grid.columns = 2
 	pf_grid.add_theme_constant_override("h_separation", 12)
 	pf_grid.add_theme_constant_override("v_separation", 12)
 	v.add_child(pf_grid)
@@ -200,7 +200,7 @@ func _gameplay(v):
 		b.pressed.connect(menus.set_economy.bind(id))
 		grid.add_child(b)
 	UITheme.caption(ui._add_label(v, "BATTLES", 13))
-	_choices(v, "Enemy AI", "ai_difficulty", AI_LEVELS, st.get("ai_difficulty", "normal"))
+	_choices(v, "Enemy AI", "ai_difficulty", AI_LEVELS, st.get("ai_difficulty", PowerFantasy.DEFAULT_AI))
 	_hint(v, "Easy sometimes misses plays and blocks. Hard tries its best moves ahead before it acts. Some battles set their own level.")
 	_choices(v, "Enemy turns", "enemy_pace", PACES, st.get("enemy_pace", "normal"))
 	_choices(v, "Battle effects", "effects", [["full", "Full"], ["reduced", "Reduced"], ["off", "Off"]], st.get("effects", "full"))

@@ -3,9 +3,10 @@
 art/ has a .gdignore so Godot never imports the 400+ pictures (the game reads them as plain files, see
 src/content/art_folder.gd). A .gdignore'd folder is also left out of every export. Windows builds ship art/ beside
 the .exe, but an APK has no such folder. So the Android build copies the project, takes the .gdignore off the copy's
-art/ and gives each picture a "keep" .import file: Godot then packs the pictures into the APK as they are (stored,
-not re-compressed, because they are already JPEG/PNG/WEBP) and the game finds them at res://art/... as usual.
-The real project is never changed.
+art/ and gives each picture a texture .import file: Godot imports the pictures as compressed textures (lossy WebP
+inside, like the pack pictures) and the game loads them through ResourceLoader at res://art/... (ArtFolder.is_imported).
+0.31 packed them as plain "keep" files instead, and phones showed no art at all (2026-12-04), so the APK now uses
+the same import path as every other texture in the game. The real project is never changed.
 
 Phones get smaller pictures (shrink=True, the default from the command line): art pictures are scaled down to
 MOBILE_WIDTH for their kind and saved as WebP (needs Pillow), and pack images imported by Godot are switched to
@@ -19,16 +20,26 @@ import sys
 
 SKIP_TOP = {".git", ".godot", "build", "tests", "tools", ".github", "__pycache__", ".pytest_cache"}
 PICTURE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
-KEEP_IMPORT = '[remap]\n\nimporter="keep"\n'
-# Widest picture each art kind needs on a phone (cards are drawn at most about 300 px wide on a 1280x800 canvas).
-MOBILE_WIDTH = {"cards": 448, "relics": 320, "powers": 320, "items": 320, "adventures": 960, "backgrounds": 1280}
-WEBP_QUALITY = 74
+# Pictures become textures: lossy (WebP inside) for the painted art, lossless for the small keyword icons.
+TEXTURE_IMPORT = ('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\n'
+                  'compress/mode=%d\ncompress/lossy_quality=%s\nmipmaps/generate=false\nprocess/fix_alpha_border=true\n'
+                  'detect_3d/compress_to=0\n')
+LOSSLESS_KINDS = {"keywords"}
+# Widest picture each art kind needs on a phone. Cards match CardWidget.SMALL_ART_WIDTH, so hand and board cards need
+# no resize on the phone (big previews are a little softer); this keeps the APK well under 100 MB.
+MOBILE_WIDTH = {"cards": 352, "relics": 320, "powers": 256, "items": 320, "adventures": 960, "backgrounds": 1280}
+WEBP_QUALITY = 70          # Godot's lossy import quality is WEBP_QUALITY / 100
 PACK_IMAGE_LIMIT = 640
 
 
+def import_text(kind):
+    lossless = kind in LOSSLESS_KINDS
+    return TEXTURE_IMPORT % (0 if lossless else 1, "0.7" if lossless else str(WEBP_QUALITY / 100))
+
+
 def shrink_picture(path, width):
-    """Rewrites a picture as a WebP no wider than `width`; returns the new path (the old file is removed),
-    or the old path when it cannot be read."""
+    """Rewrites a picture as a PNG no wider than `width` (Godot's import then compresses it once, so it is not
+    made lossy twice); returns the new path (the old file is removed), or the old path when it cannot be read."""
     from PIL import Image
     try:
         img = Image.open(path)
@@ -39,8 +50,8 @@ def shrink_picture(path, width):
         img = img.convert("RGBA" if "A" in img.getbands() else "RGB")
     if img.width > width:
         img = img.resize((width, max(1, round(img.height * width / img.width))), Image.LANCZOS)
-    out = os.path.splitext(path)[0] + ".webp"
-    img.save(out, "WEBP", quality=WEBP_QUALITY, method=6)
+    out = os.path.splitext(path)[0] + ".png"
+    img.save(out, "PNG", compress_level=1)
     if out != path:
         os.remove(path)
     return out
@@ -94,7 +105,7 @@ def stage(stage_dir, project_dir, shrink=False):
                     f = os.path.basename(shrink_picture(os.path.join(folder, f), MOBILE_WIDTH[kind]))
                 if os.path.splitext(f)[1].lower() in PICTURE_EXTS:
                     with open(os.path.join(folder, f + ".import"), "w", newline="\n") as out:
-                        out.write(KEEP_IMPORT)
+                        out.write(import_text(kind))
                     pictures += 1
     if shrink:
         shrink_pack_imports(stage_dir)
@@ -107,4 +118,4 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     project = args[1] if len(args) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
     n = stage(args[0], project, shrink="--full-art" not in sys.argv)
-    print("Staged the project in %s (%d pictures kept as plain files)" % (sys.argv[1], n))
+    print("Staged the project in %s (%d pictures imported as textures)" % (sys.argv[1], n))

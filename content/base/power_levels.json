@@ -2,6 +2,15 @@
   "schema_version": 1,
   "power_levels": [
     {
+      "id": "base:power_story",
+      "name": "Story",
+      "order": -1,
+      "description": "The relaxed way to play: a sturdier Nexus, stronger champions and spells, faster level-ups, and enemies a little weaker. The default.",
+      "player": {"champion_stats": 1.25, "effects": 1.25, "nexus": 1.5, "level_up_needed": 0.75,
+        "level_up": {"power": 1, "health": 1}},
+      "enemy": {"unit_stats": 0.85, "champion_stats": 0.85, "nexus": 0.8}
+    },
+    {
       "id": "base:power_normal",
       "name": "Normal",
       "order": 0,

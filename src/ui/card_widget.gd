@@ -686,7 +686,7 @@ static func texture(path) -> Variant:
 	if _textures.has(path):
 		return _textures[path]
 	var tex = null
-	if path.begins_with("res://") and ResourceLoader.exists(path):
+	if ArtFolder.is_imported(path):
 		tex = load(path)
 	if tex == null:
 		var img = ArtFolder.load_image(path)
@@ -744,7 +744,7 @@ static func card_texture(path, width, budget = false) -> Variant:
 	var start = Time.get_ticks_usec()
 	var img = null
 	var tex = null
-	if path.begins_with("res://") and ResourceLoader.exists(path):
+	if ArtFolder.is_imported(path):
 		var res = load(path)
 		if res is Texture2D:
 			tex = res
