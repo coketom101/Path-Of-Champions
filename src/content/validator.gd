@@ -29,6 +29,17 @@ static func valid_id(id):
 				return false
 	return true
 
+static func _subtype_name(s):
+	return _counter_name(s) and s.length() <= 30
+
+static func _counter_name(s):
+	if s == "" or s.length() > 40 or not (s[0] >= "a" and s[0] <= "z"):
+		return false
+	for ch in s:
+		if not ((ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") or ch == "_"):
+			return false
+	return true
+
 func _is_int(v):
 	return typeof(v) == TYPE_INT or (typeof(v) == TYPE_FLOAT and v == floor(v))
 
@@ -104,11 +115,32 @@ func _card(c, extra):
 	for kw in c.get("keywords", []):
 		if not keyword_ids.has(kw):
 			_err("unknown keyword " + str(kw))
+	if c.has("art"):
+		var look = c["art"]
+		if typeof(look) != TYPE_DICTIONARY:
+			_err("art must be an object with motif and hue")
+		else:
+			for key in look:
+				if not key in ["motif", "hue"]:
+					_err("unknown art field " + str(key))
+			if look.has("motif") and not Vocab.ART_MOTIFS.has(look["motif"]):
+				_err("unknown art motif " + str(look["motif"]))
+			if look.has("hue") and (not _is_int(look["hue"]) or int(look["hue"]) < 0 or int(look["hue"]) > 359):
+				_err("art hue must be a whole number from 0 to 359")
+	if c.has("subtypes"):
+		var subs = c["subtypes"]
+		if typeof(subs) != TYPE_ARRAY or subs.size() > 4:
+			_err("subtypes must be a list of up to 4 words")
+		else:
+			for st in subs:
+				if typeof(st) != TYPE_STRING or not _subtype_name(st):
+					_err("subtype %s must be a lowercase word (a-z, 0-9, _)" % str(st))
 	_abilities(c.get("abilities", []), extra)
 	if c.has("level_up"):
 		var lu = c["level_up"]
-		if not Vocab.LEVEL_COUNTERS.has(lu.get("counter", "")):
-			_err("unknown level-up counter")
+		var counter = str(lu.get("counter", ""))
+		if not Vocab.LEVEL_COUNTERS.has(counter) and not _counter_name(counter):
+			_err("level-up counter must be a built-in counter or a custom counter name (a-z, 0-9, _)")
 		if not _is_int(lu.get("at_least")) or int(lu.get("at_least", 0)) < 1:
 			_err("level-up needs at_least 1 or more")
 		_card_ref(lu.get("into", ""), extra, true)

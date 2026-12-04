@@ -742,6 +742,519 @@
       ],
       "kind": "star_power",
       "champion": "base:champ_nerra"
+    },
+    {
+      "id": "base:star_kaito_1",
+      "name": "Inner Calm I",
+      "rarity": "legendary",
+      "text": "Round Start: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_kaito"
+    },
+    {
+      "id": "base:star_kaito_3",
+      "name": "Inner Calm III",
+      "rarity": "legendary",
+      "text": "Round Start: Heal your Nexus 1 and add 1 Ascension.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_kaito"
+    },
+    {
+      "id": "base:star_kaito_6",
+      "name": "Rival's Fire",
+      "rarity": "legendary",
+      "text": "When your champion levels up, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_kaito"
+    },
+    {
+      "id": "base:star_varek_1",
+      "name": "Royal Blood I",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your champions +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_varek"
+    },
+    {
+      "id": "base:star_varek_3",
+      "name": "Royal Blood III",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your champions +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_varek"
+    },
+    {
+      "id": "base:star_varek_6",
+      "name": "Never Second",
+      "rarity": "legendary",
+      "text": "When an ally kills a unit, add 1 Pride and grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_varek"
+    },
+    {
+      "id": "base:star_gorm_1",
+      "name": "Second Helping I",
+      "rarity": "legendary",
+      "text": "Game Start: Summon a Morsel.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_gorm"
+    },
+    {
+      "id": "base:star_gorm_3",
+      "name": "Second Helping III",
+      "rarity": "legendary",
+      "text": "Round Start: Summon a Morsel.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_gorm"
+    },
+    {
+      "id": "base:star_gorm_6",
+      "name": "Bottomless",
+      "rarity": "legendary",
+      "text": "When an allied Morsel dies, heal your Nexus 1 and deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "morsel"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_gorm"
+    },
+    {
+      "id": "base:star_sorvane_1",
+      "name": "Conscription I",
+      "rarity": "legendary",
+      "text": "Game Start: Summon a Legion Soldier.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_sorvane"
+    },
+    {
+      "id": "base:star_sorvane_3",
+      "name": "Conscription III",
+      "rarity": "legendary",
+      "text": "Game Start: Summon 2 Legion Soldiers.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_sorvane"
+    },
+    {
+      "id": "base:star_sorvane_6",
+      "name": "Iron Decree",
+      "rarity": "legendary",
+      "text": "When an allied Soldier dies, deal 1 to the enemy Nexus. Three times per round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_sorvane"
+    },
+    {
+      "id": "base:star_specimen_v_1",
+      "name": "Adaptive Tissue I",
+      "rarity": "legendary",
+      "text": "When an allied Construct dies, draw 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_specimen_v"
+    },
+    {
+      "id": "base:star_specimen_v_3",
+      "name": "Adaptive Tissue III",
+      "rarity": "legendary",
+      "text": "When an allied Construct dies, draw 1 and grant your champions +1|+0. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_specimen_v"
+    },
+    {
+      "id": "base:star_specimen_v_6",
+      "name": "Perfect Design",
+      "rarity": "legendary",
+      "text": "Round Start: Summon a Lab Drone.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_specimen_v"
+    },
+    {
+      "id": "base:star_grask_1",
+      "name": "Bloodlust I",
+      "rarity": "legendary",
+      "text": "When an ally survives damage, grant it +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_grask"
+    },
+    {
+      "id": "base:star_grask_3",
+      "name": "Bloodlust III",
+      "rarity": "legendary",
+      "text": "When an ally survives damage, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_grask"
+    },
+    {
+      "id": "base:star_grask_6",
+      "name": "Unbound",
+      "rarity": "legendary",
+      "text": "When an ally survives damage, add 1 Rage. Three times per round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_grask"
+    },
+    {
+      "id": "base:star_velzhar_1",
+      "name": "Spreading Rot I",
+      "rarity": "legendary",
+      "text": "Round Start: Corrupt a random enemy. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_velzhar"
+    },
+    {
+      "id": "base:star_velzhar_3",
+      "name": "Spreading Rot III",
+      "rarity": "legendary",
+      "text": "Round Start: Corrupt a random enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_velzhar"
+    },
+    {
+      "id": "base:star_velzhar_6",
+      "name": "Chaos Feast",
+      "rarity": "legendary",
+      "text": "When a Corrupted enemy dies, deal 1 to the enemy Nexus and draw 1. Once per round for the draw.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "corrupted"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "corrupted"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_velzhar"
     }
   ]
 }

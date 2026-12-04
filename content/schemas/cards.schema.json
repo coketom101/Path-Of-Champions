@@ -46,7 +46,8 @@
         "attune",
         "hallowed",
         "impact",
-        "fated"
+        "fated",
+        "corrupted"
       ]
     },
     "condition": {
@@ -64,6 +65,7 @@
             "event_is_other",
             "event_card_is",
             "event_card_type",
+            "event_card_subtype",
             "event_unit_survives",
             "source_is_champion",
             "champion_on_board",
@@ -130,6 +132,10 @@
           "items": {
             "$ref": "#/$defs/condition"
           }
+        },
+        "subtype": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,29}$"
         }
       },
       "allOf": [
@@ -262,6 +268,20 @@
               "card_type"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "event_card_subtype"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "subtype"
+            ]
+          }
         }
       ]
     },
@@ -324,6 +344,7 @@
             "all_units",
             "other_allies",
             "random_ally",
+            "ally_champions",
             "strongest_ally",
             "weakest_ally",
             "strongest_enemy",
@@ -573,7 +594,8 @@
             "ally_strikes_nexus",
             "ally_attacks",
             "spell_cast",
-            "champion_levels_up"
+            "champion_levels_up",
+            "enemy_dies"
           ]
         },
         "conditions": {
@@ -704,16 +726,9 @@
           "additionalProperties": false,
           "properties": {
             "counter": {
-              "enum": [
-                "self_kills",
-                "ally_kills",
-                "allies_survived_damage",
-                "allies_equipped",
-                "countdowns_completed",
-                "spells_cast",
-                "allies_died",
-                "nexus_strikes"
-              ]
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,39}$",
+              "description": "Built-in: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died; or any custom counter raised with add_counter"
             },
             "at_least": {
               "type": "integer",
@@ -727,6 +742,44 @@
         "countdown": {
           "type": "integer",
           "minimum": 1
+        },
+        "subtypes": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,29}$"
+          }
+        },
+        "art": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "motif": {
+              "enum": [
+                "crown",
+                "flame",
+                "eye",
+                "skull",
+                "gear",
+                "wave",
+                "snowflake",
+                "horns",
+                "blade",
+                "spiral",
+                "sun",
+                "helix",
+                "maw",
+                "banner"
+              ]
+            },
+            "hue": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 359
+            }
+          }
         }
       },
       "allOf": [

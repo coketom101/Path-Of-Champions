@@ -12,7 +12,15 @@ const SPEED_TEXT = {"burst": "Burst: resolves at once and you keep your turn.",
 	"slow": "Slow: only outside combat with no spell waiting; the enemy may respond."}
 const COUNTER_TEXT = {"self_kills": "kills by this unit", "ally_kills": "kills by your units",
 	"allies_survived_damage": "times your units survived damage", "allies_equipped": "times you equipped a unit",
-	"countdowns_completed": "countdowns finished"}
+	"countdowns_completed": "countdowns finished", "spells_cast": "spells cast", "allies_died": "allied deaths",
+	"nexus_strikes": "strikes on the enemy Nexus", "enemies_died": "enemy deaths"}
+
+# "soldier, construct" -> "Soldier · Construct" (shown along the card's bottom edge).
+static func subtype_line(data):
+	var words = []
+	for st in data.get("subtypes", []):
+		words.append(str(st).replace("_", " ").capitalize())
+	return " · ".join(PackedStringArray(words))
 
 static func join_lines(lines, separator = "\n"):
 	return separator.join(PackedStringArray(lines))

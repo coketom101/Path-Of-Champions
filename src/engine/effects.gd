@@ -90,7 +90,9 @@ static func condition(c, cond, ctx):
 		"event_unit_is_champion":
 			return ev != null and c.is_champion(ev)
 		"event_unit_has_keyword":
-			return ev != null and c.has_kw(ev, cond["keyword"])
+			if ev == null:
+				return ctx.get("event_keywords", []).has(cond["keyword"])   # a unit that just died
+			return c.has_kw(ev, cond["keyword"])
 		"event_is_other":
 			return ctx.get("event_unit", -1) != ctx.get("source", -2)
 		"event_card_is":
@@ -98,6 +100,9 @@ static func condition(c, cond, ctx):
 		"event_card_type":
 			var id = _event_card(c, ctx)
 			return id != "" and c.card(id)["type"] == cond["card_type"]
+		"event_card_subtype":
+			var sid = _event_card(c, ctx)
+			return sid != "" and c.card(sid).get("subtypes", []).has(cond.get("subtype", ""))
 		"event_unit_survives":
 			return ev != null and c.health_of(ev) > 0
 		"source_is_champion":
@@ -171,6 +176,8 @@ static func targets(c, spec, ctx):
 			return _random_one(c, c.board_ids(1 - p))
 		"random_ally":
 			return _random_one(c, c.board_ids(p))
+		"ally_champions":
+			return c.board_ids(p).filter(func(uid): return c.is_champion(c.find_unit(uid)))
 		"strongest_ally":
 			return _extreme(c, c.board_ids(p), true)
 		"weakest_ally":

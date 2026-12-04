@@ -2,7 +2,7 @@
 
 Fan-made, offline roguelike card game. All current cards are original placeholders; no Riot assets or card data are included.
 
-**Version 0.11 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 to 0.11 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.11 has not yet been played on Windows.
+**Version 0.12 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 to 0.12 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.12 has not yet been played on Windows.
 
 Font: Cinzel (c) The Cinzel Project Authors, SIL Open Font License 1.1 (assets/fonts/Cinzel-OFL.txt). All other visuals are drawn in code.
 

@@ -213,6 +213,235 @@
           "text": "Unlock the Tidebell relic"
         }
       ]
+    },
+    {
+      "id": "base:champ_kaito",
+      "name": "Kaito, Wandering Fist",
+      "card": "base:kaito",
+      "region": "Skyreach",
+      "description": "Trains every round, climbing through four forms as his Ascension grows, and heals as he goes.",
+      "starter_deck": "base:starter_kaito",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_lotus_band",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:summit_dojo"
+            ]
+          },
+          "text": "Add a Summit Dojo to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_lotus_band"
+            ]
+          },
+          "text": "Unlock the Lotus Band relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_varek",
+      "name": "Varek, Prince of Ash",
+      "card": "base:varek",
+      "region": "Ashen Throne",
+      "description": "A proud duelist who picks his fights. Every attack and kill feeds his Pride.",
+      "starter_deck": "base:starter_varek",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_ember_crown",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:rivals_call"
+            ]
+          },
+          "text": "Add a Rival's Call to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_ember_crown"
+            ]
+          },
+          "text": "Unlock the Ember Crown relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_gorm",
+      "name": "Gorm the Devourer",
+      "card": "base:gorm",
+      "region": "Sweetmire",
+      "description": "Turns small allies into Morsels and eats them to grow ever larger.",
+      "starter_deck": "base:starter_gorm",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_sweet_tooth",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:gluttonous_grub"
+            ]
+          },
+          "text": "Add a Gluttonous Grub to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_sweet_tooth"
+            ]
+          },
+          "text": "Unlock the Sweet Tooth relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_sorvane",
+      "name": "Empress Sorvane",
+      "card": "base:sorvane",
+      "region": "Iron Dominion",
+      "description": "Commands an endless legion and spends her soldiers' lives to break the enemy.",
+      "starter_deck": "base:starter_sorvane",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_tyrants_seal",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:dominion_recruiter"
+            ]
+          },
+          "text": "Add a Dominion Recruiter to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_tyrants_seal"
+            ]
+          },
+          "text": "Unlock the Tyrant's Seal relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_specimen_v",
+      "name": "Specimen V",
+      "card": "base:specimen_v",
+      "region": "Vatworks",
+      "description": "A grown weapon that absorbs fallen Constructs, refining itself twice toward perfection.",
+      "starter_deck": "base:starter_specimen_v",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_cell_core",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:twin_automaton"
+            ]
+          },
+          "text": "Add a Twin Automaton to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_cell_core"
+            ]
+          },
+          "text": "Unlock the Cell Core relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_grask",
+      "name": "Grask the Berserker",
+      "card": "base:grask",
+      "region": "Shattered Steppe",
+      "description": "Pain only makes him stronger: every wound he survives and every ally lost fuels his Rage.",
+      "starter_deck": "base:starter_grask",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_chain_of_fury",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:scarred_veteran"
+            ]
+          },
+          "text": "Add a Scarred Veteran to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_chain_of_fury"
+            ]
+          },
+          "text": "Unlock the Chain of Fury relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_velzhar",
+      "name": "Vel'Zhar the Chaos-born",
+      "card": "base:velzhar",
+      "region": "The Rift",
+      "description": "Spreads Corruption that eats enemies away each round, and grows from every corrupted death.",
+      "starter_deck": "base:starter_velzhar",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_rift_shard",
+      "unlock": {
+        "adventures_won": 3
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:mirror_fiend"
+            ]
+          },
+          "text": "Add a Mirror Fiend to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_rift_shard"
+            ]
+          },
+          "text": "Unlock the Rift Shard relic"
+        }
+      ]
     }
   ]
 }

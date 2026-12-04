@@ -22,7 +22,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.11.0"
+const VERSION = "0.12.0"
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
 const CARD_WIDTH = 140
@@ -892,11 +892,15 @@ func _card_info(id):
 	var data = db.cards[id]
 	var out = {"id": id, "name": data["name"], "cost": data["cost"], "kind": CardView.kind_of(data), "type": data["type"],
 		"keywords": _kw_names(data.get("keywords", [])), "text": data.get("text", "")}
+	if data.has("art"):
+		out["art"] = data["art"]
 	if data["type"] in ["unit", "equipment"]:
 		out["power"] = data["power"]
 		out["health"] = data["health"]
 	if data["type"] == "spell":
 		out["subtitle"] = data["speed"].capitalize() + " spell"
+	elif data.has("subtypes"):
+		out["subtitle"] = CardView.subtype_line(data)
 	if data.has("countdown"):
 		out["countdown"] = data["countdown"]
 	return out
@@ -920,7 +924,8 @@ func _unit_info(u):
 		status.append("SILENCED")
 	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
-		"damaged": u["damage"] > 0, "keywords": _kw_names(game.keywords_of(u)), "status": status, "text": data.get("text", "")}
+		"damaged": u["damage"] > 0, "keywords": _kw_names(game.keywords_of(u)), "status": status, "text": data.get("text", ""),
+		"art": data.get("art", {})}
 
 func _log_text():
 	var lines = []
@@ -1346,6 +1351,9 @@ func screenshot_setup(scenario):
 		"roster":
 			progression.add_xp("base:champ_ysolde", 1200)
 			menus.show_champions("base:champ_ysolde")
+		"roster2":
+			progression.add_xp("base:champ_velzhar", 1200)
+			menus.show_champions("base:champ_velzhar")
 		"roster_stars":
 			progression.add_currency("fragments:base:champ_tamsin", 200)
 			progression.add_currency("star_crystals", 3)
@@ -1366,6 +1374,15 @@ func screenshot_setup(scenario):
 			for id in ["base:troll", "base:shieldbearer"]:
 				_card_widget(flow, _card_info(id), "none", Vector2(112, 150), true, func(): pass, "")
 			_card_widget(flow, {"back": true}, "none", Vector2(112, 150), true, func(): pass, "")
+		"cards2":
+			_clear_screen()
+			var flow2 = HFlowContainer.new()
+			flow2.add_theme_constant_override("h_separation", 18)
+			flow2.add_theme_constant_override("v_separation", 18)
+			screen_root.add_child(flow2)
+			for id in ["base:kaito_4", "base:varek", "base:gorm", "base:sorvane", "base:specimen_v_3", "base:grask_3", "base:velzhar",
+					"base:legion_soldier", "base:morsel", "base:lab_drone", "base:rift_touch", "base:feast"]:
+				_card_widget(flow2, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
 		"studio_stars", "studio_map":
 			packs_root = "user://shot_packs"
 			reload_content()

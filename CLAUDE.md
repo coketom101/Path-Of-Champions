@@ -2,8 +2,8 @@
 - Read PROGRESS.md and KNOWN_ISSUES.md first. Full requirements live in the claude.ai Project instructions.
 - Godot 4 + GDScript. Scripts use `preload` constants, not `class_name`, so headless runs need no editor cache.
 - Godot can be downloaded in the cloud build environment (github.com releases, linux x86_64). Run tests with `godot --headless --path . -s tests/run_tests.gd`; render screens with `xvfb-run -a godot --path . -s tools/screenshot.gd -- <scenario> out.png`.
-- Last verified: 0.11 in Godot 4.7.2 Linux (1007 checks, 0 failures).
-- Roster: champions are original (agreed with Thomas, 2026-12-04): never copy Riot champions, cards, star powers, relics or text, and do not take data from Riot or fan sites. Batch 1: Ysolde, Tamsin, Corvin, Nerra.
+- Last verified: 0.12 in Godot 4.7.2 Linux (1154 checks, 0 failures).
+- Roster: champions are original (agreed with Thomas, 2026-12-04): never copy Riot champions, cards, star powers, relics or text, and do not take data from Riot or fan sites. Batch 1: Ysolde, Tamsin, Corvin, Nerra (tools/roster_batch1.py). Batch 2 (tools/roster_batch2.py, from Thomas's own concepts, re-made with original names/text/art; never use the uploaded franchise names or images): Kaito, Varek, Gorm, Sorvane, Specimen V, Grask, Vel'Zhar. The JSON is the source of truth after tuning.
 - Graph editors: src/ui/graph_canvas.gd (signals only) drives the studio Stars/Maps tabs; node edits go through studio `working` + commit().
 - Packs: src/packs/pack_manager.gd (no UI, tested) + src/ui/packs_screen.gd. Pack entry ids must be prefixed `<pack id>:`; the studio pack is `custom`. Sandbox-only engine actions are `{"type":"sandbox"}` (combat._sandbox).
 - Look: src/ui/ui_theme.gd (colours, Cinzel display font, heading/caption/tab/chip/back/primary helpers). Visual bar set by the user: astralab.win quality, aiming at Legends of Runeterra presentation; original art only.

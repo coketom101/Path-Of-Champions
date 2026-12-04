@@ -8,6 +8,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const FRAME_COLORS = {"unit": Color("#7f8bc4"), "champion": Color("#e2b85a"), "spell": Color("#5aa0ff"),
 	"equipment": Color("#5fd0a8"), "landmark": Color("#e08a4a")}
 # Sky palettes for the art: [top, horizon, glow]
+const Motifs = preload("res://src/ui/art_motifs.gd")
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 	"champion": [Color("#2a1a12"), Color("#b8742c"), Color("#ffe2a0")],
 	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
@@ -264,9 +265,15 @@ func _draw_art(art):
 	var rng = RandomNumberGenerator.new()
 	rng.seed = hash(str(info.get("id", info.get("name", ""))))
 	var hue_shift = 0.0 if kind == "champion" else rng.randf_range(-0.04, 0.04)
+	var look = info.get("art", {})
+	if typeof(look) != TYPE_DICTIONARY:
+		look = {}
+	if look.has("hue"):
+		# A chosen hue (0-359) recolours the whole scene, keeping the type's light and dark balance.
+		hue_shift = float(int(look["hue"]) % 360) / 360.0 - sky[1].h
 	var top = _shift(sky[0], hue_shift)
 	var horizon = _shift(sky[1], hue_shift)
-	var glow = sky[2]
+	var glow = _shift(sky[2], hue_shift) if look.has("hue") else sky[2]
 	var bands = 14
 	for i in range(bands):
 		var t = float(i) / bands
@@ -309,7 +316,10 @@ func _draw_art(art):
 	var center = art.position + Vector2(art.size.x * 0.5, art.size.y * 0.52)
 	var sr = min(art.size.x, art.size.y) * 0.24
 	draw_circle(center, sr * 1.15, Color(glow, 0.08))
-	_draw_sigil(kind, center, sr, Color(glow, 0.85))
+	if Motifs.has(str(look.get("motif", ""))):
+		Motifs.draw(self, str(look["motif"]), center, sr, Color(glow, 0.9))
+	else:
+		_draw_sigil(kind, center, sr, Color(glow, 0.85))
 	# Bottom fade into the name plate
 	for i in range(6):
 		var t = float(i) / 6.0

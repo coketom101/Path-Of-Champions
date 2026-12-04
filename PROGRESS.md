@@ -78,3 +78,11 @@ Next: reward and card item editors, card items, quests and challenges, more cham
 - Engine: new built-in counters allies_died and nexus_strikes; spells_cast, allies_died and nexus_strikes can drive level-ups (schema, vocabulary, validator, docs).
 - Tests: 92 GDScript tests (1007 checks), 21 Python tests.
 Next: roster batch 2, reward and card item editors, card items, quests and challenges.
+
+## Version 0.12 (2026-12-04)
+- Original roster, batch 2, built from Thomas's own champion concepts (the uploaded concepts used another franchise's characters, so the mechanics were kept and the names, text and art are original): Kaito, Wandering Fist (Skyreach; Ascension through four forms, healing); Varek, Prince of Ash (Ashen Throne; Challenger duels and Pride); Gorm the Devourer (Sweetmire; Morsels that feed your champions); Empress Sorvane (Iron Dominion; Legion Soldiers spent for power); Specimen V (Vatworks; assimilates allied Constructs, three forms); Grask the Berserker (Shattered Steppe; Rage thresholds, three forms); Vel'Zhar the Chaos-born (The Rift; Corrupted enemies, three forms). Each has unique cards, a 25-card starter deck, a signature relic, 3 star powers, a constellation, level rewards and access to The Ashen Road; 13 of the new cards joined the reward pool.
+- Engine: level-ups from any custom counter; multi-form level-up chains; enemy_dies trigger with a snapshot of the dead unit's keywords; ally_champions target; Corrupted keyword (1 damage each Round Start); card subtypes with the event_card_subtype condition; enemies_died counter.
+- Art: optional card field art {motif, hue}; 14 drawn emblems (src/ui/art_motifs.gd). Every champion now has its own emblem and colour. Studio card editor gained Subtypes, Art emblem and Art hue fields.
+- AI: values Corrupted/Vulnerable on enemies (including mass and random targets) and weighs sacrifice spells by the unit given up instead of refusing them.
+- Tests: 101 GDScript tests (1154 checks), 21 Python tests.
+Next (gap audit order): card items and the card item and reward editors, missing rules words, more roster batches, adventures 2-5 and Nightmare.

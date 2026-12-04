@@ -71,7 +71,7 @@ func test_all_scripts_compile():
 			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd",
 			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd",
 			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd",
-			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd"]:
+			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -1951,7 +1951,7 @@ func test_roster_nerra_nexus_strikes():
 	completed = true
 
 func test_roster_champions_are_complete():
-	for key in ["ysolde", "tamsin", "corvin", "nerra"]:
+	for key in ["ysolde", "tamsin", "corvin", "nerra", "kaito", "varek", "gorm", "sorvane", "specimen_v", "grask", "velzhar"]:
 		var ch = db.champions["base:champ_" + key]
 		check(db.cards.has(ch["card"]) and db.cards[ch["card"]].has("level_up"), key + " has a champion card with a level-up")
 		check(db.decks[ch["starter_deck"]]["cards"].has(ch["card"]), key + " starter deck has the champion")
@@ -1964,4 +1964,168 @@ func test_roster_champions_are_complete():
 						stars += 1
 		check(stars == 6, key + " has six stars")
 		check(db.adventures["base:adv_ashen_road"]["champions"].has(ch["id"]), key + " can play The Ashen Road")
+	completed = true
+
+# ---------- roster batch 2 and its engine pieces ----------
+func test_engine_custom_counter_climbs_several_forms():
+	var g = make_game()
+	var k = put(g, 0, "base:kaito")
+	g.players[0]["counters"]["ascension"] = 2
+	g._settle()
+	check(k["card"] == "base:kaito", "below 3 Ascension stays base form")
+	g.players[0]["counters"]["ascension"] = 10
+	g._settle()
+	check(k["card"] == "base:kaito_4", "10 Ascension climbs all the way to the fourth form: " + k["card"])
+	check(g.power_of(k) == 7 and g.health_of(k) == 7, "fourth form stats 7|7")
+	check(g.has_kw(k, "quick_attack") and g.has_kw(k, "overwhelm"), "keywords from the later forms")
+	completed = true
+
+func test_roster_kaito_ascension_and_healing():
+	var g = make_game(["base:star_kaito_3"])
+	var k = put(g, 0, "base:kaito")
+	g.players[0]["nexus"] = 10
+	var asc = g.players[0]["counters"].get("ascension", 0)
+	end_round(g)
+	check(g.players[0]["counters"].get("ascension", 0) == asc + 2, "Round Start: Kaito and Inner Calm III each add 1 Ascension: %d" % g.players[0]["counters"].get("ascension", 0))
+	check(g.players[0]["nexus"] == 11, "Inner Calm heals the Nexus 1")
+	give(g, "base:spirit_bean")
+	g.priority = 0
+	play_on(g, k["uid"])
+	g.apply({"type": "pass", "player": 1})
+	g._settle()
+	check(k["card"] == "base:kaito_2", "Spirit Bean's Ascension levels Kaito: " + k["card"])
+	completed = true
+
+func test_roster_varek_pride():
+	var g = make_game()
+	var v = put(g, 0, "base:varek")
+	var e = put(g, 1, "base:recruit")
+	g.players[0]["attack_token"] = true
+	fight(g, v, e, true)
+	check(g.players[0]["counters"].get("pride", 0) == 3, "attack +1 and kill +2 Pride: %d" % g.players[0]["counters"].get("pride", 0))
+	g.players[0]["counters"]["pride"] = 5
+	g._settle()
+	check(v["card"] == "base:varek_2", "levels at 5 Pride")
+	completed = true
+
+func test_roster_gorm_morsels_feed_champions():
+	var g = make_game()
+	var lone = put(g, 0, "base:morsel")
+	end_round(g)
+	check(g.find_unit(lone["uid"]) != null, "a Morsel waits while there is no champion")
+	var gorm = put(g, 0, "base:gorm")
+	end_round(g)
+	check(g.find_unit(lone["uid"]) == null, "the Morsel is eaten at Round End")
+	check(g.power_of(gorm) >= 4 and g.health_of(gorm) >= 6, "your champions get +1|+1: %d|%d" % [g.power_of(gorm), g.health_of(gorm)])
+	check(g.players[0]["counters"].get("morsels_eaten", 0) >= 1, "Morsels Eaten counted")
+	var snack = put(g, 0, "base:troll")
+	var before = g.power_of(gorm)
+	give(g, "base:feast")
+	g.priority = 0
+	play_on(g, snack["uid"])
+	g.apply({"type": "pass", "player": 1})
+	check(g.find_unit(snack["uid"]) == null, "Feast kills the ally")
+	check(g.power_of(gorm) == before + 3, "Feast passes the ally's power to the champion")
+	completed = true
+
+func test_roster_sorvane_soldier_subtype():
+	var g = make_game()
+	var s = put(g, 0, "base:sorvane_2")
+	var soldier = put(g, 0, "base:legion_soldier")
+	var other = put(g, 0, "base:recruit")
+	var nexus = g.players[1]["nexus"]
+	var p0 = g.power_of(s)
+	other["damage"] = 5
+	g._settle()
+	check(g.power_of(s) == p0, "a non-Soldier dying does not trigger")
+	soldier["damage"] = 5
+	g._settle()
+	check(g.power_of(s) == p0 + 1, "an allied Soldier dying grants champions +1|+0")
+	check(g.players[1]["nexus"] == nexus - 1, "Legion Soldier Last Breath hits the enemy Nexus")
+	check(db.cards["base:legion_soldier"]["subtypes"] == ["soldier"], "subtype stored on the card")
+	completed = true
+
+func test_roster_specimen_assimilates_constructs():
+	var g = make_game()
+	var sv = put(g, 0, "base:specimen_v")
+	var drone = put(g, 0, "base:lab_drone")
+	give(g, "base:assimilate")
+	g.priority = 0
+	play_on(g, drone["uid"])
+	g.apply({"type": "pass", "player": 1})
+	g._settle()
+	check(g.players[0]["counters"].get("assimilated", 0) == 1, "a Construct death adds Assimilated")
+	check(g.power_of(sv) == 5 and g.health_of(sv) == 7, "+1|+1 from the death and +1|+1 from Assimilate: %d|%d" % [g.power_of(sv), g.health_of(sv)])
+	var twin = put(g, 0, "base:twin_automaton")
+	twin["damage"] = 9
+	g._settle()
+	check(sv["card"] == "base:specimen_v_2", "second Construct levels to Refined")
+	check(g.players[0]["board"].any(func(u): return u["card"] == "base:lab_drone"), "Twin Automaton leaves a Lab Drone")
+	g.players[0]["counters"]["assimilated"] = 4
+	g._settle()
+	check(sv["card"] == "base:specimen_v_3", "four Assimilated reaches Perfected")
+	completed = true
+
+func test_roster_grask_rage():
+	var g = make_game()
+	var gr = put(g, 0, "base:grask")
+	give(g, "base:spark")
+	g.priority = 0
+	play_on(g, gr["uid"])
+	g.apply({"type": "pass", "player": 1})
+	g._settle()
+	check(g.players[0]["counters"].get("rage", 0) == 1, "surviving damage adds Rage")
+	for i in range(2):
+		var r = put(g, 0, "base:recruit")
+		r["damage"] = 5
+		g._settle()
+	check(gr["card"] == "base:grask_2", "three Rage: Unchained")
+	g.players[0]["counters"]["rage"] = 7
+	g._settle()
+	check(gr["card"] == "base:grask_3" and g.has_kw(gr, "tough"), "seven Rage: Calamity")
+	completed = true
+
+func test_roster_velzhar_corruption():
+	var g = make_game()
+	var vz = put(g, 0, "base:velzhar")
+	var fiend = put(g, 0, "base:mirror_fiend")
+	var e = put(g, 1, "base:recruit")
+	give(g, "base:rift_touch")
+	g.priority = 0
+	play_on(g, e["uid"])
+	g.apply({"type": "pass", "player": 1})
+	check(g.has_kw(e, "corrupted"), "Rift Touch corrupts an enemy")
+	var plain = put(g, 1, "base:recruit")
+	end_round(g)
+	check(g.find_unit(e["uid"]) == null, "Corrupted: the 1-health enemy dies at Round Start")
+	check(g.find_unit(plain["uid"]) != null, "uncorrupted enemies are untouched")
+	check(g.players[0]["counters"].get("corruption", 0) == 1, "the dead unit's Corrupted keyword is still seen: %d" % g.players[0]["counters"].get("corruption", 0))
+	check(g.players[1]["counters"].get("allies_died", 0) >= 1 and g.players[0]["counters"].get("enemies_died", 0) >= 1, "deaths counted for both sides")
+	check(g.power_of(fiend) == 4, "Mirror Fiend grows from a Corrupted death")
+	g.players[0]["counters"]["corruption"] = 6
+	g._settle()
+	check(vz["card"] == "base:velzhar_3", "six Corruption: Absolute Chaos")
+	completed = true
+
+func test_validator_subtypes_and_counters():
+	var v = Validator.new(db)
+	var c = db.cards["base:lab_drone"].duplicate(true)
+	c["id"] = "custom:x"
+	check(v.validate("cards", c).is_empty(), "subtyped card passes")
+	c["subtypes"] = ["Bad Word"]
+	check(not v.validate("cards", c).is_empty(), "bad subtype refused")
+	c["subtypes"] = ["construct"]
+	c["abilities"] = [{"trigger": "ally_dies", "conditions": [{"type": "event_card_subtype"}], "effects": [{"op": "draw", "amount": 1}]}]
+	check(not v.validate("cards", c).is_empty(), "subtype condition needs a subtype")
+	c["abilities"][0]["conditions"][0]["subtype"] = "construct"
+	check(v.validate("cards", c).is_empty(), "subtype condition with a subtype passes")
+	var k = db.cards["base:kaito"].duplicate(true)
+	k["id"] = "custom:k"
+	k["level_up"]["counter"] = "Not OK!"
+	check(not v.validate("cards", k).is_empty(), "bad custom counter name refused")
+	k["level_up"]["counter"] = "ascension"
+	check(v.validate("cards", k).is_empty() and k.has("art"), "champion card with art passes")
+	k["art"] = {"motif": "dragon", "hue": 400}
+	var errs = v.validate("cards", k)
+	check(errs.size() == 2, "unknown motif and hue out of range both reported: " + str(errs))
 	completed = true

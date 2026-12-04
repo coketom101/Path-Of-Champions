@@ -278,6 +278,159 @@
         }
       ],
       "champion": "base:champ_nerra"
+    },
+    {
+      "id": "base:relic_lotus_band",
+      "name": "Lotus Band",
+      "rarity": "epic",
+      "text": "Kaito only. Game Start: Add 2 Ascension.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_kaito"
+    },
+    {
+      "id": "base:relic_ember_crown",
+      "name": "Ember Crown",
+      "rarity": "epic",
+      "text": "Varek only. When an ally attacks, add 1 Pride. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "base:champ_varek"
+    },
+    {
+      "id": "base:relic_sweet_tooth",
+      "name": "Sweet Tooth",
+      "rarity": "epic",
+      "text": "Gorm only. Game Start: Summon 2 Morsels.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_gorm"
+    },
+    {
+      "id": "base:relic_tyrants_seal",
+      "name": "Tyrant's Seal",
+      "rarity": "epic",
+      "text": "Sorvane only. When an allied Soldier dies, draw 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "base:champ_sorvane"
+    },
+    {
+      "id": "base:relic_cell_core",
+      "name": "Cell Core",
+      "rarity": "epic",
+      "text": "Specimen V only. Game Start: Summon 2 Lab Drones.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_specimen_v"
+    },
+    {
+      "id": "base:relic_chain_of_fury",
+      "name": "Chain of Fury",
+      "rarity": "epic",
+      "text": "Grask only. Game Start: Add 1 Rage. Round Start: Deal 1 to your strongest ally.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_ally",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_grask"
+    },
+    {
+      "id": "base:relic_rift_shard",
+      "name": "Rift Shard",
+      "rarity": "epic",
+      "text": "Vel'Zhar only. Game Start: Create a Rift Touch in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:rift_touch"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_velzhar"
     }
   ]
 }

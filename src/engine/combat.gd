@@ -9,6 +9,7 @@ const MAX_GEMS = 10
 const MAX_SPELL_MANA = 3
 const SPELL_MANA_TYPES = ["spell", "equipment"]
 const DEEP_THRESHOLD = 15
+const MAX_FORMS = 6
 
 var db
 var rng
@@ -784,8 +785,11 @@ func _check_deaths():
 				if has_kw(u, "hallowed"):
 					for ally in players[p]["board"]:
 						ally["power_temp"] += 1
+				var dead_info = {"event_unit": -1, "event_card": u["card"], "event_keywords": keywords_of(u)}
 				_count(p, "allies_died", 1)
-				_broadcast(p, "ally_dies", {"event_unit": -1, "event_card": u["card"]})
+				_count(1 - p, "enemies_died", 1)
+				_broadcast(p, "ally_dies", dead_info)
+				_broadcast(1 - p, "enemy_dies", dead_info.duplicate())
 				if attacking_player != -1:
 					for a in attacks:
 						if a["blocker"] == u["uid"]:
@@ -888,8 +892,12 @@ func _settle():
 	_resolve_events()
 	for p in range(2):
 		for u in players[p]["board"]:
-			var progress = level_progress(p, u["card"], u["kills"])
-			if progress != null and progress["value"] >= progress["needed"]:
+			# A levelled form can have its own level-up, so a champion can climb several forms at once
+			# (capped, so a badly made chain that loops back cannot spin forever).
+			for step in range(MAX_FORMS):
+				var progress = level_progress(p, u["card"], u["kills"])
+				if progress == null or progress["value"] < progress["needed"]:
+					break
 				_level_up(u, progress["into"])
 	_resolve_events()
 	_check_deaths()
@@ -1002,6 +1010,12 @@ func _start_round():
 			if has_kw(u, "regeneration"):
 				u["damage"] = 0
 		draw_card(p)
+	# Corrupted units take 1 damage at Round Start (after healing, so Regeneration does not undo it).
+	for p in range(2):
+		for u in players[p]["board"].duplicate():
+			if has_kw(u, "corrupted"):
+				damage_unit(u, 1, true)
+	_check_deaths()
 	for p in [attacker, 1 - attacker]:
 		for u in players[p]["board"]:
 			_queue_unit(u, "round_start", {})

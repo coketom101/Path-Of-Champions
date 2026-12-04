@@ -19,6 +19,15 @@ Adventures: add a node to content/base/adventures.json, e.g. an extra battle:
 ```
 Then link to it from another node's `next` and run the validator. See CONTENT_SCHEMA.md for all node types.
 
+Champion with its own resource and several forms (0.12): raise a custom counter with add_counter and name it in level_up; a levelled form can level up again.
+```json
+{"id":"base:brawler","name":"Brawler","type":"unit","cost":3,"power":3,"health":3,"champion":true,
+ "art":{"motif":"horns","hue":10},
+ "abilities":[{"trigger":"on_survive_damage","effects":[{"op":"add_counter","counter":"grit","amount":1}]}],
+ "level_up":{"counter":"grit","at_least":3,"into":"base:brawler_2"}}
+```
+Subtypes tag cards for conditions: `"subtypes":["soldier"]` plus a condition `{"type":"event_card_subtype","subtype":"soldier"}` on an ally_dies ability.
+
 ## In-game studio (0.8)
 Main menu > Studio. Everything you make goes into your own pack at `user://packs/custom` (Windows: `%APPDATA%/Godot/app_userdata/Path of Champions - Offline Edition/packs/custom`). Ids start with `custom:`.
 - Tabs: Cards, Powers, Relics, Decks, Battles, Champions. Search, cost/type/rarity chips, the dashed + tile (new), Duplicate (also copies base content into your pack), Delete.

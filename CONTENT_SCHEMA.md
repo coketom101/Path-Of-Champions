@@ -2,7 +2,7 @@
 Machine-readable: content/schemas/cards.schema.json. IDs are `pack:name` and must stay stable. 0.2 only adds fields and values; 0.1 content stays valid.
 
 ## cards.json
-All: id, name, type, cost. Optional: text, token.
+All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowercase words such as "soldier", shown on the card and checked by the event_card_subtype condition), art (0.12; {motif, hue}: one of crown, flame, eye, skull, gear, wave, snowflake, horns, blade, spiral, sun, helix, maw, banner, and a hue 0-359 for the painted scene).
 | type | required | optional |
 |---|---|---|
 | unit | power, health (1+) | keywords, abilities, champion, level_up {counter, at_least, into} |
@@ -11,7 +11,7 @@ All: id, name, type, cost. Optional: text, token.
 | landmark | - | abilities, countdown (1+) |
 
 Spell targets: any_unit, ally_unit, enemy_unit, any_landmark, ally_landmark, enemy_landmark, ally_countdown.
-Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes.
+Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, or any custom counter name (lowercase letter first, then a-z, 0-9, _; up to 40 characters) that add_counter raises. A levelled form may level up again.
 
 ## Other files
 - decks.json: id, name, cards {id: copies}. Optional: champion (must be in the deck), format. `format: "starter"` marks an adventure starting deck (10-40 cards); other decks must have exactly 30.

@@ -13,7 +13,14 @@
         "base:champ_ysolde",
         "base:champ_tamsin",
         "base:champ_corvin",
-        "base:champ_nerra"
+        "base:champ_nerra",
+        "base:champ_kaito",
+        "base:champ_varek",
+        "base:champ_gorm",
+        "base:champ_sorvane",
+        "base:champ_specimen_v",
+        "base:champ_grask",
+        "base:champ_velzhar"
       ],
       "start": {
         "nexus": 20,
@@ -86,7 +93,20 @@
           "base:lantern_keeper",
           "base:bone_wisp",
           "base:reef_runner",
-          "base:broadside"
+          "base:broadside",
+          "base:sky_monk",
+          "base:ki_burst",
+          "base:throne_guard",
+          "base:prideful_strike",
+          "base:sugar_imp",
+          "base:dominion_recruiter",
+          "base:legion_muster",
+          "base:lab_drone",
+          "base:gene_splice",
+          "base:steppe_hound",
+          "base:scarred_veteran",
+          "base:rift_fragment",
+          "base:rift_touch"
         ],
         "powers": [
           "base:power_vanguard",

@@ -13,12 +13,13 @@ const TRIGGERS = {
 	"ally_countdown_completes": "When an allied countdown ends", "ally_summoned": "When you summon an ally",
 	"ally_dies": "When an ally dies", "ally_kills": "When an ally kills a unit", "ally_strikes_nexus": "When an ally strikes the enemy Nexus",
 	"ally_attacks": "When an ally attacks", "spell_cast": "When you cast a spell", "champion_levels_up": "When your champion levels up",
+	"enemy_dies": "When an enemy dies",
 }
 
 const TARGETS = {
 	"chosen": "the chosen target", "self": "me", "event_unit": "that unit", "all_allies": "all allies", "other_allies": "other allies",
 	"all_enemies": "all enemies", "all_units": "all units", "all_equipped_allies": "equipped allies", "random_ally": "a random ally",
-	"random_enemy": "a random enemy", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
+	"random_enemy": "a random enemy", "ally_champions": "your champions", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
 	"strongest_enemy": "the strongest enemy", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
 	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
 }
@@ -27,7 +28,7 @@ const CARD_TARGETS = ["any_unit", "ally_unit", "enemy_unit", "any_landmark", "al
 const CARD_TYPES = ["unit", "spell", "equipment", "landmark"]
 const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
-const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes"]
+const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange"]
 const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
@@ -75,6 +76,7 @@ const CONDITIONS = {
 	"event_is_other": {"params": {}, "required": [], "text": "it is another unit"},
 	"event_card_is": {"params": {"card": "card"}, "required": ["card"], "text": "the card is {card}"},
 	"event_card_type": {"params": {"card_type": "card_type"}, "required": ["card_type"], "text": "the card is a {card_type}"},
+	"event_card_subtype": {"params": {"subtype": "string"}, "required": ["subtype"], "text": "the card is a {subtype}"},
 	"event_unit_survives": {"params": {}, "required": [], "text": "that unit survives"},
 	"source_is_champion": {"params": {}, "required": [], "text": "I am a champion"},
 	"champion_on_board": {"params": {"card": "card"}, "required": [], "text": "you have a champion on board"},
@@ -86,6 +88,7 @@ const CONDITIONS = {
 	"any": {"params": {"conditions": "conditions"}, "required": ["conditions"], "text": "any of ({conditions})"},
 }
 
+const ART_MOTIFS = ["crown", "flame", "eye", "skull", "gear", "wave", "snowflake", "horns", "blade", "spiral", "sun", "helix", "maw", "banner"]
 const CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"]
 const STAR_NODE_KINDS = ["star", "bonus", "regional", "custom"]
 const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "powers", "cards", "relics"]

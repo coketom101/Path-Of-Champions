@@ -285,6 +285,8 @@ func _preview_info(e):
 	if kind == "cards":
 		info["cost"] = e.get("cost", 0)
 		info["kind"] = "champion" if e.get("champion", false) else e.get("type", "unit")
+		if e.has("art"):
+			info["art"] = e["art"]
 		var names = []
 		for kw in e.get("keywords", []):
 			names.append(db().keywords[kw]["name"] if db().keywords.has(kw) else kw)
@@ -296,6 +298,8 @@ func _preview_info(e):
 			info["countdown"] = e["countdown"]
 		if e.get("type", "") == "spell":
 			info["subtitle"] = str(e.get("speed", "")).capitalize() + " spell"
+		elif e.has("subtypes"):
+			info["subtitle"] = CardView.subtype_line(e)
 	else:
 		info["subtitle"] = str(e.get("rarity", "common")).capitalize() + (" relic" if kind == "relics" else " power")
 	return info
@@ -541,6 +545,8 @@ func _card_form(form):
 	if d["type"] == "unit":
 		_bool(form, "Champion", d, "champion")
 	_bool(form, "Token (not in decks)", d, "token")
+	_subtypes(form, d)
+	_art(form, d)
 	_text(form, "Card text", d, "text")
 	var gen = _btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit())
 	gen.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -578,6 +584,67 @@ func _fix_card_shape(d):
 	if t != "unit":
 		d.erase("champion")
 		d.erase("level_up")
+
+# Card art: an emblem and a hue for the painted scene (no image files needed).
+func _art(form, d):
+	var look = d.get("art", {}).duplicate()
+	var row = _row(form, "Art emblem")
+	var pick = OptionButton.new()
+	pick.add_item("(card type sigil)")
+	for m in Vocab.ART_MOTIFS:
+		pick.add_item(m.capitalize())
+	pick.selected = Vocab.ART_MOTIFS.find(look.get("motif", "")) + 1
+	pick.item_selected.connect(func(i):
+		if i == 0:
+			look.erase("motif")
+		else:
+			look["motif"] = Vocab.ART_MOTIFS[i - 1]
+		_set_art(d, look))
+	row.add_child(pick)
+	var hue_row = _row(form, "Art hue")
+	var hue = SpinBox.new()
+	hue.min_value = -1
+	hue.max_value = 359
+	hue.value = int(look.get("hue", -1))
+	hue.value_changed.connect(func(v):
+		if int(v) < 0:
+			look.erase("hue")
+		else:
+			look["hue"] = int(v)
+		_set_art(d, look))
+	hue_row.add_child(hue)
+
+func _set_art(d, look):
+	if look.is_empty():
+		d.erase("art")
+	else:
+		d["art"] = look.duplicate()
+	commit()
+
+# Subtypes are typed as words separated by commas ("soldier, construct").
+func _subtypes(form, d):
+	var row = _row(form, "Subtypes")
+	var edit = LineEdit.new()
+	edit.text = ", ".join(d.get("subtypes", []))
+	edit.placeholder_text = "e.g. soldier, construct"
+	edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var apply = func(t):
+		var list = []
+		for part in t.split(","):
+			var w = part.strip_edges().to_lower().replace(" ", "_")
+			if w != "" and not list.has(w):
+				list.append(w)
+		if list == d.get("subtypes", []):
+			return
+		if list.is_empty():
+			d.erase("subtypes")
+		else:
+			d["subtypes"] = list
+		commit()
+	edit.text_submitted.connect(apply)
+	edit.focus_exited.connect(func(): apply.call(edit.text))
+	row.add_child(edit)
+	return edit
 
 func _keywords(form, d):
 	_section(form, "KEYWORDS")

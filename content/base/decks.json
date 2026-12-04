@@ -265,6 +265,139 @@
         "base:recruit": 3,
         "base:troll": 2
       }
+    },
+    {
+      "id": "base:starter_kaito",
+      "name": "Wandering Fist (starter)",
+      "champion": "base:kaito",
+      "format": "starter",
+      "cards": {
+        "base:kaito": 2,
+        "base:sky_monk": 3,
+        "base:spirit_bean": 3,
+        "base:ki_burst": 3,
+        "base:summit_dojo": 2,
+        "base:duelist": 3,
+        "base:skirmisher": 2,
+        "base:scribe": 2,
+        "base:ward": 2,
+        "base:leech": 2,
+        "base:recruit": 1
+      }
+    },
+    {
+      "id": "base:starter_varek",
+      "name": "Prince of Ash (starter)",
+      "champion": "base:varek",
+      "format": "starter",
+      "cards": {
+        "base:varek": 2,
+        "base:throne_guard": 3,
+        "base:prideful_strike": 3,
+        "base:rivals_call": 3,
+        "base:ashen_lance": 1,
+        "base:duelist": 3,
+        "base:skirmisher": 2,
+        "base:brute": 2,
+        "base:bolt": 2,
+        "base:iron_edge": 2,
+        "base:recruit": 2
+      }
+    },
+    {
+      "id": "base:starter_gorm",
+      "name": "Devourer (starter)",
+      "champion": "base:gorm",
+      "format": "starter",
+      "cards": {
+        "base:gorm": 2,
+        "base:sugar_imp": 3,
+        "base:gluttonous_grub": 3,
+        "base:feast": 2,
+        "base:candied_pantry": 2,
+        "base:shieldbearer": 2,
+        "base:troll": 2,
+        "base:leech": 2,
+        "base:duelist": 3,
+        "base:bolt": 2,
+        "base:skirmisher": 2
+      }
+    },
+    {
+      "id": "base:starter_sorvane",
+      "name": "Tyrant Empress (starter)",
+      "champion": "base:sorvane",
+      "format": "starter",
+      "cards": {
+        "base:sorvane": 2,
+        "base:dominion_recruiter": 3,
+        "base:spend_the_ranks": 3,
+        "base:legion_muster": 2,
+        "base:dominion_warship": 2,
+        "base:recruit": 3,
+        "base:mourner": 2,
+        "base:horror": 2,
+        "base:warcry": 2,
+        "base:bolt": 2,
+        "base:shieldbearer": 2
+      }
+    },
+    {
+      "id": "base:starter_specimen_v",
+      "name": "Specimen V (starter)",
+      "champion": "base:specimen_v",
+      "format": "starter",
+      "cards": {
+        "base:specimen_v": 2,
+        "base:lab_drone": 3,
+        "base:twin_automaton": 3,
+        "base:assimilate": 3,
+        "base:gene_splice": 2,
+        "base:growth_vat": 2,
+        "base:smith": 2,
+        "base:shieldbearer": 2,
+        "base:troll": 2,
+        "base:spark": 2,
+        "base:scribe": 2
+      }
+    },
+    {
+      "id": "base:starter_grask",
+      "name": "Berserker (starter)",
+      "champion": "base:grask",
+      "format": "starter",
+      "cards": {
+        "base:grask": 2,
+        "base:steppe_hound": 3,
+        "base:scarred_veteran": 3,
+        "base:primal_roar": 3,
+        "base:trial_pit": 2,
+        "base:troll": 2,
+        "base:brute": 2,
+        "base:sanguine_rite": 2,
+        "base:blood_tithe": 2,
+        "base:recruit": 2,
+        "base:skirmisher": 2
+      }
+    },
+    {
+      "id": "base:starter_velzhar",
+      "name": "Chaos-born (starter)",
+      "champion": "base:velzhar",
+      "format": "starter",
+      "cards": {
+        "base:velzhar": 2,
+        "base:rift_fragment": 3,
+        "base:mirror_fiend": 3,
+        "base:rift_touch": 3,
+        "base:unmaking": 1,
+        "base:rift_gate": 2,
+        "base:static_burst": 2,
+        "base:shieldbearer": 2,
+        "base:horror": 2,
+        "base:troll": 2,
+        "base:duelist": 3
+      }
     }
   ]
 }

@@ -27,6 +27,8 @@ func choose(c, p):
 			return {"type": "attack", "player": p, "attackers": group}
 	return {"type": "pass", "player": p}
 
+const HARMFUL_KEYWORDS = ["corrupted", "vulnerable"]
+
 func _value(c, u):
 	var gear = 1.0 if u["equip"] != "" else 0.0
 	return c.power_of(u) + c.health_of(u) + 0.5 * c.keywords_of(u).size() + gear + (3.0 if c.is_champion(u) else 0.0)
@@ -139,7 +141,12 @@ func _score_effect(c, p, e, target, depth = 0):
 			var dealt = _amount(c, p, e, target) - (1 if c.has_kw(u, "tough") else 0)
 			return _value(c, u) if dealt >= c.health_of(u) else 0.0
 		"kill":
-			return -5.0 if (u == null or mine) else _value(c, u)
+			if u == null:
+				return -5.0
+			if mine:
+				# Sacrifice: worth it only for cheap non-champions when the rest of the card pays it back.
+				return -20.0 if c.is_champion(u) else -_value(c, u) * 0.6
+			return _value(c, u)
 		"frostbite", "stun":
 			if u == null or mine or c.phase != "block":
 				return -1.0
@@ -148,6 +155,14 @@ func _score_effect(c, p, e, target, depth = 0):
 					return c.power_of(u) + 3.0
 			return -1.0
 		"grant_keyword":
+			if HARMFUL_KEYWORDS.has(e["keyword"]) and e.get("target", "chosen") != "chosen":
+				var foes = c.board_ids(1 - p).size()
+				return -1.0 if foes == 0 else (1.5 * foes if e["target"] == "all_enemies" else 2.0)
+			if u != null and HARMFUL_KEYWORDS.has(e["keyword"]):
+				if mine or c.has_kw(u, e["keyword"]):
+					return -2.0
+				# Corrupted kills a 1-health unit at the next Round Start; otherwise it is slow attrition.
+				return _value(c, u) if c.health_of(u) <= 1 else 1.0 + 0.4 * _value(c, u)
 			if not mine or c.phase == "main" or c.has_kw(u, e["keyword"]):
 				return -1.0
 			for a in c.attacks:

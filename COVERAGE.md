@@ -19,7 +19,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 
 ## Champions and progression
 - Done: full champion kit for all 7; levels 1-50 with editable rewards and template; XP, fragments, unlock rules.
-- Partial: roster (7 original champions, 7 factions); art (procedural, shared crown art).
+- Partial: roster (14 original champions, 14 factions; 0.12 added 7 from Thomas's concepts); art (procedural, each champion has its own emblem and colour, no image import).
 - Missing: support champions; revive tokens and rerolls; champion achievements and history; legend levels; quests, daily/weekly/monthly challenges, achievements; accelerated profile.
 
 ## Constellations, relics, items, powers

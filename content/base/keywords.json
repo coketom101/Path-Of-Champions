@@ -115,6 +115,11 @@
       "id": "fated",
       "name": "Fated",
       "text": "The first time each round you target this with a spell, it gets +1|+1."
+    },
+    {
+      "id": "corrupted",
+      "name": "Corrupted",
+      "text": "Round Start: I take 1 damage."
     }
   ]
 }

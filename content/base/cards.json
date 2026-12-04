@@ -215,6 +215,10 @@
         "counter": "allies_survived_damage",
         "at_least": 3,
         "into": "base:veyra_2"
+      },
+      "art": {
+        "motif": "flame",
+        "hue": 0
       }
     },
     {
@@ -241,7 +245,11 @@
       ],
       "champion": true,
       "token": true,
-      "text": "Round Start: Deal 1 to me."
+      "text": "Round Start: Deal 1 to me.",
+      "art": {
+        "motif": "flame",
+        "hue": 0
+      }
     },
     {
       "id": "base:kael",
@@ -260,6 +268,10 @@
         "counter": "self_kills",
         "at_least": 2,
         "into": "base:kael_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 350
       }
     },
     {
@@ -275,7 +287,11 @@
       ],
       "abilities": [],
       "champion": true,
-      "token": true
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 350
+      }
     },
     {
       "id": "base:spark",
@@ -530,6 +546,10 @@
         "counter": "allies_equipped",
         "at_least": 3,
         "into": "base:orla_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 30
       }
     },
     {
@@ -556,7 +576,11 @@
       ],
       "text": "Round Start: Grant your equipped allies +1|+1.",
       "champion": true,
-      "token": true
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
     },
     {
       "id": "base:sennet",
@@ -584,6 +608,10 @@
         "counter": "countdowns_completed",
         "at_least": 2,
         "into": "base:sennet_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 50
       }
     },
     {
@@ -608,7 +636,11 @@
       ],
       "text": "Round Start: Advance your landmarks 1.",
       "champion": true,
-      "token": true
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
     },
     {
       "id": "base:pyre",
@@ -931,7 +963,11 @@
             }
           ]
         }
-      ]
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 250
+      }
     },
     {
       "id": "base:riposte",
@@ -1210,6 +1246,10 @@
         "counter": "countdowns_completed",
         "at_least": 2,
         "into": "base:ysolde_2"
+      },
+      "art": {
+        "motif": "snowflake",
+        "hue": 205
       }
     },
     {
@@ -1238,7 +1278,11 @@
       ],
       "text": "Round Start: Frostbite the strongest enemy and advance your landmarks 1.",
       "champion": true,
-      "token": true
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 205
+      }
     },
     {
       "id": "base:gear_sprite",
@@ -1347,6 +1391,10 @@
         "counter": "spells_cast",
         "at_least": 5,
         "into": "base:tamsin_2"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 175
       }
     },
     {
@@ -1383,7 +1431,11 @@
       ],
       "text": "When you cast a spell, deal 1 to the enemy Nexus and create a Ticking Shard in hand. Once per round for the Shard.",
       "champion": true,
-      "token": true
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 175
+      }
     },
     {
       "id": "base:bone_wisp",
@@ -1501,6 +1553,10 @@
         "counter": "allies_died",
         "at_least": 4,
         "into": "base:corvin_2"
+      },
+      "art": {
+        "motif": "skull",
+        "hue": 130
       }
     },
     {
@@ -1536,7 +1592,11 @@
       ],
       "text": "When an ally dies, grant me +1|+0. Round End: Revive your most recently dead ally.",
       "champion": true,
-      "token": true
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 130
+      }
     },
     {
       "id": "base:reef_runner",
@@ -1652,6 +1712,10 @@
         "counter": "nexus_strikes",
         "at_least": 3,
         "into": "base:nerra_2"
+      },
+      "art": {
+        "motif": "wave",
+        "hue": 190
       }
     },
     {
@@ -1680,7 +1744,1586 @@
       ],
       "text": "When I strike the enemy Nexus, Rally. Once per round.",
       "champion": true,
+      "token": true,
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:sky_monk",
+      "name": "Sky Monk",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Add 1 Ascension."
+    },
+    {
+      "id": "base:spirit_bean",
+      "name": "Spirit Bean",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Heal an ally 3 and add 1 Ascension.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "ascension",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:ki_burst",
+      "name": "Ki Burst",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy. Add 1 Ascension.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "ascension",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit"
+    },
+    {
+      "id": "base:summit_dojo",
+      "name": "Summit Dojo",
+      "type": "landmark",
+      "cost": 2,
+      "countdown": 2,
+      "text": "Countdown 2: Add 2 Ascension and grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:kaito_3",
+      "name": "Kaito, Golden Aura",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Add 1 Ascension. When I strike, add 1 Ascension and deal 1 to all enemies. Level up: 10 Ascension.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "ascension",
+        "at_least": 10,
+        "into": "base:kaito_4"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 38
+      }
+    },
+    {
+      "id": "base:kaito_4",
+      "name": "Kaito, Limitless",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal your Nexus 2 and grant your allies +1|+1. When I strike the enemy Nexus, deal 2 to it.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 38
+      }
+    },
+    {
+      "id": "base:kaito",
+      "name": "Kaito, Wandering Fist",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Add 1 Ascension. When I strike, add 1 Ascension. Level up: 3 Ascension.",
+      "champion": true,
+      "level_up": {
+        "counter": "ascension",
+        "at_least": 3,
+        "into": "base:kaito_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 38
+      }
+    },
+    {
+      "id": "base:kaito_2",
+      "name": "Kaito, Risen Spirit",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Add 1 Ascension and heal me 2. When I strike, add 1 Ascension. Level up: 6 Ascension.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "ascension",
+        "at_least": 6,
+        "into": "base:kaito_3"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 38
+      }
+    },
+    {
+      "id": "base:throne_guard",
+      "name": "Throne Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:prideful_strike",
+      "name": "Prideful Strike",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +2|+1 this round. Add 1 Pride.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "pride",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:rivals_call",
+      "name": "Rival's Call",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "text": "Grant an ally Challenger this round. Draw 1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "challenger",
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:ashen_lance",
+      "name": "Ashen Lance",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Deal 5 to an enemy and 2 to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 5
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        }
+      ],
+      "target": "enemy_unit"
+    },
+    {
+      "id": "base:varek",
+      "name": "Varek, Prince of Ash",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pride",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, add 1 Pride. When I kill a unit, add 2 Pride. Level up: 5 Pride.",
+      "champion": true,
+      "level_up": {
+        "counter": "pride",
+        "at_least": 5,
+        "into": "base:varek_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:varek_2",
+      "name": "Varek, Unbowed",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "challenger",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, grant me +1|+0. When I kill a unit, deal 2 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:morsel",
+      "name": "Morsel",
+      "type": "unit",
+      "cost": 0,
+      "power": 0,
+      "health": 1,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "morsels_eaten",
+              "amount": 1
+            },
+            {
+              "op": "kill",
+              "target": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you have a champion, grant your champions +1|+1, add 1 Morsel Eaten and kill me.",
+      "subtypes": [
+        "morsel"
+      ],
       "token": true
+    },
+    {
+      "id": "base:sugar_imp",
+      "name": "Sugar Imp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Summon a Morsel."
+    },
+    {
+      "id": "base:gluttonous_grub",
+      "name": "Gluttonous Grub",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned, summon a Morsel."
+    },
+    {
+      "id": "base:feast",
+      "name": "Feast",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Grant your champions an ally's Power and Health, then kill that ally. Add 1 Morsel Eaten.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": {
+            "stat": "power",
+            "of": "chosen"
+          },
+          "health": {
+            "stat": "health",
+            "of": "chosen"
+          },
+          "duration": "permanent"
+        },
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "morsels_eaten",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:candied_pantry",
+      "name": "Candied Pantry",
+      "type": "landmark",
+      "cost": 2,
+      "countdown": 2,
+      "text": "Countdown 2: Summon 2 Morsels.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:gorm",
+      "name": "Gorm the Devourer",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Morsel. Level up: 3 Morsels eaten.",
+      "champion": true,
+      "level_up": {
+        "counter": "morsels_eaten",
+        "at_least": 3,
+        "into": "base:gorm_2"
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 325
+      }
+    },
+    {
+      "id": "base:gorm_2",
+      "name": "Gorm, Endless Maw",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 2 Morsels. When I kill a unit, heal your Nexus 2.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 325
+      }
+    },
+    {
+      "id": "base:legion_soldier",
+      "name": "Legion Soldier",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Deal 1 to the enemy Nexus.",
+      "subtypes": [
+        "soldier"
+      ],
+      "token": true
+    },
+    {
+      "id": "base:dominion_recruiter",
+      "name": "Dominion Recruiter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned, summon a Legion Soldier.",
+      "subtypes": [
+        "soldier"
+      ]
+    },
+    {
+      "id": "base:spend_the_ranks",
+      "name": "Spend the Ranks",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Kill an ally. Draw 1.",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:legion_muster",
+      "name": "Legion Muster",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Summon 3 Legion Soldiers.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "base:legion_soldier",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "base:dominion_warship",
+      "name": "Dominion Warship",
+      "type": "landmark",
+      "cost": 3,
+      "countdown": 2,
+      "text": "Countdown 2: Summon 2 Legion Soldiers and grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier",
+              "count": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:sorvane",
+      "name": "Empress Sorvane",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Legion Soldier. Level up: 5 allies have died.",
+      "champion": true,
+      "level_up": {
+        "counter": "allies_died",
+        "at_least": 5,
+        "into": "base:sorvane_2"
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 265
+      }
+    },
+    {
+      "id": "base:sorvane_2",
+      "name": "Sorvane, Tyrant Ascendant",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 2 Legion Soldiers. When an allied Soldier dies, grant your champions +1|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 265
+      }
+    },
+    {
+      "id": "base:lab_drone",
+      "name": "Lab Drone",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [],
+      "subtypes": [
+        "construct"
+      ]
+    },
+    {
+      "id": "base:twin_automaton",
+      "name": "Twin Automaton",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Summon a Lab Drone.",
+      "subtypes": [
+        "construct"
+      ]
+    },
+    {
+      "id": "base:assimilate",
+      "name": "Assimilate",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Kill an ally. Grant your champions +1|+1.",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:gene_splice",
+      "name": "Gene Splice",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1 and Regeneration this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "regeneration",
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:growth_vat",
+      "name": "Growth Vat",
+      "type": "landmark",
+      "cost": 2,
+      "countdown": 2,
+      "text": "Countdown 2: Summon 2 Lab Drones.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:specimen_v_3",
+      "name": "Specimen V, Perfected",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "regeneration",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Lab Drone. When an allied Construct dies, deal 2 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "helix",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:specimen_v",
+      "name": "Specimen V",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "assimilated",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "text": "When an allied Construct dies, grant me +1|+1 and add 1 Assimilated. Level up: 2 Assimilated.",
+      "champion": true,
+      "level_up": {
+        "counter": "assimilated",
+        "at_least": 2,
+        "into": "base:specimen_v_2"
+      },
+      "art": {
+        "motif": "helix",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:specimen_v_2",
+      "name": "Specimen V, Refined",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "assimilated",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "text": "When an allied Construct dies, grant me +1|+1 and add 1 Assimilated. Level up: 4 Assimilated.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "assimilated",
+        "at_least": 4,
+        "into": "base:specimen_v_3"
+      },
+      "art": {
+        "motif": "helix",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:steppe_hound",
+      "name": "Steppe Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "fury"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:scarred_veteran",
+      "name": "Scarred Veteran",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I survive damage, grant me +1|+0."
+    },
+    {
+      "id": "base:primal_roar",
+      "name": "Primal Roar",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Deal 1 to an ally, then grant it +3|+0 this round.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:trial_pit",
+      "name": "Trial Pit",
+      "type": "landmark",
+      "cost": 3,
+      "countdown": 2,
+      "text": "Countdown 2: Deal 1 to all allies, then grant them +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_allies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:grask_3",
+      "name": "Grask, Calamity",
+      "type": "unit",
+      "cost": 4,
+      "power": 9,
+      "health": 9,
+      "keywords": [
+        "overwhelm",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Deal 1 to all enemies. When I attack, deal 2 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 8
+      }
+    },
+    {
+      "id": "base:grask",
+      "name": "Grask the Berserker",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I survive damage or an ally dies, add 1 Rage. Level up: 3 Rage.",
+      "champion": true,
+      "level_up": {
+        "counter": "rage",
+        "at_least": 3,
+        "into": "base:grask_2"
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 8
+      }
+    },
+    {
+      "id": "base:grask_2",
+      "name": "Grask, Unchained",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I survive damage or an ally dies, add 1 Rage. When I survive damage, grant me +1|+0. Level up: 7 Rage.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "rage",
+        "at_least": 7,
+        "into": "base:grask_3"
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 8
+      }
+    },
+    {
+      "id": "base:rift_fragment",
+      "name": "Rift Fragment",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned, Corrupt a random enemy."
+    },
+    {
+      "id": "base:mirror_fiend",
+      "name": "Mirror Fiend",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "corrupted"
+            }
+          ]
+        }
+      ],
+      "text": "When a Corrupted enemy dies, grant me +1|+1."
+    },
+    {
+      "id": "base:rift_touch",
+      "name": "Rift Touch",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Corrupt an enemy.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "corrupted",
+          "duration": "permanent"
+        }
+      ],
+      "target": "enemy_unit"
+    },
+    {
+      "id": "base:unmaking",
+      "name": "Unmaking",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "text": "Deal 2 to all enemies and Corrupt them.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_enemies",
+          "keyword": "corrupted",
+          "duration": "permanent"
+        }
+      ]
+    },
+    {
+      "id": "base:rift_gate",
+      "name": "Rift Gate",
+      "type": "landmark",
+      "cost": 2,
+      "countdown": 2,
+      "text": "Countdown 2: Corrupt all enemies.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:velzhar_3",
+      "name": "Vel'Zhar, Absolute Chaos",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "corrupted"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Corrupt all enemies. When a Corrupted enemy dies, deal 2 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "base:velzhar",
+      "name": "Vel'Zhar the Chaos-born",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "corruption",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "corrupted"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned, Corrupt the strongest enemy. When a Corrupted enemy dies, add 1 Corruption. Level up: 3 Corruption.",
+      "champion": true,
+      "level_up": {
+        "counter": "corruption",
+        "at_least": 3,
+        "into": "base:velzhar_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "base:velzhar_2",
+      "name": "Vel'Zhar, Rift Tyrant",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "corruption",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "corrupted"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Corrupt a random enemy. When a Corrupted enemy dies, add 1 Corruption. Level up: 6 Corruption.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "corruption",
+        "at_least": 6,
+        "into": "base:velzhar_3"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
     }
   ]
 }

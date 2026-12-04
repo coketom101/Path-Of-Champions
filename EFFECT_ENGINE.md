@@ -6,19 +6,19 @@ Content is never executed as code: values are small JSON expressions with a fixe
 ## Triggers
 - A unit's own (and its equipment's): on_play, on_summon, on_attack, on_strike, on_nexus_strike, on_kill, on_death, on_survive_damage, on_equip, round_start, round_end.
 - Landmarks: on_play, on_summon, on_countdown, on_death, round_start, round_end.
-- Side-wide (reach that side's units, landmarks, powers and relics): ally_summoned, ally_dies (event_card set; the unit is gone), ally_kills, ally_attacks, ally_strikes_nexus, ally_survives_damage, ally_equipped, ally_countdown_completes, spell_cast (event_card = the spell), champion_levels_up.
+- Side-wide (reach that side's units, landmarks, powers and relics): ally_summoned, ally_dies (event_card set; the unit is gone), ally_kills, ally_attacks, ally_strikes_nexus, ally_survives_damage, ally_equipped, ally_countdown_completes, spell_cast (event_card = the spell), champion_levels_up, enemy_dies (0.12; event_card and event_keywords are a snapshot of the dead unit, so keyword conditions still work after it is gone).
 - Powers and relics only: game_start, round_start, round_end.
 
 ## Conditions
 damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword {keyword}, event_is_other (event unit is not the ability's source),
-event_card_is {card}, event_card_type {card_type}, event_unit_survives, source_is_champion, champion_on_board {card?},
+event_card_is {card}, event_card_type {card_type}, event_card_subtype {subtype} (0.12), event_unit_survives, source_is_champion, champion_on_board {card?},
 compare {left, op, right} (values), counter_at_least {counter, value, scope?}, round_at_least {value}, chance {percent},
 not {condition}, any {conditions}.
 
 ## Targets
 chosen, self, event_unit, all_allies, other_allies, all_enemies, all_units, all_equipped_allies, random_ally, random_enemy,
 strongest_ally, weakest_ally, strongest_enemy, weakest_enemy (by power; ties go to the earliest played), own_nexus, enemy_nexus,
-all_ally_landmarks, all_enemy_landmarks.
+all_ally_landmarks, all_enemy_landmarks, ally_champions (0.12; your champions on the board).
 
 ## Ops
 - Damage and healing: damage, heal, drain (unit or Nexus targets).
@@ -27,7 +27,13 @@ all_ally_landmarks, all_enemy_landmarks.
 - Cards: draw, create, create_copy (copy of target into your hand), summon {count}, revive {count} (newest dead allies first), shuffle_into_deck, mill {side}.
 - Resources: rally, refill_mana, gain_gem, gain_spell_mana.
 - Landmarks: advance_countdown, destroy_landmark.
-- Counters: add_counter {counter, amount, scope game|adventure}.
+- Counters: add_counter {counter, amount, scope game|adventure}. A champion's level_up may name any counter (built-in or custom, e.g. "ascension"), so custom resources like Rage or Pride can drive level-ups.
+
+## Level-up chains (0.12)
+A levelled form may have its own level_up. After every action the engine levels each champion as many forms as its counters allow (at most 6 steps, so a chain that loops back cannot spin). Kaito, Specimen V, Grask and Vel'Zhar use 3-4 forms.
+
+## Built-in statuses
+Corrupted (keyword, 0.12): at Round Start, after the draw, each Corrupted unit takes 1 damage. Usually granted to enemies with grant_keyword; the AI values it on enemies and never puts it on its own units.
 - Flow: repeat {times, effects} (capped at 20), sequence {effects}, choose_random {options: [[effects], ...]}.
 - Victory: win_game {reason}.
 
