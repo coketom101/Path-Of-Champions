@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_seskra",
+      "name": "Seskra the Seeder",
+      "card": "beyond:seskra",
+      "region": "The Starfall",
+      "homeland": "The Seed Vaults",
+      "description": "Seskra was the sky-ship's gardener. The garden is gone, but the seeds came down with her, and seeds need soil. Warm soil, preferably. Soil that walks around and argues is fine too; it stops arguing after a while.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "swarm"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_seskra",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_seed_vault_key",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:seed_spitter",
+        "beyond:spore_lance"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:seed_spitter",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Seed Spitters start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:host_carrier"
+            ]
+          },
+          "text": "Add a Host Carrier to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spore_lance",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spore Lances start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_seed_vault_key"
+            ]
+          },
+          "text": "Unlock the Seed-Vault Key relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:brood_gardener",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Brood Gardeners start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:seskra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spore_lance",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spore Lances start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:host_carrier",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Host Carriers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_tomoe",
+      "name": "Tomoe Shirasagi",
+      "card": "beyond:tomoe",
+      "region": "The Moonward Isles",
+      "homeland": "Shirasagi Dojo",
+      "description": "The white-crane school teaches one lesson: before the armies meet, two people meet. Tomoe walks ahead of every charge with her sword still sheathed and asks, very politely, which of them would like to go first.",
+      "playstyle": "aggro",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_tomoe",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_crane_feather_cord",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:crane_disciple",
+        "beyond:thrown_gauntlet"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:crane_disciple",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Crane Disciples start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:wandering_kensei"
+            ]
+          },
+          "text": "Add a Wandering Kensei to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:thrown_gauntlet",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Thrown Gauntlets start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_crane_feather_cord"
+            ]
+          },
+          "text": "Unlock the Crane-Feather Cord relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wandering_kensei",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Wandering Kensei start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tomoe",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:thrown_gauntlet",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Thrown Gauntlets start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:crane_disciple",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Crane Disciples start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_rin",
+      "name": "Rin Kagehara",
+      "card": "beyond:rin",
+      "region": "Hikari Academy",
+      "homeland": "The Shogi Club",
+      "description": "Rin has never lost a game of shogi, which is why the Academy made her captain of its tournament team rather than its debate club. She plays the real battles the same way: quiet, three moves ahead, and very fond of her pawns.",
+      "playstyle": "tempo",
+      "themes": [
+        "evasion",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_rin",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_folding_shogi_board",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:first_year_pawn",
+        "beyond:knights_leap"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:first_year_pawn",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your First-Year Pawns start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:silver_general"
+            ]
+          },
+          "text": "Add a Silver General to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:knights_leap",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Knight's Leaps start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_folding_shogi_board"
+            ]
+          },
+          "text": "Unlock the Folding Shogi Board relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lance_runner",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Lance Runners start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rin",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:knights_leap",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Knight's Leaps start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:silver_general",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Silver Generals start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

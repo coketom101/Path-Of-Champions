@@ -979,6 +979,24 @@ func _score_op(c, p, e, target, depth, source):
 			if u == null or mine or not c.has_room(p):
 				return -5.0
 			return 1.8 * _value(c, u)
+		"duel":
+			# The fighter strikes first; a target it cannot kill strikes back.
+			var fl = Effects.targets(c, e.get("fighter", "self"), {"player": p, "source": source, "event_unit": source})
+			var fu = c.find_unit(fl[0]) if not fl.is_empty() else null
+			var fp = c.power_of(fu) if fu != null else 3
+			var dv = 0.0
+			for h in _affected(c, p, e, target, source):
+				var du = h["u"]
+				if du["owner"] == p:
+					dv -= 3.0 * h["share"]
+					continue
+				dv += h["share"] * _damage_delta(c, p, du, fp, true)
+				if fp >= c.health_of(du):
+					for sub in e.get("on_win", []):
+						dv += h["share"] * _score_effect(c, p, sub, -1, depth + 1, source)
+				elif fu != null:
+					dv -= h["share"] * (_value(c, fu) if c.power_of(du) >= c.health_of(fu) else 0.5 * c.power_of(du))
+			return dv if dv != 0.0 else -1.0
 		"capture":
 			# The target leaves the board until its holder leaves play: removal that can come undone.
 			if u == null or mine:

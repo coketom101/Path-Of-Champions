@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_seskra",
+      "name": "Seeder (starter)",
+      "champion": "beyond:seskra",
+      "format": "starter",
+      "cards": {
+        "beyond:seskra": 2,
+        "beyond:seed_spitter": 3,
+        "beyond:spore_lance": 3,
+        "beyond:brood_gardener": 3,
+        "beyond:host_carrier": 2,
+        "beyond:hatching_ground": 1,
+        "beyond:spore_tide": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_tomoe",
+      "name": "Crane Duelist (starter)",
+      "champion": "beyond:tomoe",
+      "format": "starter",
+      "cards": {
+        "beyond:tomoe": 2,
+        "beyond:crane_disciple": 3,
+        "beyond:wandering_kensei": 2,
+        "beyond:thrown_gauntlet": 3,
+        "beyond:whetstone_ritual": 2,
+        "beyond:shirasagi_dojo": 1,
+        "beyond:crane_wing_strike": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_rin",
+      "name": "Shogi Prodigy (starter)",
+      "champion": "beyond:rin",
+      "format": "starter",
+      "cards": {
+        "beyond:rin": 2,
+        "beyond:first_year_pawn": 3,
+        "beyond:lance_runner": 3,
+        "beyond:knights_leap": 3,
+        "beyond:silver_general": 2,
+        "beyond:shogi_club_room": 1,
+        "beyond:endgame_study": 2,
+        "beyond:opening_move": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 1,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

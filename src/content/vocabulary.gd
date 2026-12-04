@@ -23,7 +23,7 @@ const TRIGGERS = {
 	"nexus_half": "When your Nexus first falls to half health (once per battle)",
 	"card_played": "When you play a card", "enemy_plays": "When your opponent plays a card",
 	"enemy_draws": "When your opponent draws a card", "enemy_overdraws": "When your opponent draws with a full hand",
-	"you_steal": "When you steal a card or unit", "you_capture": "When one of your units captures (that unit is the holder)", "on_rival_defeated": "When my Rival dies",
+	"you_steal": "When you steal a card or unit", "you_capture": "When one of your units captures (that unit is the holder)", "ally_wins_duel": "When an ally wins a duel (that ally is the event unit)", "on_rival_defeated": "When my Rival dies",
 	"ally_gains_stacks": "When an ally gains stacks of a keyword",
 	"on_struck": "When a unit strikes me (that unit is the striker)",
 	"ally_grafted": "When you Graft (that unit is the receiver)",
@@ -51,7 +51,7 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played"]
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -101,7 +101,7 @@ const OPS = {
 	"refill_mana": {"params": {"amount": "value"}, "required": ["amount"], "text": "Refill {amount} mana"},
 	"gain_gem": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} mana gem(s)"},
 	"gain_spell_mana": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} spell mana"},
-	"add_counter": {"params": {"counter": "counter", "amount": "value", "scope": "scope"}, "required": ["counter", "amount"], "text": "Add {amount} to counter {counter}"},
+	"add_counter": {"params": {"counter": "counter", "amount": "value", "scope": "scope", "side": "side"}, "required": ["counter", "amount"], "text": "Add {amount} to counter {counter}"},
 	"repeat": {"params": {"times": "value", "effects": "effects"}, "required": ["effects"], "text": "{times} times: {effects}"},
 	"sequence": {"params": {"effects": "effects"}, "required": ["effects"], "text": "{effects}"},
 	"choose_random": {"params": {"options": "options", "only_valid": "bool"}, "required": ["options"], "text": "One at random: {options}"},
@@ -126,6 +126,7 @@ const OPS = {
 	"inherit": {"params": {"target": "target"}, "required": ["target"], "text": "{target} take the keywords and stacks of the unit that died"},
 	"steal_unit": {"params": {"target": "target"}, "required": ["target"], "text": "Seize {target} (take control of it)"},
 	"capture": {"params": {"target": "target", "holder": "target"}, "required": ["target"], "text": "{holder} captures {target} (it comes back when {holder} leaves play)"},
+	"duel": {"params": {"target": "target", "fighter": "target", "on_win": "effects"}, "required": ["target"], "text": "{fighter} duels {target}: strikes first, and if {target} lives it strikes back"},
 	"steal_card": {"params": {"from": "zone", "amount": "value"}, "required": [], "text": "Filch {amount}: steal from {from} into your hand"},
 	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "string"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
 	"volley": {"params": {"count": "value", "card": "unit_card", "power": "value"}, "required": ["count"], "text": "Volley {count}: summon {count} attacking Spectral Blades (+{power}|+0) that vanish after striking"},

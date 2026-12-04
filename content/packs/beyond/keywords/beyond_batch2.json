@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:infest",
+      "name": "Infest",
+      "text": "Round Start: I take 1 damage. When I die, the player who infested me summons a Skitterling (2|1).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:skitterling",
+              "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hatchings",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "harmful": true
+    },
+    {
+      "id": "beyond:duel",
+      "name": "Duel",
+      "text": "When I attack, I first duel the weakest enemy: I strike it, and if it lives it strikes back.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:promote",
+      "name": "Promote",
+      "text": "When I strike the enemy Nexus, I promote: I get +2|+2 and lose Promote (it can be granted again).",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "beyond:promote"
+            },
+            {
+              "op": "add_counter",
+              "counter": "promotions",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

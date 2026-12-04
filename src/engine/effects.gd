@@ -290,7 +290,7 @@ static func _extreme(c, ids, highest):
 const SCALED_OPS = ["damage", "heal", "drain", "forge"]
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
 	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge",
-	"add_stacks", "cleanse", "steal_unit", "capture"]
+	"add_stacks", "cleanse", "steal_unit", "capture", "duel"]
 
 # Hand positions an effect changes. Picks of one card are deterministic apart from the random one.
 static func hand_indices(c, which, p):
@@ -409,7 +409,8 @@ static func run(c, effect, ctx, depth = 0):
 				var store = c.players[p]["persist"]["counters"]
 				store[effect["counter"]] = int(store.get(effect["counter"], 0)) + amount
 			else:
-				c._count(p, effect["counter"], amount)
+				# side "enemy": the count goes to the other player (a keyword planted on an enemy unit counting for you).
+				c._count(1 - p if effect.get("side", "own") == "enemy" else p, effect["counter"], amount)
 		"repeat":
 			var times = min(MAX_REPEAT, value(c, effect.get("times", 1), ctx))
 			for i in range(times):
@@ -658,6 +659,21 @@ static func _on_target(c, effect, t, ctx, amount):
 			u["stunned"] = false
 		"steal_unit":
 			c.steal_unit(p, u)
+		"duel":
+			# The fighter (default: the unit with this ability) strikes the target first. If the target dies, the fighter
+			# wins (counter duels_won, then on_win runs with the fighter as event_unit); otherwise the target strikes back.
+			var fs = targets(c, effect.get("fighter", "self"), ctx)
+			var f = c.find_unit(fs[0]) if not fs.is_empty() else null
+			if f == null or f["doomed"] or f["uid"] == u["uid"]:
+				return
+			c.damage_unit(u, c.power_of(f), true)
+			if u["doomed"] or c.health_of(u) <= 0:
+				var wctx = ctx.duplicate()
+				wctx["event_unit"] = f["uid"]
+				run_list(c, effect.get("on_win", []), wctx, 1)
+				c.won_duel(p, f["uid"])
+			elif c.power_of(u) > 0:
+				c.damage_unit(f, c.power_of(u), true)
 		"capture":
 			# holder (default: the unit with this ability) keeps the target until it leaves play
 			var held = targets(c, effect.get("holder", "self"), ctx)

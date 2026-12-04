@@ -1,0 +1,922 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:skitterling",
+      "name": "Skitterling",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:seed_spitter",
+      "name": "Seed Spitter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Infest the strongest enemy.",
+      "art": {
+        "motif": "helix",
+        "hue": 90
+      }
+    },
+    {
+      "id": "beyond:spore_lance",
+      "name": "Spore Lance",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Infest an enemy and deal 1 to it.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:infest",
+          "duration": "permanent"
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "helix",
+        "hue": 85
+      }
+    },
+    {
+      "id": "beyond:brood_gardener",
+      "name": "Brood Gardener",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ]
+        }
+      ],
+      "text": "When an infested enemy dies, grant me +1|+1.",
+      "art": {
+        "motif": "maw",
+        "hue": 90
+      }
+    },
+    {
+      "id": "beyond:host_carrier",
+      "name": "Host Carrier",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I die, infest every enemy.",
+      "art": {
+        "motif": "maw",
+        "hue": 80
+      }
+    },
+    {
+      "id": "beyond:hatching_ground",
+      "name": "Hatching Ground",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Infest a random enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:spore_tide",
+      "name": "Spore Tide",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Infest every enemy.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_enemies",
+          "keyword": "beyond:infest",
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:seskra",
+      "art": {
+        "motif": "helix",
+        "hue": 90
+      }
+    },
+    {
+      "id": "beyond:seskra",
+      "name": "Seskra the Seeder",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Infest the strongest enemy. When an infested enemy dies, grant me +1|+1. Level up: 4 infested enemies have hatched.",
+      "champion": true,
+      "level_up": {
+        "counter": "hatchings",
+        "at_least": 4,
+        "into": "beyond:seskra_2"
+      },
+      "art": {
+        "motif": "helix",
+        "hue": 90
+      }
+    },
+    {
+      "id": "beyond:seskra_2",
+      "name": "Seskra, Mother of the Swarm",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Infest a random enemy. When an infested enemy dies, grant me +1|+1 and draw 1 (once a round). Level up: 10 infested enemies have hatched.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "hatchings",
+        "at_least": 10,
+        "into": "beyond:seskra_3"
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 90
+      }
+    },
+    {
+      "id": "beyond:seskra_3",
+      "name": "Seskra, the Garden Ascendant",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Infest every enemy. When an infested enemy dies, grant your allies +1|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 90
+      }
+    },
+    {
+      "id": "beyond:crane_disciple",
+      "name": "Crane Disciple",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:duel"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:wandering_kensei",
+      "name": "Wandering Kensei",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:duel"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When I win a duel, grant me +1|+1.",
+      "art": {
+        "motif": "blade",
+        "hue": 195
+      }
+    },
+    {
+      "id": "beyond:thrown_gauntlet",
+      "name": "Thrown Gauntlet",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Your strongest ally duels an enemy.",
+      "effects": [
+        {
+          "op": "duel",
+          "target": "chosen",
+          "fighter": "strongest_ally"
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 185
+      }
+    },
+    {
+      "id": "beyond:whetstone_ritual",
+      "name": "Whetstone Ritual",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +2|+0 and Duel this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:duel",
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:shirasagi_dojo",
+      "name": "Shirasagi Dojo",
+      "type": "landmark",
+      "cost": 3,
+      "text": "When an ally wins a duel, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 195
+      }
+    },
+    {
+      "id": "beyond:crane_wing_strike",
+      "name": "Crane-Wing Strike",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant an ally +2|+2, then it duels the strongest enemy.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "duel",
+          "target": "strongest_enemy",
+          "fighter": "chosen"
+        }
+      ],
+      "target": "ally_unit",
+      "champion_spell_of": "beyond:tomoe",
+      "art": {
+        "motif": "blade",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:tomoe",
+      "name": "Tomoe Shirasagi",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:duel"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "beyond:duel",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest other ally Duel. When an ally wins a duel, grant it +1|+1. Level up: your allies have won 3 duels.",
+      "champion": true,
+      "level_up": {
+        "counter": "duels_won",
+        "at_least": 3,
+        "into": "beyond:tomoe_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:tomoe_2",
+      "name": "Tomoe, White Crane Ascending",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:duel",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "beyond:duel",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest other ally Duel. When an ally wins a duel, grant it +1|+1 and deal 1 to the enemy Nexus. Level up: your allies have won 8 duels.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "duels_won",
+        "at_least": 8,
+        "into": "beyond:tomoe_3"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:tomoe_3",
+      "name": "Tomoe, the Thousand Duels",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 9,
+      "keywords": [
+        "beyond:duel",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, I also duel the strongest enemy. When an ally wins a duel, grant it +2|+2 and deal 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:first_year_pawn",
+      "name": "First-Year Pawn",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:promote"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:lance_runner",
+      "name": "Lance Runner",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:promote",
+        "quick_attack"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:knights_leap",
+      "name": "Knight's Leap",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Elusive and +1|+0 this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 55
+      }
+    },
+    {
+      "id": "beyond:silver_general",
+      "name": "Silver General",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:promote",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:shogi_club_room",
+      "name": "Shogi Club Room",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Grant your weakest ally Promote.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:endgame_study",
+      "name": "Endgame Study",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant your allies with Promote +1|+1. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "beyond:promote"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:opening_move",
+      "name": "Opening Move",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "text": "Grant your allies Promote and Elusive this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "beyond:promote",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "champion_spell_of": "beyond:rin",
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:rin",
+      "name": "Rin Kagehara",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:promote",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest other ally Promote. Level up: your units have promoted 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "promotions",
+        "at_least": 3,
+        "into": "beyond:rin_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:rin_2",
+      "name": "Rin, Three Moves Ahead",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:promote",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your other allies Promote. Level up: your units have promoted 8 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "promotions",
+        "at_least": 8,
+        "into": "beyond:rin_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:rin_3",
+      "name": "Rin, Queen of the Board",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "beyond:promote",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your allies Promote. When I strike the enemy Nexus, grant your allies +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    }
+  ]
+}

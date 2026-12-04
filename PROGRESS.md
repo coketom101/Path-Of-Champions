@@ -922,3 +922,15 @@ The last two of the eight pipeline-3 champions Thomas picked.
 - Art with no AI credits: 104 public-domain artworks released as CC0 by the Art Institute of Chicago, the Cleveland Museum of Art and the Met (Redon lithographs and pastels for the Starfall; Yoshitoshi, Kuniyoshi, Hokusai and Hiroshige prints for the Isles and the Academy; Mucha posters; armour, tsuba, inro and netsuke photographs for relics and mechs). `tools/art/beyond_art.py` downloads (cached in /mnt/project-files/art/free_sources/beyond/), trims paper margins, crops to 704x905 / 512x512 and tones them; `tools/art/beyond_art.json` holds every source page and licence. Credits: art/LICENSES_BEYOND.md and the Credits screen (new list read from assets/credits/art_*.json). The museum APIs were added to the "Open AI Art" environment's allowed hosts (Thomas pre-approved); Wikimedia stays throttled.
 - Balance (Ashen Road level 10, 60 runs; roster median 27/60 on this main): Quorra 32, Haru 29, Nnel 29, Hoshi 27, Chiyo 23, Ixa 20, Kaiden 20, Hayato 19, Kuroha 19. First tries were Nnel 59 (a random Elusive/Fearsome plus +1|+1 on every unit every round) and Ixa/Kaiden/Hayato 10-14.
 - Tests: tests/suites/worlds_beyond.gd (roster, credits for every picture, each keyword, Ixa's landing, Kaiden growing and levelling).
+
+## Worlds Beyond batch 2 (2026-12-04, tools/beyond_batch2.py)
+- Three more champions in the Worlds Beyond pack, one per set, with base form, two level-ups, champion spell, six star powers,
+  signature relic and support cards: Seskra the Seeder (The Starfall; Infest: a harmful keyword on enemy units that deals 1 to
+  them each Round Start and hatches a Skitterling on your side when they die), Tomoe Shirasagi (The Moonward Isles; Duel: when
+  she attacks she first strikes the weakest enemy one on one), Rin Kagehara (Hikari Academy; Promote: +2|+2 on a Nexus strike,
+  then the keyword is gone until granted again).
+- Engine: op `duel {target, fighter?, on_win?}`, trigger `ally_wins_duel` (Combat.won_duel, counter duels_won), add_counter
+  `side: "enemy"`. AI scores duels (ai_player.gd). Schema, vocabulary and EFFECT_ENGINE.md updated.
+- Art: 32 more public-domain museum pictures (Redon, Harunobu, Kunimasa, Hiroshige, Met chess pieces...), rows in
+  tools/art/beyond_art.json, credits regenerated. No AI spend.
+- Sims (Ashen Road L10, 60 runs; roster median 27): Seskra 31, Tomoe 31, Rin 23. Tests: tests/suites/worlds_beyond2.gd.
