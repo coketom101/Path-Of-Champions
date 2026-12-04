@@ -2909,7 +2909,7 @@ func test_adventure_unlocks_and_picker():
 	ui.profile["adventures"]["won"] = 0
 	ui.profile["adventures"]["completed"] = {}
 	var order = ui.menus.adventure_order()
-	check(order[0] == "base:adv_ashen_road" and order.size() == 7, "easiest first: " + str(order))
+	check(order[0] == "base:adv_ashen_road" and order.size() == db.adventures.size(), "easiest first: " + str(order))
 	check(db.adventures[order.back()].get("nightmare", false), "Nightmares last")
 	var before = ui.render_count
 	ui.menus.show_adventures()

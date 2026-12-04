@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:boss_bramble_warden",
+      "name": "Warden of Briars",
+      "rarity": "epic",
+      "text": "Boss power. Round Start: Grant your weakest ally +0|+2. At half Nexus health: Summon two Bramble Shrews and heal your Nexus 3.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:bramble_shrew",
+              "count": 2
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_drowned_bell",
+      "name": "Toll of the Deep",
+      "rarity": "epic",
+      "text": "Boss power. Round Start from round 3: Grant your weakest ally +1|+1. At half Nexus health: Summon a Barnacle Brute and draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:barnacle_brute"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_storm_lantern",
+      "name": "Caught Lightning",
+      "rarity": "epic",
+      "text": "Boss power. Round Start: Deal 1 to the weakest enemy. At half Nexus health: Stun the strongest enemy and gain 2 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_moor_shepherd",
+      "name": "Herd of Nightmares",
+      "rarity": "epic",
+      "text": "Boss power. Round Start from round 2: Summon a Spectral Hound. At half Nexus health: Grant all allies Fearsome and +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:spectral_hound"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "fearsome",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_star_reader",
+      "name": "Read in the Stars",
+      "rarity": "epic",
+      "text": "Boss power. Round Start from round 3: Grant your strongest ally Barrier this round. At half Nexus health: Summon a Celestial Cartographer and grant all allies SpellShield this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:celestial_cartographer"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "spellshield",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_glass_adept",
+      "name": "Prism Guard",
+      "rarity": "rare",
+      "text": "Miniboss power. The first ally summoned each round gets SpellShield.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:boss_iron_chancellor",
+      "name": "Chancellor's Levy",
+      "rarity": "epic",
+      "text": "Boss power. Round Start from round 3: Summon a Shieldwall Recruit. At half Nexus health: Rally and grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:shieldwall_recruit"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_legion_prefect",
+      "name": "Muster Call",
+      "rarity": "rare",
+      "text": "Miniboss power. Round Start from round 4: Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_forge_sovereign",
+      "name": "Sovereign's Anvil",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start from round 3: Grant your equipped allies +1|+1. At half Nexus health: Summon a Slag Colossus and heal your Nexus 4.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:slag_colossus"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_unquenched",
+      "name": "The Flame That Stays",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start from round 3: Revive your most recently dead ally. At half Nexus health: Grant all allies Hallowed and heal your Nexus 5.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "hallowed",
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_ash_ferryman",
+      "name": "Ferryman's Fee",
+      "rarity": "rare",
+      "text": "Miniboss power. Round Start from round 2: Deal 1 to the enemy Nexus and heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_crimson_champion",
+      "name": "Roar of the Pit",
+      "rarity": "legendary",
+      "text": "Boss power. When an ally strikes the enemy Nexus, grant it +1|+0. At half Nexus health: Grant all allies +1|+1 and Lifesteal this round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "lifesteal",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_ninefold_herald",
+      "name": "Nine Masks",
+      "rarity": "legendary",
+      "text": "Boss power. Round 3: gain Thick Hide. Round 6: gain Muster Call. Round 9: gain Roar of the Pit. At half Nexus health: Summon a Glacier Matriarch.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "base:power_thick_hide",
+              "unique": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "base:boss_legion_prefect",
+              "unique": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 6
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "base:boss_crimson_champion",
+              "unique": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 9
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:glacier_matriarch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:boss_pass_warden",
+      "name": "Hold the Pass",
+      "rarity": "rare",
+      "text": "Miniboss power. The first time an ally blocks each round, it gets +0|+3 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 3,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:boss_loom_mother",
+      "name": "Woven Twice",
+      "rarity": "rare",
+      "text": "Miniboss power. Round Start from round 4: Summon a Gear Sprite.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:gear_sprite"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:elite_shield_wall",
+      "name": "Shield Wall",
+      "rarity": "rare",
+      "text": "Elite power. Round Start: Grant your weakest ally +0|+2 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:elite_bloodthirst",
+      "name": "Bloodthirst",
+      "rarity": "rare",
+      "text": "Elite power. When an ally strikes the enemy Nexus, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:elite_undertow",
+      "name": "Undertow",
+      "rarity": "rare",
+      "text": "Elite power. Round Start from round 3: Grant a random ally Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:elite_ember_heart",
+      "name": "Ember Heart",
+      "rarity": "rare",
+      "text": "Elite power. The first time an ally dies each round, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:elite_star_ward",
+      "name": "Star Ward",
+      "rarity": "rare",
+      "text": "Elite power. The first ally summoned each round gets SpellShield.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:elite_deep_roots",
+      "name": "Deep Roots",
+      "rarity": "rare",
+      "text": "Elite power. The first ally summoned each round gets Regeneration.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    }
+  ]
+}
