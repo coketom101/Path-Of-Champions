@@ -5,7 +5,7 @@
       "id": "base:champ_rosalind",
       "name": "Rosalind Vey",
       "card": "base:rosalind",
-      "region": "Chorale Hollow",
+      "region": "Hollowfen",
       "description": "Rosalind plays one song: in a major key for the living and in a minor key for the dead. She has played it at a thousand weddings and a thousand wakes, and she still has not decided which is the real version.",
       "starter_deck": "base:starter_rosalind",
       "progression": "base:default_levels",
@@ -60,13 +60,14 @@
           },
           "text": "Your Major Lifts start with Insight Rune (also draw 1)"
         }
-      ]
+      ],
+      "homeland": "Chorale Hollow"
     },
     {
       "id": "base:champ_hesper",
       "name": "Hesper Vane",
       "card": "base:hesper",
-      "region": "Gale Point",
+      "region": "Saltspire",
       "description": "The lighthouse at Gale Point burns on caught lightning, not oil. In every storm Hesper climbs the tower with a copper rod and fills the great lamp, bolt by bolt. Ships see the light from a hundred miles away. Only Hesper knows how much is still stored up there.",
       "starter_deck": "base:starter_hesper",
       "progression": "base:default_levels",
@@ -121,7 +122,8 @@
           },
           "text": "Your Open the Lamp cards start with Thrift Rune (cost 1 less)"
         }
-      ]
+      ],
+      "homeland": "Gale Point"
     }
   ]
 }

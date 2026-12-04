@@ -5,7 +5,7 @@
       "id": "base:champ_aldous",
       "name": "Aldous Graymourn",
       "card": "base:aldous",
-      "region": "Duskmarrow",
+      "region": "Crimson Reach",
       "description": "Travellers crossing the ash river pay Aldous in years rather than coins. For a century he has quietly paid every traveller's toll himself, which is why he is grey to the bone. He knows exactly how much he has left.",
       "starter_deck": "base:starter_aldous",
       "progression": "base:default_levels",
@@ -60,13 +60,14 @@
           },
           "text": "Your Greyward Pilgrims start with Whetstone (+1|+0)"
         }
-      ]
+      ],
+      "homeland": "Duskmarrow"
     },
     {
       "id": "base:champ_mordaunt",
       "name": "Mordaunt Vale",
       "card": "base:mordaunt",
-      "region": "Bleakfold",
+      "region": "Hollowfen",
       "description": "Some shepherds herd sheep. Mordaunt herds nightmares, walking them across the moor every night so they do not wander into the towns. The towns are grateful, and none of them will let him in.",
       "starter_deck": "base:starter_mordaunt",
       "progression": "base:default_levels",
@@ -121,13 +122,14 @@
           },
           "text": "Your Fog Lambs start with Whetstone (+1|+0)"
         }
-      ]
+      ],
+      "homeland": "Bleakfold"
     },
     {
       "id": "base:champ_corra",
       "name": "Corra Tallowmere",
       "card": "base:corra",
-      "region": "Magpie Row",
+      "region": "Saltspire",
       "description": "Corra runs a pawnshop that never sells anything. Every keepsake on her shelves is a favour owed, and she can name who still owes her for each one.",
       "starter_deck": "base:starter_corra",
       "progression": "base:default_levels",
@@ -182,13 +184,14 @@
           },
           "text": "Your Keepsake Peddlers start with Padded Vest (+0|+2)"
         }
-      ]
+      ],
+      "homeland": "Magpie Row"
     },
     {
       "id": "base:champ_liesl",
       "name": "Liesl Vantorre",
       "card": "base:liesl",
-      "region": "Loomhaven",
+      "region": "Gearhaven",
       "description": "Liesl's loom weaves things that were not there the day before. By morning her tapestries have usually walked off the frame, and the town has stopped asking where the new neighbours came from.",
       "starter_deck": "base:starter_liesl",
       "progression": "base:default_levels",
@@ -241,7 +244,8 @@
           },
           "text": "Your Dream Wefts start with Insight Rune (also draw 1)"
         }
-      ]
+      ],
+      "homeland": "Loomhaven"
     }
   ]
 }

@@ -5,7 +5,7 @@
       "id": "base:champ_maren",
       "name": "Maren Quillwater",
       "card": "base:maren",
-      "region": "Wellmoor",
+      "region": "Thornwild",
       "description": "Maren runs the bathhouse infirmary where Wellmoor's springs come up scalding. She keeps a ledger of every wound she has closed and says the world owes her for each one. When she calls the debt in, the water answers.",
       "starter_deck": "base:starter_maren",
       "progression": "base:default_levels",
@@ -58,13 +58,14 @@
           },
           "text": "Your Poultices start with Insight Rune (also draw 1)"
         }
-      ]
+      ],
+      "homeland": "Wellmoor"
     },
     {
       "id": "base:champ_anselm",
       "name": "Anselm Rook",
       "card": "base:anselm",
-      "region": "Ebbmarch",
+      "region": "Saltspire",
       "description": "Ebbmarch's harbourmaster signs every ship out and insists on signing it back in. His crews leave on the long ebb and come home on the flood, every time with more to show for it. Nobody has ever seen Anselm leave the harbour.",
       "starter_deck": "base:starter_anselm",
       "progression": "base:default_levels",
@@ -117,13 +118,14 @@
           },
           "text": "Your Dockside Recruiters start with Ember Heart (When summoned: deal 1 to a random enemy)"
         }
-      ]
+      ],
+      "homeland": "Ebbmarch"
     },
     {
       "id": "base:champ_oswin",
       "name": "Oswin Drownbell",
       "card": "base:oswin",
-      "region": "Brinechapel",
+      "region": "Saltspire",
       "description": "When the sea rose over Brinechapel abbey, Oswin stayed in the tower and kept ringing the bell. He is still ringing it. Ships in fog hear it from somewhere under the water, and they turn for home.",
       "starter_deck": "base:starter_oswin",
       "progression": "base:default_levels",
@@ -178,7 +180,8 @@
           },
           "text": "Your Abyss Lurkers start with Padded Vest (+0|+2)"
         }
-      ]
+      ],
+      "homeland": "Brinechapel"
     }
   ]
 }

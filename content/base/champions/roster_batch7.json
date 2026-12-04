@@ -5,7 +5,7 @@
       "id": "base:champ_garrow",
       "name": "Garrow Thane",
       "card": "base:garrow",
-      "region": "Cairnreach",
+      "region": "Frostmere",
       "description": "The watch order of Cairnreach pass numbered three hundred. Garrow built the other two hundred and ninety-nine cairns himself, and he still answers the evening roll call for everyone.",
       "starter_deck": "base:starter_garrow",
       "progression": "base:default_levels",
@@ -60,13 +60,14 @@
           },
           "text": "Your Cairn Oaths start with Thrift Rune (costs 1 less)"
         }
-      ]
+      ],
+      "homeland": "Cairnreach"
     },
     {
       "id": "base:champ_ilse",
       "name": "Ilse Morrowlark",
       "card": "base:ilse",
-      "region": "Lark's Rest",
+      "region": "Starweald",
       "description": "The bell-ringers of Lark's Rest strike one note at sunrise and believe the first thing done each day decides the rest of it. Ilse is the youngest ringer the monastery has ever had, and she has never once rung late.",
       "starter_deck": "base:starter_ilse",
       "progression": "base:default_levels",
@@ -119,13 +120,14 @@
           },
           "text": "Your Sunrise Charges start with Spark Rune (also deal 1 to the enemy Nexus)"
         }
-      ]
+      ],
+      "homeland": "Lark's Rest"
     },
     {
       "id": "base:champ_kettu",
       "name": "Old Kettu",
       "card": "base:kettu",
-      "region": "Barrowback Steppe",
+      "region": "Frostmere",
       "description": "A tortoise the size of a hill, with a village of hermits living on its shell. It sleeps for years at a time; when it wakes and walks, the maps have to be redrawn.",
       "starter_deck": "base:starter_kettu",
       "progression": "base:default_levels",
@@ -180,7 +182,8 @@
           },
           "text": "Your Barrowback Titans start with Lean Build (costs 1 less)"
         }
-      ]
+      ],
+      "homeland": "Barrowback Steppe"
     }
   ]
 }

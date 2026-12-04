@@ -1,0 +1,792 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:spark_whelp",
+   "name": "Spark Whelp",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "ember",
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "random_ally",
+       "keyword": "ember",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Give a random ally Ember 2.",
+   "stacks": {
+    "ember": 2
+   },
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:kiln_guard",
+   "name": "Kiln Guard",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you equip an ally, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:hammerhand_courier",
+   "name": "Hammerhand Courier",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "strongest_ally",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Forge your strongest ally 1.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:molten_charger",
+   "name": "Molten Charger",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "sunder",
+    "ember"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "ember",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, give me Ember 1.",
+   "stacks": {
+    "sunder": 1,
+    "ember": 2
+   },
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "horns",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:lantern_warden",
+   "name": "Lantern Warden",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "hallowed",
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:second_dawn"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Create a Second Dawn in hand.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "lantern",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:kilnmother",
+   "name": "Kilnmother",
+   "type": "unit",
+   "cost": 3,
+   "power": 1,
+   "health": 4,
+   "keywords": [
+    "formidable"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_ally",
+       "keyword": "ember",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Give your strongest ally Ember 2.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:cinder_scholar",
+   "name": "Cinder Scholar",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "impact"
+   ],
+   "abilities": [
+    {
+     "trigger": "card_discarded",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ],
+   "text": "When you discard a card, deal 1 to the enemy Nexus. Twice each round.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:furnace_golem",
+   "name": "Furnace Golem",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "ember"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "ember",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Give me Ember 1.",
+   "stacks": {
+    "ember": 1
+   },
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:tempered_duelist",
+   "name": "Tempered Duelist",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "challenger",
+    "brash"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_equip",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "self",
+       "keyword": "double_attack",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I'm equipped: Grant me Double Attack.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "blade",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:steelsworn_breaker",
+   "name": "Steelsworn Breaker",
+   "type": "unit",
+   "cost": 5,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "sunder"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "event_unit",
+       "keyword": "sunder",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you equip an ally, give it Sunder 1.",
+   "stacks": {
+    "sunder": 2
+   },
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:slag_colossus",
+   "name": "Slag Colossus",
+   "type": "unit",
+   "cost": 6,
+   "power": 3,
+   "health": 7,
+   "keywords": [
+    "formidable",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "all_allies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Forge all allies 1.",
+   "rarity": "epic",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:eternal_flamekeeper",
+   "name": "The Eternal Flamekeeper",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 6,
+   "keywords": [
+    "hallowed"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "dead_allies"
+         },
+         "op": ">=",
+         "right": 1
+        }
+       ]
+      },
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "ember",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Revive your most recently dead ally. Give all allies Ember 1.",
+   "rarity": "legendary",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "lantern",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:temper",
+   "name": "Temper",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Forge an ally 1 and grant it Tough this round.",
+   "effects": [
+    {
+     "op": "forge",
+     "target": "chosen",
+     "amount": 1
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "tough",
+     "duration": "round"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:bank_the_coals",
+   "name": "Bank the Coals",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Give an ally Ember 3 and +0|+1.",
+   "effects": [
+    {
+     "op": "add_stacks",
+     "target": "chosen",
+     "keyword": "ember",
+     "amount": 3
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 0,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:kindle_the_vault",
+   "name": "Kindle the Vault",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "text": "Revive your most recently dead ally. Grant your allies +1|+0 this round.",
+   "effects": [
+    {
+     "op": "revive",
+     "count": 1
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "lantern",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:masterwork",
+   "name": "Masterwork",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "text": "Forge all allies 1, then Forge equipped allies 1 more. Draw 1.",
+   "effects": [
+    {
+     "op": "forge",
+     "target": "all_allies",
+     "amount": 1
+    },
+    {
+     "op": "forge",
+     "target": "all_equipped_allies",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:molten_spill",
+   "name": "Molten Spill",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "text": "Discard your cheapest card, then deal 2 to all enemies.",
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 1,
+     "pick": "cheapest"
+    },
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    }
+   ],
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:hammerfall",
+   "name": "Hammerfall",
+   "type": "spell",
+   "cost": 5,
+   "speed": "fast",
+   "text": "Deal damage to an enemy equal to your strongest ally's Power.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": {
+      "stat": "power",
+      "of": "strongest_ally"
+     }
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:undying_forge",
+   "name": "The Undying Forge",
+   "type": "landmark",
+   "cost": 3,
+   "text": "Round Start: Forge your strongest ally 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "strongest_ally",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "rarity": "epic",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:emberbrand",
+   "name": "Emberbrand",
+   "type": "equipment",
+   "cost": 2,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "sunder"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_equip",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "ember",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When equipped: Give the wearer Ember 2.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:ashen_votary",
+   "name": "Ashen Votary",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "hallowed",
+    "sunder"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "sunder",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, give me Sunder 1.",
+   "stacks": {
+    "sunder": 1
+   },
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:cinderfist_raider",
+   "name": "Cinderfist Raider",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 1,
+   "keywords": [
+    "impact",
+    "cant_block"
+   ],
+   "abilities": [
+    {
+     "trigger": "card_discarded",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When you discard a card, grant me +2|+0 this round.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:anvilback_guardian",
+   "name": "Anvilback Guardian",
+   "type": "unit",
+   "cost": 4,
+   "power": 1,
+   "health": 5,
+   "keywords": [
+    "formidable",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_equip",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I'm equipped: Grant me +0|+2.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:flare_up",
+   "name": "Flare Up",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Give an ally Sunder 1 and Ember 2.",
+   "effects": [
+    {
+     "op": "add_stacks",
+     "target": "chosen",
+     "keyword": "sunder",
+     "amount": 1
+    },
+    {
+     "op": "add_stacks",
+     "target": "chosen",
+     "keyword": "ember",
+     "amount": 2
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:cinder_spirit",
+   "name": "Cinder Spirit",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "ephemeral",
+    "impact"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_ally",
+       "keyword": "ember",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Give your strongest ally Ember 1.",
+   "rarity": "common",
+   "region": "Cinderholt",
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   }
+  }
+ ]
+}
