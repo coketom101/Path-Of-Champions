@@ -73,6 +73,8 @@ CARD_LOOKS = {
     "base:glinting_cut": "two pale blue blades of light slicing through the air in an arc, sparks of light where they cut, dark battlefield",
     "base:storm_of_edges": "a whirlwind of dozens of glowing spectral swords descending on a battlefield from a stormy sky",
 
+    "base:meteor_shower": "spell illustration of a shower of glowing blue falling stars streaking across a deep twilight sky "
+                          "above a quiet mountain valley, trails of starlight",
     "base:thistling": "full-body character illustration of a small round moor creature covered in thistle burrs and soft down, "
                       "bright black eyes and tiny paws, peeking out of a burrow in the heather",
     "base:burrow_scout": "full-body character illustration of a small round moor creature covered in thistle burrs, wearing a tiny "
