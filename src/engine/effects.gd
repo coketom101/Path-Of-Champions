@@ -361,6 +361,11 @@ static func run(c, effect, ctx, depth = 0):
 				if c.players[side]["deck"].is_empty():
 					break
 				c.players[side]["deck"].pop_front()
+		"gain_gold":
+			# Adventure gold, paid after the battle if you win it (AdventureRun.finish_combat); counts gold_gained.
+			var store = c.players[p]["persist"]["counters"]
+			store["gold_won"] = int(store.get("gold_won", 0)) + max(0, amount)
+			c._count(p, "gold_gained", max(0, amount))
 		"win_game":
 			c.declare_winner(p, effect.get("reason", "special victory"))
 		"refill_mana":

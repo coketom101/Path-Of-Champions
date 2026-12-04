@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_dagny_1",
+      "name": "Hoofbeats I",
+      "rarity": "legendary",
+      "text": "Game Start: Summon a Horn-Bearer.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:horn_bearer"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dagny"
+    },
+    {
+      "id": "expansion1:star_dagny_3",
+      "name": "Hoofbeats III",
+      "rarity": "legendary",
+      "text": "Game Start: Summon a Horn-Bearer and a Steppe Outrider.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:horn_bearer"
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:steppe_outrider"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dagny"
+    },
+    {
+      "id": "expansion1:star_dagny_6",
+      "name": "Endless Charge",
+      "rarity": "legendary",
+      "text": "When an ally attacks in your second attack of a round, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "attacks_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dagny"
+    },
+    {
+      "id": "expansion1:star_quenna_1",
+      "name": "Price on Their Head I",
+      "rarity": "legendary",
+      "text": "When a marked enemy dies, gain 1 adventure gold.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "vulnerable"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_quenna"
+    },
+    {
+      "id": "expansion1:star_quenna_3",
+      "name": "Price on Their Head III",
+      "rarity": "legendary",
+      "text": "When a marked enemy dies, gain 1 adventure gold and draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "vulnerable"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "vulnerable"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_quenna"
+    },
+    {
+      "id": "expansion1:star_quenna_6",
+      "name": "Open Season",
+      "rarity": "legendary",
+      "text": "Round Start: Mark the strongest and the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_quenna"
+    },
+    {
+      "id": "expansion1:star_juniper_1",
+      "name": "Wound Tight I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Spare Cog in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:spare_cog"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_juniper"
+    },
+    {
+      "id": "expansion1:star_juniper_3",
+      "name": "Wound Tight III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Spare Cog and a Clockspring in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:spare_cog"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:clockspring"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_juniper"
+    },
+    {
+      "id": "expansion1:star_juniper_6",
+      "name": "Perpetual Motion",
+      "rarity": "legendary",
+      "text": "When you play your 4th card in a round, refill 2 mana (once a round).",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_juniper"
+    }
+  ]
+}

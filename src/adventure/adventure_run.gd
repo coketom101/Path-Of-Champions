@@ -462,6 +462,9 @@ func finish_combat(winner, nexus_left, persist = null):
 		state["persist"] = persist.duplicate(true)
 	if not state.has("persist"):
 		state["persist"] = {"counters": {}, "uses": {}}
+	# Gold won in battle (op gain_gold) is paid only for a win.
+	var gold_won = int(state["persist"]["counters"].get("gold_won", 0))
+	state["persist"]["counters"].erase("gold_won")
 	if winner != 0:
 		state["combat"] = {}
 		# A revive token restarts this battle (new shuffle, same Nexus as before it) instead of ending the run.
@@ -478,6 +481,10 @@ func finish_combat(winner, nexus_left, persist = null):
 	var counters = state["persist"]["counters"]
 	counters["encounters_won"] = int(counters.get("encounters_won", 0)) + 1
 	state["xp"] += int(adventure().get("xp", {}).get("per_win", 0))
+	if gold_won > 0:
+		state["gold"] += gold_won
+		state["stats"]["gold_earned"] += gold_won
+		_log("Bounties paid: %d gold" % gold_won)
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
 	for pw in state["powers"]:

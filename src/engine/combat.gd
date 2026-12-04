@@ -831,6 +831,8 @@ func _attack(p, list):
 	passes = 0
 	priority = 1 - p
 	_log("P%d: attacked with %s" % [p, ", ".join(PackedStringArray(names))])
+	_count(p, "attacks", 1)
+	_count(p, "attacks_round", 1)
 	for i in range(used.size()):
 		var uid = used[i]
 		_queue_unit(find_unit(uid), "on_attack", {})
@@ -1985,7 +1987,7 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round"]:
+		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round"]:
 			pl["counters"].erase(key)
 		for u in pl["board"]:
 			if has_kw(u, "regeneration"):

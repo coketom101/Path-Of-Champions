@@ -421,7 +421,8 @@
             "summon_copy",
             "inherit",
             "capture",
-            "graft"
+            "graft",
+            "gain_gold"
           ]
         },
         "target": {
@@ -692,7 +693,8 @@
                   "discard",
                   "toss",
                   "forge",
-                  "foresee"
+                  "foresee",
+                  "gain_gold"
                 ]
               }
             }
@@ -1057,7 +1059,7 @@
             "counter": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]{0,39}$",
-              "description": "Built-in: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks, grafts; or any custom counter raised with add_counter"
+              "description": "Built-in: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks, grafts, attacks, attacks_round, gold_gained; or any custom counter raised with add_counter"
             },
             "at_least": {
               "type": "integer",

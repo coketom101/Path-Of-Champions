@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_dagny",
+      "name": "Dagny Hornblow",
+      "card": "expansion1:dagny",
+      "region": "Crimson Reach",
+      "description": "Dagny's riders have a saying: the first charge is for the enemy, the second is for the songs. She has never let a song go unwritten.",
+      "starter_deck": "expansion1:starter_dagny",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_cracked_war_horn",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:horn_bearer",
+        "expansion1:steppe_outrider"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:second_wave_lancer"
+            ]
+          },
+          "text": "Add a Second-Wave Lancer to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_cracked_war_horn"
+            ]
+          },
+          "text": "Unlock the Cracked War Horn relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:dagny",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sound_the_horn",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sound the Horns start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "homeland": "Shattered Steppe"
+    },
+    {
+      "id": "expansion1:champ_quenna",
+      "name": "Quenna Halloway",
+      "card": "expansion1:quenna",
+      "region": "Saltspire",
+      "description": "Quenna reads every wanted poster in the harbour twice: once for the reward, once for the spelling. She has never brought anyone in under the wrong name.",
+      "starter_deck": "expansion1:starter_quenna",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_brass_bounty_ledger",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:tracker_hound",
+        "expansion1:wanted_poster"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:tracker_hound"
+            ]
+          },
+          "text": "Add a Tracker Hound to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_brass_bounty_ledger"
+            ]
+          },
+          "text": "Unlock the Brass Bounty Ledger relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:quenna",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wanted_poster",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Wanted Posters start with Insight Rune (also draw 1)"
+        }
+      ],
+      "homeland": "Ketchwater"
+    },
+    {
+      "id": "expansion1:champ_juniper",
+      "name": "Juniper Quickwick",
+      "card": "expansion1:juniper",
+      "region": "Gearhaven",
+      "description": "Juniper builds clockwork faster than she can name it, which is why half of Scraphollow's machines are called 'that one'. She works best with both hands, a mouthful of screws and no time at all.",
+      "starter_deck": "expansion1:starter_juniper",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_pocket_mainspring",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:gearwork_tinkerer",
+        "expansion1:spare_cog"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:wind_up_sparrow"
+            ]
+          },
+          "text": "Add a Wind-Up Sparrow to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_pocket_mainspring"
+            ]
+          },
+          "text": "Unlock the Pocket Mainspring relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:juniper",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:overclock",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Overclocks start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "homeland": "Scraphollow"
+    }
+  ]
+}

@@ -706,5 +706,6 @@ Six champions in the bundled Expansion 1 pack (content/packs/expansion1, ids `ex
 - Sola Brindlethorn: Graft. New engine op `graft {target, into}`, targets `strongest_other_ally` / `weakest_other_ally`, trigger `ally_grafted`, counter `grafts` (EFFECT_ENGINE.md). Also `choose_random` `only_valid`.
 - AI: scores a graft by the keywords it moves and a full board.
 - Regions: each takes one of the nine broad regions, with its own land as `homeland`: Wynn Crimson Reach, the twins Iron Dominion, Orrin Starweald, Severine Hollowfen, Nim Cinderholt, Sola Thornwild.
-- Sims (The Ashen Road, level 10, 60 runs; roster median about 17): Wynn 12, twins 22, Orrin 14, Severine 17, Nim 16, Sola 21.
+- Batch 3 (tools/expansion1_batch3.py), new designs for archetypes the roster lacked: Dagny Hornblow (Crimson Reach; Rally, a second attack each round once levelled; Horn-Bearer's Last Breath Rallies), Quenna Halloway (Saltspire; marks enemies Vulnerable, a marked enemy's death pays a Bounty in adventure gold), Juniper Quickwick (Gearhaven; rewards the 3rd and later cards each round). Engine: op `gain_gold` (paid by AdventureRun.finish_combat on a win), counters `attacks`, `attacks_round`, `gold_gained`.
+- Sims (The Ashen Road, level 10, 60 runs; roster median about 17): Wynn 12, twins 22, Orrin 14, Severine 17, Nim 16, Sola 21, Dagny 23, Quenna 19, Juniper 15.
 - Tests: "expansion 1 batch 1" and "expansion 1 batch 2" blocks in run_tests.gd.

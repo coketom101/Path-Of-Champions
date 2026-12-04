@@ -7839,3 +7839,90 @@ func test_exp1_nim():
 	check(other["keywords_temp"].size() == 1, "Round Start: another ally borrows one learned keyword (%s)" % str(other["keywords_temp"]))
 	check(["barrier", "elusive", "tough", "lifesteal", "fearsome", "overwhelm"].has(other["keywords_temp"][0]), "only a learned one")
 	completed = true
+
+# ---------- expansion 1 batch 3: Dagny, Quenna, Juniper (gain_gold, attack counters) ----------
+func test_exp1_batch3_roster():
+	var d = bundled_db()
+	for key in ["dagny", "quenna", "juniper"]:
+		var cid = "expansion1:champ_" + key
+		check(d.champions.has(cid), "champion " + cid)
+		var deck = d.deck_list(d.champions[cid]["starter_deck"])
+		check(deck.size() == 27 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(d.relics.has(d.champions[cid]["signature_relic"]), key + " signature relic")
+	completed = true
+
+func test_exp1_dagny_rally():
+	var d = bundled_db()
+	var gm = exp1_game(d)
+	var dagny = put(gm, 0, "expansion1:dagny")
+	var lancer = put(gm, 0, "expansion1:second_wave_lancer")
+	gm.players[0]["counters"]["gallops"] = 2
+	gm._settle()
+	check(dagny["card"] == "expansion1:dagny_2", "2 Gallops level Dagny")
+	gm.players[0]["attack_token"] = true
+	gm.priority = 0
+	fight(gm, dagny)
+	check(gm.players[0]["counters"]["attacks"] == 1 and gm.players[0]["counters"]["attacks_round"] == 1, "attacks counted")
+	check(gm.players[0]["attack_token"], "levelled Dagny's first attack each round Rallies")
+	var power_before = lancer["power"] + lancer["power_temp"]
+	gm.priority = 0
+	fight(gm, lancer)
+	check(lancer["power_temp"] >= 2 and gm.has_kw(lancer, "overwhelm"), "Second-Wave Lancer: +2|+1 and Overwhelm in the second attack")
+	check(not gm.players[0]["attack_token"], "no third attack (once a round)")
+	end_round(gm)
+	check(gm.players[0]["counters"].get("attacks_round", 0) == 0, "attacks_round resets at Round Start")
+	# Horn-Bearer: Last Breath Rally
+	var gm2 = exp1_game(d)
+	var hb = put(gm2, 0, "expansion1:horn_bearer")
+	gm2.players[0]["attack_token"] = false
+	hb["doomed"] = true
+	gm2._settle()
+	check(gm2.players[0]["attack_token"], "Horn-Bearer's Last Breath: Rally")
+	completed = true
+
+func test_exp1_quenna_bounty():
+	var d = bundled_db()
+	var gm = exp1_game(d)
+	var big = put(gm, 1, "base:troll")
+	gm.players[0]["hand"] = ["expansion1:quenna"]
+	gm.priority = 0
+	check(play_on(gm), "Quenna played")
+	check(gm.has_kw(big, "vulnerable"), "When summoned: the strongest enemy is marked")
+	big["doomed"] = true
+	gm._settle()
+	check(gm.players[0]["persist"]["counters"].get("gold_won", 0) == 2 and gm.players[0]["counters"]["bounties"] == 1, "a Bounty: 2 gold")
+	var foe = put(gm, 1, "base:recruit")
+	foe["doomed"] = true
+	gm._settle()
+	check(gm.players[0]["counters"]["bounties"] == 1, "unmarked enemies pay nothing")
+	# The adventure pays bounty gold only for a win
+	var plain = new_run(5)
+	plain.enter("a1")
+	plain.finish_combat(0, 10, {"counters": {}, "uses": {}})
+	var run = new_run(5)
+	run.enter("a1")
+	run.finish_combat(0, 10, {"counters": {"gold_won": 4}, "uses": {}})
+	check(run.state["gold"] == plain.state["gold"] + 4 and not run.state["persist"]["counters"].has("gold_won"), "won: bounty gold paid")
+	var lost = new_run(5)
+	lost.enter("a1")
+	lost.finish_combat(1, 0, {"counters": {"gold_won": 4}, "uses": {}})
+	check(not lost.state["persist"]["counters"].has("gold_won"), "lost: the bounty is dropped")
+	completed = true
+
+func test_exp1_juniper():
+	var d = bundled_db()
+	var gm = exp1_game(d)
+	var jun = put(gm, 0, "expansion1:juniper")
+	gm.players[0]["hand"] = ["expansion1:spare_cog", "expansion1:clockspring", "expansion1:wind_up_sparrow"]
+	gm.priority = 0
+	check(play_on(gm, jun["uid"]), "Spare Cog")
+	gm.priority = 0
+	gm.players[0]["mana"] = 5
+	check(play_on(gm), "Clockspring")
+	check(gm.players[0]["mana"] == 6, "Clockspring costs 1 and refills 2: %d" % gm.players[0]["mana"])
+	gm.priority = 0
+	check(play_on(gm), "Wind-Up Sparrow, the 3rd card")
+	var sparrow = gm.players[0]["board"][1]
+	check(sparrow["power"] == 3, "the Sparrow as a 3rd card: +2|+2")
+	check(jun["power"] == 4 and gm.players[0]["counters"]["flurries"] == 1, "Juniper: +2|+1 and a Flurry")
+	completed = true
