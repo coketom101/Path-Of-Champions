@@ -171,7 +171,7 @@
 ## Relic upgrades, Weekly Cache and world adventures (2026-12-04)
 - Relic ranks scale only damage, heal, drain, stat, stack, forge, countdown, foresee and spell-mana numbers; card draw, mana gems and summon counts stay the same on purpose. Relics with nothing to scale get a start bonus (max Nexus, gold) instead. Ranked relics were not balanced with simulations yet.
 - A relic's upgraded text is made by swapping its numbers; when one number means two things the text lists the changes instead ("Upgraded: 2 -> 3").
-- World adventures reuse the existing adventures as chapters, so each chapter repeats its opening (power pick, one battle, support champion). The new adventures from the adventures thread can be added as chapters in content/base/modes/worlds.json once they merge.
+- World adventures reuse the existing adventures as chapters, so each chapter repeats its opening (power pick, one battle, support champion). Two of the four worlds use the adventures added in PR 58.
 - The Weekly Cache counts finished adventure and mode runs only (not single battles or tournaments). Caches pile up to four; older ones open themselves (relic picks take the first choice).
 
 ## Bug sweep (2026-12-04, polish thread)

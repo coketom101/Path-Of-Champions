@@ -317,12 +317,27 @@ func test_world_checkpoint_returns_to_the_chapter_start():
 	check(int(result["currencies"].get("gemstones", 0)) == 30, "a lost world still pays its bank: " + str(result["currencies"]))
 	completed = true
 
+func test_longer_world_reaches_its_fourth_chapter():
+	var d = _fresh_db()
+	var run = _world_run(d, "base:world_iron_descent")
+	for i in range(3):
+		_win_chapter(run)
+		check(run.state["status"] == "chapter", "chapter %d done" % (i + 1))
+		run.next_chapter()
+	check(run.adventure()["source"] == "base:adv_blood_pits" and run.adventure()["chapter"] == 4, "fourth chapter is the Blood Pits")
+	check(int(run.state["world"]["earned"]["star_crystals"]) == 2, "three chapter rewards banked")
+	_win_chapter(run)
+	check(run.state["status"] == "won", "the world is done")
+	completed = true
+
 func test_world_modes_are_valid_content():
 	var d = _fresh_db()
 	var p = _profile()
 	var modes = Modes.new(d, p)
-	for id in ["base:world_long_ember", "base:world_crown_descent"]:
-		check(d.modes.has(id) and d.modes[id]["kind"] == "world", id + " loaded")
+	var worlds = d.modes.keys().filter(func(id): return d.modes[id].get("kind", "") == "world")
+	check(worlds.size() >= 4, "four worlds: %s" % [worlds])
+	for id in worlds:
+		check(World.chapter_adventure(d, World.make(id, d.modes[id]), 0) != null, id + " builds its first chapter")
 		for a in d.modes[id]["chapters"]:
 			check(d.adventures.has(a), "%s chapter %s exists" % [id, a])
 	p["adventures"]["won"] = 5
