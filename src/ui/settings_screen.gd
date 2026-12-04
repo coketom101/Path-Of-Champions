@@ -229,6 +229,8 @@ func _display(v):
 		if val("window_mode") != "windowed":
 			_hint(size_row, "(used in Window mode)")
 		_hint(v, "Everything scales with the window, so a bigger window shows the same table, larger. Drag the window's edge for any other size.")
+	_choices(v, "Screen edge space", "edge_margin", SettingsModel.CHOICES["edge_margin"])
+	_hint(v, "Keeps health, mana and card counts clear of camera holes and rounded screen corners. Automatic avoids the camera hole and adds a little space on touch screens; pick a larger size if anything at the edge is still hidden.")
 	UITheme.caption(ui._add_label(v, "PERFORMANCE", 13))
 	_toggle(v, "vsync", "Vertical sync", "Matches frames to the screen, so moving cards do not tear.")
 	_choices(v, "Frame rate limit", "max_fps", SettingsModel.CHOICES["max_fps"])

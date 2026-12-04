@@ -16,6 +16,7 @@ const CHOICES = {
 	"max_fps": [[30, "30"], [60, "60"], [120, "120"], [144, "144"], [0, "No limit"]],
 	"touch_layout": [["auto", "Automatic"], ["on", "Always"], ["off", "Never"]],
 	"long_press": [["short", "Short"], ["normal", "Normal"], ["long", "Long"]],
+	"edge_margin": [["auto", "Automatic"], ["off", "None"], ["small", "Small"], ["medium", "Medium"], ["large", "Large"]],
 }
 
 const DEFAULTS = {
@@ -24,6 +25,7 @@ const DEFAULTS = {
 	"screen_shake": true, "flashes": true, "anim_speed": "normal",
 	"window_mode": "windowed", "window_size": "1280x800", "vsync": true, "max_fps": 0,
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
+	"edge_margin": "auto",
 }
 
 # Windowed sizes offered on desktop (the layout is drawn for 1280x800 and stretches to any of them).
@@ -37,7 +39,7 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted"],
-	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds"],
+	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate"],
 	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "undo_in_runs"],
@@ -141,6 +143,32 @@ static func touch_on(settings, device_is_touch) -> bool:
 		"off":
 			return false
 	return bool(device_is_touch)
+
+# Screen edge margins, in layout pixels: [left, top, right, bottom].
+# Phones draw under camera holes and rounded corners in full screen, and the battle HUD sits right at the edges
+# (Nexus health on the left, mana on the right, deck and hand counts in the corners), so the screen keeps clear of
+# the display's unsafe area (`safe` inside `window`, both in device pixels; `scale` = layout pixels per device pixel)
+# plus the padding the "edge_margin" setting asks for. "auto" adds a little on touch screens for rounded corners.
+const EDGE_PADDING = {"off": 0, "small": 12, "medium": 24, "large": 40}
+const AUTO_TOUCH_PADDING = 10
+const BASE_MARGIN = 14
+
+static func edge_margins(settings, safe = Rect2i(), window = Vector2i.ZERO, scale = 1.0, touch = false) -> Array:
+	var pick = value(settings, "edge_margin")
+	var pad = AUTO_TOUCH_PADDING if touch else 0
+	if pick != "auto":
+		pad = EDGE_PADDING.get(pick, 0)
+	var cut = [0.0, 0.0, 0.0, 0.0]
+	if safe.size.x > 0 and safe.size.y > 0 and window.x > 0 and window.y > 0:
+		cut = [safe.position.x, safe.position.y, window.x - safe.end.x, window.y - safe.end.y]
+	var out = []
+	for i in range(4):
+		var limit = (window.x if i % 2 == 0 else window.y) * 0.2   # never give up more than a fifth of the screen
+		var c = clamp(float(cut[i]), 0.0, max(0.0, float(limit))) * scale
+		# rounded corners hide more along the long sides; top and bottom get half, the battle table needs the height
+		var p = pad if i % 2 == 0 else pad / 2
+		out.append(BASE_MARGIN + int(round(c)) + p)
+	return out
 
 static func label_of(key, v) -> String:
 	for c in CHOICES.get(key, []):

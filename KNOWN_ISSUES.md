@@ -154,3 +154,9 @@
 ## Power pass (2026-12-04)
 - Player powers, relics, items and cards are all stronger; enemies are unchanged here. Expect high win rates until the adventure flow thread's enemy node effects and Nexus growth land and are tuned.
 - A few power and relic texts could not be matched by the pass and were left at their old numbers (listed by the script as SKIPPED).
+
+## Phone fixes (2026-12-04, scrolling/boss HUD thread)
+- The boss HUD fix is a likely cause, not a confirmed one: the HUD stayed on screen in every boss fight under xvfb at PC and phone sizes, so the camera hole and rounded corners of a real phone are the suspects. get_display_safe_area was not tested on a real phone; if part of the HUD is still hidden, Display > Screen edge space > Medium or Large adds room.
+- Touch scrolling was tested with synthetic touch events under xvfb (tools/scroll_check.gd), not on a real phone.
+- Playstyles for the bundled champions are hand-picked labels (PLAYSTYLE_OF); champions from other packs or the studio get a guess unless they set "playstyle". The studio has no field for it yet.
+- The "local" screenshot scenario errors (menus.local is null), a dev-tool issue only.
