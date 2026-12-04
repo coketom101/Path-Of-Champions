@@ -82,6 +82,11 @@ func occupied(cell, except = ""):
 			return true
 	return false
 
+# A finger pressed on a node drags the node, so touch scrolling leaves it alone (TouchInput.scroll_candidates).
+func owns_drag(global_pos) -> bool:
+	var local = (get_global_transform().affine_inverse() * global_pos) if is_inside_tree() else global_pos - position
+	return node_at(local) != ""
+
 # ---------- input ----------
 func _accept():
 	if is_inside_tree():

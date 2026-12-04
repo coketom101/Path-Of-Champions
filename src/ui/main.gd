@@ -541,8 +541,43 @@ func apply_settings():
 	if touch_input != null and is_instance_valid(touch_input):
 		touch_input.configure(touch_now, SettingsModel.long_press_seconds(settings), SettingsModel.value(settings, "vibrate"))
 	_apply_window(settings)
+	apply_edges()
 
 var _window_size_applied = ""
+var edge_margins = [14, 14, 14, 14]   # the screen's margins now: left, top, right, bottom (tests read them)
+var _edge_timer = null
+
+# Keeps every screen clear of camera holes and rounded corners (SettingsModel.edge_margins). Runs when settings
+# change, when the window resizes and, on phones, every second (turning the phone round moves the camera hole
+# to the other side without changing the window size).
+func apply_edges():
+	if screen_root == null or not is_instance_valid(screen_root):
+		return
+	if is_inside_tree() and not get_viewport().size_changed.is_connected(apply_edges):
+		get_viewport().size_changed.connect(apply_edges)
+	if is_inside_tree() and OS.has_feature("mobile") and _edge_timer == null:
+		_edge_timer = Timer.new()
+		_edge_timer.wait_time = 1.0
+		_edge_timer.timeout.connect(apply_edges)
+		add_child(_edge_timer)
+		_edge_timer.start()
+	var settings = profile.get("settings", {}) if typeof(profile) == TYPE_DICTIONARY else {}
+	var safe = Rect2i()
+	var win = Vector2i.ZERO
+	var scale = 1.0
+	if is_inside_tree() and OS.has_feature("mobile"):
+		safe = DisplayServer.get_display_safe_area()
+		win = DisplayServer.window_get_size()
+		if win.x > 0:
+			scale = get_viewport().get_visible_rect().size.x / float(win.x)
+	var m = SettingsModel.edge_margins(settings, safe, win, scale, UITheme.touch)
+	if m == edge_margins and screen_root.get_theme_constant("margin_left") == m[0]:
+		return
+	edge_margins = m
+	var keys = ["margin_left", "margin_top", "margin_right", "margin_bottom"]
+	for i in range(4):
+		screen_root.add_theme_constant_override(keys[i], m[i])
+
 
 # Window mode, window size, vsync and frame cap. Desktop only: phones and headless runs keep their own.
 func _apply_window(settings):
@@ -1390,8 +1425,13 @@ func _refresh():
 		intro = {}
 	render_count += 1
 
+# Width inside the screen margins: 1252 on the 1280-wide layout, more on wide phones (TouchInput.layout_size).
+func _content_w():
+	var w = size.x if is_inside_tree() and size.x >= 1280 else 1280.0
+	return w - edge_margins[0] - edge_margins[2]
+
 func _table_w():
-	return 1280 - 28 - LEFT_W - RIGHT_W - 20 - ((TOOLS_W + 10) if game != null and game.sandbox and show_tools else 0)
+	return _content_w() - LEFT_W - RIGHT_W - 20 - ((TOOLS_W + 10) if game != null and game.sandbox and show_tools else 0)
 
 func _bar_button(parent, text, callback):
 	var b = _add_button(parent, text, callback)
@@ -1683,7 +1723,7 @@ func _build_overlays():
 	inspect_label = null
 	if show_log:
 		var logs = PanelContainer.new()
-		logs.position = Vector2(1252 - 380, 44)
+		logs.position = Vector2(_content_w() - 380, 44)
 		logs.size = Vector2(380, 560)
 		overlay.add_child(logs)
 		var lv = VBoxContainer.new()
@@ -1698,7 +1738,7 @@ func _build_overlays():
 		log_label.custom_minimum_size.x = 336
 	if game.sandbox and show_state:
 		var sp = PanelContainer.new()
-		sp.position = Vector2(1252 - RIGHT_W - 10 - _table_w(), 44)
+		sp.position = Vector2(_content_w() - RIGHT_W - 10 - _table_w(), 44)
 		sp.size = Vector2(560, 600)
 		overlay.add_child(sp)
 		var sv = VBoxContainer.new()
@@ -1716,7 +1756,7 @@ func _build_overlays():
 		banner.add_theme_constant_override("outline_size", 10)
 		banner.add_theme_color_override("font_shadow_color", Color(UITheme.GOLD, 0.35) if game.winner == ME else Color(0, 0, 0, 0.5))
 		banner.add_theme_constant_override("shadow_outline_size", 24)
-		banner.position = Vector2(1252 - RIGHT_W - 10 - _table_w(), 300)
+		banner.position = Vector2(_content_w() - RIGHT_W - 10 - _table_w(), 300)
 		banner.size = Vector2(_table_w(), 100)
 		banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1736,8 +1776,8 @@ func _choice_panel(overlay):
 	var ch = game.choices[0]
 	var shade = ColorRect.new()
 	shade.color = Color(0, 0, 0, 0.55)
-	shade.position = Vector2(0, 0)
-	shade.size = Vector2(1280, 720)
+	shade.position = Vector2(-edge_margins[0], -edge_margins[1])
+	shade.size = Vector2(_content_w() + edge_margins[0] + edge_margins[2], max(800.0, size.y))
 	overlay.add_child(shade)
 	var panel = PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.97), UITheme.GOLD, Color(0, 0, 0, 0.7), 2, 12, 18))
@@ -1773,7 +1813,7 @@ func _choice_panel(overlay):
 			label.custom_minimum_size.x = card_size.x
 			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var w = 60 + ch["options"].size() * (card_size.x + 16)
-	panel.position = Vector2((1280 - w) / 2.0, 170)
+	panel.position = Vector2((_content_w() - w) / 2.0, 170)
 	panel.custom_minimum_size = Vector2(w, 0)
 
 # The name of a level-up path offered in a choice (from the champion card's level_paths).
@@ -1928,7 +1968,7 @@ func _show_inspect(text, w, info = {}):
 	var gp = w.global_position - screen_root.global_position
 	var x = gp.x + w.size.x * w.scale.x + 16 if gp.x + w.size.x / 2 < 640 else gp.x - width - 16
 	var y = clamp(gp.y - 60, 40, 772 - 330)
-	inspect_panel.position = Vector2(clamp(x, 0, 1252 - width), y)
+	inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), y)
 	inspect_panel.visible = true
 	_fit_inspect.call_deferred(row)
 

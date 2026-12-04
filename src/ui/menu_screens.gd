@@ -3,6 +3,7 @@ const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
@@ -212,18 +213,30 @@ func show_menu():
 	# Footer
 	var adv = ui.profile["adventures"]
 	var stats = ui._add_label(page, "Adventures won %d   -   Battles won %d   -   Relics %d" % [adv["won"], ui.profile["wins"], _relic_count()], 12, UITheme.FAINT)
-	stats.position = Vector2(56, 762)
 	stats.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_pin_bottom(stats, 56)
 	var mark = ui._add_label(page, "OFFLINE EDITION  %s" % ui.VERSION, 12)
 	UITheme.heading(mark, 12, UITheme.FAINT, 5, 600)
 	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
-	mark.position = Vector2(1000, 762)
+	_pin_bottom(mark, 1000)
 	var cr = ui._add_button(page, "Credits", show_credits)
 	cr.flat = true
 	cr.add_theme_font_size_override("font_size", 12)
 	cr.add_theme_color_override("font_color", UITheme.FAINT)
-	cr.position = Vector2(860, 754)
+	_pin_bottom(cr, 860)
 	ui.render_count += 1
+
+# Sits a footer control on the bottom edge of its parent, however tall the screen is (phones keep the bottom
+# edge clear of rounded corners, so the page is shorter there).
+func _pin_bottom(c, x):
+	c.anchor_top = 1.0
+	c.anchor_bottom = 1.0
+	c.offset_left = x
+	c.offset_right = x
+	c.offset_top = 0
+	c.offset_bottom = 0
+	c.grow_horizontal = Control.GROW_DIRECTION_END   # grows right and up to its own size from that corner
+	c.grow_vertical = Control.GROW_DIRECTION_BEGIN
 
 func _relic_count():
 	var n = 0
@@ -401,18 +414,37 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	elif offers:
 		prompt = "THE ROAD OFFERS %d CHAMPIONS: CHOOSE ONE" % adv["champions"].size()
 	UITheme.caption(ui._add_label(page, prompt, 13))
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(scroll)
+	var all = db().adventure_champions(adv).filter(func(c): return c != first)
 	var flow = HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	flow.add_theme_constant_override("h_separation", 16)
 	flow.add_theme_constant_override("v_separation", 12)
+	var count = null
+	if all.size() > 6:   # a short offer (draft modes) needs no search
+		count = _champion_filter_bar(page, all, _fill_adventure_champions.bind(flow, all, adv_id, mode_id, first, double))
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
 	scroll.add_child(flow)
-	for champ in db().adventure_champions(adv):
-		if champ == first:
-			continue
+	pick_count = count
+	_fill_adventure_champions(flow, all, adv_id, mode_id, first, double)
+	ui.render_count += 1
+
+var pick_count = null    # "N of M champions" on the adventure champion choice
+var pick_flow = null     # its card list (tests read it)
+
+func _fill_adventure_champions(flow, all, adv_id, mode_id, first, double):
+	if not is_instance_valid(flow):
+		return
+	pick_flow = flow
+	for k in flow.get_children():
+		flow.remove_child(k)
+		k.queue_free()
+	var ids = shown_champions(all) if pick_count != null else all
+	if pick_count != null:
+		_count_line(pick_count, ids.size(), all.size())
+	for champ in ids:
 		var why = prog().why_locked(champ)
 		var c = db().champions[champ]
 		var holder = VBoxContainer.new()
@@ -429,7 +461,8 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 		var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
 		UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
 		lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ui.render_count += 1
+	if ids.is_empty():
+		ui._add_label(flow, "No champion matches. Clear the search or filters.", 13, UITheme.DIM)
 
 # A row of drawn stars (difficulty, champion stars).
 class StarRow extends Control:
@@ -490,13 +523,29 @@ func _roster(cols):
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(scroll)
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 8)
+	var count = _champion_filter_bar(v, db().champions.keys(), _fill_roster.bind(grid), true)
+	v.add_child(scroll)
 	scroll.add_child(grid)
-	for id in db().champions:
+	roster_grid = grid
+	roster_count = count
+	_fill_roster(grid)
+
+var roster_grid = null    # the roster's card grid (tests read it)
+var roster_count = null   # "N of M champions" under the filters
+
+func _fill_roster(grid):
+	if not is_instance_valid(grid):
+		return
+	for k in grid.get_children():
+		grid.remove_child(k)
+		k.queue_free()
+	var ids = shown_champions(db().champions.keys())
+	_count_line(roster_count, ids.size(), db().champions.size())
+	for id in ids:
 		var c = db().champions[id]
 		var why = prog().why_locked(id)
 		var holder = VBoxContainer.new()
@@ -509,6 +558,99 @@ func _roster(cols):
 		var lv = ui._add_label(holder, "LV %d%s" % [prog().level(id), "" if why == "" else "  -  LOCKED"], 11)
 		UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
 		lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if ids.is_empty():
+		ui._add_label(grid, "No champion matches.", 13, UITheme.DIM)
+
+# ---------- champion search and filters (Champions roster and adventure champion choice) ----------
+var champion_query = ""    # search text
+var champion_region = ""   # "" = every region
+var champion_style = ""    # "" = every playstyle (ChampionFilters.PLAYSTYLES)
+
+# The champions of `ids` that pass the search and filters, in the same order.
+func shown_champions(ids):
+	return ChampionFilters.filter(db(), ids, champion_query, champion_region, champion_style)
+
+func set_champion_filters(query = null, region = null, style = null):
+	if query != null:
+		champion_query = str(query)
+	if region != null:
+		champion_region = str(region)
+	if style != null:
+		champion_style = str(style)
+
+func _count_line(label, n, total):
+	if label != null and is_instance_valid(label):
+		label.text = ("%d champions" % total) if n == total else ("%d of %d champions" % [n, total])
+
+# Search box, region and playstyle pickers and a Clear button. `refill` redraws the champion list (the box
+# keeps the keyboard while you type). `narrow` stacks them for the roster column. Returns the count label.
+func _champion_filter_bar(parent, ids, refill, narrow = false):
+	var bar = VBoxContainer.new() if narrow else HFlowContainer.new()
+	bar.add_theme_constant_override("separation", 6)
+	if not narrow:
+		bar.add_theme_constant_override("h_separation", 10)
+		bar.add_theme_constant_override("v_separation", 6)
+	parent.add_child(bar)
+	var search = LineEdit.new()
+	search.placeholder_text = "Search champions"
+	search.text = champion_query
+	search.clear_button_enabled = true
+	search.custom_minimum_size.x = 0 if narrow else 260
+	search.tooltip_text = "Search by name, region, playstyle or card text"
+	bar.add_child(search)
+	var region = OptionButton.new()
+	region.add_item("All regions")
+	region.set_item_metadata(0, "")
+	for r in ChampionFilters.regions(db(), ids):
+		region.add_item(r)
+		region.set_item_metadata(region.item_count - 1, r)
+	region.custom_minimum_size.x = 0 if narrow else 220
+	region.fit_to_longest_item = false
+	region.clip_text = true
+	bar.add_child(region)
+	var style = OptionButton.new()
+	style.add_item("All playstyles")
+	style.set_item_metadata(0, "")
+	for st in ChampionFilters.styles_in(db(), ids):
+		style.add_item(ChampionFilters.label_of(st))
+		style.set_item_metadata(style.item_count - 1, st)
+		for p in ChampionFilters.PLAYSTYLES:
+			if p[0] == st:
+				style.set_item_tooltip(style.item_count - 1, p[2])
+	style.custom_minimum_size.x = 0 if narrow else 220
+	style.fit_to_longest_item = false
+	style.clip_text = true
+	bar.add_child(style)
+	for pick in [[region, champion_region], [style, champion_style]]:
+		var at = 0
+		for i in range(pick[0].item_count):
+			if pick[0].get_item_metadata(i) == pick[1]:
+				at = i
+		pick[0].select(at)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	bar.add_child(row)
+	var count = ui._add_label(row, "", 11, UITheme.DIM)
+	count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	count.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var clear = ui._add_button(row, "Clear", func():
+		set_champion_filters("", "", "")
+		search.text = ""
+		region.select(0)
+		style.select(0)
+		refill.call())
+	clear.tooltip_text = "Show every champion again"
+	search.text_changed.connect(func(t):
+		set_champion_filters(t)
+		refill.call())
+	region.item_selected.connect(func(i):
+		set_champion_filters(null, region.get_item_metadata(i))
+		refill.call())
+	style.item_selected.connect(func(i):
+		set_champion_filters(null, null, style.get_item_metadata(i))
+		refill.call())
+	return count
 
 # Kept for older callers and tests.
 func ids_sorted(list):
@@ -740,17 +882,31 @@ func _on_relic_picked(index, champ_id, slot, pick):
 
 # ---------- quests, challenges and achievements ----------
 const PERIOD_TITLES = {"daily": "DAILY QUESTS", "weekly": "WEEKLY QUESTS", "monthly": "MONTHLY CHALLENGES"}
+var quests_scroll = null       # the Quests page's scroll list (tests read it)
 var quest_filter = "open"      # achievements shown: "open" or "all"
 var achievement_group = "account"   # "account" or "champions"
 var achievement_champion = ""  # the champion shown on the Champions tab
 
 func show_quests():
+	var keep = quests_scroll.scroll_vertical if ui.screen == "quests" and is_instance_valid(quests_scroll) else 0
 	ui.screen = "quests"
 	var g = ui.goals
 	var now = ui.local_now()
 	if g.refresh(now):
 		ui.saves.save(ui.PROFILE, ui.profile)
-	var page = _header("Quests")
+	var top = _header("Quests")
+	# The whole page scrolls as one list, so the achievements get the full screen height (on a phone the quest
+	# panels above them used to leave only a sliver for their own small list).
+	var page_scroll = ScrollContainer.new()
+	page_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	top.add_child(page_scroll)
+	quests_scroll = page_scroll
+	_restore_scroll(page_scroll, keep)   # claiming or switching a tab redraws the page: stay where you were
+	var page = VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 12)
+	page_scroll.add_child(page)
 	# Legend level
 	var legend_box = _panel(page)
 	var row = HBoxContainer.new()
@@ -841,16 +997,12 @@ func show_quests():
 		pick_row.add_child(pick)
 		if champs.is_empty():
 			ui._add_label(page, "Unlock a champion to see their achievements.", 13, UITheme.DIM)
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(scroll)
 	var grid = GridContainer.new()
 	grid.columns = 3
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 10)
-	scroll.add_child(grid)
+	page.add_child(grid)
 	var list = g.achievements(group) if group != "" else []
 	if quest_filter == "open":
 		list = list.filter(func(id): return not g.is_claimed(id))
@@ -863,6 +1015,12 @@ func show_quests():
 	if list.is_empty() and group != "":
 		ui._add_label(grid, "Every achievement here is claimed." if quest_filter == "open" else "No achievements.", 13, UITheme.DIM)
 	ui.render_count += 1
+
+# Puts a redrawn page's scroll list back where it was, once the new page has been laid out.
+func _restore_scroll(sc, v):
+	if v <= 0 or not sc.is_inside_tree():
+		return
+	sc.get_tree().process_frame.connect(func(): if is_instance_valid(sc): sc.scroll_vertical = v, CONNECT_ONE_SHOT)
 
 # Unlocked champions, in roster order, for the Champions achievement tab.
 func _achievement_champions():
