@@ -35,6 +35,8 @@ const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
 const SmokeTest = preload("res://src/build/smoke_test.gd")
+const Backgrounds = preload("res://src/content/backgrounds.gd")
+const Backdrop = preload("res://src/ui/backdrop.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -89,6 +91,9 @@ var music = null         # MusicPlayer node: the music tracks, crossfaded betwee
 var music_lib = null     # MusicLibrary over the loaded music content
 var battle_serial = 0    # counts battles started, so each battle (and its stinger) is a new music moment
 var _music_queued = false
+var backdrop = null       # Backdrop node: the painted picture over the starfield (src/ui/backdrop.gd)
+var backgrounds = null    # Backgrounds: which picture suits each screen, adventure and region
+var _backdrop_queued = false
 var log_seen = 0         # battle log lines already turned into sounds
 var over_sounded = false
 var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
@@ -121,6 +126,9 @@ func _ready():
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	background = bg
+	backgrounds = Backgrounds.new()
+	backdrop = Backdrop.new()
+	add_child(backdrop)
 	var margin = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for edge in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
@@ -156,6 +164,8 @@ func _smoke_test():
 func set_mood(mood):
 	if background != null:
 		background.set_mood(mood)
+	if backdrop != null:
+		backdrop.set_mood(mood)
 
 # ---------- content ----------
 # Rebuilds the card database from the base pack plus the player's own pack. Entries that fail
@@ -1106,6 +1116,43 @@ func update_music():
 		return
 	music.request(req["key"], music_lib.track_for(req["ctx"]), req["wait"])
 
+# ---------- painted backgrounds ----------
+# Like music: screens ask on every redraw and the choice is made at the end of the frame.
+func _queue_backdrop():
+	if _backdrop_queued or not is_inside_tree():
+		return
+	_backdrop_queued = true
+	call_deferred("update_backdrop")
+
+func update_backdrop():
+	_backdrop_queued = false
+	if backdrop == null or backgrounds == null:
+		return
+	backdrop.animate = is_inside_tree() and effects_level() != "off"
+	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
+	backdrop.show_picture(backgrounds.pick(backdrop_context()).get("path", "") if on else "")
+
+# What the background should suit now (Backgrounds.candidates ctx).
+func backdrop_context() -> Dictionary:
+	var adv = run.adventure() if run != null else {}
+	if screen == "combat" and game != null:
+		return {"screen": "battle", "adventure": adv, "region": _battle_region(), "seed": battle_serial}
+	if screen == "adventure" and run != null:
+		return {"screen": "map", "adventure": adv}
+	return {"screen": "menu"}
+
+# The enemy champion's region (else your champion's), for battles outside adventures.
+func _battle_region() -> String:
+	for side in [FOE, ME]:
+		var p = game.players[side]
+		for zone in ["board", "hand", "deck"]:
+			for c in p.get(zone, []):
+				var id = str(c.get("card", "")) if c is Dictionary else str(c)
+				var data = db.cards.get(CardDB.base_of(id), {})
+				if data.get("champion", false) and str(data.get("region", "")) != "":
+					return str(data["region"])
+	return ""
+
 # What should play now: {key, ctx (for MusicLibrary.track_for), wait (true: let a stinger finish first)}.
 func music_request() -> Dictionary:
 	var adv = run.adventure() if run != null else {}
@@ -1137,6 +1184,7 @@ func music_request() -> Dictionary:
 func _clear_screen():
 	set_mood("screen")
 	_queue_music()
+	_queue_backdrop()
 	screen_root.modulate.a = 1.0
 	for child in screen_root.get_children():
 		child.hide()

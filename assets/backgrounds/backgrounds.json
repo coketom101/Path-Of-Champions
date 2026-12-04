@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "_about": "Painted backgrounds (src/content/backgrounds.gd). Pictures: art/backgrounds/<id>.jpg. Prompts: tools/art/backgrounds.csv.",
+  "aliases": {
+    "The Pits": "Crimson Reach",
+    "Shattered Steppe": "Crimson Reach",
+    "Duskmarrow": "Crimson Reach",
+    "Ashfall Keep": "Iron Dominion",
+    "Harrowgate": "Iron Dominion",
+    "Greyhollow": "Frostmere",
+    "Cairnreach": "Frostmere",
+    "Barrowback Steppe": "Frostmere",
+    "Vatworks": "Gearhaven",
+    "Scraphollow": "Gearhaven",
+    "Loomhaven": "Gearhaven",
+    "The Hushed Stacks": "Gearhaven",
+    "Anvil Hold": "Cinderholt",
+    "Smoulderdeep": "Cinderholt",
+    "Embervault": "Cinderholt",
+    "Mawfen": "Hollowfen",
+    "The Rift": "Hollowfen",
+    "Bleakfold": "Hollowfen",
+    "Chorale Hollow": "Hollowfen",
+    "Brinechapel": "Saltspire",
+    "Ebbmarch": "Saltspire",
+    "Magpie Row": "Saltspire",
+    "Gale Point": "Saltspire",
+    "Mirrorvale": "Starweald",
+    "Prismhold": "Starweald",
+    "Lark's Rest": "Starweald",
+    "Skyreach": "Starweald",
+    "Hollowmere": "Thornwild",
+    "Cairnmoor": "Thornwild",
+    "Burrowmere": "Thornwild",
+    "Wellmoor": "Thornwild"
+  },
+  "backgrounds": [
+    {
+      "id": "menu",
+      "title": "Main menu",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "screens": [
+        "menu"
+      ]
+    },
+    {
+      "id": "battle",
+      "title": "Battles outside adventures",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "screens": [
+        "battle"
+      ]
+    },
+    {
+      "id": "crimson_reach",
+      "title": "Crimson Reach",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Crimson Reach"
+      ]
+    },
+    {
+      "id": "iron_dominion",
+      "title": "Iron Dominion",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Iron Dominion"
+      ],
+      "adventures": [
+        "base:adv_ashen_road"
+      ]
+    },
+    {
+      "id": "frostmere",
+      "title": "Frostmere",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Frostmere"
+      ],
+      "adventures": [
+        "base:adv_frostmere"
+      ]
+    },
+    {
+      "id": "gearhaven",
+      "title": "Gearhaven",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Gearhaven"
+      ],
+      "adventures": [
+        "base:adv_undercity"
+      ]
+    },
+    {
+      "id": "cinderholt",
+      "title": "Cinderholt",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Cinderholt"
+      ]
+    },
+    {
+      "id": "hollowfen",
+      "title": "Hollowfen",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Hollowfen"
+      ]
+    },
+    {
+      "id": "saltspire",
+      "title": "Saltspire",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Saltspire"
+      ]
+    },
+    {
+      "id": "starweald",
+      "title": "Starweald",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Starweald"
+      ]
+    },
+    {
+      "id": "thornwild",
+      "title": "Thornwild",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "regions": [
+        "Thornwild"
+      ]
+    },
+    {
+      "id": "rift_below",
+      "title": "The Rift Below",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "adventures": [
+        "base:adv_rift_below"
+      ]
+    },
+    {
+      "id": "crown_of_ash",
+      "title": "Crown of Ash",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "adventures": [
+        "base:adv_crown_of_ash"
+      ]
+    },
+    {
+      "id": "nightmare",
+      "title": "Nightmare adventures",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/backgrounds.csv",
+      "adventures": [
+        "base:adv_nightmare_ashen_road",
+        "base:adv_nightmare_crown"
+      ]
+    }
+  ]
+}

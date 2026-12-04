@@ -1371,13 +1371,23 @@ func show_settings():
 	var total = 0
 	for k in counts:
 		total += counts[k]
-	ui._add_label(v, ("%d pictures found (%d cards, %d relics, %d powers, %d items, %d adventures, %d keyword icons). " % [total, counts["cards"], counts["relics"], counts["powers"], counts["items"], counts["adventures"], counts["keywords"]] if total > 0 else "No pictures yet. ")
+	ui._add_label(v, ("%d pictures found (%d cards, %d relics, %d powers, %d items, %d adventures, %d keyword icons, %d backgrounds). " % [total, counts["cards"], counts["relics"], counts["powers"], counts["items"], counts["adventures"], counts["keywords"], counts["backgrounds"]] if total > 0 else "No pictures yet. ")
 		+ "Pictures named after a card, relic, power or adventure in the art folder replace the drawn art. The art kit lists every name and a prompt for each.", 12, UITheme.DIM)
 	var art_row = HBoxContainer.new()
 	art_row.add_theme_constant_override("separation", 8)
 	v.add_child(art_row)
 	ui._add_button(art_row, "Open art folder", open_art_folder).tooltip_text = ProjectSettings.globalize_path(ArtFolder.main_folder())
 	ui._add_button(art_row, "Reload art", reload_art).tooltip_text = "Look for new pictures without restarting"
+	var bg_row = HBoxContainer.new()
+	v.add_child(bg_row)
+	ui._add_label(bg_row, "Painted backgrounds", 14).custom_minimum_size.x = 220
+	var bg = CheckBox.new()
+	bg.button_pressed = settings.get("backgrounds", true)
+	bg.toggled.connect(func(on):
+		set_setting("backgrounds", on)
+		ui.update_backdrop())
+	bg_row.add_child(bg)
+	ui._add_label(bg_row, "Painted scenes behind menus, maps and battles, chosen by adventure and region. Off shows the starfield only.", 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITheme.caption(ui._add_label(v, "DISPLAY", 13))
 	var fs_row = HBoxContainer.new()
 	v.add_child(fs_row)
@@ -1422,6 +1432,14 @@ func show_credits():
 		ui._add_label(row, line[1], 12, UITheme.DIM)
 	UITheme.caption(ui._add_label(v, "ART", 13))
 	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game. Font: Cinzel, SIL Open Font License.", 12, UITheme.DIM)
+	UITheme.caption(ui._add_label(v, "BACKGROUNDS", 13))
+	ui._add_label(v, "Screen backgrounds, listed with where they show. Original ones were made for this game; any found art says its licence and source.", 12, UITheme.DIM)
+	for line in background_credit_lines():
+		var row = VBoxContainer.new()
+		row.add_theme_constant_override("separation", 0)
+		v.add_child(row)
+		ui._add_label(row, line[0], 15, UITheme.TEXT)
+		ui._add_label(row, line[1], 12, UITheme.DIM)
 	ui.render_count += 1
 
 # [title line, detail line] for each music piece: "Title - Author", "Licence - used for - source".
@@ -1438,6 +1456,10 @@ func credit_lines():
 			bits.append(str(c["source_url"]))
 		out.append(["%s  -  %s" % [c["name"], c["author"]], "   -   ".join(PackedStringArray(bits))])
 	return out
+
+# [title line, detail line] for each painted background (assets/backgrounds/backgrounds.json).
+func background_credit_lines():
+	return ui.backgrounds.credit_lines() if ui.backgrounds != null else []
 
 # [title line, detail line] for each sound pack in assets/sfx/sfx.json.
 func sfx_credit_lines():
