@@ -552,9 +552,12 @@
       "name": "Quenna, the Last Warrant",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 7,
-      "keywords": [],
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "challenger",
+        "tough"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -567,8 +570,9 @@
             },
             {
               "op": "damage",
-              "target": "strongest_enemy",
-              "amount": 2
+              "target": "all_enemies",
+              "amount": 3,
+              "with_keyword": "vulnerable"
             }
           ]
         },
@@ -604,7 +608,7 @@
           ]
         }
       ],
-      "text": "Round Start: Mark the strongest enemy and deal 2 to it. When a marked enemy dies, collect a Bounty (2 adventure gold), draw 1 and grant your champions +1|+1.",
+      "text": "Challenger, Tough. Round Start: Mark the strongest enemy, then deal 3 to each marked enemy. When a marked enemy dies, collect a Bounty (2 adventure gold), draw 1 and grant your champions +1|+1.",
       "champion": true,
       "token": true,
       "art": {
