@@ -117,3 +117,4 @@
 - reduce_cost on newest_hand_card from a you_steal trigger: when two steals happen in one effect list (levelled Tansy at Round Start), both triggers resolve afterwards and both reductions land on the newest card. Same before the rework.
 - Sefa (32/60) and Oren (32/60) are still above the roster median on Ashen Road level 10 after tuning, but no longer the outliers they were (50 and 48).
 - The studio's rule builder lists the new targets, but the `with_keyword` filter (used by Vel'Zhar, Oriel and Hallam) is not editable there.
+- Backgrounds (2026-12-04): content packs can't add backgrounds through their pack folder yet; a pack adventure uses its region's picture, or a drop-in art/backgrounds/<adventure id>.jpg. Wikimedia Commons throttles the cloud environment, so found public-domain art would need downloading elsewhere.

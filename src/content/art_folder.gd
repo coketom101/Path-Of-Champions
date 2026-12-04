@@ -7,7 +7,7 @@ extends RefCounted
 #   so Godot doesn't import the pictures; the Android build packs them in as plain files, see tools/android/stage_project.py)
 #   3. user://art (the game's save-data folder).
 const EXTS = ["png", "jpg", "jpeg", "webp"]
-const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords"]
+const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds"]
 
 static var _found = {}          # "kind|id" -> path ("" when there is none)
 static var roots_override = []  # tests point this at their own folders
