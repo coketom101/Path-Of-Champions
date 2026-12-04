@@ -34,7 +34,7 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
     - `on_gain` / `after_win`: `{gold, heal, max_nexus, rerolls, revives}` applied when taken / after each battle you win (per copy). A power with one of these may have no abilities.
     - `archetype`: a tag for reports and filters (same tags as relics and items).
 - encounters.json: id, name, description, seed, player/enemy {deck, nexus, powers, personality}. The UI picks a new seed and ignores `seed`.
-- keywords.json: id, name, text; optional abilities (every unit with the keyword runs them), stacking (a count per unit), harmful (Cleanse removes it), ai_value (AI worth per keyword or stack), stat_per_stack {power, health}.
+- keywords.json: id, name, text; optional abilities (every unit with the keyword runs them), stacking (a count per unit), harmful (Cleanse removes it), ai_value (AI worth per keyword or stack), stat_per_stack {power, health}, board_fx (the look units with it show on the battle board, one of the looks in src/ui/keyword_fx.gd LOOKS, e.g. "mist", "gilded", "bubble", "halo"; base keywords have theirs in KeywordFx.STYLES).
 - pack.json: manifest (not read by the game yet).
 - adventures.json: see below.
 

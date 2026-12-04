@@ -140,3 +140,9 @@
 
 ## Art on phones (2026-12-04, polish thread)
 - The fix for missing phone art (pictures imported as textures) was checked with an exported Android pack on desktop, not on a real phone; the exact reason 0.31's plain files did not show on Thomas's phone was not confirmed.
+
+## Board tiles and keyword looks (2026-12-04)
+- Rules text on board tiles is cut to two lines; longer text ends in "…" and needs a hover to read in full.
+- Board tiles crop each card picture to a landscape strip around its upper middle; a few pictures with the subject low in the frame lose part of it. The full card shows on hover.
+- Some keywords have no board look on purpose (ones that only act once, such as Last Breath, Attune, Herald, Omen); they show their icon only.
+- Board pictures use the small art copy without mipmaps, so they can look slightly grainy when shrunk; same as the old board cards.

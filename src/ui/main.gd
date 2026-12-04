@@ -31,6 +31,7 @@ const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
+const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
@@ -185,6 +186,7 @@ func reload_content() -> Variant:
 	db = fresh
 	base_db = base
 	CardWidget.keyword_names = _all_keyword_names()
+	KeywordFx.learn(db.keywords)
 	music_lib = MusicLibrary.new(db)
 	if music != null:
 		music.library = music_lib
@@ -526,6 +528,7 @@ func apply_settings():
 	BattleFx.speed = SettingsModel.anim_speed(settings)
 	BattleFx.shake = SettingsModel.value(settings, "screen_shake") and not UITheme.reduced_motion
 	BattleFx.flashes = SettingsModel.value(settings, "flashes")
+	KeywordFx.level = effects_level()
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
 	if not is_equal_approx(ui_scale, UITheme.ui_scale) or touch_now != UITheme.touch:
@@ -2254,7 +2257,7 @@ func _item_marks(list):
 	var out = []
 	for iid in list:
 		var it = db.items.get(iid, {})
-		out.append({"name": it.get("name", iid), "rarity": it.get("rarity", "common")})
+		out.append({"id": iid, "name": it.get("name", iid), "rarity": it.get("rarity", "common")})
 	return out
 
 func _kw_names(list):
@@ -2453,13 +2456,31 @@ func _unit_slot(parent, u, side, card_size, compact):
 	slot.size = card_size
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(slot)
-	var w = _card_widget(slot, _unit_info(u), _unit_mark(u, side), card_size, compact,
+	var w = _card_widget(slot, _tile_info(_unit_info(u), side, u), _unit_mark(u, side), card_size, compact,
 		_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
 	unit_widgets[u["uid"]] = w
 	target_widgets[u["uid"]] = w
 	if side == ME:
 		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
 	return slot
+
+# Board cards are drawn as tiles (CardWidget): stats on the edge facing the centre line, and the looks of the
+# unit's keywords and statuses (KeywordFx).
+func _tile_info(info, side, u = null):
+	info["tile"] = true
+	info["stats_edge"] = "top" if side == ME else "bottom"
+	if u != null:
+		info["uid"] = u["uid"]
+		info["damage"] = u["damage"]
+		var st = []
+		if u["frozen"]:
+			st.append("frostbite")
+		if u["stunned"]:
+			st.append("stun")
+		if u.get("silenced", false):
+			st.append("silence")
+		info["fx_status"] = st
+	return info
 
 # ---------- dragging units into the lane ----------
 # Press one of your units and move it: while you can attack, drop it into the lanes to make it an attacker (or on an
@@ -2574,14 +2595,14 @@ func _landmark_card(parent, l, side, card_size):
 	info.erase("cost")
 	if _is_target(l["uid"]):
 		info["status"] = ["(valid target)"]
-	target_widgets[l["uid"]] = _card_widget(parent, info, "target" if _is_target(l["uid"]) else "none", card_size, true,
+	target_widgets[l["uid"]] = _card_widget(parent, _tile_info(info, side), "target" if _is_target(l["uid"]) else "none", card_size, true,
 		_on_landmark.bind(l["uid"]), CardView.details(game, side, l["card"]))
 
 # ---------- battle lanes ----------
 # While a fight is declared (or you are lining up an attack or blocks) the units in it leave the back rows and face
 # each other in the two lanes: each attacker in its side's lane, its blocker straight across the centre line (or an
 # open place), one column per pair, so the columns of the two lanes line up.
-const BOARD_CARD = Vector2(100, 132)
+const BOARD_CARD = Vector2(148, 126)   # a landscape tile; the stat badges sit on its long edges
 const LANE_CARD = BOARD_CARD
 const LANE_GAP = 14
 
@@ -2652,6 +2673,13 @@ func _fill_lane(row, side, pairs):
 		if hint != "":
 			var l = _add_label(row, hint, 11)
 			UITheme.heading(l, 11, Color(UITheme.FAINT, 0.55), 5, 600)
+			# one press sends every unit that can attack into the lane (the A key does the same)
+			if game.players[ME]["board"].any(func(u): return game.can_be_attacker(u)):
+				var all = _bar_button(row, "\u2694  Attack with all", _on_select_all)
+				all.name = "AttackAll"
+				all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				UITheme.primary(all)
+				all.tooltip_text = "Send every unit that can attack into the lane (key A)"
 		return
 	var size = lane_card_size(pairs.size())
 	for p in pairs:
