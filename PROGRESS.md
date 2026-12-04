@@ -546,3 +546,11 @@ Thomas asked for an art list and a free AI art tool.
 - Engine: effect field with_keyword (damage, heal, buff, grant_keyword) limits the targets to units with that keyword ("your allies with Legacy"); granting Rivalry marks a Rival at once.
 - Bot sims (Ashen Road, level 10, 60 runs; roster median about 17): Dain 21, Vessa 15, Hallam 21, Ebba 22 (first pass: 31, 3, 7, 55).
 - Verified: test_kwc3_expansion_champions, test_kwc3_level_ups_and_filters.
+## Skarn and Lio retune, screen fades, check boxes (2026-12-04, polish thread)
+- Skarn was losing to his own deck: the starter drew and tossed so much that most games ended by deck-out around round 7. Skarn now draws 1 (not 2) when summoned, and his starter swaps 2 Clear the Clutter for a third Rubble Golem and a third Spark. Lio is 3|3 (was 2|3), creates a Spark when summoned, gains +1|+1 (was +1|+0) per spell this round, and levels after 5 spells (was 6); levelled Lio is 4|5 with Quick Attack. Starter round robin (champion_matchups.gd, 6 games each vs 39 champions): Skarn 5% to 38%, Lio 18% to 30%. Ashen Road at level 10 (60 runs): Skarn 10 to 33, Lio 14 to 27 (Veyra 28, Ilse 22, Kael 21). Tests: tests/suites/skarn_lio_balance.gd.
+- Screens fade in over 0.2 s when the screen changes (main._fade_in; not on battle refreshes, not with Reduce motion or effects off).
+- Check boxes use clear drawn icons (UITheme.check_icon): an outlined box when off, gold with a tick when on.
+- Veyra's region no longer reads "Placeholder: Crimson Reach" on the Champions screen.
+
+## Release 0.31 (2026-12-04, release owner: polish thread)
+- VERSION 0.31 in main.gd and project.godot. Notes in docs/releases/0.31.md. The Windows zip and Android APK come from this PR's CI build artifacts (Build Windows and Android build workflows) and are copied to /mnt/project-files/releases/.

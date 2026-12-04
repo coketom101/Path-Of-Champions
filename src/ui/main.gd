@@ -39,7 +39,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.30"
+const VERSION = "0.31"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -1118,6 +1118,19 @@ func _clear_screen():
 	for child in screen_root.get_children():
 		child.hide()
 		child.queue_free()
+	_fade_in.call_deferred()
+
+# A new screen fades in over a fifth of a second. Battle refreshes (same screen) and Reduce motion do not fade.
+var _faded_screen = ""
+func _fade_in():
+	if screen == _faded_screen:
+		return
+	_faded_screen = screen
+	if not is_inside_tree() or UITheme.reduced_motion or effects_level() == "off":
+		return
+	screen_root.modulate.a = 0.0
+	var t = create_tween()
+	t.tween_property(screen_root, "modulate:a", 1.0, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	var l = Label.new()
