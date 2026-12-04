@@ -386,6 +386,13 @@ KEYWORD_CUES = {
     "ephemeral": "translucent and spectral", "fury": "roaring with rage", "support": "standing protectively beside an ally",
     "gloom": "draped in dark mist", "scout": "a swift scout", "titanic": "colossal", "spirit": "a glowing spirit",
 }
+# Looks for adventure powers written by their batch scripts (tools/powers_batch1.py writes power_looks.json).
+_LOOKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "power_looks.json")
+if os.path.exists(_LOOKS_FILE):
+    with open(_LOOKS_FILE, encoding="utf-8") as _f:
+        for _k, _v in json.load(_f).items():
+            OBJECT_LOOKS.setdefault(_k, _v)
+
 MOTIF_CUES = {
     "horns": "horned beast mask motif", "sun": "radiant sunlight", "blade": "gleaming blades", "banner": "war banners",
     "eye": "a great watching eye", "helix": "alchemical vats and glass tubes", "flame": "embers and fire", "snowflake": "ice and snow",
