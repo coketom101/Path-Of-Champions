@@ -19,6 +19,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:cairn_echo",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Cairn Echo cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -26,6 +38,18 @@
             ]
           },
           "text": "Add a Sentinel's Ward to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:summit_horn",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Summit Horn cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -37,6 +61,18 @@
           "text": "Unlock the Cairnstone Shard relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:cairn_keeper",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Cairn-Keeper cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -46,7 +82,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:roll_call",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Roll Call cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -79,6 +127,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:matins_novice",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Matins Novice cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -86,6 +146,18 @@
             ]
           },
           "text": "Add a Matins Novice to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:forward_march",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Forward March cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -97,6 +169,18 @@
           "text": "Unlock the Bronze Matin Bell relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bellrope_acolyte",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Bellrope Acolyte cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -106,7 +190,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:guiding_star",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Guiding Star cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -119,6 +215,18 @@
             ]
           },
           "text": "Your Sunrise Charges start with Spark Rune (also deal 1 to the enemy Nexus)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:star_touched_acolyte",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Star-Touched Acolyte cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Lark's Rest"
@@ -141,6 +249,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rimeling",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Rimeling cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -148,6 +268,18 @@
             ]
           },
           "text": "Add a Deep Rains to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:frozen_grasp",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Frozen Grasp cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -159,6 +291,18 @@
           "text": "Unlock the Moss-Grown Bell relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:moraine_druid",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Moraine Druid cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -168,7 +312,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:deep_rains",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Deep Rains cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -181,6 +337,18 @@
             ]
           },
           "text": "Your Barrowback Titans start with Lean Build (costs 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:oathstone_golem",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Oathstone Golem cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Barrowback Steppe"

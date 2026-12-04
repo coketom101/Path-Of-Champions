@@ -220,7 +220,7 @@ func test_red_harvest_once_per_round():
 	g.players[0]["hand"] = ["base:spark", "base:spark"]
 	for i in range(2):
 		g.apply({"type": "play", "player": 0, "index": 0, "target": u["uid"]})
-	check(g.power_of(u) == 5 and g.players[1]["nexus"] == 17, "buff and drain exactly once")
+	check(g.power_of(u) == 6 and g.players[1]["nexus"] == 16, "buff and drain exactly once")
 	completed = true
 
 func test_effect_loop_is_stopped():
@@ -369,7 +369,7 @@ func test_on_equip_and_tempered_steel():
 	give(g, "base:satchel")
 	play_on(g, u["uid"])
 	check(g.players[0]["hand"].size() == 1, "satchel draws")
-	check(g.power_of(u) == 3 and g.health_of(u) == 3, "satchel plus power bonus")
+	check(g.power_of(u) == 4 and g.health_of(u) == 4, "satchel plus power bonus")
 	completed = true
 
 func test_orla_levels_up_by_equipping():
@@ -379,7 +379,7 @@ func test_orla_levels_up_by_equipping():
 	give(g, "base:iron_edge")
 	play_on(g, o["uid"])
 	check(o["card"] == "base:orla_2", "levelled")
-	check(g.power_of(o) == 5 and g.health_of(o) == 5, "levelled stats keep equipment")
+	check(g.power_of(o) == 6 and g.health_of(o) == 6, "levelled stats keep equipment")
 	completed = true
 
 # ---------- landmarks ----------
@@ -915,7 +915,7 @@ func test_relic_works_in_combat():
 	var g = make_game(["base:relic_ember_coal"])
 	var before = g.players[1]["nexus"]
 	end_round(g)
-	check(g.players[1]["nexus"] == before - 1, "relic dealt 1 at Round Start")
+	check(g.players[1]["nexus"] == before - 2, "relic dealt 2 at Round Start")
 	completed = true
 
 func test_unlock_and_run_result():
@@ -2019,7 +2019,7 @@ func test_roster_corvin_deaths_and_revive():
 		g.apply({"type": "pass", "player": 1})
 		check(g.players[0]["board"].filter(func(u): return u["card"] == "base:wisp").size() == 2, "Soul Harvest summons 2 Wisps")
 		g.players[0]["board"] = [c]   # make room on the board
-	check(g.power_of(c) == 6 and c["card"] == "base:corvin", "+1|+0 per fallen ally: %d" % g.power_of(c))
+	check(g.power_of(c) == db.cards["base:corvin"]["power"] + 3 and c["card"] == "base:corvin", "+1|+0 per fallen ally: %d" % g.power_of(c))
 	var b = put(g, 0, "base:bone_wisp")
 	b["damage"] = 5
 	g._settle()
@@ -2038,8 +2038,8 @@ func test_roster_nerra_nexus_strikes():
 	check(g.apply({"type": "attack", "player": 0, "attackers": [{"attacker": imp["uid"]}]}), "attack")
 	g.apply({"type": "block", "player": 1, "blocks": {}})
 	g.apply({"type": "pass", "player": 0})
-	check(g.players[1]["nexus"] == nexus - 3, "imp strike 1 + imp ability 1 + Undertow 1: %d" % (nexus - g.players[1]["nexus"]))
-	check(g.power_of(n) == 4, "Nerra grows when another ally strikes the Nexus")
+	check(g.players[1]["nexus"] == nexus - 4, "imp strike 2 + imp ability 1 + Undertow 1: %d" % (nexus - g.players[1]["nexus"]))
+	check(g.power_of(n) == 5, "Nerra grows when another ally strikes the Nexus")
 	g.players[0]["counters"]["nexus_strikes"] = 2
 	g.players[0]["attack_token"] = true
 	end_round(g)
@@ -2079,7 +2079,7 @@ func test_engine_custom_counter_climbs_several_forms():
 	g.players[0]["counters"]["ascension"] = 10
 	g._settle()
 	check(k["card"] == "base:kaito_4", "10 Ascension climbs all the way to the fourth form: " + k["card"])
-	check(g.power_of(k) == 7 and g.health_of(k) == 7, "fourth form stats 7|7")
+	check(g.power_of(k) == 8 and g.health_of(k) == 8, "fourth form stats 8|8")
 	check(g.has_kw(k, "quick_attack") and g.has_kw(k, "overwhelm"), "keywords from the later forms")
 	completed = true
 
@@ -2158,7 +2158,7 @@ func test_roster_specimen_assimilates_constructs():
 	g.apply({"type": "pass", "player": 1})
 	g._settle()
 	check(g.players[0]["counters"].get("assimilated", 0) == 1, "a Construct death adds Assimilated")
-	check(g.power_of(sv) == 5 and g.health_of(sv) == 7, "+1|+1 from the death and +1|+1 from Assimilate: %d|%d" % [g.power_of(sv), g.health_of(sv)])
+	check(g.power_of(sv) == 6 and g.health_of(sv) == 8, "+1|+1 from the death and +1|+1 from Assimilate: %d|%d" % [g.power_of(sv), g.health_of(sv)])
 	var twin = put(g, 0, "base:vat_automaton")
 	twin["damage"] = 9
 	g._settle()
@@ -2237,10 +2237,10 @@ func test_validator_subtypes_and_counters():
 func test_items_make_derived_cards():
 	var id = db.with_item("base:recruit", "base:item_whetstone")
 	check(id == "base:recruit@base:item_whetstone", "derived id: " + id)
-	check(db.cards[id]["power"] == db.cards["base:recruit"]["power"] + 1, "Whetstone adds +1|+0")
+	check(db.cards[id]["power"] == db.cards["base:recruit"]["power"] + 2, "Whetstone adds +2|+0")
 	check(db.cards["base:recruit"].get("items", []).is_empty(), "the base card is unchanged")
 	var two = db.with_item(id, "base:item_padded_vest")
-	check(db.cards[two]["health"] == db.cards["base:recruit"]["health"] + 2 and db.cards[two]["items"].size() == 2, "two items stack")
+	check(db.cards[two]["health"] == db.cards["base:recruit"]["health"] + 3 and db.cards[two]["items"].size() == 2, "two items stack")
 	check(db.why_no_item(two, "base:item_whetstone") != "", "the same item cannot go on twice")
 	var three = db.with_item(two, "base:item_swift_greaves")
 	check(db.cards[three]["keywords"].has("quick_attack"), "keyword item")
@@ -2263,7 +2263,7 @@ func test_items_in_battle_and_through_level_up():
 	check(db.cards[crest]["level_up"]["into"] == db.cards["base:veyra"]["level_up"]["into"] + "@base:item_champions_crest", "the levelled form keeps the item")
 	var g = make_game()
 	var v = put(g, 0, crest)
-	check(g.has_kw(v, "tough") and g.power_of(v) == db.cards["base:veyra"]["power"] + 1, "item stats and keyword in battle")
+	check(g.has_kw(v, "tough") and g.power_of(v) == db.cards["base:veyra"]["power"] + 2, "item stats and keyword in battle")
 	var rule = db.cards[crest]["level_up"]
 	g.players[0]["counters"][rule["counter"]] = 99
 	v["kills"] = 99
@@ -4999,13 +4999,13 @@ func test_sefa_revives_the_fallen():
 	g2.players[0]["hand"] = ["base:ember_pilgrim"]
 	g2.priority = 0
 	g2.apply({"type": "play", "player": 0, "index": 0})
-	check(g2.players[0]["board"][0]["power"] == 2, "no deaths yet: a plain 2|2")
+	check(g2.players[0]["board"][0]["power"] == 3, "no deaths yet: a plain 3|3")
 	g2.players[0]["counters"]["allies_died"] = 1
 	g2.players[0]["hand"] = ["base:ember_pilgrim"]
 	g2.players[0]["mana"] = 10
 	g2.priority = 0
 	g2.apply({"type": "play", "player": 0, "index": 0})
-	check(g2.players[0]["board"][1]["power"] == 4 and g2.players[0]["board"][1]["health"] == 4, "after a death: 4|4")
+	check(g2.players[0]["board"][1]["power"] == 5 and g2.players[0]["board"][1]["health"] == 5, "after a death: 5|5")
 	completed = true
 
 # ---------- relics and items batch 1 (0.30) ----------
@@ -5050,7 +5050,7 @@ func test_relic_batch1_in_battle():
 	g.frostbit_enemy(0, t["uid"])
 	g.frostbit_enemy(0, t["uid"])
 	g._settle()
-	check(g.health_of(t) == 4, "Rime Pin dealt 1 once: %d" % g.health_of(t))
+	check(g.health_of(t) == 3, "Rime Pin dealt 2 once: %d" % g.health_of(t))
 	# Bramble Clasp: allies surviving damage hit the enemy Nexus, twice per round.
 	g = make_game(["base:relic_bramble_clasp"])
 	var a = put(g, 0, "base:troll")
@@ -5058,7 +5058,7 @@ func test_relic_batch1_in_battle():
 	for i in range(3):
 		g.damage_unit(a, 1, true)
 		g._settle()
-	check(g.players[1]["nexus"] == nx - 2, "Bramble Clasp: 2 of 3 counted: %d" % (nx - g.players[1]["nexus"]))
+	check(g.players[1]["nexus"] == nx - 4, "Bramble Clasp: 2 of 3 counted: %d" % (nx - g.players[1]["nexus"]))
 	# Crown of Echoes: the first spell each round is cast again (a 3-damage bolt kills a 5-health unit).
 	g = make_game(["base:relic_crown_of_echoes"])
 	var e = put(g, 1, "base:troll")
@@ -5074,14 +5074,14 @@ func test_relic_batch1_in_battle():
 	end_round(g)
 	var board = g.players[0]["board"]
 	check(board.size() == 4 and board.any(func(u): return db.base_of(u["card"]) == "base:wisp"), "Drowned Bell summoned a Wisp")
-	check(g.power_of(board[0]) == db.cards["base:recruit"]["power"] + 1, "Warren Lantern: 4 allies get +1|+0")
+	check(g.power_of(board[0]) == db.cards["base:recruit"]["power"] + 2, "Warren Lantern: 4 allies get +2|+0")
 	# Tinderbox: discards burn the enemy Nexus, twice per round.
 	g = make_game(["base:relic_tinderbox"])
 	g.players[0]["hand"] = ["base:recruit", "base:recruit", "base:recruit"]
 	nx = g.players[1]["nexus"]
 	g.discard(0, 3)
 	g._settle()
-	check(g.players[1]["nexus"] == nx - 2, "Tinderbox dealt 2")
+	check(g.players[1]["nexus"] == nx - 4, "Tinderbox dealt 2 twice")
 	# Skyroad Map only counts Elusive allies.
 	g = make_game(["base:relic_skyroad_map"])
 	var plain = put(g, 0, "base:recruit")
@@ -5092,7 +5092,7 @@ func test_relic_batch1_in_battle():
 	plain["keywords"].append("elusive")
 	g._broadcast(0, "ally_strikes_nexus", {"event_unit": plain["uid"]})
 	g._settle()
-	check(g.players[1]["nexus"] == nx - 2, "Skyroad Map: 2 more for an Elusive ally")
+	check(g.players[1]["nexus"] == nx - 3, "Skyroad Map: 3 more for an Elusive ally")
 	completed = true
 
 func test_relic_batch1_deck_burn_and_revive():
@@ -5132,7 +5132,7 @@ func test_relic_batch1_deck_burn_and_revive():
 func test_item_batch1_in_battle():
 	var g = make_game()
 	var big = put(g, 0, db.with_item("base:recruit", "base:item_giants_pulse"))
-	check(g.power_of(big) == 4 and g.health_of(big) == 3 and g.has_kw(big, "regeneration"), "Giant's Pulse: +2|+2 and Regeneration")
+	check(g.power_of(big) == 5 and g.health_of(big) == 4 and g.has_kw(big, "regeneration"), "Giant's Pulse: +3|+3 and Regeneration")
 	# Ink Stain mills the enemy when summoned.
 	var deck = g.players[1]["deck"].size()
 	give(g, db.with_item("base:recruit", "base:item_ink_stain"))
@@ -5147,7 +5147,7 @@ func test_item_batch1_in_battle():
 	g.priority = 0
 	play_on(g)
 	g._settle()
-	check(g.power_of(r) == 3 and g.health_of(r) == 2, "Rallying Banner buffed the other ally")
+	check(g.power_of(r) == 4 and g.health_of(r) == 3, "Rallying Banner buffed the other ally")
 	# Spark Rune: the spell also hits the enemy Nexus.
 	g = make_game()
 	var e = put(g, 1, "base:troll")
@@ -5156,7 +5156,7 @@ func test_item_batch1_in_battle():
 	g.priority = 0
 	play_on(g, e["uid"])
 	g.apply({"type": "pass", "player": 1})
-	check(g.players[1]["nexus"] == nx - 1 and g.health_of(e) == 2, "Spark Rune: bolt plus 1 to the Nexus")
+	check(g.players[1]["nexus"] == nx - 2 and g.health_of(e) == 2, "Spark Rune: bolt plus 2 to the Nexus")
 	# Scrapper's Glove: discard the cheapest card to draw 2.
 	g = make_game()
 	g.players[0]["hand"] = [db.with_item("base:troll", "base:item_scrappers_glove"), "base:recruit", "base:bolt"]
@@ -5310,7 +5310,7 @@ func test_hollis_builds_with_landmarks():
 	g2.players[0]["hand"] = ["base:masons_apprentice"]
 	g2.priority = 0
 	play_on(g2)
-	check(g2.power_of(g2.players[0]["board"][0]) == 1, "no landmark: 1|2")
+	check(g2.power_of(g2.players[0]["board"][0]) == 2, "no landmark: 2|3")
 	completed = true
 
 func test_vesna_burns_what_she_discards():
@@ -5792,11 +5792,11 @@ func test_power_fantasy_scales_units_and_nexus():
 	check(g.players[0]["nexus"] == 40 and g.players[0]["max_nexus"] == 40 and g.players[1]["nexus"] == 30, "Nexus scaled per side")
 	var r = put(g, 0, "base:recruit")         # 2|1
 	check(g.power_of(r) == 4 and g.health_of(r) == 2, "your follower x2: %d|%d" % [g.power_of(r), g.health_of(r)])
-	var v = put(g, 0, "base:veyra")           # 3|5 champion
-	check(g.power_of(v) == 9 and g.health_of(v) == 15, "your champion x3")
+	var v = put(g, 0, "base:veyra")           # 4|6 champion
+	check(g.power_of(v) == 12 and g.health_of(v) == 18, "your champion x3")
 	var t = put(g, 1, "base:troll")           # 3|5
 	check(g.power_of(t) == 5 and g.health_of(t) == 8, "enemy follower x1.5")
-	check(g.shown_stats(0, "base:veyra") == [9, 15] and g.shown_stats(1, "base:recruit") == [3, 2], "hand display matches summons")
+	check(g.shown_stats(0, "base:veyra") == [12, 18] and g.shown_stats(1, "base:recruit") == [3, 2], "hand display matches summons")
 	# a hand-modified card scales its changed stats
 	var buffed = db.with_mods("base:recruit", 0, 1, 1)
 	var b = put(g, 0, buffed)
@@ -5841,8 +5841,8 @@ func test_power_fantasy_level_up_payoff():
 	g.fx = []
 	g._settle()
 	check(v["card"] == "base:veyra_2", "levelled up")
-	# veyra_2 is 4|6: 12|18 at x3, +4|+4 payoff, healed
-	check(g.power_of(v) == 16 and g.health_of(v) == 22 and v["damage"] == 0, "level-up payoff: %d|%d" % [g.power_of(v), g.health_of(v)])
+	# veyra_2 is 5|7: 15|21 at x3, +4|+4 payoff, healed
+	check(g.power_of(v) == 19 and g.health_of(v) == 25 and v["damage"] == 0, "level-up payoff: %d|%d" % [g.power_of(v), g.health_of(v)])
 	check(g.has_kw(v, "overwhelm") and g.has_kw(v, "lifesteal"), "payoff keyword plus the form's own")
 	var lv = g.fx.filter(func(e): return e.get("t") == "level_up")
 	check(lv.size() == 1 and lv[0]["uid"] == v["uid"], "level-up fx for the animation")
@@ -5851,7 +5851,7 @@ func test_power_fantasy_level_up_payoff():
 	var pv = put(plain, 0, "base:veyra")
 	plain.players[0]["counters"]["allies_survived_damage"] = 3
 	plain._settle()
-	check(plain.power_of(pv) == 4 and plain.health_of(pv) == 6 and not plain.has_kw(pv, "overwhelm"), "Normal level-up as printed")
+	check(plain.power_of(pv) == 5 and plain.health_of(pv) == 7 and not plain.has_kw(pv, "overwhelm"), "Normal level-up as printed")
 	# the clone keeps the levels (AI look-ahead)
 	check(g.clone().pf(0)["champion_stats"] == 3.0, "clone keeps Power Fantasy")
 	completed = true
@@ -6094,11 +6094,11 @@ func test_garrow_grows_while_alone():
 	var gm = make_game()
 	var garrow = put(gm, 0, "base:garrow")
 	end_round(gm)
-	check(gm.power_of(garrow) == 4 and gm.health_of(garrow) == 6, "alone at Round Start: +1|+1")
+	check(gm.power_of(garrow) == 5 and gm.health_of(garrow) == 7, "alone at Round Start: +1|+1")
 	check(gm.players[0]["counters"].get("vigil", 0) == 1, "1 Vigil")
 	var mate = put(gm, 0, "base:recruit")
 	end_round(gm)
-	check(gm.power_of(garrow) == 4 and gm.players[0]["counters"].get("vigil", 0) == 1, "not alone: nothing")
+	check(gm.power_of(garrow) == 5 and gm.players[0]["counters"].get("vigil", 0) == 1, "not alone: nothing")
 	gm.players[0]["board"].erase(mate)
 	gm.players[0]["counters"]["vigil"] = 2
 	end_round(gm)
@@ -6115,10 +6115,10 @@ func test_garrow_grows_while_alone():
 	g2.players[0]["hand"] = ["base:cairn_oath"]
 	g2.priority = 0
 	play_on(g2, other["uid"])
-	check(g2.power_of(lone) == 5 and g2.power_of(other) == 4, "both +2 this round")
+	check(g2.power_of(lone) == 6 and g2.power_of(other) == 4, "both +2 this round")
 	g2.players[0]["board"].erase(other)
 	end_round(g2)
-	check(g2.power_of(lone) == 6, "the lone one keeps it (+2, then +1 at Round Start): " + str(g2.power_of(lone)))
+	check(g2.power_of(lone) == 7, "the lone one keeps it (+2, then +1 at Round Start): " + str(g2.power_of(lone)))
 	# Pass Collapse: 3 with no other ally, 2 with company
 	var g3 = make_game()
 	var foe = put(g3, 1, "base:troll")
@@ -6149,18 +6149,18 @@ func test_ilse_first_light():
 	gm.priority = 0
 	check(play_on(gm), "Ilse played first")
 	var ilse = gm.players[0]["board"][0]
-	check(gm.power_of(ilse) == 3 and gm.players[0]["counters"].get("dawns", 0) == 1, "her own play is the first card: +1|+0 and a Dawn")
+	check(gm.power_of(ilse) == 4 and gm.players[0]["counters"].get("dawns", 0) == 1, "her own play is the first card: +1|+0 and a Dawn")
 	gm.players[0]["hand"] = ["base:matins_novice"]
 	gm.priority = 0
 	play_on(gm)
 	var novice = gm.players[0]["board"][1]
-	check(gm.players[0]["counters"].get("dawns", 0) == 1 and gm.power_of(novice) == 1, "second card: no First Light")
+	check(gm.players[0]["counters"].get("dawns", 0) == 1 and gm.power_of(novice) == 2, "second card: no First Light")
 	end_round(gm)
 	gm.players[0]["hand"] = ["base:matins_novice"]
 	gm.priority = 0
 	play_on(gm)
 	var novice2 = gm.players[0]["board"][2]
-	check(gm.power_of(novice2) == 2 and gm.health_of(novice2) == 3, "Matins Novice as the first card: +1|+1")
+	check(gm.power_of(novice2) == 3 and gm.health_of(novice2) == 4, "Matins Novice as the first card: +1|+1")
 	check(gm.players[0]["counters"].get("dawns", 0) == 2, "2 Dawns")
 	# Sunrise Charge: 4 as the first card, 2 otherwise
 	end_round(gm)
@@ -6610,7 +6610,7 @@ func test_mordaunt_herds_nightmares():
 	g2.players[0]["counters"]["dread"] = 1
 	var nexus = g2.players[1]["nexus"]
 	fight(g2, hound)
-	check(g2.players[1]["nexus"] == nexus - 3, "the hound hits the Nexus")
+	check(g2.players[1]["nexus"] == nexus - db.cards["base:moor_hound"]["power"], "the hound hits the Nexus")
 	check(g2.players[0]["counters"]["dread"] == 2, "Dread from a Fearsome Nexus strike")
 	check(g2.players[0]["hand"].has("base:fog_lullaby"), "Moor Hound creates a Fog Lullaby")
 	g2.players[0]["counters"]["dread"] = 3
@@ -6633,7 +6633,7 @@ func test_corra_hoards_cards():
 	end_round(gm)
 	check(gm.players[0]["counters"].get("hoard", 0) == 1, "Round End with 6 cards: 1 Hoard")
 	var hand = gm.players[0]["hand"].size()
-	check(gm.power_of(corra) == 3 + hand / 2 and gm.health_of(corra) == 4 + hand / 2, "Round Start: +1|+0 per 2 cards in hand: %d" % gm.power_of(corra))
+	check(gm.power_of(corra) == 4 + hand / 2 and gm.health_of(corra) == 5 + hand / 2, "Round Start: +1|+0 per 2 cards in hand: %d" % gm.power_of(corra))
 	gm.players[0]["counters"]["hoard"] = 3
 	end_round(gm)
 	check(corra["card"] == "base:corra_2", "3 Hoard: Corra levels")
@@ -6737,7 +6737,7 @@ func test_anselm_brings_them_home():
 	gm.priority = 0
 	play_on(gm)
 	check(foe["damage"] == 2, "Tide-Pilot hits the strongest enemy")
-	check(gm.power_of(anselm) == 4, "another ally summoned: Anselm +1|+0 this round")
+	check(gm.power_of(anselm) == 5, "another ally summoned: Anselm +1|+0 this round")
 	var pilot = gm.players[0]["board"].back()
 	gm.players[0]["hand"] = ["base:turning_tide"]
 	gm.priority = 0
@@ -6762,7 +6762,7 @@ func test_anselm_brings_them_home():
 	gm.priority = 0
 	play_on(gm)
 	var cache = gm.players[0]["board"].back()
-	check(gm.power_of(cache) == 2 and gm.health_of(cache) == 3, "levelled: +1|+1 to a summoned ally")
+	check(gm.power_of(cache) == db.cards["base:salt_cache"]["power"] + 1 and gm.health_of(cache) == db.cards["base:salt_cache"]["health"] + 1, "levelled: +1|+1 to a summoned ally")
 	completed = true
 
 func test_oswin_rings_the_deep():
@@ -7043,7 +7043,7 @@ func test_level_paths_flip_animation_plan():
 	check(lv.size() == 1, "one flip")
 	var s = lv[0]
 	check(s["from"] == "base:kael" and s["card"] == "base:kael_warlord" and s["path_name"] == "Pit Warlord", "flip step: " + str(s))
-	check(s["from_power"] == 3 and s["from_health"] == 3 and s["to_health"] == 5, "old and new numbers")
+	check(s["from_power"] == db.cards["base:kael"]["power"] and s["from_health"] == db.cards["base:kael"]["health"] and s["to_health"] == db.cards["base:kael_warlord"]["health"], "old and new numbers")
 	check(steps.filter(func(st): return st["anim"] == "heal").is_empty(), "no heal number before the flip")
 	check(BattleFx.duration(steps) >= 1.2, "the flip has time to play")
 	# A chain of forms in one move flips once, from the first face to the last.
@@ -7063,7 +7063,7 @@ func test_level_paths_flip_animation_plan():
 		c.setup({"id": id, "name": db.cards[id]["name"], "power": db.cards[id]["power"], "health": db.cards[id]["health"], "kind": "champion", "type": "unit"}, "none", true)
 		return c
 	BattleFx._old_face(w, s, make)
-	check(w.info["name"] == "Kael, Pit Hunter" and w.info["power"] == 3 and w.info["health"] == 3 and w.has_meta("new_face"), "old face shown: " + str(w.info))
+	check(w.info["name"] == "Kael, Pit Hunter" and w.info["power"] == db.cards["base:kael"]["power"] and w.info["health"] == db.cards["base:kael"]["health"] and w.has_meta("new_face"), "old face shown: " + str(w.info))
 	check(w.get_meta("new_face")["name"] == "Kael, Pit Warlord", "new face kept for the flip")
 	BattleFx._show_face(w, w.get_meta("new_face"))
 	check(w.info["name"] == "Kael, Pit Warlord" and w.name_label.text == "Kael, Pit Warlord", "new face after the flip")
@@ -7633,7 +7633,7 @@ func test_kwc3_level_ups_and_filters():
 	var plain = gm.summon(0, "base:recruit")
 	gm.events.clear()
 	Effects.run(gm, {"op": "buff", "target": "all_allies", "power": 1, "health": 1, "duration": "permanent", "with_keyword": "legacy"}, {"player": 0, "source": -1})
-	check(gm.power_of(page) == 2 and gm.power_of(plain) == 2, "with_keyword: Legacy page +1, plain Recruit unchanged")
+	check(gm.power_of(page) == d.cards["base:oathsworn_page"]["power"] + 1 and gm.power_of(plain) == d.cards["base:recruit"]["power"], "with_keyword: Legacy page +1, plain Recruit unchanged")
 	check(Describe.effect(d, {"op": "buff", "target": "all_allies", "power": 1, "health": 1, "with_keyword": "legacy"}).contains("all allies with Legacy"), "described with the keyword")
 	# Granting Rivalry marks a Rival straight away
 	var foe = gm.summon(1, "base:troll")

@@ -19,6 +19,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bitter_contender",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bitter Contender cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -26,6 +38,18 @@
             ]
           },
           "text": "Add a Blood Feud to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:blood_feud",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Blood Feud cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -37,6 +61,18 @@
           "text": "Unlock the Feud Ledger relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:feud_hound",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Feud Hound cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -46,7 +82,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:call_out",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Call Out cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -59,6 +107,18 @@
             ]
           },
           "text": "Your Sworn Challengers start with Whetstone"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ash_guard",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ash Guard cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ]
     },
@@ -80,6 +140,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:burrow_tick",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Burrow Tick cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -87,6 +159,18 @@
             ]
           },
           "text": "Add a Hatching Swarm to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hatching_swarm",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hatching Swarm cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -98,6 +182,18 @@
           "text": "Unlock the Amber Clutch relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:brood_warden",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Brood Warden cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -107,7 +203,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:lay_eggs",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Lay Eggs cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -120,6 +228,18 @@
             ]
           },
           "text": "Your Skittering Matrons start with Padded Vest"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bone_wisp",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bone Wisp cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ]
     },
@@ -141,6 +261,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:blade_initiate",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Blade Initiate cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -148,6 +280,18 @@
             ]
           },
           "text": "Add a Oath Renewed to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:banner_of_oaths",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Banner of Oaths cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -159,6 +303,18 @@
           "text": "Unlock the Oakheart Signet relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:oathsworn_page",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Oathsworn Page cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -168,7 +324,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:oath_renewed",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Oath Renewed cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -181,6 +349,18 @@
             ]
           },
           "text": "Your Veterans of the Oak start with Padded Vest"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:edge_warden",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Edge Warden cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ]
     },
@@ -202,6 +382,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:raw_levy",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Raw Levy cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -209,6 +401,18 @@
             ]
           },
           "text": "Add a Muster Horn to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:muster_horn",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Muster Horn cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -220,6 +424,18 @@
           "text": "Unlock the Marshal's Baton relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:recruit",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Ashen Recruit cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -229,7 +445,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:call_to_colours",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Call to Colours cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -242,6 +470,18 @@
             ]
           },
           "text": "Your Levy Captains start with Padded Vest"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:drill_yard_sergeant",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Drill-Yard Sergeant cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ]
     }

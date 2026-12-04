@@ -45,7 +45,7 @@
       "id": "expansion1:relic_brass_bounty_ledger",
       "name": "Brass Bounty Ledger",
       "rarity": "epic",
-      "text": "Quenna only. While Quenna is on the board, Bounties pay 2 more gold and heal your Nexus 1.",
+      "text": "Quenna only. While Quenna is on the board, Bounties pay 2 more gold and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -57,7 +57,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [

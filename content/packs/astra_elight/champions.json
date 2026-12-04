@@ -6,6 +6,18 @@
       "id": "astra_elight:champ_elight_aurelian",
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:elight_initiate",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Initiate of Light cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -13,6 +25,18 @@
             ]
           },
           "text": "Add a Divine Oracle to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:elight_divine_blessing",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Divine Blessing cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -24,6 +48,18 @@
           "text": "Unlock the Sunforged Censer relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:elight_shield",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Shield of the Faithful cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -33,7 +69,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:elight_retribution",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Holy Retribution cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:elight_inquisitor",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Inquisitor of Dawn cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "name": "Aurelian",

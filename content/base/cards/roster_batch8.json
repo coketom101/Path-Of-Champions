@@ -58,8 +58,8 @@
       "name": "Greyward Pilgrim",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "gloom"
       ],
@@ -185,7 +185,7 @@
       "id": "base:last_coin",
       "name": "Last Coin",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "fast",
       "text": "Grant an ally +3|+0 this round. If your Nexus has 10 or less, it also gets Lifesteal this round.",
       "effects": [
@@ -224,8 +224,8 @@
       "name": "Aldous Graymourn",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "gloom"
       ],
@@ -291,8 +291,8 @@
       "name": "Aldous, Debt Unpaid",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 5,
+      "power": 7,
+      "health": 6,
       "keywords": [
         "gloom",
         "lifesteal"
@@ -365,7 +365,7 @@
       "id": "base:fog_lullaby",
       "name": "Fog Lullaby",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "fast",
       "text": "Stun an enemy. Add 1 Dread.",
       "effects": [
@@ -390,8 +390,8 @@
       "name": "Moor Hound",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "fearsome",
         "quick_attack"
@@ -469,8 +469,8 @@
       "name": "Mordaunt Vale",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "fearsome"
       ],
@@ -523,8 +523,8 @@
       "name": "Mordaunt, the Long Night",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 7,
+      "power": 7,
+      "health": 8,
       "keywords": [
         "fearsome"
       ],
@@ -567,7 +567,7 @@
       "id": "base:pawn_ticket",
       "name": "Pawn Ticket",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Draw 1. Then if you have 5 or more cards in hand, add 1 Hoard.",
       "effects": [
@@ -601,8 +601,8 @@
       "name": "Keepsake Peddler",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -764,8 +764,8 @@
       "name": "Corra Tallowmere",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -851,8 +851,8 @@
       "name": "Corra, Keeper of Debts",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "keywords": [],
       "abilities": [
         {
@@ -915,8 +915,8 @@
       "name": "Pattern Apprentice",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "augment"
       ],
@@ -1020,8 +1020,8 @@
       "name": "Liesl Vantorre",
       "type": "unit",
       "cost": 2,
-      "power": 1,
-      "health": 3,
+      "power": 2,
+      "health": 4,
       "keywords": [
         "augment"
       ],
@@ -1054,8 +1054,8 @@
       "name": "Liesl, Weaver of Mornings",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "keywords": [
         "augment"
       ],

@@ -261,14 +261,14 @@
         "image": "images/rev_guardian.webp"
       },
       "cost": 2,
-      "health": 4,
+      "health": 5,
       "id": "astra_rev:rev_guardian",
       "keywords": [
         "tough",
         "astra_rev:rev_preservation"
       ],
       "name": "Guardian of the Seal",
-      "power": 2,
+      "power": 3,
       "rarity": "rare",
       "text": "When summoned: Awakening 3 and heal your Nexus 1.",
       "type": "unit"
@@ -482,13 +482,13 @@
         "image": "images/rev_prophet.webp"
       },
       "cost": 3,
-      "health": 4,
+      "health": 5,
       "id": "astra_rev:rev_prophet",
       "keywords": [
         "astra_rev:rev_preservation"
       ],
       "name": "Prophet of Revelation",
-      "power": 2,
+      "power": 3,
       "rarity": "rare",
       "text": "When summoned: Awakening 5, then draw an Eternus from your deck.",
       "type": "unit"

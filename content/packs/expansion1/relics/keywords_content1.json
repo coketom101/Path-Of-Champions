@@ -5,7 +5,7 @@
       "id": "expansion1:relic_gallows_lockpick",
       "name": "Gallows Lockpick",
       "rarity": "epic",
-      "text": "Tansy only. Game Start: Filch 1 from the top of the enemy deck. When you steal a card, heal your Nexus 1.",
+      "text": "Tansy only. Game Start: Filch 1 from the top of the enemy deck. When you steal a card, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,7 +23,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [

@@ -7,7 +7,7 @@
       "rarity": "common",
       "archetype": "defence",
       "universal": true,
-      "text": "When you summon an ally with 1 Health, grant it +0|+2.",
+      "text": "When you summon an ally with 1 Health, grant it +0|+3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -16,7 +16,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -80,7 +80,7 @@
       "rarity": "common",
       "archetype": "universal",
       "universal": true,
-      "text": "When your Nexus first falls to half health in a battle, heal it 5.",
+      "text": "When your Nexus first falls to half health in a battle, heal it 6.",
       "abilities": [
         {
           "trigger": "nexus_half",
@@ -88,7 +88,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 5
+              "amount": 6
             }
           ]
         }
@@ -185,7 +185,7 @@
       "rarity": "common",
       "archetype": "self_damage",
       "universal": true,
-      "text": "When an ally survives damage, grant it +0|+1. Twice per round.",
+      "text": "When an ally survives damage, grant it +0|+2. Twice per round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -194,7 +194,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -215,7 +215,7 @@
       "rarity": "common",
       "archetype": "spells",
       "universal": true,
-      "text": "When you cast a spell, grant your weakest ally +1|+0 this round. Once per round.",
+      "text": "When you cast a spell, grant your weakest ally +2|+0 this round. Once per round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -223,7 +223,7 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -304,7 +304,7 @@
       "rarity": "common",
       "archetype": "swarm",
       "universal": true,
-      "text": "When you summon an ally that costs 1 or less, grant it +1|+0.",
+      "text": "When you summon an ally that costs 1 or less, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -312,7 +312,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -342,7 +342,7 @@
       "rarity": "common",
       "archetype": "elusive",
       "universal": true,
-      "text": "When you summon an ally with Elusive, grant it +1|+1.",
+      "text": "When you summon an ally with Elusive, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -350,8 +350,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -376,7 +376,7 @@
       "rarity": "common",
       "archetype": "challenger",
       "universal": true,
-      "text": "When you summon an ally with Challenger, grant it +1|+2.",
+      "text": "When you summon an ally with Challenger, grant it +2|+3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -384,8 +384,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -410,7 +410,7 @@
       "rarity": "common",
       "archetype": "heal",
       "universal": true,
-      "text": "When you heal, grant your weakest ally +0|+1. Twice per round.",
+      "text": "When you heal, grant your weakest ally +0|+2. Twice per round.",
       "abilities": [
         {
           "trigger": "you_heal",
@@ -419,7 +419,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -494,7 +494,7 @@
       "rarity": "common",
       "archetype": "tough",
       "universal": true,
-      "text": "When an ally with Tough blocks, grant it +2|+0 this round.",
+      "text": "When an ally with Tough blocks, grant it +3|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -502,7 +502,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             }
@@ -528,7 +528,7 @@
       "rarity": "common",
       "archetype": "heal",
       "universal": true,
-      "text": "Round End: Heal your weakest ally 2.",
+      "text": "Round End: Heal your weakest ally 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -536,7 +536,7 @@
             {
               "op": "heal",
               "target": "weakest_ally",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -577,7 +577,7 @@
       "rarity": "common",
       "archetype": "lone",
       "universal": true,
-      "text": "Round Start: If you have exactly one ally, grant it +1|+1.",
+      "text": "Round Start: If you have exactly one ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -585,8 +585,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -609,7 +609,7 @@
       "rarity": "common",
       "archetype": "first_card",
       "universal": true,
-      "text": "When you play your first card each round, heal your Nexus 1.",
+      "text": "When you play your first card each round, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -617,7 +617,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -725,7 +725,7 @@
       "rarity": "common",
       "archetype": "fearsome",
       "universal": true,
-      "text": "When you summon an ally with Fearsome, grant it +1|+1.",
+      "text": "When you summon an ally with Fearsome, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -733,8 +733,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -951,7 +951,7 @@
       "rarity": "rare",
       "archetype": "equipment",
       "universal": true,
-      "text": "When you equip an ally, Forge it 1. Once per round.",
+      "text": "When you equip an ally, Forge it 2. Once per round.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -959,7 +959,7 @@
             {
               "op": "forge",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -1017,7 +1017,7 @@
       "rarity": "rare",
       "archetype": "toll",
       "universal": true,
-      "text": "Round Start: If your Nexus has 10 or less, grant your allies +1|+0 this round.",
+      "text": "Round Start: If your Nexus has 10 or less, grant your allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1025,7 +1025,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1133,7 +1133,7 @@
       "rarity": "rare",
       "archetype": "swarm",
       "universal": true,
-      "text": "Round Start: If you have 4 or more allies, grant them +1|+0 this round.",
+      "text": "Round Start: If you have 4 or more allies, grant them +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1141,7 +1141,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1224,7 +1224,7 @@
       "rarity": "rare",
       "archetype": "discard",
       "universal": true,
-      "text": "When you discard a card, grant your weakest ally +1|+1. Twice per round.",
+      "text": "When you discard a card, grant your weakest ally +2|+2. Twice per round.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -1232,8 +1232,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1255,7 +1255,7 @@
       "rarity": "rare",
       "archetype": "heal",
       "universal": true,
-      "text": "Round End: Heal your Nexus 1 and all allies 1.",
+      "text": "Round End: Heal your Nexus 2 and all allies 2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1263,12 +1263,12 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -1280,7 +1280,7 @@
       "rarity": "rare",
       "archetype": "self_damage",
       "universal": true,
-      "text": "Round Start: If your strongest ally has 2 or more Health, deal 1 to it, then grant it +2|+0 this round.",
+      "text": "Round Start: If your strongest ally has 2 or more Health, deal 1 to it, then grant it +3|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1293,7 +1293,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             }
@@ -1370,7 +1370,7 @@
       "rarity": "rare",
       "archetype": "created",
       "universal": true,
-      "text": "When you create a card, grant your weakest ally +1|+0. Twice per round.",
+      "text": "When you create a card, grant your weakest ally +2|+0. Twice per round.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -1378,7 +1378,7 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -1400,7 +1400,7 @@
       "rarity": "rare",
       "archetype": "hand",
       "universal": true,
-      "text": "Round Start: If you have 6 or more cards in hand, grant your allies +1|+1 this round.",
+      "text": "Round Start: If you have 6 or more cards in hand, grant your allies +2|+2 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1408,8 +1408,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -1432,7 +1432,7 @@
       "rarity": "rare",
       "archetype": "last_breath",
       "universal": true,
-      "text": "When an ally dies, grant your strongest ally +1|+0. Twice per round.",
+      "text": "When an ally dies, grant your strongest ally +2|+0. Twice per round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1440,7 +1440,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -1487,7 +1487,7 @@
       "rarity": "rare",
       "archetype": "rivalry",
       "universal": true,
-      "text": "Round Start in round 3: Grant your strongest ally Rivalry and +1|+1.",
+      "text": "Round Start in round 3: Grant your strongest ally Rivalry and +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1501,8 +1501,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1614,7 +1614,7 @@
       "rarity": "epic",
       "archetype": "aggro",
       "universal": true,
-      "text": "The first two times each round an ally attacks, grant it +1|+0 and Overwhelm this round.",
+      "text": "The first two times each round an ally attacks, grant it +2|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1622,7 +1622,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             },
@@ -1645,7 +1645,7 @@
       "rarity": "epic",
       "archetype": "defence",
       "universal": true,
-      "text": "When an ally blocks, grant it +1|+2 this round.",
+      "text": "When an ally blocks, grant it +2|+3 this round.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1653,8 +1653,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "round"
             }
           ]
@@ -1667,7 +1667,7 @@
       "rarity": "epic",
       "archetype": "equipment",
       "universal": true,
-      "text": "When you equip an ally, grant it +1|+1 and draw 1. Once per round.",
+      "text": "When you equip an ally, grant it +2|+2 and draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1675,8 +1675,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -1748,7 +1748,7 @@
       "rarity": "epic",
       "archetype": "deck_burn",
       "universal": true,
-      "text": "Round Start: If the enemy has 10 or fewer cards in their deck, deal 2 to the enemy Nexus.",
+      "text": "Round Start: If the enemy has 10 or fewer cards in their deck, deal 3 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1756,7 +1756,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -1839,7 +1839,7 @@
       "rarity": "epic",
       "archetype": "brood",
       "universal": true,
-      "text": "When an allied Broodling dies, deal 1 to the enemy Nexus. Three times per round.",
+      "text": "When an allied Broodling dies, deal 2 to the enemy Nexus. Three times per round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1847,7 +1847,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -1984,7 +1984,7 @@
       "rarity": "epic",
       "archetype": "oathbound",
       "universal": true,
-      "text": "When your champion attacks, grant all allies +1|+0 this round.",
+      "text": "When your champion attacks, grant all allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1992,7 +1992,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -2050,7 +2050,7 @@
       "rarity": "legendary",
       "archetype": "frostbite",
       "universal": true,
-      "text": "When you Frostbite an enemy, give it 1 Wither and deal 1 to the enemy Nexus. Twice per round.",
+      "text": "When you Frostbite an enemy, give it 1 Wither and deal 2 to the enemy Nexus. Twice per round.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -2064,7 +2064,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -2085,7 +2085,7 @@
       "rarity": "legendary",
       "archetype": "aggro",
       "universal": true,
-      "text": "When you summon an ally, grant it +2|+0. Round Start: Deal 1 to your Nexus. (You can hold only one Pact.)",
+      "text": "When you summon an ally, grant it +3|+0. Round Start: Deal 1 to your Nexus. (You can hold only one Pact.)",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2093,7 +2093,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "permanent"
             }
@@ -2121,7 +2121,7 @@
       "rarity": "legendary",
       "archetype": "defence",
       "universal": true,
-      "text": "When you summon an ally, grant it +0|+2. Round End: The enemy draws 1. (You can hold only one Pact.)",
+      "text": "When you summon an ally, grant it +0|+3. Round End: The enemy draws 1. (You can hold only one Pact.)",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2130,7 +2130,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ]
@@ -2157,7 +2157,7 @@
       "rarity": "legendary",
       "archetype": "draw",
       "universal": true,
-      "text": "Round Start: Reduce the cost of the costliest card in your hand by 2. Round End: Heal the enemy Nexus 2. (You can hold only one Pact.)",
+      "text": "Round Start: Reduce the cost of the costliest card in your hand by 2. Round End: Heal the enemy Nexus 3. (You can hold only one Pact.)",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2175,7 +2175,7 @@
             {
               "op": "heal",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -2191,7 +2191,7 @@
       "rarity": "legendary",
       "archetype": "spells",
       "universal": true,
-      "text": "When you cast a spell, grant all allies +1|+0 this round and draw 1. Once per round.",
+      "text": "When you cast a spell, grant all allies +2|+0 this round and draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2199,7 +2199,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             },
@@ -2299,7 +2299,7 @@
       "rarity": "legendary",
       "archetype": "landmarks",
       "universal": true,
-      "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant your allies +1|+1.",
+      "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2317,8 +2317,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -2337,7 +2337,7 @@
       "rarity": "legendary",
       "archetype": "big",
       "universal": true,
-      "text": "When you summon an ally that costs 5 or more, grant it +3|+3 and Overwhelm, and draw 1.",
+      "text": "When you summon an ally that costs 5 or more, grant it +4|+4 and Overwhelm, and draw 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2345,8 +2345,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             },
             {
@@ -2385,7 +2385,7 @@
       "rarity": "legendary",
       "archetype": "champion",
       "universal": true,
-      "text": "Round Start: Grant your champions on the board +1|+1.",
+      "text": "Round Start: Grant your champions on the board +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2393,8 +2393,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -2407,7 +2407,7 @@
       "rarity": "legendary",
       "archetype": "pickpocket",
       "universal": true,
-      "text": "Round Start from round 3: Filch 1 from the top of the enemy deck. When you steal a card or unit, grant your allies +1|+0 this round. Once per round.",
+      "text": "Round Start from round 3: Filch 1 from the top of the enemy deck. When you steal a card or unit, grant your allies +2|+0 this round. Once per round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2431,7 +2431,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -2764,7 +2764,7 @@
       "rarity": "common",
       "archetype": "inspire",
       "universal": true,
-      "text": "When you summon an ally with Inspire or Herald, grant it +1|+1.",
+      "text": "When you summon an ally with Inspire or Herald, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2772,8 +2772,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],

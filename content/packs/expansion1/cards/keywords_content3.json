@@ -6,8 +6,8 @@
       "name": "Dain Corrowmark",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "rivalry"
       ],
@@ -39,8 +39,8 @@
       "name": "Dain, the Unrivalled",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "challenger",
         "rivalry"
@@ -76,8 +76,8 @@
       "name": "Vessa Hivecroft",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "keywords": [
         "brood"
       ],
@@ -123,8 +123,8 @@
       "name": "Vessa, Mother of Thousands",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "brood"
       ],
@@ -173,8 +173,8 @@
       "name": "Hallam Oakes",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "legacy"
       ],
@@ -215,8 +215,8 @@
       "name": "Hallam, the Oath Unbroken",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "tough",
         "legacy"
@@ -257,8 +257,8 @@
       "name": "Ebba Stonemarch",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -299,8 +299,8 @@
       "name": "Ebba, Lord Marshal",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {

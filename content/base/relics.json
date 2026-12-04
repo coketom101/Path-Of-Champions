@@ -22,14 +22,14 @@
       "id": "base:relic_ember_coal",
       "name": "Ember Coal",
       "rarity": "common",
-      "text": "Round Start: Deal 1 to the enemy Nexus.",
+      "text": "Round Start: Deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "damage",
-              "amount": 1,
+              "amount": 2,
               "target": "enemy_nexus"
             }
           ]
@@ -40,14 +40,14 @@
       "id": "base:relic_sturdy_boots",
       "name": "Sturdy Boots",
       "rarity": "common",
-      "text": "Round End: Heal your Nexus 1.",
+      "text": "Round End: Heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
               "op": "heal",
-              "amount": 1,
+              "amount": 2,
               "target": "own_nexus"
             }
           ]
@@ -75,14 +75,14 @@
       "id": "base:relic_war_horn",
       "name": "War Horn",
       "rarity": "rare",
-      "text": "When an ally survives damage, grant it +1|+0. Once per round.",
+      "text": "When an ally survives damage, grant it +2|+0. Once per round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
           "effects": [
             {
               "op": "buff",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "target": "event_unit"
@@ -150,15 +150,15 @@
       "id": "base:relic_crimson_vial",
       "name": "Crimson Vial",
       "rarity": "epic",
-      "text": "Veyra only. Round Start: Grant all allies +1|+1, then deal 1 to them.",
+      "text": "Veyra only. Round Start: Grant all allies +2|+2, then deal 1 to them.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "buff",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "target": "all_allies"
             },
@@ -238,7 +238,7 @@
       "id": "base:relic_ferrymans_coin",
       "name": "Ferryman's Coin",
       "rarity": "epic",
-      "text": "Corvin only. When an ally dies, grant your strongest ally +1|+1. Once per round.",
+      "text": "Corvin only. When an ally dies, grant your strongest ally +2|+2. Once per round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -246,8 +246,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -628,7 +628,7 @@
       "name": "Rime Pin",
       "rarity": "common",
       "archetype": "frostbite",
-      "text": "When you Frostbite an enemy, deal 1 to it. Once per round.",
+      "text": "When you Frostbite an enemy, deal 2 to it. Once per round.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -636,7 +636,7 @@
             {
               "op": "damage",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -671,7 +671,7 @@
       "name": "Winter's Hold",
       "rarity": "epic",
       "archetype": "frostbite",
-      "text": "When you Frostbite an enemy, grant your strongest ally +1|+0 this round. Once per round. Round Start from round 3: Frostbite a random enemy.",
+      "text": "When you Frostbite an enemy, grant your strongest ally +2|+0 this round. Once per round. Round Start from round 3: Frostbite a random enemy.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -679,7 +679,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -710,7 +710,7 @@
       "name": "Scar Salve",
       "rarity": "common",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, heal your Nexus 1. Once per round.",
+      "text": "When an ally survives damage, heal your Nexus 2. Once per round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -718,7 +718,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -732,7 +732,7 @@
       "name": "Bramble Clasp",
       "rarity": "rare",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, deal 1 to the enemy Nexus. Twice per round.",
+      "text": "When an ally survives damage, deal 2 to the enemy Nexus. Twice per round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -740,7 +740,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -754,7 +754,7 @@
       "name": "Martyr's Brand",
       "rarity": "epic",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, grant it +1|+1. Twice per round.",
+      "text": "When an ally survives damage, grant it +2|+2. Twice per round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -762,8 +762,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -796,7 +796,7 @@
       "name": "Inkwell of Sparks",
       "rarity": "rare",
       "archetype": "spells",
-      "text": "When you cast a spell, deal 1 to the weakest enemy. Once per round.",
+      "text": "When you cast a spell, deal 2 to the weakest enemy. Once per round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -804,7 +804,7 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -838,7 +838,7 @@
       "name": "Leather Strap",
       "rarity": "common",
       "archetype": "equipment",
-      "text": "When you equip an ally, grant it +0|+1.",
+      "text": "When you equip an ally, grant it +0|+2.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -847,7 +847,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -880,7 +880,7 @@
       "name": "Starforged Anvil",
       "rarity": "epic",
       "archetype": "equipment",
-      "text": "When you summon an ally, Forge it 1. Once per round.",
+      "text": "When you summon an ally, Forge it 2. Once per round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -888,7 +888,7 @@
             {
               "op": "forge",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -902,7 +902,7 @@
       "name": "Mason's Level",
       "rarity": "common",
       "archetype": "landmarks",
-      "text": "When you play a landmark, heal your Nexus 2.",
+      "text": "When you play a landmark, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -910,7 +910,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -946,7 +946,7 @@
       "name": "Ashen Hourglass",
       "rarity": "epic",
       "archetype": "landmarks",
-      "text": "When an allied countdown completes, advance your other landmarks 1 and grant all allies +1|+0 this round. Once per round.",
+      "text": "When an allied countdown completes, advance your other landmarks 1 and grant all allies +2|+0 this round. Once per round.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -959,7 +959,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -975,7 +975,7 @@
       "name": "Rally Whistle",
       "rarity": "common",
       "archetype": "swarm",
-      "text": "When you summon an ally, grant it +1|+0 this round. Once per round.",
+      "text": "When you summon an ally, grant it +2|+0 this round. Once per round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -983,7 +983,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -999,7 +999,7 @@
       "name": "Warren Lantern",
       "rarity": "rare",
       "archetype": "swarm",
-      "text": "Round Start: If you have 4 or more allies, grant them all +1|+0 this round.",
+      "text": "Round Start: If you have 4 or more allies, grant them all +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1007,7 +1007,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1048,7 +1048,7 @@
       "name": "Grave Lily",
       "rarity": "common",
       "archetype": "revive",
-      "text": "When an ally dies, heal your Nexus 1. Once per round.",
+      "text": "When an ally dies, heal your Nexus 2. Once per round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1056,7 +1056,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -1188,7 +1188,7 @@
       "name": "Tinker's Pouch",
       "rarity": "common",
       "archetype": "discard",
-      "text": "When you discard a card, heal your Nexus 1. Once per round.",
+      "text": "When you discard a card, heal your Nexus 2. Once per round.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -1196,7 +1196,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -1210,7 +1210,7 @@
       "name": "Scrap Sack",
       "rarity": "rare",
       "archetype": "discard",
-      "text": "When you discard a card, grant your strongest ally +1|+0 this round. Twice per round.",
+      "text": "When you discard a card, grant your strongest ally +2|+0 this round. Twice per round.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -1218,7 +1218,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1234,7 +1234,7 @@
       "name": "Tinderbox",
       "rarity": "epic",
       "archetype": "discard",
-      "text": "When you discard a card, deal 1 to the enemy Nexus. Twice per round.",
+      "text": "When you discard a card, deal 2 to the enemy Nexus. Twice per round.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -1242,7 +1242,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -1256,7 +1256,7 @@
       "name": "Feather Charm",
       "rarity": "common",
       "archetype": "elusive",
-      "text": "When an Elusive ally strikes the enemy Nexus, grant it +1|+0. Once per round.",
+      "text": "When an Elusive ally strikes the enemy Nexus, grant it +2|+0. Once per round.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -1264,7 +1264,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -1306,7 +1306,7 @@
       "name": "Skyroad Map",
       "rarity": "epic",
       "archetype": "elusive",
-      "text": "When an Elusive ally strikes the enemy Nexus, deal 2 more to it. Once per round.",
+      "text": "When an Elusive ally strikes the enemy Nexus, deal 3 more to it. Once per round.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -1314,7 +1314,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -1334,7 +1334,7 @@
       "name": "Stoneroot Heart",
       "rarity": "legendary",
       "archetype": "universal",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your weakest ally +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1351,8 +1351,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]

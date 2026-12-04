@@ -6,8 +6,8 @@
       "name": "Bitter Contender",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "rivalry"
       ],
@@ -90,7 +90,7 @@
       "id": "base:call_out",
       "name": "Call Out",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Grant an ally Rivalry and +1|+0 this round.",
       "effects": [
@@ -141,8 +141,8 @@
       "name": "Burrow Tick",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "brood"
       ],
@@ -234,7 +234,7 @@
       "id": "base:lay_eggs",
       "name": "Lay Eggs",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Grant an ally Brood 2.",
       "effects": [
@@ -281,8 +281,8 @@
       "name": "Oathsworn Page",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "oathbound",
         "legacy"
@@ -335,7 +335,7 @@
       "id": "base:banner_of_oaths",
       "name": "Banner of Oaths",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
       "text": "Grant an ally Oathbound and Legacy.",
       "effects": [
@@ -385,8 +385,8 @@
       "name": "Raw Levy",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "warcry"
       ],
@@ -402,8 +402,8 @@
       "name": "Drill-Yard Sergeant",
       "type": "unit",
       "cost": 2,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "muster"
       ],

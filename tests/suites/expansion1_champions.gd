@@ -179,7 +179,7 @@ func test_exp1_sola():
 	var sola = gm.players[0]["board"][0]
 	var base_power = d.cards["base:recruit"]["power"]
 	check(gm.players[0]["board"].size() == 1 and sola["card"] == "expansion1:sola", "Sola grafts the recruit into herself")
-	check(sola["power"] == 2 + base_power + 1 and gm.has_kw(sola, "elusive"), "she keeps its Power, keywords and +1|+1: %d" % sola["power"])
+	check(sola["power"] == d.cards["expansion1:sola"]["power"] + base_power + 1 and gm.has_kw(sola, "elusive"), "she keeps its Power, keywords and +1|+1: %d" % sola["power"])
 	# Grafting Knife: two more grafts level her
 	put(gm, 0, "base:recruit")
 	put(gm, 0, "base:recruit")
@@ -347,5 +347,5 @@ func test_exp1_juniper():
 	check(play_on(gm), "Wind-Up Sparrow, the 3rd card")
 	var sparrow = gm.players[0]["board"][1]
 	check(sparrow["power"] == 3, "the Sparrow as a 3rd card: +2|+2")
-	check(jun["power"] == 4 and gm.players[0]["counters"]["flurries"] == 1, "Juniper: +2|+1 and a Flurry")
+	check(jun["power"] == d.cards["expansion1:juniper"]["power"] + 2 and gm.players[0]["counters"]["flurries"] == 1, "Juniper: +2|+1 and a Flurry")
 	completed = true

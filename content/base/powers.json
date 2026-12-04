@@ -5,7 +5,7 @@
       "id": "base:power_red_harvest",
       "name": "Red Harvest",
       "rarity": "epic",
-      "text": "When an ally survives non-combat damage, grant it +2|+2 and drain 3 from the enemy Nexus. Draw 1 if it is a champion. Once per round.",
+      "text": "When an ally survives non-combat damage, grant it +3|+3 and drain 4 from the enemy Nexus. Draw 1 if it is a champion. Once per round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -20,14 +20,14 @@
           "effects": [
             {
               "op": "buff",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent",
               "target": "event_unit"
             },
             {
               "op": "drain",
-              "amount": 3,
+              "amount": 4,
               "target": "enemy_nexus"
             },
             {
@@ -64,7 +64,7 @@
       "id": "base:power_tempered_steel",
       "name": "Tempered Steel",
       "rarity": "rare",
-      "text": "The first time each round you equip an ally, grant it +1|+1.",
+      "text": "The first time each round you equip an ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -74,8 +74,8 @@
           "effects": [
             {
               "op": "buff",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "target": "event_unit"
             }
@@ -104,14 +104,14 @@
       "id": "base:power_deep_roots",
       "name": "Deep Roots",
       "rarity": "common",
-      "text": "Round Start: Heal your Nexus 1.",
+      "text": "Round Start: Heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "heal",
-              "amount": 1,
+              "amount": 2,
               "target": "own_nexus"
             }
           ]
@@ -122,14 +122,14 @@
       "id": "base:power_kindling",
       "name": "Kindling",
       "rarity": "common",
-      "text": "Round Start: Deal 1 to a random enemy.",
+      "text": "Round Start: Deal 2 to a random enemy.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "damage",
-              "amount": 1,
+              "amount": 2,
               "target": "random_enemy"
             }
           ]
@@ -157,7 +157,7 @@
       "id": "base:power_war_banner",
       "name": "War Banner",
       "rarity": "rare",
-      "text": "Round End: Grant all allies +0|+1.",
+      "text": "Round End: Grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -165,7 +165,7 @@
             {
               "op": "buff",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
               "target": "all_allies"
             }

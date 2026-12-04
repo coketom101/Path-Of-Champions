@@ -150,3 +150,7 @@
 ## Star power rework (2026-12-04)
 - With all six stars at level 30 most champions beat Nightmare Ashen Road nearly every time in bot simulations, even at Normal power; Story is easier still. The adventure flow thread is raising enemy Nexus with run power and adding enemy node effects to balance this.
 - Bot simulations do not use every star well (choices, timing), so a human player may find some stars stronger or weaker than the numbers say.
+
+## Power pass (2026-12-04)
+- Player powers, relics, items and cards are all stronger; enemies are unchanged here. Expect high win rates until the adventure flow thread's enemy node effects and Nexus growth land and are tuned.
+- A few power and relic texts could not be matched by the pass and were left at their old numbers (listed by the script as SKIPPED).

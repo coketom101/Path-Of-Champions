@@ -5,7 +5,7 @@
       "id": "base:relic_copper_lancet",
       "name": "Copper Lancet",
       "rarity": "epic",
-      "text": "Maren only. Game Start: Add 2 Mended. Round Start: Heal your Nexus 1.",
+      "text": "Maren only. Game Start: Add 2 Mended. Round Start: Heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,7 +23,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }

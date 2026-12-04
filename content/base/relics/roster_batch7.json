@@ -45,7 +45,7 @@
       "id": "base:relic_bronze_matin_bell",
       "name": "Bronze Matin Bell",
       "rarity": "epic",
-      "text": "Ilse only. When you play your first card each round, heal your Nexus 1 and gain 1 spell mana.",
+      "text": "Ilse only. When you play your first card each round, heal your Nexus 2 and gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -53,7 +53,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "gain_spell_mana",
@@ -78,7 +78,7 @@
       "id": "base:relic_moss_grown_bell",
       "name": "Moss-Grown Bell",
       "rarity": "epic",
-      "text": "Kettu only. Game Start: Gain 1 mana gem. Round Start: If you have 8 or more mana gems, heal your Nexus 2.",
+      "text": "Kettu only. Game Start: Gain 1 mana gem. Round Start: If you have 8 or more mana gems, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -95,7 +95,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [

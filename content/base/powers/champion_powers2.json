@@ -9,7 +9,7 @@
       "universal": true,
       "champion": "base:champ_veyra",
       "weight": 3,
-      "text": "Round Start: Deal 1 to your weakest ally, then grant it +1|+1.",
+      "text": "Round Start: Deal 1 to your weakest ally, then grant it +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -22,8 +22,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -48,7 +48,7 @@
       "universal": true,
       "champion": "base:champ_orla",
       "weight": 3,
-      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +0|+1.",
+      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -66,7 +66,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -81,7 +81,7 @@
       "universal": true,
       "champion": "base:champ_kael",
       "weight": 3,
-      "text": "When you summon Kael, grant him +1|+1 and Quick Attack.",
+      "text": "When you summon Kael, grant him +2|+2 and Quick Attack.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -89,8 +89,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -117,7 +117,7 @@
       "universal": true,
       "champion": "base:champ_ysolde",
       "weight": 3,
-      "text": "Game Start: Create a Frost Obelisk in hand. When an allied countdown ends, heal your Nexus 2.",
+      "text": "Game Start: Create a Frost Obelisk in hand. When an allied countdown ends, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -134,7 +134,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -188,7 +188,7 @@
       "universal": true,
       "champion": "base:champ_corvin",
       "weight": 3,
-      "text": "Game Start: Add 1 to allies died (for Corvin's level-up). When an ally dies, heal your Nexus 1. Once per round.",
+      "text": "Game Start: Add 1 to allies died (for Corvin's level-up). When an ally dies, heal your Nexus 2. Once per round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -206,7 +206,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -223,7 +223,7 @@
       "universal": true,
       "champion": "base:champ_nerra",
       "weight": 3,
-      "text": "Game Start: Create a Reef Runner in hand. When an ally with Elusive strikes the enemy Nexus, heal your Nexus 1.",
+      "text": "Game Start: Create a Reef Runner in hand. When an ally with Elusive strikes the enemy Nexus, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -240,7 +240,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -260,7 +260,7 @@
       "universal": true,
       "champion": "base:champ_kaito",
       "weight": 3,
-      "text": "Game Start: Add 1 Ascension. Round Start: If Kaito is on the board, heal your Nexus 1.",
+      "text": "Game Start: Add 1 Ascension. Round Start: If Kaito is on the board, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -278,7 +278,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -333,7 +333,7 @@
       "universal": true,
       "champion": "base:champ_gorm",
       "weight": 3,
-      "text": "Game Start: Summon a Morsel. When Gorm levels up, heal your Nexus 4.",
+      "text": "Game Start: Summon a Morsel. When Gorm levels up, heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -350,7 +350,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 4
+              "amount": 5
             }
           ],
           "conditions": [
@@ -446,7 +446,7 @@
       "universal": true,
       "champion": "base:champ_grask",
       "weight": 3,
-      "text": "Game Start: Add 1 Rage. When an ally survives damage, grant it +1|+0 this round. Once per round.",
+      "text": "Game Start: Add 1 Rage. When an ally survives damage, grant it +2|+0 this round. Once per round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -464,7 +464,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -512,7 +512,7 @@
       "universal": true,
       "champion": "base:champ_hessa",
       "weight": 3,
-      "text": "When you summon an ally, Forge it 1. Once per round.",
+      "text": "When you summon an ally, Forge it 2. Once per round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -520,7 +520,7 @@
             {
               "op": "forge",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -537,7 +537,7 @@
       "universal": true,
       "champion": "base:champ_mirela",
       "weight": 3,
-      "text": "When you Foresee, grant your weakest ally +1|+0. Once per round.",
+      "text": "When you Foresee, grant your weakest ally +2|+0. Once per round.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -545,7 +545,7 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -586,7 +586,7 @@
       "universal": true,
       "champion": "base:champ_rhoswen",
       "weight": 3,
-      "text": "When an ally blocks, grant it +0|+2 this round.",
+      "text": "When an ally blocks, grant it +0|+3 this round.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -595,7 +595,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "round"
             }
           ]
@@ -610,7 +610,7 @@
       "universal": true,
       "champion": "base:champ_tova",
       "weight": 3,
-      "text": "Game Start: Add 1 Command. When an ally with Support attacks, grant it +1|+1 this round.",
+      "text": "Game Start: Add 1 Command. When an ally with Support attacks, grant it +2|+2 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -628,8 +628,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -650,7 +650,7 @@
       "universal": true,
       "champion": "base:champ_skarn",
       "weight": 3,
-      "text": "Game Start: Add 1 to cards discarded (for Skarn's level-up). When you discard a card, grant your weakest ally +1|+0. Once per round.",
+      "text": "Game Start: Add 1 to cards discarded (for Skarn's level-up). When you discard a card, grant your weakest ally +2|+0. Once per round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -668,7 +668,7 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -772,7 +772,7 @@
       "universal": true,
       "champion": "base:champ_sefa",
       "weight": 3,
-      "text": "Game Start: Add 1 Rekindled. Round End: If Sefa is on the board, heal your Nexus 1.",
+      "text": "Game Start: Add 1 Rekindled. Round End: If Sefa is on the board, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -790,7 +790,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -810,7 +810,7 @@
       "universal": true,
       "champion": "base:champ_hollis",
       "weight": 3,
-      "text": "Game Start: Create a Waymarker Stone in hand. When you play a landmark, heal your Nexus 2. Once per round.",
+      "text": "Game Start: Create a Waymarker Stone in hand. When you play a landmark, heal your Nexus 3. Once per round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -827,7 +827,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -850,7 +850,7 @@
       "universal": true,
       "champion": "base:champ_vesna",
       "weight": 3,
-      "text": "Game Start: Create a Rummage in hand. When you discard a card, deal 1 to the enemy Nexus. Once per round.",
+      "text": "Game Start: Create a Rummage in hand. When you discard a card, deal 2 to the enemy Nexus. Once per round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -867,7 +867,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -983,7 +983,7 @@
       "universal": true,
       "champion": "base:champ_ilse",
       "weight": 3,
-      "text": "Game Start: Add 1 Dawn. When you play your first card each round, grant your weakest ally +0|+1.",
+      "text": "Game Start: Add 1 Dawn. When you play your first card each round, grant your weakest ally +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1002,7 +1002,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1089,7 +1089,7 @@
       "universal": true,
       "champion": "base:champ_mordaunt",
       "weight": 3,
-      "text": "Game Start: Add 1 Dread. When you summon an ally with Fearsome, grant it +1|+0.",
+      "text": "Game Start: Add 1 Dread. When you summon an ally with Fearsome, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1107,7 +1107,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -1192,7 +1192,7 @@
       "universal": true,
       "champion": "base:champ_maren",
       "weight": 3,
-      "text": "Game Start: Add 1 Mended. Round Start: Heal your Nexus 1.",
+      "text": "Game Start: Add 1 Mended. Round Start: Heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1210,7 +1210,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -1224,7 +1224,7 @@
       "universal": true,
       "champion": "base:champ_anselm",
       "weight": 3,
-      "text": "Game Start: Add 1 Return. When you summon an ally while Anselm is on the board, heal your Nexus 1. Once per round.",
+      "text": "Game Start: Add 1 Return. When you summon an ally while Anselm is on the board, heal your Nexus 2. Once per round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1242,7 +1242,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -1265,7 +1265,7 @@
       "universal": true,
       "champion": "base:champ_oswin",
       "weight": 3,
-      "text": "Game Start: Add 3 to cards Tossed (for Oswin's level-up). When you summon an ally with Deep, grant it +1|+1.",
+      "text": "Game Start: Add 3 to cards Tossed (for Oswin's level-up). When you summon an ally with Deep, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1283,8 +1283,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],

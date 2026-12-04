@@ -6,7 +6,7 @@ const BatchSim = preload("res://src/sim/batch_sim.gd")
 func test_retuned_numbers():
 	check(db.cards["base:skarn"]["abilities"][0]["effects"][1]["amount"] == 1, "Skarn draws 1 when summoned")
 	check(not db.decks["base:starter_skarn"]["cards"].has("base:clear_the_clutter"), "no self-Toss in Skarn's starter")
-	check(db.cards["base:lio"]["power"] == 3 and db.cards["base:lio"]["level_up"]["at_least"] == 5, "Lio 3 Power, levels after 5 spells")
+	check(db.cards["base:lio"]["power"] == 4 and db.cards["base:lio"]["level_up"]["at_least"] == 5, "Lio 4 Power, levels after 5 spells")
 	check(db.cards["base:lio_2"]["keywords"].has("quick_attack"), "levelled Lio has Quick Attack")
 	for id in ["base:starter_skarn", "base:starter_lio"]:
 		check(db.deck_list(id).size() == 25, id + " has 25 cards")

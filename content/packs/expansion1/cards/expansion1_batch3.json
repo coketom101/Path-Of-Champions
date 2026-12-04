@@ -6,8 +6,8 @@
       "name": "Horn-Bearer",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "keywords": [],
       "abilities": [
         {
@@ -30,8 +30,8 @@
       "name": "Steppe Outrider",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "scout"
       ],
@@ -133,8 +133,8 @@
       "name": "Dagny Hornblow",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -172,8 +172,8 @@
       "name": "Dagny, Thunder of the Steppe",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -212,7 +212,7 @@
       "id": "expansion1:wanted_poster",
       "name": "Wanted Poster",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Mark an enemy (Vulnerable). Draw 1.",
       "effects": [
@@ -238,8 +238,8 @@
       "name": "Tracker Hound",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [],
       "abilities": [
         {
@@ -350,8 +350,8 @@
       "name": "Quenna Halloway",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -414,8 +414,8 @@
       "name": "Quenna, Every Name Collected",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -552,8 +552,8 @@
       "name": "Gearwork Tinkerer",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [],
       "abilities": [
         {
@@ -609,8 +609,8 @@
       "name": "Juniper Quickwick",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -665,8 +665,8 @@
       "name": "Juniper, the Mainspring",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 4,
+      "power": 6,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {

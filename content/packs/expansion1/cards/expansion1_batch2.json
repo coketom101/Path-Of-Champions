@@ -5,7 +5,7 @@
       "id": "expansion1:pact_of_blades",
       "name": "Pact of Blades",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Grant an ally +3|+3. Take the Debt of Blood (Round Start: pay 1 from your Nexus; repaid when an ally kills).",
       "effects": [
@@ -229,8 +229,8 @@
       "name": "Tithemarket Bailiff",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -493,8 +493,8 @@
       "name": "Severine Marrow",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 5,
+      "power": 3,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -564,8 +564,8 @@
       "name": "Severine, Holder of Every Note",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 7,
+      "power": 5,
+      "health": 8,
       "keywords": [],
       "abilities": [
         {
@@ -705,7 +705,7 @@
       "id": "expansion1:kiln_lesson",
       "name": "Kiln Lesson",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "slow",
       "text": "Kill an enemy with 3 or less Power.",
       "effects": [
@@ -736,8 +736,8 @@
       "name": "Clay Apprentice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [],
       "abilities": [
         {
@@ -1200,8 +1200,8 @@
       "name": "Nim, Finished Thought",
       "type": "unit",
       "cost": 2,
-      "power": 6,
-      "health": 7,
+      "power": 7,
+      "health": 8,
       "keywords": [],
       "abilities": [
         {
@@ -2759,8 +2759,8 @@
       "name": "Nim",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -4121,8 +4121,8 @@
       "name": "Nim, Half-Formed",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -5601,7 +5601,7 @@
       "id": "expansion1:grafting_knife",
       "name": "Grafting Knife",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Graft an ally into your strongest other ally (it keeps the ally's Power, Health and keywords).",
       "effects": [
@@ -5622,8 +5622,8 @@
       "name": "Budding Sapling",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "keywords": [],
       "abilities": [
         {
@@ -5783,8 +5783,8 @@
       "name": "Sola Brindlethorn",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -5827,8 +5827,8 @@
       "name": "Sola, Six-Fruit Warden",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
