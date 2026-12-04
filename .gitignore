@@ -4,4 +4,4 @@ __pycache__/
 *.tmp
 test_output.txt
 
-build/
+/build/

@@ -11,12 +11,21 @@ Music: 28 CC0 tracks from OpenGameArt by Joth, RandomMind, cynicmusic, nene, Ump
 Sound effects: CC0 packs from OpenGameArt by Kenney, rubberduck, JaggedStone, StarNinjas, lentikula and untamedpixels (collection). List: assets/sfx/CREDITS.md and the Credits screen.
 
 ## Run (Windows)
+Ready-made build: unzip `path-of-champions-<version>-windows.zip` and run `PathOfChampions.exe` (see "HOW TO RUN.txt" inside; no Godot needed).
+
+From the project:
 1. Download Godot 4 (standard build, 4.3 or newer; tested target 4.7.2).
 2. Open Godot, Import, choose `project.godot`, press F5.
 
 ## Run (Android)
 Install the APK from the releases folder (sideload; see ANDROID.md for the steps and the touch controls), or build it
 with `tools/android/build_apk.sh`. GitHub Actions builds it on every pull request ("android-apk" artifact).
+
+## Build the Windows .exe
+- GitHub: Actions > Build Windows > Run workflow (it also runs on `v*` tags). The game folder is uploaded as an artifact, and a second job starts the .exe on a Windows runner with `--smoke-test`.
+- Locally (Linux or Git Bash, needs Godot 4.7.2 and its export templates): `tools/windows/build_windows.sh <godot> build` writes `build/path-of-champions-<version>-windows.zip`.
+- In the Godot editor: Project > Export > Windows Desktop, then copy the `art` folder next to the .exe (art/ is not packed into the .pck).
+- Check any build: `PathOfChampions.console.exe --headless -- --smoke-test` must end with `0 failed`.
 
 ## Test
 - Engine and screen: `run_tests.bat "C:\path\to\Godot_vX_console.exe"` (output saved to `test_output.txt`)

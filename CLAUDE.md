@@ -9,6 +9,7 @@ The code lives at github.com/coketom101/path-of-champions. Several threads work 
 - Docs: add your notes as a new section in PROGRESS.md (and KNOWN_ISSUES.md), never rewrite others' sections; when rebasing, keep both sides of such conflicts. Do not change `VERSION` in main.gd on a feature branch: the release thread bumps it on main and builds the zip in /mnt/project-files/releases/.
 - Art: commit display-size pictures with the content that needs them (see "Card art" below). Everything stays original: no Riot or other franchise characters, names, text or art.
 
+- Windows build: export_presets.cfg "Windows Desktop" + tools/windows/build_windows.sh (zip with art/ beside the .exe; art is never in the .pck) + .github/workflows/build-windows.yml (on demand and v* tags; runs `--smoke-test` on a Windows runner). Raw files the game reads by path must match the preset's include_filter ("*.json" today). Version bumps change main.VERSION and project.godot config/version together (a test checks). Check a build with `<exe> --headless -- --smoke-test` (src/build/smoke_test.gd).
 - Read PROGRESS.md and KNOWN_ISSUES.md first. Full requirements live in the claude.ai Project instructions.
 - Godot 4 + GDScript. Scripts use `preload` constants, not `class_name`, so headless runs need no editor cache.
 - Godot can be downloaded in the cloud build environment (github.com releases, linux x86_64). Run tests with `godot --headless --path . -s tests/run_tests.gd`; render screens with `xvfb-run -a godot --path . -s tools/screenshot.gd -- <scenario> out.png`.
