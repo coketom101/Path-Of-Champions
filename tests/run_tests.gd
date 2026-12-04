@@ -7191,6 +7191,8 @@ func test_regional_card_rules():
 	play_on(g5, target["uid"])
 	g5.apply({"type": "pass", "player": 1})
 	check(g5.find_unit(target["uid"]) == null, "Hammerfall: 7 damage kills a 3|5")
+	completed = true
+
 # ---------- adventure powers batch 1: rules and content ----------
 func test_powers1_content_is_valid_and_universal():
 	var Validator = load("res://src/content/validator.gd")
