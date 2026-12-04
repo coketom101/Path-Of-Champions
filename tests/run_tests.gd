@@ -16,7 +16,8 @@ func _initialize():
 	check(db.load_pack("res://content/base"), "content loads: " + str(db.errors))
 	var names = []
 	for m in get_method_list():
-		if m["name"].begins_with("test_"):
+		# TEST_FILTER=<text> runs only the tests whose name contains it (for re-running failures)
+		if m["name"].begins_with("test_") and (OS.get_environment("TEST_FILTER") == "" or m["name"].contains(OS.get_environment("TEST_FILTER"))):
 			names.append(m["name"])
 	for n in names:
 		current = n
@@ -4872,4 +4873,81 @@ func test_tournament_tiebreak_is_head_to_head():
 	var table = t.standings()
 	check(table[0]["points"] == 4 and table[1]["points"] == 4 and table[0]["lost"] == table[1]["lost"], "level on points and losses")
 	check(table[0]["entrant"] == 1 and t.winner() == 1, "the deck that won the meeting between them comes first")
+	completed = true
+
+func test_idris_unwrites_the_enemy_deck():
+	var gm = make_game()
+	var start = gm.players[1]["deck"].size()
+	gm.players[0]["hand"] = ["base:idris"]
+	gm.priority = 0
+	check(gm.apply({"type": "play", "player": 0, "index": 0}), "Idris played")
+	check(gm.players[1]["deck"].size() == start - 1 and gm.players[0]["counters"].get("pages_unwritten", 0) == 1, "When summoned: the enemy loses its top card, 1 page")
+	gm.players[0]["hand"] = ["base:blot_out"]
+	gm.players[0]["mana"] = 10
+	gm.priority = 0
+	gm.apply({"type": "play", "player": 0, "index": 0})
+	check(gm.players[1]["deck"].size() == start - 3 and gm.players[0]["counters"]["pages_unwritten"] == 3, "Blot Out: 2 more")
+	var idris = gm.players[0]["board"][0]
+	for i in range(4):
+		gm.players[0]["hand"] = ["base:blot_out"]
+		gm.players[0]["mana"] = 10
+		gm.priority = 0
+		gm.apply({"type": "play", "player": 0, "index": 0})
+	check(idris["card"] == "base:idris_2", "Idris levels up at 10 pages")
+	# levelled: an empty enemy deck at Round End wins
+	gm.players[1]["deck"] = []
+	end_round(gm)
+	check(gm.phase == "over" and gm.winner == 0, "Round End with an empty enemy deck wins the game")
+	check(gm.log_lines.any(func(l): return str(l).contains("last page")), "for the last page")
+	# Lost Chapter draws only when the enemy deck is low
+	var g2 = make_game()
+	g2.players[0]["deck"] = ["base:recruit", "base:recruit", "base:recruit"]
+	g2.players[0]["hand"] = ["base:lost_chapter"]
+	g2.priority = 0
+	g2.apply({"type": "play", "player": 0, "index": 0})
+	g2.apply({"type": "pass", "player": 1})
+	check(g2.players[0]["hand"].size() == 0, "no draw while the enemy deck is large")
+	g2.players[1]["deck"] = g2.players[1]["deck"].slice(0, 12)
+	g2.players[0]["hand"] = ["base:lost_chapter"]
+	g2.players[0]["mana"] = 10
+	g2.priority = 0
+	g2.apply({"type": "play", "player": 0, "index": 0})
+	g2.apply({"type": "pass", "player": 1})
+	check(g2.players[1]["deck"].size() == 10 and g2.players[0]["hand"].size() == 2, "at 10 left: draw 2")
+	completed = true
+
+func test_sefa_revives_the_fallen():
+	var gm = make_game()
+	var sefa = put(gm, 0, "base:sefa")
+	var acolyte = put(gm, 0, "base:kindling_acolyte")
+	gm.players[0]["nexus"] = 10
+	gm.players[0]["hand"] = ["base:pyre_offering"]
+	gm.players[0]["deck"] = ["base:recruit", "base:recruit", "base:recruit", "base:recruit"]
+	gm.priority = 0
+	gm.apply({"type": "play", "player": 0, "index": 0, "target": acolyte["uid"]})
+	gm.apply({"type": "pass", "player": 1})
+	check(gm.find_unit(acolyte["uid"]) == null and gm.players[0]["nexus"] == 12, "Pyre Offering kills the ally; its Last Breath heals 2")
+	check(gm.players[0]["hand"].size() == 2, "and draws 2")
+	end_round(gm)
+	var back = gm.players[0]["board"].filter(func(u): return u["card"] == "base:kindling_acolyte")
+	check(back.size() == 1 and gm.players[0]["counters"].get("rekindled", 0) == 1, "Round End: the acolyte comes back, 1 Rekindled")
+	var count = gm.players[0]["board"].size()
+	end_round(gm)
+	check(gm.players[0]["board"].size() == count and gm.players[0]["counters"]["rekindled"] == 1, "nothing to revive: nothing happens")
+	gm.players[0]["counters"]["rekindled"] = 2
+	gm.players[0]["dead"].append("base:recruit")
+	end_round(gm)
+	check(sefa["card"] == "base:sefa_2", "Sefa levels up at 2 Rekindled")
+	# Ember Pilgrim is bigger once an ally has died
+	var g2 = make_game()
+	g2.players[0]["hand"] = ["base:ember_pilgrim"]
+	g2.priority = 0
+	g2.apply({"type": "play", "player": 0, "index": 0})
+	check(g2.players[0]["board"][0]["power"] == 2, "no deaths yet: a plain 2|2")
+	g2.players[0]["counters"]["allies_died"] = 1
+	g2.players[0]["hand"] = ["base:ember_pilgrim"]
+	g2.players[0]["mana"] = 10
+	g2.priority = 0
+	g2.apply({"type": "play", "player": 0, "index": 0})
+	check(g2.players[0]["board"][1]["power"] == 4 and g2.players[0]["board"][1]["health"] == 4, "after a death: 4|4")
 	completed = true

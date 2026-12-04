@@ -29,7 +29,9 @@
         "base:champ_tova",
         "base:champ_skarn",
         "base:champ_oren",
-        "base:champ_brisa"
+        "base:champ_brisa",
+        "base:champ_idris",
+        "base:champ_sefa"
       ],
       "start": {
         "nexus": 20,
@@ -160,7 +162,17 @@
           "base:warm_meal",
           "base:stand_together",
           "base:village_lookout",
-          "base:unbroken_promise"
+          "base:unbroken_promise",
+          "base:margin_scribbler",
+          "base:blot_out",
+          "base:ink_wraith",
+          "base:lost_chapter",
+          "base:hush_warden",
+          "base:kindling_acolyte",
+          "base:second_dawn",
+          "base:pyre_offering",
+          "base:ember_pilgrim",
+          "base:flicker_moth"
         ],
         "powers": [
           "base:power_vanguard",
@@ -428,7 +440,9 @@
         "base:champ_tova",
         "base:champ_skarn",
         "base:champ_oren",
-        "base:champ_brisa"
+        "base:champ_brisa",
+        "base:champ_idris",
+        "base:champ_sefa"
       ],
       "start": {
         "nexus": 20,
@@ -559,7 +573,17 @@
           "base:warm_meal",
           "base:stand_together",
           "base:village_lookout",
-          "base:unbroken_promise"
+          "base:unbroken_promise",
+          "base:margin_scribbler",
+          "base:blot_out",
+          "base:ink_wraith",
+          "base:lost_chapter",
+          "base:hush_warden",
+          "base:kindling_acolyte",
+          "base:second_dawn",
+          "base:pyre_offering",
+          "base:ember_pilgrim",
+          "base:flicker_moth"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1026,7 +1050,9 @@
         "base:champ_tova",
         "base:champ_skarn",
         "base:champ_oren",
-        "base:champ_brisa"
+        "base:champ_brisa",
+        "base:champ_idris",
+        "base:champ_sefa"
       ],
       "start": {
         "nexus": 20,
@@ -1158,7 +1184,17 @@
           "base:warm_meal",
           "base:stand_together",
           "base:village_lookout",
-          "base:unbroken_promise"
+          "base:unbroken_promise",
+          "base:margin_scribbler",
+          "base:blot_out",
+          "base:ink_wraith",
+          "base:lost_chapter",
+          "base:hush_warden",
+          "base:kindling_acolyte",
+          "base:second_dawn",
+          "base:pyre_offering",
+          "base:ember_pilgrim",
+          "base:flicker_moth"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1592,7 +1628,9 @@
         "base:champ_tova",
         "base:champ_skarn",
         "base:champ_oren",
-        "base:champ_brisa"
+        "base:champ_brisa",
+        "base:champ_idris",
+        "base:champ_sefa"
       ],
       "start": {
         "nexus": 20,
@@ -1723,7 +1761,17 @@
           "base:warm_meal",
           "base:stand_together",
           "base:village_lookout",
-          "base:unbroken_promise"
+          "base:unbroken_promise",
+          "base:margin_scribbler",
+          "base:blot_out",
+          "base:ink_wraith",
+          "base:lost_chapter",
+          "base:hush_warden",
+          "base:kindling_acolyte",
+          "base:second_dawn",
+          "base:pyre_offering",
+          "base:ember_pilgrim",
+          "base:flicker_moth"
         ],
         "powers": [
           "base:power_vanguard",
@@ -2131,7 +2179,9 @@
         "base:champ_tova",
         "base:champ_skarn",
         "base:champ_oren",
-        "base:champ_brisa"
+        "base:champ_brisa",
+        "base:champ_idris",
+        "base:champ_sefa"
       ],
       "start": {
         "nexus": 20,
@@ -2263,7 +2313,17 @@
           "base:warm_meal",
           "base:stand_together",
           "base:village_lookout",
-          "base:unbroken_promise"
+          "base:unbroken_promise",
+          "base:margin_scribbler",
+          "base:blot_out",
+          "base:ink_wraith",
+          "base:lost_chapter",
+          "base:hush_warden",
+          "base:kindling_acolyte",
+          "base:second_dawn",
+          "base:pyre_offering",
+          "base:ember_pilgrim",
+          "base:flicker_moth"
         ],
         "powers": [
           "base:power_vanguard",
@@ -2703,7 +2763,9 @@
         "base:champ_tova",
         "base:champ_skarn",
         "base:champ_oren",
-        "base:champ_brisa"
+        "base:champ_brisa",
+        "base:champ_idris",
+        "base:champ_sefa"
       ],
       "start": {
         "nexus": 20,
@@ -2834,7 +2896,17 @@
           "base:warm_meal",
           "base:stand_together",
           "base:village_lookout",
-          "base:unbroken_promise"
+          "base:unbroken_promise",
+          "base:margin_scribbler",
+          "base:blot_out",
+          "base:ink_wraith",
+          "base:lost_chapter",
+          "base:hush_warden",
+          "base:kindling_acolyte",
+          "base:second_dawn",
+          "base:pyre_offering",
+          "base:ember_pilgrim",
+          "base:flicker_moth"
         ],
         "powers": [
           "base:power_vanguard",
@@ -3117,7 +3189,9 @@
         "base:champ_tova",
         "base:champ_skarn",
         "base:champ_oren",
-        "base:champ_brisa"
+        "base:champ_brisa",
+        "base:champ_idris",
+        "base:champ_sefa"
       ],
       "start": {
         "nexus": 20,
@@ -3249,7 +3323,17 @@
           "base:warm_meal",
           "base:stand_together",
           "base:village_lookout",
-          "base:unbroken_promise"
+          "base:unbroken_promise",
+          "base:margin_scribbler",
+          "base:blot_out",
+          "base:ink_wraith",
+          "base:lost_chapter",
+          "base:hush_warden",
+          "base:kindling_acolyte",
+          "base:second_dawn",
+          "base:pyre_offering",
+          "base:ember_pilgrim",
+          "base:flicker_moth"
         ],
         "powers": [
           "base:power_vanguard",

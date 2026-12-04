@@ -29,7 +29,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.28"
+const VERSION = "0.29"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -2483,6 +2483,10 @@ func screenshot_setup(scenario):
 			for k in ["spell", "unit", "champion", "landmark", "equipment"]:
 				for id in picks.get(k, []):
 					_card_widget(flow5, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"idris_roster", "sefa_roster":
+			var cid = "base:champ_idris" if scenario == "idris_roster" else "base:champ_sefa"
+			progression.add_xp(cid, 1200)
+			menus.show_champions(cid)
 		"roster3":
 			progression.add_xp("base:champ_mirela", 1200)
 			menus.show_champions("base:champ_mirela")

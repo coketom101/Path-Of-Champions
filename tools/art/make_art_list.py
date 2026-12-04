@@ -29,6 +29,12 @@ SHOWN = {"cards": "card art (cropped to the card's art window, top part matters 
 # Hand-written looks for the base champions: who they are, what they wear, the light around them.
 # Original characters; keep them clearly their own (no resemblance to any existing franchise character).
 CHAMPION_LOOKS = {
+    "base:champ_idris": ("a tall, thin archivist woman in her sixties with silver hair pinned up with ink-stained quills, a long grey coat "
+                         "with deep pockets full of loose pages, standing between endless dim bookshelves while torn pages drift around her",
+                         "the drifting pages now blank and glowing pale blue, her eyes calm, the shelves behind her fading into mist"),
+    "base:champ_sefa": ("a stocky young lamp-keeper man with a shaved head and a soot-smudged face, a heavy leather apron hung with "
+                        "small brass lanterns, holding one lantern up in a dark stone vault lit by hundreds of small flames",
+                        "every lantern blazing gold, faint figures of returning companions taking shape in the warm light behind him"),
     "base:champ_veyra": ("a fierce young knight woman with cropped dark hair and a scar across her cheek, crimson lacquered armour, "
                          "a red oath ribbon bound around her sword arm, standing in a field of red poppies under a burning sky",
                          "wreathed in crimson light, her armour now gilded and cracked with glowing red seams"),

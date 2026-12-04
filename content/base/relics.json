@@ -580,6 +580,48 @@
         }
       ],
       "champion": "base:champ_brisa"
+    },
+    {
+      "id": "base:relic_torn_folio",
+      "name": "Torn Folio",
+      "rarity": "epic",
+      "text": "Idris only. Game Start: The enemy discards the top 2 cards of their deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_idris"
+    },
+    {
+      "id": "base:relic_ever_lit_wick",
+      "name": "Ever-lit Wick",
+      "rarity": "epic",
+      "text": "Sefa only. Game Start: Create a Second Dawn in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:second_dawn"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_sefa"
     }
   ]
 }

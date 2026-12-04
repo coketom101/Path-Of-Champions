@@ -1050,6 +1050,100 @@
         "base:hearth_guard",
         "base:warm_meal"
       ]
+    },
+    {
+      "id": "base:champ_idris",
+      "name": "Idris Vellum",
+      "card": "base:idris",
+      "region": "The Hushed Stacks",
+      "description": "The last archivist of a library that writes itself. She reads a story to its end by tearing out the pages between.",
+      "starter_deck": "base:starter_idris",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_torn_folio",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:hush_warden"
+            ]
+          },
+          "text": "Add a Hush Warden to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_torn_folio"
+            ]
+          },
+          "text": "Unlock the Torn Folio relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:idris",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ],
+      "support_cards": [
+        "base:margin_scribbler",
+        "base:hush_warden"
+      ]
+    },
+    {
+      "id": "base:champ_sefa",
+      "name": "Sefa Lanternwake",
+      "card": "base:sefa",
+      "region": "Embervault",
+      "description": "Keeper of the vault where no flame is allowed to go out. She carries one more lantern than she has company, just in case.",
+      "starter_deck": "base:starter_sefa",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_ever_lit_wick",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:ember_pilgrim"
+            ]
+          },
+          "text": "Add a Ember Pilgrim to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_ever_lit_wick"
+            ]
+          },
+          "text": "Unlock the Ever-lit Wick relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:sefa",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ],
+      "support_cards": [
+        "base:kindling_acolyte",
+        "base:ember_pilgrim"
+      ]
     }
   ]
 }

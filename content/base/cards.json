@@ -5315,6 +5315,505 @@
         "motif": "sun",
         "hue": 15
       }
+    },
+    {
+      "id": "base:margin_scribbler",
+      "name": "Margin Scribbler",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The enemy discards the top card of their deck.",
+      "art": {
+        "motif": "eye",
+        "hue": 260
+      }
+    },
+    {
+      "id": "base:blot_out",
+      "name": "Blot Out",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "text": "The enemy discards the top 2 cards of their deck.",
+      "effects": [
+        {
+          "op": "mill",
+          "side": "enemy",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "pages_unwritten",
+          "amount": 2
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "base:ink_wraith",
+      "name": "Ink Wraith",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus, the enemy discards the top card of their deck.",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "base:lost_chapter",
+      "name": "Lost Chapter",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "The enemy discards the top 2 cards of their deck. If 10 or fewer are left, draw 2.",
+      "effects": [
+        {
+          "op": "mill",
+          "side": "enemy",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "pages_unwritten",
+          "amount": 2
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 250
+      }
+    },
+    {
+      "id": "base:hush_warden",
+      "name": "Hush Warden",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 15
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If the enemy has 15 or fewer cards in their deck, grant me +1|+0.",
+      "art": {
+        "motif": "eye",
+        "hue": 240
+      }
+    },
+    {
+      "id": "base:idris",
+      "name": "Idris Vellum",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The enemy discards the top card of their deck. Level up: 10 of their cards discarded by your cards.",
+      "champion": true,
+      "level_up": {
+        "counter": "pages_unwritten",
+        "at_least": 10,
+        "into": "base:idris_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 255
+      }
+    },
+    {
+      "id": "base:idris_2",
+      "name": "Idris, Last Reader",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the last page"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: The enemy discards the top card of their deck. Round End: If their deck is empty, you win.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 255
+      }
+    },
+    {
+      "id": "base:kindling_acolyte",
+      "name": "Kindling Acolyte",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Heal your Nexus 2.",
+      "art": {
+        "motif": "lantern",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:second_dawn",
+      "name": "Second Dawn",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Revive your most recently dead ally. Add 1 Rekindled.",
+      "effects": [
+        {
+          "op": "revive",
+          "count": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "rekindled",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:pyre_offering",
+      "name": "Pyre Offering",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Kill an ally, then draw 2.",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "flame",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:ember_pilgrim",
+      "name": "Ember Pilgrim",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "allies_died",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If an ally has died this battle, grant me +2|+2.",
+      "art": {
+        "motif": "lantern",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:flicker_moth",
+      "name": "Flicker Moth",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "elusive",
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "base:flicker_moth"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Shuffle a Flicker Moth into your deck.",
+      "art": {
+        "motif": "lantern",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:sefa",
+      "name": "Sefa Lanternwake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rekindled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If an ally has died, revive the most recent one and add 1 Rekindled. Level up: 2 Rekindled.",
+      "champion": true,
+      "level_up": {
+        "counter": "rekindled",
+        "at_least": 2,
+        "into": "base:sefa_2"
+      },
+      "art": {
+        "motif": "lantern",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:sefa_2",
+      "name": "Sefa, Undimmed",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "rekindled",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Revive the 2 most recent dead allies. When an ally is summoned, grant it +1|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 25
+      }
     }
   ]
 }

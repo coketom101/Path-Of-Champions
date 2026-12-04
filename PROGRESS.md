@@ -299,3 +299,10 @@ Thomas asked for an art list and a free AI art tool.
 - Sandbox: "Attacks first" (you, opponent, or random by seed) and "Decks in list order (no shuffle)". Encounters can use the same fields ("first", and "no_shuffle" per side; see CONTENT_SCHEMA.md), and both validators check "first".
 - Fixed the two static checks the 0.27 zip failed. With 0.28 the astralab feature list from the gap review is covered; next is the original archetype expansion.
 - Verified: 2695 checks, 0 failures, 173 tests; Python 24 passed; screens checked.
+
+## Version 0.29 (2026-12-04): archetype expansion, batch 1
+- Two original champions in archetypes the roster lacked, designed fresh (names, text, numbers and looks are our own): Idris Vellum of the Hushed Stacks, an archivist who makes the enemy discard the top of their deck and, levelled, wins outright if their deck is empty at Round End; and Sefa Lanternwake of Embervault, a lamp-keeper who revives the most recent fallen ally each Round End (levelled: two, and new allies get +1|+0).
+- Each has a levelled form, a 25-card starter deck, 5 new cards, three star powers, a signature relic, a constellation, support cards and level rewards; both join every adventure's champion list and card pool. Source: tools/roster_batch5.py.
+- The art list now has 349 rows (22 new) with hand-written original looks for both.
+- tests/run_tests.gd accepts TEST_FILTER to re-run only some tests.
+- Verified: 2736 checks, 0 failures, 175 tests; Python 24 passed; bot sims above; roster screens checked.

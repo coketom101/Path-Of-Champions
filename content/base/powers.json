@@ -2009,6 +2009,177 @@
       ],
       "kind": "star_power",
       "champion": "base:champ_brisa"
+    },
+    {
+      "id": "base:star_idris_1",
+      "name": "Unwritten I",
+      "rarity": "legendary",
+      "text": "Game Start: The enemy discards the top card of their deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_idris"
+    },
+    {
+      "id": "base:star_idris_3",
+      "name": "Unwritten III",
+      "rarity": "legendary",
+      "text": "Game Start: The enemy discards the top 2 cards of their deck. Create a Blot Out in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "base:blot_out"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_idris"
+    },
+    {
+      "id": "base:star_idris_6",
+      "name": "The Final Page",
+      "rarity": "legendary",
+      "text": "Round End: If the enemy has 5 or fewer cards in their deck, they discard 1 more.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_idris"
+    },
+    {
+      "id": "base:star_sefa_1",
+      "name": "Kept Flame I",
+      "rarity": "legendary",
+      "text": "Game Start: Add 1 Rekindled.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rekindled",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_sefa"
+    },
+    {
+      "id": "base:star_sefa_3",
+      "name": "Kept Flame III",
+      "rarity": "legendary",
+      "text": "Game Start: Add 2 Rekindled. When an ally dies, heal your Nexus 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rekindled",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_sefa"
+    },
+    {
+      "id": "base:star_sefa_6",
+      "name": "No One Left Behind",
+      "rarity": "legendary",
+      "text": "Round Start: If an ally has died, revive the most recent one.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_sefa"
     }
   ]
 }

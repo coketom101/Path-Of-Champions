@@ -543,6 +543,42 @@
         "base:troll": 2,
         "base:scarred_veteran": 2
       }
+    },
+    {
+      "id": "base:starter_idris",
+      "name": "Unwriter (starter)",
+      "champion": "base:idris",
+      "format": "starter",
+      "cards": {
+        "base:idris": 2,
+        "base:margin_scribbler": 3,
+        "base:blot_out": 2,
+        "base:ink_wraith": 3,
+        "base:hush_warden": 3,
+        "base:lost_chapter": 2,
+        "base:shieldbearer": 3,
+        "base:scribe": 2,
+        "base:moth": 3,
+        "base:ward": 2
+      }
+    },
+    {
+      "id": "base:starter_sefa",
+      "name": "Lanternwake (starter)",
+      "champion": "base:sefa",
+      "format": "starter",
+      "cards": {
+        "base:sefa": 2,
+        "base:kindling_acolyte": 3,
+        "base:second_dawn": 2,
+        "base:pyre_offering": 3,
+        "base:ember_pilgrim": 3,
+        "base:flicker_moth": 3,
+        "base:bone_wisp": 3,
+        "base:steppe_hound": 2,
+        "base:scarred_veteran": 2,
+        "base:fen_revenant": 2
+      }
     }
   ]
 }
