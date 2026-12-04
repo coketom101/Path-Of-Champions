@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:volley_blade",
+      "name": "Spectral Blade",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "ephemeral"
+      ],
+      "text": "A blade of light called by a Volley. It vanishes after it strikes.",
+      "token": true,
+      "subtypes": [
+        "blade"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:broodling",
+      "name": "Broodling",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "text": "Hatched from a dying Brood.",
+      "token": true,
+      "subtypes": [
+        "broodling"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 110
+      }
+    }
+  ]
+}

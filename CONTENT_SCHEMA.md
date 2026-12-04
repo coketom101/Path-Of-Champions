@@ -7,7 +7,7 @@ Files: each kind loads from `<kind>.json` and then from every `<kind>/*.json` fr
 All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowercase words such as "soldier", shown on the card and checked by the event_card_subtype condition), art (0.12; {motif, hue}: one of crown, flame, eye, skull, gear, wave, snowflake, horns, blade, spiral, sun, helix, maw, banner, anvil, moon, mirror, lantern, claw (0.16), and a hue 0-359 for the painted scene).
 | type | required | optional |
 |---|---|---|
-| unit | power, health (1+) | keywords, abilities, champion, level_up {counter, at_least, into} |
+| unit | power, health (1+) | keywords, stacks {stacking keyword: count}, abilities, champion, level_up {counter, at_least, into} |
 | spell | speed, effects | target |
 | equipment | power, health (0+) | keywords, abilities |
 | landmark | - | abilities, countdown (1+) |
@@ -25,7 +25,7 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 - decks.json: id, name, cards {id: copies}. Optional: champion (must be in the deck), format. `format: "starter"` marks an adventure starting deck (10-40 cards); other decks must have exactly 30.
 - powers.json: id, name, rarity, text, abilities.
 - encounters.json: id, name, description, seed, player/enemy {deck, nexus, powers, personality}. The UI picks a new seed and ignores `seed`.
-- keywords.json: id, name, text (display only).
+- keywords.json: id, name, text; optional abilities (every unit with the keyword runs them), stacking (a count per unit), harmful (Cleanse removes it), ai_value (AI worth per keyword or stack), stat_per_stack {power, health}.
 - pack.json: manifest (not read by the game yet).
 - adventures.json: see below.
 

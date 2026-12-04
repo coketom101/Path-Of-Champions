@@ -1,0 +1,1096 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:ferry_fare",
+      "name": "Ferry Fare",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Pay 2 from your Nexus. Draw 1.",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "toll",
+          "amount": {
+            "min": [
+              2,
+              {
+                "sub": [
+                  {
+                    "nexus": "own"
+                  },
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "damage",
+          "target": "own_nexus",
+          "amount": {
+            "min": [
+              2,
+              {
+                "sub": [
+                  {
+                    "nexus": "own"
+                  },
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:greyward_pilgrim",
+      "name": "Greyward Pilgrim",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "gloom"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Pay 1 from your Nexus.",
+      "art": {
+        "motif": "lantern",
+        "hue": 10
+      }
+    },
+    {
+      "id": "base:duskmarrow_collector",
+      "name": "Duskmarrow Collector",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If your Nexus has 10 or less, grant me +2|+2 and Lifesteal.",
+      "art": {
+        "motif": "skull",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:ledger_of_years",
+      "name": "Ledger of Years",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Deal damage to an enemy equal to the Toll you have paid, at most 6.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "min": [
+              6,
+              {
+                "counter": "toll"
+              }
+            ]
+          }
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:last_coin",
+      "name": "Last Coin",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Grant an ally +3|+0 this round. If your Nexus has 10 or less, it also gets Lifesteal this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "lifesteal",
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "crown",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:aldous",
+      "name": "Aldous Graymourn",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "gloom"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": {
+                "min": [
+                  2,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  2,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Pay 2 from your Nexus and draw 1. Level up: you have paid 8 Toll.",
+      "champion": true,
+      "level_up": {
+        "counter": "toll",
+        "at_least": 8,
+        "into": "base:aldous_2"
+      },
+      "art": {
+        "motif": "lantern",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:aldous_2",
+      "name": "Aldous, Debt Unpaid",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "gloom",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "gloom",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "gloom"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:fog_lamb",
+      "name": "Fog Lamb",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun the weakest enemy.",
+      "art": {
+        "motif": "skull",
+        "hue": 270
+      }
+    },
+    {
+      "id": "base:fog_lullaby",
+      "name": "Fog Lullaby",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "text": "Stun an enemy. Add 1 Dread.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "dread",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "moon",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:moor_hound",
+      "name": "Moor Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "fearsome",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:fog_lullaby"
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus, create a Fog Lullaby in hand.",
+      "art": {
+        "motif": "claw",
+        "hue": 265
+      }
+    },
+    {
+      "id": "base:shepherds_crook",
+      "name": "Shepherd's Crook",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Fearsome. When equipped: Stun the weakest enemy.",
+      "art": {
+        "motif": "moon",
+        "hue": 275
+      }
+    },
+    {
+      "id": "base:herd_the_nightmares",
+      "name": "Herd the Nightmares",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Stun the strongest enemy. Grant your allies Fearsome this round.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "fearsome",
+          "duration": "round"
+        }
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "base:mordaunt",
+      "name": "Mordaunt Vale",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "fearsome"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun the strongest enemy and add 1 Dread. When an ally with Fearsome strikes the enemy Nexus, add 1 Dread. Level up: 3 Dread.",
+      "champion": true,
+      "level_up": {
+        "counter": "dread",
+        "at_least": 3,
+        "into": "base:mordaunt_2"
+      },
+      "art": {
+        "motif": "skull",
+        "hue": 275
+      }
+    },
+    {
+      "id": "base:mordaunt_2",
+      "name": "Mordaunt, the Long Night",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "fearsome"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Stun the strongest enemy. When an ally with Fearsome strikes the enemy Nexus, deal 1 more to it.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 275
+      }
+    },
+    {
+      "id": "base:pawn_ticket",
+      "name": "Pawn Ticket",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Draw 1. Then if you have 5 or more cards in hand, add 1 Hoard.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "hoard",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:keepsake_peddler",
+      "name": "Keepsake Peddler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you have 5 or more cards in hand, grant me +1|+1.",
+      "art": {
+        "motif": "lantern",
+        "hue": 55
+      }
+    },
+    {
+      "id": "base:heap_of_heirlooms",
+      "name": "Heap of Heirlooms",
+      "type": "unit",
+      "cost": 4,
+      "power": 0,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "set_stats",
+              "target": "self",
+              "power": {
+                "count": "hand"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: My Power becomes the number of cards in your hand.",
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:rainy_day_fund",
+      "name": "Rainy-Day Fund",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Draw 2. Reduce the cost of the costliest card in your hand by 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "costliest_hand_card",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 60
+      }
+    },
+    {
+      "id": "base:magpie_fence",
+      "name": "Magpie Fence",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "hand"
+                  },
+                  "op": ">=",
+                  "right": 5
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1. Then if you have 5 or more cards in hand, grant me +2|+2.",
+      "art": {
+        "motif": "claw",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:interest_due",
+      "name": "Interest Due",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal damage to an enemy equal to half the cards in your hand (at least 1).",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "max": [
+              1,
+              {
+                "div": [
+                  {
+                    "count": "hand"
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:corra",
+      "name": "Corra Tallowmere",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "div": [
+                  {
+                    "count": "hand"
+                  },
+                  2
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "count": "hand"
+                  },
+                  2
+                ]
+              },
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hoard",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me +1|+1 this round for every 2 cards in your hand. Round End: If you have 5 or more cards in hand, add 1 Hoard; otherwise draw 1. Level up: 3 Hoard.",
+      "champion": true,
+      "level_up": {
+        "counter": "hoard",
+        "at_least": 3,
+        "into": "base:corra_2"
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:corra_2",
+      "name": "Corra, Keeper of Debts",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "count": "hand"
+                  },
+                  6
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me +1|+0 this round for each card in your hand (up to +6). When I strike the enemy Nexus, draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:loose_thread",
+      "name": "Loose Thread",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Create a Spark in hand.",
+      "effects": [
+        {
+          "op": "create",
+          "card": "base:spark"
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "base:pattern_apprentice",
+      "name": "Pattern Apprentice",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "augment"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:loose_thread"
+            }
+          ]
+        }
+      ],
+      "text": "Augment. Round End: Create a Loose Thread in hand.",
+      "art": {
+        "motif": "spiral",
+        "hue": 310
+      }
+    },
+    {
+      "id": "base:dream_weft",
+      "name": "Dream Weft",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Conjure a unit that costs 4 or less. It costs 1 less.",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "unit",
+          "max_cost": 4
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 305
+      }
+    },
+    {
+      "id": "base:tapestry_golem",
+      "name": "Tapestry Golem",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "augment"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:loose_thread"
+            }
+          ]
+        }
+      ],
+      "text": "Augment. When summoned: Create a Loose Thread in hand.",
+      "art": {
+        "motif": "spiral",
+        "hue": 295
+      }
+    },
+    {
+      "id": "base:fray_the_edges",
+      "name": "Fray the Edges",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal damage to an enemy equal to the cards you have created this battle, at most 5.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "min": [
+              5,
+              {
+                "counter": "cards_created"
+              }
+            ]
+          }
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 320
+      }
+    },
+    {
+      "id": "base:liesl",
+      "name": "Liesl Vantorre",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "augment"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 2
+            }
+          ]
+        }
+      ],
+      "text": "Augment. When summoned: Conjure a spell that costs 2 or less. Level up: you have created 7 cards.",
+      "champion": true,
+      "level_up": {
+        "counter": "cards_created",
+        "at_least": 7,
+        "into": "base:liesl_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 305
+      }
+    },
+    {
+      "id": "base:liesl_2",
+      "name": "Liesl, Weaver of Mornings",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "augment"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 3
+            }
+          ]
+        }
+      ],
+      "text": "Augment. When you create a card, reduce its cost by 1 (twice each round). Round Start: Conjure a unit that costs 3 or less.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 305
+      }
+    }
+  ]
+}
