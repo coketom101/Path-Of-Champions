@@ -7,7 +7,7 @@ Files: each kind loads from `<kind>.json` and then from every `<kind>/*.json` fr
 All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowercase words such as "soldier", shown on the card and checked by the event_card_subtype condition), art (0.12; {motif, hue}: one of crown, flame, eye, skull, gear, wave, snowflake, horns, blade, spiral, sun, helix, maw, banner, anvil, moon, mirror, lantern, claw (0.16), and a hue 0-359 for the painted scene).
 | type | required | optional |
 |---|---|---|
-| unit | power, health (1+) | keywords, stacks {stacking keyword: count}, abilities, champion, level_up {counter, at_least, into} |
+| unit | power, health (1+) | keywords, stacks {stacking keyword: count}, abilities, champion, level_up {counter, at_least, into} or level_paths [{id, name?, text?, counter, at_least, into, requires_power?, conditions?}] (branching level-ups, see EFFECT_ENGINE.md) |
 | spell | speed, effects | target |
 | equipment | power, health (0+) | keywords, abilities |
 | landmark | - | abilities, countdown (1+) |

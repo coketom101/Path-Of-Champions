@@ -273,6 +273,15 @@ func materialize(id):
 	c["items"] = list.duplicate()
 	c.erase("token")
 	# Items stay on a champion when it levels up: the levelled form gets the same items.
+	if c.has("level_paths"):
+		var suffix = ITEM_SEP + ITEM_SEP.join(PackedStringArray(list))
+		var paths = c["level_paths"].duplicate(true)
+		c["level_paths"] = paths
+		cards[id] = c   # registered first, so a chain that loops back cannot recurse forever
+		for i in range(paths.size()):
+			var into = str(paths[i]["into"]) + suffix
+			paths[i]["into"] = into if materialize(into) else cards[base_id]["level_paths"][i]["into"]
+		return true
 	if c.has("level_up"):
 		var into = str(c["level_up"]["into"]) + ITEM_SEP + ITEM_SEP.join(PackedStringArray(list))
 		var rule = c["level_up"].duplicate()
@@ -284,6 +293,15 @@ func materialize(id):
 		return true
 	cards[id] = c
 	return true
+
+# Every card a card can level up into (its level_up form and each level path's form).
+static func level_forms(c) -> Array:
+	var out = []
+	if c.has("level_up"):
+		out.append(str(c["level_up"].get("into", "")))
+	for path in c.get("level_paths", []):
+		out.append(str(path.get("into", "")))
+	return out
 
 func _apply_item(c, item):
 	if c.has("power"):

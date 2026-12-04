@@ -8,6 +8,7 @@ const Describe = preload("res://src/content/describe.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const CardDB = preload("res://src/engine/card_db.gd")
 const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
 	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
@@ -599,6 +600,7 @@ func _fix_card_shape(d):
 	if t != "unit":
 		d.erase("champion")
 		d.erase("level_up")
+		d.erase("level_paths")
 
 # Card art: an emblem and a hue for the painted scene (no image files needed).
 func _art(form, d):
@@ -688,22 +690,61 @@ func _keywords(form, d):
 
 func _level_up(form, d):
 	_section(form, "LEVEL UP")
-	var has = d.has("level_up")
-	var toggle = CheckBox.new()
-	toggle.text = "This champion levels up"
-	toggle.button_pressed = has
-	toggle.toggled.connect(func(on):
-		if on:
-			d["level_up"] = {"counter": "self_kills", "at_least": 2, "into": "base:kael_2"}
-		else:
-			d.erase("level_up")
+	# Three shapes: no level-up, one form (level_up), or branching paths (level_paths).
+	var modes = ["none", "one", "paths"]
+	var labels = {"none": "Does not level up", "one": "Levels up into one form", "paths": "Branching paths (several forms)"}
+	var mode = "paths" if d.has("level_paths") else ("one" if d.has("level_up") else "none")
+	var row = _row(form, "Level up")
+	_labeled_option(row, modes, labels, mode, func(m):
+		if m == mode:
+			return
+		var into = _first_form(d)
+		d.erase("level_up")
+		d.erase("level_paths")
+		if m == "one":
+			d["level_up"] = {"counter": "self_kills", "at_least": 2, "into": into}
+		elif m == "paths":
+			d["level_paths"] = [{"id": "path_a", "name": "Path A", "counter": "self_kills", "at_least": 2, "into": into},
+				{"id": "path_b", "name": "Path B", "counter": "blocks", "at_least": 3, "into": into}]
 		commit())
-	form.add_child(toggle)
-	if has:
+	if mode == "one":
 		var lu = d["level_up"]
 		_enum(form, "Counts", Vocab.LEVEL_COUNTERS, lu, "counter")
 		_int(form, "At least", lu, "at_least", 1, 99)
 		_enum(form, "Becomes", _card_ids(true), lu, "into")
+	elif mode == "paths":
+		ui._add_label(form, "The first path whose counter is reached wins. Paths that finish together (or share a counter and number) let the player choose. A path can need a power (for example a star power) or conditions to be open.", 12, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var paths = d["level_paths"]
+		for i in range(paths.size()):
+			var path = paths[i]
+			var head = _row(form, "Path %d" % (i + 1))
+			ui._add_label(head, CardView.path_name(path), 13, UITheme.GOLD)
+			if paths.size() > 1:
+				_btn(head, "Remove", func(): paths.remove_at(i); commit())
+			_btn(head, "Duplicate", func():
+				var copy = path.duplicate(true)
+				copy["id"] = str(path.get("id", "path")) + "_copy"
+				paths.insert(i + 1, copy)
+				commit())
+			_text(form, "  Id", path, "id")
+			_text(form, "  Name", path, "name")
+			_enum(form, "  Counts", Vocab.LEVEL_COUNTERS, path, "counter")
+			_int(form, "  At least", path, "at_least", 1, 99)
+			_enum(form, "  Becomes", _card_ids(true), path, "into")
+			_enum(form, "  Needs power", [""] + _ids_of("powers") + _ids_of("relics"), path, "requires_power", "(always open)")
+			_conditions_editor(form, path, "conditions", 1)
+		if paths.size() < 6:
+			_btn(form, "+ Add path", func():
+				paths.append({"id": "path_%d" % (paths.size() + 1), "name": "Path %d" % (paths.size() + 1), "counter": "self_kills", "at_least": 2, "into": _first_form(d)})
+				commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+# A sensible "becomes" for a new level-up rule: the form it already had, else the first unit card.
+func _first_form(d):
+	var forms = CardDB.level_forms(d)
+	if not forms.is_empty() and forms[0] != "":
+		return forms[0]
+	var ids = _card_ids(true)
+	return ids[0] if not ids.is_empty() else ""
 
 func _power_form(form):
 	var d = working

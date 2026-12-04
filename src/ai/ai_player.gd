@@ -195,7 +195,10 @@ func _block_options(c, p):
 	return out
 
 # Foresee and Conjure: the AI prefers the strongest card it can play next round.
+# Level-up paths: the form that suits its style best (hard: the form that leaves the best position).
 func _pick_option(c, p, choice):
+	if choice.get("kind", "") == "path":
+		return _pick_path(c, p, choice)
 	var best = 0
 	var best_score = -999.0
 	var mana_next = min(c.MAX_GEMS, c.players[p]["gems"] + 1)
@@ -204,6 +207,40 @@ func _pick_option(c, p, choice):
 		var score = float(info["cost"]) + (3.0 if info.get("champion", false) else 0.0)
 		if info["cost"] > mana_next:
 			score -= 2.0 * (info["cost"] - mana_next)
+		if score > best_score:
+			best = i
+			best_score = score
+	return best
+
+# How much the AI likes a champion form, from its card data, so custom champions work too.
+func path_score(c, card_id):
+	var info = c.card(card_id)
+	var pw = float(info.get("power", 0))
+	var hp = float(info.get("health", 0))
+	var score = pw + hp + 1.2 * info.get("keywords", []).size() + 2.0 * info.get("abilities", []).size()
+	match personality:
+		"aggressive":
+			score += 0.6 * pw
+		"defensive":
+			score += 0.6 * hp
+		"control", "combo":
+			score += 1.0 * info.get("abilities", []).size()
+	# A form that can level up again keeps more upside.
+	if info.has("level_up") or info.has("level_paths"):
+		score += 1.0
+	return score
+
+func _pick_path(c, p, choice):
+	var best = 0
+	var best_score = -INF
+	for i in range(choice["options"].size()):
+		var score = path_score(c, choice["options"][i])
+		if difficulty == "hard":
+			# Try the level-up on a copy and judge the board it leaves (public information only).
+			var s = c.clone()
+			lookahead_runs += 1
+			if s.apply({"type": "choose", "player": p, "index": i}):
+				score += evaluate(s, p)
 		if score > best_score:
 			best = i
 			best_score = score

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:kael_warlord",
+      "name": "Kael, Pit Warlord",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "challenger",
+        "tough"
+      ],
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant other allies +1|+0 this round. When an ally kills a unit, grant me +1|+1.",
+      "flavor": "The crowd stopped chanting his name and started chanting his orders.",
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:corvin_ferryman",
+      "name": "Corvin, the Ferryman",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "restriction": {
+            "per_round": 2
+          },
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:bone_wisp"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp. Twice per round.",
+      "flavor": "Every soul pays the toll. Some of them row.",
+      "art": {
+        "motif": "skull",
+        "hue": 175
+      }
+    },
+    {
+      "id": "base:rhoswen_dawn",
+      "name": "Rhoswen, Dawnwarden",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "deathless",
+        "tough"
+      ],
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "deathless"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 2,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me Deathless. When an ally blocks, grant it +1|+2 this round. Round End: Heal all allies 2.",
+      "flavor": "The night watch ends. Hers never will.",
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:rhoswen_saint",
+      "name": "Rhoswen, Lantern Saint",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 7,
+      "keywords": [
+        "deathless",
+        "barrier"
+      ],
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "deathless"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me Deathless and grant your weakest ally Barrier this round. When an ally survives damage, grant it +0|+1 and heal your Nexus 1.",
+      "flavor": "Those who stood beside her are still standing, in a way.",
+      "art": {
+        "motif": "lantern",
+        "hue": 195
+      }
+    }
+  ]
+}

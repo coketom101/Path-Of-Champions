@@ -656,10 +656,29 @@
       "id": "base:star_corvin_6",
       "name": "Toll of the Fen",
       "rarity": "legendary",
-      "text": "When an ally dies, deal 1 to the enemy Nexus. Three times per round.",
+      "text": "When an ally dies, deal 1 to the enemy Nexus. Three times per round. If Corvin became the Ferryman, enemy deaths do it too (three more times per round).",
       "abilities": [
         {
           "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        },
+        {
+          "trigger": "enemy_dies",
+          "conditions": [
+            {
+              "type": "took_path",
+              "path": "ferryman"
+            }
+          ],
           "effects": [
             {
               "op": "damage",

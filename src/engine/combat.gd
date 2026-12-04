@@ -75,7 +75,7 @@ func setup(config):
 			"max_nexus": PowerFantasy.scale(int(s.get("max_nexus", s.get("nexus", 20))), pf["nexus"]), "pf": pf,
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
-			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [],
+			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
 			"persist": _persist(s.get("persist", {}))})
 	sandbox = config.get("sandbox", false)
 	if players[0]["pf"]["level"] != "":
@@ -315,13 +315,61 @@ func health_of(u):
 func _deep_bonus(u):
 	return 3 if has_kw(u, "deep") and players[u["owner"]]["deck"].size() <= DEEP_THRESHOLD else 0
 
+# How close a champion card is to levelling up: {value, needed, counter, into}, or null if it never levels.
+# A card with level_paths also gets "paths": the progress of each path open to this side (see level_paths),
+# and the top-level numbers are those of the path closest to finishing.
 func level_progress(p, card_id, kills = 0) -> Variant:
-	var rule = card(card_id).get("level_up", {})
+	var c = card(card_id)
+	if c.has("level_paths"):
+		var list = []
+		var best = null
+		for path in c["level_paths"]:
+			if not path_open(p, path):
+				continue
+			var one = _rule_progress(p, path, kills)
+			one["path"] = str(path["id"])
+			one["name"] = str(path.get("name", ""))
+			list.append(one)
+			if best == null or float(one["value"]) / one["needed"] > float(best["value"]) / best["needed"]:
+				best = one
+		if best == null:
+			return null
+		var out = best.duplicate()
+		out["paths"] = list
+		return out
+	var rule = c.get("level_up", {})
 	if rule.is_empty():
 		return null
+	return _rule_progress(p, rule, kills)
+
+func _rule_progress(p, rule, kills):
 	var value = kills if rule["counter"] == "self_kills" else players[p]["counters"].get(rule["counter"], 0)
 	var needed = max(1, PowerFantasy.scale(int(rule["at_least"]), pf(p)["level_up_needed"]))
 	return {"value": value, "needed": needed, "counter": rule["counter"], "into": rule["into"]}
+
+# Branching level-ups: a card's level_paths lists several forms it can become, each with its own
+# counter. A path can be closed by "requires_power" (a star power or relic power the side must have,
+# so constellations can unlock paths) or by "conditions" (effect-engine conditions checked on the unit).
+func path_open(p, path, u = null):
+	var need = str(path.get("requires_power", ""))
+	if need != "" and not players[p]["powers"].has(need):
+		return false
+	var conds = path.get("conditions", [])
+	if conds.is_empty():
+		return true
+	var uid = -1 if u == null else u["uid"]
+	return Effects.conditions_met(self, conds, {"player": p, "source": uid, "event_unit": uid})
+
+# The paths a unit has completed right now (in content order).
+func ready_paths(u):
+	var out = []
+	var p = u["owner"]
+	for path in card(u["card"]).get("level_paths", []):
+		if path_open(p, path, u):
+			var pr = _rule_progress(p, path, u["kills"])
+			if pr["value"] >= pr["needed"]:
+				out.append(path)
+	return out
 
 func can_afford(p, c):
 	var pool = players[p]["mana"]
@@ -1263,6 +1311,18 @@ func _choose(p, index):
 				deck.remove_at(at)
 				deck.push_front(picked)
 			_log("P%d: put a card on top of the deck" % p)
+		"path":
+			# The champion may have left the board (or changed form) while the choice waited.
+			var u = find_unit(ch.get("uid", -1))
+			if u != null:
+				u.erase("path_pending")
+				var still = false
+				for path in ready_paths(u):
+					if str(path["id"]) == ch["paths"][index] and path["into"] == picked:
+						still = true
+				if still:
+					_log("P%d: chose the %s path" % [p, ch["paths"][index]])
+					_level_up(u, picked, ch["paths"][index])
 	# The rest of the effects that waited for this choice run now; if they ask again, what is left waits for that choice.
 	var frames = ch["then"]
 	for i in range(frames.size()):
@@ -1470,6 +1530,27 @@ func _settle():
 			# A levelled form can have its own level-up, so a champion can climb several forms at once
 			# (capped, so a badly made chain that loops back cannot spin forever).
 			for step in range(MAX_FORMS):
+				if u.get("path_pending", false):
+					break
+				if card(u["card"]).has("level_paths"):
+					# One finished path levels up along it; several at once (or paths that share a counter) ask the owner.
+					var ready = ready_paths(u)
+					if ready.is_empty():
+						break
+					if ready.size() == 1:
+						_level_up(u, ready[0]["into"], str(ready[0]["id"]))
+						continue
+					u["path_pending"] = true
+					var options = []
+					var ids = []
+					for path in ready:
+						options.append(path["into"])
+						ids.append(str(path["id"]))
+					_ask(p, "path", options)
+					choices.back()["uid"] = u["uid"]
+					choices.back()["paths"] = ids
+					_log("P%d: %s can level up along %d paths" % [p, card(u["card"])["name"], ids.size()])
+					break
 				var progress = level_progress(p, u["card"], u["kills"])
 				if progress == null or progress["value"] < progress["needed"]:
 					break
@@ -1503,7 +1584,8 @@ func _check_evolve():
 				u["health"] += 2
 				_log("%s evolves" % card(u["card"])["name"])
 
-func _level_up(u, into):
+func _level_up(u, into, path = ""):
+	var from_card = u["card"]
 	var next_card = card(into)
 	_restat(u, u["card"], into)
 	var old_list = u["keywords"].duplicate()
@@ -1513,7 +1595,12 @@ func _level_up(u, into):
 			u["keywords"].append(kw)
 	u["card"] = into
 	mark_rival(u)
-	_log("Level up: " + next_card["name"])
+	u.erase("path_pending")
+	if path != "":
+		u["paths"] = u.get("paths", []) + [path]
+		if not players[u["owner"]]["paths"].has(path):
+			players[u["owner"]]["paths"].append(path)
+	_log("Level up: " + next_card["name"] + (" (path: %s)" % path if path != "" else ""))
 	# Power Fantasy: the side's extra level-up payoff
 	var bonus = pf(u["owner"])["level_up"]
 	u["power"] += bonus["power"]
@@ -1523,8 +1610,12 @@ func _level_up(u, into):
 			u["keywords"].append(kw)
 	if bonus["heal"]:
 		u["damage"] = 0
-	fx.append({"t": "level_up", "uid": u["uid"], "p": u["owner"], "card": into})
-	_broadcast(u["owner"], "champion_levels_up", {"event_unit": u["uid"]})
+	var path_name = ""
+	for one in card(from_card).get("level_paths", []):
+		if str(one["id"]) == path:
+			path_name = str(one.get("name", path))
+	fx.append({"t": "level_up", "uid": u["uid"], "p": u["owner"], "card": into, "from": from_card, "path": path, "path_name": path_name})
+	_broadcast(u["owner"], "champion_levels_up", {"event_unit": u["uid"], "path": path})
 
 # ---------- Power Fantasy ----------
 func pf(p):
@@ -1596,6 +1687,13 @@ func _sandbox(p, action):
 				if is_champion(u) and rule.has("into") and db.cards.has(rule["into"]):
 					_level_up(u, rule["into"])
 					leveled = true
+				elif is_champion(u) and card(u["card"]).has("level_paths"):
+					# Sandbox: the named path ("path" in the action), else the first open one.
+					for path in card(u["card"]).get("level_paths", []):
+						if path_open(p, path, u) and db.cards.has(path["into"]) and (action.get("path", "") == "" or action["path"] == path["id"]):
+							_level_up(u, path["into"], str(path["id"]))
+							leveled = true
+							break
 			if not leveled:
 				return false
 		"end_round":

@@ -2,6 +2,7 @@ extends RefCounted
 # The card library's rules (no UI): what region, rarity, set and kind each card shows as, filtering and grouping.
 # Used by the Cards screen (src/ui/cards_screen.gd) and tested on its own.
 
+const CardDB = preload("res://src/engine/card_db.gd")
 const KINDS = ["champion", "unit", "spell", "landmark", "equipment"]
 const KIND_NAMES = {"champion": "Champions", "unit": "Units", "spell": "Spells", "landmark": "Landmarks", "equipment": "Equipment"}
 const RARITY_ORDER = ["common", "rare", "epic", "legendary", "champion"]
@@ -33,12 +34,16 @@ func _build_regions():
 		if region == "":
 			continue
 		var owned = []
-		var card = str(ch.get("card", ""))
+		var todo = [str(ch.get("card", ""))]
 		var guard = 0
-		while card != "" and db.cards.has(card) and not owned.has(card) and guard < 10:
-			owned.append(card)
-			card = str(db.cards[card].get("level_up", {}).get("into", ""))
+		# Every form, including each branch of a level_paths champion.
+		while not todo.is_empty() and guard < 20:
+			var card = str(todo.pop_front())
 			guard += 1
+			if card == "" or not db.cards.has(card) or owned.has(card):
+				continue
+			owned.append(card)
+			todo.append_array(CardDB.level_forms(db.cards[card]))
 		var deck = db.decks.get(ch.get("starter_deck", ""), {})
 		for entry in deck.get("cards", {}):
 			owned.append(str(entry))
