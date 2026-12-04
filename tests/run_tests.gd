@@ -5566,6 +5566,8 @@ func test_sound_effects_in_play():
 	check(lines.size() >= 6 and lines.any(func(l): return l[0].contains("Kenney")), "the Credits screen lists the sound packs")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
+	completed = true
+
 # ---------- Astralab balance (tools/balance_astralab.py) ----------
 # Aurelian, Malachar and Eternus each have six star powers, a signature relic, a constellation that gives them, and level rewards.
 func test_astralab_champions_have_stars_and_relics():
