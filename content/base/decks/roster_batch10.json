@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "base:starter_rosalind",
+      "name": "Two-Key Bard (starter)",
+      "champion": "base:rosalind",
+      "format": "starter",
+      "cards": {
+        "base:rosalind": 2,
+        "base:hold_the_note": 3,
+        "base:duet_busker": 3,
+        "base:minor_fall": 3,
+        "base:major_lift": 3,
+        "base:key_change": 2,
+        "base:banner_squire": 2,
+        "base:scribe": 3,
+        "base:troll": 2,
+        "base:shieldbearer": 2,
+        "base:duelist": 2
+      }
+    },
+    {
+      "id": "base:starter_hesper",
+      "name": "Lamplighter (starter)",
+      "champion": "base:hesper",
+      "format": "starter",
+      "cards": {
+        "base:hesper": 2,
+        "base:open_the_lamp": 3,
+        "base:catch_the_bolt": 3,
+        "base:storm_kite": 3,
+        "base:copper_rod": 2,
+        "base:lamp_warden": 2,
+        "base:shieldbearer": 3,
+        "base:troll": 3,
+        "base:oathstone_golem": 2,
+        "base:chill": 2,
+        "base:ward": 2
+      }
+    }
+  ]
+}

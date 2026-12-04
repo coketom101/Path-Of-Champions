@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_tuning_fork",
+      "name": "Tuning Fork",
+      "rarity": "epic",
+      "text": "Rosalind only. Game Start: Create a Hold the Note in hand. Round Start: Add 1 Harmony.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:hold_the_note"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "harmony",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_rosalind"
+    },
+    {
+      "id": "base:relic_glass_lamp_heart",
+      "name": "Glass Lamp-Heart",
+      "rarity": "epic",
+      "text": "Hesper only. Game Start: Add 3 Charge. Round Start: If you have 6 or more Charge, grant your strongest ally +0|+2 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "charge"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_hesper"
+    }
+  ]
+}

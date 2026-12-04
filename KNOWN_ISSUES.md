@@ -74,3 +74,7 @@
 - Oswin's Toss guard checks the deck before tossing: at 9 or 10 cards a Toss 2 can still take it to 7 or 8.
 - Anselm: the bot recalls a unit only when it can afford to replay it right away, so it rarely casts Homecoming Feast.
 
+## Roster batch 10 (2026-12-04)
+- The bot does not plan Rosalind's stance swaps or value Hold the Note; it just plays the current stance.
+- The bot casts Open the Lamp as soon as it scores well, usually before the lamp is big; a human can wait for a bigger release.
+

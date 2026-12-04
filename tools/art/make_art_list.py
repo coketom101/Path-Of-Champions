@@ -78,6 +78,14 @@ CARD_LOOKS = {
     "base:tidecell_novice": "full-body character illustration of a young barefoot monk in a soaked brown habit holding a small hand bell, ankle-deep in sea water",
     "base:drowned_choir": "full-body character illustration of three pale drowned choristers singing under green water, seaweed drifting from their robes",
     "base:barnacled_abbot": "full-body character illustration of a huge old abbot crusted with barnacles and coral, rising from the sea floor holding a crozier",
+    "base:rosalind_dirge": "full-body character illustration of a wiry travelling bard woman with auburn curls and a patched green-and-black coat, playing a "
+                           "battered lute slowly with eyes closed, a funeral procession behind her, cool violet light",
+    "base:rosalind_dirge_2": "full-body character illustration of a bard woman with auburn curls playing a lute at a candlelit wake, violet notes of light "
+                             "drifting over the mourners like falling petals",
+    "base:duet_busker": "full-body character illustration of a grinning street musician with a fiddle and a hat full of coins, dancing on a cobbled square",
+    "base:storm_kite": "a big diamond-shaped kite of oiled canvas with a copper wire tail, flying in a thunderstorm above sea cliffs as lightning strikes it",
+    "base:copper_rod": "a long copper lightning rod with a glass bulb at its tip, crackling with blue-white sparks",
+    "base:lamp_warden": "full-body character illustration of a broad lighthouse guard in a storm cape holding a blazing glass lantern shield on a rain-lashed gallery",
     "base:barrowback_titan": "full-body character illustration of a colossal horned beast of earth and rock with grassy burial mounds on its back, "
                              "striding across a wide steppe as the ground cracks",
 }
@@ -93,6 +101,8 @@ OBJECT_LOOKS = {
     "base:relic_copper_lancet": "a small copper surgeon's lancet in an open leather case, wisps of steam curling around it",
     "base:relic_harbour_logbook": "a salt-stained harbour logbook with a brass compass pressed into its cover, a rope bookmark",
     "base:relic_cracked_abbey_bell": "a cracked bronze abbey bell lying on the sea floor, small fish swimming through the crack, green light",
+    "base:relic_tuning_fork": "a silver tuning fork humming with visible rings of gold and violet light",
+    "base:relic_glass_lamp_heart": "a glass heart-shaped lamp with a tiny trapped bolt of lightning flickering inside it",
     "base:relic_moss_grown_bell": "an old iron bell overgrown with green moss and tiny ferns, hanging from a knotted rope",
     "base:relic_cornerstone_chisel": "a worn steel stonemason's chisel with an amber rune carved into its handle, resting on a block of granite",
     "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
@@ -182,6 +192,12 @@ CHAMPION_LOOKS = {
     "base:champ_oswin": ("an old monk with a long white beard tangled with seaweed, a barnacle-crusted brown habit, gripping a thick bell rope in a "
                          "flooded stone bell tower, green underwater light and drifting bubbles all around",
                          "a huge bronze bell swinging in the deep water above him, rings of pale green light spreading through the sea, shadowy ships overhead"),
+    "base:champ_rosalind": ("a wiry travelling bard woman in her thirties with a mane of auburn curls, a patched green-and-black coat, a battered lute "
+                            "slung across her back and a tin whistle in her hand, standing at a crossroads where a wedding party and a funeral procession pass",
+                            "one half of the scene lit in warm gold and the other in cool violet, musical notes made of light streaming from her lute"),
+    "base:champ_hesper": ("a weathered middle-aged woman lighthouse keeper in a heavy oilcloth coat and thick gloves, salt-crusted grey hair tied back, "
+                          "holding a long copper rod up toward a storm cloud from the gallery of a stone lighthouse while rain lashes the sea below",
+                          "the great lighthouse lamp blazing with captured white-blue lightning, a single bolt arcing from the lamp over the dark sea"),
     "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
                          "hermit figures, walking slowly across a wide windswept steppe at dawn",
                          "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),

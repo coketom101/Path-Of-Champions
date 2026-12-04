@@ -45,7 +45,9 @@
         "base:champ_liesl",
         "base:champ_maren",
         "base:champ_anselm",
-        "base:champ_oswin"
+        "base:champ_oswin",
+        "base:champ_rosalind",
+        "base:champ_hesper"
       ],
       "start": {
         "nexus": 20,
@@ -259,7 +261,17 @@
           "base:drowned_choir",
           "base:sunken_toll",
           "base:barnacled_abbot",
-          "base:low_tide_prayer"
+          "base:low_tide_prayer",
+          "base:hold_the_note",
+          "base:duet_busker",
+          "base:minor_fall",
+          "base:major_lift",
+          "base:key_change",
+          "base:open_the_lamp",
+          "base:catch_the_bolt",
+          "base:storm_kite",
+          "base:copper_rod",
+          "base:lamp_warden"
         ],
         "powers": [
           "base:power_vanguard",
@@ -574,7 +586,9 @@
         "base:champ_liesl",
         "base:champ_maren",
         "base:champ_anselm",
-        "base:champ_oswin"
+        "base:champ_oswin",
+        "base:champ_rosalind",
+        "base:champ_hesper"
       ],
       "start": {
         "nexus": 20,
@@ -788,7 +802,17 @@
           "base:drowned_choir",
           "base:sunken_toll",
           "base:barnacled_abbot",
-          "base:low_tide_prayer"
+          "base:low_tide_prayer",
+          "base:hold_the_note",
+          "base:duet_busker",
+          "base:minor_fall",
+          "base:major_lift",
+          "base:key_change",
+          "base:open_the_lamp",
+          "base:catch_the_bolt",
+          "base:storm_kite",
+          "base:copper_rod",
+          "base:lamp_warden"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1302,7 +1326,9 @@
         "base:champ_liesl",
         "base:champ_maren",
         "base:champ_anselm",
-        "base:champ_oswin"
+        "base:champ_oswin",
+        "base:champ_rosalind",
+        "base:champ_hesper"
       ],
       "start": {
         "nexus": 20,
@@ -1517,7 +1543,17 @@
           "base:drowned_choir",
           "base:sunken_toll",
           "base:barnacled_abbot",
-          "base:low_tide_prayer"
+          "base:low_tide_prayer",
+          "base:hold_the_note",
+          "base:duet_busker",
+          "base:minor_fall",
+          "base:major_lift",
+          "base:key_change",
+          "base:open_the_lamp",
+          "base:catch_the_bolt",
+          "base:storm_kite",
+          "base:copper_rod",
+          "base:lamp_warden"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1998,7 +2034,9 @@
         "base:champ_liesl",
         "base:champ_maren",
         "base:champ_anselm",
-        "base:champ_oswin"
+        "base:champ_oswin",
+        "base:champ_rosalind",
+        "base:champ_hesper"
       ],
       "start": {
         "nexus": 20,
@@ -2212,7 +2250,17 @@
           "base:drowned_choir",
           "base:sunken_toll",
           "base:barnacled_abbot",
-          "base:low_tide_prayer"
+          "base:low_tide_prayer",
+          "base:hold_the_note",
+          "base:duet_busker",
+          "base:minor_fall",
+          "base:major_lift",
+          "base:key_change",
+          "base:open_the_lamp",
+          "base:catch_the_bolt",
+          "base:storm_kite",
+          "base:copper_rod",
+          "base:lamp_warden"
         ],
         "powers": [
           "base:power_vanguard",
@@ -2667,7 +2715,9 @@
         "base:champ_liesl",
         "base:champ_maren",
         "base:champ_anselm",
-        "base:champ_oswin"
+        "base:champ_oswin",
+        "base:champ_rosalind",
+        "base:champ_hesper"
       ],
       "start": {
         "nexus": 20,
@@ -2882,7 +2932,17 @@
           "base:drowned_choir",
           "base:sunken_toll",
           "base:barnacled_abbot",
-          "base:low_tide_prayer"
+          "base:low_tide_prayer",
+          "base:hold_the_note",
+          "base:duet_busker",
+          "base:minor_fall",
+          "base:major_lift",
+          "base:key_change",
+          "base:open_the_lamp",
+          "base:catch_the_bolt",
+          "base:storm_kite",
+          "base:copper_rod",
+          "base:lamp_warden"
         ],
         "powers": [
           "base:power_vanguard",
@@ -3369,7 +3429,9 @@
         "base:champ_liesl",
         "base:champ_maren",
         "base:champ_anselm",
-        "base:champ_oswin"
+        "base:champ_oswin",
+        "base:champ_rosalind",
+        "base:champ_hesper"
       ],
       "start": {
         "nexus": 20,
@@ -3583,7 +3645,17 @@
           "base:drowned_choir",
           "base:sunken_toll",
           "base:barnacled_abbot",
-          "base:low_tide_prayer"
+          "base:low_tide_prayer",
+          "base:hold_the_note",
+          "base:duet_busker",
+          "base:minor_fall",
+          "base:major_lift",
+          "base:key_change",
+          "base:open_the_lamp",
+          "base:catch_the_bolt",
+          "base:storm_kite",
+          "base:copper_rod",
+          "base:lamp_warden"
         ],
         "powers": [
           "base:power_vanguard",
@@ -3913,7 +3985,9 @@
         "base:champ_liesl",
         "base:champ_maren",
         "base:champ_anselm",
-        "base:champ_oswin"
+        "base:champ_oswin",
+        "base:champ_rosalind",
+        "base:champ_hesper"
       ],
       "start": {
         "nexus": 20,
@@ -4128,7 +4202,17 @@
           "base:drowned_choir",
           "base:sunken_toll",
           "base:barnacled_abbot",
-          "base:low_tide_prayer"
+          "base:low_tide_prayer",
+          "base:hold_the_note",
+          "base:duet_busker",
+          "base:minor_fall",
+          "base:major_lift",
+          "base:key_change",
+          "base:open_the_lamp",
+          "base:catch_the_bolt",
+          "base:storm_kite",
+          "base:copper_rod",
+          "base:lamp_warden"
         ],
         "powers": [
           "base:power_vanguard",
