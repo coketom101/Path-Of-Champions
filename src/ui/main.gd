@@ -232,6 +232,11 @@ func start_adventure(adventure_id, who, seed_value = -1):
 	save_run()
 	show_run()
 
+# The champions a mode offers: every unlocked champion, or a few picked at random (champion draft modes).
+func mode_champions(mode_id):
+	var unlocked = db.champions.keys().filter(func(id): return progression.is_unlocked(id))
+	return modes.champion_offers(mode_id, local_now(), unlocked)
+
 # Starts a game mode run: the mode builds a generated map (seeded by the date for daily and weekly).
 func start_mode(mode_id, who, seed_value = -1, second = ""):
 	if seed_value < 0:
@@ -248,6 +253,8 @@ func start_mode(mode_id, who, seed_value = -1, second = ""):
 		menus.show_modes()
 		return
 	var kind = db.modes[mode_id].get("kind", "random")
+	if why == "" and db.champions.has(who) and not mode_champions(mode_id).has(who):
+		why = "That champion is not offered in this mode right now."
 	if why == "" and kind == "double":
 		if not db.champions.has(second) or second == who:
 			why = "Choose two different champions."
@@ -262,7 +269,9 @@ func start_mode(mode_id, who, seed_value = -1, second = ""):
 		built["opts"]["second"] = second
 	run = AdventureRun.new(db)
 	if db.champions.has(who):
-		run.start(built["adventure"], who, built["seed"], progression.start_bonuses(who), progression.equipped_relics(who), kind, built["opts"])
+		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
+		var relics = progression.equipped_relics(who) if db.modes[mode_id].get("relics", true) else []
+		run.start(built["adventure"], who, built["seed"], progression.start_bonuses(who, modes.fixed_progress(mode_id)), relics, kind, built["opts"])
 	else:
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id

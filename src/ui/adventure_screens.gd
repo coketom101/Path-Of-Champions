@@ -352,12 +352,30 @@ func show_draft():
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 34)
 	main.add_child(row)
+	var hint = run().draft_suggest()
 	for i in range(d["options"].size()):
 		var id = d["options"][i]
 		var detail = CardView.card_info(db(), id)
-		var b = ui._card_widget(row, ui._card_info(id), "playable", Vector2(204, 286), false, _on_draft.bind(i), detail)
+		var holder = VBoxContainer.new()
+		holder.add_theme_constant_override("separation", 6)
+		row.add_child(holder)
+		var b = ui._card_widget(holder, ui._card_info(id), "playable", Vector2(204, 286), false, _on_draft.bind(i), detail)
 		_hover(b, detail)
+		var note = ui._add_label(holder, "SUGGESTED" if i == hint else " ", 11)
+		UITheme.heading(note, 11, UITheme.GOLD_DIM, 2, 700)
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var foot = HBoxContainer.new()
+	foot.alignment = BoxContainer.ALIGNMENT_CENTER
+	main.add_child(foot)
+	var rr = ui._add_button(foot, "Reroll the offer (%d left)" % int(run().state.get("rerolls", 0)), _on_draft_reroll)
+	rr.disabled = int(run().state.get("rerolls", 0)) <= 0
 	ui.render_count += 1
+
+func _on_draft_reroll():
+	if run().draft_reroll():
+		ui.sfx("draw")
+		ui.save_run()
+	ui.show_run()
 
 func _on_draft(i):
 	ui.sfx("draw")
