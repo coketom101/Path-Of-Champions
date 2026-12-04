@@ -11,6 +11,11 @@ const LUNGE_OUT = 0.22      # and back
 const CAST_GAP = 0.45
 const BIG_HIT = 5           # damage numbers this size or more are drawn bigger, with a bigger burst
 const HUGE_HIT = 10         # and these are huge and golden (Power Fantasy fights reach them often)
+const HIT_STOP_MIN = 4      # a hit this big on a unit freezes the action for a moment (full effects only)
+const NEXUS_STOP_MIN = 3    # the same for Nexus damage
+const HIT_STOP = 0.07       # seconds the action freezes
+const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
+const ROUND_BANNER = 1.3    # seconds the round banner stays up
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 
 # What the board looks like now, for the next plan().
@@ -22,7 +27,11 @@ static func snapshot(game):
 			units[u["uid"]] = {"side": p, "card": u["card"], "health": game.health_of(u), "slot": i}
 			i += 1
 	return {"units": units, "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
-		"round": game.round_num}
+		"round": game.round_num, "token": [game.players[0]["attack_token"], game.players[1]["attack_token"]]}
+
+# How hard the screen shakes for this much Nexus damage, in pixels.
+static func quake_for(amount):
+	return clamp(3.0 + amount * 1.6, 4.0, 16.0)
 
 # The steps to show for the change from `before` (a snapshot) to `after` (a snapshot), given the engine fx
 # entries added in between. Each step: {anim, at (seconds from now), ...}.
@@ -32,6 +41,11 @@ static func plan(before, after, events, level):
 	var full = level == "full"
 	var out = []
 	var impact = {}        # uid or "nexus0"/"nexus1" -> when it is first struck
+	# a new round: a banner across the table saying whose attack it is
+	if int(after.get("round", 0)) > int(before.get("round", 0)) and int(after.get("round", 0)) > 0:
+		var tok = after.get("token", [false, false])
+		var holder = 0 if tok[0] else (1 if tok[1] else -1)
+		out.append({"anim": "round", "at": 0.0, "round": int(after["round"]), "side": holder, "slide": full})
 	var t = 0.0
 	# spells resolving: the card shows in the middle of the table, one after another
 	var cast_t = 0.0
@@ -71,12 +85,13 @@ static func plan(before, after, events, level):
 		if before["units"].has(uid):
 			var was = before["units"][uid]["health"]
 			if now["health"] < was:
-				out.append({"anim": "hit", "at": impact.get(uid, after_cast), "uid": uid, "amount": was - now["health"], "shake": full,
-					"size": hit_size(was - now["health"])})
+				var dmg = was - now["health"]
+				out.append({"anim": "hit", "at": impact.get(uid, after_cast), "uid": uid, "amount": dmg, "shake": full,
+					"size": hit_size(dmg), "from": was, "to": now["health"], "stop": full and dmg >= HIT_STOP_MIN})
 			elif now["health"] > was:
-				out.append({"anim": "heal", "at": after_cast, "uid": uid, "amount": now["health"] - was})
+				out.append({"anim": "heal", "at": after_cast, "uid": uid, "amount": now["health"] - was, "from": was, "to": now["health"]})
 		else:
-			out.append({"anim": "summon", "at": 0.0, "uid": uid, "side": now["side"], "fly": full})
+			out.append({"anim": "summon", "at": 0.0, "uid": uid, "side": now["side"], "fly": full, "card": now["card"]})
 	for uid in before["units"]:
 		if not after["units"].has(uid):
 			var was = before["units"][uid]
@@ -92,9 +107,10 @@ static func plan(before, after, events, level):
 		var d = after["nexus"][p] - before["nexus"][p]
 		if d < 0:
 			out.append({"anim": "nexus_hit", "at": impact.get("nexus%d" % p, after_cast), "side": p, "amount": -d, "shake": full,
-				"size": hit_size(-d)})
+				"size": hit_size(-d), "from": before["nexus"][p], "to": after["nexus"][p],
+				"quake": quake_for(-d) if full else 0.0, "stop": full and -d >= NEXUS_STOP_MIN})
 		elif d > 0:
-			out.append({"anim": "nexus_heal", "at": after_cast, "side": p, "amount": d})
+			out.append({"anim": "nexus_heal", "at": after_cast, "side": p, "amount": d, "from": before["nexus"][p], "to": after["nexus"][p]})
 	# champion level-ups: a golden flourish once the blows that caused them have landed
 	for e in events:
 		if e.get("t") == "level_up" and after["units"].has(e["uid"]):
@@ -111,14 +127,30 @@ const NUMBER_FONT = {"normal": 28, "big": 40, "huge": 56}
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + (1.0 if s["anim"] in ["cast", "level_up"] else 0.5))
+		end = max(end, float(s["at"]) + (1.0 if s["anim"] in ["cast", "level_up"] else (ROUND_BANNER if s["anim"] == "round" else 0.5)))
 	return end
 
 # ---------- running a plan on widgets (only inside the scene tree) ----------
+# Health and Nexus numbers keep their old values until each hit lands, so nothing is spoiled in advance.
+# Called on the new widgets straight away, before the first frame is drawn; play() lands the new values.
+static func hold(steps, widgets, orbs):
+	for s in steps:
+		if s["anim"] == "summon" and is_instance_valid(widgets.get(s["uid"])):
+			widgets[s["uid"]].modulate.a = 0.0   # shown by play() when it arrives
+		elif s["anim"] in ["hit", "heal"] and s.has("from"):
+			var hw = widgets.get(s["uid"])
+			if is_instance_valid(hw) and "info" in hw and hw.info.has("health"):
+				hw.info["health"] = s["from"]
+				hw.queue_redraw()
+		elif s["anim"] in ["nexus_hit", "nexus_heal"] and s.has("from") and s["side"] < orbs.size() and is_instance_valid(orbs[s["side"]]):
+			orbs[s["side"]].value = s["from"]
+			orbs[s["side"]].queue_redraw()
+
 # host: a node in the tree to own the tweens; layer: a full-screen Control for ghosts and bursts;
 # widgets: uid -> CardWidget now on the board; old_rects: uid -> global Rect2 from the previous render;
 # orbs: [your Nexus orb, enemy Nexus orb]; make_card: Callable(card_id, size) -> a CardWidget for ghosts.
-static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vector2.ZERO):
+# origin: {"card", "rect"} for a card you have just played from your hand: it flies from there to the board.
+static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vector2.ZERO, origin = {}):
 	# first put every survivor back where it was drawn before, so nothing jumps while the dead fade out
 	var settle_at = 0.0
 	for s in steps:
@@ -134,6 +166,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var t = w.create_tween()
 				t.tween_interval(settle_at)
 				t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var origin_used = false
 	for s in steps:
 		var a = s["anim"]
 		var at = float(s["at"])
@@ -157,18 +190,27 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var size = s.get("size", "normal")
 					_flash(w, Color(1.9, 0.6, 0.55), at)
 					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else Color(1.0, 0.4, 0.4), at, NUMBER_FONT.get(size, 28))
+					_land_stat(w, s.get("to", -1), at)
 					if s.get("shake", false):
-						_shake(w, at)
+						_shake(w, at, 1.0 + min(s["amount"], 8) * 0.15)
 					_burst(layer, _center_of(w), Color(1.0, 0.45, 0.3), at, {"normal": 1.0, "big": 1.5, "huge": 2.1}.get(size, 1.0))
+					if s.get("stop", false):
+						_hit_stop(layer, at)
 			"heal":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
 					_flash(w, Color(0.7, 1.6, 0.8), at)
 					_number(w, "+%d" % s["amount"], Color(0.5, 1.0, 0.5), at)
+					_land_stat(w, s.get("to", -1), at)
 			"summon":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
-					_arrive(w, s["side"], s.get("fly", false), at)
+					var from_hand = not origin_used and s.get("fly", false) and s["side"] == 0 and origin.get("card", "") == s.get("card", "~") and origin.has("rect")
+					if from_hand:
+						origin_used = true
+						_arrive_from(layer, w, origin["rect"], at)
+					else:
+						_arrive(w, s["side"], s.get("fly", false), at)
 			"death":
 				if old_rects.has(s["uid"]) and make_card.is_valid():
 					var r = old_rects[s["uid"]]
@@ -182,17 +224,30 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_flash(orb, Color(1.9, 0.6, 0.55) if hurt else Color(0.7, 1.6, 0.8), at)
 					var nsize = s.get("size", "normal") if hurt else "normal"
 					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (Color(1.0, 0.4, 0.4) if hurt else Color(0.5, 1.0, 0.5)), at, NUMBER_FONT.get(nsize, 28))
+					_land_nexus(orb, s.get("to", -1), at)
 					if hurt:
 						_burst(layer, _center_of(orb), Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4))
+						if float(s.get("quake", 0.0)) > 0.0:
+							_quake(layer.get_parent(), float(s["quake"]), at)
+						if s.get("stop", false):
+							_hit_stop(layer, at)
 			"level_up":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
 					_level_flourish(layer, w, at, s.get("big", true))
+					if s.get("big", true):
+						_quake(layer.get_parent(), 6.0, at)
+			"round":
+				_round_banner(layer, s["round"], s["side"], at, s.get("slide", false), center)
 			"cast":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))
 					if c != null:
-						_show_cast(layer, c, s["side"], at, center)
+						var start = Rect2()
+						if not origin_used and s["side"] == 0 and origin.get("card", "") == s["card"] and origin.has("rect"):
+							origin_used = true
+							start = origin["rect"]
+						_show_cast(layer, c, s["side"], at, center, start)
 
 # A damage or healing number rising from a widget, when the hit lands.
 static func _number(w, text, color, at, font_size = 28):
@@ -202,6 +257,30 @@ static func _number(w, text, color, at, font_size = 28):
 		var f = HudWidgets.floating(text, color, font_size)
 		f.position = Vector2(w.size.x / 2 - font_size * 0.5, -font_size * 0.3)
 		w.add_child(f))
+
+# The held health number changes to its new value as the hit lands, with a pop.
+static func _land_stat(w, value, at):
+	if value < 0 or not ("info" in w):
+		return
+	var t = w.create_tween()
+	t.tween_interval(at)
+	t.tween_callback(func():
+		w.info["health"] = value
+		w.queue_redraw())
+	if "stat_pop" in w:
+		t.tween_property(w, "stat_pop", 1.0, 0.05)
+		t.tween_property(w, "stat_pop", 0.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+static func _land_nexus(orb, value, at):
+	if value < 0:
+		return
+	var t = orb.create_tween()
+	t.tween_interval(at)
+	t.tween_callback(func():
+		orb.value = value
+		orb.queue_redraw())
+	t.tween_property(orb, "pop", 1.0, 0.05)
+	t.tween_property(orb, "pop", 0.0, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 # A champion levelling up: golden flash, a swelling pop, two bursts and a "LEVEL UP" banner.
 static func _level_flourish(layer, w, at, big):
@@ -238,12 +317,12 @@ static func _flash(w, color, at):
 	t.tween_property(w, "modulate", color, 0.06)
 	t.tween_property(w, "modulate", base, 0.3)
 
-static func _shake(w, at):
+static func _shake(w, at, strength = 1.0):
 	var home = w.position
 	var t = w.create_tween()
 	t.tween_interval(at + 0.02)
 	for dx in [7, -6, 4, -2]:
-		t.tween_property(w, "position", home + Vector2(dx, 0), 0.04)
+		t.tween_property(w, "position", home + Vector2(dx * strength, 0), 0.04)
 	t.tween_property(w, "position", home, 0.05)
 
 static func _arrive(w, side, fly, at):
@@ -279,7 +358,7 @@ static func _fall(layer, ghost, rect, fall, at):
 		t.tween_property(ghost, "position:y", ghost.position.y + 26, 0.45).set_delay(0.08)
 	t.chain().tween_callback(ghost.queue_free)
 
-static func _show_cast(layer, card, side, at, center):
+static func _show_cast(layer, card, side, at, center, start = Rect2()):
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(card)
 	if center == Vector2.ZERO:
@@ -288,6 +367,10 @@ static func _show_cast(layer, card, side, at, center):
 	card.position = home + Vector2(0, -60 if side == 1 else 60)
 	card.pivot_offset = card.size / 2
 	card.scale = Vector2(0.75, 0.75)
+	if start.size.x > 0:
+		# a spell you have just played rises from where it left your hand
+		card.global_position = start.get_center() - card.size / 2
+		card.scale = Vector2.ONE * (start.size.x / card.size.x)
 	card.modulate.a = 0.0
 	var t = card.create_tween()
 	t.tween_interval(at)
@@ -332,3 +415,142 @@ class Burst extends Control:
 			var a = TAU * i / 8.0 + 0.3
 			var d = Vector2(cos(a), sin(a))
 			draw_line(c + d * r * 0.9, c + d * r * (1.15 + 0.25 * grow), Color(color.lightened(0.3), 0.9), 2.0, true)
+
+# ---------- the meatier moments: play arcs, impacts, level-ups, round banners ----------
+
+# A card played from your hand arcs from where it left the hand to its slot on the board, then lands with a thud.
+static func _arrive_from(layer, w, from_rect, at):
+	var home = w.position
+	var start = home + (from_rect.position - w.global_position)
+	var lift = Vector2(0, -min(140.0, 40.0 + abs(start.y - home.y) * 0.35))
+	var ctrl = (start + home) / 2.0 + lift
+	var s0 = clamp(from_rect.size.x / max(1.0, w.size.x), 0.6, 1.6)
+	w.pivot_offset = w.size / 2
+	w.position = start
+	w.scale = Vector2(s0, s0)
+	w.modulate.a = 1.0
+	w.z_index = 6
+	var t = w.create_tween()
+	t.tween_interval(at)
+	t.tween_method(func(k):
+		var a = start.lerp(ctrl, k)
+		var b = ctrl.lerp(home, k)
+		w.position = a.lerp(b, k)
+		w.scale = Vector2.ONE * lerp(s0, 1.12, k), 0.0, 1.0, 0.26).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_callback(func():
+		w.z_index = 0
+		if is_instance_valid(layer):
+			_burst(layer, w.get_global_rect().get_center() + Vector2(0, w.size.y * 0.35), Color(0.75, 0.82, 1.0), 0.0, 1.1)
+			_quake(layer.get_parent(), 3.0, 0.0))
+	t.tween_property(w, "scale", Vector2(1.04, 0.96), 0.06)
+	t.tween_property(w, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+# Shakes the whole battle screen. A new shake replaces one still running, and the screen always ends where it started.
+static func _quake(target, strength, at):
+	if not is_instance_valid(target):
+		return
+	var t0 = target.create_tween()
+	t0.tween_interval(at)
+	t0.tween_callback(func():
+		if not is_instance_valid(target):
+			return
+		var old = target.get_meta("quake_tween") if target.has_meta("quake_tween") else null
+		if old != null and old.is_valid():
+			old.kill()
+		var home = target.get_meta("quake_home") if target.has_meta("quake_home") else target.position
+		target.set_meta("quake_home", home)
+		target.position = home
+		var t = target.create_tween()
+		target.set_meta("quake_tween", t)
+		var k = strength
+		for i in range(6):
+			var dir = Vector2(1, 0).rotated(i * 2.4 + 0.5)
+			t.tween_property(target, "position", home + dir * k, 0.035)
+			k *= 0.62
+		t.tween_property(target, "position", home, 0.05)
+		t.tween_callback(func(): target.remove_meta("quake_home")))
+
+# Hit-stop: time nearly freezes for a moment as a big hit lands. Overlapping stops share one restore.
+static var _stops = 0
+static var _base_scale = 1.0
+
+static func _hit_stop(node, at):
+	if not node.is_inside_tree():
+		return
+	var tree = node.get_tree()
+	var t = node.create_tween()
+	t.tween_interval(at)
+	t.tween_callback(func():
+		if _stops == 0:
+			_base_scale = Engine.time_scale
+		_stops += 1
+		Engine.time_scale = _base_scale * HIT_STOP_SCALE
+		tree.create_timer(HIT_STOP, true, false, true).timeout.connect(func():
+			_stops = max(0, _stops - 1)
+			if _stops == 0:
+				Engine.time_scale = _base_scale))
+
+# "ROUND 5" across the middle of the table, with whose attack it is.
+static func _round_banner(layer, round_num, side, at, slide, center):
+	var b = Banner.new()
+	b.title = "ROUND %d" % round_num
+	b.subtitle = "YOUR ATTACK" if side == 0 else ("ENEMY ATTACK" if side == 1 else "")
+	b.accent = Color("#e2b85a") if side == 0 else (Color("#9ff0c8") if side == 1 else Color("#8f97b8"))
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var vp = layer.get_viewport_rect().size
+	if center == Vector2.ZERO:
+		center = vp / 2
+	b.size = Vector2(620, 96)
+	b.global_position = center - b.size / 2
+	b.modulate.a = 0.0
+	layer.add_child(b)
+	var home = b.position
+	if slide:
+		b.position = home + Vector2(-60, 0)
+	var t = b.create_tween()
+	t.tween_interval(at)
+	t.set_parallel(true)
+	t.tween_property(b, "modulate:a", 1.0, 0.18)
+	t.tween_property(b, "position", home, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "sweep", 1.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.chain().tween_interval(ROUND_BANNER - 0.6)
+	t.chain().tween_property(b, "modulate:a", 0.0, 0.3)
+	t.chain().tween_callback(b.queue_free)
+
+class Banner extends Control:
+	const UITheme = preload("res://src/ui/ui_theme.gd")
+	var title = ""
+	var subtitle = ""
+	var accent = Color.WHITE
+	var sweep = 0.0:
+		set(v):
+			sweep = v
+			queue_redraw()
+
+	func _draw():
+		var w = size.x
+		var h = size.y
+		var mid = w / 2
+		# a dark band that fades out at both ends, with gold rules that sweep outwards
+		var steps = 24
+		for i in range(steps):
+			var x0 = w * i / steps
+			var d = abs((x0 + w / steps / 2) - mid) / mid
+			draw_rect(Rect2(x0, 8, w / steps + 1, h - 16), Color(0.01, 0.02, 0.08, 0.94 * (1.0 - d * d * d)))
+		var half = mid * sweep
+		draw_line(Vector2(mid - half, 8), Vector2(mid + half, 8), Color(accent, 0.9), 2.0, true)
+		draw_line(Vector2(mid - half, h - 8), Vector2(mid + half, h - 8), Color(accent, 0.9), 2.0, true)
+		var font = UITheme.display(800, 6)
+		if font == null:
+			font = get_theme_default_font()
+		var fs = 40
+		var tw = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var y = h / 2 + (2 if subtitle == "" else -4) + font.get_ascent(fs) * 0.35
+		draw_string_outline(font, Vector2(mid - tw / 2, y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
+		draw_string(font, Vector2(mid - tw / 2, y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f3ead2"))
+		if subtitle != "":
+			var sf = UITheme.display(700, 4)
+			if sf == null:
+				sf = font
+			var sw = sf.get_string_size(subtitle, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+			draw_string(sf, Vector2(mid - sw / 2, h - 16), subtitle, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, accent)

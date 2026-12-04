@@ -29,6 +29,7 @@ const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
+const AimLayer = preload("res://src/ui/aim_layer.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -956,6 +957,11 @@ func _do(action):
 	if watching:
 		return
 	redo_stack = []
+	play_origin = {}
+	if action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
+		var hi = int(action.get("index", -1))
+		if hi >= 0 and hi < hand_widgets.size() and is_instance_valid(hand_widgets[hi]) and hi < game.players[ME]["hand"].size():
+			play_origin = {"card": game.players[ME]["hand"][hi], "rect": hand_widgets[hi].get_global_rect()}
 	if _apply_with_sound(action):
 		message = ""
 		_reset_selection()
@@ -1085,6 +1091,11 @@ var fx_before = {}      # BattleFx.snapshot at the previous render
 var fx_seen = 0         # how much of game.fx the last render has shown
 var fx_game = null      # the battle fx_seen belongs to
 var last_fx_plan = []   # the animation steps of the latest render (tests read it)
+var aim = null          # AimLayer: targeting arrow and drag-to-play
+var hand_widgets = []   # hand index -> CardWidget
+var hand_holder = null
+var target_widgets = {} # uid -> widget for every unit and landmark (arrow snapping, drops)
+var play_origin = {}    # {"card", "rect"} of the card you just played, so it flies from your hand
 
 func _refresh():
 	if screen != "combat":
@@ -1097,6 +1108,8 @@ func _refresh():
 			old_rects[uid] = w.get_global_rect()
 	unit_widgets = {}
 	nexus_widgets = [null, null]
+	hand_widgets = []
+	target_widgets = {}
 	_clear_screen()
 	set_mood("battle")
 	var layout = VBoxContainer.new()
@@ -1345,6 +1358,9 @@ func _build_overlays():
 	var overlay = Control.new()
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen_root.add_child(overlay)
+	aim = AimLayer.new()
+	aim.host = self
+	screen_root.add_child(aim)
 	if _my_choice():
 		_choice_panel(overlay)
 	inspect_panel = Control.new()
@@ -1525,6 +1541,8 @@ func _on_toggle_log():
 
 # Hovering a card in battle shows it enlarged, with a box for each of its keywords and the full details beside it.
 func _show_inspect(text, w, info = {}):
+	if is_instance_valid(aim) and aim.dragging:
+		return   # no hover panels while a card is being dragged
 	_on_inspect(text)
 	if not is_instance_valid(inspect_panel) or text == "":
 		return
@@ -1780,13 +1798,15 @@ func _plan_fx(old_rects):
 	last_fx_plan = BattleFx.plan(fx_before, BattleFx.snapshot(game), events, effects_level())
 	if last_fx_plan.is_empty() or not is_inside_tree():
 		return
+	BattleFx.hold(last_fx_plan, unit_widgets, nexus_widgets)
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.z_index = 15
 	screen_root.add_child(layer)
-	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate())
+	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate(), play_origin)
+	play_origin = {}
 
-func _run_fx(steps, layer, widgets, old_rects, orbs):
+func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}):
 	if not is_instance_valid(layer):
 		return
 	await get_tree().process_frame   # let the new screen lay out first
@@ -1795,7 +1815,7 @@ func _run_fx(steps, layer, widgets, old_rects, orbs):
 		var center = Vector2.ZERO
 		if is_instance_valid(board_rows[0]) and is_instance_valid(board_rows[1]):
 			center = (board_rows[0].get_global_rect().get_center() + board_rows[1].get_global_rect().get_center()) / 2.0
-		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center)
+		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center, origin)
 
 func _fx_card(card_id, card_size) -> Variant:
 	if game == null or not db.cards.has(card_id):
@@ -2023,6 +2043,7 @@ func _fill_board(row, side):
 		var w = _card_widget(slot, _unit_info(u), _unit_mark(u, side), Vector2(112, 152), true,
 			_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
 		unit_widgets[u["uid"]] = w
+		target_widgets[u["uid"]] = w
 		# damage and healing numbers rise when the hit lands (battle_fx.gd)
 		if _in_combat(u["uid"]) or attack_group.has(u["uid"]):
 			w.position.y += -14 if side == ME else 14
@@ -2032,7 +2053,7 @@ func _fill_board(row, side):
 		info.erase("cost")
 		if _is_target(l["uid"]):
 			info["status"] = ["(valid target)"]
-		_card_widget(row, info, "target" if _is_target(l["uid"]) else "none", Vector2(112, 152), true,
+		target_widgets[l["uid"]] = _card_widget(row, info, "target" if _is_target(l["uid"]) else "none", Vector2(112, 152), true,
 			_on_landmark.bind(l["uid"]), CardView.details(game, side, l["card"]))
 
 func _card_widget(parent, info, mark, card_size, compact, callback, detail):
@@ -2053,6 +2074,7 @@ func _fill_hand(box):
 	holder.custom_minimum_size = Vector2(0, 206)
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)
+	hand_holder = holder
 	var card_size = Vector2(134, 188)
 	var avail = _table_w()
 	var n = hand.size()
@@ -2076,6 +2098,10 @@ func _fill_hand(box):
 		var offset = i - mid
 		w.position = Vector2(left + step * i, 14 + abs(offset) * abs(offset) * 1.8 - (18 if mark == "selected" else 0))
 		w.rotation_degrees = offset * 2.4
+		w.lift_home = w.position
+		w.lift_rot = w.rotation_degrees
+		w.gui_input.connect(_on_hand_input.bind(i, w))
+		hand_widgets.append(w)
 		if mark == "none" and game.phase != "mulligan":
 			w.dim = true
 
@@ -2167,6 +2193,62 @@ func _can_challenge(attacker_uid, enemy_uid):
 		if key != attacker_uid and attack_group[key] == enemy_uid:
 			return false
 	return game.has_kw(a, "challenger") or game.has_kw(d, "vulnerable")
+
+# ---------- drag to play and the targeting arrow (aim_layer.gd) ----------
+func _on_hand_input(event, i, w):
+	if aim == null or watching or game == null or game.phase == "mulligan" or game.priority != ME or _my_choice():
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			aim.press(i, w, event.global_position)
+		elif aim.dragging:
+			w.accept_event()   # a drop is not also a click
+			var act = aim.release(event.global_position)
+			if not act.is_empty():
+				_do(act)
+		else:
+			aim.pressing = false
+	elif event is InputEventMouseMotion and aim.pressing:
+		aim.motion(event.global_position)
+
+# What a dragged hand card does: {} when it can't be played now.
+func drag_plan(i):
+	if game == null or i >= game.players[ME]["hand"].size() or not game.can_play(ME, i):
+		return {}
+	var data = game.card(game.players[ME]["hand"][i])
+	if game.needs_target(data):
+		var options = game.target_options(ME, data)
+		return {"targeted": true, "valid": func(uid): return options.has(uid)}
+	return {"targeted": false, "valid": func(_uid): return false}
+
+func hand_top():
+	return hand_holder.get_global_rect().position.y + 10 if is_instance_valid(hand_holder) else 600.0
+
+func drop_zone():
+	var row = board_rows[ME]
+	if is_instance_valid(row) and is_instance_valid(row.get_parent()):
+		return row.get_parent().get_global_rect()
+	return Rect2()
+
+# Where the targeting arrow starts and which targets it snaps to: {} for no arrow.
+func aim_source():
+	if game == null or watching or game.priority != ME or game.phase == "over":
+		return {}
+	if selected_hand != -1 and selected_hand < hand_widgets.size():
+		return {"from": hand_widgets[selected_hand], "valid": _is_target}
+	if selected_unit == -1 or not unit_widgets.has(selected_unit):
+		return {}
+	var valid = Callable()
+	if _defending():
+		valid = func(uid): return _can_assign_block(selected_unit, uid)
+	elif game.can_attack(ME) and attack_group.has(selected_unit):
+		valid = func(uid): return _can_challenge(selected_unit, uid)
+	else:
+		return {}
+	for u in game.players[FOE]["board"]:
+		if valid.call(u["uid"]):
+			return {"from": unit_widgets[selected_unit], "valid": valid}
+	return {}
 
 # ---------- input ----------
 func _on_inspect(text):

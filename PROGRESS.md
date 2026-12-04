@@ -376,3 +376,16 @@ Thomas asked for an art list and a free AI art tool.
 - Battle animations: damage of 5+ shows a bigger number and burst, 10+ a huge golden one; champion level-ups get a golden flourish (flash, pop, double burst and a LEVEL UP banner) at every power level.
 - Sims (tools/simulate_adventure.gd power=normal|heroic|mythic; champion level 1, no stars, relics or packs, 10 runs per champion per adventure, all 28 champions on the 7 base adventures, 1960 runs per level): Normal 5%, Heroic 59%, Mythic 78%. Main adventures: Normal 5-9%, Heroic 68-84%, Mythic 85-93%. Nightmares: Normal 0%, Heroic 16-20%, Mythic 46-48%. Weakest on Mythic: Skarn, Hessa, Rhoswen (63-64%); strongest: Oren, Sefa, Veyra (90-94%).
 - Verified: 3187 checks, 0 failures, 204 tests (power fantasy block: 5 tests); Python 32 passed; screens checked (Settings, a Mythic battle: screenshot scenario mythic_combat).
+
+
+## Game feel quick wins (2026-12-04): drag to play, aim arrow, held numbers, impacts, level-ups, round banner
+- Audit (headless screenshots and frame recordings): the battle screen is rebuilt after every move (about 12 ms, so not slow), which showed final health and Nexus numbers before the hits landed, reset hover, and gave a one-frame jump before animations start. Planned next: a live board that updates in place and plays combat strike by strike.
+- Held numbers: BattleFx.hold() puts the old health and Nexus values on the new widgets before the first frame; play() lands each new value as its hit lands, with a swell of the health badge (CardWidget.stat_pop) or the Nexus number (HudWidgets.pop). Arriving units stay hidden until they fly in.
+- Impacts (full effects only): Nexus hits shake the whole battle screen (quake_for(amount), 4-16 px; a new shake replaces a running one and always returns home); hits of 4+ on a unit or 3+ on a Nexus freeze time for 0.07 s (hit-stop through Engine.time_scale, restored to its earlier value, so tools that slow time keep working); damage numbers (sized by the Power Fantasy hit sizes) punch in big and settle.
+- Hand: a hovered card rises from its bottom edge, straightens and comes to the front (CardWidget.lift_home/lift_rot).
+- Drag to play (src/ui/aim_layer.gd): drag a card above the hand to play it (your board glows as the drop zone); a card that needs a target rises and aims the arrow, and is cast on the target you drop it on; anything else puts it back. Clicking still works. The layer never changes the battle: main turns a drop into an action for _do().
+- Targeting arrow: a curved arrow with running lights from a chosen spell, Challenger attacker or blocker to the pointer; it snaps gold to valid targets and turns red over others (main.aim_source()).
+- Play arc: the card you play flies from where it left your hand (or where you dropped it) to its board slot and lands with a thud; your spells rise from the hand into the middle (main.play_origin).
+- Big moments: a ROUND n banner with whose attack it is (YOUR ATTACK / ENEMY ATTACK, plan step "round"); the level-up flourish from the Power Fantasy work now also shakes the screen.
+- Preview GIFs: /mnt/project-files/feel/.
+- Verified: 3012 checks, 0 failures, 189 tests; Python 25 passed; validator OK. Feel (timing, drag, shake strength) still needs a person with a real mouse; frame rates on Windows are unchecked.
