@@ -323,13 +323,13 @@
         "astra_torment:torment_keyword"
       ],
       "level_up": {
-        "at_least": 17,
+        "at_least": 15,
         "counter": "enemy_cards_played",
         "into": "astra_torment:torment_king_l3"
       },
       "name": "Malachar – Lord of Agony",
       "power": 6,
-      "text": "Torment. Whenever your opponent plays a card, deal 1 to their Nexus. On their third card each round, drain 2 and grant me +1|+1. Level up: Your opponent has played 17+ cards.",
+      "text": "Torment. Whenever your opponent plays a card, deal 1 to their Nexus. On their third card each round, drain 2 and grant me +1|+1. Level up: Your opponent has played 15+ cards.",
       "token": true,
       "type": "unit"
     },

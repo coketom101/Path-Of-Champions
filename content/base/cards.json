@@ -245,14 +245,14 @@
       ],
       "champion": true,
       "token": true,
-      "text": "Round Start: Deal 1 to me. Level up: allies survived damage 10 times.",
+      "text": "Round Start: Deal 1 to me. Level up: allies survived damage 12 times.",
       "art": {
         "motif": "flame",
         "hue": 0
       },
       "level_up": {
         "counter": "allies_survived_damage",
-        "at_least": 10,
+        "at_least": 12,
         "into": "base:veyra_3"
       }
     },
@@ -1799,7 +1799,7 @@
           }
         }
       ],
-      "text": "When I strike the enemy Nexus, Rally. Once per round. Level up: allies strike the enemy Nexus 6 times.",
+      "text": "When I strike the enemy Nexus, Rally. Once per round. Level up: allies strike the enemy Nexus 5 times.",
       "champion": true,
       "token": true,
       "art": {
@@ -1808,7 +1808,7 @@
       },
       "level_up": {
         "counter": "nexus_strikes",
-        "at_least": 6,
+        "at_least": 5,
         "into": "base:nerra_3"
       }
     },
@@ -4511,7 +4511,7 @@
           ]
         }
       ],
-      "text": "Support: Grant it +2|+1 and Overwhelm this round and add 1 Command. When I attack, grant other allies +1|+0 this round. Level up: 7 Command.",
+      "text": "Support: Grant it +2|+1 and Overwhelm this round and add 1 Command. When I attack, grant other allies +1|+0 this round. Level up: 6 Command.",
       "champion": true,
       "token": true,
       "art": {
@@ -4520,7 +4520,7 @@
       },
       "level_up": {
         "counter": "command",
-        "at_least": 7,
+        "at_least": 6,
         "into": "base:tova_3"
       }
     },
@@ -4656,7 +4656,7 @@
           ]
         }
       ],
-      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus. Level up: you have discarded 8 cards.",
+      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus. Level up: you have discarded 7 cards.",
       "champion": true,
       "token": true,
       "art": {
@@ -4665,7 +4665,7 @@
       },
       "level_up": {
         "counter": "cards_discarded",
-        "at_least": 8,
+        "at_least": 7,
         "into": "base:skarn_3"
       }
     },

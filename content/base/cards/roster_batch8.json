@@ -326,7 +326,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it. Level up: you have paid 13 Toll.",
+      "text": "Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it. Level up: you have paid 11 Toll.",
       "champion": true,
       "token": true,
       "art": {
@@ -335,7 +335,7 @@
       },
       "level_up": {
         "counter": "toll",
-        "at_least": 13,
+        "at_least": 11,
         "into": "base:aldous_3"
       }
     },

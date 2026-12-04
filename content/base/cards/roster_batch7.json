@@ -981,7 +981,7 @@
           ]
         }
       ],
-      "text": "Round Start: Reduce the cost of the costliest card in your hand by 1. When you play a unit that costs 6 or more, add 1 Quake. Level up: 2 Quakes.",
+      "text": "Round Start: Reduce the cost of the costliest card in your hand by 1. Level up: play a unit that costs 6 or more.",
       "champion": true,
       "token": true,
       "art": {
@@ -990,7 +990,7 @@
       },
       "level_up": {
         "counter": "quakes",
-        "at_least": 2,
+        "at_least": 1,
         "into": "base:kettu_3"
       }
     }

@@ -63,7 +63,7 @@
           ]
         }
       ],
-      "text": "Challenger. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+0. Level up: 6 Rivals have been defeated.",
+      "text": "Challenger. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+0. Level up: 8 Rivals have been defeated.",
       "champion": true,
       "token": true,
       "art": {
@@ -72,7 +72,7 @@
       },
       "level_up": {
         "counter": "rivals_defeated",
-        "at_least": 6,
+        "at_least": 8,
         "into": "expansion1:dain_3"
       }
     },
