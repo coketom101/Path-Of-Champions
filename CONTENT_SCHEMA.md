@@ -171,6 +171,7 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 ## Knot and Masquerade fields (expansion 1 batch 7)
 - Cards: `knotted` (effects used inside a Knot: instead of a spell's own; after a unit's summon, target `summoned`). Keywords `masquerade` (summons two Masks), `mask` (UI only).
 - Ops `knot {pick: cheapest | unit_and_spell}` and `masquerade {target, count}`. Targets `summoned`, `all_ally_masks`. Count `masks`. Triggers `knot_played`, `mask_shatters`. Counters `knots_played`, `knots_tied`, `ruses`, `masks_made`.
+
 ## Stop tiers, traders, richer events (stops.json, PoC gaps thread 2026-12-04)
 - `stops.json` (kind "stops", fragments `stops/*.json`, packs too) holds entries with `kind`:
   - `tiers` (one): `types` (stop types that roll a tier) and `tiers` {common, rare, epic: {weight, extra_options, bonus_gold, min_rarity, heal_bonus, price_mult}}. A rare/epic reward stop offers `extra_options` more, raises power/relic offers to `min_rarity`, adds `bonus_gold`; shops add a card and multiply prices by `price_mult`; healers heal `heal_bonus` more; traders discount gold prices.
