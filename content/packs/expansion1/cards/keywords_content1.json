@@ -92,12 +92,17 @@
           ]
         }
       ],
-      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 1 and grant me +1|+0. Round Start: Filch 1 from the enemy hand.",
+      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 1 and grant me +1|+0. Round Start: Filch 1 from the enemy hand. Level up: you've stolen 11 cards.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "eye",
         "hue": 290
+      },
+      "level_up": {
+        "counter": "cards_stolen",
+        "at_least": 11,
+        "into": "expansion1:tansy_3"
       }
     },
     {
@@ -153,12 +158,17 @@
           ]
         }
       ],
-      "text": "Quick Attack. When I attack, Volley 3. The blades have +1|+0.",
+      "text": "Quick Attack. When I attack, Volley 3. The blades have +1|+0. Level up: 15 Spectral Blades have been called.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "blade",
         "hue": 200
+      },
+      "level_up": {
+        "counter": "volley_units",
+        "at_least": 15,
+        "into": "expansion1:seren_3"
       }
     },
     {
@@ -226,7 +236,7 @@
           ]
         }
       ],
-      "text": "Overwhelm. Sunder 2. Round Start: Grant me 2 Ember and your other allies 1 Ember.",
+      "text": "Overwhelm. Sunder 2. Round Start: Grant me 2 Ember and your other allies 1 Ember. Level up: your allies have gained 20 stacks of keywords.",
       "stacks": {
         "sunder": 2
       },
@@ -235,6 +245,11 @@
       "art": {
         "motif": "anvil",
         "hue": 20
+      },
+      "level_up": {
+        "counter": "stacks_added",
+        "at_least": 20,
+        "into": "expansion1:brannoc_3"
       }
     },
     {
@@ -310,12 +325,17 @@
           ]
         }
       ],
-      "text": "Regeneration. Round Start: Grant your weakest ally 2 Bloom and give the strongest enemy 2 Wither.",
+      "text": "Regeneration. Round Start: Grant your weakest ally 2 Bloom and give the strongest enemy 2 Wither. Level up: your allies have gained 20 stacks of keywords.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "spiral",
         "hue": 100
+      },
+      "level_up": {
+        "counter": "stacks_added",
+        "at_least": 20,
+        "into": "expansion1:oriel_3"
       }
     }
   ]

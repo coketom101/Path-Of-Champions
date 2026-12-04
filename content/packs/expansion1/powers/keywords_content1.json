@@ -78,8 +78,17 @@
           ],
           "conditions": [
             {
-              "type": "champion_on_board",
-              "card": "expansion1:tansy_2"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:tansy_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:tansy_3"
+                }
+              ]
             }
           ]
         },

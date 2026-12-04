@@ -372,14 +372,59 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: If I'm your only ally, grant me +2|+0 and Barrier this round. When I attack while I'm your only ally, draw 1. When I block while I'm your only ally, grant me +2|+0 this round.",
+      "text": "Round Start: If I'm your only ally, grant me +2|+0 and Barrier this round and add 1 Vigil. When I attack while I'm your only ally, draw 1. When I block while I'm your only ally, grant me +2|+0 this round and add 1 Vigil. Level up: 7 Vigil.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "banner",
         "hue": 30
+      },
+      "level_up": {
+        "counter": "vigil",
+        "at_least": 7,
+        "into": "base:garrow_3"
       }
     },
     {
@@ -666,14 +711,39 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dawns",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When you play your first card each round, grant all allies +1|+0 this round and draw 1.",
+      "text": "When you play your first card each round, grant all allies +1|+0 this round, draw 1 and add 1 Dawn. Level up: 9 Dawns.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "sun",
         "hue": 45
+      },
+      "level_up": {
+        "counter": "dawns",
+        "at_least": 9,
+        "into": "base:ilse_3"
       }
     },
     {
@@ -885,14 +955,43 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "quakes",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
         }
       ],
-      "text": "Round Start: Reduce the cost of the costliest card in your hand by 1.",
+      "text": "Round Start: Reduce the cost of the costliest card in your hand by 1. When you play a unit that costs 6 or more, add 1 Quake. Level up: 3 Quakes.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "horns",
         "hue": 85
+      },
+      "level_up": {
+        "counter": "quakes",
+        "at_least": 3,
+        "into": "base:kettu_3"
       }
     }
   ]

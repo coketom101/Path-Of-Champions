@@ -216,14 +216,29 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mended",
+              "amount": 1
+            }
+          ]
         }
       ],
-      "text": "When you heal, deal 1 to the enemy Nexus (twice each round). Round End: Heal all allies 2.",
+      "text": "When you heal, deal 1 to the enemy Nexus (twice each round) and add 1 Mended. Round End: Heal all allies 2. Level up: 15 Mended.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "wave",
         "hue": 175
+      },
+      "level_up": {
+        "counter": "mended",
+        "at_least": 15,
+        "into": "base:maren_3"
       }
     },
     {
@@ -458,12 +473,17 @@
           ]
         }
       ],
-      "text": "When you summon another ally, grant it +1|+1. Round End: Create a Turning Tide in hand.",
+      "text": "When you summon another ally, grant it +1|+1. Round End: Create a Turning Tide in hand. Level up: 7 Returns.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "wave",
         "hue": 200
+      },
+      "level_up": {
+        "counter": "returns",
+        "at_least": 7,
+        "into": "base:anselm_3"
       }
     },
     {
@@ -771,12 +791,17 @@
           ]
         }
       ],
-      "text": "Deep. Round Start: Toss 2 (not below 8 cards in your deck). When I attack: Grant your other allies +2|+0 this round.",
+      "text": "Deep. Round Start: Toss 2 (not below 8 cards in your deck). When I attack: Grant your other allies +2|+0 this round. Level up: you have Tossed 22 cards.",
       "champion": true,
       "token": true,
       "art": {
         "motif": "lantern",
         "hue": 190
+      },
+      "level_up": {
+        "counter": "cards_tossed",
+        "at_least": 22,
+        "into": "base:oswin_3"
       }
     }
   ]

@@ -117,6 +117,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:garrow_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:garrow_3"
                 }
               ]
             }

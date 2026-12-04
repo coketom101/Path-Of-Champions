@@ -56,6 +56,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:rosalind_dirge_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_3"
                 }
               ]
             }
@@ -83,6 +87,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:rosalind_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_3"
                 }
               ]
             }
@@ -118,6 +126,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:rosalind_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_3"
                 }
               ]
             }
@@ -149,6 +161,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:rosalind_dirge_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_3"
                 }
               ]
             }

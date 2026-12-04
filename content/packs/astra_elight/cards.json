@@ -121,9 +121,14 @@
         "lifesteal",
         "astra_elight:judgement_keyword"
       ],
+      "level_up": {
+        "at_least": 22,
+        "counter": "cards_drawn",
+        "into": "astra_elight:elight_aurelian_l3"
+      },
       "name": "Aurelian – Divine Retribution",
       "power": 5,
-      "text": "Round Start: Heal all allies and your Nexus 1 and create a Divine Blessing in hand. Attack: Deal 1 to all enemy units.",
+      "text": "Round Start: Heal all allies and your Nexus 1 and create a Divine Blessing in hand. Attack: Deal 1 to all enemy units. Level up: You've drawn 22+ cards.",
       "token": true,
       "type": "unit"
     },
@@ -553,6 +558,53 @@
       "name": "Throne of Judgement",
       "text": "When I'm summoned, create a Holy Retribution in hand. Round Start: Heal all allies and your Nexus 1.",
       "type": "landmark"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "op": "heal",
+              "target": "all_allies"
+            },
+            {
+              "amount": 2,
+              "op": "heal",
+              "target": "own_nexus"
+            },
+            {
+              "card": "astra_elight:elight_divine_blessing",
+              "op": "create"
+            }
+          ],
+          "trigger": "round_start"
+        },
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "op": "damage",
+              "target": "all_enemies"
+            }
+          ],
+          "trigger": "on_attack"
+        }
+      ],
+      "champion": true,
+      "cost": 4,
+      "health": 8,
+      "id": "astra_elight:elight_aurelian_l3",
+      "keywords": [
+        "tough",
+        "lifesteal",
+        "astra_elight:judgement_keyword"
+      ],
+      "name": "Aurelian – Eternal Verdict",
+      "power": 6,
+      "text": "Round Start: Heal all allies and your Nexus 2 and create a Divine Blessing in hand. Attack: Deal 2 to all enemy units.",
+      "token": true,
+      "type": "unit"
     }
   ],
   "schema_version": 1

@@ -440,6 +440,12 @@ PATCHES[R] = {
 }
 
 
+# Second level-ups (tools/level3_forms.py): the levelled Aurelian and Malachar level up once more.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from level3_forms import astra_patch  # noqa: E402
+astra_patch(PATCHES)
+
+
 # Pack versions after this pass (so installed copies and the pack screen show the balanced version).
 PACK_META = {
     E: {"version": "4", "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md)."},

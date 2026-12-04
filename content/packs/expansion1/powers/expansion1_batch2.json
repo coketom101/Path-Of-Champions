@@ -57,8 +57,17 @@
               "amount": 3,
               "conditions": [
                 {
-                  "type": "champion_on_board",
-                  "card": "expansion1:severine_2"
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:severine_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:severine_3"
+                    }
+                  ]
                 }
               ]
             },
@@ -133,8 +142,17 @@
               "amount": 3,
               "conditions": [
                 {
-                  "type": "champion_on_board",
-                  "card": "expansion1:severine_2"
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:severine_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:severine_3"
+                    }
+                  ]
                 }
               ]
             },
@@ -217,8 +235,17 @@
               "amount": 3,
               "conditions": [
                 {
-                  "type": "champion_on_board",
-                  "card": "expansion1:severine_2"
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:severine_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:severine_3"
+                    }
+                  ]
                 }
               ]
             },

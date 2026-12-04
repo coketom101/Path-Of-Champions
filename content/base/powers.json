@@ -1494,8 +1494,17 @@
           ],
           "conditions": [
             {
-              "type": "champion_on_board",
-              "card": "base:gorm_2"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:gorm_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:gorm_3"
+                }
+              ]
             },
             {
               "type": "compare",
@@ -2890,6 +2899,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:oren_2_stag"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_3"
                 }
               ]
             }
@@ -2916,6 +2929,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:oren_2_serpent"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_3"
                 }
               ]
             }
@@ -2949,6 +2966,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "base:oren_2_bear"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_3"
                 }
               ]
             }

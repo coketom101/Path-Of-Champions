@@ -39,8 +39,17 @@
               "duration": "permanent",
               "conditions": [
                 {
-                  "type": "champion_on_board",
-                  "card": "expansion1:wynn_2"
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:wynn_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:wynn_3"
+                    }
+                  ]
                 }
               ]
             },
@@ -130,8 +139,17 @@
               "right": 4
             },
             {
-              "type": "champion_on_board",
-              "card": "expansion1:wynn_2"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:wynn_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:wynn_3"
+                }
+              ]
             }
           ]
         }
@@ -315,6 +333,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "expansion1:ilka_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:ilka_3"
                 }
               ]
             },
@@ -328,6 +350,10 @@
                 {
                   "type": "champion_on_board",
                   "card": "expansion1:corwen_2"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "expansion1:corwen_3"
                 }
               ]
             }
