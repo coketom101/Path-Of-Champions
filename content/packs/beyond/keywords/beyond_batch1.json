@@ -20,18 +20,11 @@
     {
       "id": "beyond:mutagen",
       "name": "Mutagen",
-      "text": "Round Start: I mutate (+1|+1 and a random keyword: Tough, Quick Attack, Overwhelm, Lifesteal, Regeneration, SpellShield, Elusive, Fearsome or Challenger).",
+      "text": "When summoned, I mutate (gain a random keyword: Tough, Quick Attack, Overwhelm, Lifesteal, Regeneration, SpellShield or Challenger).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "on_summon",
           "effects": [
-            {
-              "op": "buff",
-              "target": "self",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
             {
               "op": "choose_random",
               "options": [
@@ -80,22 +73,6 @@
                     "op": "grant_keyword",
                     "target": "self",
                     "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "fearsome",
                     "duration": "permanent"
                   }
                 ],

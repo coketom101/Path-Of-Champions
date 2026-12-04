@@ -294,13 +294,6 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
               "op": "choose_random",
               "options": [
                 [
@@ -348,22 +341,6 @@
                     "op": "grant_keyword",
                     "target": "weakest_ally",
                     "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "weakest_ally",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "weakest_ally",
-                    "keyword": "fearsome",
                     "duration": "permanent"
                   }
                 ],
@@ -443,13 +420,6 @@
           "trigger": "ally_dies",
           "effects": [
             {
-              "op": "buff",
-              "target": "random_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
               "op": "choose_random",
               "options": [
                 [
@@ -497,22 +467,6 @@
                     "op": "grant_keyword",
                     "target": "random_ally",
                     "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "random_ally",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "random_ally",
-                    "keyword": "fearsome",
                     "duration": "permanent"
                   }
                 ],
@@ -550,13 +504,6 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
               "op": "choose_random",
               "options": [
                 [
@@ -604,22 +551,6 @@
                     "op": "grant_keyword",
                     "target": "ally_champions",
                     "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "fearsome",
                     "duration": "permanent"
                   }
                 ],

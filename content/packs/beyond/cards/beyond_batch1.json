@@ -41,7 +41,7 @@
       "name": "Signal Spire",
       "type": "landmark",
       "cost": 2,
-      "text": "Countdown 3: Summon an Ark Sentinel (5|5 Tough).",
+      "text": "Countdown 2: Summon an Ark Sentinel (5|5 Tough).",
       "abilities": [
         {
           "trigger": "on_countdown",
@@ -54,7 +54,7 @@
           ]
         }
       ],
-      "countdown": 3,
+      "countdown": 2,
       "art": {
         "motif": "eye",
         "hue": 210
@@ -65,7 +65,7 @@
       "name": "Descent Beacon",
       "type": "landmark",
       "cost": 5,
-      "text": "Countdown 4: Summon the Ark Herald (9|9 Overwhelm, Titanic).",
+      "text": "Countdown 3: Summon the Ark Herald (9|9 Overwhelm, Titanic).",
       "abilities": [
         {
           "trigger": "on_countdown",
@@ -78,7 +78,7 @@
           ]
         }
       ],
-      "countdown": 4,
+      "countdown": 3,
       "art": {
         "motif": "sun",
         "hue": 200
@@ -90,7 +90,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [],
       "abilities": [
         {
@@ -138,7 +138,7 @@
       "id": "beyond:starwake_choir",
       "name": "Starwake Choir",
       "type": "unit",
-      "cost": 4,
+      "cost": 3,
       "power": 3,
       "health": 4,
       "keywords": [],
@@ -219,7 +219,7 @@
       "name": "Ixa Thrumm",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "keywords": [],
       "abilities": [
@@ -229,6 +229,11 @@
             {
               "op": "create",
               "card": "beyond:signal_spire"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         },
@@ -241,9 +246,21 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ],
-      "text": "When summoned: Create a Signal Spire in hand. Round Start: Advance your landmarks 1. Level up: 2 allied countdowns end.",
+      "text": "When summoned: Create a Signal Spire in hand and advance your landmarks 1. Round Start: Advance your landmarks 1. When an allied countdown ends, grant me +2|+2. Level up: 2 allied countdowns end.",
       "champion": true,
       "level_up": {
         "counter": "countdowns_completed",
@@ -656,13 +673,6 @@
               "times": 2,
               "effects": [
                 {
-                  "op": "buff",
-                  "target": "weakest_other_ally",
-                  "power": 1,
-                  "health": 1,
-                  "duration": "permanent"
-                },
-                {
                   "op": "choose_random",
                   "options": [
                     [
@@ -717,22 +727,6 @@
                       {
                         "op": "grant_keyword",
                         "target": "weakest_other_ally",
-                        "keyword": "elusive",
-                        "duration": "permanent"
-                      }
-                    ],
-                    [
-                      {
-                        "op": "grant_keyword",
-                        "target": "weakest_other_ally",
-                        "keyword": "fearsome",
-                        "duration": "permanent"
-                      }
-                    ],
-                    [
-                      {
-                        "op": "grant_keyword",
-                        "target": "weakest_other_ally",
                         "keyword": "challenger",
                         "duration": "permanent"
                       }
@@ -768,13 +762,6 @@
           "times": 2,
           "effects": [
             {
-              "op": "buff",
-              "target": "chosen",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
               "op": "choose_random",
               "options": [
                 [
@@ -822,22 +809,6 @@
                     "op": "grant_keyword",
                     "target": "chosen",
                     "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "chosen",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "chosen",
-                    "keyword": "fearsome",
                     "duration": "permanent"
                   }
                 ],
@@ -871,7 +842,7 @@
       "type": "unit",
       "cost": 5,
       "power": 4,
-      "health": 5,
+      "health": 4,
       "keywords": [
         "beyond:mutagen"
       ],
@@ -879,13 +850,6 @@
         {
           "trigger": "on_summon",
           "effects": [
-            {
-              "op": "buff",
-              "target": "other_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
             {
               "op": "choose_random",
               "options": [
@@ -934,22 +898,6 @@
                     "op": "grant_keyword",
                     "target": "other_allies",
                     "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "other_allies",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "other_allies",
-                    "keyword": "fearsome",
                     "duration": "permanent"
                   }
                 ],
@@ -990,13 +938,6 @@
           "target": "chosen",
           "power": 2,
           "health": 2,
-          "duration": "permanent"
-        },
-        {
-          "op": "buff",
-          "target": "chosen",
-          "power": 1,
-          "health": 1,
           "duration": "permanent"
         },
         {
@@ -1054,22 +995,6 @@
               {
                 "op": "grant_keyword",
                 "target": "chosen",
-                "keyword": "elusive",
-                "duration": "permanent"
-              }
-            ],
-            [
-              {
-                "op": "grant_keyword",
-                "target": "chosen",
-                "keyword": "fearsome",
-                "duration": "permanent"
-              }
-            ],
-            [
-              {
-                "op": "grant_keyword",
-                "target": "chosen",
                 "keyword": "challenger",
                 "duration": "permanent"
               }
@@ -1098,13 +1023,6 @@
         {
           "trigger": "round_start",
           "effects": [
-            {
-              "op": "buff",
-              "target": "random_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
             {
               "op": "choose_random",
               "options": [
@@ -1153,22 +1071,6 @@
                     "op": "grant_keyword",
                     "target": "random_ally",
                     "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "random_ally",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "random_ally",
-                    "keyword": "fearsome",
                     "duration": "permanent"
                   }
                 ],
@@ -1208,13 +1110,6 @@
           "times": 3,
           "effects": [
             {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
               "op": "choose_random",
               "options": [
                 [
@@ -1262,22 +1157,6 @@
                     "op": "grant_keyword",
                     "target": "ally_champions",
                     "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "fearsome",
                     "duration": "permanent"
                   }
                 ],
@@ -1310,22 +1189,15 @@
       "name": "Nnel the Many",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "beyond:mutagen"
       ],
       "abilities": [
         {
-          "trigger": "on_summon",
+          "trigger": "round_start",
           "effects": [
-            {
-              "op": "buff",
-              "target": "weakest_other_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
             {
               "op": "choose_random",
               "options": [
@@ -1381,22 +1253,6 @@
                   {
                     "op": "grant_keyword",
                     "target": "weakest_other_ally",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "weakest_other_ally",
-                    "keyword": "fearsome",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "weakest_other_ally",
                     "keyword": "challenger",
                     "duration": "permanent"
                   }
@@ -1411,11 +1267,11 @@
           ]
         }
       ],
-      "text": "When summoned: Mutate your weakest other ally. Level up: your units have mutated 6 times. (Mutate: +1|+1 and a random keyword.)",
+      "text": "Round Start: Mutate your weakest other ally. Level up: your units have mutated 5 times. (Mutate: gain a random keyword.)",
       "champion": true,
       "level_up": {
         "counter": "mutations",
-        "at_least": 6,
+        "at_least": 5,
         "into": "beyond:nnel_2"
       },
       "art": {
@@ -1438,13 +1294,6 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "other_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
               "op": "choose_random",
               "options": [
                 [
@@ -1499,22 +1348,6 @@
                   {
                     "op": "grant_keyword",
                     "target": "other_allies",
-                    "keyword": "elusive",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "other_allies",
-                    "keyword": "fearsome",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "other_allies",
                     "keyword": "challenger",
                     "duration": "permanent"
                   }
@@ -1529,7 +1362,7 @@
           ]
         }
       ],
-      "text": "Round Start: Mutate your other allies. Level up: your units have mutated 16 times.",
+      "text": "Round Start: Mutate your other allies. Level up: your units have mutated 14 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1560,13 +1393,6 @@
               "op": "repeat",
               "times": 2,
               "effects": [
-                {
-                  "op": "buff",
-                  "target": "other_allies",
-                  "power": 1,
-                  "health": 1,
-                  "duration": "permanent"
-                },
                 {
                   "op": "choose_random",
                   "options": [
@@ -1622,22 +1448,6 @@
                       {
                         "op": "grant_keyword",
                         "target": "other_allies",
-                        "keyword": "elusive",
-                        "duration": "permanent"
-                      }
-                    ],
-                    [
-                      {
-                        "op": "grant_keyword",
-                        "target": "other_allies",
-                        "keyword": "fearsome",
-                        "duration": "permanent"
-                      }
-                    ],
-                    [
-                      {
-                        "op": "grant_keyword",
-                        "target": "other_allies",
                         "keyword": "challenger",
                         "duration": "permanent"
                       }
@@ -1668,7 +1478,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "beyond:iai"
       ],
@@ -1683,7 +1493,7 @@
       "name": "Still-Water Sentinel",
       "type": "unit",
       "cost": 3,
-      "power": 1,
+      "power": 2,
       "health": 5,
       "keywords": [
         "beyond:iai"
@@ -1765,14 +1575,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
         }
       ],
-      "text": "When an ally blocks, grant it +1|+1.",
+      "text": "When an ally blocks, grant it +2|+2.",
       "art": {
         "motif": "moon",
         "hue": 210
@@ -1783,7 +1593,7 @@
       "name": "Dojo of Still Rain",
       "type": "landmark",
       "cost": 3,
-      "text": "When an ally blocks, deal 1 to the enemy Nexus.",
+      "text": "When an ally blocks, deal 1 to the enemy Nexus and draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1794,6 +1604,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "art": {
@@ -1831,8 +1653,8 @@
       "name": "Hayato Kirisame",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "beyond:iai"
       ],
@@ -1848,13 +1670,36 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "beyond:iai",
+              "duration": "round"
+            }
+          ]
         }
       ],
-      "text": "When I block, grant me +1|+1. Level up: your allies have blocked 4 times.",
+      "text": "When I block or attack, grant me +1|+1. Round Start: Grant your weakest other ally Iai this round. Level up: your allies have blocked 3 times.",
       "champion": true,
       "level_up": {
         "counter": "blocks",
-        "at_least": 4,
+        "at_least": 3,
         "into": "beyond:hayato_2"
       },
       "art": {
@@ -1897,14 +1742,25 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:iai",
+              "duration": "round"
+            }
+          ]
         }
       ],
-      "text": "When I block or attack, grant me +1|+1. Level up: your allies have blocked 10 times.",
+      "text": "When I block or attack, grant me +1|+1. Round Start: Grant your allies Iai this round. Level up: your allies have blocked 8 times.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "blocks",
-        "at_least": 10,
+        "at_least": 8,
         "into": "beyond:hayato_3"
       },
       "art": {
@@ -1950,6 +1806,17 @@
           ]
         },
         {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:iai",
+              "duration": "round"
+            }
+          ]
+        },
+        {
           "trigger": "ally_blocks",
           "effects": [
             {
@@ -1960,7 +1827,7 @@
           ]
         }
       ],
-      "text": "When I block or attack, grant me +2|+2. When an ally blocks, deal 1 to the enemy Nexus.",
+      "text": "When I block or attack, grant me +2|+2. Round Start: Grant your allies Iai this round. When an ally blocks, deal 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -2445,8 +2312,8 @@
       "name": "Kuroha",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 2,
+      "power": 4,
+      "health": 3,
       "keywords": [
         "lurk",
         "elusive",
@@ -2553,7 +2420,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "beyond:seal"
       ],
@@ -2707,9 +2574,10 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "keywords": [
-        "beyond:seal"
+        "beyond:seal",
+        "challenger"
       ],
       "abilities": [],
       "text": "Level up: you've sealed 3 units.",
@@ -2989,7 +2857,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -2999,7 +2867,7 @@
               "op": "buff",
               "target": "self",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -3011,7 +2879,7 @@
           ]
         }
       ],
-      "text": "When you summon an ally with Bonded, grant me +1|+0. Level up: 4 Bonds have formed.",
+      "text": "When you summon an ally with Bonded, grant me +1|+1. Level up: 4 Bonds have formed.",
       "champion": true,
       "level_up": {
         "counter": "bonds",
@@ -3333,6 +3201,19 @@
           ]
         },
         {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
           "trigger": "round_end",
           "effects": [
             {
@@ -3343,7 +3224,7 @@
           ]
         }
       ],
-      "text": "Round End: Shrink back into Kaiden. When you cast a spell or an ally dies, gain 1 Light.",
+      "text": "Round End: Shrink back into Kaiden. When you cast a spell, summon or an ally dies, gain 1 Light.",
       "champion": true,
       "token": true,
       "art": {
@@ -3384,6 +3265,19 @@
           ]
         },
         {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
           "trigger": "round_end",
           "effects": [
             {
@@ -3394,7 +3288,7 @@
           ]
         }
       ],
-      "text": "Round End: Shrink back into Kaiden. When you cast a spell or an ally dies, gain 1 Light.",
+      "text": "Round End: Shrink back into Kaiden. When you cast a spell, summon or an ally dies, gain 1 Light.",
       "champion": true,
       "token": true,
       "art": {
@@ -3436,6 +3330,19 @@
           ]
         },
         {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
           "trigger": "round_end",
           "effects": [
             {
@@ -3446,7 +3353,7 @@
           ]
         }
       ],
-      "text": "Round End: Shrink back into Kaiden. When you cast a spell or an ally dies, gain 1 Light.",
+      "text": "Round End: Shrink back into Kaiden. When you cast a spell, summon or an ally dies, gain 1 Light.",
       "champion": true,
       "token": true,
       "art": {
@@ -3460,7 +3367,7 @@
       "type": "unit",
       "cost": 4,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -3484,12 +3391,35 @@
           ]
         },
         {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "round_start",
           "effects": [
             {
               "op": "add_counter",
               "counter": "light",
-              "amount": -3
+              "amount": -2
             },
             {
               "op": "add_counter",
@@ -3506,12 +3436,12 @@
             {
               "type": "counter_at_least",
               "counter": "light",
-              "value": 3
+              "value": 2
             }
           ]
         }
       ],
-      "text": "When you cast a spell or an ally dies, gain 1 Light. Round Start: If you have 3 Light, spend it and grow into a 8|8 giant until Round End. Level up: grow twice.",
+      "text": "When summoned: Gain 1 Light. When you cast a spell or an ally dies, gain 1 Light (and for your first summon each round). Round Start: If you have 2 Light, spend it and grow into a 8|8 giant until Round End. Level up: grow twice.",
       "champion": true,
       "level_up": {
         "counter": "giant_forms",
@@ -3553,6 +3483,19 @@
           ]
         },
         {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
           "trigger": "round_start",
           "effects": [
             {
@@ -3580,7 +3523,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell or an ally dies, gain 1 Light. Round Start: If you have 2 Light, spend it and grow into a 10|10 giant until Round End. Level up: grow 4 times.",
+      "text": "When you cast a spell or an ally dies, gain 1 Light (and for your first summon each round). Round Start: If you have 2 Light, spend it and grow into a 10|10 giant until Round End. Level up: grow 4 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -3623,6 +3566,19 @@
           ]
         },
         {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "light",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
           "trigger": "round_start",
           "effects": [
             {
@@ -3655,7 +3611,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell or an ally dies, gain 1 Light. Round Start: If you have 2 Light, spend it and grow into a 12|12 giant until Round End. When I grow, deal 2 to all enemies.",
+      "text": "When you cast a spell or an ally dies, gain 1 Light (and for your first summon each round). Round Start: If you have 2 Light, spend it and grow into a 12|12 giant until Round End. When I grow, deal 2 to all enemies.",
       "champion": true,
       "token": true,
       "art": {

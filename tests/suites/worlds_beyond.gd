@@ -123,7 +123,7 @@ func test_beyond_ambush_and_lurk():
 	var target = put(gm, 1, "base:troll")
 	var dmg_before = target["damage"]
 	check(play(gm, "beyond:kuroha"), "Kuroha played")
-	check(target["damage"] == dmg_before + 1, "Ambush: 3 Power deals 1 to the weakest enemy")
+	check(target["damage"] == dmg_before + 2, "Ambush: 4 Power deals 2 to the weakest enemy")
 	check(gm.players[0]["counters"].get("ambushes", 0) == 1, "an Ambush counted")
 	var gm2 = game(d)
 	var t2 = put(gm2, 1, "base:troll")
@@ -152,19 +152,22 @@ func test_beyond_bonded_and_haru():
 	check(play(gm, "beyond:transfer_student"), "student played")
 	var s = gm.players[0]["board"][1]
 	check(gm.power_of(s) == 2 and gm.health_of(s) == 3, "the student gets +1|+1")
-	check(gm.power_of(haru) == 5 and gm.health_of(haru) == 4, "Haru gets +1|+1 from the Bond and +1|+0 for a Bonded ally: %d|%d" % [gm.power_of(haru), gm.health_of(haru)])
+	check(gm.power_of(haru) == 5 and gm.health_of(haru) == 6, "Haru gets +1|+1 from the Bond and +1|+1 for a Bonded ally: %d|%d" % [gm.power_of(haru), gm.health_of(haru)])
 	check(gm.players[0]["counters"].get("bonds", 0) == 1, "a Bond formed")
 	completed = true
 
 func test_beyond_mutagen():
 	var d = bundled_db()
 	var gm = game(d)
-	var larva = put(gm, 0, "beyond:spore_larva")
-	var kws = gm.keywords_of(larva).size()
-	end_round(gm)
-	check(gm.power_of(larva) == 2 and gm.health_of(larva) == 2, "Round Start: +1|+1")
-	check(gm.keywords_of(larva).size() == kws + 1, "and a new keyword: " + str(gm.keywords_of(larva)))
+	check(play(gm, "beyond:spore_larva"), "Spore Larva played")
+	var larva = gm.players[0]["board"][0]
+	check(gm.power_of(larva) == 1 and gm.health_of(larva) == 1, "Mutagen changes no stats")
+	check(gm.keywords_of(larva).size() == 2, "it gains a random keyword beside Mutagen: " + str(gm.keywords_of(larva)))
 	check(gm.players[0]["counters"].get("mutations", 0) == 1, "a mutation counted")
+	put(gm, 0, "beyond:nnel")
+	end_round(gm)
+	check(gm.keywords_of(larva).size() >= 2 and gm.players[0]["counters"].get("mutations", 0) == 2, "Nnel mutates the weakest other ally at Round Start")
+	check(gm.players[0]["counters"].get("mutations", 0) >= 2, "counted too")
 	completed = true
 
 func test_beyond_ixa_calls_down_the_ark():
@@ -188,12 +191,12 @@ func test_beyond_kaiden_grows_and_shrinks():
 	var d = bundled_db()
 	var gm = game(d)
 	var k = put(gm, 0, "beyond:kaiden")
-	gm.players[0]["counters"]["light"] = 3
+	gm.players[0]["counters"]["light"] = 2
 	end_round(gm)
-	check(k["card"] == "beyond:kaiden_giant", "3 Light: Kaiden grows at Round Start: " + k["card"])
+	check(k["card"] == "beyond:kaiden_giant", "2 Light: Kaiden grows at Round Start: " + k["card"])
 	check(gm.power_of(k) == 8 and gm.health_of(k) == 8, "8|8 giant")
 	check(gm.players[0]["counters"].get("light", 0) == 0 and gm.players[0]["counters"].get("giant_forms", 0) == 1, "Light spent, growth counted")
-	gm.players[0]["counters"]["light"] = 3
+	gm.players[0]["counters"]["light"] = 2
 	end_round(gm)
 	check(gm.find_unit(k["uid"]) != null, "still alive after shrinking")
 	check(k["card"] == "beyond:kaiden_giant" or k["card"] == "beyond:kaiden_2_giant", "grew again this round: " + k["card"])

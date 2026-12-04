@@ -171,15 +171,15 @@ ADVANCE_ALL = lambda n=1: advance("all_ally_landmarks", n)
 CARDS.extend([
     art(unit("ark_sentinel", "Ark Sentinel", 5, 5, 5, "", kw=["tough"], token=True), "eye", 210),
     art(unit("ark_herald", "Ark Herald", 9, 9, 9, "", kw=["overwhelm", "titanic"], token=True), "sun", 200),
-    art(landmark("signal_spire", "Signal Spire", 2, "Countdown 3: Summon an Ark Sentinel (5|5 Tough).",
-                 [ab("on_countdown", [summon(SENTINEL)])], countdown=3), "eye", 210),
-    art(landmark("descent_beacon", "Descent Beacon", 5, "Countdown 4: Summon the Ark Herald (9|9 Overwhelm, Titanic).",
-                 [ab("on_countdown", [summon(HERALD)])], countdown=4), "sun", 200),
-    art(unit("listening_drone", "Listening Drone", 2, 2, 2, "When summoned: Advance your landmarks 1.",
+    art(landmark("signal_spire", "Signal Spire", 2, "Countdown 2: Summon an Ark Sentinel (5|5 Tough).",
+                 [ab("on_countdown", [summon(SENTINEL)])], countdown=2), "eye", 210),
+    art(landmark("descent_beacon", "Descent Beacon", 5, "Countdown 3: Summon the Ark Herald (9|9 Overwhelm, Titanic).",
+                 [ab("on_countdown", [summon(HERALD)])], countdown=3), "sun", 200),
+    art(unit("listening_drone", "Listening Drone", 2, 2, 3, "When summoned: Advance your landmarks 1.",
              abilities=[ab("on_summon", [ADVANCE_ALL()])]), "eye", 230),
     art(spell("tuning_shard", "Tuning Shard", 1, "burst", "Advance an allied countdown 1. Draw 1.",
               [advance("chosen"), draw(1)], "ally_countdown"), "spiral", 220),
-    art(unit("starwake_choir", "Starwake Choir", 4, 3, 4, "When an allied countdown ends, grant me +2|+2 and heal your Nexus 2.",
+    art(unit("starwake_choir", "Starwake Choir", 3, 3, 4, "When an allied countdown ends, grant me +2|+2 and heal your Nexus 2.",
              abilities=[ab("ally_countdown_completes", [perm("self", 2, 2), heal("own_nexus", 2)])]), "spiral", 240),
     art(spell("starlight_relay", "Starlight Relay", 4, "slow", "Advance your landmarks 2. Draw 1.", [ADVANCE_ALL(2), draw(1)]), "sun", 220),
     art(spell("call_from_above", "Call From Above", 3, "burst", "Create a Signal Spire in hand. Advance your landmarks 1.",
@@ -190,9 +190,10 @@ EXTRA_ITEMS["ixa"] = extra_items(("base:listening_drone", "Listening Drones"), (
 champion("ixa", "Ixa Thrumm", "Listening Star", STARFALL, "The Glass Crater",
          "Ixa crawled out of the burning sky-ship with one ear still tuned to the stars. She builds spires out of crater glass "
          "and waits for the hum to turn into an answer. Sometimes the answer is very, very large.",
-         art(unit("ixa", "Ixa Thrumm", 3, 2, 4, "When summoned: Create a Signal Spire in hand. Round Start: Advance your landmarks 1. "
-                  "Level up: 2 allied countdowns end.",
-                  abilities=[ab("on_summon", [create(SPIRE)]), ab("round_start", [ADVANCE_ALL()])],
+         art(unit("ixa", "Ixa Thrumm", 3, 3, 4, "When summoned: Create a Signal Spire in hand and advance your landmarks 1. Round Start: "
+                  "Advance your landmarks 1. When an allied countdown ends, grant me +2|+2. Level up: 2 allied countdowns end.",
+                  abilities=[ab("on_summon", [create(SPIRE), ADVANCE_ALL()]), ab("round_start", [ADVANCE_ALL()]),
+                             ab("ally_countdown_completes", [perm("self", 2, 2)])],
                   champion=True, level_up={"counter": "countdowns_completed", "at_least": 2, "into": "base:ixa_2"}), "eye", 210),
          art(unit("ixa_2", "Ixa, Voice of the Ark", 3, 4, 6, "Round Start: Advance your landmarks 1. When an allied countdown ends, "
                   "grant your allies +1|+1. Level up: 5 allied countdowns end.",
@@ -275,22 +276,23 @@ champion("quorra", "Quorra-Vel", "Collector", STARFALL, "The Silent Hull",
          ("base:specimen_jar", "base:item_thrift_rune", "Your Specimen Jars start with Thrift Rune (cost 1 less)"))
 
 # ---------- Nnel the Many: Mutagen ----------
-MUTATIONS = ["tough", "quick_attack", "overwhelm", "lifesteal", "regeneration", "spellshield", "elusive", "fearsome", "challenger"]
+# Elusive and Fearsome were left out: a random evasive keyword on every unit made Nnel win 53-59 of 60 sims.
+MUTATIONS = ["tough", "quick_attack", "overwhelm", "lifesteal", "regeneration", "spellshield", "challenger"]
 
 
 def mutate(target, times=1):
-    once = [perm(target, 1, 1), {"op": "choose_random", "options": [[grant(target, k)] for k in MUTATIONS]}, counter("mutations", 1)]
+    once = [{"op": "choose_random", "options": [[grant(target, k)] for k in MUTATIONS]}, counter("mutations", 1)]
     return once if times == 1 else [{"op": "repeat", "times": times, "effects": once}]
 
 
-MUTAGEN = keyword("mutagen", "Mutagen", "Round Start: I mutate (+1|+1 and a random keyword: Tough, Quick Attack, Overwhelm, "
-                  "Lifesteal, Regeneration, SpellShield, Elusive, Fearsome or Challenger).", [ab("round_start", mutate("self"))])
+MUTAGEN = keyword("mutagen", "Mutagen", "When summoned, I mutate (gain a random keyword: Tough, Quick Attack, Overwhelm, "
+                  "Lifesteal, Regeneration, SpellShield or Challenger).", [ab("on_summon", mutate("self"))])
 CARDS.extend([
     art(unit("spore_larva", "Spore Larva", 1, 1, 1, "", kw=[MUTAGEN]), "helix", 110),
     art(unit("gene_weaver", "Gene Weaver", 3, 2, 3, "When summoned: Mutate your weakest other ally twice.",
              abilities=[ab("on_summon", mutate("weakest_other_ally", 2))]), "helix", 120),
     art(spell("rapid_evolution", "Rapid Evolution", 2, "burst", "Mutate an ally twice.", mutate("chosen", 2), "ally_unit"), "helix", 100),
-    art(unit("hive_sire", "Hive Sire", 5, 4, 5, "When summoned: Mutate your other allies.", kw=[MUTAGEN],
+    art(unit("hive_sire", "Hive Sire", 5, 4, 4, "When summoned: Mutate your other allies.", kw=[MUTAGEN],
              abilities=[ab("on_summon", mutate("other_allies"))]), "maw", 110),
     art(spell("adaptive_carapace", "Adaptive Carapace", 3, "fast", "Grant an ally +2|+2 and mutate it.",
               [perm("chosen", 2, 2)] + mutate("chosen"), "ally_unit"), "helix", 130),
@@ -300,16 +302,16 @@ CARDS.extend([
 ])
 EXTRA_ITEMS["nnel"] = extra_items(("base:spore_larva", "Spore Larvae"), ("base:rapid_evolution", "Rapid Evolutions"),
                                   ("base:gene_weaver", "Gene Weavers"), ("base:hive_sire", "Hive Sires"))
-MUT_TEXT = "Mutate: +1|+1 and a random keyword."
+MUT_TEXT = "Mutate: gain a random keyword."
 champion("nnel", "Nnel the Many", "Many", STARFALL, "The Brood-Seed",
          "The sky-ship carried one passenger in a sealed jar, and the jar broke. Nnel is a colony that never stops changing: "
          "every morning a new shell, a new claw, a new hunger. It is very proud of its children.",
-         art(unit("nnel", "Nnel the Many", 3, 2, 3, "When summoned: Mutate your weakest other ally. Level up: your units have mutated "
-                  "6 times. (" + MUT_TEXT + ")",
-                  kw=[MUTAGEN], abilities=[ab("on_summon", mutate("weakest_other_ally"))],
-                  champion=True, level_up={"counter": "mutations", "at_least": 6, "into": "base:nnel_2"}), "helix", 110),
+         art(unit("nnel", "Nnel the Many", 3, 3, 4, "Round Start: Mutate your weakest other ally. Level up: your units have mutated "
+                  "5 times. (" + MUT_TEXT + ")",
+                  kw=[MUTAGEN], abilities=[ab("round_start", mutate("weakest_other_ally"))],
+                  champion=True, level_up={"counter": "mutations", "at_least": 5, "into": "base:nnel_2"}), "helix", 110),
          art(unit("nnel_2", "Nnel, Ten Thousand Mouths", 3, 4, 5, "Round Start: Mutate your other allies. Level up: your units have "
-                  "mutated 16 times.",
+                  "mutated 14 times.",
                   kw=[MUTAGEN], abilities=[ab("round_start", mutate("other_allies"))],
                   champion=True, token=True, level_up={"counter": "mutations", "at_least": 16, "into": "base:nnel_3"}), "maw", 110),
          art(unit("nnel_3", "Nnel, the Endless Form", 3, 6, 7, "Round Start: Mutate your other allies twice.",
@@ -338,16 +340,16 @@ champion("nnel", "Nnel the Many", "Many", STARFALL, "The Brood-Seed",
 # ---------- Hayato Kirisame, the Rain-Blade: Iai ----------
 IAI = keyword("iai", "Iai", "When I block, I draw and cut first: deal 2 to the attacker.", [ab("on_block", [dmg("event_unit", 2)])])
 CARDS.extend([
-    art(unit("rain_ronin", "Rain Ronin", 2, 2, 2, "", kw=[IAI]), "blade", 210),
-    art(unit("still_water_sentinel", "Still-Water Sentinel", 3, 1, 5, "", kw=[IAI]), "wave", 200),
+    art(unit("rain_ronin", "Rain Ronin", 2, 2, 3, "", kw=[IAI]), "blade", 210),
+    art(unit("still_water_sentinel", "Still-Water Sentinel", 3, 2, 5, "", kw=[IAI]), "wave", 200),
     art(spell("sheathed_blade", "Sheathed Blade", 1, "burst", "Grant an ally Iai and +0|+2 this round.",
               [grant("chosen", IAI, "round"), temp("chosen", 0, 2)], "ally_unit"), "blade", 215),
     art(spell("parry_and_riposte", "Parry and Riposte", 3, "fast", "Grant an ally +3|+0 and Iai this round.",
               [temp("chosen", 3, 0), grant("chosen", IAI, "round")], "ally_unit"), "blade", 220),
-    art(unit("dojo_master", "Dojo Master", 4, 3, 5, "When an ally blocks, grant it +1|+1.",
-             abilities=[ab("ally_blocks", [perm("event_unit", 1, 1)])]), "moon", 210),
-    art(landmark("dojo_of_still_rain", "Dojo of Still Rain", 3, "When an ally blocks, deal 1 to the enemy Nexus.",
-                 [ab("ally_blocks", [dmg("enemy_nexus", 1)])]), "moon", 205),
+    art(unit("dojo_master", "Dojo Master", 4, 3, 5, "When an ally blocks, grant it +2|+2.",
+             abilities=[ab("ally_blocks", [perm("event_unit", 2, 2)])]), "moon", 210),
+    art(landmark("dojo_of_still_rain", "Dojo of Still Rain", 3, "When an ally blocks, deal 1 to the enemy Nexus and draw 1 (once a round).",
+                 [ab("ally_blocks", [dmg("enemy_nexus", 1)]), ab("ally_blocks", [draw(1)], restriction={"per_round": 1})]), "moon", 205),
     art(spell("rainfall_stance", "Rainfall Stance", 3, "burst", "Grant your allies Iai this round. Draw 1.",
               [grant("all_allies", IAI, "round"), draw(1)], champion_spell_of="base:hayato"), "wave", 210),
 ])
@@ -357,16 +359,20 @@ GROW_ON_BLOCK = lambda n: ab("on_block", [perm("self", n, n)])
 champion("hayato", "Hayato Kirisame", "Rain-Blade", ISLES, "Kirisame Pass",
          "Hayato never draws first. He stands in the rain at the top of the pass and lets the challengers come, and the "
          "rain hides the moment his blade leaves the scabbard. Nobody has ever seen it. Nobody who was close enough.",
-         art(unit("hayato", "Hayato Kirisame", 3, 3, 4, "When I block, grant me +1|+1. Level up: your allies have blocked 4 times.",
-                  kw=[IAI], abilities=[GROW_ON_BLOCK(1)],
-                  champion=True, level_up={"counter": "blocks", "at_least": 4, "into": "base:hayato_2"}), "blade", 210),
-         art(unit("hayato_2", "Hayato, Rain Falls Upward", 3, 5, 5, "When I block or attack, grant me +1|+1. "
-                  "Level up: your allies have blocked 10 times.",
-                  kw=[IAI, "challenger"], abilities=[GROW_ON_BLOCK(1), ab("on_attack", [perm("self", 1, 1)])],
-                  champion=True, token=True, level_up={"counter": "blocks", "at_least": 10, "into": "base:hayato_3"}), "blade", 210),
-         art(unit("hayato_3", "Hayato, the Last Downpour", 3, 7, 7, "When I block or attack, grant me +2|+2. "
-                  "When an ally blocks, deal 1 to the enemy Nexus.",
+         art(unit("hayato", "Hayato Kirisame", 3, 4, 5, "When I block or attack, grant me +1|+1. Round Start: Grant your weakest other ally Iai this round. "
+                  "Level up: your allies have blocked 3 times.",
+                  kw=[IAI], abilities=[GROW_ON_BLOCK(1), ab("on_attack", [perm("self", 1, 1)]),
+                                       ab("round_start", [grant("weakest_other_ally", IAI, "round")])],
+                  champion=True, level_up={"counter": "blocks", "at_least": 3, "into": "base:hayato_2"}), "blade", 210),
+         art(unit("hayato_2", "Hayato, Rain Falls Upward", 3, 5, 5, "When I block or attack, grant me +1|+1. Round Start: Grant your "
+                  "allies Iai this round. Level up: your allies have blocked 8 times.",
+                  kw=[IAI, "challenger"], abilities=[GROW_ON_BLOCK(1), ab("on_attack", [perm("self", 1, 1)]),
+                                                     ab("round_start", [grant("all_allies", IAI, "round")])],
+                  champion=True, token=True, level_up={"counter": "blocks", "at_least": 8, "into": "base:hayato_3"}), "blade", 210),
+         art(unit("hayato_3", "Hayato, the Last Downpour", 3, 7, 7, "When I block or attack, grant me +2|+2. Round Start: Grant your "
+                  "allies Iai this round. When an ally blocks, deal 1 to the enemy Nexus.",
                   kw=[IAI, "challenger", "quick_attack"], abilities=[GROW_ON_BLOCK(2), ab("on_attack", [perm("self", 2, 2)]),
+                                                                   ab("round_start", [grant("all_allies", IAI, "round")]),
                                                                    ab("ally_blocks", [dmg("enemy_nexus", 1)])],
                   champion=True, token=True), "blade", 210),
          deck({"base:hayato": 2, "base:rain_ronin": 3, "base:still_water_sentinel": 3, "base:sheathed_blade": 2, "base:dojo_master": 2,
@@ -461,7 +467,7 @@ EXTRA_ITEMS["kuroha"] = extra_items(("base:shadow_genin", "Shadow Genin"), ("bas
 champion("kuroha", "Kuroha", "Moonless Blade", ISLES, "Hollow Bamboo Village",
          "On moonless nights the village of Hollow Bamboo goes quiet, and its children practise being nothing at all. Kuroha "
          "was the best of them. You will not see her coming; you will only see who is suddenly missing.",
-         art(unit("kuroha", "Kuroha", 3, 3, 2, "Level up: you've Ambushed 4 times.", kw=["lurk", "elusive", AMBUSH],
+         art(unit("kuroha", "Kuroha", 3, 4, 3, "Level up: you've Ambushed 4 times.", kw=["lurk", "elusive", AMBUSH],
                   champion=True, level_up={"counter": "ambushes", "at_least": 4, "into": "base:kuroha_2"}), "moon", 260),
          art(unit("kuroha_2", "Kuroha, Shadow of the Moon", 3, 5, 4, "When I strike the enemy Nexus, grant the units in your hand +1|+0. "
                   "Level up: you've Ambushed 9 times.",
@@ -499,7 +505,7 @@ SEAL = keyword("seal", "Seal", "When I kill a unit, I seal it: create a copy of 
                [ab("on_kill", [{"op": "copy_to_hand", "count": 1}, counter("seals", 1)])])
 REDUCE_NEWEST = lambda n: {"op": "reduce_cost", "cards": "newest_hand_card", "amount": n}
 CARDS.extend([
-    art(unit("sealing_apprentice", "Sealing Apprentice", 2, 2, 2, "", kw=[SEAL]), "spiral", 45),
+    art(unit("sealing_apprentice", "Sealing Apprentice", 2, 2, 3, "", kw=[SEAL]), "spiral", 45),
     art(spell("binding_circle", "Binding Circle", 1, "burst", "Grant an ally Seal and +2|+0 this round.",
               [grant("chosen", SEAL, "round"), temp("chosen", 2, 0)], "ally_unit"), "spiral", 50),
     art(unit("card_wardens_owl", "Card Warden's Owl", 3, 2, 3, "", kw=[SEAL, "augment"]), "eye", 40),
@@ -517,7 +523,7 @@ champion("hoshi", "Hoshi Amane", "Card Warden", ACADEMY, "The Sealed Library",
          "Hoshi was the only first-year who could read the old seal-cards in the Academy library, so of course she was the "
          "one who opened the box. Now she has to catch every runaway spirit and bind it back into paper. She is starting "
          "to enjoy it.",
-         art(unit("hoshi", "Hoshi Amane", 3, 3, 3, "Level up: you've sealed 3 units.", kw=[SEAL],
+         art(unit("hoshi", "Hoshi Amane", 3, 3, 4, "Level up: you've sealed 3 units.", kw=[SEAL, "challenger"],
                   champion=True, level_up={"counter": "seals", "at_least": 3, "into": "base:hoshi_2"}), "spiral", 45),
          art(unit("hoshi_2", "Hoshi, Keeper of a Hundred Cards", 3, 4, 5, "Round Start: Reduce the cost of the newest card in your hand by 1. "
                   "Level up: you've sealed 7 units.",
@@ -569,8 +575,8 @@ EXTRA_ITEMS["haru"] = extra_items(("base:transfer_student", "Transfer Students")
 champion("haru", "Haru Kazemiya", "Captain of the Class", ACADEMY, "Class 3-B Rooftop",
          "Haru is not the strongest student at Hikari Academy, and he will tell you so before you ask. But when he shouts "
          "for his friends, every one of them comes running, and somehow that is always enough.",
-         art(unit("haru", "Haru Kazemiya", 3, 3, 3, "When you summon an ally with Bonded, grant me +1|+0. Level up: 4 Bonds have formed.",
-                  abilities=[ab("ally_summoned", [perm("self", 1, 0)], conditions=[has_kw(BONDED)])],
+         art(unit("haru", "Haru Kazemiya", 3, 3, 4, "When you summon an ally with Bonded, grant me +1|+1. Level up: 4 Bonds have formed.",
+                  abilities=[ab("ally_summoned", [perm("self", 1, 1)], conditions=[has_kw(BONDED)])],
                   champion=True, level_up={"counter": "bonds", "at_least": 4, "into": "base:haru_2"}), "sun", 30),
          art(unit("haru_2", "Haru, Heart of the Class", 3, 4, 5, "When you summon an ally, grant it +1|+1 and a Bond forms. "
                   "Level up: 12 Bonds have formed.",
@@ -602,7 +608,7 @@ champion("haru", "Haru Kazemiya", "Captain of the Class", ACADEMY, "Class 3-B Ro
 
 # ---------- Kaiden Hoshiro, Giant of Dawn: Light gauge ----------
 LIGHT = lambda n=1: counter("light", n)
-LIGHT_GAIN = [ab("spell_cast", [LIGHT()]), ab("ally_dies", [LIGHT()])]
+LIGHT_GAIN = [ab("spell_cast", [LIGHT()]), ab("ally_dies", [LIGHT()]), ab("ally_summoned", [LIGHT()], restriction={"per_round": 1})]
 
 
 def grow(need, giant, extra=()):
@@ -627,23 +633,23 @@ CARDS.extend([
     art(spell("transformation_device", "Transformation Device", 2, "burst", "Gain 2 Light. Grant your champions Barrier this round.",
               [LIGHT(2), grant("ally_champions", "barrier", "round")], champion_spell_of="base:kaiden"), "sun", 40),
     # the giant forms: Kaiden grows into one at Round Start and shrinks back at Round End
-    art(unit("kaiden_giant", "Kaiden, Giant of Dawn", 4, 8, 8, "Round End: Shrink back into Kaiden. When you cast a spell or an ally dies, "
+    art(unit("kaiden_giant", "Kaiden, Giant of Dawn", 4, 8, 8, "Round End: Shrink back into Kaiden. When you cast a spell, summon or an ally dies, "
              "gain 1 Light.", kw=["overwhelm"], abilities=LIGHT_GAIN + [shrink("base:kaiden")], champion=True, token=True), "sun", 40),
-    art(unit("kaiden_2_giant", "Kaiden, Ascendant Giant", 4, 10, 10, "Round End: Shrink back into Kaiden. When you cast a spell or an "
-             "ally dies, gain 1 Light.", kw=["overwhelm", "lifesteal"], abilities=LIGHT_GAIN + [shrink("base:kaiden_2")],
+    art(unit("kaiden_2_giant", "Kaiden, Ascendant Giant", 4, 10, 10, "Round End: Shrink back into Kaiden. When you cast a spell, summon or "
+             "an ally dies, gain 1 Light.", kw=["overwhelm", "lifesteal"], abilities=LIGHT_GAIN + [shrink("base:kaiden_2")],
              champion=True, token=True), "sun", 40),
-    art(unit("kaiden_3_giant", "Kaiden, Everlasting Giant", 4, 12, 12, "Round End: Shrink back into Kaiden. When you cast a spell or an "
-             "ally dies, gain 1 Light.", kw=["overwhelm", "lifesteal", "titanic"], abilities=LIGHT_GAIN + [shrink("base:kaiden_3")],
+    art(unit("kaiden_3_giant", "Kaiden, Everlasting Giant", 4, 12, 12, "Round End: Shrink back into Kaiden. When you cast a spell, summon or "
+             "an ally dies, gain 1 Light.", kw=["overwhelm", "lifesteal", "titanic"], abilities=LIGHT_GAIN + [shrink("base:kaiden_3")],
              champion=True, token=True), "sun", 40),
 ])
 EXTRA_ITEMS["kaiden"] = extra_items(("base:defence_force_cadet", "Defence Force Cadets"), ("base:beam_of_dawn", "Beams of Dawn"),
                                     ("base:patrol_mech", "Patrol Mechs"), ("base:dawn_vanguard", "Dawn Vanguards"))
-GROW_TEXT = "When you cast a spell or an ally dies, gain 1 Light. Round Start: If you have %d Light, spend it and grow into a %d|%d giant until Round End."
+GROW_TEXT = "When you cast a spell or an ally dies, gain 1 Light (and for your first summon each round). Round Start: If you have %d Light, spend it and grow into a %d|%d giant until Round End."
 champion("kaiden", "Kaiden Hoshiro", "Giant of Dawn", ACADEMY, "The Dawn Gate",
          "Kaiden is a perfectly ordinary second-year who is late to class a lot. Nobody at Hikari Academy has worked out "
          "why he always vanishes just before the dawn-coloured giant appears over the city wall. Nobody except everybody.",
-         art(unit("kaiden", "Kaiden Hoshiro", 4, 3, 4, (GROW_TEXT % (3, 8, 8)) + " Level up: grow twice.",
-                  abilities=LIGHT_GAIN + [grow(3, "base:kaiden_giant")],
+         art(unit("kaiden", "Kaiden Hoshiro", 4, 3, 5, "When summoned: Gain 1 Light. " + (GROW_TEXT % (2, 8, 8)) + " Level up: grow twice.",
+                  abilities=LIGHT_GAIN + [ab("on_summon", [LIGHT()]), grow(2, "base:kaiden_giant")],
                   champion=True, level_up={"counter": "giant_forms", "at_least": 2, "into": "base:kaiden_2"}), "sun", 40),
          art(unit("kaiden_2", "Kaiden, Light Ascendant", 4, 5, 6, (GROW_TEXT % (2, 10, 10)) + " Level up: grow 4 times.",
                   abilities=LIGHT_GAIN + [grow(2, "base:kaiden_2_giant")],
