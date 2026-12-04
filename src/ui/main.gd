@@ -367,7 +367,7 @@ func start_run_battle():
 			game.setup(cfg)
 			run.record_combat([])
 			break
-	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"), ai_level(cfg["enemy"]))
+	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"), ai_level(cfg["enemy"]), cfg["enemy"].get("ai_weights", {}))
 	ai_token += 1
 	battle_name = cfg["name"]
 	encounter_id = ""
@@ -450,7 +450,7 @@ func start_config(enc, seed_value = -1):
 	if enc.get("auto_keep", false):
 		for side in range(2):
 			game.apply({"type": "mulligan", "player": side, "indices": []})
-	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"), ai_level(enc["enemy"]))
+	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"), ai_level(enc["enemy"]), enc["enemy"].get("ai_weights", {}))
 	ai_token += 1
 	screen = "combat"
 	recorded = false

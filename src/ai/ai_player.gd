@@ -1,50 +1,73 @@
 extends RefCounted
-# Opponent AI. Reads only public state and its own hand.
+# Opponent AI. Reads only public state and its own cards (hand and deck list, never the deck order or the
+# opponent's hand or deck). Every judgement comes from card and effect data, so custom content is understood.
+#
 # Difficulty:
 #   easy   - the heuristic, but it sometimes skips a play or a block (deterministic, from the battle state).
-#   normal - the heuristic: scores each play from its effect data, attacks and blocks by simple trades.
-#   hard   - look-ahead: tries its best plays, attacks and blocks on a copy of the battle (Combat.clone) and
-#            keeps the one that leaves the best position. The copy is judged only on public things (boards,
-#            Nexus, hand sizes); the opponent's answers in the copy are limited to blocks from the visible board.
+#   normal - scores each play from its effect data (generic target and effect evaluation), attacks and blocks by
+#            predicted trades (ai_combat_math.gd: Quick Attack, Barrier, Overwhelm, Tough...), and checks combat
+#            tricks and answers to enemy spells on a copy of the battle against simply passing.
+#   hard   - look-ahead on Combat.clone() for every decision: its best plays (and a play followed by an attack),
+#            attacks judged against the defender's best block plans, block plans, tricks and answers. The copies
+#            are judged only on public things; the opponent in a copy blocks from its visible board and passes.
+#
+# Personalities (ai_personality.gd) weight the same evaluation: aggressive, defensive, control, combo, midrange,
+# landmark, equipment, champion, boss (adapts to the damage race and its deck) and auto (reads its own deck).
+# The evaluation also counts champion level-up progress and alternative wins (ai_goals.gd: win_game effects).
 const Effects = preload("res://src/engine/effects.gd")
+const Personality = preload("res://src/ai/ai_personality.gd")
+const CMath = preload("res://src/ai/ai_combat_math.gd")
+const Goals = preload("res://src/ai/ai_goals.gd")
 const DIFFICULTIES = ["easy", "normal", "hard"]
 const LOOKAHEAD_CANDIDATES = 6
+const REACTION_CANDIDATES = {"normal": 3, "hard": 6}
 var personality = "midrange"
 var difficulty = "normal"
+var tuning = {}
 var lookahead_runs = 0   # how many copies were played out (tests, tuning)
+var deck_style = ""      # archetype read from its own deck (auto and boss)
+var _w = {}              # the weights in use for this decision
 
-func _init(style = "midrange", level = "normal"):
-	personality = style
+func _init(style = "midrange", level = "normal", extra_weights = {}):
+	personality = style if Personality.STYLES.has(style) else "midrange"
 	difficulty = level if DIFFICULTIES.has(level) else "normal"
+	tuning = extra_weights if typeof(extra_weights) == TYPE_DICTIONARY else {}
+	_w = Personality.weights(personality, tuning)
+
+func weights():
+	return _w
 
 func choose(c, p):
+	_prepare(c, p)
 	if not c.choices.is_empty():
 		return {"type": "choose", "player": p, "index": _pick_option(c, p, c.choices[0])}
-	if difficulty == "hard" and c.phase != "mulligan":
+	if c.phase == "mulligan":
+		return {"type": "mulligan", "player": p, "indices": _mulligan(c, p)}
+	if difficulty == "easy" and _slip(c, 3):
+		if _defending(c, p):
+			return {"type": "block", "player": p, "blocks": {}}
+		return {"type": "pass", "player": p}
+	if difficulty == "hard":
 		var deep = _choose_hard(c, p)
 		if deep != null:
 			return deep
-		if not (c.phase == "block" and c.stack.is_empty() and p != c.attacking_player):
-			# The look-ahead found no attack worth making; still develop the board by the heuristic.
-			var dev = _best_play(c, p)
-			if dev != null and dev["score"] > 0.0:
-				return dev["action"]
-			return {"type": "pass", "player": p}
-	if difficulty == "easy" and c.phase != "mulligan" and _slip(c, 3):
-		if c.phase == "block" and c.stack.is_empty() and p != c.attacking_player:
-			return {"type": "block", "player": p, "blocks": {}}
-		return {"type": "pass", "player": p}
-	if c.phase == "mulligan":
-		var swap = []
-		for i in range(c.players[p]["hand"].size()):
-			if c.card(c.players[p]["hand"][i])["cost"] > 3:
-				swap.append(i)
-		return {"type": "mulligan", "player": p, "indices": swap}
-	if c.phase == "block" and c.stack.is_empty() and p != c.attacking_player:
+	return _choose_normal(c, p)
+
+static func _defending(c, p):
+	return c.phase == "block" and c.stack.is_empty() and p != c.attacking_player
+
+static func _reactive(c):
+	return not c.stack.is_empty() or c.phase == "combat_response"
+
+func _choose_normal(c, p):
+	if _defending(c, p):
 		var save = _best_play(c, p)
 		if save != null and save["score"] >= 4.0:
 			return save["action"]
 		return {"type": "block", "player": p, "blocks": _blocks(c, p)}
+	if _reactive(c) and difficulty != "easy":
+		var answer = _best_reaction(c, p, REACTION_CANDIDATES["normal"])
+		return answer if answer != null else {"type": "pass", "player": p}
 	var best = _best_play(c, p)
 	if best != null and best["score"] > 0.0:
 		return best["action"]
@@ -60,39 +83,278 @@ const HARMFUL_KEYWORDS = ["corrupted", "vulnerable"]
 func _slip(c, every):
 	return (c.history.size() * 7 + c.round_num * 13) % every == 0
 
-# ---------- look-ahead (hard) ----------
-# Position value for player p, from public information only.
+# ---------- personality ----------
+# Sets the weights for this decision. auto and boss read their own deck once; boss also adapts to the race.
+func _prepare(c, p):
+	if personality != "auto" and personality != "boss":
+		_w = _deck_clock(c, p, Personality.weights(personality, tuning))
+		return
+	if deck_style == "":
+		deck_style = read_deck_style(c, p)
+	var w = Personality.weights(deck_style, {})
+	if personality == "boss":
+		w = Personality.blend(w, Personality.weights("boss", {}), 0.5)
+		var race = race_turns(c, p)
+		if race[0] + 1 <= race[1]:
+			w = Personality.blend(w, Personality.weights("aggressive", {}), 0.5)   # it wins the race: press
+		elif race[1] < race[0]:
+			w = Personality.blend(w, Personality.weights("defensive", {}), 0.5)    # it loses the race: wall up
+		if c.players[p]["nexus"] * 2 <= c.players[p]["max_nexus"]:
+			w["aggression"] = float(w["aggression"]) * 1.2                          # wounded bosses get desperate
+	for k in tuning:
+		if w.has(k) and (typeof(tuning[k]) == TYPE_INT or typeof(tuning[k]) == TYPE_FLOAT):
+			w[k] = float(tuning[k])
+	_w = _deck_clock(c, p, w)
+
+# Deck exhaustion: a side whose deck is running out must win soon (press harder); against a side that is
+# running out, it pays to stall (guard the Nexus instead). Deck sizes are public.
+static func _deck_clock(c, p, w):
+	var mine = c.players[p]["deck"].size()
+	var theirs = c.players[1 - p]["deck"].size()
+	if mine < 10 and mine + 3 <= theirs:
+		w["aggression"] = float(w["aggression"]) * (1.0 + 0.08 * (10 - mine))
+		w["chump"] = float(w["chump"]) * 0.8
+		# Its deck runs out before its attackers can finish the enemy: everything goes into the race.
+		if race_turns(c, p)[0] >= mine:
+			w["aggression"] = float(w["aggression"]) * 1.5
+			w["safety"] = float(w["safety"]) * 0.7
+	elif theirs < 10 and theirs + 3 <= mine:
+		w["safety"] = float(w["safety"]) * (1.0 + 0.06 * (10 - theirs))
+		w["aggression"] = float(w["aggression"]) * 0.85
+	return w
+
+# Which archetype its own cards show (deck list, hand and board; never the deck order).
+static func read_deck_style(c, p):
+	var me = c.players[p]
+	var ids = me["deck"] + me["hand"] + me["dead"]
+	for u in me["board"]:
+		ids.append(u["card"])
+	for l in me["landmarks"]:
+		ids.append(l["card"])
+	var n = max(1, ids.size())
+	var counts = {"landmark": 0, "equipment": 0, "spell": 0, "champion": 0, "combo_ops": 0}
+	var unit_cost = 0
+	var units = 0
+	for id in ids:
+		if not c.db.cards.has(id):
+			continue
+		var info = c.card(id)
+		match info["type"]:
+			"landmark": counts["landmark"] += 1
+			"equipment": counts["equipment"] += 1
+			"spell":
+				counts["spell"] += 1
+				var text = JSON.stringify(info.get("effects", []))
+				for op in ["\"draw\"", "\"gain_spell_mana\"", "\"copy_spell\"", "\"copy_to_hand\"", "\"foresee\"", "\"conjure\""]:
+					if text.contains(op):
+						counts["combo_ops"] += 1
+			"unit":
+				units += 1
+				unit_cost += int(info["cost"])
+		if info.get("champion", false):
+			counts["champion"] += 1
+	if counts["landmark"] >= 4 or counts["landmark"] * 8 >= n:
+		return "landmark"
+	if counts["equipment"] >= 4 or counts["equipment"] * 8 >= n:
+		return "equipment"
+	if counts["spell"] * 100 >= n * 45:
+		return "combo" if counts["combo_ops"] >= 4 else "control"
+	if counts["champion"] >= 4:
+		return "champion"
+	if units > 0 and float(unit_cost) / units <= 2.6:
+		return "aggressive"
+	return "midrange"
+
+# Rounds each side needs to finish the other with the power on board now: [p's clock, the enemy's clock].
+static func race_turns(c, p):
+	var out = []
+	for side in [p, 1 - p]:
+		var power = 0
+		for u in c.players[side]["board"]:
+			if not c.has_kw(u, "immobile"):
+				power += c.strike_power(u)
+		var target = c.players[1 - side]["nexus"]
+		out.append(99 if power <= 0 else int(ceil(float(target) / power)))
+	return out
+
+# ---------- position value (public information only) ----------
 func evaluate(c, p):
 	if c.phase == "over":
 		return 1000.0 if c.winner == p else (-1000.0 if c.winner == 1 - p else -500.0)
+	var w = _w
 	var me = c.players[p]
 	var foe = c.players[1 - p]
 	var score = 0.0
 	for u in me["board"]:
-		score += _value(c, u)
+		score += _value(c, u) * float(w["board"]) + 5.0 * float(w["champion"]) * Goals.level_fraction(c, u)
 	for u in foe["board"]:
-		score -= _value(c, u)
-	score += 1.5 * (me["landmarks"].size() - foe["landmarks"].size())
-	score += _nexus_value(me["nexus"]) - _nexus_value(foe["nexus"])
-	score += 0.7 * (me["hand"].size() - foe["hand"].size())
+		score -= _value(c, u) * (0.6 + 0.4 * float(w["safety"])) + 4.0 * Goals.level_fraction(c, u)
+	for l in me["landmarks"]:
+		score += _landmark_value(c, l) * float(w["landmark"])
+	for l in foe["landmarks"]:
+		score -= _landmark_value(c, l)
+	score += float(w["safety"]) * _nexus_value(me["nexus"]) - float(w["aggression"]) * _nexus_value(foe["nexus"])
+	score += 0.7 * float(w["cards"]) * me["hand"].size() - 0.7 * foe["hand"].size()
+	score += 0.3 * float(w["spells"]) * me["spell_mana"]
+	# Alternative wins: progress toward its own win_game effects (the enemy's are judged without its hand).
+	score += 25.0 * pow(Goals.win_progress(c, p), 2) - 25.0 * pow(_public_win_progress(c, 1 - p), 2)
+	# Deck exhaustion: a side that cannot draw loses.
+	score += _deck_pressure(foe["deck"].size()) - _deck_pressure(me["deck"].size())
+	# Lethal threats on the board.
+	if potential_damage(c, 1 - p) >= me["nexus"]:
+		score -= 10.0 * float(w["safety"])
+	if potential_damage(c, p) >= foe["nexus"]:
+		score += 5.0 * float(w["aggression"])
+	score += _reserve_value(c, p)
 	return score
 
-# Nexus health is worth more as it runs low.
-static func _nexus_value(n):
-	return 0.8 * n - (4.0 if n <= 5 else 0.0) - (6.0 if n <= 2 else 0.0)
+static func _deck_pressure(n):
+	if n > 10:
+		return 0.0
+	return 0.3 * (10 - n) + (1.5 * (6 - n) if n <= 5 else 0.0)
 
+# The enemy's alternative win progress, read without its hidden hand.
+static func _public_win_progress(c, side):
+	var hand = c.players[side]["hand"]
+	c.players[side]["hand"] = []
+	var out = Goals.win_progress(c, side)
+	c.players[side]["hand"] = hand
+	return out
+
+# Keeping mana open is worth a little when it holds a Fast or Burst spell it can still cast (own hand only).
+func _reserve_value(c, p):
+	var me = c.players[p]
+	if c.phase == "over" or me["hand"].is_empty():
+		return 0.0
+	var pool = me["mana"] + me["spell_mana"]
+	for id in me["hand"]:
+		var info = c.card(id)
+		if info["type"] == "spell" and info.get("speed", "slow") in ["fast", "burst"] and int(info["cost"]) <= pool:
+			return 0.6 * float(_w["hold"])
+	return 0.0
+
+# Nexus health is worth more as it runs low: points above 12 count 0.5, 6-12 count 0.8, the last 5 count 1.2,
+# with extra steps at 5 and 2 (one good attack from death).
+static func _nexus_value(n):
+	var v = 0.5 * max(0, n - 12) + 0.8 * clamp(n - 5, 0, 7) + 1.2 * clamp(n, 0, 5)
+	return v - (4.0 if n <= 5 else 0.0) - (6.0 if n <= 2 else 0.0)
+
+# Damage side `att_side` could deal to the other Nexus next attack with its board as it is (public).
+# The defender is assumed to block the biggest blockable attackers, one blocker each.
+static func potential_damage(c, att_side):
+	var hits = []
+	var elusive_hits = 0
+	for u in c.players[att_side]["board"]:
+		if c.has_kw(u, "immobile"):
+			continue
+		var dmg = CMath.unblocked_damage(c, u)
+		if dmg <= 0:
+			continue
+		if c.has_kw(u, "elusive"):
+			elusive_hits += dmg
+		else:
+			hits.append(dmg)
+	var blockers = 0
+	var elusive_blockers = 0
+	for b in c.players[1 - att_side]["board"]:
+		if b["stunned"] or c.has_kw(b, "immobile") or c.has_kw(b, "cant_block"):
+			continue
+		blockers += 1
+		if c.has_kw(b, "elusive") or c.has_kw(b, "spirit"):
+			elusive_blockers += 1
+	hits.sort()
+	hits.reverse()
+	var total = 0
+	for i in range(hits.size()):
+		if i >= blockers:
+			total += hits[i]
+	if elusive_blockers == 0:
+		total += elusive_hits
+	return total
+
+func _value(c, u):
+	var power = float(c.strike_power(u)) if not u["frozen"] else 0.5 * float(u["power"])
+	var v = 0.9 * power + 0.8 * max(0, c.health_of(u)) + _keyword_value(c, u)
+	if not u.get("silenced", false):
+		v += _recurring_abilities(c.card(u["card"]))
+	if u["equip"] != "":
+		v += 1.0 * float(_w.get("equipment", 1.0))
+	if c.is_champion(u):
+		v += 3.0 * float(_w.get("champion", 1.0))
+	if c.has_kw(u, "ephemeral") or u["doomed"]:
+		v *= 0.4
+	return v
+
+# Abilities that keep giving value while the unit lives (not its one-time Play/Summon effects).
+static func _recurring_abilities(info):
+	var n = 0.0
+	for ab in info.get("abilities", []):
+		if not ab.get("trigger", "") in ["on_summon", "on_play", "game_start"]:
+			n += 1.0
+	return n
+
+func _landmark_value(c, l):
+	var info = c.card(l["card"])
+	var v = 1.5 + 0.8 * _recurring_abilities(info)
+	if l["countdown"] > 0:
+		v += 3.0 / max(1, l["countdown"])
+	return v
+
+# Keywords are worth their keywords.json "ai_value" (or the built-in combat table), once per stack for
+# stacking keywords; curses (negative values) lower a unit's worth.
+static func _keyword_value(c, u):
+	var total = 0.0
+	for kw in c.keywords_of(u):
+		var w = CMath.keyword_worth(c, kw)
+		total += w * (c.stacks_of(u, kw) if c.is_stacking(kw) else 1)
+	return total
+
+static func _harmful(c, kw):
+	return HARMFUL_KEYWORDS.has(kw) or c.db.keywords.get(kw, {}).get("harmful", false) or CMath.keyword_worth(c, kw) < 0.0
+
+# What a unit card is worth on side p's board, from its card data (for plays, summons, transforms).
+func _card_unit_value(c, p, card_id):
+	if not c.db.cards.has(card_id):
+		return 0.0
+	var info = c.card(card_id)
+	if info.get("type", "") != "unit":
+		return 0.5 + float(info.get("cost", 0)) * 0.5
+	var stats = c.shown_stats(p, card_id)
+	var mods = c.db.mods_of(card_id)
+	var v = 0.9 * (stats[0] + mods["p"]) + 0.8 * (stats[1] + mods["h"])
+	for kw in info.get("keywords", []):
+		v += CMath.keyword_worth(c, kw)
+	v += _recurring_abilities(info)
+	if info.get("champion", false):
+		v += 3.0 * float(_w["champion"])
+	if info.get("keywords", []).has("ephemeral"):
+		v *= 0.5
+	return v
+
+# ---------- look-ahead (hard; normal uses it for combat tricks and answers) ----------
 # Plays `action` on a copy and lets it settle: spells resolve, the opponent blocks from its visible board,
 # combat finishes. Returns the copy, or null if the action is not legal.
 func _simulate(c, p, action) -> Variant:
-	var s = c.clone()
-	lookahead_runs += 1
+	var s = _copy(c)
 	if not s.apply(action):
 		return null
+	_run_out(s)
+	return s
+
+# A copy whose random numbers come from another stream, so look-ahead never peeks at real future rolls.
+func _copy(c):
+	var s = c.clone()
+	s.rng.state = (c.rng.state * 48271 + 7) & 0x7fffffff
+	lookahead_runs += 1
+	return s
+
+func _run_out(s):
 	var guard = 0
 	while s.phase != "over" and guard < 40:
 		guard += 1
 		if not s.choices.is_empty():
-			s.apply({"type": "choose", "player": s.choices[0]["player"], "index": _pick_option(s, s.choices[0]["player"], s.choices[0])})
+			var who = s.choices[0]["player"]
+			s.apply({"type": "choose", "player": who, "index": _pick_option(s, who, s.choices[0], false)})
 			continue
 		if s.stack.is_empty() and s.attacks.is_empty():
 			break
@@ -103,108 +365,206 @@ func _simulate(c, p, action) -> Variant:
 			continue
 		if not s.apply({"type": "pass", "player": s.priority}):
 			break
-	return s
 
 func _choose_hard(c, p) -> Variant:
-	var base = evaluate(c, p)
-	var options = []
-	# The best few plays by the heuristic, each tried on a copy.
+	if _defending(c, p):
+		return _hard_defend(c, p)
+	if _reactive(c):
+		var answer = _best_reaction(c, p, REACTION_CANDIDATES["hard"])
+		return answer if answer != null else {"type": "pass", "player": p}
+	if c.phase != "main" or c.priority != p:
+		return null
+	return _hard_main(c, p)
+
+# The best few plays by the heuristic: [{action, h}], best first.
+func _top_plays(c, p, n):
 	var plays = []
 	for a in c.legal_actions(p):
 		if a["type"] != "play":
 			continue
 		var info = c.card(c.players[p]["hand"][a["index"]])
-		plays.append({"action": a, "h": _score_play(c, p, info, a.get("target", -1), a.get("targets", []))})
+		plays.append({"action": a, "h": _score_play(c, p, info, a.get("target", -1), a.get("targets", [])), "type": info["type"]})
 	plays.sort_custom(func(x, y): return x["h"] > y["h"])
-	for entry in plays.slice(0, LOOKAHEAD_CANDIDATES):
+	return plays.slice(0, n)
+
+func _hard_main(c, p):
+	var base = evaluate(c, p)
+	var options = []
+	var can_attack = c.can_attack(p)
+	var followups = 0
+	for entry in _top_plays(c, p, LOOKAHEAD_CANDIDATES):
 		if entry["h"] < -2.0:
 			continue
 		var s = _simulate(c, p, entry["action"])
-		if s != null:
-			# The look-ahead sees what happens now; a little of the heuristic keeps longer-term value (champions, draws).
-			options.append({"action": entry["action"], "score": evaluate(s, p) - base + 0.25 * entry["h"]})
-	var blocking = c.phase == "block" and c.stack.is_empty() and p != c.attacking_player
-	if blocking:
-		for blocks in _block_options(c, p):
-			var action = {"type": "block", "player": p, "blocks": blocks}
-			var s = _simulate(c, p, action)
-			if s != null:
-				options.append({"action": action, "score": evaluate(s, p) - base, "block": true})
-	elif c.can_attack(p) and c.stack.is_empty():
-		for group in _attack_options(c, p):
-			var action = {"type": "attack", "player": p, "attackers": group}
-			var s = _simulate(c, p, action)
-			if s != null:
-				options.append({"action": action, "score": evaluate(s, p) - base + 0.3, "attack": true})
+		if s == null:
+			continue
+		# The look-ahead sees what happens now; a little of the heuristic keeps longer-term value (champions, draws).
+		var score = evaluate(s, p) - base + 0.25 * entry["h"]
+		# Set up an attack: play, the opponent passes (it may not; a small discount), then the best attack.
+		if can_attack and followups < 2 and s.phase == "main" and s.priority == 1 - p and s.stack.is_empty():
+			followups += 1
+			var s2 = _copy(s)
+			if s2.apply({"type": "pass", "player": 1 - p}) and s2.can_attack(p):
+				var group = _attackers(s2, p)
+				var v = null if group.is_empty() else _attack_value(s2, p, group, 2)
+				if v != null:
+					score = max(score, v - base + 0.25 * entry["h"] - 0.5)
+		options.append({"action": entry["action"], "score": score})
+	if can_attack:
+		var att = _best_attack(c, p)
+		if att != null:
+			options.append({"action": att["action"], "score": att["value"] - base + 0.3 * float(_w["aggression"])})
 	var best = null
 	for o in options:
 		if best == null or o["score"] > best["score"]:
 			best = o
-	if blocking:
-		# A block must be declared; keep the best block unless a play is clearly better first.
-		var block_best = null
-		for o in options:
-			if o.get("block", false) and (block_best == null or o["score"] > block_best["score"]):
-				block_best = o
-		if best != null and not best.get("block", false) and block_best != null and best["score"] < block_best["score"] + 2.0:
-			best = block_best
-		return best["action"] if best != null else null
 	if best == null or best["score"] <= 0.25:
-		return null   # nothing beats waiting; the normal rules decide between passing and attacking
+		return {"type": "pass", "player": p}
 	return best["action"]
 
-# Attack groups worth trying: the heuristic group, everyone who can attack, and the safe attackers only.
+# Attack groups judged against the defender's block plans: [{action, value}] best, or null.
+func _best_attack(c, p) -> Variant:
+	var best = null
+	for group in _attack_options(c, p):
+		var v = _attack_value(c, p, group)
+		if v == null:
+			continue
+		if best == null or v > best["value"]:
+			best = {"action": {"type": "attack", "player": p, "attackers": group}, "value": v}
+	return best
+
+# Value of attacking with `group`: mostly the defender's best answer from its visible board, partly its likely one.
+func _attack_value(c, p, group, plans = 3) -> Variant:
+	var s0 = _copy(c)
+	if not s0.apply({"type": "attack", "player": p, "attackers": group}):
+		return null
+	while not s0.choices.is_empty() and s0.phase != "over":
+		var who = s0.choices[0]["player"]
+		s0.apply({"type": "choose", "player": who, "index": _pick_option(s0, who, s0.choices[0], false)})
+	if s0.phase != "block" or not s0.stack.is_empty():
+		_run_out(s0)
+		return evaluate(s0, p)
+	var values = []
+	for plan in _block_options(s0, 1 - p, plans):
+		var s = _copy(s0)
+		if not s.apply({"type": "block", "player": 1 - p, "blocks": plan}):
+			continue
+		_run_out(s)
+		values.append(evaluate(s, p))
+	if values.is_empty():
+		return null
+	var worst = values.min()
+	return 0.6 * worst + 0.4 * values[0]
+
+func _hard_defend(c, p):
+	var best = null
+	for plan in _block_options(c, p, 5):
+		var action = {"type": "block", "player": p, "blocks": plan}
+		var s = _simulate(c, p, action)
+		if s != null:
+			var v = evaluate(s, p)
+			if best == null or v > best["score"]:
+				best = {"action": action, "score": v}
+	# A trick before blocking (Stun or Frostbite an attacker, a Barrier...) must beat the best block clearly.
+	for entry in _top_plays(c, p, 4):
+		if entry["h"] < -1.0:
+			continue
+		var s = _simulate(c, p, entry["action"])
+		if s != null:
+			var v = evaluate(s, p) + 0.1 * entry["h"]
+			if best == null or v > best["score"] + 1.0:
+				best = {"action": entry["action"], "score": v}
+	return best["action"] if best != null else {"type": "block", "player": p, "blocks": _blocks(c, p)}
+
+# Answers and combat tricks: with a spell on the stack or blocks declared, compares each Fast/Burst play
+# against simply passing (both played out on copies). Returns the best play, or null to pass.
+func _best_reaction(c, p, n) -> Variant:
+	var plays = _top_plays(c, p, n)
+	if plays.is_empty():
+		return null
+	var pass_state = _simulate(c, p, {"type": "pass", "player": p})
+	if pass_state == null:
+		return null
+	var base = evaluate(pass_state, p)
+	var best = null
+	var best_gain = 0.75
+	for entry in plays:
+		if entry["h"] < -3.0:
+			continue
+		var s = _simulate(c, p, entry["action"])
+		if s == null:
+			continue
+		var gain = evaluate(s, p) - base + 0.1 * entry["h"]
+		if gain > best_gain:
+			best = entry["action"]
+			best_gain = gain
+	return best
+
+# Attack groups worth trying: the heuristic group, everyone, the safe attackers, all but the champions,
+# and the evasive attackers alone.
 func _attack_options(c, p):
 	var out = []
 	var seen = {}
 	var heuristic = _attackers(c, p)
 	var everyone = []
 	var safe = []
+	var no_champions = []
+	var evasive = []
 	for u in c.players[p]["board"]:
 		if not c.can_be_attacker(u) or c.strike_power(u) <= 0:
 			continue
-		everyone.append({"attacker": u["uid"]})
+		var entry = {"attacker": u["uid"]}
+		everyone.append(entry)
 		var risky = false
 		for d in c.players[1 - p]["board"]:
-			if c.can_block(d, u) and c.power_of(d) >= c.health_of(u):
+			if c.can_block(d, u) and CMath.duel(c, u, d)["att_dies"]:
 				risky = true
 		if not risky:
-			safe.append({"attacker": u["uid"]})
-	for group in [heuristic, everyone, safe]:
+			safe.append(entry)
+		if not c.is_champion(u):
+			no_champions.append(entry)
+		var blockable = false
+		for d in c.players[1 - p]["board"]:
+			if c.can_block(d, u):
+				blockable = true
+		if not blockable:
+			evasive.append(entry)
+	for group in [heuristic, everyone, safe, no_champions, evasive]:
 		var key = JSON.stringify(group)
 		if not group.is_empty() and not seen.has(key):
 			seen[key] = true
 			out.append(group)
-	return out
+	return out.slice(0, 4)
 
-# Block sets worth trying: the heuristic, no blocks, and blocking the biggest attacker with the sturdiest unit.
-func _block_options(c, p):
-	var out = [_blocks(c, p), {}]
-	var biggest = null
-	for a in c.attacks:
-		var att = c.find_unit(a["attacker"])
-		if att != null and not a["was_blocked"] and a["blocker"] == -1 and (biggest == null or c.power_of(att) > c.power_of(biggest)):
-			biggest = att
-	if biggest != null:
-		var wall = null
-		for b in c.players[p]["board"]:
-			if c.can_block(b, biggest) and (wall == null or c.health_of(b) > c.health_of(wall)):
-				wall = b
-		if wall != null:
-			out.append({biggest["uid"]: wall["uid"]})
-	return out
+# Block plans worth trying, from p's side: the smart plan, no blocks, only safe blocks, trades, and a wall.
+func _block_options(c, p, limit = 5):
+	var out = []
+	var seen = {}
+	for mode in ["smart", "none", "safe", "trade", "wall"]:
+		var plan = {} if mode == "none" else _block_plan(c, p, mode)
+		var key = JSON.stringify(plan)
+		if not seen.has(key):
+			seen[key] = true
+			out.append(plan)
+	return out.slice(0, limit)
 
+# ---------- choices ----------
 # Foresee and Conjure: the AI prefers the strongest card it can play next round.
 # Level-up paths: the form that suits its style best (hard: the form that leaves the best position).
-func _pick_option(c, p, choice):
+func _pick_option(c, p, choice, deep = true):
 	if choice.get("kind", "") == "path":
-		return _pick_path(c, p, choice)
+		return _pick_path(c, p, choice, deep)
 	var best = 0
 	var best_score = -999.0
 	var mana_next = min(c.MAX_GEMS, c.players[p]["gems"] + 1)
 	for i in range(choice["options"].size()):
-		var info = c.card(choice["options"][i])
+		var id = choice["options"][i]
+		if not c.db.cards.has(id):
+			continue
+		var info = c.card(id)
 		var score = float(info["cost"]) + (3.0 if info.get("champion", false) else 0.0)
+		if info["type"] == "unit":
+			score += 0.3 * _card_unit_value(c, p, id)
 		if info["cost"] > mana_next:
 			score -= 2.0 * (info["cost"] - mana_next)
 		if score > best_score:
@@ -230,12 +590,12 @@ func path_score(c, card_id):
 		score += 1.0
 	return score
 
-func _pick_path(c, p, choice):
+func _pick_path(c, p, choice, deep = true):
 	var best = 0
 	var best_score = -INF
 	for i in range(choice["options"].size()):
 		var score = path_score(c, choice["options"][i])
-		if difficulty == "hard":
+		if difficulty == "hard" and deep:
 			# Try the level-up on a copy and judge the board it leaves (public information only).
 			var s = c.clone()
 			lookahead_runs += 1
@@ -246,22 +606,24 @@ func _pick_path(c, p, choice):
 			best_score = score
 	return best
 
-func _value(c, u):
-	var gear = 1.0 if u["equip"] != "" else 0.0
-	return c.power_of(u) + c.health_of(u) + _keyword_value(c, u) + gear + (3.0 if c.is_champion(u) else 0.0)
+func _mulligan(c, p):
+	var swap = []
+	var hand = c.players[p]["hand"]
+	var champions_kept = 0
+	for i in range(hand.size()):
+		var info = c.card(hand[i])
+		var cost = int(info["cost"])
+		var keep = cost <= 3
+		if info.get("champion", false) and (cost <= 4 or float(_w["champion"]) > 1.5) and champions_kept < 2:
+			keep = true
+			champions_kept += 1
+		if float(_w["aggression"]) > 1.3 and cost == 3 and info["type"] != "unit":
+			keep = false   # aggressive hands want early units
+		if not keep:
+			swap.append(i)
+	return swap
 
-# Keywords are worth their keywords.json "ai_value" (default 0.5), once per stack for stacking keywords;
-# curses (negative values) lower a unit's worth.
-static func _keyword_value(c, u):
-	var total = 0.0
-	for kw in c.keywords_of(u):
-		var w = float(c.db.keywords.get(kw, {}).get("ai_value", 0.5))
-		total += w * (c.stacks_of(u, kw) if c.is_stacking(kw) else 1)
-	return total
-
-static func _harmful(c, kw):
-	return HARMFUL_KEYWORDS.has(kw) or c.db.keywords.get(kw, {}).get("harmful", false)
-
+# ---------- heuristic play scoring ----------
 # Targets that are your own side (for effects whose target is a group rather than the chosen unit).
 const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies", "attacking_allies"]
 const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_enemy", "frostbitten_enemies", "stunned_enemies"]
@@ -281,17 +643,24 @@ func _best_play(c, p) -> Variant:
 func _score_play(c, p, info, target, targets = []):
 	match info["type"]:
 		"unit":
-			return 1.0 + info["cost"] + (2.0 if info.get("champion", false) else 0.0)
+			var v = 1.0 + 0.5 * _card_unit_value(c, p, info["id"]) * float(_w["board"]) + 0.4 * float(info["cost"])
+			if info.get("champion", false):
+				v += 2.0 * float(_w["champion"])
+				if not c.players[p]["board"].any(func(u): return c.is_champion(u)):
+					v += 0.5 * float(_w["champion"])
+			v += _ability_effects_score(c, p, info, ["on_play", "on_summon"])
+			return v
 		"landmark":
 			# Keep most board slots free for units.
-			if c.players[p]["landmarks"].size() >= 2:
+			if c.players[p]["landmarks"].size() >= int(_w["landmark_cap"]):
 				return -1.0
-			return 0.5 + info["cost"]
+			var lv = (0.5 + float(info["cost"]) + (1.0 if info.get("countdown", -1) > 0 else 0.0)) * float(_w["landmark"])
+			return lv + _ability_effects_score(c, p, info, ["on_play", "on_summon"])
 		"equipment":
-			return _score_equipment(c, info, c.find_unit(target))
+			return _score_equipment(c, info, c.find_unit(target)) * float(_w["equipment"])
 	# Spells are scored from their effect data, so custom spells are understood too.
 	var total = -0.5 * info["cost"]
-	for e in info["effects"]:
+	for e in info.get("effects", []):
 		if targets.size() > 1 and e.get("target", "") in MULTI_PICKS:
 			# each pick of a multi-target spell is scored as if it were the only target
 			var one = e.duplicate()
@@ -301,6 +670,18 @@ func _score_play(c, p, info, target, targets = []):
 				total += _score_effect(c, p, one, t)
 		else:
 			total += _score_effect(c, p, e, target)
+	# Patient personalities keep Fast and Burst removal for the enemy's turn and combat.
+	if c.phase == "main" and c.stack.is_empty() and float(_w["hold"]) > 1.2 and info.get("speed", "slow") in ["fast", "burst"] \
+			and c.players[1 - p]["attack_token"] and total > 0.0:
+		total *= 0.6
+	return total
+
+func _ability_effects_score(c, p, info, triggers):
+	var total = 0.0
+	for ab in info.get("abilities", []):
+		if ab.get("trigger", "") in triggers:
+			for e in ab.get("effects", []):
+				total += 0.6 * _score_effect(c, p, e, -1)
 	return total
 
 func _score_equipment(c, info, u):
@@ -310,7 +691,11 @@ func _score_equipment(c, info, u):
 	var score = 1.0 + info["power"] + 0.8 * info["health"]
 	score += info.get("keywords", []).size() + 1.5 * info.get("abilities", []).size()
 	if c.is_champion(u):
-		score += 1.5
+		score += 1.5 * float(_w["champion"])
+	if c.has_kw(u, "elusive") or c.has_kw(u, "overwhelm"):
+		score += 0.5
+	if c.has_kw(u, "immobile"):
+		score -= 1.0
 	return score + 0.1 * c.power_of(u)
 
 func _score_landmark_effect(c, p, e, target):
@@ -329,7 +714,7 @@ func _score_landmark_effect(c, p, e, target):
 			total += -5.0 if mine else 4.0
 		elif l["countdown"] > 0:
 			total += 2.5 if mine else -2.5
-	return total if total != 0.0 else -1.0
+	return total * (float(_w["landmark"]) if total > 0 else 1.0) if total != 0.0 else -1.0
 
 # Amounts may be expressions; they are evaluated read-only (random values are ignored).
 func _amount(c, p, e, target, key = "amount"):
@@ -346,78 +731,205 @@ func _worth_replaying(c, p, u):
 	var replay = card.get("abilities", []).any(func(a): return a.get("trigger", "") in ["on_summon", "on_play"])
 	return replay and c.players[p]["mana"] >= card.get("cost", 0)
 
-func _score_effect(c, p, e, target, depth = 0):
+# Triggers that side p's board, landmarks, equipment and powers listen to (for synergies such as self-damage).
+func _listens(c, p, trigger):
+	for u in c.players[p]["board"]:
+		for ab in c.card(u["card"]).get("abilities", []):
+			if ab.get("trigger", "") == trigger:
+				return true
+	for l in c.players[p]["landmarks"]:
+		for ab in c.card(l["card"]).get("abilities", []):
+			if ab.get("trigger", "") == trigger:
+				return true
+	for power_id in c.players[p]["powers"]:
+		var src = c.db.ability_source(power_id)
+		if src != null:
+			for ab in src.get("abilities", []):
+				if ab.get("trigger", "") == trigger:
+					return true
+	return false
+
+# The units an effect's target spec would hit, as [{u, share}] (share < 1 for a random pick). Never rolls.
+func _affected(c, p, e, target, source = -1):
+	var spec = e.get("target", "chosen")
+	var ids = []
+	var share = 1.0
+	match spec:
+		"chosen", "chosen2", "chosen3", "all_chosen":
+			ids = [target]
+		"self":
+			ids = [source]
+		"event_unit":
+			ids = []
+		"random_enemy", "random_ally":
+			ids = c.board_ids(1 - p if spec == "random_enemy" else p)
+			share = 1.0 / max(1, ids.size())
+		"strongest_ally", "weakest_ally":
+			ids = Effects._extreme(c, c.board_ids(p), spec == "strongest_ally")
+		"strongest_enemy", "weakest_enemy":
+			ids = Effects._extreme(c, c.board_ids(1 - p), spec == "strongest_enemy")
+		"all_allies", "all_enemies", "all_units", "other_allies", "all_equipped_allies", "ally_champions":
+			ids = Effects.targets(c, spec, {"player": p, "source": source})
+	var out = []
+	for uid in ids:
+		if typeof(uid) != TYPE_INT:
+			continue
+		var u = c.find_unit(uid)
+		if u == null:
+			continue
+		if e.has("with_keyword") and not c.has_kw(u, e["with_keyword"]):
+			continue
+		out.append({"u": u, "share": share})
+	return out
+
+func _in_combat(c, uid):
+	for a in c.attacks:
+		if a["attacker"] == uid or a["blocker"] == uid:
+			return true
+	return false
+
+func _score_effect(c, p, e, target, depth = 0, source = -1):
+	if depth > 3 or typeof(e) != TYPE_DICTIONARY:
+		return 0.0
+	var conds = e.get("conditions", [])
+	var factor = 1.0
+	if not conds.is_empty():
+		var pr = Goals.conditions_progress(c, p, conds, source)
+		factor = 1.0 if pr >= 1.0 else 0.25 + 0.5 * pr
+	return factor * _score_op(c, p, e, target, depth, source)
+
+func _score_op(c, p, e, target, depth, source):
+	var w = _w
 	var u = c.find_unit(target)
 	var mine = u != null and c.board_ids(p).has(target)
-	if depth > 3:
-		return 0.0
-	match e["op"]:
+	var op = e.get("op", "")
+	match op:
 		"repeat", "sequence":
 			var inner = 0.0
-			for sub in e["effects"]:
-				inner += _score_effect(c, p, sub, target, depth + 1)
-			return inner * (1 if e["op"] == "sequence" else min(5, _amount(c, p, e, target, "times")))
+			for sub in e.get("effects", []):
+				inner += _score_effect(c, p, sub, target, depth + 1, source)
+			return inner * (1 if op == "sequence" else min(5, _amount(c, p, e, target, "times")))
 		"choose_random":
 			var avg = 0.0
-			for option in e["options"]:
+			for option in e.get("options", []):
 				for sub in option:
-					avg += _score_effect(c, p, sub, target, depth + 1)
-			return avg / max(1, e["options"].size())
+					avg += _score_effect(c, p, sub, target, depth + 1, source)
+			return avg / max(1, e.get("options", []).size())
 		"win_game":
 			return 100.0
+		"damage", "drain":
+			var amt = _amount(c, p, e, target)
+			var spec = e.get("target", "chosen")
+			if spec == "enemy_nexus":
+				var foe_n = c.players[1 - p]["nexus"]
+				var hit = (_nexus_value(foe_n) - _nexus_value(foe_n - amt)) * float(w["aggression"])
+				return hit + (0.4 * amt if op == "drain" else 0.0) + (100.0 if amt >= foe_n else 0.0)
+			if spec == "own_nexus":
+				var own_n = c.players[p]["nexus"]
+				return -(_nexus_value(own_n) - _nexus_value(own_n - amt)) * float(w["safety"]) - (100.0 if amt >= own_n else 0.0)
+			var hits = _affected(c, p, e, target, source)
+			if hits.is_empty():
+				return amt * 0.5 if spec != "chosen" and spec != "self" else -1.0
+			var total = 0.0
+			for h in hits:
+				total += h["share"] * _damage_delta(c, p, h["u"], amt, spec == "chosen")
+			return total + (0.4 * amt if op == "drain" else 0.0)
+		"kill", "obliterate":
+			if u == null and e.get("target", "chosen") == "chosen":
+				return -5.0
+			var tot = 0.0
+			for h in _affected(c, p, e, target, source):
+				var hu = h["u"]
+				if hu["owner"] == p:
+					if op == "obliterate":
+						tot -= h["share"] * (_value(c, hu) + 2.0)
+					# Sacrifice: worth it only for cheap non-champions when the rest of the card pays it back.
+					elif c.is_champion(hu):
+						tot -= 20.0
+					else:
+						tot -= h["share"] * _value(c, hu) * 0.6 - (1.0 if _listens(c, p, "ally_dies") else 0.0)
+				else:
+					tot += h["share"] * _removal_gain(c, _value(c, hu) * (1.1 if op == "obliterate" else 1.0))
+			return tot
 		"silence", "recall":
 			if u == null:
 				return -1.0
 			if mine:
-				return 1.5 if e["op"] == "recall" and _worth_replaying(c, p, u) else -2.0
-			return _value(c, u) * (0.6 if e["op"] == "recall" else 0.3 * c.card(u["card"]).get("abilities", []).size() + 0.5)
-		"obliterate":
-			return -5.0 if (u == null or mine) else _value(c, u)
+				if op == "recall":
+					return 1.5 if _worth_replaying(c, p, u) else -2.0
+				var curses = 0.0
+				for kw in c.keywords_of(u):
+					if _harmful(c, kw):
+						curses += 1.5
+				return curses - 0.5 * _recurring_abilities(c.card(u["card"])) - 1.0
+			if op == "recall":
+				return _removal_gain(c, _value(c, u) * 0.6)
+			var lost = 0.5 + _recurring_abilities(c.card(u["card"]))
+			for kw in c.keywords_of(u):
+				lost += max(0.0, CMath.keyword_worth(c, kw))
+			return lost * 0.6
 		"revive":
-			return 3.0 * min(c.players[p]["dead"].size(), max(1, _amount(c, p, e, target, "count")))
+			var dead = c.players[p]["dead"]
+			var count = min(dead.size(), max(1, _amount(c, p, e, target, "count")))
+			if count <= 0 or not c.has_room(p):
+				return -1.0
+			var rv = 0.0
+			for i in range(count):
+				rv += 0.6 * _card_unit_value(c, p, dead[dead.size() - 1 - i])
+			return max(3.0 * count, rv)
 		"mill":
-			return 0.5 * _amount(c, p, e, target)
-		"gain_spell_mana", "add_counter", "gain_gem", "refill_mana":
+			var n = _amount(c, p, e, target)
+			if e.get("side", "enemy") == "enemy":
+				var left = c.players[1 - p]["deck"].size()
+				return 0.5 * n + (3.0 if left <= n + 3 else 0.0)
+			var deep = c.players[p]["board"].any(func(x): return c.has_kw(x, "deep"))
+			return 0.4 * n if deep else -0.3 * n
+		"gain_spell_mana":
+			return 0.4 * _amount(c, p, e, target) * float(w["spells"])
+		"gain_gem":
+			return 1.2 * max(1, _amount(c, p, e, target)) if c.players[p]["gems"] < c.MAX_GEMS else 0.0
+		"refill_mana":
 			return 0.5
+		"add_counter":
+			return (1.5 if _goal_counter(c, p, e.get("counter", "")) else 0.4) * max(1, _amount(c, p, e, target))
 		"advance_countdown", "destroy_landmark":
 			return _score_landmark_effect(c, p, e, target)
-		"damage", "drain":
-			if u == null:
-				return _amount(c, p, e, target) * 0.5
-			if mine:
-				return -5.0
-			if c.has_kw(u, "barrier") or c.has_kw(u, "spellshield"):
-				return -1.0
-			var dealt = _amount(c, p, e, target) - (1 if c.has_kw(u, "tough") else 0)
-			return _value(c, u) if dealt >= c.health_of(u) else 0.0
-		"kill":
-			if u == null:
-				return -5.0
-			if mine:
-				# Sacrifice: worth it only for cheap non-champions when the rest of the card pays it back.
-				return -20.0 if c.is_champion(u) else -_value(c, u) * 0.6
-			return _value(c, u)
+		"heal":
+			var spec2 = e.get("target", "chosen")
+			var amt2 = _amount(c, p, e, target)
+			if spec2 == "own_nexus":
+				var room = c.players[p]["max_nexus"] - c.players[p]["nexus"]
+				return 0.6 * min(amt2, room) * float(w["safety"]) + (0.5 if _listens(c, p, "you_heal") else 0.0)
+			if spec2 == "enemy_nexus":
+				return -0.5 * amt2
+			var healed = 0.0
+			for h in _affected(c, p, e, target, source):
+				var hu2 = h["u"]
+				var heal = min(amt2, hu2["damage"]) * 0.6 * h["share"]
+				healed += heal if hu2["owner"] == p else -heal
+			return healed if healed != 0.0 else -0.5
 		"frostbite", "stun":
-			if u == null or mine or c.phase != "block":
-				return -1.0
-			for a in c.attacks:
-				if a["attacker"] == target:
-					return c.power_of(u) + 3.0
-			return -1.0
+			var fs = 0.0
+			for h in _affected(c, p, e, target, source):
+				fs += h["share"] * _disable_gain(c, p, h["u"], op)
+			return fs if fs != 0.0 else -1.0
 		"add_stacks":
-			var w = float(c.db.keywords.get(e.get("keyword", ""), {}).get("ai_value", 0.5)) * _amount(c, p, e, target)
-			var spec = e.get("target", "chosen")
-			if u != null:
-				return w if mine else -w
-			if ALLY_SPECS.has(spec):
-				return w * (c.players[p]["board"].size() if spec in ["all_allies", "other_allies", "all_equipped_allies"] else 1) if not c.players[p]["board"].is_empty() else -1.0
-			if ENEMY_SPECS.has(spec):
-				return -w * (c.players[1 - p]["board"].size() if spec == "all_enemies" else 1) if not c.players[1 - p]["board"].is_empty() else -1.0
-			return 0.0
+			var kwv = CMath.keyword_worth(c, e.get("keyword", ""))
+			var amount = _amount(c, p, e, target)
+			var spec3 = e.get("target", "chosen")
+			if u != null and spec3 == "chosen":
+				return kwv * amount if mine else -kwv * amount
+			var hits3 = _affected(c, p, e, target, source)
+			if hits3.is_empty():
+				return -1.0
+			var tot3 = 0.0
+			for h in hits3:
+				tot3 += h["share"] * kwv * amount * (1.0 if h["u"]["owner"] == p else -1.0)
+			return tot3
 		"spend_stacks":
 			var spent = 0.0
 			for sub in e.get("effects", []):
-				spent += _score_effect(c, p, sub, target, depth + 1)
+				spent += _score_effect(c, p, sub, target, depth + 1, source)
 			return spent
 		"cleanse":
 			if u == null or not mine:
@@ -435,6 +947,11 @@ func _score_effect(c, p, e, target, depth = 0):
 			if u == null or mine or not c.has_room(p):
 				return -5.0
 			return 1.8 * _value(c, u)
+		"capture":
+			# The target leaves the board until its holder leaves play: removal that can come undone.
+			if u == null or mine:
+				return -5.0
+			return _removal_gain(c, 0.9 * _value(c, u))
 		"steal_card":
 			var zone = c.players[1 - p]["hand" if e.get("from", "deck") == "hand" else "deck"]
 			return 2.5 * min(zone.size(), max(1, _amount(c, p, e, target))) if c.players[p]["hand"].size() < 9 else -1.0
@@ -449,109 +966,412 @@ func _score_effect(c, p, e, target, depth = 0):
 			var blades = min(c.MAX_BOARD - c.players[p]["board"].size() - c.players[p]["landmarks"].size(), max(1, _amount(c, p, e, target, "count")))
 			return 1.5 * blades + (2.0 if c.attacking_player == -1 and c.phase == "main" else 0.0)
 		"grant_keyword":
-			if c.is_stacking(e["keyword"]):
-				return _score_effect(c, p, {"op": "add_stacks", "target": e.get("target", "chosen"), "keyword": e["keyword"], "amount": e.get("amount", 1)}, target, depth + 1)
-			if _harmful(c, e["keyword"]) and e.get("target", "chosen") != "chosen":
-				var foes = c.board_ids(1 - p).size()
-				return -1.0 if foes == 0 else (1.5 * foes if e["target"] == "all_enemies" else 2.0)
-			if u != null and _harmful(c, e["keyword"]):
-				if mine or c.has_kw(u, e["keyword"]):
-					return -2.0
-				# Corrupted kills a 1-health unit at the next Round Start; otherwise it is slow attrition.
-				return _value(c, u) if c.health_of(u) <= 1 else 1.0 + 0.4 * _value(c, u)
-			if not mine or c.phase == "main" or c.has_kw(u, e["keyword"]):
-				return -1.0
-			for a in c.attacks:
-				if a["attacker"] == target or a["blocker"] == target:
-					return 5.0
-			return -1.0
-		"draw":
-			return 2.5 * _amount(c, p, e, target) if c.players[p]["hand"].size() < 8 else -1.0
+			return _score_grant(c, p, e, target, depth, source)
+		"remove_keyword":
+			var kw2 = e.get("keyword", "")
+			var rk = 0.0
+			for h in _affected(c, p, e, target, source):
+				if c.has_kw(h["u"], kw2):
+					var worth = CMath.keyword_worth(c, kw2) * h["share"]
+					rk += -worth if h["u"]["owner"] == p else worth
+			return rk if rk != 0.0 else -1.0
 		"buff":
-			return 1.5 * c.players[p]["board"].size() - 1.0
+			return _score_buff(c, p, e, target, source)
+		"set_stats":
+			var ss = 0.0
+			for h in _affected(c, p, e, target, source):
+				var hu3 = h["u"]
+				var dp = (_amount(c, p, e, target, "power") - c.power_of(hu3)) if e.has("power") else 0
+				var dh = (_amount(c, p, e, target, "health") - c.health_of(hu3)) if e.has("health") else 0
+				var d = (0.9 * dp + 0.8 * dh) * h["share"]
+				ss += d if hu3["owner"] == p else -d
+			return ss if ss != 0.0 else -1.0
+		"transform":
+			var into = e.get("card", "")
+			var tr = 0.0
+			for h in _affected(c, p, e, target, source):
+				var d2 = (_card_unit_value(c, h["u"]["owner"], into) - _value(c, h["u"])) * h["share"]
+				tr += d2 if h["u"]["owner"] == p else -d2
+			return tr if tr != 0.0 else -1.0
+		"create_copy":
+			return 0.4 * _card_unit_value(c, p, u["card"]) if u != null else -1.0
+		"draw":
+			var nd = _amount(c, p, e, target)
+			if e.get("side", "own") == "enemy":
+				var left2 = c.players[1 - p]["deck"].size()
+				return 3.0 if left2 <= nd else -1.5 * nd
+			var left3 = c.players[p]["deck"].size()
+			if left3 <= nd:
+				return -8.0    # drawing from an empty deck loses the game
+			# A thin deck makes every extra draw a step toward losing by deck-out: compare what is left after the
+			# draw with the rounds the game is likely to last (from both sides' damage clocks).
+			var race = race_turns(c, p)
+			var rounds_left = clamp(min(race[0], race[1]) + 2, 3, 12)
+			var spare = left3 - nd - rounds_left
+			var thin = 0.0 if spare >= 2 else 1.2 * (2 - spare)
+			return (2.5 * float(w["cards"]) - thin) * nd if c.players[p]["hand"].size() < 8 else -1.0
 		"rally":
 			return 3.0 if not c.players[p]["attack_token"] and c.players[p]["board"].size() >= 2 else -2.0
-		"summon", "create":
-			return 3.0
+		"summon":
+			if not c.has_room(p):
+				return -1.0
+			var cnt = max(1, _amount(c, p, e, target, "count"))
+			return min(cnt, c.MAX_BOARD - c.players[p]["board"].size()) * (1.0 + 0.5 * _card_unit_value(c, p, e.get("card", "")))
+		"create":
+			if c.players[p]["hand"].size() >= 9:
+				return -1.0
+			return max(1, _amount(c, p, e, target, "count")) * (1.0 + 0.3 * _card_unit_value(c, p, e.get("card", ""))) + (0.5 if _listens(c, p, "card_created") else 0.0)
 		"conjure":
 			return 2.5
 		"foresee":
-			return 1.0
+			return 1.0 * float(w["spells"])
+		"copy_spell":
+			return 2.0 * float(w["spells"])
+		"copy_to_hand":
+			return 1.5 * float(w["spells"])
+		"gain_power":
+			return 3.0
+		"lose_power":
+			return -1.0
+		"shuffle_into_deck":
+			return 0.3
 		"reduce_cost", "buff_hand", "give_item":
-			var n = Effects.hand_indices_preview(c, e.get("cards", "hand"), p)
-			if e["op"] == "reduce_cost":
-				return 0.8 * n * max(1, _amount(c, p, e, target))
-			return 0.8 * n
+			var n2 = Effects.hand_indices_preview(c, e.get("cards", "hand"), p)
+			if op == "reduce_cost":
+				return 0.8 * n2 * max(1, _amount(c, p, e, target))
+			return 0.8 * n2
 		"discard":
-			return -1.5 * min(c.players[p]["hand"].size(), _amount(c, p, e, target))
+			var lost2 = min(c.players[p]["hand"].size(), _amount(c, p, e, target))
+			# Discard decks: discards that level a champion or set off discard abilities pay for themselves.
+			if _goal_counter(c, p, "cards_discarded"):
+				return 1.0 * lost2
+			return (-0.3 if _listens(c, p, "card_discarded") else -1.5) * lost2
 		"toss":
+			if c.players[p]["deck"].size() <= 8:
+				return -0.5 * _amount(c, p, e, target)
 			return 0.2
 		"forge":
 			if u != null and not mine:
 				return -1.0
-			return 1.5 if u != null and u["equip"] != "" else 1.0
+			return (1.5 if u != null and u["equip"] != "" else 1.0) * float(w["equipment"])
 	return 0.5
 
+# Removal on a small target is worth less to a patient style that saves it for threats.
+func _removal_gain(c, value):
+	var r = float(_w["removal"])
+	if r < 1.0 and value < 5.0:
+		return value * r
+	return value
+
+# What `amt` non-combat damage to unit u is worth to side p.
+func _damage_delta(c, p, u, amt, chosen):
+	var mine = u["owner"] == p
+	if not mine and chosen and c.has_kw(u, "spellshield"):
+		return -1.0
+	if c.has_kw(u, "barrier"):
+		return -0.5 if mine else 0.5
+	var dealt = amt - (1 if c.has_kw(u, "tough") else 0)
+	if dealt <= 0:
+		return 0.0
+	var lethal = dealt >= c.health_of(u)
+	var delta = 0.0
+	if lethal and not c.has_kw(u, "deathless"):
+		delta = _value(c, u)
+	elif lethal:
+		delta = 0.5 + CMath.keyword_worth(c, "deathless")
+	else:
+		delta = 0.0 if c.has_kw(u, "regeneration") else 0.25 * dealt
+	if mine:
+		# Self-damage decks: a surviving ally may set off its own or its allies' damage abilities.
+		if not lethal and (_listens(c, p, "ally_survives_damage") or _listens(c, p, "on_survive_damage") or _listens(c, p, "on_damaged")):
+			return 1.5 + 0.2 * dealt
+		return -5.0 if lethal else -delta
+	return _removal_gain(c, delta) if lethal else delta
+
+# Frostbite or Stun on unit u (side p's view).
+func _disable_gain(c, p, u, op):
+	if c.has_kw(u, "titanic"):
+		return -0.5
+	if u["owner"] == p:
+		return -1.5
+	if u["frozen"] and op == "frostbite" or u["stunned"]:
+		return -0.5
+	var pw = float(c.power_of(u))
+	for a in c.attacks:
+		if a["attacker"] == u["uid"]:
+			return pw + 3.0
+		if a["blocker"] == u["uid"]:
+			return pw + 1.5
+	if c.phase == "main" and c.stack.is_empty():
+		# Before its own attack: the unit blocks weakly (Frostbite) or not at all (Stun).
+		if c.players[p]["attack_token"] and not c.players[p]["board"].is_empty():
+			return 0.5 * pw + (1.0 if op == "stun" else 0.3)
+		if op == "stun" and c.players[1 - p]["attack_token"]:
+			return 0.6 * pw
+	return -1.0
+
+func _score_grant(c, p, e, target, depth, source):
+	var kw = e.get("keyword", "")
+	if c.is_stacking(kw):
+		return _score_effect(c, p, {"op": "add_stacks", "target": e.get("target", "chosen"), "keyword": kw, "amount": e.get("amount", 1)}, target, depth + 1, source)
+	var spec = e.get("target", "chosen")
+	var permanent = e.get("duration", "permanent") == "permanent"
+	if _harmful(c, kw) and spec != "chosen":
+		var foes = c.board_ids(1 - p).size()
+		return -1.0 if foes == 0 else (1.5 * foes if spec == "all_enemies" else 2.0)
+	var u = c.find_unit(target)
+	if u != null and spec == "chosen" and _harmful(c, kw):
+		if u["owner"] == p or c.has_kw(u, kw):
+			return -2.0
+		# Corrupted kills a 1-health unit at the next Round Start; otherwise it is slow attrition.
+		return _value(c, u) if c.health_of(u) <= 1 else 1.0 + 0.4 * _value(c, u)
+	var total = 0.0
+	var worth = max(0.2, CMath.keyword_worth(c, kw))
+	for h in _affected(c, p, e, target, source):
+		var hu = h["u"]
+		if hu["owner"] != p or c.has_kw(hu, kw):
+			continue
+		if _in_combat(c, hu["uid"]):
+			total += h["share"] * (2.5 + 2.0 * worth)
+		elif permanent:
+			total += h["share"] * worth
+		elif c.players[p]["attack_token"] and c.phase == "main" and kw in ["elusive", "overwhelm", "quick_attack", "double_attack", "fearsome", "challenger"]:
+			total += h["share"] * 0.5 * worth
+	return total if total > 0.0 else -1.0
+
+func _score_buff(c, p, e, target, source):
+	var permanent = e.get("duration", "round") == "permanent"
+	var hits = _affected(c, p, e, target, source)
+	if hits.is_empty():
+		return -1.0
+	var total = 0.0
+	for h in hits:
+		var hu = h["u"]
+		var dp = c.effect_amount(p, _amount(c, p, e, target, "power"))
+		var dh = c.effect_amount(p, _amount(c, p, e, target, "health"))
+		var d = 0.0
+		if permanent:
+			d = 0.9 * dp + 0.8 * dh
+		elif _in_combat(c, hu["uid"]):
+			d = _combat_swing(c, p, hu, Vector2i(dp, dh))
+		elif c.players[p]["attack_token"] and c.phase == "main":
+			d = 0.4 * (dp + dh)
+		else:
+			d = 0.15 * (dp + dh)
+		total += h["share"] * (d if hu["owner"] == p else -d)
+	return total
+
+# How much a temporary +X|+Y on a unit in combat changes the trade it is in (side p's view).
+func _combat_swing(c, p, u, bonus):
+	for a in c.attacks:
+		var att = c.find_unit(a["attacker"])
+		var blk = c.find_unit(a["blocker"])
+		if att == null:
+			continue
+		if a["attacker"] == u["uid"] or a["blocker"] == u["uid"]:
+			var is_att = a["attacker"] == u["uid"]
+			var before = CMath.duel(c, att, blk)
+			var after = CMath.duel(c, att, blk, bonus if is_att else Vector2i.ZERO, Vector2i.ZERO if is_att else bonus)
+			var att_side = att["owner"]
+			var before_v = _trade_value(c, p, att, blk, before)
+			var after_v = _trade_value(c, p, att, blk, after)
+			return after_v - before_v + 0.2 * (bonus.x + bonus.y)
+	return 0.2 * (bonus.x + bonus.y)
+
+# A predicted trade's worth to side p: units lost on each side and Nexus damage.
+func _trade_value(c, p, att, blk, out):
+	var v = 0.0
+	var sign = 1.0 if att["owner"] == p else -1.0
+	if out["att_dies"]:
+		v -= sign * _value(c, att)
+	if blk != null and out["blk_dies"]:
+		v += sign * _value(c, blk)
+	var foe_n = c.players[1 - att["owner"]]["nexus"]
+	v += sign * (_nexus_value(foe_n) - _nexus_value(foe_n - out["nexus"]))
+	return v
+
+# Counters that side p's champions level up with or its win conditions read.
+func _goal_counter(c, p, counter):
+	if counter == "":
+		return false
+	var ids = []
+	for u in c.players[p]["board"]:
+		ids.append(u["card"])
+	ids.append_array(c.players[p]["hand"])
+	for id in ids:
+		if not c.db.cards.has(id):
+			continue
+		var info = c.card(id)
+		if str(info.get("level_up", {}).get("counter", "")) == counter:
+			return true
+		for path in info.get("level_paths", []):
+			if str(path.get("counter", "")) == counter:
+				return true
+		if JSON.stringify(info.get("abilities", [])).contains("\"" + counter + "\""):
+			return true
+	return false
+
+# ---------- blocks ----------
 func _blocks(c, p):
+	return _block_plan(c, p, "smart")
+
+# Block plans from side p's view, judged with the trade predictor:
+#   smart - the best trades and chump blocks that the Nexus damage they stop pays for; never dies to lethal
+#   safe  - only blocks where the blocker survives
+#   trade - blocks that kill the attacker, even if the blocker dies too
+#   wall  - stop as much damage as possible (biggest attackers first, cheapest blockers)
+func _block_plan(c, p, mode):
 	var result = {}
 	var used = []
-	var incoming = 0
+	var open = []
 	for a in c.attacks:
 		if a["blocker"] != -1:
 			used.append(a["blocker"])
-		elif c.find_unit(a["attacker"]) != null:
-			incoming += c.power_of(c.find_unit(a["attacker"]))
-	var danger = incoming >= c.players[p]["nexus"]
 	for a in c.attacks:
 		var att = c.find_unit(a["attacker"])
-		if att == null or a["was_blocked"]:
-			continue
-		var pick = -1
-		var pick_score = 0.0
+		if att != null and not a["was_blocked"] and a["blocker"] == -1:
+			open.append(att)
+	if open.is_empty():
+		return result
+	var nexus = c.players[p]["nexus"]
+	var incoming = 0
+	for att in open:
+		incoming += CMath.unblocked_damage(c, att)
+	var safety = float(_w["safety"])
+	var chump = float(_w["chump"])
+	var pairs = []
+	for att in open:
+		var raw = CMath.unblocked_damage(c, att)
 		for b in c.players[p]["board"]:
 			if used.has(b["uid"]) or not c.can_block(b, att):
 				continue
-			var kills = c.power_of(b) >= c.health_of(att)
-			var survives = c.health_of(b) > c.power_of(att)
-			var score = c.power_of(att) * (0.3 if personality == "aggressive" else 0.7)
-			if kills:
+			var out = CMath.duel(c, att, b)
+			var stopped = raw - out["nexus"]
+			var score = 0.0
+			if out["att_dies"] and not c.has_kw(att, "ephemeral"):
 				score += _value(c, att)
-			if not survives:
-				score -= _value(c, b)
-			if danger:
-				score += 100.0
-			if score > pick_score:
-				pick = b["uid"]
-				pick_score = score
-		if pick != -1:
-			result[a["attacker"]] = pick
-			used.append(pick)
+			var lost = _value(c, b) if out["blk_dies"] else 0.0
+			match mode:
+				"safe":
+					if out["blk_dies"]:
+						continue
+				"trade":
+					if not out["att_dies"] or c.has_kw(att, "ephemeral"):
+						continue
+				"wall":
+					score = stopped * 10.0 - lost
+					pairs.append({"att": att["uid"], "blk": b["uid"], "score": score, "stopped": stopped})
+					continue
+			var stop_value = (_nexus_value(nexus) - _nexus_value(nexus - stopped)) * safety
+			if out["blk_dies"] and not out["att_dies"]:
+				stop_value *= chump   # a chump block: only the damage it stops pays for it
+			score += stop_value - lost
+			pairs.append({"att": att["uid"], "blk": b["uid"], "score": score, "stopped": stopped})
+	pairs.sort_custom(func(x, y): return x["score"] > y["score"])
+	var blocked_damage = 0
+	for pr in pairs:
+		if result.has(pr["att"]) or used.has(pr["blk"]):
+			continue
+		if mode == "smart" and pr["score"] <= 0.3:
+			continue
+		result[pr["att"]] = pr["blk"]
+		used.append(pr["blk"])
+		blocked_damage += pr["stopped"]
+	# Never take lethal when blocks can prevent it: add the blocks that stop the most damage.
+	if mode in ["smart", "wall"] and incoming - blocked_damage >= nexus:
+		var by_stop = pairs.duplicate()
+		by_stop.sort_custom(func(x, y): return x["stopped"] > y["stopped"])
+		for pr in by_stop:
+			if incoming - blocked_damage < nexus:
+				break
+			if result.has(pr["att"]) or used.has(pr["blk"]) or pr["stopped"] <= 0:
+				continue
+			result[pr["att"]] = pr["blk"]
+			used.append(pr["blk"])
+			blocked_damage += pr["stopped"]
 	return result
 
+# ---------- attacks ----------
+# The attack group by predicted trades: each attacker is matched against the defender's best block for it
+# (from the defender's visible board); it joins when the trade or the Nexus damage it brings is worth it.
 func _attackers(c, p):
-	var foes = c.players[1 - p]["board"]
-	var group = []
+	var foe = 1 - p
+	var cands = []
+	for u in c.players[p]["board"]:
+		if c.can_be_attacker(u) and c.strike_power(u) > 0:
+			cands.append(u)
+	if cands.is_empty():
+		return []
+	var foe_nexus = c.players[foe]["nexus"]
+	var aggression = float(_w["aggression"])
+	var worth = {}
+	for u in c.players[p]["board"] + c.players[foe]["board"]:
+		worth[u["uid"]] = _value(c, u)
+	var blockers = []
+	for d in c.players[foe]["board"]:
+		if not d["stunned"] and not c.has_kw(d, "immobile") and not c.has_kw(d, "cant_block"):
+			blockers.append(d)
+	# Challenger and Vulnerable: pull the enemy that gives the best trade.
 	var pulled = []
+	var challenge = {}
+	for u in cands:
+		var best_d = null
+		var best_gain = 0.0
+		for d in c.players[foe]["board"]:
+			if pulled.has(d["uid"]) or not c.can_be_pulled(d) or not (c.has_kw(u, "challenger") or c.has_kw(d, "vulnerable")):
+				continue
+			var out = CMath.duel(c, u, d)
+			var gain = (worth[d["uid"]] if out["blk_dies"] else 0.0) - (worth[u["uid"]] if out["att_dies"] else 0.0)
+			if gain > best_gain:
+				best_gain = gain
+				best_d = d
+		if best_d != null:
+			challenge[u["uid"]] = best_d["uid"]
+			pulled.append(best_d["uid"])
+	# All in when the damage that gets through is lethal.
 	var total = 0
-	for u in c.players[p]["board"]:
-		if c.can_be_attacker(u):
-			total += c.power_of(u)
-	var all_in = total >= c.players[1 - p]["nexus"]
-	for u in c.players[p]["board"]:
-		if not c.can_be_attacker(u) or c.strike_power(u) <= 0:
-			continue
+	for u in cands:
+		total += CMath.unblocked_damage(c, u)
+	var free_blockers = blockers.filter(func(d): return not pulled.has(d["uid"]))
+	var all_in = total >= foe_nexus and potential_damage(c, p) >= foe_nexus
+	# Strongest attackers first meet the defender's best blocker.
+	cands.sort_custom(func(x, y): return worth[x["uid"]] > worth[y["uid"]])
+	var taken = []
+	var group = []
+	var threshold = 0.6 - 0.6 * aggression
+	for u in cands:
 		var entry = {"attacker": u["uid"]}
-		for d in foes:
-			if (c.has_kw(u, "challenger") or c.has_kw(d, "vulnerable")) and not pulled.has(d["uid"]) and c.can_be_pulled(d):
-				if c.power_of(u) >= c.health_of(d) and c.health_of(u) > c.power_of(d):
-					entry["challenge"] = d["uid"]
-					pulled.append(d["uid"])
-					break
-		var risky = false
-		for d in foes:
-			if c.can_block(d, u) and c.power_of(d) >= c.health_of(u) and c.health_of(d) > c.power_of(u):
-				risky = true
-		if all_in or entry.has("challenge") or not risky or personality == "aggressive":
+		var gain = 0.0
+		if challenge.has(u["uid"]):
+			entry["challenge"] = challenge[u["uid"]]
+			var d = c.find_unit(challenge[u["uid"]])
+			var out = CMath.duel(c, u, d)
+			gain = (worth[d["uid"]] if out["blk_dies"] else 0.0) - (worth[u["uid"]] if out["att_dies"] else 0.0) + 0.5
+		else:
+			var raw = CMath.unblocked_damage(c, u)
+			var hit_value = (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - raw)) * aggression
+			# The defender's best block against this attacker (by the defender's own trade value).
+			var best_def = null
+			var best_def_score = 0.3
+			for d in free_blockers:
+				if taken.has(d["uid"]) or not c.can_block(d, u):
+					continue
+				var out2 = CMath.duel(c, u, d)
+				var def_score = (worth[u["uid"]] if out2["att_dies"] else 0.0) - (worth[d["uid"]] if out2["blk_dies"] else 0.0) \
+					+ 0.8 * (raw - out2["nexus"]) * (0.5 if out2["blk_dies"] and not out2["att_dies"] else 1.0)
+				if def_score > best_def_score:
+					best_def_score = def_score
+					best_def = {"d": d, "out": out2}
+			if best_def == null:
+				gain = hit_value
+			else:
+				taken.append(best_def["d"]["uid"])
+				var o = best_def["out"]
+				gain = (worth[best_def["d"]["uid"]] if o["blk_dies"] else 0.0) - (worth[u["uid"]] if o["att_dies"] else 0.0) \
+					+ (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - o["nexus"])) * aggression
+		if c.has_kw(u, "ephemeral"):
+			gain += 1.0     # it dies at Round End anyway
+		if all_in or gain > threshold:
 			group.append(entry)
 	# Support helps the ally attacking to its right, so Support units go first, each before a non-Support ally.
 	var helpers = group.filter(func(e): return c.has_kw(c.find_unit(e["attacker"]), "support"))
