@@ -6,7 +6,7 @@
       "name": "Hearthfire",
       "rarity": "common",
       "archetype": "universal",
-      "text": "Game Start: Heal your Nexus 3.",
+      "text": "Game Start: Heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -14,7 +14,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 3
+              "amount": 4
             }
           ]
         }
@@ -84,7 +84,7 @@
       "name": "First Blood",
       "rarity": "common",
       "archetype": "aggro",
-      "text": "The first time an ally strikes the enemy Nexus each round, deal 1 more to it.",
+      "text": "The first time an ally strikes the enemy Nexus each round, deal 2 more to it.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -92,7 +92,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -106,7 +106,7 @@
       "name": "Watchful Eye",
       "rarity": "common",
       "archetype": "defence",
-      "text": "When an ally blocks, grant it +0|+2 this round. Once per round.",
+      "text": "When an ally blocks, grant it +0|+3 this round. Once per round.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -115,7 +115,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "round"
             }
           ],
@@ -130,7 +130,7 @@
       "name": "Spare Whetstone",
       "rarity": "common",
       "archetype": "equipment",
-      "text": "When you equip an ally, grant it +1|+0.",
+      "text": "When you equip an ally, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -138,7 +138,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -178,7 +178,7 @@
       "name": "Scarred Resolve",
       "rarity": "common",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, grant it +1|+0. Once per round.",
+      "text": "When an ally survives damage, grant it +2|+0. Once per round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -186,7 +186,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -247,7 +247,7 @@
       "name": "Grave Whispers",
       "rarity": "common",
       "archetype": "revive",
-      "text": "When an ally dies, heal your Nexus 1. Once per round.",
+      "text": "When an ally dies, heal your Nexus 2. Once per round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -255,7 +255,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -288,7 +288,7 @@
       "name": "Light Pockets",
       "rarity": "common",
       "archetype": "discard",
-      "text": "When you discard a card, deal 1 to the enemy Nexus.",
+      "text": "When you discard a card, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -296,7 +296,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -325,7 +325,7 @@
       "name": "Rallying Horn",
       "rarity": "common",
       "archetype": "champion",
-      "text": "When your champion levels up, heal your Nexus 3.",
+      "text": "When your champion levels up, heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -333,7 +333,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 3
+              "amount": 4
             }
           ]
         }
@@ -344,7 +344,7 @@
       "name": "Twin Fangs",
       "rarity": "rare",
       "archetype": "aggro",
-      "text": "When an ally attacks, grant it +1|+0 this round. Twice per round.",
+      "text": "When an ally attacks, grant it +2|+0 this round. Twice per round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -352,7 +352,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -368,7 +368,7 @@
       "name": "Living Bulwark",
       "rarity": "rare",
       "archetype": "defence",
-      "text": "Round Start: Grant your weakest ally +0|+2.",
+      "text": "Round Start: Grant your weakest ally +0|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -377,7 +377,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ]
@@ -389,7 +389,7 @@
       "name": "Arcane Reserve",
       "rarity": "rare",
       "archetype": "spells",
-      "text": "Round Start: Gain 1 spell mana. The first spell you cast each round deals 1 to the enemy Nexus.",
+      "text": "Round Start: Gain 1 spell mana. The first spell you cast each round deals 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -406,7 +406,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -420,7 +420,7 @@
       "name": "Smith's Tithe",
       "rarity": "rare",
       "archetype": "equipment",
-      "text": "When you equip an ally, Forge it by 1 and draw 1. Once per round.",
+      "text": "When you equip an ally, Forge it by 2 and draw 1. Once per round.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -428,7 +428,7 @@
             {
               "op": "forge",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "draw",
@@ -446,7 +446,7 @@
       "name": "Hoarfrost Veil",
       "rarity": "rare",
       "archetype": "frostbite",
-      "text": "When you Frostbite an enemy, grant your weakest ally +1|+1. Once per round.",
+      "text": "When you Frostbite an enemy, grant your weakest ally +2|+2. Once per round.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -454,8 +454,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -470,7 +470,7 @@
       "name": "Bloodletter",
       "rarity": "rare",
       "archetype": "self_damage",
-      "text": "When an ally survives damage, deal 1 to a random enemy. Twice per round.",
+      "text": "When an ally survives damage, deal 2 to a random enemy. Twice per round.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -478,7 +478,7 @@
             {
               "op": "damage",
               "target": "random_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -511,7 +511,7 @@
       "name": "Muster Drums",
       "rarity": "rare",
       "archetype": "swarm",
-      "text": "When you summon an ally, grant it +1|+0. Once per round.",
+      "text": "When you summon an ally, grant it +2|+0. Once per round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -519,7 +519,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -631,7 +631,7 @@
       "name": "Herald's Banner",
       "rarity": "rare",
       "archetype": "champion",
-      "text": "When your champion levels up, grant all allies +1|+1.",
+      "text": "When your champion levels up, grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -639,8 +639,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -671,7 +671,7 @@
       "name": "Storm of Blades",
       "rarity": "epic",
       "archetype": "aggro",
-      "text": "When an ally strikes the enemy Nexus, grant all other allies +1|+0 this round. Once per round.",
+      "text": "When an ally strikes the enemy Nexus, grant all other allies +2|+0 this round. Once per round.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -679,7 +679,7 @@
             {
               "op": "buff",
               "target": "other_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -753,7 +753,7 @@
       "name": "Masterwork Kit",
       "rarity": "epic",
       "archetype": "equipment",
-      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +1|+1.",
+      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -770,8 +770,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -783,7 +783,7 @@
       "name": "White Silence",
       "rarity": "epic",
       "archetype": "frostbite",
-      "text": "Round Start from round 3: Frostbite the strongest enemy. The first time you Frostbite an enemy each round, deal 1 to the enemy Nexus.",
+      "text": "Round Start from round 3: Frostbite the strongest enemy. The first time you Frostbite an enemy each round, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -806,7 +806,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "restriction": {
@@ -820,7 +820,7 @@
       "name": "Covenant of Scars",
       "rarity": "epic",
       "archetype": "self_damage",
-      "text": "Round Start: Deal 1 to all allies, then grant them +1|+1.",
+      "text": "Round Start: Deal 1 to all allies, then grant them +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -833,8 +833,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -1018,7 +1018,7 @@
       "name": "Crown of Conquest",
       "rarity": "legendary",
       "archetype": "aggro",
-      "text": "The first time an ally attacks, grant all allies +1|+1 this round and Rally. Once per battle.",
+      "text": "The first time an ally attacks, grant all allies +2|+2 this round and Rally. Once per battle.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1026,8 +1026,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             },
             {
@@ -1136,7 +1136,7 @@
       "name": "Titan's Stride",
       "rarity": "legendary",
       "archetype": "champion",
-      "text": "Your champions enter with +2|+2 and Overwhelm.",
+      "text": "Your champions enter with +3|+3 and Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1144,8 +1144,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {

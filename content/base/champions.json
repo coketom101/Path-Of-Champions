@@ -13,6 +13,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:veincut_initiate",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Vein-Cut Initiate cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -20,6 +32,18 @@
             ]
           },
           "text": "Add a Crimson Acolyte to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:open_vein",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Open Vein cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -31,6 +55,18 @@
           "text": "Unlock the Crimson Vial relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:scabmail_knight",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Scabmail Knight cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -40,7 +76,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolt cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:leech",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Crimson Acolyte cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -61,6 +121,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hammerhand_courier",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Hammerhand Courier cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -68,6 +140,18 @@
             ]
           },
           "text": "Add a Hunter's Fang to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolt cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -79,6 +163,18 @@
           "text": "Unlock the Forge Spark relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:kiln_guard",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Kiln Guard cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -88,7 +184,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:temper",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Temper cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:smith",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Hollow Smith cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -110,6 +230,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:pit_cur",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Pit Cur cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -117,6 +249,30 @@
             ]
           },
           "text": "Add a Thorn Duelist to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spark",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spark cards start with Thrift Rune (Costs 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bloodsworn_duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Bloodsworn Duelist cards start with Ward Charm (Barrier)"
         },
         {
           "level": 13,
@@ -128,7 +284,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:red_oath",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Red Oath cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelist cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -149,6 +329,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rime_thrall",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Rime Thrall cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -156,6 +348,18 @@
             ]
           },
           "text": "Add a Snowbound Seer to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:chill",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sudden Chill cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -167,6 +371,18 @@
           "text": "Unlock the Heart of Rime relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rimeling",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Rimeling cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -176,7 +392,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rime_lance",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Rime Lance cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:scribe",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Wandering Scribe cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -197,6 +437,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:gear_sprite",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Gear Sprite cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -204,6 +456,18 @@
             ]
           },
           "text": "Add a Tinker's Bench to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spark",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spark cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -215,6 +479,18 @@
           "text": "Unlock the Mainspring relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:shardwright",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Shardwright cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -224,7 +500,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:overclock",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Overclock cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:brass_turret",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Brass Turret cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -247,6 +547,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bone_wisp",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bone Wisp cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -254,6 +566,18 @@
             ]
           },
           "text": "Add a Lantern Keeper to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:soul_harvest",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Soul Harvest cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -265,6 +589,18 @@
           "text": "Unlock the Ferryman's Coin relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:mourner",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Grave Mourner cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -274,7 +610,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spark",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spark cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bog_lantern",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bog Lantern cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -297,6 +657,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:gull_thief",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Gull Thief cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -304,6 +676,18 @@
             ]
           },
           "text": "Add a Powder Imp to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:riptide",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Riptide cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -315,6 +699,18 @@
           "text": "Unlock the Tidebell relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:powder_imp",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Powder Imp cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -324,7 +720,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolt cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:deckhand_cutthroat",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Deckhand Cutthroat cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -345,6 +765,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelist cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -352,6 +784,18 @@
             ]
           },
           "text": "Add a Summit Dojo to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:palm_strike",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Palm Strike cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -363,6 +807,18 @@
           "text": "Unlock the Lotus Band relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:sky_monk",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Sky Monk cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -372,7 +828,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:mountain_herb",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Mountain Herb cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:dawnbell_disciple",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dawnbell Disciple cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -395,6 +875,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ash_guard",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Ash Guard cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -402,6 +894,18 @@
             ]
           },
           "text": "Add a Rival's Call to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:prideful_strike",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Prideful Strike cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -413,6 +917,18 @@
           "text": "Unlock the Ember Gauntlet relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:pikeline_lancer",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Pikeline Lancer cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -422,7 +938,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rivals_call",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Rival's Call cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:honor_guard",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Honor Guard cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -445,6 +985,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:marsh_imp",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Marsh Imp cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -452,6 +1004,18 @@
             ]
           },
           "text": "Add a Gluttonous Grub to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolt cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -463,6 +1027,18 @@
           "text": "Unlock the Glutton's Tusk relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rot_hound",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Rot Hound cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -472,7 +1048,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:feast",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Feast cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:gluttonous_grub",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Gluttonous Grub cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -495,6 +1095,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:sworn_second",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Sworn Second cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -502,6 +1114,18 @@
             ]
           },
           "text": "Add a Dominion Recruiter to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:volunteers",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Volunteers cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -513,6 +1137,18 @@
           "text": "Unlock the Tyrant's Seal relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:dominion_recruiter",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Dominion Recruiter cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -522,7 +1158,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spend_the_ranks",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spend the Ranks cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:shieldwall_recruit",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Shieldwall Recruit cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -545,6 +1205,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:lab_drone",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Lab Drone cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -552,6 +1224,18 @@
             ]
           },
           "text": "Add a Vat Automaton to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:assimilate",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Assimilate cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -563,6 +1247,18 @@
           "text": "Unlock the Vat Core relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:vat_automaton",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Vat Automaton cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -572,7 +1268,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:gene_splice",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Gene Splice cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:vat_homunculus",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Vat-Grown Homunculus cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -595,6 +1315,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:steppe_hound",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Steppe Hound cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -602,6 +1334,18 @@
             ]
           },
           "text": "Add a Scarred Veteran to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:war_howl",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your War Howl cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -613,6 +1357,18 @@
           "text": "Unlock the Chain of Fury relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:scarred_veteran",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Scarred Veteran cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -622,7 +1378,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:sanguine_rite",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Sanguine Rite cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:veincut_initiate",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Vein-Cut Initiate cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -645,6 +1425,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rift_fragment",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Rift Fragment cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -652,6 +1444,18 @@
             ]
           },
           "text": "Add a Rift Fiend to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:night_terrors",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Night Terrors cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -663,6 +1467,18 @@
           "text": "Unlock the Rift Shard relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:blight_leech",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Blight Leech cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -672,7 +1488,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rift_touch",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Rift Touch cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rift_fiend",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Rift Fiend cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -693,6 +1533,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:apprentice_smith",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Apprentice Smith cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -700,6 +1552,18 @@
             ]
           },
           "text": "Add a Hearthsteel Hammer to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:quench",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Quench cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -711,6 +1575,18 @@
           "text": "Unlock the Ember Tongs relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:kiln_guard",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Kiln Guard cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -720,7 +1596,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:anvilback_guardian",
+                "item": "base:item_blood_thorn"
+              }
+            ]
+          },
+          "text": "Your Anvilback Guardian cards start with Blood Thorn (Lifesteal)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hearth_smith",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Hearth Smith cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -741,6 +1641,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:star_touched_acolyte",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Star-Touched Acolyte cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -748,6 +1660,18 @@
             ]
           },
           "text": "Add a Star Chart to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:read_the_heavens",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Read the Heavens cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -759,6 +1683,18 @@
           "text": "Unlock the Astrolabe Pendant relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:lantern_ghost",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Lantern Ghost cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -768,7 +1704,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:seers_glance",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Seer's Glance cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:omen_reader",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Omen Reader cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -791,6 +1751,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:echo_novice",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Echo Novice cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -798,6 +1770,18 @@
             ]
           },
           "text": "Add a Twin Bolt to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spark",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spark cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -809,6 +1793,18 @@
           "text": "Unlock the Twin Quill relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:gear_sprite",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Gear Sprite cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -818,7 +1814,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:chant_of_echoes",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Chant of Echoes cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:echo_scribe",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Echo Scribe cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -841,6 +1861,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:watchful_sentry",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Watchful Sentry cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -848,6 +1880,18 @@
             ]
           },
           "text": "Add a Greyhollow Sentinel to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:night_watch",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Night Watch cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -859,6 +1903,18 @@
           "text": "Unlock the Watch Lantern relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:greyhollow_sentinel",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Greyhollow Sentinel cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -868,7 +1924,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:shield_of_rime",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Shield of Rime cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:undying_squire",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Undying Squire cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -891,6 +1971,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:banner_squire",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Banner Squire cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -898,6 +1990,18 @@
             ]
           },
           "text": "Add a Drill Sergeant to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:forward_march",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Forward March cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -909,6 +2013,18 @@
           "text": "Unlock the Signal Horn relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:dominion_drummer",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Dominion Drummer cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -918,7 +2034,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hold_the_line",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Hold the Line cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:tavern_brawler",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Tavern Brawler cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -941,6 +2081,18 @@
       },
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:junk_rat",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Junk Rat cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -948,6 +2100,18 @@
             ]
           },
           "text": "Add a Junk Rat to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spark",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spark cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -959,6 +2123,18 @@
           "text": "Unlock the Rusted Hook relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ash_scrounger",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Ash Scrounger cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -968,7 +2144,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rummage",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Rummage cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:junkyard_tinkerer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Junkyard Tinkerer cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -989,6 +2189,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hedgerow_archer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Hedgerow Archer cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -996,6 +2208,18 @@
             ]
           },
           "text": "Add a Thornwild Elk to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spirit_call",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spirit Call cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -1007,6 +2231,18 @@
           "text": "Unlock the Carved Antler relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:herbwife",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Herbwife cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -1016,7 +2252,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bramble_snare",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Bramble Snare cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:mask_carver",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Mask Carver cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -1037,6 +2297,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:village_lookout",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Village Lookout cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -1044,6 +2316,18 @@
             ]
           },
           "text": "Add a Hearth Guard to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:stand_together",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Stand Together cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -1055,6 +2339,18 @@
           "text": "Unlock the Hearthstone Charm relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hearth_guard",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Hearth Guard cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -1064,7 +2360,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:warm_meal",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Warm Meal cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:briar_guardian",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Briar Guardian cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -1085,6 +2405,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:formula_student",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Formula Student cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -1092,6 +2424,18 @@
             ]
           },
           "text": "Add a Hush Warden to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:tune_up",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Tune-Up cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -1103,6 +2447,18 @@
           "text": "Unlock the Torn Folio relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hush_warden",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Hush Warden cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -1112,7 +2468,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:lost_chapter",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Lost Chapter cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:arc_lancer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Arc Lancer cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [
@@ -1133,6 +2513,18 @@
       "unlock": {},
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bone_wisp",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bone Wisp cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -1140,6 +2532,18 @@
             ]
           },
           "text": "Add a Ember Pilgrim to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:pyre_offering",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pyre Offering cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -1151,6 +2555,18 @@
           "text": "Unlock the Ever-lit Wick relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:kindling_acolyte",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Kindling Acolyte cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -1160,7 +2576,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:kindle_the_vault",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Kindle the Vault cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ember_pilgrim",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ember Pilgrim cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "support_cards": [

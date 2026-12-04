@@ -61,7 +61,7 @@
       },
       "champion": true,
       "cost": 4,
-      "health": 4,
+      "health": 5,
       "id": "astra_elight:elight_aurelian",
       "keywords": [
         "tough",
@@ -73,7 +73,7 @@
         "into": "astra_elight:elight_aurelian_l2"
       },
       "name": "Aurelian – The Eternal Judge",
-      "power": 3,
+      "power": 4,
       "text": "When I'm summoned, heal your Nexus 2 and create a Divine Blessing in hand. Level up: You've drawn 10+ cards.",
       "type": "unit"
     },
@@ -114,7 +114,7 @@
       },
       "champion": true,
       "cost": 4,
-      "health": 6,
+      "health": 7,
       "id": "astra_elight:elight_aurelian_l2",
       "keywords": [
         "tough",
@@ -122,7 +122,7 @@
         "astra_elight:judgement_keyword"
       ],
       "name": "Aurelian – Divine Retribution",
-      "power": 4,
+      "power": 5,
       "text": "Round Start: Heal all allies and your Nexus 1 and create a Divine Blessing in hand. Attack: Deal 1 to all enemy units.",
       "token": true,
       "type": "unit"
@@ -405,13 +405,13 @@
         "image": "images/divine_oracle.webp"
       },
       "cost": 3,
-      "health": 3,
+      "health": 4,
       "id": "astra_elight:elight_oracle",
       "keywords": [
         "astra_elight:blessed_keyword"
       ],
       "name": "Divine Oracle",
-      "power": 2,
+      "power": 3,
       "text": "When I'm summoned, draw 1.",
       "type": "unit"
     },
@@ -508,13 +508,13 @@
         "image": "images/shield_of_the_faithful.webp"
       },
       "cost": 2,
-      "health": 3,
+      "health": 4,
       "id": "astra_elight:elight_shield",
       "keywords": [
         "tough"
       ],
       "name": "Shield of the Faithful",
-      "power": 2,
+      "power": 3,
       "text": "When I'm summoned, heal your Nexus 1.",
       "type": "unit"
     },

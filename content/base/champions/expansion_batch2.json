@@ -17,6 +17,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:masons_apprentice",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Mason's Apprentice cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -24,6 +36,18 @@
             ]
           },
           "text": "Add a Beacon Spire to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:foundation_rite",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Foundation Rite cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -35,6 +59,18 @@
           "text": "Unlock the Cornerstone Chisel relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:scaffold_crew",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Scaffold Crew cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -44,7 +80,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:acolyte",
+                "item": "base:item_blood_thorn"
+              }
+            ]
+          },
+          "text": "Your Hourglass Acolyte cards start with Blood Thorn (Lifesteal)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:root_warden",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Root Warden cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Cairnmoor"
@@ -65,6 +125,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ash_scrounger",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Ash Scrounger cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -72,6 +144,18 @@
             ]
           },
           "text": "Add a Kindled Script to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:burn_the_notes",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Burn the Notes cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -83,6 +167,18 @@
           "text": "Unlock the Smouldering Quill relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ashreader",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Ashreader cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -92,7 +188,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rummage",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Rummage cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:cinder_hound",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Cinder Hound cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Smoulderdeep"
@@ -113,6 +233,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:lens_adept",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Lens Adept cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -120,6 +252,18 @@
             ]
           },
           "text": "Add a Shatterlight to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:glint_dart",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Glint Dart cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -131,6 +275,18 @@
           "text": "Unlock the Faceted Lens relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:mirror_sprite",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Mirror Sprite cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -140,7 +296,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:chant_of_echoes",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Chant of Echoes cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:glassblower",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Glassblower cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Prismhold"
@@ -161,6 +341,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bramble_shrew",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bramble Shrew cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -168,6 +360,18 @@
             ]
           },
           "text": "Add a Thicket Elder to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:whistle_up",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Whistle Up cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -179,6 +383,18 @@
           "text": "Unlock the Reed Whistle relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:burrow_scout",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Burrow Scout cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -188,7 +404,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:forward_march",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Forward March cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hedge_wisp",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Will-o'-the-Hedge cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Burrowmere"

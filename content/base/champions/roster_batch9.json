@@ -17,6 +17,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:dew_sprite",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Dew Sprite cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -24,6 +36,18 @@
             ]
           },
           "text": "Add a Spring Warden to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:shared_supper",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Shared Supper cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -35,6 +59,18 @@
           "text": "Unlock the Copper Lancet relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spring_warden",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Spring Warden cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -44,7 +80,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:warm_meal",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Warm Meal cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -57,6 +105,18 @@
             ]
           },
           "text": "Your Poultices start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bathhouse_orderly",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bathhouse Orderly cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Wellmoor"
@@ -77,6 +137,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:salt_cache",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Salt Cache cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -84,6 +156,18 @@
             ]
           },
           "text": "Add a Tide-Pilot to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:turning_tide",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Turning Tide cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -95,6 +179,18 @@
           "text": "Unlock the Harbour Logbook relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:scribe",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Wandering Scribe cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -104,7 +200,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:homeward",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Homeward cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -117,6 +225,18 @@
             ]
           },
           "text": "Your Dockside Recruiters start with Ember Heart (When summoned: deal 1 to a random enemy)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:tide_pilot",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Tide-Pilot cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Ebbmarch"
@@ -139,6 +259,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:tidecell_novice",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Tide-Cell Novice cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -146,6 +278,18 @@
             ]
           },
           "text": "Add a Drowned Choir to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:sunken_toll",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sunken Toll cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -157,6 +301,18 @@
           "text": "Unlock the Cracked Abbey Bell relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:drowned_choir",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Drowned Choir cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -166,7 +322,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:clear_the_clutter",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Clear the Clutter cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -178,7 +346,19 @@
               }
             ]
           },
-          "text": "Your Abyss Lurkers start with Padded Vest (+0|+2)"
+          "text": "Your Abyss Lurkers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:abyssal_diver",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Abyssal Diver cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Brinechapel"

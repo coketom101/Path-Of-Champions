@@ -6,8 +6,8 @@
       "name": "Tansy Gallowglass",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "elusive",
         "pickpocket"
@@ -49,8 +49,8 @@
       "name": "Tansy, Queen of Thieves",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "elusive",
         "pickpocket"
@@ -105,8 +105,8 @@
       "name": "Seren Vael",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -136,8 +136,8 @@
       "name": "Seren, Edge of the Veil",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [
         "quick_attack"
       ],
@@ -166,8 +166,8 @@
       "name": "Brannoc Emberjaw",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "keywords": [
         "ember"
       ],
@@ -201,8 +201,8 @@
       "name": "Brannoc, the Living Furnace",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "keywords": [
         "overwhelm",
         "sunder"
@@ -242,8 +242,8 @@
       "name": "Oriel Mossveil",
       "type": "unit",
       "cost": 3,
-      "power": 1,
-      "health": 3,
+      "power": 2,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -286,8 +286,8 @@
       "name": "Oriel, the Turning Season",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 6,
+      "power": 4,
+      "health": 7,
       "keywords": [
         "regeneration"
       ],

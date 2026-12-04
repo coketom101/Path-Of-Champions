@@ -5,7 +5,7 @@
       "id": "base:light_fingers",
       "name": "Light Fingers",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Filch 1 from the top of the enemy deck.",
       "effects": [
@@ -25,8 +25,8 @@
       "name": "Gallowmere Cutpurse",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "pickpocket"
       ],
@@ -140,7 +140,7 @@
       "id": "base:glinting_cut",
       "name": "Glinting Cut",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "fast",
       "text": "Volley 2. The blades have +1|+0.",
       "effects": [
@@ -179,8 +179,8 @@
       "name": "Blade Initiate",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "oathbound"
       ],
@@ -272,7 +272,7 @@
       "id": "base:stoke",
       "name": "Stoke",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Grant an ally 2 Ember.",
       "effects": [
@@ -294,8 +294,8 @@
       "name": "Bellows Hand",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "ember"
       ],
@@ -421,8 +421,8 @@
       "name": "Seedling Sprite",
       "type": "unit",
       "cost": 2,
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "keywords": [
         "bloom"
       ],
@@ -437,7 +437,7 @@
       "id": "base:rot_whisper",
       "name": "Rot Whisper",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "fast",
       "text": "Give an enemy 2 Wither.",
       "effects": [

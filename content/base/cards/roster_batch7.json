@@ -24,7 +24,7 @@
       "id": "base:cairn_oath",
       "name": "Cairn Oath",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
       "text": "Grant an ally +2|+2 this round. If it's your only ally, grant it permanently instead.",
       "effects": [
@@ -180,7 +180,7 @@
       "id": "base:watchfire_cairn",
       "name": "Watchfire Cairn",
       "type": "landmark",
-      "cost": 2,
+      "cost": 1,
       "text": "Round Start: If you have exactly 1 ally, grant it +1|+0 and heal it 2.",
       "abilities": [
         {
@@ -221,8 +221,8 @@
       "name": "Garrow Thane",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -297,8 +297,8 @@
       "name": "Garrow, the Pass Unbroken",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "keywords": [
         "tough",
         "overwhelm"
@@ -387,8 +387,8 @@
       "name": "Matins Novice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [],
       "abilities": [
         {
@@ -470,8 +470,8 @@
       "name": "Bellrope Acolyte",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -588,8 +588,8 @@
       "name": "Ilse Morrowlark",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -637,8 +637,8 @@
       "name": "Ilse, Morning Bell",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -681,8 +681,8 @@
       "name": "Shellback Hermit",
       "type": "unit",
       "cost": 3,
-      "power": 1,
-      "health": 4,
+      "power": 2,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -705,7 +705,7 @@
       "id": "base:deep_rains",
       "name": "Deep Rains",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "slow",
       "text": "Gain 1 mana gem. Draw 1.",
       "effects": [
@@ -816,8 +816,8 @@
       "name": "Old Kettu",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "keywords": [
         "tough"
       ],
@@ -869,8 +869,8 @@
       "name": "Old Kettu, Mountain Awake",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 7,
+      "power": 8,
+      "health": 8,
       "keywords": [
         "titanic",
         "overwhelm"

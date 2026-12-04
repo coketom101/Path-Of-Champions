@@ -6,8 +6,8 @@
       "name": "Kael, Pit Warlord",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "challenger",
         "tough"
@@ -52,8 +52,8 @@
       "name": "Corvin, the Ferryman",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [],
       "champion": true,
       "token": true,
@@ -95,8 +95,8 @@
       "name": "Rhoswen, Dawnwarden",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "keywords": [
         "deathless",
         "tough"
@@ -149,8 +149,8 @@
       "name": "Rhoswen, Lantern Saint",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 7,
+      "power": 5,
+      "health": 8,
       "keywords": [
         "deathless",
         "barrier"

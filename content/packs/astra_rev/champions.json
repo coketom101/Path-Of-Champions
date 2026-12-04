@@ -6,6 +6,18 @@
       "id": "astra_rev:champ_rev_eternus",
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:rev_disciple",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Disciple of Eternity cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -13,6 +25,18 @@
             ]
           },
           "text": "Add a Prophet of Revelation to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:rev_prayer",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Ancient Prayer cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -24,6 +48,18 @@
           "text": "Unlock the Sealbreaker Key relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:rev_guardian",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Guardian of the Seal cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -33,7 +69,31 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:rev_protection",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Eternal Protection cards start with Insight Rune (Also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:rev_keeper",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Keeper of Time cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "name": "Eternus",

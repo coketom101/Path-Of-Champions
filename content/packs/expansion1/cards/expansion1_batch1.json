@@ -110,8 +110,8 @@
       "name": "Bonecaster Apprentice",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -185,8 +185,8 @@
       "name": "Wynn Ashgrave",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -271,8 +271,8 @@
       "name": "Wynn, the House Always Wins",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [],
       "abilities": [
         {
@@ -480,7 +480,7 @@
       "id": "expansion1:half_crown_vow",
       "name": "Half-Crown Vow",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
       "text": "Grant an ally +1|+3 this round. If both twins are on the board, draw 1.",
       "effects": [
@@ -593,8 +593,8 @@
       "name": "Twinholt Shieldmaiden",
       "type": "unit",
       "cost": 2,
-      "power": 1,
-      "health": 4,
+      "power": 2,
+      "health": 5,
       "keywords": [
         "tough"
       ],
@@ -637,8 +637,8 @@
       "name": "Corwen Brightwater",
       "type": "unit",
       "cost": 4,
-      "power": 2,
-      "health": 6,
+      "power": 3,
+      "health": 7,
       "keywords": [
         "tough"
       ],
@@ -678,8 +678,8 @@
       "name": "Corwen, Warden of the Gate",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 8,
+      "power": 5,
+      "health": 9,
       "keywords": [
         "tough"
       ],
@@ -1006,8 +1006,8 @@
       "name": "Inkblade Duelist",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 2,
+      "power": 4,
+      "health": 3,
       "keywords": [
         "challenger"
       ],
@@ -1132,8 +1132,8 @@
       "name": "Orrin Sevenfold",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "keywords": [],
       "abilities": [
         {
@@ -1164,8 +1164,8 @@
       "name": "Orrin, the Door Ajar",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "keywords": [],
       "abilities": [
         {

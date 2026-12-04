@@ -19,6 +19,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:shieldbearer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Gate Shieldbearer cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -26,6 +38,18 @@
             ]
           },
           "text": "Add a Bonecaster Apprentice to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:double_or_nothing",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Double or Nothing cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -37,6 +61,18 @@
           "text": "Unlock the Lucky Knucklebone relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bonecaster_apprentice",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Bonecaster Apprentice cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -46,7 +82,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:loaded_bone",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Loaded Bone cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -59,6 +107,18 @@
             ]
           },
           "text": "Your Folds start with Thrift Rune (cost 0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:recruit",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ashen Recruit cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Knucklebone Crossing"
@@ -81,6 +141,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:twinholt_shieldmaiden",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Twinholt Shieldmaiden cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -90,6 +162,18 @@
           "text": "Add a Twinholt Shieldmaiden to the starting deck"
         },
         {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:half_crown_vow",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Half-Crown Vow cards start with Thrift Rune (Costs 1 less)"
+        },
+        {
           "level": 9,
           "reward": {
             "relics": [
@@ -97,6 +181,18 @@
             ]
           },
           "text": "Unlock the Broken Circlet relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hunt_sworn_ranger",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Hunt-Sworn Ranger cards start with Ward Charm (Barrier)"
         },
         {
           "level": 13,
@@ -112,7 +208,19 @@
               }
             ]
           },
-          "text": "Corwen and Ilka start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Corwen and Ilka start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ward",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Glass Ward cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -125,6 +233,18 @@
             ]
           },
           "text": "Your Twin Arrows start with Spark Rune (also deal 1 to the enemy Nexus)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:moth",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Lantern Moth cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Twinholt"
@@ -147,6 +267,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:shieldbearer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Gate Shieldbearer cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -154,6 +286,18 @@
             ]
           },
           "text": "Add a Salve Seal to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:salve_seal",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Salve Seal cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -165,6 +309,18 @@
           "text": "Unlock the Gilded Stylus relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:inkblade_duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Inkblade Duelist cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -174,7 +330,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spark",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spark cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -187,6 +355,18 @@
             ]
           },
           "text": "Your Wet Inks start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:greyhollow_sentinel",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Greyhollow Sentinel cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Inkspire"

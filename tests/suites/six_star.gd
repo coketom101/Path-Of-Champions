@@ -99,7 +99,7 @@ func test_six_star_orla_kael_varek():
 	k.players[0]["counters"]["ally_kills"] = 7
 	fight(k, put(k, 0, "base:brute"), put(k, 1, "base:recruit"))
 	check(k.phase == "over" and k.winner == 0, "Crowd's Verdict: eight kills win the battle")
-	check(k.power_of(kael) == 4, "Crowd's Verdict: kills grant your champions +1|+0")
+	check(k.power_of(kael) == db.cards["base:kael"]["power"] + 1, "Crowd's Verdict: kills grant your champions +1|+0")
 	# Duel to the Last: kills grow the killer, heal and add Pride; Double Attack at 4 Pride.
 	var v = make_game(["base:star_varek_6"])
 	var varek = put(v, 0, "base:varek")
@@ -366,7 +366,7 @@ func test_six_star_garrow_ilse_liesl_cards():
 	var g = make_game(["base:star_garrow_6"])
 	var garrow = put(g, 0, "base:garrow")
 	cast(g, "base:brute")
-	check(g.players[0]["board"].size() == 1 and g.power_of(garrow) == 7 and g.health_of(garrow) == 9, "The Mountain Takes: Garrow absorbs a summoned ally")
+	check(g.players[0]["board"].size() == 1 and g.power_of(garrow) == db.cards["base:garrow"]["power"] + db.cards["base:brute"]["power"] and g.health_of(garrow) == db.cards["base:garrow"]["health"] + db.cards["base:brute"]["health"], "The Mountain Takes: Garrow absorbs a summoned ally")
 	var i = make_game(["base:star_ilse_6"])
 	cast(i, "base:brute")
 	var copies = i.players[0]["hand"].filter(func(id): return CardDB.base_of(id) == "base:brute")
@@ -522,7 +522,7 @@ func test_kettu_idris_ai_tuning():
 	check(g.players[0]["gems"] == 8 and g.find_unit(k["uid"])["card"] == "base:kettu", "Kettu does not level at 8 gems")
 	end_round(g)
 	check(g.find_unit(k["uid"])["card"] == "base:kettu_2", "Kettu levels at 9 gems")
-	check(g.power_of(g.find_unit(k["uid"])) == 7, "levelled Kettu is a 7|7")
+	check(g.power_of(g.find_unit(k["uid"])) == 8, "levelled Kettu is an 8|8")
 	var kd = db.decks["base:starter_kettu"]["cards"]
 	check(kd.get("base:shellback_hermit", 0) == 2 and kd.get("base:deep_rains", 0) == 2 and not kd.has("base:glacier_matriarch"), "Kettu's starter ramps less")
 	var idd = db.decks["base:starter_idris"]["cards"]

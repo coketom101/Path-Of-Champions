@@ -19,6 +19,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duet_busker",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Duet Busker cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -26,6 +38,18 @@
             ]
           },
           "text": "Add a Duet Busker to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hold_the_note",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hold the Note cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -37,6 +61,18 @@
           "text": "Unlock the Tuning Fork relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:scribe",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Wandering Scribe cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -46,7 +82,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:minor_fall",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Minor Fall cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -59,6 +107,18 @@
             ]
           },
           "text": "Your Major Lifts start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:banner_squire",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Banner Squire cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Chorale Hollow"
@@ -81,6 +141,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:shieldbearer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Gate Shieldbearer cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -88,6 +160,18 @@
             ]
           },
           "text": "Add a Storm Kite to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:chill",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sudden Chill cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -99,6 +183,18 @@
           "text": "Unlock the Glass Lamp-Heart relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:storm_kite",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Storm Kite cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -108,7 +204,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:catch_the_bolt",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Catch the Bolt cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -121,6 +229,18 @@
             ]
           },
           "text": "Your Open the Lamp cards start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:troll",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Mire Troll cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Gale Point"

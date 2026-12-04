@@ -23,7 +23,7 @@
       "id": "base:relic_saga_medallion",
       "name": "Saga Medallion",
       "rarity": "rare",
-      "text": "When your champion levels up, grant your other allies +1|+1.",
+      "text": "When your champion levels up, grant your other allies +2|+2.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -31,8 +31,8 @@
             {
               "op": "buff",
               "target": "other_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -67,7 +67,7 @@
       "id": "base:relic_grief_token",
       "name": "Grief Token",
       "rarity": "rare",
-      "text": "The first time an ally dies each round, grant your champions +1|+1.",
+      "text": "The first time an ally dies each round, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -75,8 +75,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -109,7 +109,7 @@
       "id": "base:relic_scavengers_sack",
       "name": "Scavenger's Sack",
       "rarity": "common",
-      "text": "The first time an enemy dies each round, grant your weakest ally +1|+1.",
+      "text": "The first time an enemy dies each round, grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -117,8 +117,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],

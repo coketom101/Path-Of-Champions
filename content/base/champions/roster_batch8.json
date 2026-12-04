@@ -19,6 +19,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:mourning_knight",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Mourning Knight cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -26,6 +38,18 @@
             ]
           },
           "text": "Add a Duskmarrow Collector to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:last_coin",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Last Coin cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -37,6 +61,18 @@
           "text": "Unlock the Bridge-Keeper's Ledger relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:steppe_hound",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Steppe Hound cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -46,7 +82,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ferry_fare",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Ferry Fare cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -58,7 +106,19 @@
               }
             ]
           },
-          "text": "Your Greyward Pilgrims start with Whetstone (+1|+0)"
+          "text": "Your Greyward Pilgrims start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:gloomsworn_reaver",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Gloomsworn Reaver cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Duskmarrow"
@@ -81,6 +141,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:moor_hound",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Moor Hound cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -88,6 +160,18 @@
             ]
           },
           "text": "Add a Fog Lullaby to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:chill",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sudden Chill cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -99,6 +183,18 @@
           "text": "Unlock the Shepherd's Bell relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spectral_hound",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Spectral Hound cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -108,7 +204,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:fog_lullaby",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Fog Lullaby cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -120,7 +228,19 @@
               }
             ]
           },
-          "text": "Your Fog Lambs start with Whetstone (+1|+0)"
+          "text": "Your Fog Lambs start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:gloomcaller",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Gloomcaller cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Bleakfold"
@@ -143,6 +263,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:magpie_fence",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Magpie Fence cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -150,6 +282,18 @@
             ]
           },
           "text": "Add a Rainy-Day Fund to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rainy_day_fund",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rainy-Day Fund cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -161,6 +305,18 @@
           "text": "Unlock the Pawnbroker's Scale relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:scribe",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Wandering Scribe cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -170,7 +326,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:pawn_ticket",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Pawn Ticket cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -182,7 +350,19 @@
               }
             ]
           },
-          "text": "Your Keepsake Peddlers start with Padded Vest (+0|+2)"
+          "text": "Your Keepsake Peddlers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:brine_swimmer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Brine Swimmer cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Magpie Row"
@@ -203,6 +383,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:echo_novice",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Echo Novice cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -210,6 +402,18 @@
             ]
           },
           "text": "Add a Pattern Apprentice to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:chain_spark",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Chain Spark cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -221,6 +425,18 @@
           "text": "Unlock the Silver Shuttle relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:pattern_apprentice",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Pattern Apprentice cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -230,7 +446,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:loose_thread",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Loose Thread cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -243,6 +471,18 @@
             ]
           },
           "text": "Your Dream Wefts start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:tinker_apprentice",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Tinker Apprentice cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Loomhaven"

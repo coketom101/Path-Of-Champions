@@ -9,8 +9,8 @@
         "unit",
         "champion"
       ],
-      "text": "+1|+0.",
-      "power": 1
+      "text": "+2|+0.",
+      "power": 2
     },
     {
       "id": "base:item_padded_vest",
@@ -20,8 +20,8 @@
         "unit",
         "champion"
       ],
-      "text": "+0|+2.",
-      "health": 2
+      "text": "+0|+3.",
+      "health": 3
     },
     {
       "id": "base:item_lean_build",
@@ -79,7 +79,7 @@
       "applies_to": [
         "unit"
       ],
-      "text": "When summoned, deal 1 to a random enemy.",
+      "text": "When summoned, deal 2 to a random enemy.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -87,7 +87,7 @@
             {
               "op": "damage",
               "target": "random_enemy",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -143,9 +143,9 @@
       "applies_to": [
         "champion"
       ],
-      "text": "+1|+1 and Tough.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Tough.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "tough"
       ]
@@ -213,12 +213,12 @@
       "applies_to": [
         "spell"
       ],
-      "text": "Also heal your Nexus 2.",
+      "text": "Also heal your Nexus 3.",
       "effects": [
         {
           "op": "heal",
           "target": "own_nexus",
-          "amount": 2
+          "amount": 3
         }
       ]
     },
@@ -239,7 +239,7 @@
       "applies_to": [
         "landmark"
       ],
-      "text": "When played, heal your Nexus 2.",
+      "text": "When played, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "on_play",
@@ -247,7 +247,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -260,8 +260,8 @@
       "applies_to": [
         "equipment"
       ],
-      "text": "+1|+0.",
-      "power": 1
+      "text": "+2|+0.",
+      "power": 2
     },
     {
       "id": "base:item_spark_rune",
@@ -271,12 +271,12 @@
         "spell"
       ],
       "archetype": "spells",
-      "text": "Also deal 1 to the enemy Nexus.",
+      "text": "Also deal 2 to the enemy Nexus.",
       "effects": [
         {
           "op": "damage",
           "target": "enemy_nexus",
-          "amount": 1
+          "amount": 2
         }
       ]
     },
@@ -324,8 +324,8 @@
         "equipment"
       ],
       "archetype": "equipment",
-      "text": "+0|+1.",
-      "health": 1
+      "text": "+0|+2.",
+      "health": 2
     },
     {
       "id": "base:item_masterwork",
@@ -335,9 +335,9 @@
         "equipment"
       ],
       "archetype": "equipment",
-      "text": "+1|+1.",
-      "power": 1,
-      "health": 1
+      "text": "+2|+2.",
+      "power": 2,
+      "health": 2
     },
     {
       "id": "base:item_mossy_footing",
@@ -347,7 +347,7 @@
         "landmark"
       ],
       "archetype": "landmarks",
-      "text": "When played, grant all allies +0|+1.",
+      "text": "When played, grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "on_play",
@@ -356,7 +356,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -392,7 +392,7 @@
         "unit"
       ],
       "archetype": "swarm",
-      "text": "When summoned, grant me +1|+0 this round.",
+      "text": "When summoned, grant me +2|+0 this round.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -400,7 +400,7 @@
             {
               "op": "buff",
               "target": "self",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -417,7 +417,7 @@
         "champion"
       ],
       "archetype": "self_damage",
-      "text": "When I survive damage, grant me +1|+0.",
+      "text": "When I survive damage, grant me +2|+0.",
       "abilities": [
         {
           "trigger": "on_survive_damage",
@@ -425,7 +425,7 @@
             {
               "op": "buff",
               "target": "self",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -532,7 +532,7 @@
         "champion"
       ],
       "archetype": "swarm",
-      "text": "When summoned, grant your other allies +1|+1.",
+      "text": "When summoned, grant your other allies +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -540,8 +540,8 @@
             {
               "op": "buff",
               "target": "other_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -556,7 +556,7 @@
         "unit"
       ],
       "archetype": "revive",
-      "text": "Last Breath: Deal 2 to the enemy Nexus.",
+      "text": "Last Breath: Deal 3 to the enemy Nexus.",
       "keywords": [
         "last_breath"
       ],
@@ -567,7 +567,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -610,9 +610,9 @@
         "champion"
       ],
       "archetype": "universal",
-      "text": "+2|+2 and Regeneration.",
-      "power": 2,
-      "health": 2,
+      "text": "+3|+3 and Regeneration.",
+      "power": 3,
+      "health": 3,
       "keywords": [
         "regeneration"
       ]

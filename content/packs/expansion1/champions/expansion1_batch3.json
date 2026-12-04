@@ -19,6 +19,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:horn_bearer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Horn-Bearer cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -26,6 +38,18 @@
             ]
           },
           "text": "Add a Second-Wave Lancer to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolt cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -37,6 +61,18 @@
           "text": "Unlock the Cracked War Horn relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelist cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -46,7 +82,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:call_the_riders",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Call the Riders cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -59,6 +107,18 @@
             ]
           },
           "text": "Your Sound the Horns start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:skirmisher",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dusk Skirmisher cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Shattered Steppe"
@@ -81,6 +141,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelist cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -88,6 +160,18 @@
             ]
           },
           "text": "Add a Tracker Hound to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:snare_line",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Snare Line cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -99,6 +183,18 @@
           "text": "Unlock the Brass Bounty Ledger relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tracker_hound",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Tracker Hound cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -108,7 +204,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolt cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -121,6 +229,18 @@
             ]
           },
           "text": "Your Wanted Posters start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "base:recruit",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ashen Recruit cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Ketchwater"
@@ -143,6 +263,18 @@
       ],
       "level_rewards": [
         {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "base:recruit",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Ashen Recruit cards start with Whetstone (+2|+0)"
+        },
+        {
           "level": 5,
           "reward": {
             "cards": [
@@ -150,6 +282,18 @@
             ]
           },
           "text": "Add a Wind-Up Sparrow to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:spark",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spark cards start with Thrift Rune (Costs 1 less)"
         },
         {
           "level": 9,
@@ -161,6 +305,18 @@
           "text": "Unlock the Pocket Mainspring relic"
         },
         {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wind_up_sparrow",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Wind-Up Sparrow cards start with Ward Charm (Barrier)"
+        },
+        {
           "level": 13,
           "reward": {
             "items": [
@@ -170,7 +326,19 @@
               }
             ]
           },
-          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+          "text": "Your champion cards start with Champion's Crest (+2|+2 and Tough)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:spare_cog",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spare Cog cards start with Insight Rune (Also draw 1)"
         },
         {
           "level": 20,
@@ -183,6 +351,18 @@
             ]
           },
           "text": "Your Overclocks start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:gearwork_tinkerer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Gearwork Tinkerer cards start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "homeland": "Scraphollow"

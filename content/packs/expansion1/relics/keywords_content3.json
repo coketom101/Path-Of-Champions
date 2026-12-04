@@ -5,7 +5,7 @@
       "id": "expansion1:relic_feud_ledger",
       "name": "Feud Ledger",
       "rarity": "epic",
-      "text": "Dain only. When you summon an ally with Rivalry, grant it +1|+0.",
+      "text": "Dain only. When you summon an ally with Rivalry, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -13,7 +13,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
