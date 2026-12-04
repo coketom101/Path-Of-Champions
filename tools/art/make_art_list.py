@@ -57,6 +57,13 @@ try:
             FINAL_LOOKS[_d["id"]] = _d["look"]
 except ImportError:
     pass
+# Final forms made by later batches (their own scripts, not level3_forms.py).
+FINAL_LOOKS.update({
+    "expansion1:gilda_3": "standing before a towering armoury wall where every blade and breastplate glows legendary gold, outfitting a whole "
+                          "army that marches past her stall, a grindstone throwing a fountain of golden sparks",
+    "expansion1:peregrine_3": "floating calmly in the fen night inside a vast spiral of glowing charms and threads, every charm blazing gold and violet, "
+                              "fate threads running from her needle to distant figures",
+})
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {

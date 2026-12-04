@@ -172,10 +172,11 @@ champion("gilda", "Gilda Rivetbright", "Quartermaster", "Gearhaven", "Rivet Row"
                   abilities=[ab("on_summon", [outfit("random_ally")]), ab("round_start", [hone(), FINE_BUFF])],
                   champion=True, level_up={"counter": "hones", "at_least": 4, "into": "base:gilda_2"}), "anvil", 35),
          art(unit("gilda_2", "Gilda, Master Quartermaster", 3, 4, 5, "Round Start: Hone 2, then grant your allies +1|+0 this round for "
-                  "each epic or legendary item on your board. When an item on an ally becomes legendary, grant your allies +1|+1.",
+                  "each epic or legendary item on your board. When an item on an ally becomes legendary, grant your allies +1|+1. "
+                  "Level up: 10 Hones.",
                   abilities=[ab("round_start", [hone("all_allies", 2), FINE_BUFF]),
                              ab("ally_honed", [perm("all_allies", 1, 1)], conditions=[rolled("legendary")])],
-                  champion=True, token=True), "anvil", 35),
+                  champion=True, token=True, level_up={"counter": "hones", "at_least": 10, "into": "base:gilda_3"}), "anvil", 35),
          {"base:gilda": 2, "base:apprentice_fitter": 3, "base:kitted_veteran": 2, "base:grindstone_cart": 2, "base:masters_seal": 3,
           "base:quartermasters_crate": 2, "base:recruit": 3, "base:shieldbearer": 3, "base:duelist": 3, "base:troll": 2, "base:bolt": 3},
          power("relic_quartermasters_ledger", "Quartermaster's Ledger", "Gilda only. Round Start: Outfit your weakest ally with a common item.",
@@ -222,12 +223,15 @@ champion("peregrine", "Peregrine Thimble", "Charm-Weaver", "Hollowfen", "Thimble
                   champion=True, talisman_magnet=True, level_up={"counter": "fortune_threads", "at_least": 3, "into": "base:peregrine_2"}),
              "moon", 290),
          art(unit("peregrine_2", "Peregrine, Weaver of Fortunes", 3, 5, 5, "When I level up: gain 1 Luck, and your Talismans bless one more "
-                  "ally. Round Start: Shuffle a Talisman into your deck. Talismans pick me first.",
+                  "ally. Round Start: Shuffle a Talisman into your deck. Talismans pick me first. When a Talisman rolls rare or better, "
+                  "add 1 Fortune Thread. Level up: 6 Fortune Threads.",
                   abilities=[ab("champion_levels_up", [{"op": "add_counter", "counter": "luck", "amount": 1},
                                                        {"op": "add_counter", "counter": "talisman_targets", "amount": 1}],
                                 conditions=[SELF_EVENT], restriction={"per_game": 1}),
-                             ab("round_start", [SHUFFLE(1)])],
-                  champion=True, token=True, talisman_magnet=True), "moon", 290),
+                             ab("round_start", [SHUFFLE(1)]),
+                             ab("talisman_rolled", [counter("fortune_threads")], conditions=[rolled("rare")])],
+                  champion=True, token=True, talisman_magnet=True,
+                  level_up={"counter": "fortune_threads", "at_least": 6, "into": "base:peregrine_3"}), "moon", 290),
          {"base:peregrine": 2, "base:bead_stringer": 3, "base:four_leaf_pouch": 3, "base:lucky_hound": 2, "base:hedge_charmwife": 2,
           "base:lucky_streak": 2, "base:recruit": 3, "base:shieldbearer": 2, "base:duelist": 3, "base:troll": 3, "base:bolt": 3},
          power("relic_lucky_thimble", "Lucky Thimble", "Peregrine only. Game Start: Gain 1 Luck and shuffle 2 Talismans into your deck.",
@@ -245,6 +249,23 @@ champion("peregrine", "Peregrine Thimble", "Charm-Weaver", "Hollowfen", "Thimble
          "base:hedge_charmwife", ("base:item_padded_vest", "Padded Vest (+0|+3) on Peregrine"), "base:lucky_streak",
          ["base:bead_stringer", "base:four_leaf_pouch"],
          ("base:four_leaf_pouch", "base:item_thrift_rune", "Your Four-Leaf Pouches start with Thrift Rune (cost 1 less)"))
+
+# Final forms (second level-ups, like tools/level3_forms.py gives every champion).
+CARDS.extend([
+    art(unit("gilda_3", "Gilda, Arsenal of the Realm", 3, 6, 7, "Round Start: Hone 2 and Outfit your weakest ally with a rare item, then "
+             "grant your allies +1|+1 this round for each epic or legendary item on your board. When an item on an ally becomes "
+             "legendary, grant your allies +1|+1.",
+             abilities=[ab("round_start", [hone("all_allies", 2), outfit("weakest_ally", "rare"),
+                                           {"op": "buff", "target": "all_allies", "power": {"count": "fine_items"},
+                                            "health": {"count": "fine_items"}, "duration": "round"}]),
+                        ab("ally_honed", [perm("all_allies", 1, 1)], conditions=[rolled("legendary")])],
+             champion=True, token=True), "anvil", 35),
+    art(unit("peregrine_3", "Peregrine, Thread of Fate", 3, 7, 7, "Talismans pick me first. Round Start: Use a Talisman with +2 Luck. "
+             "When a Talisman rolls epic or better, draw 1.",
+             abilities=[ab("round_start", [{"op": "talisman", "luck": 2}]),
+                        ab("talisman_rolled", [draw(1)], conditions=[rolled("epic")])],
+             champion=True, token=True, talisman_magnet=True), "moon", 290),
+])
 
 NEW_IDS = {x["id"] for x in CARDS + POWERS + RELICS + DECKS + CHAMPS + CONSTS + ITEMS}
 

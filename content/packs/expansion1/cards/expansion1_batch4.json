@@ -243,9 +243,14 @@
           ]
         }
       ],
-      "text": "Round Start: Hone 2, then grant your allies +1|+0 this round for each epic or legendary item on your board. When an item on an ally becomes legendary, grant your allies +1|+1.",
+      "text": "Round Start: Hone 2, then grant your allies +1|+0 this round for each epic or legendary item on your board. When an item on an ally becomes legendary, grant your allies +1|+1. Level up: 10 Hones.",
       "champion": true,
       "token": true,
+      "level_up": {
+        "counter": "hones",
+        "at_least": 10,
+        "into": "expansion1:gilda_3"
+      },
       "art": {
         "motif": "anvil",
         "hue": 35
@@ -473,9 +478,135 @@
               "count": 1
             }
           ]
+        },
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fortune_threads",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "rare"
+            }
+          ]
         }
       ],
-      "text": "When I level up: gain 1 Luck, and your Talismans bless one more ally. Round Start: Shuffle a Talisman into your deck. Talismans pick me first.",
+      "text": "When I level up: gain 1 Luck, and your Talismans bless one more ally. Round Start: Shuffle a Talisman into your deck. Talismans pick me first. When a Talisman rolls rare or better, add 1 Fortune Thread. Level up: 6 Fortune Threads.",
+      "champion": true,
+      "token": true,
+      "talisman_magnet": true,
+      "level_up": {
+        "counter": "fortune_threads",
+        "at_least": 6,
+        "into": "expansion1:peregrine_3"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 290
+      }
+    },
+    {
+      "id": "expansion1:gilda_3",
+      "name": "Gilda, Arsenal of the Realm",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "hone",
+              "target": "all_allies",
+              "amount": 2
+            },
+            {
+              "op": "outfit",
+              "target": "weakest_ally",
+              "rarity": "rare"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "count": "fine_items"
+              },
+              "health": {
+                "count": "fine_items"
+              },
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "legendary"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Hone 2 and Outfit your weakest ally with a rare item, then grant your allies +1|+1 this round for each epic or legendary item on your board. When an item on an ally becomes legendary, grant your allies +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "expansion1:peregrine_3",
+      "name": "Peregrine, Thread of Fate",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "talisman",
+              "luck": 2
+            }
+          ]
+        },
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "epic"
+            }
+          ]
+        }
+      ],
+      "text": "Talismans pick me first. Round Start: Use a Talisman with +2 Luck. When a Talisman rolls epic or better, draw 1.",
       "champion": true,
       "token": true,
       "talisman_magnet": true,
