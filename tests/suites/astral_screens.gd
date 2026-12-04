@@ -75,3 +75,39 @@ func test_map_reward_and_scene_panels():
 	else:
 		check(false, "the first stop should be the opening power reward, got %s" % ui.run.state["status"])
 	completed = true
+
+func test_event_healer_and_defeat_scene_art():
+	const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
+	const ArtFolder = preload("res://src/content/art_folder.gd")
+	ArtFolder.reset()
+	# every base event names a scene picture that ships, and the fallbacks ship too
+	var named = {}
+	for id in db.adventures:
+		for n in db.adventures[id]["nodes"]:
+			if n["type"] == "event":
+				var sid = AdventureScreens.scene_id(n)
+				named[sid] = true
+				check(ArtFolder.find("scenes", sid) != "", "%s %s has its picture %s" % [id, n["id"], sid])
+	check(named.size() >= 5, "the base events have their own pictures: %d" % named.size())
+	for sid in ["event", "healer", "defeat"]:
+		check(ArtFolder.find("scenes", sid) != "", "the %s picture ships" % sid)
+	check(AdventureScreens.scene_id({"type": "healer"}) == "healer", "a healer uses the healer picture")
+	check(AdventureScreens.scene_file("no_such_scene", "event") == ArtFolder.find("scenes", "event"), "an unknown event falls back to the event picture")
+	# the event screen draws its picture
+	SaveSystem.new("user://test_adv_profiles").delete_run("default")
+	var ui = runner.make_adventure_ui()
+	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 316)
+	var adv = ui.db.adventures["base:adv_ashen_road"].duplicate(true)
+	var ev = adv["nodes"].filter(func(n): return n["type"] == "event")[0].duplicate(true)
+	ev["x"] = 0
+	ev["y"] = 0
+	ev["next"] = []
+	adv["nodes"] = [ev]
+	adv["start"] = {"nodes": [ev["id"]]}
+	ui.run.state["generated"] = adv
+	ui.show_run()
+	ui.adventure_ui._on_node(ev["id"])
+	check(ui.run.state["status"] == "event", "the event opens")
+	var art = ui.screen_root.find_child("SceneArt", true, false)
+	check(art != null and str(art.info.get("art_file", "")).ends_with("scenes/wayside_shrine.jpg"), "the event shows its painted scene")
+	completed = true

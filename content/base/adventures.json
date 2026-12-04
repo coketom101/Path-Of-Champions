@@ -792,7 +792,8 @@
                   "gold": 15
                 }
               }
-            ]
+            ],
+            "art": "wayside_shrine"
           }
         },
         {
@@ -1782,7 +1783,8 @@
                   "gold": 15
                 }
               }
-            ]
+            ],
+            "art": "frozen_shrine"
           }
         },
         {
@@ -3004,7 +3006,8 @@
                 "label": "Walk on",
                 "reward": {}
               }
-            ]
+            ],
+            "art": "steam_vent"
           }
         },
         {
@@ -4111,7 +4114,8 @@
                   "gold": 10
                 }
               }
-            ]
+            ],
+            "art": "whispering_pit"
           }
         },
         {
@@ -5288,7 +5292,8 @@
                   "gold": 15
                 }
               }
-            ]
+            ],
+            "art": "throne_room_door"
           }
         },
         {
@@ -6242,7 +6247,8 @@
                   "gold": 15
                 }
               }
-            ]
+            ],
+            "art": "wayside_shrine"
           }
         },
         {
@@ -7391,7 +7397,8 @@
                   "gold": 15
                 }
               }
-            ]
+            ],
+            "art": "throne_room_door"
           }
         },
         {

@@ -8,7 +8,7 @@ extends RefCounted
 #   tools/android/stage_project.py, so there a picture is a resource, found with ResourceLoader)
 #   3. user://art (the game's save-data folder).
 const EXTS = ["png", "jpg", "jpeg", "webp"]
-const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds"]
+const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes"]
 
 static var _found = {}          # "kind|id" -> path ("" when there is none)
 static var roots_override = []  # tests point this at their own folders
