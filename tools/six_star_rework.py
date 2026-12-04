@@ -386,10 +386,12 @@ TUNING = {
 }
 
 
-# Starter deck swaps: deck id -> [(card out, card in), ...] (one copy each).
-DECK_SWAPS = {
-    "base:starter_oren": [("base:steppe_hound", "base:herbwife")] * 3 + [("base:thornwild_elk", "base:bramble_snare")] * 2,
-    "base:starter_sefa": [("base:fen_revenant", "base:spark_whelp")],
+# Starter deck changes, as final copy counts (0 removes the card), so re-running changes nothing.
+DECK_COUNTS = {
+    # 3 Steppe Hounds and 2 Thornwild Elks out, 3 Herbwives and 2 Bramble Snares in.
+    "base:starter_oren": {"base:steppe_hound": 0, "base:thornwild_elk": 1, "base:herbwife": 3, "base:bramble_snare": 2},
+    # One Fen Revenant out, one Spark Whelp in.
+    "base:starter_sefa": {"base:fen_revenant": 1, "base:spark_whelp": 1},
 }
 
 
@@ -398,12 +400,11 @@ def apply_deck_swaps():
     data = json.load(open(path, encoding="utf-8"))
     for d in data["decks"]:
         cards = d["cards"]   # {card id: copies}
-        for out, into in DECK_SWAPS.get(d["id"], []):
-            if cards.get(out, 0) > 0:
-                cards[out] -= 1
-                if cards[out] == 0:
-                    del cards[out]
-                cards[into] = cards.get(into, 0) + 1
+        for card, n in DECK_COUNTS.get(d["id"], {}).items():
+            if n <= 0:
+                cards.pop(card, None)
+            else:
+                cards[card] = n
     write(path, data)
 
 
