@@ -5,7 +5,7 @@
       "id": "base:champ_veyra",
       "name": "Veyra, the Red Vow",
       "card": "base:veyra",
-      "region": "Placeholder: Crimson Reach",
+      "region": "Crimson Reach",
       "description": "Hurts her own allies to make them stronger.",
       "starter_deck": "base:starter_veyra",
       "progression": "base:default_levels",
@@ -46,13 +46,14 @@
       "support_cards": [
         "base:siphon",
         "base:mourner"
-      ]
+      ],
+      "homeland": "Crimson Reach"
     },
     {
       "id": "base:champ_orla",
       "name": "Orla, Forge Warden",
       "card": "base:orla",
-      "region": "Placeholder: Anvil Hold",
+      "region": "Cinderholt",
       "description": "Forges and equips weapons for her allies.",
       "starter_deck": "base:starter_orla",
       "progression": "base:default_levels",
@@ -93,13 +94,14 @@
       "support_cards": [
         "base:charm",
         "base:satchel"
-      ]
+      ],
+      "homeland": "Anvil Hold"
     },
     {
       "id": "base:champ_kael",
       "name": "Kael, Pit Hunter",
       "card": "base:kael",
-      "region": "Placeholder: The Pits",
+      "region": "Crimson Reach",
       "description": "A duelist who grows stronger with every kill.",
       "starter_deck": "base:starter_kael",
       "progression": "base:default_levels",
@@ -132,7 +134,8 @@
       "support_cards": [
         "base:warcry",
         "base:leech"
-      ]
+      ],
+      "homeland": "The Pits"
     },
     {
       "id": "base:champ_ysolde",
@@ -179,7 +182,8 @@
       "support_cards": [
         "base:rime_thrall",
         "base:chill"
-      ]
+      ],
+      "homeland": "Frostmere"
     },
     {
       "id": "base:champ_tamsin",
@@ -226,7 +230,8 @@
       "support_cards": [
         "base:gear_sprite",
         "base:overclock"
-      ]
+      ],
+      "homeland": "Gearhaven"
     },
     {
       "id": "base:champ_corvin",
@@ -275,7 +280,8 @@
       "support_cards": [
         "base:bone_wisp",
         "base:soul_harvest"
-      ]
+      ],
+      "homeland": "Hollowfen"
     },
     {
       "id": "base:champ_nerra",
@@ -324,13 +330,14 @@
       "support_cards": [
         "base:powder_imp",
         "base:reef_runner"
-      ]
+      ],
+      "homeland": "Saltspire"
     },
     {
       "id": "base:champ_kaito",
       "name": "Kaito, Wandering Fist",
       "card": "base:kaito",
-      "region": "Skyreach",
+      "region": "Starweald",
       "description": "Trains every round, climbing through four forms as his Ascension grows, and heals as he goes.",
       "starter_deck": "base:starter_kaito",
       "progression": "base:default_levels",
@@ -371,13 +378,14 @@
       "support_cards": [
         "base:mountain_herb",
         "base:palm_strike"
-      ]
+      ],
+      "homeland": "Skyreach"
     },
     {
       "id": "base:champ_varek",
       "name": "Varek, Ashen Duelist",
       "card": "base:varek",
-      "region": "Ashfall Keep",
+      "region": "Iron Dominion",
       "description": "A proud duelist who picks his fights. Every attack and kill feeds his Pride.",
       "starter_deck": "base:starter_varek",
       "progression": "base:default_levels",
@@ -420,13 +428,14 @@
       "support_cards": [
         "base:rivals_call",
         "base:ash_guard"
-      ]
+      ],
+      "homeland": "Ashfall Keep"
     },
     {
       "id": "base:champ_gorm",
       "name": "Gorm the Devourer",
       "card": "base:gorm",
-      "region": "Mawfen",
+      "region": "Hollowfen",
       "description": "Breeds Morsels in the marsh and devours them to grow ever larger.",
       "starter_deck": "base:starter_gorm",
       "progression": "base:default_levels",
@@ -469,7 +478,8 @@
       "support_cards": [
         "base:marsh_imp",
         "base:gluttonous_grub"
-      ]
+      ],
+      "homeland": "Mawfen"
     },
     {
       "id": "base:champ_sorvane",
@@ -518,13 +528,14 @@
       "support_cards": [
         "base:spend_the_ranks",
         "base:dominion_recruiter"
-      ]
+      ],
+      "homeland": "Iron Dominion"
     },
     {
       "id": "base:champ_specimen_v",
       "name": "Specimen V",
       "card": "base:specimen_v",
-      "region": "Vatworks",
+      "region": "Gearhaven",
       "description": "A grown weapon that absorbs fallen Constructs, growing through two new forms.",
       "starter_deck": "base:starter_specimen_v",
       "progression": "base:default_levels",
@@ -567,13 +578,14 @@
       "support_cards": [
         "base:lab_drone",
         "base:assimilate"
-      ]
+      ],
+      "homeland": "Vatworks"
     },
     {
       "id": "base:champ_grask",
       "name": "Grask the Berserker",
       "card": "base:grask",
-      "region": "Shattered Steppe",
+      "region": "Crimson Reach",
       "description": "Pain only makes him stronger: every wound he survives and every ally lost fuels his Rage.",
       "starter_deck": "base:starter_grask",
       "progression": "base:default_levels",
@@ -616,13 +628,14 @@
       "support_cards": [
         "base:steppe_hound",
         "base:war_howl"
-      ]
+      ],
+      "homeland": "Shattered Steppe"
     },
     {
       "id": "base:champ_velzhar",
       "name": "Vel'Zhar the Rift-born",
       "card": "base:velzhar",
-      "region": "The Rift",
+      "region": "Hollowfen",
       "description": "Spreads Corruption that eats enemies away each round, and grows from every corrupted death.",
       "starter_deck": "base:starter_velzhar",
       "progression": "base:default_levels",
@@ -665,7 +678,8 @@
       "support_cards": [
         "base:rift_fragment",
         "base:rift_touch"
-      ]
+      ],
+      "homeland": "The Rift"
     },
     {
       "id": "base:champ_hessa",
@@ -712,7 +726,8 @@
       "support_cards": [
         "base:apprentice_smith",
         "base:hearthsteel_hammer"
-      ]
+      ],
+      "homeland": "Cinderholt"
     },
     {
       "id": "base:champ_mirela",
@@ -759,13 +774,14 @@
       "support_cards": [
         "base:seers_glance",
         "base:lantern_ghost"
-      ]
+      ],
+      "homeland": "Starweald"
     },
     {
       "id": "base:champ_lio",
       "name": "Lio the Twice-Spoken",
       "card": "base:lio",
-      "region": "Mirrorvale",
+      "region": "Starweald",
       "description": "Every spell Lio speaks comes back as an echo once Lio finds the voice.",
       "starter_deck": "base:starter_lio",
       "progression": "base:default_levels",
@@ -808,13 +824,14 @@
       "support_cards": [
         "base:chant_of_echoes",
         "base:echo_novice"
-      ]
+      ],
+      "homeland": "Mirrorvale"
     },
     {
       "id": "base:champ_rhoswen",
       "name": "Rhoswen of the Last Watch",
       "card": "base:rhoswen",
-      "region": "Greyhollow",
+      "region": "Frostmere",
       "description": "The last guard on the wall. She will not fall, and neither will those who stand with her.",
       "starter_deck": "base:starter_rhoswen",
       "progression": "base:default_levels",
@@ -857,13 +874,14 @@
       "support_cards": [
         "base:night_watch",
         "base:watchful_sentry"
-      ]
+      ],
+      "homeland": "Greyhollow"
     },
     {
       "id": "base:champ_tova",
       "name": "Captain Tova Reedmarsh",
       "card": "base:tova",
-      "region": "Harrowgate",
+      "region": "Iron Dominion",
       "description": "Leads from the front rank and makes everyone beside her fight better.",
       "starter_deck": "base:starter_tova",
       "progression": "base:default_levels",
@@ -906,13 +924,14 @@
       "support_cards": [
         "base:banner_squire",
         "base:forward_march"
-      ]
+      ],
+      "homeland": "Harrowgate"
     },
     {
       "id": "base:champ_skarn",
       "name": "Skarn the Scrap-Picker",
       "card": "base:skarn",
-      "region": "Scraphollow",
+      "region": "Gearhaven",
       "description": "Throws away whatever is in his hands for something better, and gets meaner with every piece of junk.",
       "starter_deck": "base:starter_skarn",
       "progression": "base:default_levels",
@@ -955,7 +974,8 @@
       "support_cards": [
         "base:junk_rat",
         "base:rummage"
-      ]
+      ],
+      "homeland": "Scraphollow"
     },
     {
       "id": "base:champ_oren",
@@ -1002,13 +1022,14 @@
       "support_cards": [
         "base:mask_carver",
         "base:thornwild_elk"
-      ]
+      ],
+      "homeland": "Thornwild"
     },
     {
       "id": "base:champ_brisa",
       "name": "Brisa Hollowell",
       "card": "base:brisa",
-      "region": "Hollowmere",
+      "region": "Thornwild",
       "description": "The village's quiet guardian. Every time she steps in for someone, she gets a little harder to knock down.",
       "starter_deck": "base:starter_brisa",
       "progression": "base:default_levels",
@@ -1049,13 +1070,14 @@
       "support_cards": [
         "base:hearth_guard",
         "base:warm_meal"
-      ]
+      ],
+      "homeland": "Hollowmere"
     },
     {
       "id": "base:champ_idris",
       "name": "Idris Vellum",
       "card": "base:idris",
-      "region": "The Hushed Stacks",
+      "region": "Gearhaven",
       "description": "The last archivist of a library that writes itself. She reads a story to its end by tearing out the pages between.",
       "starter_deck": "base:starter_idris",
       "progression": "base:default_levels",
@@ -1096,13 +1118,14 @@
       "support_cards": [
         "base:margin_scribbler",
         "base:hush_warden"
-      ]
+      ],
+      "homeland": "The Hushed Stacks"
     },
     {
       "id": "base:champ_sefa",
       "name": "Sefa Lanternwake",
       "card": "base:sefa",
-      "region": "Embervault",
+      "region": "Cinderholt",
       "description": "Keeper of the vault where no flame is allowed to go out. She carries one more lantern than she has company, just in case.",
       "starter_deck": "base:starter_sefa",
       "progression": "base:default_levels",
@@ -1143,7 +1166,8 @@
       "support_cards": [
         "base:kindling_acolyte",
         "base:ember_pilgrim"
-      ]
+      ],
+      "homeland": "Embervault"
     }
   ]
 }

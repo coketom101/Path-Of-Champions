@@ -1,0 +1,908 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:brass_mite",
+   "name": "Brass Mite",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "augment",
+    "attune"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Spark in hand.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:formula_student",
+   "name": "Formula Student",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "attune",
+    "evolve"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, grant me +0|+1.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:brass_turret",
+   "name": "Brass Turret",
+   "type": "unit",
+   "cost": 2,
+   "power": 0,
+   "health": 3,
+   "keywords": [
+    "immobile"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ],
+   "text": "When you cast a spell, deal 1 to a random enemy. Twice each round.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:junkyard_tinkerer",
+   "name": "Junkyard Tinkerer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "augment"
+   ],
+   "abilities": [
+    {
+     "trigger": "card_discarded",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When you discard a card, create a Spark in hand. Once each round.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:vat_homunculus",
+   "name": "Vat-Grown Homunculus",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "evolve"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "self",
+          "keyword": "elusive",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "self",
+          "keyword": "quick_attack",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "self",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "self",
+          "keyword": "lifesteal",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "self",
+          "keyword": "tough",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "self",
+          "keyword": "regeneration",
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant me Elusive, Quick Attack, Overwhelm, Lifesteal, Tough or Regeneration at random.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "helix",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:scrapheap_construct",
+   "name": "Scrapheap Construct",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "evolve",
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Create a Spark in hand.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:arc_lancer",
+   "name": "Arc Lancer",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "quick_attack",
+    "attune"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "counter": "cards_played_round"
+         },
+         "op": ">=",
+         "right": 2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: If you have played another card this round, deal 1 to the weakest enemy.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "helix",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:piston_brawler",
+   "name": "Piston Brawler",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "impact",
+    "cant_block"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, grant me +1|+0 this round.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "anvil",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:lexicon_automaton",
+   "name": "Lexicon Automaton",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "spellshield"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "mill",
+       "side": "enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, the enemy discards the top card of their deck.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "eye",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:prototype_seven",
+   "name": "Prototype Seven",
+   "type": "unit",
+   "cost": 5,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "evolve",
+    "spellshield",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "spellshield",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies SpellShield.",
+   "rarity": "epic",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:clockwork_colossus",
+   "name": "The Clockwork Colossus",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "evolve",
+    "overwhelm",
+    "titanic"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "other_allies",
+          "keyword": "elusive",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "other_allies",
+          "keyword": "quick_attack",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "other_allies",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "other_allies",
+          "keyword": "lifesteal",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "other_allies",
+          "keyword": "tough",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "other_allies",
+          "keyword": "regeneration",
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant each other ally Elusive, Quick Attack, Overwhelm, Lifesteal, Tough or Regeneration at random.",
+   "rarity": "legendary",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:tune_up",
+   "name": "Tune-Up",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Grant an ally +1|+1 and SpellShield this round.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 1,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "spellshield",
+     "duration": "round"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:chain_spark",
+   "name": "Chain Spark",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Deal 1 to a unit. Create a Spark in hand.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 1
+    },
+    {
+     "op": "create",
+     "card": "base:spark"
+    }
+   ],
+   "target": "any_unit",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "helix",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:strip_for_parts",
+   "name": "Strip for Parts",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Discard your cheapest card. Create 2 Sparks in hand.",
+   "effects": [
+    {
+     "op": "discard",
+     "amount": 1,
+     "pick": "cheapest"
+    },
+    {
+     "op": "create",
+     "card": "base:spark",
+     "count": 2
+    }
+   ],
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:experimental_serum",
+   "name": "Experimental Serum",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Twice: grant an ally Elusive, Quick Attack, Overwhelm, Lifesteal, Tough or Regeneration at random.",
+   "effects": [
+    {
+     "op": "choose_random",
+     "options": [
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "elusive",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "quick_attack",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "overwhelm",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "lifesteal",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "tough",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "regeneration",
+        "duration": "permanent"
+       }
+      ]
+     ]
+    },
+    {
+     "op": "choose_random",
+     "options": [
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "elusive",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "quick_attack",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "overwhelm",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "lifesteal",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "tough",
+        "duration": "permanent"
+       }
+      ],
+      [
+       {
+        "op": "grant_keyword",
+        "target": "chosen",
+        "keyword": "regeneration",
+        "duration": "permanent"
+       }
+      ]
+     ]
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "helix",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:index_the_archive",
+   "name": "Index the Archive",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "text": "The enemy discards the top 3 cards of their deck. Draw 2.",
+   "effects": [
+    {
+     "op": "mill",
+     "side": "enemy",
+     "amount": 3
+    },
+    {
+     "op": "draw",
+     "amount": 2
+    }
+   ],
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "eye",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:grand_calculation",
+   "name": "Grand Calculation",
+   "type": "spell",
+   "cost": 6,
+   "speed": "slow",
+   "text": "Draw 3. Reduce the cost of the spells in your hand by 1.",
+   "effects": [
+    {
+     "op": "draw",
+     "amount": 3
+    },
+    {
+     "op": "reduce_cost",
+     "cards": "hand_spells",
+     "amount": 1
+    }
+   ],
+   "rarity": "epic",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "spiral",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:grand_orrery",
+   "name": "The Grand Orrery",
+   "type": "landmark",
+   "cost": 3,
+   "text": "When you cast a spell, advance your landmarks 1. Countdown 5: Deal 4 to the enemy Nexus and create 2 Sparks in hand.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "on_countdown",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 4
+      },
+      {
+       "op": "create",
+       "card": "base:spark",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "countdown": 5,
+   "rarity": "epic",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:tinkers_harness",
+   "name": "Tinker's Harness",
+   "type": "equipment",
+   "cost": 2,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "augment"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_equip",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark"
+      }
+     ]
+    }
+   ],
+   "text": "When equipped: Create a Spark in hand.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:clockwork_footman",
+   "name": "Clockwork Footman",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "cant_block",
+    "evolve"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "counter": "spells_cast"
+         },
+         "op": ">=",
+         "right": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: If you have cast a spell this battle, grant me +0|+2.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:gyro_scout",
+   "name": "Gyro Scout",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "scout",
+    "augment"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:spark"
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Create a Spark in hand.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:pressure_cannon",
+   "name": "Pressure Cannon",
+   "type": "unit",
+   "cost": 3,
+   "power": 0,
+   "health": 4,
+   "keywords": [
+    "immobile"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 2 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:ward_matrix",
+   "name": "Ward Matrix",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Grant your allies SpellShield this round.",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "spellshield",
+     "duration": "round"
+    }
+   ],
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "art": {
+    "motif": "eye",
+    "hue": 45
+   }
+  }
+ ]
+}

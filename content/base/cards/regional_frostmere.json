@@ -1,0 +1,751 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:rimeling",
+   "name": "Rimeling",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "spirit"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Frostbite the weakest enemy.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:hailstone_slinger",
+   "name": "Hailstone Slinger",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "impact",
+    "cant_block"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to the weakest enemy.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:rime_totem",
+   "name": "Rime Totem",
+   "type": "unit",
+   "cost": 3,
+   "power": 0,
+   "health": 4,
+   "keywords": [
+    "immobile",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Frostbite the strongest enemy.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "eye",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:frostfang_wolf",
+   "name": "Frostfang Wolf",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "regeneration",
+    "lurk"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Frostbite the weakest enemy.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "claw",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:rime_stalker",
+   "name": "Rime Stalker",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "quick_attack",
+    "lurk"
+   ],
+   "abilities": [
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you Frostbite an enemy, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "claw",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:cairn_keeper",
+   "name": "Cairn-Keeper",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "deathless"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "barrier",
+       "duration": "round",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "allies"
+         },
+         "op": "==",
+         "right": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: If you have exactly 1 ally, grant it Barrier.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:glacier_ox",
+   "name": "Glacier Ox",
+   "type": "unit",
+   "cost": 4,
+   "power": 1,
+   "health": 5,
+   "keywords": [
+    "formidable"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, grant me +0|+1.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:hoarfrost_bulwark",
+   "name": "Hoarfrost Bulwark",
+   "type": "unit",
+   "cost": 4,
+   "power": 2,
+   "health": 6,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "self",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant me Barrier.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:moraine_druid",
+   "name": "Moraine Druid",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Gain 1 mana gem.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "spiral",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:avalanche_ram",
+   "name": "Avalanche Ram",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 4,
+   "keywords": [
+    "overwhelm",
+    "titanic"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "gems"
+         },
+         "op": ">=",
+         "right": 8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: If you have 8 or more mana gems, grant me +2|+2.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:rimebound_watcher",
+   "name": "Rimebound Watcher",
+   "type": "unit",
+   "cost": 5,
+   "power": 3,
+   "health": 7,
+   "keywords": [
+    "spirit",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_block",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "event_unit"
+      }
+     ]
+    }
+   ],
+   "text": "When I block: Frostbite the attacker.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "eye",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:barrow_giant",
+   "name": "Barrow Giant",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "titanic",
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Frostbite the two strongest enemies.",
+   "rarity": "epic",
+   "region": "Frostmere",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:glacier_matriarch",
+   "name": "Glacier Matriarch",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "titanic",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Frostbite all enemies.",
+   "rarity": "legendary",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:frozen_grasp",
+   "name": "Frozen Grasp",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Frostbite an enemy and grant it Vulnerable this round.",
+   "effects": [
+    {
+     "op": "frostbite",
+     "target": "chosen"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "vulnerable",
+     "duration": "round"
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:shield_of_rime",
+   "name": "Shield of Rime",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Grant an ally Barrier this round and +0|+1.",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "barrier",
+     "duration": "round"
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 0,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:hibernate",
+   "name": "Hibernate",
+   "type": "spell",
+   "cost": 3,
+   "speed": "burst",
+   "text": "Heal an ally fully and grant it Deathless this round.",
+   "effects": [
+    {
+     "op": "heal",
+     "target": "chosen",
+     "amount": 30
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "deathless",
+     "duration": "round"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "moon",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:longest_night",
+   "name": "The Longest Night",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "text": "Grant your allies +0|+2 and Regeneration.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 0,
+     "health": 2,
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "regeneration",
+     "duration": "permanent"
+    }
+   ],
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "moon",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:rimefall",
+   "name": "Rimefall",
+   "type": "spell",
+   "cost": 6,
+   "speed": "slow",
+   "text": "Deal 2 to all enemies, then Frostbite the strongest enemy and grant it Vulnerable this round.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    },
+    {
+     "op": "frostbite",
+     "target": "strongest_enemy"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "strongest_enemy",
+     "keyword": "vulnerable",
+     "duration": "round"
+    }
+   ],
+   "rarity": "epic",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:hollow_of_winter",
+   "name": "Hollow of Winter",
+   "type": "landmark",
+   "cost": 3,
+   "text": "Countdown 2: Summon a Rimebound Watcher.",
+   "abilities": [
+    {
+     "trigger": "on_countdown",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:rimebound_watcher"
+      }
+     ]
+    }
+   ],
+   "countdown": 2,
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:glacier_shield",
+   "name": "Glacier Shield",
+   "type": "equipment",
+   "cost": 3,
+   "power": 0,
+   "health": 2,
+   "keywords": [
+    "formidable"
+   ],
+   "abilities": [],
+   "text": "",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:rime_idol",
+   "name": "Rime Idol",
+   "type": "unit",
+   "cost": 1,
+   "power": 0,
+   "health": 2,
+   "keywords": [
+    "immobile"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your strongest ally +0|+1.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "eye",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:blizzard_phantom",
+   "name": "Blizzard Phantom",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "ephemeral"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Frostbite the strongest enemy.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:shardhide_mammoth",
+   "name": "Shardhide Mammoth",
+   "type": "unit",
+   "cost": 6,
+   "power": 2,
+   "health": 7,
+   "keywords": [
+    "formidable",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, grant me +0|+1.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "horns",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:oath_of_the_pass",
+   "name": "Oath of the Pass",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Grant an ally +0|+3. If it's your only ally, also grant it Formidable.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 0,
+     "health": 3,
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "formidable",
+     "duration": "permanent",
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "art": {
+    "motif": "banner",
+    "hue": 200
+   }
+  }
+ ]
+}

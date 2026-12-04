@@ -1,0 +1,785 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:bramble_shrew",
+   "name": "Bramble Shrew",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:thistling"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Summon a Thistling.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:dew_sprite",
+   "name": "Dew Sprite",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "spirit",
+    "hallowed"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal your Nexus 2.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "wave",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:mossback_toad",
+   "name": "Mossback Toad",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "bloom",
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "bloom",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When I survive damage, give me Bloom 1.",
+   "stacks": {
+    "bloom": 1
+   },
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "spiral",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:herbwife",
+   "name": "Herbwife",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "support"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "round"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally +0|+2 this round and heal your Nexus 1.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "lantern",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:hedgerow_archer",
+   "name": "Hedgerow Archer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "scout",
+    "impact"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "vulnerable",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to the weakest enemy and grant it Vulnerable this round.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "blade",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:briar_guardian",
+   "name": "Briar Guardian",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "tough",
+    "oathbound"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally blocks, grant it +0|+2 this round.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:root_warden",
+   "name": "Root Warden",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "landmarks"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: If you have a landmark, grant me +1|+1.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "spiral",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:stonewright",
+   "name": "Stonewright",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Advance your landmarks 2.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "art": {
+    "motif": "anvil",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:greatantler_stag",
+   "name": "Greatantler Stag",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "bloom",
+    "evolve"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "other_allies",
+       "keyword": "bloom",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Give my other allies Bloom 1.",
+   "stacks": {
+    "bloom": 1
+   },
+   "rarity": "rare",
+   "region": "Thornwild",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:warren_matriarch",
+   "name": "Warren Matriarch",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "muster"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:thistling"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": "<=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "text": "Round End: If you have 3 or fewer allies, summon a Thistling.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:glenwood_guardian",
+   "name": "Glenwood Guardian",
+   "type": "unit",
+   "cost": 5,
+   "power": 3,
+   "health": 6,
+   "keywords": [
+    "support",
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally +2|+2 this round.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:oakheart_ancient",
+   "name": "Oakheart Ancient",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "bloom",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "other_allies",
+       "keyword": "bloom",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Give my other allies Bloom 1.",
+   "stacks": {
+    "bloom": 1
+   },
+   "rarity": "epic",
+   "region": "Thornwild",
+   "art": {
+    "motif": "spiral",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:hearthgreen_elder",
+   "name": "Hearthgreen Elder",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 6,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant my other allies +1|+1.",
+   "rarity": "legendary",
+   "region": "Thornwild",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:overgrowth",
+   "name": "Overgrowth",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Give an ally Bloom 2.",
+   "effects": [
+    {
+     "op": "add_stacks",
+     "target": "chosen",
+     "keyword": "bloom",
+     "amount": 2
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "art": {
+    "motif": "spiral",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:shared_supper",
+   "name": "Shared Supper",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Heal your allies 2. If you have 4 or more allies, draw 1.",
+   "effects": [
+    {
+     "op": "heal",
+     "target": "all_allies",
+     "amount": 2
+    },
+    {
+     "op": "draw",
+     "amount": 1,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ],
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "lantern",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:bramble_snare",
+   "name": "Bramble Snare",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Grant an enemy -2|-0 and Vulnerable this round.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": -2,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "vulnerable",
+     "duration": "round"
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:raise_the_hall",
+   "name": "Raise the Hall",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Advance your landmarks 1. Draw 1.",
+   "effects": [
+    {
+     "op": "advance_countdown",
+     "target": "all_ally_landmarks",
+     "amount": 1
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "anvil",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:wild_hunt",
+   "name": "The Wild Hunt",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "text": "Give your allies Bloom 1 and grant them Overwhelm this round.",
+   "effects": [
+    {
+     "op": "add_stacks",
+     "target": "all_allies",
+     "keyword": "bloom",
+     "amount": 1
+    },
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "overwhelm",
+     "duration": "round"
+    }
+   ],
+   "rarity": "epic",
+   "region": "Thornwild",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:wildflower_meadow",
+   "name": "Wildflower Meadow",
+   "type": "landmark",
+   "cost": 3,
+   "text": "Round Start: Grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "rarity": "rare",
+   "region": "Thornwild",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:antler_mask",
+   "name": "Carved Antler Mask",
+   "type": "equipment",
+   "cost": 3,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "bloom"
+   ],
+   "abilities": [],
+   "text": "",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:thornback_boar",
+   "name": "Thornback Boar",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "brash",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "bloom",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, give me Bloom 1.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "horns",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:gnarlwood_sentinel",
+   "name": "Gnarlwood Sentinel",
+   "type": "unit",
+   "cost": 4,
+   "power": 1,
+   "health": 4,
+   "keywords": [
+    "formidable",
+    "bloom"
+   ],
+   "abilities": [],
+   "stacks": {
+    "bloom": 1
+   },
+   "rarity": "rare",
+   "region": "Thornwild",
+   "art": {
+    "motif": "spiral",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:old_scarecrow",
+   "name": "Old Scarecrow",
+   "type": "unit",
+   "cost": 2,
+   "power": 0,
+   "health": 3,
+   "keywords": [
+    "immobile"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Grant your other allies +0|+1.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "eye",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:harvest_festival",
+   "name": "Harvest Festival",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "text": "Summon 2 Thistlings, then grant your allies +1|+1 this round.",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "base:thistling",
+     "count": 2
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "round"
+    }
+   ],
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "sun",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:hedge_wisp",
+   "name": "Will-o'-the-Hedge",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "ephemeral",
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:thistling"
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, summon a Thistling.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "art": {
+    "motif": "lantern",
+    "hue": 105
+   }
+  }
+ ]
+}

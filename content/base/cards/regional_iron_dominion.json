@@ -1,0 +1,844 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:sworn_second",
+   "name": "Sworn Second",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "oathbound",
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Grant your champions +1|+1.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:shieldwall_recruit",
+   "name": "Shieldwall Recruit",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "allies"
+         },
+         "op": ">=",
+         "right": 2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: If you have another ally, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:dominion_drummer",
+   "name": "Dominion Drummer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "support"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "challenger",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally Challenger this round.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:pikeline_lancer",
+   "name": "Pikeline Lancer",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "scout"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "vulnerable",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant the strongest enemy Vulnerable this round.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "blade",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:honor_guard",
+   "name": "Honor Guard",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "oathbound"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 0,
+       "health": 2,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Grant your champions +0|+2 this round.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:duel_marshal",
+   "name": "Duel Marshal",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "vulnerable",
+       "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "rally"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "source_is_attacking"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When I attack: Grant the strongest enemy Vulnerable this round. When I kill a unit while attacking, Rally (once each round).",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:banner_captain",
+   "name": "Banner Captain",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "support",
+    "hallowed"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally +2|+0 this round.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:legion_quartermaster",
+   "name": "Legion Quartermaster",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "support"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier"
+      }
+     ]
+    }
+   ],
+   "text": "Support: Summon a Legion Soldier.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "anvil",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:twin_blade_adept",
+   "name": "Twin-Blade Adept",
+   "type": "unit",
+   "cost": 4,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "double_attack",
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, grant me +1|+0.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "blade",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:dominion_centurion",
+   "name": "Dominion Centurion",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "muster"
+   ],
+   "abilities": [],
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:oathkeeper_knight",
+   "name": "Oathkeeper Knight",
+   "type": "unit",
+   "cost": 5,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "oathbound",
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your champions +1|+1.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:legion_tribune",
+   "name": "Legion Tribune",
+   "type": "unit",
+   "cost": 5,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "hallowed"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon 2 Legion Soldiers. Round End: Grant your other allies +1|+0.",
+   "rarity": "epic",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:grand_marshal",
+   "name": "Grand Marshal of the Iron Road",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier",
+       "count": {
+        "sub": [
+         6,
+         {
+          "add": [
+           {
+            "count": "allies"
+           },
+           {
+            "count": "landmarks"
+           }
+          ]
+         }
+        ]
+       },
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "add": [
+           {
+            "count": "allies"
+           },
+           {
+            "count": "landmarks"
+           }
+          ]
+         },
+         "op": "<",
+         "right": 6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Fill your board with Legion Soldiers. When I attack: Grant my other allies +1|+0 this round.",
+   "rarity": "legendary",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:hold_the_line",
+   "name": "Hold the Line",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Grant your allies +0|+2 this round. If you have 4 or more allies, also grant them Tough this round.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 0,
+     "health": 2,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "tough",
+     "duration": "round",
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ],
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:gauntlet_thrown",
+   "name": "Gauntlet Thrown",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Grant an enemy Vulnerable this round. Grant your strongest ally +2|+0 this round.",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "vulnerable",
+     "duration": "round"
+    },
+    {
+     "op": "buff",
+     "target": "strongest_ally",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "blade",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:veterans_honor",
+   "name": "Veteran's Honor",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Grant an ally +1|+1 and Legacy.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "legacy",
+     "duration": "permanent"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:iron_discipline",
+   "name": "Iron Discipline",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "text": "Grant your allies +1|+1.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
+    }
+   ],
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "anvil",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:sound_the_charge",
+   "name": "Sound the Charge",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "text": "Rally. Grant your allies +2|+0 this round.",
+   "effects": [
+    {
+     "op": "rally"
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    }
+   ],
+   "rarity": "epic",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:drill_yard",
+   "name": "Drill Yard",
+   "type": "landmark",
+   "cost": 2,
+   "text": "Round Start: If you have 2 or more allies, grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "allies"
+         },
+         "op": ">=",
+         "right": 2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "anvil",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:legion_standard",
+   "name": "Legion Standard",
+   "type": "equipment",
+   "cost": 2,
+   "power": 0,
+   "health": 2,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_equip",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier"
+      }
+     ]
+    }
+   ],
+   "text": "When equipped: Summon a Legion Soldier.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:shield_brother",
+   "name": "Shield-Brother",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "oathbound",
+    "hallowed"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "champion_on_board"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: If you have a champion on the board, grant me +1|+1.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:line_captain",
+   "name": "Line Captain",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "scout",
+    "support"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "scout",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally Scout and +1|+0 this round.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "crown",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:volunteers",
+   "name": "Volunteers",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Summon a Legion Soldier. If you have a champion on the board, summon 2 instead.",
+   "effects": [
+    {
+     "op": "summon",
+     "card": "base:legion_soldier",
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "champion_on_board"
+       }
+      }
+     ]
+    },
+    {
+     "op": "summon",
+     "card": "base:legion_soldier",
+     "count": 2,
+     "conditions": [
+      {
+       "type": "champion_on_board"
+      }
+     ]
+    }
+   ],
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:siege_ballista",
+   "name": "Siege Ballista",
+   "type": "unit",
+   "cost": 2,
+   "power": 0,
+   "health": 4,
+   "keywords": [
+    "immobile"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When an ally attacks, deal 1 to the weakest enemy. Once each round.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "art": {
+    "motif": "anvil",
+    "hue": 30
+   }
+  }
+ ]
+}

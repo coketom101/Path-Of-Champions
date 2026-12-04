@@ -1,0 +1,766 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:bog_lantern",
+   "name": "Bog Lantern",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "spirit",
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Corrupt a random enemy.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "lantern",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:witherroot_crawler",
+   "name": "Witherroot Crawler",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Give the strongest enemy Wither 1.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "spiral",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:rot_hound",
+   "name": "Rot Hound",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "last_breath",
+    "cant_block"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "random_enemy",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Give a random enemy Wither 1.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "claw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:fen_haunt",
+   "name": "Fen Haunt",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 2,
+   "keywords": [
+    "ephemeral",
+    "spirit",
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ],
+   "text": "Last Breath: Summon a Wisp.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:nightmare_foal",
+   "name": "Nightmare Foal",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "fearsome",
+    "pickpocket"
+   ],
+   "abilities": [],
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "horns",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:gibbet_lantern",
+   "name": "Gibbet Lantern",
+   "type": "unit",
+   "cost": 2,
+   "power": 0,
+   "health": 3,
+   "keywords": [
+    "immobile"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When an ally dies, Corrupt a random enemy. Once each round.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "lantern",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:marrow_witch",
+   "name": "Marrow Witch",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "random_enemy",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ],
+   "text": "When an ally dies, give a random enemy Wither 1. Twice each round.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:blight_leech",
+   "name": "Blight Leech",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "corrupted"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When summoned: Corrupt the strongest enemy. When a Corrupted enemy dies, draw 1. Once each round.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "maw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:gloomcaller",
+   "name": "Gloomcaller",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "fearsome",
+    "lurk"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Stun the weakest enemy.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:swamp_broodmother",
+   "name": "Swamp Broodmother",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "brood"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, grant me +1|+0.",
+   "stacks": {
+    "brood": 2
+   },
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "maw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:barrow_wight",
+   "name": "Barrow Wight",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 3,
+   "keywords": [
+    "deathless",
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "random_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, Corrupt a random enemy.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:mourning_bride",
+   "name": "The Mourning Bride",
+   "type": "unit",
+   "cost": 5,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "spirit",
+    "gloom"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "allies_died"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "text": "Round End: If 3 or more allies have died this battle, revive your most recently dead ally.",
+   "rarity": "epic",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "moon",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:drowned_king",
+   "name": "The Drowned King",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "fearsome",
+    "spirit",
+    "last_breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 2,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "dead_allies"
+         },
+         "op": ">=",
+         "right": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "trigger": "on_death",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Revive your 2 most recently dead allies. Last Breath: Give all enemies Wither 1.",
+   "rarity": "legendary",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "crown",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:bitter_offering",
+   "name": "Bitter Offering",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Kill an ally, then give the strongest enemy Wither 2.",
+   "effects": [
+    {
+     "op": "kill",
+     "target": "chosen"
+    },
+    {
+     "op": "add_stacks",
+     "target": "strongest_enemy",
+     "keyword": "wither",
+     "amount": 2
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:night_terrors",
+   "name": "Night Terrors",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Stun an enemy. If it has 3 or less Power, Corrupt it too.",
+   "effects": [
+    {
+     "op": "stun",
+     "target": "chosen"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "corrupted",
+     "duration": "permanent",
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "chosen"
+       },
+       "op": "<=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:black_bile",
+   "name": "Black Bile",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Give an enemy Wither 2.",
+   "effects": [
+    {
+     "op": "add_stacks",
+     "target": "chosen",
+     "keyword": "wither",
+     "amount": 2
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "spiral",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:rot_and_ruin",
+   "name": "Rot and Ruin",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "text": "Give all enemies Wither 1 and Corrupt them.",
+   "effects": [
+    {
+     "op": "add_stacks",
+     "target": "all_enemies",
+     "keyword": "wither",
+     "amount": 1
+    },
+    {
+     "op": "grant_keyword",
+     "target": "all_enemies",
+     "keyword": "corrupted",
+     "duration": "permanent"
+    }
+   ],
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:bone_choir",
+   "name": "Bone Choir",
+   "type": "spell",
+   "cost": 6,
+   "speed": "slow",
+   "text": "Revive your 3 most recently dead allies.",
+   "effects": [
+    {
+     "op": "revive",
+     "count": 3
+    }
+   ],
+   "rarity": "epic",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:charnel_pit",
+   "name": "Charnel Pit",
+   "type": "landmark",
+   "cost": 2,
+   "text": "When an ally dies, advance your landmarks 1. Countdown 4: Revive your 2 most recently dead allies.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "on_countdown",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "countdown": 4,
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:gravebinders_chain",
+   "name": "Gravebinder's Chain",
+   "type": "equipment",
+   "cost": 2,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "deathless"
+   ],
+   "abilities": [],
+   "text": "",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:spectral_hound",
+   "name": "Spectral Hound",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "ephemeral",
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, summon a Wisp.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "claw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:rotfly_swarm",
+   "name": "Rotfly Swarm",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "brood"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 1 to me.",
+   "stacks": {
+    "brood": 2
+   },
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "maw",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:mire_lurker",
+   "name": "Mire Lurker",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "lurk",
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_enemy",
+       "keyword": "wither",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Give the weakest enemy Wither 1.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "eye",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:wisp_caller",
+   "name": "Wisp-Caller",
+   "type": "unit",
+   "cost": 3,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "spirit"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Summon a Wisp.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "art": {
+    "motif": "lantern",
+    "hue": 275
+   }
+  }
+ ]
+}
