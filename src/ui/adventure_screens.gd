@@ -43,9 +43,14 @@ func _layout(title):
 	page.add_theme_constant_override("separation", 10)
 	ui.screen_root.add_child(page)
 	var s = run().state
+	# the title bar: a dark strip with a gold hairline, holding Back, the titles and the run's numbers as chips
+	var strip = PanelContainer.new()
+	strip.name = "TitleBar"
+	strip.add_theme_stylebox_override("panel", UITheme.title_bar())
+	page.add_child(strip)
 	var top = HBoxContainer.new()
-	top.add_theme_constant_override("separation", 18)
-	page.add_child(top)
+	top.add_theme_constant_override("separation", 12)
+	strip.add_child(top)
 	if not run().is_over():
 		var back = ui._add_button(top, "Back", ui.show_menu)
 		UITheme.back(back)
@@ -56,8 +61,8 @@ func _layout(title):
 	titles.add_theme_constant_override("separation", -4)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(titles)
-	UITheme.caption(ui._add_label(titles, run().adventure()["name"].to_upper(), 13))
-	UITheme.heading(ui._add_label(titles, title.to_upper(), 30), 30, UITheme.GOLD, 5, 700)
+	UITheme.caption(ui._add_label(titles, run().adventure()["name"].to_upper(), 12))
+	UITheme.heading(ui._add_label(titles, title.to_upper(), 26), 26, UITheme.GOLD, 5, 700)
 	for pill in [["NEXUS", "%d / %d" % [s["nexus"], s["max_nexus"]], Color("#ffd27a")], ["GOLD", str(s["gold"]), UITheme.GOLD_BRIGHT],
 			["DECK", str(s["deck"].size()), Color("#a8c4ff")], ["POWERS", str(s["powers"].size() + s.get("relics", []).size()), Color("#d8a8ff")],
 			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
@@ -71,7 +76,9 @@ func _layout(title):
 	main.add_theme_constant_override("separation", 10)
 	columns.add_child(main)
 	var side_panel = PanelContainer.new()
+	side_panel.name = "RunPanel"
 	side_panel.custom_minimum_size.x = 270
+	side_panel.add_theme_stylebox_override("panel", UITheme.glass())
 	columns.add_child(side_panel)
 	var side = VBoxContainer.new()
 	side.add_theme_constant_override("separation", 6)
@@ -93,29 +100,33 @@ func _layout(title):
 
 func _pill(parent, name, value, color):
 	var p = PanelContainer.new()
-	var st = UITheme.box(Color(0.03, 0.05, 0.15, 0.85), Color("#2a3770"), 1, 16)
-	st.content_margin_left = 14
-	st.content_margin_right = 14
+	var st = UITheme.box(Color(0.03, 0.04, 0.12, 0.85), Color(color, 0.35), 1, 14)
+	st.content_margin_left = 10
+	st.content_margin_right = 10
+	st.content_margin_top = 2
+	st.content_margin_bottom = 2
 	p.add_theme_stylebox_override("panel", st)
 	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	parent.add_child(p)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	p.add_child(row)
-	UITheme.caption(ui._add_label(row, name, 11), UITheme.DIM)
-	var v = ui._add_label(row, value, 18)
-	UITheme.heading(v, 18, color, 1, 800)
+	UITheme.caption(ui._add_label(row, name, 10), UITheme.DIM)
+	var v = ui._add_label(row, value, 16)
+	UITheme.heading(v, 16, color, 1, 800)
 
 func _build_sidebar(side):
 	var s = run().state
-	UITheme.caption(ui._add_label(side, "DETAILS", 13))
+	side.add_theme_constant_override("separation", 8)
+	side.add_child(UITheme.SectionTitle.new("Details"))
 	detail_label = ui._add_label(side, "Hover over anything to see its details.", 13)
-	detail_label.custom_minimum_size.y = 110
-	UITheme.caption(ui._add_label(side, "POWERS AND RELICS", 13))
-	if s["powers"].is_empty() and s.get("relics", []).is_empty():
+	detail_label.custom_minimum_size.y = 96
+	var owned = s["powers"] + s.get("relics", [])
+	side.add_child(UITheme.SectionTitle.new("Powers and relics", str(owned.size()) if not owned.is_empty() else ""))
+	if owned.is_empty():
 		ui._add_label(side, "(none yet)", 13, ui.DIM_COLOR)
 	var shown = {}
-	for id in s["powers"] + s.get("relics", []):
+	for id in owned:
 		if shown.has(id):
 			continue
 		shown[id] = true
@@ -123,12 +134,69 @@ func _build_sidebar(side):
 		var copies = s["powers"].count(id)
 		var l = ui._add_label(side, "%s%s  -  %s" % [p["name"], "" if copies < 2 else " x%d" % copies, p["text"]], 12)
 		l.add_theme_color_override("font_color", {"rare": Color("#8fc0ff"), "epic": Color("#d0a0ff"), "legendary": UITheme.GOLD_BRIGHT}.get(p.get("rarity", "common"), UITheme.TEXT))
-	UITheme.caption(ui._add_label(side, "DECK", 13))
+	side.add_child(UITheme.SectionTitle.new("Deck", str(s["deck"].size())))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	side.add_child(scroll)
-	ui._add_label(scroll, CardView.join_lines(deck_summary()), 12).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var rows = VBoxContainer.new()
+	rows.name = "DeckRows"
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 3)
+	scroll.add_child(rows)
+	for line in deck_rows():
+		rows.add_child(_deck_row(line))
+
+# The deck as rows for the run panel: [{id, name, cost, copies, items}] by cost, then name.
+func deck_rows() -> Array:
+	var counts = {}
+	for id in run().state["deck"]:
+		counts[id] = counts.get(id, 0) + 1
+	var ids = counts.keys()
+	ids.sort_custom(func(a, b): return [db().cards[a]["cost"], db().cards[a]["name"]] < [db().cards[b]["cost"], db().cards[b]["name"]])
+	var out = []
+	for id in ids:
+		var names = []
+		for iid in db().cards[id].get("items", []):
+			names.append(db().items.get(iid, {}).get("name", iid))
+		out.append({"id": id, "name": db().cards[id]["name"], "cost": int(db().cards[id]["cost"]), "copies": counts[id], "items": names})
+	return out
+
+# One deck row: a cost gem, the name (items under it) and the number of copies, on a slim dark bar
+# tinted at its left edge by the card's type.
+func _deck_row(line):
+	var bar = PanelContainer.new()
+	var st = UITheme.box(Color(0.05, 0.06, 0.16, 0.85), Color(0, 0, 0, 0), 0, 6)
+	st.border_width_left = 3
+	var data = db().cards[line["id"]]
+	st.border_color = ui.CardWidget.FRAME_COLORS.get(CardView.kind_of(data), ui.CardWidget.FRAME_COLORS["unit"])
+	st.content_margin_left = 6
+	st.content_margin_right = 8
+	st.content_margin_top = 2
+	st.content_margin_bottom = 2
+	bar.add_theme_stylebox_override("panel", st)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	bar.add_child(row)
+	var gem = PanelContainer.new()
+	var gs = UITheme.box(Color("#13245e"), Color(UITheme.GOLD, 0.7), 1, 11)
+	gs.content_margin_left = 0
+	gs.content_margin_right = 0
+	gem.add_theme_stylebox_override("panel", gs)
+	gem.custom_minimum_size = Vector2(22, 22)
+	row.add_child(gem)
+	var c = ui._add_label(gem, str(line["cost"]), 12)
+	c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UITheme.heading(c, 12, Color.WHITE, 0, 800)
+	var name = ui._add_label(row, line["name"] + ("" if line["items"].is_empty() else "\n+ " + ", ".join(PackedStringArray(line["items"]))), 12)
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var n = ui._add_label(row, "x%d" % line["copies"], 12, UITheme.GOLD_BRIGHT if line["copies"] > 1 else UITheme.DIM)
+	n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_hover(bar, "%s (%d): %s" % [line["name"], line["cost"], data.get("text", "")])
+	bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	return bar
 
 func deck_summary():
 	var counts = {}
@@ -165,9 +233,20 @@ func show_map():
 			var hint = ui._add_label(main, "A secret stop is hidden on this road. To find it: %s." % run().secret_hint(n), 13, Color(0.78, 0.6, 1.0))
 			hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			break
+	# the map sits on a glass panel under a section title, like the run panel beside it
+	var panel = PanelContainer.new()
+	panel.name = "MapPanel"
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
+	var inner = VBoxContainer.new()
+	inner.add_theme_constant_override("separation", 6)
+	panel.add_child(inner)
+	var stops = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
+	inner.add_child(UITheme.SectionTitle.new("The road", "%d of %d stops" % [run().state["completed"].size(), stops.size()]))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main.add_child(scroll)
+	inner.add_child(scroll)
 	var view = MapView.new()
 	scroll.add_child(view)
 	var nodes = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
@@ -281,10 +360,22 @@ func show_reward():
 		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
 	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
 		prompts["champion"] = "Choose a support champion. Their card and signature cards join your deck, armed with items."
+	# the choices sit on a glass panel under a section title, with the prompt over them
+	var panel = PanelContainer.new()
+	panel.name = "RewardPanel"
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
+	main = box
+	var kinds = {"card": "Card reward", "power": "Power reward", "item": "Item reward", "upgrade": "Upgrade", "relic": "Relic",
+		"champion": "Support champion"}
+	box.add_child(UITheme.SectionTitle.new(kinds.get(offer["kind"], "Reward"), "%d to choose from" % offer["options"].size()))
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var gap = Control.new()
-	gap.custom_minimum_size.y = 30
+	gap.custom_minimum_size.y = 14
 	main.add_child(gap)
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -321,6 +412,8 @@ func show_reward():
 	rb.custom_minimum_size.x = 180
 	rb.disabled = run().why_cannot_reroll() != ""
 	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
+	if not rb.disabled:
+		UITheme.primary(rb)
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
 	ui.render_count += 1
 
@@ -572,10 +665,19 @@ func show_shop():
 	var parts = _layout("Shop")
 	var main = parts[0]
 	ui._add_label(main, "Buy cards, powers and items with gold. You may also remove one card from your deck.", 16, ui.PROMPT_COLOR)
+	# the wares sit on a glass counter under a "For sale" title
+	var counter = PanelContainer.new()
+	counter.name = "ShopCounter"
+	counter.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(counter)
+	var ware_box = VBoxContainer.new()
+	ware_box.add_theme_constant_override("separation", 8)
+	counter.add_child(ware_box)
+	ware_box.add_child(UITheme.SectionTitle.new("For sale", str(offer["items"].filter(func(x): return not x["sold"]).size())))
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 22)
-	main.add_child(row)
+	ware_box.add_child(row)
 	for i in range(offer["items"].size()):
 		var item = offer["items"][i]
 		var why = run().why_cannot_buy(i)
@@ -596,14 +698,12 @@ func show_shop():
 			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
 			b = ui._card_widget(col, info, "playable" if why == "" else "none", Vector2(150, 210), false, _on_buy.bind(i), detail)
 			_hover(b, detail)
-		var tag = ui._add_label(col, price.to_upper(), 15)
-		UITheme.heading(tag, 15, UITheme.GOLD_BRIGHT if why == "" else UITheme.FAINT, 2, 800)
-		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(_price_chip(price.to_upper(), why == "", item["sold"]))
 		if why != "":
 			b.dim = true
 	var removed = offer["removed"]
-	UITheme.caption(ui._add_label(main, "CARD REMOVAL: ALREADY USED HERE" if removed else
-		"REMOVE A CARD FOR %d GOLD" % offer["removal_price"], 13))
+	main.add_child(UITheme.SectionTitle.new("Card removal: already used here" if removed else
+		"Remove a card for %d gold" % offer["removal_price"]))
 	if not removed:
 		var flow = HFlowContainer.new()
 		flow.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -623,6 +723,38 @@ func show_shop():
 	main.add_child(leave_row)
 	UITheme.primary(ui._add_button(leave_row, "Leave shop", _on_leave)).custom_minimum_size.x = 180
 	ui.render_count += 1
+
+# A price under a ware: a gold coin and the price in a dark capsule (faint when it cannot be bought, SOLD when gone).
+func _price_chip(text, can_buy, sold):
+	var holder = CenterContainer.new()
+	var chip = PanelContainer.new()
+	chip.name = "Price"
+	var st = UITheme.box(Color(0.03, 0.04, 0.12, 0.92), Color(UITheme.GOLD, 0.75 if can_buy else 0.25), 1, 13)
+	st.content_margin_left = 10
+	st.content_margin_right = 12
+	st.content_margin_top = 2
+	st.content_margin_bottom = 2
+	chip.add_theme_stylebox_override("panel", st)
+	holder.add_child(chip)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	chip.add_child(row)
+	if not sold:
+		var coin = Coin.new()
+		coin.custom_minimum_size = Vector2(16, 16)
+		coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(coin)
+	var l = ui._add_label(row, text, 14)
+	UITheme.heading(l, 14, UITheme.GOLD_BRIGHT if can_buy else UITheme.FAINT, 2, 800)
+	return holder
+
+class Coin extends Control:
+	func _draw():
+		var c = size / 2
+		var r = min(size.x, size.y) / 2 - 1
+		draw_circle(c, r, Color("#8a6420"))
+		draw_circle(c, r * 0.8, Color("#e2b85a"))
+		draw_arc(c, r * 0.55, 0, TAU, 16, Color("#8a6420"), 1.2, true)
 
 func _on_buy(i):
 	var why = run().why_cannot_buy(i)
@@ -665,16 +797,25 @@ func show_removal():
 	var left = int(offer.get("left", 0))
 	var head = ui._add_label(main, "Remove up to %d more card%s from your deck. Click a card to remove it." % [left, "" if left == 1 else "s"], 16, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var panel = PanelContainer.new()
+	panel.name = "RemovalPanel"
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
+	var inner = VBoxContainer.new()
+	inner.add_theme_constant_override("separation", 6)
+	panel.add_child(inner)
+	var deck = run().state["deck"]
+	inner.add_child(UITheme.SectionTitle.new("Your deck", "%d cards" % deck.size()))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	main.add_child(scroll)
+	inner.add_child(scroll)
 	var flow = HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	flow.add_theme_constant_override("h_separation", 12)
 	flow.add_theme_constant_override("v_separation", 12)
 	scroll.add_child(flow)
-	var deck = run().state["deck"]
 	var shown = {}
 	for i in range(deck.size()):
 		if shown.has(deck[i]):
@@ -705,9 +846,13 @@ func _on_purge(i):
 
 # A painted scene with a title and text; returns the column to put choices in.
 func _scene(main, title, text, kind):
+	var panel = PanelContainer.new()
+	panel.name = "ScenePanel"
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 24)
-	main.add_child(row)
+	panel.add_child(row)
 	var art = ui.CardWidget.new()
 	art.custom_minimum_size = Vector2(360, 300)
 	art.size = art.custom_minimum_size

@@ -8,6 +8,7 @@ const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const SimScreen = preload("res://src/ui/sim_screen.gd")
+const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HistoryScreen = preload("res://src/ui/history_screen.gd")
 const TournamentScreen = preload("res://src/ui/tournament_screen.gd")
@@ -45,18 +46,22 @@ func _header(title, back = true, back_to = null):
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 12)
 	ui.screen_root.add_child(page)
+	# the title bar: a dark strip across the screen with a gold hairline under it
+	var strip = PanelContainer.new()
+	strip.name = "TitleBar"
+	strip.add_theme_stylebox_override("panel", UITheme.title_bar())
+	page.add_child(strip)
 	var top = HBoxContainer.new()
 	top.add_theme_constant_override("separation", 22)
-	page.add_child(top)
+	strip.add_child(top)
 	if back:
 		var b = ui._add_button(top, "Back", ui.show_menu if back_to == null else back_to)
 		UITheme.back(b)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var t = ui._add_label(top, title.to_upper(), 30, UITheme.GOLD)
-	UITheme.heading(t, 34, UITheme.GOLD, 5, 700)
+	UITheme.heading(t, 28, UITheme.GOLD, 5, 700)
 	t.autowrap_mode = TextServer.AUTOWRAP_OFF
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	page.add_child(_rule())
 	if ui.message != "":
 		ui._add_label(page, ui.message, 15, UITheme.GOLD)
 	return page
@@ -236,57 +241,40 @@ func show_adventures():
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	page.add_child(scroll)
-	var list = VBoxContainer.new()
+	# a grid of picture tiles, three across: click one to choose a champion for it
+	var list = GridContainer.new()
+	list.columns = 3
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 12)
+	list.add_theme_constant_override("h_separation", 14)
+	list.add_theme_constant_override("v_separation", 14)
 	scroll.add_child(list)
 	for id in adventure_order():
 		var adv = db().adventures[id]
 		var why = prog().why_adventure_locked(id)
 		var diff = int(adv.get("difficulty", 1))
-		var panel = PanelContainer.new()
-		list.add_child(panel)
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 20)
-		panel.add_child(row)
-		var art = ui.CardWidget.new()
-		art.custom_minimum_size = Vector2(220, 150)
-		var art_info = {"art_only": true, "id": id, "kind": "landmark" if adv.get("nightmare", false) else ("spell" if diff >= 3 else "unit")}
-		if typeof(adv.get("art")) == TYPE_DICTIONARY:
-			art_info["art"] = adv["art"]
-		art_info["art_file"] = ArtFolder.find("adventures", id)
-		art.setup(art_info)
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		art.dim = why != ""
-		row.add_child(art)
-		var col = VBoxContainer.new()
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_theme_constant_override("separation", 5)
-		row.add_child(col)
-		var title = ui._add_label(col, adv["name"].to_upper(), 24)
-		UITheme.heading(title, 24, Color(0.9, 0.45, 0.5) if adv.get("nightmare", false) else UITheme.GOLD, 4, 700)
-		var meta = HBoxContainer.new()
-		meta.add_theme_constant_override("separation", 14)
-		col.add_child(meta)
-		meta.add_child(StarRow.make(diff, max(3, diff)))
-		var tags = []
-		if adv.has("region"):
-			tags.append(adv["region"])
-		if adv.get("nightmare", false):
-			tags.append("NIGHTMARE")
 		var done = int(ui.profile["adventures"]["completed"].get(id, 0))
-		tags.append("Completed %d time(s)" % done if done > 0 else "Not completed yet")
-		ui._add_label(meta, "  -  ".join(PackedStringArray(tags)), 13, UITheme.DIM)
-		ui._add_label(col, adv.get("description", ""), 14)
-		var foot = HBoxContainer.new()
-		foot.add_theme_constant_override("separation", 14)
-		col.add_child(foot)
+		var tile = ArtTile.new()
+		tile.name = "Adventure_" + id.replace(":", "_")
+		tile.custom_minimum_size = Vector2(392, 220)
+		tile.stars = diff
+		tile.star_total = max(3, diff)
+		tile.locked_reason = why
+		if adv.get("nightmare", false):
+			tile.tag = "NIGHTMARE"
+			tile.tag_color = Color(1.0, 0.45, 0.5)
+			tile.title_color = Color(1.0, 0.62, 0.62)
+		elif adv.has("region"):
+			tile.tag = str(adv["region"])
+		var count = "%d champions can go" % db().adventure_champions(adv).size()
+		var record = "Completed %d time(s)" % done if done > 0 else "Not completed yet"
+		tile.setup(adv["name"].to_upper(), [adv.get("description", ""), "%s  -  %s" % [record, count]], ArtFolder.find("adventures", id))
+		tile.tooltip_text = adv.get("description", "") if why == "" else "Locked: " + why
 		if why == "":
-			var go = ui._add_button(foot, "Choose champion", show_adventure_champions.bind(id))
-			UITheme.primary(go)
-			ui._add_label(foot, "%d champions can go" % db().adventure_champions(adv).size(), 12, UITheme.DIM)
+			tile.pressed.connect(show_adventure_champions.bind(id))
+			tile.pressed.connect(ui._click)
 		else:
-			UITheme.heading(ui._add_label(foot, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
+			tile.disabled = true
+		list.add_child(tile)
 	ui.render_count += 1
 
 func _adventure_tabs(page, active):
