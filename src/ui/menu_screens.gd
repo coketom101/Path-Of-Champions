@@ -10,6 +10,7 @@ const NodeButton = preload("res://src/ui/node_button.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const SimScreen = preload("res://src/ui/sim_screen.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
+const ArtBanner = preload("res://src/ui/art_banner.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HistoryScreen = preload("res://src/ui/history_screen.gd")
 const TournamentScreen = preload("res://src/ui/tournament_screen.gd")
@@ -515,11 +516,13 @@ func show_champions(champ_id = ""):
 
 func _roster(cols):
 	var panel = PanelContainer.new()
+	panel.name = "RosterPanel"
 	panel.custom_minimum_size.x = 250
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	cols.add_child(panel)
 	var v = VBoxContainer.new()
 	panel.add_child(v)
-	UITheme.caption(ui._add_label(v, "ROSTER", 13))
+	v.add_child(UITheme.SectionTitle.new("Roster"))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -659,9 +662,17 @@ func ids_sorted(list):
 
 func _champion_detail(box, id):
 	var c = db().champions[id]
+	# the hero area sits on a glass panel with the champion's painting fading in from the right
+	var hero_panel = PanelContainer.new()
+	hero_panel.name = "ChampionHero"
+	hero_panel.add_theme_stylebox_override("panel", UITheme.glass())
+	box.add_child(hero_panel)
+	var banner = ArtBanner.new()
+	banner.name = "HeroBanner"
+	hero_panel.add_child(banner.setup(db().art_file(c["card"])))
 	var hero = HBoxContainer.new()
 	hero.add_theme_constant_override("separation", 22)
-	box.add_child(hero)
+	hero_panel.add_child(hero)
 	var card_holder = Control.new()
 	card_holder.custom_minimum_size = Vector2(210, 296)
 	hero.add_child(card_holder)
@@ -724,10 +735,13 @@ func _champion_detail(box, id):
 	box.add_child(tabs)
 	for t in [["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"]]:
 		UITheme.tab(ui._add_button(tabs, t[1], _on_champion_tab.bind(id, t[0])), champion_tab == t[0]).custom_minimum_size = Vector2(0, 36)
-	box.add_child(_rule())
+	var body_panel = PanelContainer.new()
+	body_panel.name = "ChampionTabBody"
+	body_panel.add_theme_stylebox_override("panel", UITheme.glass())
+	box.add_child(body_panel)
 	var body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 8)
-	box.add_child(body)
+	body_panel.add_child(body)
 	match champion_tab:
 		"rewards":
 			for e in prog().all_rewards(id):
