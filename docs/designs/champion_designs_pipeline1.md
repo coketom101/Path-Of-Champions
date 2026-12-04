@@ -10,7 +10,7 @@ Written 2026-12-04 against main at 0.30 (EFFECT_ENGINE.md, CONTENT_SCHEMA.md, to
 - [At a glance](#at-a-glance)
 - [How to read the designs](#how-to-read-the-designs)
 - [1. Maren Quillwater: healing that hits back](#1-maren-quillwater-the-tidewell-physician)
-- [2. Hollis Graymourn: pay with your own Nexus](#2-hollis-graymourn-toll-keeper-of-duskmarrow)
+- [2. Aldous Graymourn: pay with your own Nexus](#2-aldous-graymourn-toll-keeper-of-duskmarrow)
 - [3. Anselm Rook: recall and replay](#3-anselm-rook-the-returning-tide)
 - [4. Garrow Thane: the lone champion](#4-garrow-thane-the-last-sentinel)
 - [5. Old Kettu: ramp into giants](#5-old-kettu-the-walking-hill)
@@ -28,7 +28,7 @@ Written 2026-12-04 against main at 0.30 (EFFECT_ENGINE.md, CONTENT_SCHEMA.md, to
 | # | Champion | Region (new) | Playstyle | Level-up | Engine work |
 |---|---|---|---|---|---|
 | 1 | Maren Quillwater | Wellmoor | Heal allies, heals turn into Nexus damage | 6 Mended (heals) | None needed. Optional: Lifesteal and drain count as heals |
-| 2 | Hollis Graymourn | Duskmarrow | Pay your own Nexus for power, Gloom | 8 Toll paid | None |
+| 2 | Aldous Graymourn | Duskmarrow | Pay your own Nexus for power, Gloom | 8 Toll paid | None |
 | 3 | Anselm Rook | Ebbmarch | Recall allies, replay When summoned effects | 4 Returns | None for the default text. Optional new target `weakest_other_ally` |
 | 4 | Garrow Thane | Cairnreach | One champion alone, buffed by spells | 3 Vigil | None |
 | 5 | Old Kettu | Barrowback Steppe | Gain mana gems, play giants | Start a round with 8+ gems | None. AI must value `gain_gem` |
@@ -40,14 +40,14 @@ Written 2026-12-04 against main at 0.30 (EFFECT_ENGINE.md, CONTENT_SCHEMA.md, to
 
 None of these overlaps the expansion batch 2 thread (landmark builders, discard, spell copying, swarm). The nearest neighbours in the current roster and how each design differs:
 - Maren vs Brisa: Brisa rewards casting spells on allies; Maren rewards any heal and turns heals into Nexus damage.
-- Hollis vs Veyra: Veyra damages her own units; Hollis spends his own Nexus.
+- Aldous vs Veyra: Veyra damages her own units; Aldous spends his own Nexus.
 - Garrow vs Varek: Varek is a duelist who earns Pride by attacking; Garrow wants an empty board around him.
 - Corra vs Skarn: Skarn empties his hand; Corra fills hers.
 - Oswin vs Idris: Idris mills the enemy to win; Oswin tosses his own deck to power Deep.
 
 ## How to read the designs
 
-Every champion follows the same package as tools/roster_batch5.py, so a batch 6 script can reuse its `champion()` helper:
+Every champion follows the same package as tools/roster_batch5.py, so a batch 7 script can reuse its `champion()` helper:
 
 - **Champion entry**: `base:champ_<key>`, region, description (the lore line), `starter_deck`, progression `base:default_levels`, `signature_relic`, `unlock`, `level_rewards`, `support_cards`.
 - **Base card** and **levelled card** (`level_up {counter, at_least, into}`; the levelled card is `champion: true, token: true`).
@@ -137,27 +137,27 @@ Maren 2, Poultice 3, Spring Warden 3, Bathhouse Orderly 3, Scalding Draught 2, T
 
 ---
 
-## 2. Hollis Graymourn, Toll-Keeper of Duskmarrow
+## 2. Aldous Graymourn, Toll-Keeper of Duskmarrow
 
-**Region:** Duskmarrow, a toll bridge over a river of ash. **Key:** `hollis`. **Unlock:** adventures_won 2.
+**Region:** Duskmarrow, a toll bridge over a river of ash. **Key:** `aldous`. **Unlock:** adventures_won 2.
 
-**Lore:** Travellers crossing the ash river pay Hollis in years rather than coins. For a century he has quietly paid every traveller's toll himself, which is why he is grey to the bone. He does not mind. He knows exactly how much he has left.
+**Lore:** Travellers crossing the ash river pay Aldous in years rather than coins. For a century he has quietly paid every traveller's toll himself, which is why he is grey to the bone. He does not mind. He knows exactly how much he has left.
 
-**Playstyle:** Aggressive brinkmanship. Hollis and his cards deal damage to your own Nexus to draw, grow and add **Toll**. Below 10 Nexus your Gloom units get +2|+0 and his Lifesteal pulls you back up. The skill is choosing how low to go.
+**Playstyle:** Aggressive brinkmanship. Aldous and his cards deal damage to your own Nexus to draw, grow and add **Toll**. Below 10 Nexus your Gloom units get +2|+0 and his Lifesteal pulls you back up. The skill is choosing how low to go.
 
 **Safety rule for every Toll card:** the self-damage is `min(N, nexus(own) - 1)`, so no card can kill its own player, and Toll counts what was actually paid. This needs only the existing `min`/`sub` expressions.
 
 ### Champion cards
-| | Base `base:hollis` | Levelled `base:hollis_2` |
+| | Base `base:aldous` | Levelled `base:aldous_2` |
 |---|---|---|
 | Cost, stats | 3, 3/3, Gloom | 3, 6/5, Gloom, Lifesteal |
 | Text | When summoned: Pay 2 from your Nexus, draw 1 and add 2 Toll. Level up: 8 Toll. | Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it. |
 
 ```
 PAY(n) = damage own_nexus {min: [n, {sub: [nexus(own), 1]}]} ; add_counter toll {same expression}
-base:hollis    on_summon -> PAY(2) ; draw 1
-               level_up {counter: toll, at_least: 8, into: base:hollis_2}
-base:hollis_2  round_start -> grant_keyword all_allies gloom
+base:aldous    on_summon -> PAY(2) ; draw 1
+               level_up {counter: toll, at_least: 8, into: base:aldous_2}
+base:aldous_2  round_start -> grant_keyword all_allies gloom
                ally_strikes_nexus [event_unit_has_keyword gloom] -> drain enemy_nexus 1
 ```
 (Evaluate the Toll amount before the damage, so put `add_counter` first in the list.)
@@ -172,7 +172,7 @@ base:hollis_2  round_start -> grant_keyword all_allies gloom
 | Last Coin | Spell, Fast, ally | 2 | | Grant an ally +3\|+0 this round. If your Nexus has 10 or less, it also gets Lifesteal this round. | +3\|+0 (round) chosen ; grant_keyword chosen lifesteal duration round, if nexus(own) <= 10 | crown, 40 |
 
 ### Starter deck (26)
-Hollis 2, Ferry Fare 3, Greyward Pilgrim 3, Duskmarrow Collector 2, Ledger of Years 2, Last Coin 3, Mourning Knight 3, Leech 2, Tavern Brawler 2, Steppe Hound 2, Brute 2.
+Aldous 2, Ferry Fare 3, Greyward Pilgrim 3, Duskmarrow Collector 2, Ledger of Years 2, Last Coin 3, Mourning Knight 3, Leech 2, Tavern Brawler 2, Steppe Hound 2, Brute 2.
 
 ### Constellation
 | Star | Node | Effect |
@@ -180,13 +180,13 @@ Hollis 2, Ferry Fare 3, Greyward Pilgrim 3, Duskmarrow Collector 2, Ledger of Ye
 | 1 | Old Debts I | Game Start: Add 2 Toll. |
 | 2 | 2 Stars | +2 max Nexus |
 | 3 | Old Debts III (replaces 1) | Game Start: Add 3 Toll. Round Start: If your Nexus has 10 or less, draw 1. |
-| 4 | 4 Stars | Hollis cards start with Blood Thorn (Lifesteal) |
+| 4 | 4 Stars | Aldous cards start with Blood Thorn (Lifesteal) |
 | 5 | 5 Stars | Add a Ledger of Years to the starting deck |
 | 6 | Paid in Full | The first time your Nexus drops to half: Heal it 6 and grant all allies +2\|+2. (`nexus_half -> heal own_nexus 6 ; +2|+2 all_allies`) |
 | Bonus | as standard | Wonder: Kindling power |
 
 ### Signature relic
-**Bridge-Keeper's Ledger** (epic, Hollis only): Game Start: Pay 3 from your Nexus, add 3 Toll and draw 1.
+**Bridge-Keeper's Ledger** (epic, Aldous only): Game Start: Pay 3 from your Nexus, add 3 Toll and draw 1.
 
 ### Level rewards
 5: add a Duskmarrow Collector. 9: Bridge-Keeper's Ledger. 13: Champion's Crest. 20: your Greyward Pilgrims start with Whetstone (+1|+0).
@@ -753,15 +753,15 @@ AI work that would make these decks play well in the hands of the AI (all in the
 - Recall your own ally when it can be replayed for value (Anselm).
 - Prefer a First Light card as the first play each round (Ilse).
 - Cast Stun on the best blocker before attacking (Mordaunt).
-- Treat Toll as a cost in Nexus and skip it when facing lethal (Hollis).
+- Treat Toll as a cost in Nexus and skip it when facing lethal (Aldous).
 - Hold cards at 6 to 9 in hand (Corra).
 
 ## Implementation plan
 
 1. Pick a batch (2 to 4 champions keeps a PR reviewable).
-2. Write `tools/roster_batch6.py` from roster_batch5.py, but have it write fragment files (`content/base/cards/roster_batch6.json`, `champions/`, `powers/`, `relics/`, `decks/`, `constellations/`) as CLAUDE.md asks, instead of appending to the big files. Extend the `champion()` helper so star 4 can carry `items` and star 5 a card, as in this document.
+2. Write `tools/roster_batch7.py` from roster_batch5.py, but have it write fragment files (`content/base/cards/roster_batch7.json`, `champions/`, `powers/`, `relics/`, `decks/`, `constellations/`) as CLAUDE.md asks, instead of appending to the big files. Extend the `champion()` helper so star 4 can carry `items` and star 5 a card, as in this document.
 3. Add the uniques to every adventure's card pool, and the champions to every adventure's `champions` list.
-4. Tests (new block at the end of run_tests.gd): one per champion for the level-up path and one per new interaction, especially: Ilse's First Light counter, Hollis's Toll never killing its own player, Oswin's deck > 8 guard, Anselm recalling a levelled form, Liesl's cost reduction hitting the created card.
+4. Tests (new block at the end of run_tests.gd): one per champion for the level-up path and one per new interaction, especially: Ilse's First Light counter, Aldous's Toll never killing its own player, Oswin's deck > 8 guard, Anselm recalling a levelled form, Liesl's cost reduction hitting the created card.
 5. Run the batch simulator against the existing roster and tune numbers (the JSON wins after tuning, as with earlier batches).
 6. Rebuild the art list and generate pictures with `generate_art.py --backend openai`, then shrink to display size. Per champion: 2 champion pictures, 5 cards, 1 relic and 1 item icon if new (about 8 to 9 pictures each).
 
