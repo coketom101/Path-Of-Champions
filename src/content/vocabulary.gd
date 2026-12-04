@@ -23,13 +23,13 @@ const TRIGGERS = {
 	"nexus_half": "When your Nexus first falls to half health (once per battle)",
 	"card_played": "When you play a card", "enemy_plays": "When your opponent plays a card",
 	"enemy_draws": "When your opponent draws a card", "enemy_overdraws": "When your opponent draws with a full hand",
-	"you_steal": "When you steal a card or unit", "on_rival_defeated": "When my Rival dies",
+	"you_steal": "When you steal a card or unit", "you_capture": "When one of your units captures (that unit is the holder)", "on_rival_defeated": "When my Rival dies",
 	"ally_gains_stacks": "When an ally gains stacks of a keyword",
 	"on_struck": "When a unit strikes me (that unit is the striker)",
 }
 
 const TARGETS = {
-	"chosen": "the chosen target", "self": "me", "event_unit": "that unit", "all_allies": "all allies", "other_allies": "other allies",
+	"chosen": "the chosen target", "chosen2": "the second chosen target", "chosen3": "the third chosen target", "all_chosen": "every chosen target", "self": "me", "event_unit": "that unit", "all_allies": "all allies", "other_allies": "other allies",
 	"all_enemies": "all enemies", "all_units": "all units", "all_equipped_allies": "equipped allies", "random_ally": "a random ally",
 	"random_enemy": "a random enemy", "ally_champions": "your champions", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
 	"strongest_enemy": "the strongest enemy", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
@@ -42,7 +42,7 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups"]
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange"]
 const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
@@ -108,6 +108,7 @@ const OPS = {
 	"summon_copy": {"params": {"ephemeral": "bool", "without": "keyword"}, "required": [], "text": "Summon a copy of that card (Ephemeral if set, without {without})"},
 	"inherit": {"params": {"target": "target"}, "required": ["target"], "text": "{target} take the keywords and stacks of the unit that died"},
 	"steal_unit": {"params": {"target": "target"}, "required": ["target"], "text": "Seize {target} (take control of it)"},
+	"capture": {"params": {"target": "target", "holder": "target"}, "required": ["target"], "text": "{holder} captures {target} (it comes back when {holder} leaves play)"},
 	"steal_card": {"params": {"from": "zone", "amount": "value"}, "required": [], "text": "Filch {amount}: steal from {from} into your hand"},
 	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "string"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
 	"volley": {"params": {"count": "value", "card": "unit_card", "power": "value"}, "required": ["count"], "text": "Volley {count}: summon {count} attacking Spectral Blades (+{power}|+0) that vanish after striking"},
@@ -143,7 +144,10 @@ const ART_MOTIFS = ["crown", "flame", "eye", "skull", "gear", "wave", "snowflake
 const CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"]
 const STAR_NODE_KINDS = ["star", "bonus", "regional", "custom"]
 const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"]
-const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"]
+const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
+	"upgrade", "removal", "treasure"]
+# A secret stop's "secret" conditions (adventure_run.secret_open).
+const SECRET_KEYS = ["elites", "gold", "powers", "nexus", "visited"]
 const AI_LEVELS = ["easy", "normal", "hard"]
 const QUEST_PERIODS = ["daily", "weekly", "monthly", "achievement"]
 # What quests and achievements count, from finished adventures (Goals.run_stats).
@@ -157,9 +161,9 @@ const STATE_GOAL_STATS = ["champion_level", "stars_unlocked", "champions_unlocke
 # A rotating quest can pick one of these from the period's seed when it starts.
 const QUEST_PICKS = ["champion", "region", "adventure"]
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
-const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion"]
+const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion", "upgrade"]
 const COMBAT_NODE_TYPES = ["encounter", "elite", "boss"]
-const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies"]
+const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity"]
 const RESTRICTIONS = {"per_round": "times per round", "per_game": "times per battle", "per_adventure": "times per adventure"}
 
 # Default values the editor fills in when a new op or condition is picked.

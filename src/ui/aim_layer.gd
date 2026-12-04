@@ -140,7 +140,9 @@ func _target_at(pos):
 	return -1
 
 func _draw():
+	_draw_clashes()
 	_draw_stack()
+	_draw_picks()
 	_draw_aim()
 	_draw_preview(current_preview())
 
@@ -195,6 +197,34 @@ func _draw_aim():
 			col = COL_BAD
 	_arrow(a - global_position, b - global_position, col)
 
+# ---------- battle lane: a crossed-blades mark between each attacker and its blocker ----------
+func _draw_clashes():
+	if host == null or host.game == null or not host.has_method("combat_pairs"):
+		return
+	for p in host.combat_pairs():
+		var a = host.unit_widgets.get(p["a"])
+		var b = host.unit_widgets.get(p["b"])
+		if not is_instance_valid(a) or not is_instance_valid(b):
+			continue
+		var ra = a.get_global_rect()
+		var rb = b.get_global_rect()
+		var top = ra if ra.position.y < rb.position.y else rb
+		# on the top card's bottom edge, between its stat gems, clear of the prompt line
+		var c = Vector2(top.get_center().x, top.end.y + 2) - global_position
+		clash_mark(self, c, 15.0)
+
+# Two crossed blades in a gold-rimmed disc.
+static func clash_mark(ci, c, s):
+	ci.draw_circle(c, s * 1.25, Color(0.05, 0.03, 0.08, 0.92))
+	ci.draw_arc(c, s * 1.25, 0, TAU, 32, COL_HOT, 2.0, true)
+	var steel = Color(0.92, 0.9, 0.86)
+	for d in [Vector2(1, 1), Vector2(-1, 1)]:
+		var n = d.normalized()
+		ci.draw_line(c - n * s * 0.85, c + n * s * 0.7, steel, 2.5, true)
+		var guard = Vector2(-n.y, n.x) * s * 0.32
+		var at = c + n * s * 0.45
+		ci.draw_line(at - guard, at + guard, COL_HOT, 2.0, true)
+
 # ---------- spell telegraphs: an arrow from each waiting spell to its target ----------
 const COL_ENEMY_SPELL = Color(0.82, 0.5, 1.0)
 
@@ -206,21 +236,42 @@ func _draw_stack():
 	var bottom_y = host.hand_top()
 	var i = 0
 	for item in host.game.stack:
-		var tw = host.target_widgets.get(item.get("target", -1))
-		if not is_instance_valid(tw) or not is_instance_valid(top):
-			i += 1
-			continue
-		var enemy = item["player"] != 0
-		var x = top.get_global_rect().get_center().x + (i - (host.game.stack.size() - 1) / 2.0) * 60.0
-		var from = Vector2(x, top.get_global_rect().position.y - 18) if enemy else Vector2(x, bottom_y)
-		var to = tw.get_global_rect().get_center()
-		var col = COL_ENEMY_SPELL if enemy else COL_AIM
-		_arrow(from - global_position, to - global_position, col)
-		var name = host.db.cards[item["card"]]["name"] if host.db.cards.has(item["card"]) else ""
-		if name != "":
-			var mid = (from + to) / 2.0 - global_position + Vector2(18, 0)
-			_pill(mid, name, col, font)
+		# a multi-target spell points at every pick; the name rides on the first arrow
+		var aims = item.get("targets", [])
+		if aims.size() < 2:
+			aims = [item.get("target", -1)]
+		var named = false
+		for t in aims:
+			var tw = host.target_widgets.get(t)
+			if not is_instance_valid(tw) or not is_instance_valid(top):
+				continue
+			var enemy = item["player"] != 0
+			var x = top.get_global_rect().get_center().x + (i - (host.game.stack.size() - 1) / 2.0) * 60.0
+			var from = Vector2(x, top.get_global_rect().position.y - 18) if enemy else Vector2(x, bottom_y)
+			var to = tw.get_global_rect().get_center()
+			var col = COL_ENEMY_SPELL if enemy else COL_AIM
+			_arrow(from - global_position, to - global_position, col)
+			var name = host.db.cards[item["card"]]["name"] if host.db.cards.has(item["card"]) else ""
+			if name != "" and not named:
+				named = true
+				var mid = (from + to) / 2.0 - global_position + Vector2(18, 0)
+				_pill(mid, name, col, font)
 		i += 1
+
+# ---------- multi-target spells: a numbered gold badge on each target already picked ----------
+func _draw_picks():
+	if host == null or host.game == null or host.picked_targets.is_empty():
+		return
+	var font = ThemeDB.fallback_font
+	for n in range(host.picked_targets.size()):
+		var tw = host.target_widgets.get(host.picked_targets[n])
+		if not is_instance_valid(tw):
+			continue
+		var r = tw.get_global_rect()
+		var c = Vector2(r.position.x + 4, r.position.y + 4) - global_position
+		draw_circle(c, 15, Color(0.08, 0.06, 0.02, 0.95))
+		draw_arc(c, 15, 0, TAU, 32, COL_HOT, 3.0, true)
+		draw_string(font, c + Vector2(-5, 6), str(n + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, COL_HOT)
 
 # ---------- combat outcome preview (combat_preview.gd) ----------
 const COL_DIE = Color(1.0, 0.3, 0.28)
@@ -266,7 +317,7 @@ static func marks_for(o):
 	if o.get("dies", false):
 		out.append(["skull"])
 	elif o.get("gone", false):
-		out.append(["gone", "Leaves", COL_STATUS])
+		out.append(["gone", "Captured" if o.get("captured", false) else "Leaves", COL_STATUS])
 	elif o.get("dmg", 0) > 0:
 		out.append(["dmg", "-%d" % o["dmg"], COL_HURT])
 	if o.get("dies", false) or o.get("gone", false):

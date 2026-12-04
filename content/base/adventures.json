@@ -1964,7 +1964,8 @@
           "x": 6,
           "y": 1,
           "next": [
-            "h1"
+            "h1",
+            "s1"
           ],
           "heal": 10
         },
@@ -1994,6 +1995,31 @@
             "choose": "relic"
           },
           "description": "Boss: summons a Rime Thrall every round. At half health she freezes your board and calls a Colossus."
+        },
+        {
+          "id": "s1",
+          "type": "boss",
+          "name": "The Pale Sovereign",
+          "x": 7,
+          "y": 2,
+          "next": [],
+          "secret": {
+            "elites": 2
+          },
+          "enemy": {
+            "deck": "base:starter_nerra",
+            "nexus": 18,
+            "powers": [
+              "base:boss_rime_matron"
+            ],
+            "personality": "control"
+          },
+          "reward": {
+            "gold": 80,
+            "choose": "relic",
+            "min_rarity": "epic"
+          },
+          "description": "Secret boss: only travellers who beat both elite guards find the way to her throne. Summons a Rime Thrall every round."
         }
       ],
       "xp": {

@@ -419,12 +419,16 @@
             "recruit",
             "volley",
             "summon_copy",
-            "inherit"
+            "inherit",
+            "capture"
           ]
         },
         "target": {
           "enum": [
             "chosen",
+            "chosen2",
+            "chosen3",
+            "all_chosen",
             "self",
             "event_unit",
             "all_allies",
@@ -578,6 +582,32 @@
         },
         "with_keyword": {
           "$ref": "#/$defs/keyword"
+        },
+        "holder": {
+          "enum": [
+            "chosen",
+            "chosen2",
+            "chosen3",
+            "all_chosen",
+            "self",
+            "event_unit",
+            "all_allies",
+            "all_enemies",
+            "random_enemy",
+            "own_nexus",
+            "enemy_nexus",
+            "all_equipped_allies",
+            "all_ally_landmarks",
+            "all_enemy_landmarks",
+            "all_units",
+            "other_allies",
+            "random_ally",
+            "ally_champions",
+            "strongest_ally",
+            "weakest_ally",
+            "strongest_enemy",
+            "weakest_enemy"
+          ]
         }
       },
       "allOf": [
@@ -607,7 +637,8 @@
                   "add_stacks",
                   "cleanse",
                   "steal_unit",
-                  "inherit"
+                  "inherit",
+                  "capture"
                 ]
               }
             }
@@ -846,6 +877,7 @@
             "enemy_draws",
             "enemy_overdraws",
             "you_steal",
+            "you_capture",
             "on_rival_defeated",
             "ally_gains_stacks",
             "on_struck"
@@ -953,6 +985,22 @@
             "ally_countdown"
           ]
         },
+        "targets": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "enum": [
+              "any_unit",
+              "ally_unit",
+              "enemy_unit",
+              "any_landmark",
+              "ally_landmark",
+              "enemy_landmark",
+              "ally_countdown"
+            ]
+          }
+        },
         "effects": {
           "type": "array",
           "minItems": 1,
@@ -962,6 +1010,9 @@
         },
         "champion": {
           "type": "boolean"
+        },
+        "champion_spell_of": {
+          "$ref": "#/$defs/id"
         },
         "token": {
           "type": "boolean"
@@ -1165,6 +1216,16 @@
                   "required": [
                     "countdown"
                   ]
+                },
+                {
+                  "required": [
+                    "targets"
+                  ]
+                },
+                {
+                  "required": [
+                    "champion_spell_of"
+                  ]
                 }
               ]
             }
@@ -1253,6 +1314,16 @@
                   "required": [
                     "level_paths"
                   ]
+                },
+                {
+                  "required": [
+                    "targets"
+                  ]
+                },
+                {
+                  "required": [
+                    "champion_spell_of"
+                  ]
                 }
               ]
             }
@@ -1312,6 +1383,16 @@
                 {
                   "required": [
                     "level_paths"
+                  ]
+                },
+                {
+                  "required": [
+                    "targets"
+                  ]
+                },
+                {
+                  "required": [
+                    "champion_spell_of"
                   ]
                 }
               ]

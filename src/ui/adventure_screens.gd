@@ -5,20 +5,26 @@ const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
-	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion"}
+	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
+	"upgrade": "upgrade", "removal": "removal", "treasure": "treasure"}
 const COLUMN_GAP = 136
 const ROW_GAP = 130
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
-	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support champion"}
+	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support champion",
+	"upgrade": "Upgrade", "removal": "Card removal", "treasure": "Treasure"}
 const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion", "shop": "equipment",
-	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark", "item": "equipment", "champion": "champion"}
+	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark", "item": "equipment", "champion": "champion",
+	"upgrade": "equipment", "removal": "spell", "treasure": "landmark"}
 
 var ui
 var detail_label
+var revealed_offer = ""     # the reward offer whose cards have already flipped over (shown once per offer)
+var last_reveal_plan = []   # RewardReveal steps of the last reward screen, for tests
 
 func _init(main_ui):
 	ui = main_ui
@@ -139,12 +145,17 @@ func show_map():
 	var main = parts[0]
 	var open = run().available_nodes()
 	ui._add_label(main, "Choose your next stop: glowing nodes are open." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
+	for n in run().adventure()["nodes"]:
+		if run().is_hidden(n):
+			var hint = ui._add_label(main, "A secret stop is hidden on this road. To find it: %s." % run().secret_hint(n), 13, Color(0.78, 0.6, 1.0))
+			hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			break
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main.add_child(scroll)
 	var view = MapView.new()
 	scroll.add_child(view)
-	var nodes = run().adventure()["nodes"]
+	var nodes = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
 	var extent = Vector2.ZERO
 	var centers = {}
 	for n in nodes:
@@ -155,6 +166,8 @@ func show_map():
 	var done = run().state["completed"]
 	for n in nodes:
 		for nxt in n["next"]:
+			if not centers.has(nxt):
+				continue   # a secret stop that is still hidden
 			var travelled = done.has(n["id"]) and (done.has(nxt) or open.has(nxt))
 			var color = Color(0.89, 0.72, 0.35) if travelled else Color(0.45, 0.52, 0.85, 0.55)
 			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5])
@@ -163,8 +176,9 @@ func show_map():
 		if n["id"] == run().state.get("position", "") and not open.has(n["id"]):
 			state = "current"
 		var b = NodeButton.new()
-		b.setup(NODE_GLYPHS.get(n["type"], "battle"), state, NODE_LABELS.get(n["type"], n["type"]), n.get("name", ""),
-			30.0 if n["type"] == "boss" else 24.0)
+		var label = ("SECRET " + NODE_LABELS.get(n["type"], n["type"]).to_upper()) if n.has("secret") else NODE_LABELS.get(n["type"], n["type"])
+		b.setup(NODE_GLYPHS.get(n["type"], "battle"), state, label, n.get("name", ""),
+			30.0 if n["type"] == "boss" or n.has("secret") else 24.0)
 		b.position = centers[n["id"]] - b.center()
 		b.pressed.connect(_on_node.bind(n["id"]))
 		_hover(b, node_details(n))
@@ -184,6 +198,15 @@ func node_details(n):
 			lines.append("Enemy power: %s - %s" % [db().powers[pw]["name"], db().powers[pw]["text"]])
 	if n["type"] == "healer":
 		lines.append("Heals %d Nexus health." % int(n.get("heal", run().adventure().get("healer_amount", 8))))
+	if n["type"] == "upgrade":
+		lines.append("Choose one of your cards to upgrade for the rest of this adventure.")
+	if n["type"] == "removal":
+		var k = int(n.get("removals", 1))
+		lines.append("Remove up to %d card%s from your deck for free." % [k, "" if k == 1 else "s"])
+	if n["type"] == "treasure" and not n.has("reward"):
+		lines.append("Gold and a choice of rare or better powers.")
+	if n.has("secret"):
+		lines.append("A secret stop: it appeared because you met its condition.")
 	var r = n.get("reward", {})
 	var bits = []
 	if r.has("gold"):
@@ -213,6 +236,7 @@ func show_reward():
 	var is_card = offer["kind"] == "card"
 	var prompts = {"card": "Choose a card to add to your deck.", "power": "Choose a power for the rest of this adventure.",
 		"item": "Choose an item. It stays on that card for the rest of this adventure.",
+		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
 		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
 		"champion": "Choose a support champion. Their card and signature cards join your deck."}
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
@@ -224,18 +248,21 @@ func show_reward():
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 34)
 	main.add_child(row)
+	var faces = []
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
-		if offer["kind"] == "item":
-			_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286))
+		if offer["kind"] in ["item", "upgrade"]:
+			faces.append(_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286)))
 			continue
 		if offer["kind"] == "champion":
-			_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i))
+			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i)))
 			continue
 		var info = ui._card_info(id) if is_card else power_info(id)
 		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
 		var b = ui._card_widget(row, info, "playable", Vector2(204, 286), false, _on_reward.bind(i), detail)
 		_hover(b, detail)
+		faces.append(b)
+	_reveal_rewards(offer, faces)
 	var gap2 = Control.new()
 	gap2.custom_minimum_size.y = 24
 	main.add_child(gap2)
@@ -250,6 +277,36 @@ func show_reward():
 	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
 	ui.render_count += 1
+
+# The offered cards flip over the first time this offer is shown (again after a reroll, which makes a new offer).
+func _reveal_rewards(offer, faces):
+	var key = JSON.stringify(offer) + ":" + str(run().state.get("floor", 0)) + ":" + str(run().state.get("node", ""))
+	if key == revealed_offer:
+		last_reveal_plan = []
+		return
+	var rarities = []
+	for id in offer["options"]:
+		rarities.append(reward_rarity(offer["kind"], id))
+	last_reveal_plan = RewardReveal.plan(rarities, ui.effects_level())
+	if last_reveal_plan.is_empty() or not ui.is_inside_tree():
+		revealed_offer = key
+		return
+	revealed_offer = key
+	RewardReveal.hold(faces, last_reveal_plan)
+	RewardReveal.play(faces, last_reveal_plan, ui.sfx)
+
+# How rare an offered reward is: powers, relics and items carry a rarity; champions are legendary; a champion's
+# card is epic and other cards common.
+func reward_rarity(kind, id):
+	match kind:
+		"item", "upgrade":
+			return db().items.get(id["item"], {}).get("rarity", "common")
+		"champion":
+			return "legendary"
+		"card":
+			return "epic" if db().cards.get(id, {}).get("champion", false) else "common"
+	var src = db().ability_source(id)
+	return src.get("rarity", "common") if src != null else "common"
 
 func _on_reroll():
 	ui.message = "" if run().reroll() else "No rerolls left."
@@ -472,6 +529,52 @@ func show_healer():
 	var box = _scene(main, run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment")
 	UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount, _on_heal)).custom_minimum_size = Vector2(260, 46)
 	ui.render_count += 1
+
+# ---------- card removal ----------
+func show_removal():
+	var parts = _layout("Card removal")
+	var main = parts[0]
+	var offer = run().state["offer"]
+	var left = int(offer.get("left", 0))
+	var head = ui._add_label(main, "Remove up to %d more card%s from your deck. Click a card to remove it." % [left, "" if left == 1 else "s"], 16, ui.PROMPT_COLOR)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	main.add_child(scroll)
+	var flow = HFlowContainer.new()
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 12)
+	flow.add_theme_constant_override("v_separation", 12)
+	scroll.add_child(flow)
+	var deck = run().state["deck"]
+	var shown = {}
+	for i in range(deck.size()):
+		if shown.has(deck[i]):
+			continue
+		shown[deck[i]] = true
+		var info = ui._card_info(deck[i])
+		var copies = deck.count(deck[i])
+		if copies > 1:
+			info["status"] = ["x%d in deck" % copies]
+		var why = run().why_cannot_purge(i)
+		var b = ui._card_widget(flow, info, "none" if why != "" else "playable", Vector2(120, 168), true, _on_purge.bind(i),
+			CardView.card_info(db(), deck[i]) + ("" if why == "" else "\n\n" + why))
+		b.dim = why != ""
+	var leave_row = HBoxContainer.new()
+	leave_row.alignment = BoxContainer.ALIGNMENT_END
+	main.add_child(leave_row)
+	UITheme.primary(ui._add_button(leave_row, "Done" if int(offer.get("removed", 0)) > 0 else "Keep my deck", _on_leave)).custom_minimum_size.x = 180
+	ui.render_count += 1
+
+func _on_purge(i):
+	var why = run().why_cannot_purge(i)
+	ui.message = why
+	if why == "":
+		run().purge_card(i)
+		ui.sfx("death")
+		ui.save_run()
+	ui.show_run()
 
 # A painted scene with a title and text; returns the column to put choices in.
 func _scene(main, title, text, kind):

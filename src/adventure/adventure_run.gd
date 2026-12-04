@@ -7,7 +7,12 @@ const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
-const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"]
+const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
+	"upgrade", "removal", "treasure"]
+# A treasure stop with no "reward" of its own: some gold and a choice of rare-or-better powers.
+const TREASURE = {"gold": 30, "choose": "power", "min_rarity": "rare"}
+const RARITY_RANK = {"common": 0, "rare": 1, "epic": 2, "legendary": 3}
+const MIN_DECK = 10   # removal stops never take the deck below this
 const ITEM_PRICES = {"common": 25, "rare": 40, "epic": 60, "legendary": 80}
 
 var db
@@ -177,9 +182,55 @@ func is_over():
 func available_nodes():
 	if state["status"] != "map":
 		return []
-	if state["position"] == "":
-		return adventure()["start"]["nodes"].duplicate()
-	return node(state["position"])["next"].duplicate()
+	var out = adventure()["start"]["nodes"].duplicate() if state["position"] == "" else node(state["position"])["next"].duplicate()
+	return out.filter(func(id): return node(id) != null and not is_hidden(node(id)))
+
+# ---------- secret stops ----------
+# A node with "secret": {conditions} stays hidden (not drawn, not reachable) until every condition holds:
+# "elites" elite battles won, "gold" gold in hand, "powers" powers held, "nexus" Nexus health, "visited" node ids done.
+func is_hidden(n):
+	return n.has("secret") and not secret_open(n)
+
+func secret_open(n):
+	var cond = n.get("secret", {})
+	if typeof(cond) != TYPE_DICTIONARY:
+		return true
+	if cond.has("elites"):
+		var won = 0
+		for id in state["completed"]:
+			var c = node(id)
+			if c != null and c["type"] == "elite":
+				won += 1
+		if won < int(cond["elites"]):
+			return false
+	if cond.has("gold") and int(state["gold"]) < int(cond["gold"]):
+		return false
+	if cond.has("powers") and state["powers"].size() < int(cond["powers"]):
+		return false
+	if cond.has("nexus") and int(state["nexus"]) < int(cond["nexus"]):
+		return false
+	for id in cond.get("visited", []):
+		if not state["completed"].has(id):
+			return false
+	return true
+
+# The reason a secret stop is still hidden, for hints ("" when it is open).
+func secret_hint(n):
+	var cond = n.get("secret", {})
+	if typeof(cond) != TYPE_DICTIONARY or secret_open(n):
+		return ""
+	var bits = []
+	if cond.has("elites"):
+		bits.append("win %d elite battle%s" % [int(cond["elites"]), "" if int(cond["elites"]) == 1 else "s"])
+	if cond.has("gold"):
+		bits.append("hold %d gold" % int(cond["gold"]))
+	if cond.has("powers"):
+		bits.append("hold %d powers" % int(cond["powers"]))
+	if cond.has("nexus"):
+		bits.append("keep %d Nexus health" % int(cond["nexus"]))
+	if not cond.get("visited", []).is_empty():
+		bits.append("visit certain stops")
+	return " and ".join(PackedStringArray(bits))
 
 func _sync_rng():
 	state["rng"] = rng.state
@@ -210,6 +261,13 @@ func enter(node_id):
 			_grant(n.get("reward", {}))
 		"event":
 			state["status"] = "event"
+		"upgrade":
+			_grant(n.get("reward", {"choose": "upgrade", "count": 3}))
+		"removal":
+			state["status"] = "removal"
+			state["offer"] = {"left": int(n.get("removals", 1)), "removed": 0}
+		"treasure":
+			_grant(n.get("reward", TREASURE))
 		_:
 			return false
 	_sync_rng()
@@ -233,11 +291,13 @@ func _grant(reward):
 		_add_power(power_id)
 	var choose = reward.get("choose", "")
 	if choose != "":
-		var options = _roll_choices(choose, int(reward.get("count", 3)), reward.get("pool", ""))
+		var options = _roll_choices(choose, int(reward.get("count", 3)), reward.get("pool", ""), [], reward.get("min_rarity", ""))
 		if not options.is_empty():
 			state["status"] = "reward"
 			state["offer"] = {"kind": choose, "options": options, "count": int(reward.get("count", 3)),
 				"pool": reward.get("pool", ""), "copies": int(reward.get("copies", 2))}
+			if reward.has("min_rarity"):
+				state["offer"]["min_rarity"] = reward["min_rarity"]
 			_sync_rng()
 			return
 	_finish_node()
@@ -380,9 +440,9 @@ func reroll():
 		return false
 	var offer = state["offer"]
 	var old = offer["options"]
-	var fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), old)
+	var fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), old, offer.get("min_rarity", ""))
 	if fresh.size() < old.size():
-		fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""))
+		fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), [], offer.get("min_rarity", ""))
 	if fresh.is_empty():
 		return false
 	offer["options"] = fresh
@@ -430,12 +490,63 @@ func _add_support(champ_id, copies):
 # ---------- rewards ----------
 func _pool(kind, pool_name):
 	var pools = adventure().get("pools", {})
-	var key = pool_name if pool_name != "" else {"card": "cards", "power": "powers", "relic": "relics", "item": "items"}[kind]
-	if kind == "item" and not pools.has(key):
-		var all = db.items.keys()
+	var key = pool_name if pool_name != "" else {"card": "cards", "power": "powers", "relic": "relics", "item": "items", "upgrade": "upgrades"}[kind]
+	if kind in ["item", "upgrade"] and not pools.has(key):
+		# by default upgrade stops use the items marked "archetype": "upgrade", and item rewards everything else
+		var all = db.items.keys().filter(func(id): return (db.items[id].get("archetype", "") == "upgrade") == (kind == "upgrade"))
 		all.sort()
 		return all
 	return pools.get(key, [])
+
+# ---------- upgrade stops ----------
+# Up to `count` different cards from the deck, each with an upgrade item that fits it ({"item", "index", "card"}).
+func _roll_upgrade_offers(count, pool_name):
+	var ups = _pool("upgrade", pool_name).filter(func(id): return db.items.has(id))
+	var cards = []
+	var seen = {}
+	for i in range(state["deck"].size()):
+		var id = state["deck"][i]
+		if seen.has(db.base_of(id)):
+			continue
+		var fits = ups.filter(func(u): return db.why_no_item(id, u) == "" and not (int(db.items[u].get("cost", 0)) < 0 and int(db.cards[db.base_of(id)]["cost"]) <= 0))
+		if fits.is_empty():
+			continue
+		seen[db.base_of(id)] = true
+		cards.append({"index": i, "fits": fits})
+	rng.shuffle(cards)
+	var out = []
+	for c in cards.slice(0, count):
+		var item = c["fits"][rng.next_int(c["fits"].size())]
+		out.append({"item": item, "index": c["index"], "card": state["deck"][c["index"]]})
+	return out
+
+# ---------- card removal stops ----------
+# Removes cards from the deck for free (the node's "removals", default 1). The champion cannot be removed and
+# the deck keeps at least MIN_DECK cards.
+func why_cannot_purge(deck_index):
+	if state["status"] != "removal":
+		return "You are not at a removal stop."
+	if int(state["offer"].get("left", 0)) <= 0:
+		return "No removals left here."
+	if deck_index < 0 or deck_index >= state["deck"].size():
+		return "No such card."
+	if db.base_of(state["deck"][deck_index]) == state["champion"]:
+		return "Your champion cannot be removed."
+	if state["deck"].size() <= MIN_DECK:
+		return "Your deck must keep at least %d cards." % MIN_DECK
+	return ""
+
+func purge_card(deck_index):
+	if why_cannot_purge(deck_index) != "":
+		return false
+	_log("Removed card: " + db.cards[state["deck"][deck_index]]["name"])
+	state["deck"].remove_at(deck_index)
+	state["stats"]["cards_removed"] += 1
+	state["offer"]["left"] = int(state["offer"]["left"]) - 1
+	state["offer"]["removed"] = int(state["offer"].get("removed", 0)) + 1
+	if int(state["offer"]["left"]) <= 0:
+		_finish_node()
+	return true
 
 func _rarity(kind, id):
 	if kind == "item":
@@ -499,7 +610,12 @@ func _apply_item(deck_index, item_id, expected = ""):
 	_log("Item: %s on %s" % [db.items[item_id]["name"], db.cards[id]["name"]])
 	return true
 
-func _roll_choices(kind, count, pool_name, exclude = []):
+func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = ""):
+	if kind == "upgrade":
+		var seen_cards = exclude.map(func(o): return o["card"])
+		var ups = _roll_upgrade_offers(count + exclude.size(), pool_name)
+		var fresh = ups.filter(func(o): return not seen_cards.has(o["card"]))
+		return fresh.slice(0, count)
 	if kind == "item":
 		var offers = _roll_item_offers(count + exclude.size(), pool_name)
 		var seen = exclude.map(func(o): return o["item"])
@@ -513,6 +629,8 @@ func _roll_choices(kind, count, pool_name, exclude = []):
 		if kind == "power" and state["powers"].has(id):
 			continue
 		if kind == "relic" and state["relics_found"].has(id):
+			continue
+		if min_rarity != "" and kind in ["power", "relic"] and RARITY_RANK.get(db.ability_source(id).get("rarity", "common"), 0) < RARITY_RANK.get(min_rarity, 0):
 			continue
 		candidates.append(id)
 	var out = []
@@ -588,7 +706,7 @@ func choose_reward(index):
 			_add_card(id)
 		elif offer["kind"] == "champion":
 			_add_support(id, int(offer.get("copies", 2)))
-		elif offer["kind"] == "item":
+		elif offer["kind"] in ["item", "upgrade"]:
 			_apply_item(int(id["index"]), id["item"], id["card"])
 		elif offer["kind"] == "relic":
 			state["relics_found"].append(id)
@@ -681,7 +799,7 @@ func remove_card(deck_index):
 	return true
 
 func leave():
-	if state["status"] not in ["shop", "healer"]:
+	if state["status"] not in ["shop", "healer", "removal"]:
 		return false
 	_finish_node()
 	return true

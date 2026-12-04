@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:rite_of_the_red_vow",
+      "name": "Rite of the Red Vow",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "champion_spell_of": "base:veyra",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 1 to an ally and 3 to an enemy. Calls Veyra.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "flame",
+        "hue": 355
+      }
+    },
+    {
+      "id": "base:tempering_call",
+      "name": "Tempering Call",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:orla",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+1. Calls Orla.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "banner",
+        "hue": 28
+      }
+    },
+    {
+      "id": "base:tidecallers_summons",
+      "name": "Tidecaller's Summons",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "champion_spell_of": "base:nerra",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Elusive and +1|+0 this round. Calls Nerra.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 195
+      }
+    },
+    {
+      "id": "base:forked_ember",
+      "name": "Forked Ember",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "any_unit",
+        "any_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_chosen",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to two different units.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:threefold_chill",
+      "name": "Threefold Chill",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "targets": [
+        "enemy_unit",
+        "enemy_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "all_chosen"
+        }
+      ],
+      "text": "Frostbite three different enemies.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 205
+      }
+    },
+    {
+      "id": "base:lantern_binding",
+      "name": "Lantern Binding",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "capture",
+          "target": "chosen2",
+          "holder": "chosen"
+        }
+      ],
+      "text": "An ally captures an enemy. The enemy comes back when that ally leaves play.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 270
+      }
+    },
+    {
+      "id": "base:mire_gaoler",
+      "name": "Mire Gaoler",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy",
+              "holder": "self"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: capture the weakest enemy. It comes back when I leave play.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "moon",
+        "hue": 150
+      }
+    }
+  ]
+}

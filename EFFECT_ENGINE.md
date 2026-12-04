@@ -24,6 +24,11 @@ not {condition}, any {conditions}, took_path {path} (a champion on your side lev
 chosen, self, event_unit, all_allies, other_allies, all_enemies, all_units, all_equipped_allies, random_ally, random_enemy,
 strongest_ally, weakest_ally, strongest_enemy, weakest_enemy (by power; ties go to the earliest played), own_nexus, enemy_nexus,
 all_ally_landmarks, all_enemy_landmarks, ally_champions (0.12; your champions on the board).
+Multi-target spells: a spell with a card field `targets` (2 or 3 target kinds, e.g. ["ally_unit", "enemy_unit"]) picks that many
+different targets in order. Effects name them chosen (first), chosen2, chosen3 or all_chosen (every pick still there). The play
+action carries `targets` (a list of uids, `target` is the first). As the spell resolves each pick is checked on its own: a pick
+that is gone or blocked by SpellShield drops out, and the spell fizzles only when none is left. legal_actions lists at most
+MAX_TARGET_COMBOS (36) plays per card; the AI scores each pick with the effects aimed at it.
 
 ## Ops
 - Damage and healing: damage, heal, drain (unit or Nexus targets).
@@ -115,6 +120,13 @@ Our own keywords and rules (names, rules and wording are original):
 - pickpocket: when it strikes the enemy Nexus, steal_card from the top of the enemy deck (data).
 - muster: when summoned, recruit the first unit in your deck costing less than it (data: max_cost = {"sub": [{"stat": "cost", "of": "self"}, 1]}).
 New ops: add_stacks {target, keyword, amount} (negative removes), spend_stacks {target, keyword, effects, always?} (removes all, then runs effects once per unit with `{"spent": true}` = the number spent), cleanse {target} (harmful keywords and their stacks, Frostbite, Stun), steal_unit {target} (Seize: take control, if you have room), steal_card {from deck|hand, amount} (Filch), recruit {count, max_cost?, subtype?} (summon the first fitting unit from your deck), volley {count, card?, power?} (summon Ephemeral attacking blades, default base:volley_blade; during your attack they join it, in your main phase they make a free attack that keeps the token, otherwise they just stay until Round End).
+
+capture {target, holder?} (holder default self): the holder takes the target off the board and keeps it in `u["captured"]`
+(a full unit dict, so it comes back as it was, minus Frostbite and Stun). When the holder dies, is recalled or obliterated the
+captured units go back to their owners' boards (lost if that board is full). Counter units_captured; trigger you_capture
+(event_unit = the holder). A spell captures with two picks: `{"op": "capture", "target": "chosen2", "holder": "chosen"}`.
+Champion spells: card field champion_spell_of names a champion card. Playing the spell moves a copy of that champion (any of
+its forms) from your deck to the top, or, when there is none in your deck, hand or board, shuffles one into the deck.
 New values: `{"stacks": kw, "of": target}` (default self), `{"spent": true}`, `{"stat": "cost", "of": target}`. New conditions: source_is_attacking, event_unit_has_stacks {keyword, value}. New triggers: you_steal, on_rival_defeated, ally_gains_stacks. New counters: cards_stolen, units_stolen, recruited, volley_units, rivals_defeated, stacks_added.
 `python tools/keyword_audit.py` reports keyword counts and card coverage against the target (60-75 keywords, 60-70% of units).
 
@@ -137,4 +149,4 @@ More than `max_effect_steps` (500) chained triggers stops resolution and sets `e
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
 ## Not yet
-"Everywhere" effects, player-chosen multiple targets. (Cost changes for cards in the deck arrived in 0.23 for named cards.)
+"Everywhere" effects. (Cost changes for cards in the deck arrived in 0.23 for named cards.)

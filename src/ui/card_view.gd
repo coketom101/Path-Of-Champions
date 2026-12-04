@@ -15,7 +15,8 @@ const COUNTER_TEXT = {"self_kills": "kills by this unit", "ally_kills": "kills b
 	"countdowns_completed": "countdowns finished", "spells_cast": "spells cast", "allies_died": "allied deaths",
 	"nexus_strikes": "strikes on the enemy Nexus", "enemies_died": "enemy deaths", "cards_played": "cards played",
 	"enemy_cards_played": "cards your opponent played", "cards_drawn": "cards drawn", "cards_discarded": "cards discarded",
-	"cards_created": "cards created", "cards_tossed": "cards tossed", "forges": "Forges", "foresees": "Foresees", "blocks": "blocks"}
+	"cards_created": "cards created", "cards_tossed": "cards tossed", "forges": "Forges", "foresees": "Foresees", "blocks": "blocks",
+	"units_captured": "units captured"}
 
 # Built-in counters have their own wording; custom ones ("masks_worn") read as "masks worn".
 static func counter_text(counter):
@@ -60,7 +61,7 @@ static func face(db, card_id):
 			lines.append("%d mana%s" % [data["cost"], " - Champion" if data.get("champion", false) else ""])
 			lines.append("%d | %d" % [data["power"], data["health"]])
 		"spell":
-			lines.append("%d mana - %s spell" % [data["cost"], data["speed"].capitalize()])
+			lines.append("%d mana - %s %sspell" % [data["cost"], data["speed"].capitalize(), "champion " if data.has("champion_spell_of") else ""])
 		"equipment":
 			lines.append("%d mana - Equipment" % data["cost"])
 			lines.append("+%d | +%d" % [data["power"], data["health"]])
@@ -149,10 +150,19 @@ static func card_info(db, card_id):
 	match data["type"]:
 		"spell":
 			lines.append(SPEED_TEXT[data["speed"]])
+			var picks = data.get("targets", [])
+			if picks.size() > 1:
+				lines.append("Choose %d different targets, in order. If one is gone or shielded when the spell resolves, the rest still happen." % picks.size())
+			var champ = str(data.get("champion_spell_of", ""))
+			if champ != "":
+				var champ_name = db.cards[champ]["name"] if db.cards.has(champ) else champ
+				lines.append("Champion spell: when you play it, %s moves to the top of your deck, or is shuffled in if you have none in your deck, hand or board." % champ_name)
 		"equipment":
 			lines.append("Equip to an ally. Returns to your hand if that ally dies. Can be played once per round.")
 		"landmark":
 			lines.append("Takes a board slot. Cannot attack, block or be damaged.")
+	if JSON.stringify(data.get("effects", []) + data.get("abilities", [])).contains("\"op\":\"capture\""):
+		lines.append("Capture: the captured unit leaves the board and is held by its captor. It comes back to its owner's board when the captor dies, is recalled or obliterated (it is lost if that board is full).")
 	if data.has("countdown"):
 		lines.append("Countdown %d: drops by 1 each Round Start. At 0 the effect happens and the landmark is destroyed." % data["countdown"])
 	for path in data.get("level_paths", []):

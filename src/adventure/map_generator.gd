@@ -114,7 +114,8 @@ func _layout(columns):
 	return out
 
 func _pick_type(x):
-	var table = [["encounter", 40], ["elite", 12 if x >= 2 else 0], ["event", 12], ["card", 8], ["power", 8], ["item", 7], ["gold", 5], ["healer", 4], ["relic", 4]]
+	var table = [["encounter", 40], ["elite", 12 if x >= 2 else 0], ["event", 12], ["card", 8], ["power", 8], ["item", 7], ["gold", 5], ["healer", 4], ["relic", 4],
+		["upgrade", 4], ["removal", 3], ["treasure", 3 if x >= 2 else 0]]
 	var total = 0
 	for e in table:
 		total += e[1]
@@ -171,6 +172,14 @@ func _fill(n, src, difficulty, bonus):
 			n["description"] = "A champion offers to travel with you."
 		"card", "power", "item", "relic":
 			n["name"] = {"card": "Lost Satchel", "power": "Shrine", "item": "Tinker's Cart", "relic": "Old Reliquary"}[n["type"]]
+		"upgrade":
+			n["name"] = "Roadside Forge"
+		"removal":
+			n["name"] = "Quiet Shrine"
+			n["description"] = "Leave behind what you no longer need."
+		"treasure":
+			n["name"] = "Buried Cache"
+			n["reward"] = {"gold": 20 + 5 * difficulty, "choose": "power", "min_rarity": "rare"}
 
 # Links each column to the next without crossing routes: node i of a column with a nodes goes to the
 # nodes of the next column whose share of the height overlaps its own. Every node gets an incoming link.
