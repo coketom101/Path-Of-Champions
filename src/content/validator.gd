@@ -303,6 +303,10 @@ func _economy(e, extra):
 	for key in ["relic_upgrades", "duplicates", "vault", "first_win", "comeback"]:
 		if e.has(key) and typeof(e[key]) != TYPE_DICTIONARY:
 			_err(key + " must be an object")
+	if e.has("revive_full_health") and typeof(e["revive_full_health"]) != TYPE_BOOL:
+		_err("revive_full_health must be true or false")
+	if e.has("item_scope") and not e["item_scope"] in ["card", "all_copies"]:
+		_err("item_scope must be card or all_copies")
 	# First victory per champion and adventure, and the comeback boon after an early loss (progression.gd).
 	if typeof(e.get("first_win", {})) == TYPE_DICTIONARY:
 		for k in e.get("first_win", {}):
@@ -345,7 +349,7 @@ func _economy(e, extra):
 			_outcomes(per[adv], str(adv), extra)
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
-				"relic_upgrades", "duplicates", "vault", "first_win", "comeback"]:
+				"relic_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):

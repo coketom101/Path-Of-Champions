@@ -19,6 +19,7 @@ const SettingsScreen = preload("res://src/ui/settings_screen.gd")
 const CacheScreen = preload("res://src/ui/cache_screen.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
+const Marks = preload("res://src/progression/marks.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -827,7 +828,7 @@ func _champion_detail(box, id):
 	var tabs = HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 4)
 	box.add_child(tabs)
-	for t in [["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"], ["journey", "Journey"]]:
+	for t in [["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"], ["journey", "Journey"], ["marks", "Marks"]]:
 		UITheme.tab(ui._add_button(tabs, t[1], _on_champion_tab.bind(id, t[0])), champion_tab == t[0]).custom_minimum_size = Vector2(0, 36)
 	var body_panel = PanelContainer.new()
 	body_panel.name = "ChampionTabBody"
@@ -868,6 +869,8 @@ func _champion_detail(box, id):
 				n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		"journey":
 			_journey_tab(body, id)
+		"marks":
+			_marks_tab(body, id)
 		_:
 			_relic_tab(body, id)
 
@@ -894,6 +897,61 @@ func _journey_tab(body, id):
 		ui._add_label(col, "First clear: " + _journey_reward_text(leg["reward"]) + ("" if leg["why"] == "" or leg["done"] else "   (" + leg["why"] + ")"), 12, UITheme.GOLD_DIM)
 		if not leg["done"] and leg["why"] == "":
 			UITheme.primary(ui._add_button(row, "Set out", ui.start_journey.bind(id, leg["index"]))).custom_minimum_size.x = 140
+
+# Champion Marks (src/progression/marks.gd): buy a mark once, bind one to each champion with enough stars.
+func _marks_tab(body, id):
+	var m = Marks.new(db(), prog())
+	var cur = m.bound(id)
+	var head = "Mark slot: %s" % (db().marks[cur]["name"] if cur != "" else "empty")
+	if prog().stars(id) < m.slot_stars():
+		head = "The mark slot opens at %d stars." % m.slot_stars()
+	UITheme.heading(ui._add_label(body, head.to_upper(), 14), 14, UITheme.GOLD_BRIGHT, 1, 700)
+	ui._add_label(body, "Marks are bought once for every champion. A bound mark gives its power at the start of every adventure.", 12, UITheme.DIM)
+	for mid in m.ids():
+		var mk = db().marks[mid]
+		var row = HBoxContainer.new()
+		row.name = "Mark_" + mid.replace(":", "_")
+		row.add_theme_constant_override("separation", 12)
+		body.add_child(row)
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(col)
+		var pw = db().powers[mk["power"]]
+		UITheme.heading(ui._add_label(col, "%s  (%d★)" % [mk["name"].to_upper(), int(mk.get("stars", 3))], 13), 13, UITheme.GOLD if mid == cur else UITheme.TEXT, 1, 700)
+		ui._add_label(col, "%s  %s" % [pw.get("text", ""), str(mk.get("text", ""))], 12, UITheme.DIM)
+		if not m.owned(mid):
+			var why = m.why_cannot_buy(mid)
+			var b = ui._add_button(row, "Buy: " + _bundle_cost_text(mk.get("cost", {})), _on_buy_mark.bind(id, mid))
+			b.disabled = why != ""
+			b.tooltip_text = why
+		elif mid == cur:
+			ui._add_button(row, "Unbind", _on_unbind_mark.bind(id))
+		else:
+			var why = m.why_cannot_bind(id, mid)
+			var b = ui._add_button(row, "Bind", _on_bind_mark.bind(id, mid))
+			b.disabled = why != ""
+			b.tooltip_text = why
+
+func _bundle_cost_text(cost) -> String:
+	var bits = []
+	for k in cost:
+		bits.append("%d %s" % [int(cost[k]), CURRENCY_NAMES.get(k, k).to_lower()])
+	return ", ".join(PackedStringArray(bits))
+
+func _on_buy_mark(champ_id, mid):
+	Marks.new(db(), prog()).buy(mid)
+	ui.saves.save(ui.PROFILE, ui.profile)
+	show_champions(champ_id)
+
+func _on_bind_mark(champ_id, mid):
+	Marks.new(db(), prog()).bind(champ_id, mid)
+	ui.saves.save(ui.PROFILE, ui.profile)
+	show_champions(champ_id)
+
+func _on_unbind_mark(champ_id):
+	Marks.new(db(), prog()).unbind(champ_id)
+	ui.saves.save(ui.PROFILE, ui.profile)
+	show_champions(champ_id)
 
 func _journey_reward_text(r) -> String:
 	var bits = []

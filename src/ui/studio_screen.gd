@@ -1712,8 +1712,10 @@ func _stop_form(form, d, n):
 		"trader":
 			# A trader from the stops library (stops.json); none = rolled for each run.
 			var traders = [""] + _ids_of("stops").filter(func(id): return db().stops.get(id, model.pack.get("stops", {}).get(id, {})).get("kind", "") == "trader")
-			var names = _names("stops", traders)
-			names[""] = "(rolled for each run)"
+			var names = {"": "(rolled for each run)"}
+			for tid in traders:
+				if tid != "":
+					names[tid] = db().stops.get(tid, model.pack.get("stops", {}).get(tid, {})).get("name", tid)
 			_labeled_option(_row(form, "Trader"), traders, names, n.get("trader", ""), func(v):
 				if v == "":
 					n.erase("trader")
@@ -1902,6 +1904,19 @@ func _economy_form(form):
 	box.tooltip_text = "Wild fragments can be spent in place of champion fragments on constellation stars."
 	box.toggled.connect(func(on): d["wild_fragment_substitute"] = on; commit())
 	row.add_child(box)
+	var srow = _row(form, "Items go on every copy")
+	var scope = CheckBox.new()
+	scope.button_pressed = d.get("item_scope", "card") == "all_copies"
+	scope.tooltip_text = "On: an item found in an adventure goes on every copy of that card in your deck. Off: on one copy."
+	scope.toggled.connect(func(on): d["item_scope"] = "all_copies" if on else "card"; commit())
+	srow.add_child(scope)
+	_section(form, "FIRST VICTORY (ONCE PER CHAMPION AND ADVENTURE)")
+	var fw = d.get("first_win", {})
+	d["first_win"] = fw
+	ui._add_label(form, "Every first victory", 13, UITheme.GOLD)
+	_bundle_editor(form, fw, "rewards", false)
+	ui._add_label(form, "Plus, times the adventure's difficulty", 13, UITheme.GOLD)
+	_bundle_editor(form, fw, "per_difficulty", false)
 	_section(form, "EVERY BATTLE WON")
 	_bundle_editor(form, d, "per_battle_win", false)
 	_section(form, "ANY ADVENTURE (DEFAULT)")

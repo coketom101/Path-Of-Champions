@@ -231,6 +231,10 @@ func show_map():
 	var main = parts[0]
 	var open = run().available_nodes()
 	ui._add_label(main, "Choose your next stop: glowing nodes are open." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
+	if run().can_claim_comeback():
+		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", _on_comeback))
+		cb.name = "ComebackBoon"
+		cb.tooltip_text = "Your last adventure with this champion ended early. Choose a power for this one."
 	if str(run().state.get("notice", "")) != "":
 		ui._add_label(main, str(run().state["notice"]), 14, UITheme.GOLD_BRIGHT).name = "RunNotice"
 	for n in run().adventure()["nodes"]:
@@ -371,6 +375,11 @@ func tier_text(tier) -> String:
 	if float(cfg.get("price_mult", 1.0)) < 1.0:
 		bits.append("prices -%d%%" % int(round(100 - 100 * float(cfg["price_mult"]))))
 	return "%s stop: %s." % [tier.capitalize(), ", ".join(PackedStringArray(bits))]
+
+func _on_comeback():
+	run().claim_comeback()
+	ui.save_run()
+	ui.show_run()
 
 func _on_node(id):
 	if not run().available_nodes().has(id):

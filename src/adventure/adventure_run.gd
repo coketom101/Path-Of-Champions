@@ -43,18 +43,27 @@ func wayfarers():
 func stop_tier(n) -> String:
 	return wayfarers().stop_tier(n)
 
-# Comeback boon (economy "comeback", src/progression/progression.gd take_comeback): before the first stop, a free
-# choice of `count` powers of `rarity`, with `rerolls` extra rerolls for it. The map opens after the choice.
+# Comeback boon (economy "comeback", src/progression/progression.gd take_comeback): a free choice of `count` powers
+# of `rarity` (rerolls keep the rarity), claimed from the map whenever the player likes, plus `rerolls` rerolls.
 func offer_comeback(cfg) -> bool:
-	if typeof(cfg) != TYPE_DICTIONARY or cfg.is_empty() or state.get("status", "") != "map":
+	if typeof(cfg) != TYPE_DICTIONARY or cfg.is_empty():
 		return false
 	state["rerolls"] = int(state.get("rerolls", 0)) + int(cfg.get("rerolls", 0))
+	state["comeback"] = {"count": int(cfg.get("count", 3)), "rarity": str(cfg.get("rarity", "common"))}
+	_log("Comeback boon waiting: a free power choice")
+	return true
+
+func can_claim_comeback() -> bool:
+	return typeof(state.get("comeback")) == TYPE_DICTIONARY and state.get("status", "") == "map"
+
+func claim_comeback() -> bool:
+	if not can_claim_comeback():
+		return false
+	var cfg = state["comeback"]
+	state.erase("comeback")
 	state["stay"] = {"status": "map", "offer": {}}
-	state["comeback"] = true
-	var reward = {"choose": "power", "count": int(cfg.get("count", 3))}
 	state["comeback_rarity"] = str(cfg.get("rarity", "common"))   # rerolls of this choice keep the rarity
-	_log("Comeback boon: choose a power")
-	_grant(reward)
+	_grant({"choose": "power", "count": int(cfg.get("count", 3))})
 	return state["status"] == "reward"
 
 # ---------- setup ----------
@@ -788,6 +797,9 @@ func use_revive():
 		return false
 	state["revives"] = int(state["revives"]) - 1
 	state["stats"]["revives_used"] = int(state["stats"].get("revives_used", 0)) + 1
+	# Reward profile "revive_full_health" (main copies it into the run): the retry starts at full Nexus health.
+	if state.get("revive_full", false):
+		state["nexus"] = state["max_nexus"]
 	state["status"] = "combat"
 	state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": []}
 	_log("Revived: retrying " + current_node().get("name", "the battle"))
@@ -1168,10 +1180,16 @@ func _apply_item(deck_index, item_id, expected = ""):
 		deck_index = state["deck"].find(expected)
 	if deck_index < 0 or deck_index >= state["deck"].size():
 		return false
-	var id = db.with_item(state["deck"][deck_index], item_id)
+	var old = state["deck"][deck_index]
+	var id = db.with_item(old, item_id)
 	if id == "":
 		return false
 	state["deck"][deck_index] = id
+	# Reward profile "item_scope": "all_copies" puts the item on every copy of that card (main sets it per run).
+	if state.get("item_scope", "card") == "all_copies":
+		for i in range(state["deck"].size()):
+			if state["deck"][i] == old:
+				state["deck"][i] = id
 	state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + 1
 	_log("Item: %s on %s" % [db.items[item_id]["name"], db.cards[id]["name"]])
 	return true

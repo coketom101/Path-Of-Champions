@@ -410,6 +410,21 @@ def validate_journeys(journeys, adventures, champ_ids):
                     errs.append(f"{w}: {k} must be 0 to 100000")
     return errs
 
+def validate_marks(marks, power_ids):
+    """Champion Marks (src/progression/marks.gd): a power, a star requirement and a cost in currencies."""
+    errs = []
+    for m in marks:
+        mid = m.get("id", "?")
+        errs += [f"{mid}: unknown field {k}" for k in m if k not in ("id", "name", "power", "stars", "cost", "text")]
+        if not m.get("name"):
+            errs.append(f"{mid}: needs a name")
+        if m.get("power") not in power_ids:
+            errs.append(f"{mid}: unknown power {m.get('power')}")
+        if not isinstance(m.get("stars", 3), int) or not 0 <= m.get("stars", 3) <= 6:
+            errs.append(f"{mid}: stars must be 0 to 6")
+        errs += _bundle_errs(f"{mid} cost", m.get("cost", {}))
+    return errs
+
 def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), adv_ids=frozenset()):
     aid = adv.get("id", "?")
     errs = []
@@ -769,6 +784,10 @@ def validate_economy_extras(economy):
         errs += [f"{eid}: first_win unknown field {k}" for k in fw if k not in ("rewards", "per_difficulty")]
         for k in ("rewards", "per_difficulty"):
             errs += _bundle_errs(f"{eid} first_win {k}", fw.get(k, {}))
+        if not isinstance(eco.get("revive_full_health", False), bool):
+            errs.append(f"{eid}: revive_full_health must be true or false")
+        if eco.get("item_scope", "card") not in ("card", "all_copies"):
+            errs.append(f"{eid}: item_scope must be card or all_copies")
         cb = eco.get("comeback", {})
         errs += [f"{eid}: comeback unknown field {k}" for k in cb if k not in ("max_wins", "count", "rarity", "rerolls")]
         if cb.get("rarity", "common") not in RARITIES:
@@ -869,6 +888,7 @@ def validate_pack(pack):
                              {a["id"] for a in opt("adventures")}, {r["id"] for r in opt("relics")})
     errors += validate_economy_extras(opt("economy"))
     errors += validate_journeys(opt("journeys"), opt("adventures"), {c["id"] for c in opt("champions")})
+    errors += validate_marks(opt("marks"), {p["id"] for p in load(pack, "powers")["powers"]})
     errors += validate_stops(opt("stops"), cards, {d["id"] for d in load(pack, "decks")["decks"]},
                              {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")}, items)
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),

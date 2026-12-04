@@ -249,6 +249,8 @@ func start_adventure(adventure_id, who, seed_value = -1):
 	else:
 		run.start(adventure_id, who, seed_value)
 	profile["adventures"]["started"] += 1
+	run.state["item_scope"] = str(progression.economy().get("item_scope", "card"))   # items on one card or every copy
+	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()
@@ -315,6 +317,8 @@ func start_mode(mode_id, who, seed_value = -1, second = ""):
 	run.state["mode_id"] = mode_id
 	modes.start_attempt(mode_id, local_now())
 	profile["adventures"]["started"] += 1
+	run.state["item_scope"] = str(progression.economy().get("item_scope", "card"))   # items on one card or every copy
+	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()

@@ -4,6 +4,7 @@ extends RefCounted
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const World = preload("res://src/adventure/world.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
+const Marks = preload("res://src/progression/marks.gd")
 var db
 var profile
 
@@ -108,6 +109,10 @@ func start_bonuses(champ_id, fixed = {}):
 		if int(e["level"]) <= lvl:
 			sources.append(e["reward"])
 	sources.append_array(constellation_effects(champ_id) if not fixed.has("stars") else fixed_constellation_effects(champ_id, int(fixed["stars"]), fixed.get("bonus_nodes", false)))
+	# A bound Champion Mark (src/progression/marks.gd) adds its power; trials with fixed stars leave marks out.
+	var mark = Marks.new(db, self).power_for(champ_id) if not fixed.has("stars") else ""
+	if mark != "":
+		sources.append({"powers": [mark]})
 	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).

@@ -378,7 +378,8 @@
         "count": 3,
         "rarity": "common",
         "rerolls": 1
-      }
+      },
+      "revive_full_health": true
     },
     {
       "id": "base:economy_fast",
@@ -757,7 +758,8 @@
         "count": 3,
         "rarity": "common",
         "rerolls": 1
-      }
+      },
+      "revive_full_health": true
     }
   ]
 }
