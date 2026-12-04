@@ -812,7 +812,7 @@
     },
     {
       "id": "base:star_varek_1",
-      "name": "Royal Blood I",
+      "name": "Duelist's Resolve I",
       "rarity": "legendary",
       "text": "Round Start: Grant your champions +1|+0 this round.",
       "abilities": [
@@ -834,7 +834,7 @@
     },
     {
       "id": "base:star_varek_3",
-      "name": "Royal Blood III",
+      "name": "Duelist's Resolve III",
       "rarity": "legendary",
       "text": "Round Start: Grant your champions +2|+0 this round.",
       "abilities": [
@@ -856,7 +856,7 @@
     },
     {
       "id": "base:star_varek_6",
-      "name": "Never Second",
+      "name": "Unyielding",
       "rarity": "legendary",
       "text": "When an ally kills a unit, add 1 Pride and grant your champions +1|+0.",
       "abilities": [
@@ -1083,7 +1083,7 @@
     },
     {
       "id": "base:star_specimen_v_6",
-      "name": "Perfect Design",
+      "name": "Apex Design",
       "rarity": "legendary",
       "text": "Round Start: Summon a Lab Drone.",
       "abilities": [
@@ -1146,7 +1146,7 @@
     },
     {
       "id": "base:star_grask_6",
-      "name": "Unbound",
+      "name": "Endless Rage",
       "rarity": "legendary",
       "text": "When an ally survives damage, add 1 Rage. Three times per round.",
       "abilities": [
@@ -1214,7 +1214,7 @@
     },
     {
       "id": "base:star_velzhar_6",
-      "name": "Chaos Feast",
+      "name": "Rift Feast",
       "rarity": "legendary",
       "text": "When a Corrupted enemy dies, deal 1 to the enemy Nexus and draw 1. Once per round for the draw.",
       "abilities": [

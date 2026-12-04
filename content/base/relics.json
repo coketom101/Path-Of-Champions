@@ -299,8 +299,8 @@
       "champion": "base:champ_kaito"
     },
     {
-      "id": "base:relic_ember_crown",
-      "name": "Ember Crown",
+      "id": "base:relic_ember_gauntlet",
+      "name": "Ember Gauntlet",
       "rarity": "epic",
       "text": "Varek only. When an ally attacks, add 1 Pride. Once per round.",
       "abilities": [
@@ -321,8 +321,8 @@
       "champion": "base:champ_varek"
     },
     {
-      "id": "base:relic_sweet_tooth",
-      "name": "Sweet Tooth",
+      "id": "base:relic_gluttons_tusk",
+      "name": "Glutton's Tusk",
       "rarity": "epic",
       "text": "Gorm only. Game Start: Summon 2 Morsels.",
       "abilities": [
@@ -367,8 +367,8 @@
       "champion": "base:champ_sorvane"
     },
     {
-      "id": "base:relic_cell_core",
-      "name": "Cell Core",
+      "id": "base:relic_vat_core",
+      "name": "Vat Core",
       "rarity": "epic",
       "text": "Specimen V only. Game Start: Summon 2 Lab Drones.",
       "abilities": [

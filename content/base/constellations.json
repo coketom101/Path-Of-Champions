@@ -1723,7 +1723,7 @@
           },
           "effect": {
             "cards": [
-              "base:spirit_bean"
+              "base:mountain_herb"
             ]
           }
         },
@@ -1833,13 +1833,13 @@
     },
     {
       "id": "base:const_varek",
-      "name": "Prince of Ash Path",
+      "name": "Ashen Duelist Path",
       "champion": "base:champ_varek",
       "default": true,
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Royal Blood I",
+          "name": "1 Star: Duelist's Resolve I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1873,7 +1873,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Royal Blood III",
+          "name": "3 Stars: Duelist's Resolve III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1932,7 +1932,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Never Second",
+          "name": "6 Stars: Unyielding",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -2541,7 +2541,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Perfect Design",
+          "name": "6 Stars: Apex Design",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -2744,7 +2744,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Unbound",
+          "name": "6 Stars: Endless Rage",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -2848,7 +2848,7 @@
     },
     {
       "id": "base:const_velzhar",
-      "name": "Chaos-born Path",
+      "name": "Rift-born Path",
       "champion": "base:champ_velzhar",
       "default": true,
       "nodes": [
@@ -2947,7 +2947,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Chaos Feast",
+          "name": "6 Stars: Rift Feast",
           "kind": "star",
           "star": 6,
           "x": 5,

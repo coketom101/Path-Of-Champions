@@ -1988,12 +1988,12 @@ func test_roster_kaito_ascension_and_healing():
 	end_round(g)
 	check(g.players[0]["counters"].get("ascension", 0) == asc + 2, "Round Start: Kaito and Inner Calm III each add 1 Ascension: %d" % g.players[0]["counters"].get("ascension", 0))
 	check(g.players[0]["nexus"] == 11, "Inner Calm heals the Nexus 1")
-	give(g, "base:spirit_bean")
+	give(g, "base:mountain_herb")
 	g.priority = 0
 	play_on(g, k["uid"])
 	g.apply({"type": "pass", "player": 1})
 	g._settle()
-	check(k["card"] == "base:kaito_2", "Spirit Bean's Ascension levels Kaito: " + k["card"])
+	check(k["card"] == "base:kaito_2", "Mountain Herb's Ascension levels Kaito: " + k["card"])
 	completed = true
 
 func test_roster_varek_pride():
@@ -2056,14 +2056,14 @@ func test_roster_specimen_assimilates_constructs():
 	g._settle()
 	check(g.players[0]["counters"].get("assimilated", 0) == 1, "a Construct death adds Assimilated")
 	check(g.power_of(sv) == 5 and g.health_of(sv) == 7, "+1|+1 from the death and +1|+1 from Assimilate: %d|%d" % [g.power_of(sv), g.health_of(sv)])
-	var twin = put(g, 0, "base:twin_automaton")
+	var twin = put(g, 0, "base:vat_automaton")
 	twin["damage"] = 9
 	g._settle()
 	check(sv["card"] == "base:specimen_v_2", "second Construct levels to Refined")
-	check(g.players[0]["board"].any(func(u): return u["card"] == "base:lab_drone"), "Twin Automaton leaves a Lab Drone")
+	check(g.players[0]["board"].any(func(u): return u["card"] == "base:lab_drone"), "Vat Automaton leaves a Lab Drone")
 	g.players[0]["counters"]["assimilated"] = 4
 	g._settle()
-	check(sv["card"] == "base:specimen_v_3", "four Assimilated reaches Perfected")
+	check(sv["card"] == "base:specimen_v_3", "four Assimilated reaches Apex")
 	completed = true
 
 func test_roster_grask_rage():
@@ -2088,7 +2088,7 @@ func test_roster_grask_rage():
 func test_roster_velzhar_corruption():
 	var g = make_game()
 	var vz = put(g, 0, "base:velzhar")
-	var fiend = put(g, 0, "base:mirror_fiend")
+	var fiend = put(g, 0, "base:rift_fiend")
 	var e = put(g, 1, "base:recruit")
 	give(g, "base:rift_touch")
 	g.priority = 0
@@ -2101,10 +2101,10 @@ func test_roster_velzhar_corruption():
 	check(g.find_unit(plain["uid"]) != null, "uncorrupted enemies are untouched")
 	check(g.players[0]["counters"].get("corruption", 0) == 1, "the dead unit's Corrupted keyword is still seen: %d" % g.players[0]["counters"].get("corruption", 0))
 	check(g.players[1]["counters"].get("allies_died", 0) >= 1 and g.players[0]["counters"].get("enemies_died", 0) >= 1, "deaths counted for both sides")
-	check(g.power_of(fiend) == 4, "Mirror Fiend grows from a Corrupted death")
+	check(g.power_of(fiend) == 4, "Rift Fiend grows from a Corrupted death")
 	g.players[0]["counters"]["corruption"] = 6
 	g._settle()
-	check(vz["card"] == "base:velzhar_3", "six Corruption: Absolute Chaos")
+	check(vz["card"] == "base:velzhar_3", "six Corruption: Rift Sovereign")
 	completed = true
 
 func test_validator_subtypes_and_counters():

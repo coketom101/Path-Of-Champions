@@ -247,13 +247,13 @@
     },
     {
       "id": "base:champ_varek",
-      "name": "Varek, Prince of Ash",
+      "name": "Varek, Ashen Duelist",
       "card": "base:varek",
-      "region": "Ashen Throne",
+      "region": "Ashfall Keep",
       "description": "A proud duelist who picks his fights. Every attack and kill feeds his Pride.",
       "starter_deck": "base:starter_varek",
       "progression": "base:default_levels",
-      "signature_relic": "base:relic_ember_crown",
+      "signature_relic": "base:relic_ember_gauntlet",
       "unlock": {
         "adventures_won": 1
       },
@@ -271,10 +271,10 @@
           "level": 9,
           "reward": {
             "relics": [
-              "base:relic_ember_crown"
+              "base:relic_ember_gauntlet"
             ]
           },
-          "text": "Unlock the Ember Crown relic"
+          "text": "Unlock the Ember Gauntlet relic"
         }
       ]
     },
@@ -282,11 +282,11 @@
       "id": "base:champ_gorm",
       "name": "Gorm the Devourer",
       "card": "base:gorm",
-      "region": "Sweetmire",
-      "description": "Turns small allies into Morsels and eats them to grow ever larger.",
+      "region": "Mawfen",
+      "description": "Breeds Morsels in the marsh and devours them to grow ever larger.",
       "starter_deck": "base:starter_gorm",
       "progression": "base:default_levels",
-      "signature_relic": "base:relic_sweet_tooth",
+      "signature_relic": "base:relic_gluttons_tusk",
       "unlock": {
         "adventures_won": 1
       },
@@ -304,10 +304,10 @@
           "level": 9,
           "reward": {
             "relics": [
-              "base:relic_sweet_tooth"
+              "base:relic_gluttons_tusk"
             ]
           },
-          "text": "Unlock the Sweet Tooth relic"
+          "text": "Unlock the Glutton's Tusk relic"
         }
       ]
     },
@@ -349,10 +349,10 @@
       "name": "Specimen V",
       "card": "base:specimen_v",
       "region": "Vatworks",
-      "description": "A grown weapon that absorbs fallen Constructs, refining itself twice toward perfection.",
+      "description": "A grown weapon that absorbs fallen Constructs, growing through two new forms.",
       "starter_deck": "base:starter_specimen_v",
       "progression": "base:default_levels",
-      "signature_relic": "base:relic_cell_core",
+      "signature_relic": "base:relic_vat_core",
       "unlock": {
         "adventures_won": 2
       },
@@ -361,19 +361,19 @@
           "level": 5,
           "reward": {
             "cards": [
-              "base:twin_automaton"
+              "base:vat_automaton"
             ]
           },
-          "text": "Add a Twin Automaton to the starting deck"
+          "text": "Add a Vat Automaton to the starting deck"
         },
         {
           "level": 9,
           "reward": {
             "relics": [
-              "base:relic_cell_core"
+              "base:relic_vat_core"
             ]
           },
-          "text": "Unlock the Cell Core relic"
+          "text": "Unlock the Vat Core relic"
         }
       ]
     },
@@ -412,7 +412,7 @@
     },
     {
       "id": "base:champ_velzhar",
-      "name": "Vel'Zhar the Chaos-born",
+      "name": "Vel'Zhar the Rift-born",
       "card": "base:velzhar",
       "region": "The Rift",
       "description": "Spreads Corruption that eats enemies away each round, and grows from every corrupted death.",
@@ -427,10 +427,10 @@
           "level": 5,
           "reward": {
             "cards": [
-              "base:mirror_fiend"
+              "base:rift_fiend"
             ]
           },
-          "text": "Add a Mirror Fiend to the starting deck"
+          "text": "Add a Rift Fiend to the starting deck"
         },
         {
           "level": 9,

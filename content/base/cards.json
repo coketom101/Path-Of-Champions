@@ -1773,8 +1773,8 @@
       "text": "Round Start: Add 1 Ascension."
     },
     {
-      "id": "base:spirit_bean",
-      "name": "Spirit Bean",
+      "id": "base:mountain_herb",
+      "name": "Mountain Herb",
       "type": "spell",
       "cost": 1,
       "speed": "burst",
@@ -1794,8 +1794,8 @@
       "target": "ally_unit"
     },
     {
-      "id": "base:ki_burst",
-      "name": "Ki Burst",
+      "id": "base:palm_strike",
+      "name": "Palm Strike",
       "type": "spell",
       "cost": 2,
       "speed": "fast",
@@ -1843,7 +1843,7 @@
     },
     {
       "id": "base:kaito_3",
-      "name": "Kaito, Golden Aura",
+      "name": "Kaito, Tempest Form",
       "type": "unit",
       "cost": 3,
       "power": 5,
@@ -1888,12 +1888,12 @@
       },
       "art": {
         "motif": "sun",
-        "hue": 38
+        "hue": 200
       }
     },
     {
       "id": "base:kaito_4",
-      "name": "Kaito, Limitless",
+      "name": "Kaito, Sky Sage",
       "type": "unit",
       "cost": 3,
       "power": 7,
@@ -1936,7 +1936,7 @@
       "token": true,
       "art": {
         "motif": "sun",
-        "hue": 38
+        "hue": 200
       }
     },
     {
@@ -1978,7 +1978,7 @@
       },
       "art": {
         "motif": "sun",
-        "hue": 38
+        "hue": 200
       }
     },
     {
@@ -2026,12 +2026,12 @@
       },
       "art": {
         "motif": "sun",
-        "hue": 38
+        "hue": 200
       }
     },
     {
-      "id": "base:throne_guard",
-      "name": "Throne Guard",
+      "id": "base:ash_guard",
+      "name": "Ash Guard",
       "type": "unit",
       "cost": 2,
       "power": 2,
@@ -2108,7 +2108,7 @@
     },
     {
       "id": "base:varek",
-      "name": "Varek, Prince of Ash",
+      "name": "Varek, Ashen Duelist",
       "type": "unit",
       "cost": 4,
       "power": 4,
@@ -2236,8 +2236,8 @@
       "token": true
     },
     {
-      "id": "base:sugar_imp",
-      "name": "Sugar Imp",
+      "id": "base:marsh_imp",
+      "name": "Marsh Imp",
       "type": "unit",
       "cost": 1,
       "power": 1,
@@ -2313,8 +2313,8 @@
       "target": "ally_unit"
     },
     {
-      "id": "base:candied_pantry",
-      "name": "Candied Pantry",
+      "id": "base:feeding_pit",
+      "name": "Feeding Pit",
       "type": "landmark",
       "cost": 2,
       "countdown": 2,
@@ -2360,7 +2360,7 @@
       },
       "art": {
         "motif": "maw",
-        "hue": 325
+        "hue": 95
       }
     },
     {
@@ -2400,7 +2400,7 @@
       "token": true,
       "art": {
         "motif": "maw",
-        "hue": 325
+        "hue": 95
       }
     },
     {
@@ -2490,8 +2490,8 @@
       ]
     },
     {
-      "id": "base:dominion_warship",
-      "name": "Dominion Warship",
+      "id": "base:war_camp",
+      "name": "Dominion War Camp",
       "type": "landmark",
       "cost": 3,
       "countdown": 2,
@@ -2544,7 +2544,7 @@
       },
       "art": {
         "motif": "crown",
-        "hue": 265
+        "hue": 220
       }
     },
     {
@@ -2592,7 +2592,7 @@
       "token": true,
       "art": {
         "motif": "crown",
-        "hue": 265
+        "hue": 220
       }
     },
     {
@@ -2609,8 +2609,8 @@
       ]
     },
     {
-      "id": "base:twin_automaton",
-      "name": "Twin Automaton",
+      "id": "base:vat_automaton",
+      "name": "Vat Automaton",
       "type": "unit",
       "cost": 3,
       "power": 3,
@@ -2702,7 +2702,7 @@
     },
     {
       "id": "base:specimen_v_3",
-      "name": "Specimen V, Perfected",
+      "name": "Specimen V, Apex",
       "type": "unit",
       "cost": 4,
       "power": 7,
@@ -2743,7 +2743,7 @@
       "token": true,
       "art": {
         "motif": "helix",
-        "hue": 100
+        "hue": 55
       }
     },
     {
@@ -2788,7 +2788,7 @@
       },
       "art": {
         "motif": "helix",
-        "hue": 100
+        "hue": 55
       }
     },
     {
@@ -2836,7 +2836,7 @@
       },
       "art": {
         "motif": "helix",
-        "hue": 100
+        "hue": 55
       }
     },
     {
@@ -2878,8 +2878,8 @@
       "text": "When I survive damage, grant me +1|+0."
     },
     {
-      "id": "base:primal_roar",
-      "name": "Primal Roar",
+      "id": "base:war_howl",
+      "name": "War Howl",
       "type": "spell",
       "cost": 2,
       "speed": "burst",
@@ -3091,8 +3091,8 @@
       "text": "When summoned, Corrupt a random enemy."
     },
     {
-      "id": "base:mirror_fiend",
-      "name": "Mirror Fiend",
+      "id": "base:rift_fiend",
+      "name": "Rift Fiend",
       "type": "unit",
       "cost": 3,
       "power": 3,
@@ -3181,7 +3181,7 @@
     },
     {
       "id": "base:velzhar_3",
-      "name": "Vel'Zhar, Absolute Chaos",
+      "name": "Vel'Zhar, Rift Sovereign",
       "type": "unit",
       "cost": 4,
       "power": 7,
@@ -3223,12 +3223,12 @@
       "token": true,
       "art": {
         "motif": "eye",
-        "hue": 300
+        "hue": 265
       }
     },
     {
       "id": "base:velzhar",
-      "name": "Vel'Zhar the Chaos-born",
+      "name": "Vel'Zhar the Rift-born",
       "type": "unit",
       "cost": 4,
       "power": 3,
@@ -3272,7 +3272,7 @@
       },
       "art": {
         "motif": "eye",
-        "hue": 300
+        "hue": 265
       }
     },
     {
@@ -3322,7 +3322,7 @@
       },
       "art": {
         "motif": "eye",
-        "hue": 300
+        "hue": 265
       }
     }
   ]
