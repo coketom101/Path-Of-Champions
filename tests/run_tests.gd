@@ -2776,7 +2776,7 @@ func test_batch3_roster_is_complete():
 		var card = db.cards[champ["card"]]
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		check(db.adventures["base:adv_ashen_road"]["champions"].has(champ["id"]), key + " can start the adventure")
-		var stars = db.powers.values().filter(func(p): return p.get("champion", "") == champ["id"])
+		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
 		check(stars.size() == 3, key + " has 3 star powers")
 	completed = true
 
@@ -5173,7 +5173,7 @@ func test_batch6_roster_is_complete():
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
-		var stars = db.powers.values().filter(func(p): return p.get("champion", "") == champ["id"])
+		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
 		check(stars.size() == 3, key + " has 3 star powers")
 		check(db.constellations.has("base:const_" + key), key + " has a constellation")
 	completed = true
@@ -6045,7 +6045,7 @@ func test_batch7_roster_is_complete():
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
-		var stars = db.powers.values().filter(func(p): return p.get("champion", "") == champ["id"])
+		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
 		check(stars.size() == 3, key + " has 3 star powers")
 		var cons = db.constellations.get("base:const_" + key, {})
 		var s4 = cons.get("nodes", []).filter(func(n): return n["id"] == "s4")
@@ -6514,7 +6514,7 @@ func test_batch8_roster_is_complete():
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
-		var stars = db.powers.values().filter(func(p): return p.get("champion", "") == champ["id"])
+		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
 		check(stars.size() == 3, key + " has 3 star powers")
 	completed = true
 

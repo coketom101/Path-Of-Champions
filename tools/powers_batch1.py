@@ -363,8 +363,8 @@ power("pact_of_stone", "Pact of Stone", "legendary", "defence",
       [ab("ally_summoned", [perm("event_unit", 0, 3)]), ab("round_end", [{"op": "draw", "amount": 1, "side": "enemy"}])],
       excludes=[pid("pact_of_fury"), pid("pact_of_plenty")])
 power("pact_of_plenty", "Pact of Plenty", "legendary", "draw",
-      "Round Start: Draw 1 more card. Round End: If you have 6 or more cards in hand, discard your cheapest. (You can hold only one Pact.)",
-      [ab("round_start", [draw(1)]), ab("round_end", [{"op": "discard", "amount": 1, "pick": "cheapest"}], [count("hand", ">=", 6)])],
+      "Round Start: Reduce the cost of the costliest card in your hand by 2. Round End: Heal the enemy Nexus 2. (You can hold only one Pact.)",
+      [ab("round_start", [{"op": "reduce_cost", "cards": "costliest_hand_card", "amount": 2}]), ab("round_end", [heal("enemy_nexus", 2)])],
       excludes=[pid("pact_of_fury"), pid("pact_of_stone")])
 power("grand_library", "Grand Library", "legendary", "spells",
       "When you cast a spell, grant all allies +1|+0 this round and draw 1. Once per round.",
@@ -461,8 +461,8 @@ champ("bellows_song", "hessa", "Bellows Song",
       "When you summon an ally, Forge it 1. Once per round.",
       [ab("ally_summoned", [{"op": "forge", "target": "event_unit", "amount": 1}], restriction=per_round())])
 champ("star_readers_ink", "mirela", "Star-Reader's Ink",
-      "Game Start: Add 1 Foresee (for Mirela's level-up). When you Foresee, grant your weakest ally +1|+0. Once per round.",
-      [ab("game_start", [counter("foresees")]), ab("foreseen", [perm("weakest_ally", 1, 0)], restriction=per_round())])
+      "When you Foresee, grant your weakest ally +1|+0. Once per round.",
+      [ab("foreseen", [perm("weakest_ally", 1, 0)], restriction=per_round())])
 champ("second_voice", "lio", "Second Voice",
       "Game Start: Create 2 Sparks in hand.", [ab("game_start", [create("base:spark", 2)])])
 champ("last_watch_oath", "rhoswen", "Last Watch Oath",

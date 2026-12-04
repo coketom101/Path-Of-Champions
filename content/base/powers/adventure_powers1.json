@@ -2241,14 +2241,15 @@
       "rarity": "legendary",
       "archetype": "draw",
       "universal": true,
-      "text": "Round Start: Draw 1 more card. Round End: If you have 6 or more cards in hand, discard your cheapest. (You can hold only one Pact.)",
+      "text": "Round Start: Reduce the cost of the costliest card in your hand by 2. Round End: Heal the enemy Nexus 2. (You can hold only one Pact.)",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 2
             }
           ]
         },
@@ -2256,19 +2257,9 @@
           "trigger": "round_end",
           "effects": [
             {
-              "op": "discard",
-              "amount": 1,
-              "pick": "cheapest"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "hand"
-              },
-              "op": ">=",
-              "right": 6
+              "op": "heal",
+              "target": "enemy_nexus",
+              "amount": 2
             }
           ]
         }

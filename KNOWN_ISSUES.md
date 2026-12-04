@@ -83,3 +83,8 @@
 - The AI picks a path by the form's stats and ability count (Hard: one look-ahead); it does not plan which path to steer towards before a level-up.
 - The flip shows the old form's Power from before the move; buffs gained in the same move appear with the new face.
 - Only Kael, Corvin and Rhoswen branch so far; other champions keep a single level-up.
+## Adventure powers batch 1 (2026-12-04)
+- Economy powers (Coin Purse, Trail Rations, Spare Die, Second Chance, Fortune's Favour) and Family Heirloom (Legacy) only show in whole-adventure sims; the battle sim measures them as +0.
+- Archetype powers gated by `requires` (Gravewind, Shatterline, Oiled Gears, Pattern Book, Featherstep) measure +0 with the sample decks; they are only offered to decks that fit.
+- The studio power editor has no controls for the new rule fields yet; the studio keeps them (entries are copied whole) and they can be edited in the JSON.
+- Keyword batch 2 powers (Herald, Mantle, Thorns, ...) wait until those keywords are on main.

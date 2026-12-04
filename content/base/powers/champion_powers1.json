@@ -537,18 +537,8 @@
       "universal": true,
       "champion": "base:champ_mirela",
       "weight": 3,
-      "text": "Game Start: Add 1 Foresee (for Mirela's level-up). When you Foresee, grant your weakest ally +1|+0. Once per round.",
+      "text": "When you Foresee, grant your weakest ally +1|+0. Once per round.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "foresees",
-              "amount": 1
-            }
-          ]
-        },
         {
           "trigger": "foreseen",
           "effects": [
