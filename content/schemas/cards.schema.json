@@ -459,7 +459,8 @@
             "din",
             "gambit",
             "masquerade",
-            "knot"
+            "knot",
+            "duel"
           ]
         },
         "target": {
@@ -706,6 +707,38 @@
             "$ref": "#/$defs/effect"
           },
           "description": "gambit: effects that run at Round End if the call came true"
+        },
+        "fighter": {
+          "enum": [
+            "chosen",
+            "chosen2",
+            "chosen3",
+            "all_chosen",
+            "self",
+            "event_unit",
+            "all_allies",
+            "all_enemies",
+            "random_enemy",
+            "own_nexus",
+            "enemy_nexus",
+            "all_equipped_allies",
+            "all_ally_landmarks",
+            "all_enemy_landmarks",
+            "all_units",
+            "other_allies",
+            "random_ally",
+            "ally_champions",
+            "strongest_ally",
+            "weakest_ally",
+            "strongest_enemy",
+            "weakest_enemy"
+          ]
+        },
+        "on_win": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
         }
       },
       "allOf": [
@@ -737,7 +770,8 @@
                   "steal_unit",
                   "inherit",
                   "capture",
-                  "graft"
+                  "graft",
+                  "duel"
                 ]
               }
             }
@@ -989,7 +1023,8 @@
             "wyrm_wakes_on_enemy",
             "gambit_pays",
             "mask_shatters",
-            "knot_played"
+            "knot_played",
+            "ally_wins_duel"
           ]
         },
         "conditions": {

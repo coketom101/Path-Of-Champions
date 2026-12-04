@@ -1893,6 +1893,11 @@ func _remove_kw(u, kw):
 	if u.has("stacks"):
 		u["stacks"].erase(kw)
 
+# Op duel: the fighter on side p killed its target (counter duels_won, trigger ally_wins_duel with the winner).
+func won_duel(p, uid):
+	_count(p, "duels_won", 1)
+	_broadcast(p, "ally_wins_duel", {"event_unit": uid})
+
 func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
 

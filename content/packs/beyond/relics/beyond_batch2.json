@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_seed_vault_key",
+      "name": "Seed-Vault Key",
+      "rarity": "epic",
+      "text": "Seskra only. Skitterlings you summon get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:skitterling"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_seskra"
+    },
+    {
+      "id": "beyond:relic_crane_feather_cord",
+      "name": "Crane-Feather Cord",
+      "rarity": "epic",
+      "text": "Tomoe only. When an ally wins a duel, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_tomoe"
+    },
+    {
+      "id": "beyond:relic_folding_shogi_board",
+      "name": "Folding Shogi Board",
+      "rarity": "epic",
+      "text": "Rin only. When an ally strikes the enemy Nexus, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_rin"
+    }
+  ]
+}

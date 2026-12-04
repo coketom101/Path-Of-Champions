@@ -184,3 +184,11 @@ Code: src/engine/item_rarity.gd (no UI; random picks use the engine rng).
 ## Knot and Masquerade (expansion 1 batch 7)
 - Knot: a derived spell "knot:<id>+<id>" built on demand by CardDB.with_knot/_build_knot (never content; content_card_ids skips it). It costs the parts' total minus 2 (KNOT_DISCOUNT), takes the slowest speed (a unit counts as slow), and its effects are the parts in order: a unit part becomes `summon` (then the unit's `knotted` effects, which can aim at target `summoned`), a spell part runs its `knotted` effects if it has them, else its own. At most one part may need a target; plain unit/spell content cards only (no champions, items, hand changes or Talismans). Op `knot {pick}` ties hand cards ("cheapest": the two cheapest; "unit_and_spell"). Playing a Knot counts `knots_played` and fires `knot_played`. Its art is its first part's.
 - Masquerade (keyword, on_summon op `masquerade {target, count}`): the unit gets `count` Masks, copies of it (same card, stats and keywords, random board slots) marked `mask_of` and without abilities (Combat._queue_unit skips them; they never level up). A Mask deals no damage: it shatters when it strikes, is dealt damage or is targeted by an enemy effect (Effects._on_target), adding a `ruses` counter and firing `mask_shatters` (event_unit: the real unit). Masks leave quietly (no death triggers). Only their owner sees the UI-only keyword `mask`; the AI never reads `mask_of`. Target `all_ally_masks`, count `masks`.
+
+## Duel and enemy-side counters (Worlds Beyond batch 2)
+duel {target, fighter?, on_win?} (fighter default self): the fighter strikes the target first (non-combat damage equal to its
+Power). If the target dies, the fighter wins: counter duels_won, then on_win runs with the fighter as event_unit. Otherwise the
+target strikes the fighter back with its own Power. A win also fires ally_wins_duel (event_unit: the winner) on the
+fighter's side. A spell duels with `{"op": "duel", "target": "chosen", "fighter": "strongest_ally"}`.
+add_counter takes side "enemy": the count goes to the other player. Infest (a pack keyword planted on enemy units) uses it so its
+Last Breath counts hatchings for the player who planted it.

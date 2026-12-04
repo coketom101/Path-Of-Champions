@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_seskra_1",
+      "name": "First Seed I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Seed Spitter in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:seed_spitter"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra"
+    },
+    {
+      "id": "beyond:star_seskra_2",
+      "name": "Compost",
+      "rarity": "legendary",
+      "text": "When an infested enemy dies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra"
+    },
+    {
+      "id": "beyond:star_seskra_3",
+      "name": "First Seed III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Seed Spitter and a Spore Lance in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:seed_spitter"
+            },
+            {
+              "op": "create",
+              "card": "beyond:spore_lance"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra"
+    },
+    {
+      "id": "beyond:star_seskra_4",
+      "name": "Root Rot",
+      "rarity": "legendary",
+      "text": "Round Start: Infest the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:infest",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra"
+    },
+    {
+      "id": "beyond:star_seskra_5",
+      "name": "Burrowing Young",
+      "rarity": "legendary",
+      "text": "When an infested enemy dies, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra"
+    },
+    {
+      "id": "beyond:star_seskra_6",
+      "name": "The Garden Blooms",
+      "rarity": "legendary",
+      "text": "When an infested enemy dies, summon another Skitterling (once a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:skitterling",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:infest"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_seskra"
+    },
+    {
+      "id": "beyond:star_tomoe_1",
+      "name": "First Bow I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Crane Disciple in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:crane_disciple"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe"
+    },
+    {
+      "id": "beyond:star_tomoe_2",
+      "name": "Honoured Victor",
+      "rarity": "legendary",
+      "text": "When an ally wins a duel, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe"
+    },
+    {
+      "id": "beyond:star_tomoe_3",
+      "name": "First Bow III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Crane Disciple and a Thrown Gauntlet in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:crane_disciple"
+            },
+            {
+              "op": "create",
+              "card": "beyond:thrown_gauntlet"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe"
+    },
+    {
+      "id": "beyond:star_tomoe_4",
+      "name": "Open Challenge",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your strongest ally Duel.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:duel",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe"
+    },
+    {
+      "id": "beyond:star_tomoe_5",
+      "name": "Unbroken Guard",
+      "rarity": "legendary",
+      "text": "When an ally wins a duel, grant it Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe"
+    },
+    {
+      "id": "beyond:star_tomoe_6",
+      "name": "The Crane's Lesson",
+      "rarity": "legendary",
+      "text": "When an ally wins a duel, grant your other allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tomoe"
+    },
+    {
+      "id": "beyond:star_rin_1",
+      "name": "First Move I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a First-Year Pawn in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:first_year_pawn"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_rin"
+    },
+    {
+      "id": "beyond:star_rin_2",
+      "name": "Tempo",
+      "rarity": "legendary",
+      "text": "When an ally strikes the enemy Nexus, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_rin"
+    },
+    {
+      "id": "beyond:star_rin_3",
+      "name": "First Move III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a First-Year Pawn and a Knight's Leap in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:first_year_pawn"
+            },
+            {
+              "op": "create",
+              "card": "beyond:knights_leap"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_rin"
+    },
+    {
+      "id": "beyond:star_rin_4",
+      "name": "Pawn Storm",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your weakest ally Promote.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:promote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_rin"
+    },
+    {
+      "id": "beyond:star_rin_5",
+      "name": "Open Files",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your allies with Promote Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round",
+              "with_keyword": "beyond:promote"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_rin"
+    },
+    {
+      "id": "beyond:star_rin_6",
+      "name": "Promotion Square",
+      "rarity": "legendary",
+      "text": "When an ally strikes the enemy Nexus, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_rin"
+    }
+  ]
+}
