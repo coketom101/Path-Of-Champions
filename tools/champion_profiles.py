@@ -26,7 +26,8 @@ PLAYSTYLE = {
     "midrange": ["base:champ_veyra", "base:champ_orla", "base:champ_hessa", "base:champ_corvin", "base:champ_gorm",
                  "base:champ_specimen_v", "base:champ_oren", "base:champ_kaito", "base:champ_rosalind",
                  "base:champ_tibbet", "base:champ_hollis", "expansion1:champ_ebba", "expansion1:champ_vessa",
-                 "expansion1:champ_brannoc", "expansion1:champ_nim", "expansion1:champ_sola", "expansion1:champ_twins"],
+                 "expansion1:champ_brannoc", "expansion1:champ_nim", "expansion1:champ_sola", "expansion1:champ_twins",
+                 "expansion1:champ_gilda", "expansion1:champ_peregrine"],
     "control": ["base:champ_ysolde", "base:champ_velzhar", "base:champ_mirela", "base:champ_mordaunt",
                 "base:champ_rhoswen", "base:champ_brisa", "base:champ_maren", "astra_elight:champ_elight_aurelian",
                 "astra_torment:champ_torment_king", "expansion1:champ_oriel"],
@@ -43,7 +44,7 @@ DIFFICULTY = {
                  "base:champ_grask", "base:champ_tova", "base:champ_gorm", "base:champ_tamsin", "base:champ_rhoswen",
                  "base:champ_brisa", "base:champ_garrow", "base:champ_maren", "base:champ_kettu", "base:champ_hessa",
                  "base:champ_tibbet", "astra_elight:champ_elight_aurelian", "expansion1:champ_dagny",
-                 "expansion1:champ_seren", "expansion1:champ_hallam", "expansion1:champ_ebba"],
+                 "expansion1:champ_seren", "expansion1:champ_hallam", "expansion1:champ_ebba", "expansion1:champ_peregrine"],
     "expert": ["base:champ_idris", "base:champ_rosalind", "base:champ_caius", "base:champ_lio", "base:champ_vesna",
                "base:champ_skarn", "base:champ_aldous", "base:champ_corra", "base:champ_liesl", "base:champ_oswin",
                "base:champ_anselm", "astra_rev:champ_rev_eternus", "expansion1:champ_wynn", "expansion1:champ_orrin",
@@ -76,6 +77,7 @@ THEMES = {
     "expansion1:champ_seren": ["evasion"], "expansion1:champ_brannoc": ["growth"],
     "expansion1:champ_oriel": ["removal", "growth"], "expansion1:champ_dain": ["removal"],
     "expansion1:champ_vessa": ["swarm"], "expansion1:champ_hallam": ["swarm"], "expansion1:champ_ebba": ["swarm"],
+    "expansion1:champ_gilda": ["equipment", "growth"], "expansion1:champ_peregrine": ["growth", "engine"],
 }
 
 
