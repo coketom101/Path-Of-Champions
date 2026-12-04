@@ -38,11 +38,13 @@ and on main; download it from the run's "android-apk" artifact. Locally:
 
 needs Godot 4.7.2 with its export templates, JDK 17 and an Android SDK with build-tools and platform-tools (set
 in Godot's editor settings: Export > Android). The script stages a copy of the project in build/android_stage (so
-the art folder is packed in as plain files; see tools/android/stage_project.py), imports it and exports the
+the art folder is imported as textures; see tools/android/stage_project.py), imports it and exports the
 "Android" preset from export_presets.cfg.
 
-The staging step shrinks pictures for phones (cards 448 px wide, relics/powers/items 320, WebP quality 74; pack
-images become lossy with a 640 px limit), which needs Pillow (`pip install pillow`). Pass `--full-art` to
+The staging step shrinks pictures for phones (cards 352 px wide, relics/items 320, powers 256; Pillow writes PNGs and
+Godot imports them as lossy textures at quality 0.70, keyword icons lossless; pack images become lossy with a 640 px
+limit), which needs Pillow (`pip install pillow`). The game finds imported pictures with ResourceLoader
+(ArtFolder.is_imported). 0.31 packed them as plain "keep" files instead and a real phone showed no art at all. Pass `--full-art` to
 stage_project.py to keep the full pictures.
 
 No Android SDK (the cloud build environment cannot reach dl.google.com)? `tools/android/make_mini_sdk.sh <dir>` makes
