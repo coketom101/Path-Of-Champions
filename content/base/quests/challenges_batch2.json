@@ -1,0 +1,859 @@
+{
+  "schema_version": 1,
+  "quests": [
+    {
+      "id": "base:q_d_cards20",
+      "name": "Card Slinger",
+      "text": "Play 20 cards in battles.",
+      "period": "daily",
+      "stat": "cards_played",
+      "target": 20,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_spells8",
+      "name": "Spellweaver",
+      "text": "Cast 8 spells in battles.",
+      "period": "daily",
+      "stat": "spells_cast",
+      "target": 8,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_levelup",
+      "name": "Rising Power",
+      "text": "Level up champions twice in battles.",
+      "period": "daily",
+      "stat": "champion_levelups",
+      "target": 2,
+      "reward": {
+        "legend_xp": 70,
+        "gemstones": 25
+      }
+    },
+    {
+      "id": "base:q_d_strikes",
+      "name": "Pressure",
+      "text": "Strike the enemy Nexus 8 times.",
+      "period": "daily",
+      "stat": "nexus_strikes",
+      "target": 8,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_destroy",
+      "name": "Clean Sweep",
+      "text": "Destroy 10 enemy units.",
+      "period": "daily",
+      "stat": "units_destroyed",
+      "target": 10,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_blocks",
+      "name": "Shieldwall",
+      "text": "Block 8 attacks.",
+      "period": "daily",
+      "stat": "blocks",
+      "target": 8,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_single",
+      "name": "Sparring",
+      "text": "Win a single battle against the AI (Battles, Play local).",
+      "period": "daily",
+      "stat": "single_battles_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_featured",
+      "name": "Featured Champion: {champion}",
+      "text": "Win 2 battles in adventures with {champion}.",
+      "period": "daily",
+      "stat": "battles_won",
+      "target": 2,
+      "reward": {
+        "legend_xp": 80,
+        "fragments": 5
+      },
+      "pick": "champion",
+      "weight": 2
+    },
+    {
+      "id": "base:q_d_region",
+      "name": "Regional Patrol: {region}",
+      "text": "Win 3 battles in adventures with a champion from {region}.",
+      "period": "daily",
+      "stat": "battles_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 80,
+        "gemstones": 30
+      },
+      "pick": "region",
+      "weight": 2
+    },
+    {
+      "id": "base:q_d_daily_road",
+      "name": "Today's Road",
+      "text": "Win the Daily Road (Adventures, Modes).",
+      "period": "daily",
+      "stat": "modes_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 90,
+        "wild_fragments": 4
+      },
+      "mode": "base:mode_daily"
+    },
+    {
+      "id": "base:q_d_weekend",
+      "name": "Weekend Warrior",
+      "text": "Win an adventure.",
+      "period": "daily",
+      "stat": "adventures_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 120,
+        "star_crystals": 1
+      },
+      "weekdays": [
+        "sat",
+        "sun"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "base:q_w_cards100",
+      "name": "Grand Repertoire",
+      "text": "Play 100 cards in battles.",
+      "period": "weekly",
+      "stat": "cards_played",
+      "target": 100,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_levelups8",
+      "name": "Ascendant",
+      "text": "Level up champions 8 times in battles.",
+      "period": "weekly",
+      "stat": "champion_levelups",
+      "target": 8,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_destroy50",
+      "name": "Scourge",
+      "text": "Destroy 50 enemy units.",
+      "period": "weekly",
+      "stat": "units_destroyed",
+      "target": 50,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_featured",
+      "name": "Champion of the Week: {champion}",
+      "text": "Win an adventure with {champion}.",
+      "period": "weekly",
+      "stat": "adventures_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15,
+        "gemstones": 40
+      },
+      "pick": "champion",
+      "weight": 2
+    },
+    {
+      "id": "base:q_w_adventure",
+      "name": "Road of the Week: {adventure}",
+      "text": "Win {adventure}.",
+      "period": "weekly",
+      "stat": "adventures_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      },
+      "pick": "adventure"
+    },
+    {
+      "id": "base:q_w_modes",
+      "name": "Off the Beaten Path",
+      "text": "Win 2 runs in game modes (Adventures, Modes).",
+      "period": "weekly",
+      "stat": "modes_won",
+      "target": 2,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_boss_rush",
+      "name": "Gauntlet Runner",
+      "text": "Win a Boss Rush run.",
+      "period": "weekly",
+      "stat": "modes_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      },
+      "mode": "base:mode_boss_rush"
+    },
+    {
+      "id": "base:q_m_region",
+      "name": "Monthly Challenge: Pride of {region}",
+      "text": "Win 5 adventures with champions from {region}.",
+      "period": "monthly",
+      "stat": "adventures_won",
+      "target": 5,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1,
+        "star_crystals": 4
+      },
+      "pick": "region"
+    },
+    {
+      "id": "base:q_m_spells200",
+      "name": "Monthly Challenge: Arcanist",
+      "text": "Cast 200 spells in battles.",
+      "period": "monthly",
+      "stat": "spells_cast",
+      "target": 200,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1,
+        "star_crystals": 4
+      }
+    },
+    {
+      "id": "base:q_m_tournament",
+      "name": "Monthly Challenge: Bracket Champion",
+      "text": "Win a tournament (Battles, Tournament).",
+      "period": "monthly",
+      "stat": "tournaments_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1,
+        "star_crystals": 4
+      }
+    },
+    {
+      "id": "base:q_m_endless",
+      "name": "Monthly Challenge: Wayfinder",
+      "text": "Win 3 runs in game modes.",
+      "period": "monthly",
+      "stat": "modes_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1,
+        "star_crystals": 4
+      }
+    },
+    {
+      "id": "base:q_a_cards500",
+      "name": "Well Practised",
+      "text": "Play 500 cards in battles.",
+      "period": "achievement",
+      "stat": "cards_played",
+      "target": 500,
+      "reward": {
+        "legend_xp": 300,
+        "gemstones": 150
+      },
+      "order": 101
+    },
+    {
+      "id": "base:q_a_cards5000",
+      "name": "Thousand Hands",
+      "text": "Play 5000 cards in battles.",
+      "period": "achievement",
+      "stat": "cards_played",
+      "target": 5000,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 2
+      },
+      "order": 102
+    },
+    {
+      "id": "base:q_a_spells250",
+      "name": "Spellbound",
+      "text": "Cast 250 spells in battles.",
+      "period": "achievement",
+      "stat": "spells_cast",
+      "target": 250,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 103
+    },
+    {
+      "id": "base:q_a_levelups25",
+      "name": "Awakener",
+      "text": "Level up champions 25 times in battles.",
+      "period": "achievement",
+      "stat": "champion_levelups",
+      "target": 25,
+      "reward": {
+        "legend_xp": 300,
+        "wild_fragments": 15
+      },
+      "order": 104
+    },
+    {
+      "id": "base:q_a_levelups200",
+      "name": "Hall of Ascension",
+      "text": "Level up champions 200 times in battles.",
+      "period": "achievement",
+      "stat": "champion_levelups",
+      "target": 200,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 2
+      },
+      "order": 105
+    },
+    {
+      "id": "base:q_a_strikes250",
+      "name": "Siegebreaker",
+      "text": "Strike the enemy Nexus 250 times.",
+      "period": "achievement",
+      "stat": "nexus_strikes",
+      "target": 250,
+      "reward": {
+        "legend_xp": 300,
+        "stardust": 300
+      },
+      "order": 106
+    },
+    {
+      "id": "base:q_a_destroy500",
+      "name": "Reaper",
+      "text": "Destroy 500 enemy units.",
+      "period": "achievement",
+      "stat": "units_destroyed",
+      "target": 500,
+      "reward": {
+        "legend_xp": 300,
+        "stardust": 300
+      },
+      "order": 107
+    },
+    {
+      "id": "base:q_a_destroy2500",
+      "name": "Desolation",
+      "text": "Destroy 2500 enemy units.",
+      "period": "achievement",
+      "stat": "units_destroyed",
+      "target": 2500,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 2
+      },
+      "order": 108
+    },
+    {
+      "id": "base:q_a_blocks300",
+      "name": "Bulwark",
+      "text": "Block 300 attacks.",
+      "period": "achievement",
+      "stat": "blocks",
+      "target": 300,
+      "reward": {
+        "legend_xp": 300,
+        "gemstones": 150
+      },
+      "order": 109
+    },
+    {
+      "id": "base:q_a_single10",
+      "name": "Sparring Partner",
+      "text": "Win 10 single battles against the AI.",
+      "period": "achievement",
+      "stat": "single_battles_won",
+      "target": 10,
+      "reward": {
+        "legend_xp": 200,
+        "gemstones": 100
+      },
+      "order": 110
+    },
+    {
+      "id": "base:q_a_tourney1",
+      "name": "Bracket Breaker",
+      "text": "Win a tournament.",
+      "period": "achievement",
+      "stat": "tournaments_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 111
+    },
+    {
+      "id": "base:q_a_tourney5",
+      "name": "Grand Champion",
+      "text": "Win 5 tournaments.",
+      "period": "achievement",
+      "stat": "tournaments_won",
+      "target": 5,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 2
+      },
+      "order": 112
+    },
+    {
+      "id": "base:q_a_modes1",
+      "name": "Trailblazer",
+      "text": "Win a run in any game mode.",
+      "period": "achievement",
+      "stat": "modes_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2
+      },
+      "order": 113
+    },
+    {
+      "id": "base:q_a_daily7",
+      "name": "Creature of Habit",
+      "text": "Win the Daily Road 7 times.",
+      "period": "achievement",
+      "stat": "modes_won",
+      "target": 7,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1
+      },
+      "order": 114,
+      "mode": "base:mode_daily"
+    },
+    {
+      "id": "base:q_a_weekly1",
+      "name": "Gauntlet Thrown",
+      "text": "Win a Weekly Gauntlet.",
+      "period": "achievement",
+      "stat": "modes_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 115,
+      "mode": "base:mode_weekly"
+    },
+    {
+      "id": "base:q_a_bossrush1",
+      "name": "Crowns in a Row",
+      "text": "Win a Boss Rush run.",
+      "period": "achievement",
+      "stat": "modes_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 116,
+      "mode": "base:mode_boss_rush"
+    },
+    {
+      "id": "base:q_a_draft1",
+      "name": "Drafted and Ready",
+      "text": "Win a Draft Road run.",
+      "period": "achievement",
+      "stat": "modes_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 117,
+      "mode": "base:mode_draft"
+    },
+    {
+      "id": "base:q_a_double1",
+      "name": "Twin Victory",
+      "text": "Win a Twin Banners run.",
+      "period": "achievement",
+      "stat": "modes_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 118,
+      "mode": "base:mode_double"
+    },
+    {
+      "id": "base:q_a_endless3",
+      "name": "Into the Deep Road",
+      "text": "Reach floor 3 of the Endless Road.",
+      "period": "achievement",
+      "stat": "endless_floor",
+      "target": 3,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 119
+    },
+    {
+      "id": "base:q_a_endless10",
+      "name": "Endless Wanderer",
+      "text": "Reach floor 10 of the Endless Road.",
+      "period": "achievement",
+      "stat": "endless_floor",
+      "target": 10,
+      "reward": {
+        "legend_xp": 1500,
+        "nova_crystals": 4
+      },
+      "order": 120
+    },
+    {
+      "id": "base:q_a_legend10",
+      "name": "Rising Legend",
+      "text": "Reach legend level 10.",
+      "period": "achievement",
+      "stat": "legend_level",
+      "target": 10,
+      "reward": {
+        "gemstones": 200,
+        "star_crystals": 3
+      },
+      "order": 121
+    },
+    {
+      "id": "base:q_a_legend25",
+      "name": "Living Legend",
+      "text": "Reach legend level 25.",
+      "period": "achievement",
+      "stat": "legend_level",
+      "target": 25,
+      "reward": {
+        "nova_crystals": 2,
+        "stardust": 500
+      },
+      "order": 122
+    },
+    {
+      "id": "base:q_a_legend50",
+      "name": "Legend Eternal",
+      "text": "Reach legend level 50.",
+      "period": "achievement",
+      "stat": "legend_level",
+      "target": 50,
+      "reward": {
+        "nova_crystals": 5,
+        "stardust": 1500
+      },
+      "order": 123
+    },
+    {
+      "id": "base:q_a_unlock10",
+      "name": "Gathering Banners",
+      "text": "Unlock 10 champions.",
+      "period": "achievement",
+      "stat": "champions_unlocked",
+      "target": 10,
+      "reward": {
+        "legend_xp": 200,
+        "wild_fragments": 20
+      },
+      "order": 124
+    },
+    {
+      "id": "base:q_a_unlock25",
+      "name": "Grand Assembly",
+      "text": "Unlock 25 champions.",
+      "period": "achievement",
+      "stat": "champions_unlocked",
+      "target": 25,
+      "reward": {
+        "legend_xp": 500,
+        "wild_fragments": 40
+      },
+      "order": 125
+    },
+    {
+      "id": "base:q_a_unlock40",
+      "name": "Every Banner Raised",
+      "text": "Unlock 40 champions.",
+      "period": "achievement",
+      "stat": "champions_unlocked",
+      "target": 40,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 3
+      },
+      "order": 126
+    },
+    {
+      "id": "base:q_a_level30",
+      "name": "Seasoned Champion",
+      "text": "Reach level 30 with any champion.",
+      "period": "achievement",
+      "stat": "champion_level",
+      "target": 30,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 127
+    },
+    {
+      "id": "base:q_a_level50",
+      "name": "Peak of Power",
+      "text": "Reach level 50 with any champion.",
+      "period": "achievement",
+      "stat": "champion_level",
+      "target": 50,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 2
+      },
+      "order": 128
+    },
+    {
+      "id": "base:q_a_stars12",
+      "name": "Stargazer",
+      "text": "Unlock 12 constellation stars across your champions.",
+      "period": "achievement",
+      "stat": "stars_unlocked",
+      "target": 12,
+      "reward": {
+        "legend_xp": 300,
+        "stardust": 300
+      },
+      "order": 129
+    },
+    {
+      "id": "base:q_a_stars60",
+      "name": "Celestial Cartographer",
+      "text": "Unlock 60 constellation stars across your champions.",
+      "period": "achievement",
+      "stat": "stars_unlocked",
+      "target": 60,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 3
+      },
+      "order": 130
+    },
+    {
+      "id": "base:q_a_regions5",
+      "name": "Far Traveller",
+      "text": "Win adventures with champions from 5 different regions.",
+      "period": "achievement",
+      "stat": "regions_won",
+      "target": 5,
+      "reward": {
+        "legend_xp": 400,
+        "star_crystals": 4
+      },
+      "order": 131
+    },
+    {
+      "id": "base:q_a_regions9",
+      "name": "Worldwalker",
+      "text": "Win adventures with champions from 9 different regions.",
+      "period": "achievement",
+      "stat": "regions_won",
+      "target": 9,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 3
+      },
+      "order": 132
+    },
+    {
+      "id": "base:q_champ_win1",
+      "name": "{champion}: First Victory",
+      "text": "Win an adventure with {champion}.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 100,
+        "fragments": 10
+      },
+      "order": 200,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_path",
+      "name": "{champion}'s Path",
+      "text": "Win 3 adventures with {champion}.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 201,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_win10",
+      "name": "{champion}: Master of the Road",
+      "text": "Win 10 adventures with {champion}.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 10,
+      "reward": {
+        "legend_xp": 500,
+        "fragments": 25,
+        "star_crystals": 2
+      },
+      "order": 202,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_nightmare",
+      "name": "{champion}: Nightmare's End",
+      "text": "Win a Nightmare adventure with {champion}.",
+      "period": "achievement",
+      "stat": "nightmares_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 500,
+        "fragments": 25,
+        "nova_crystals": 1
+      },
+      "order": 203,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_lvl10",
+      "name": "{champion}: Rising Star",
+      "text": "Reach level 10 with {champion}.",
+      "period": "achievement",
+      "stat": "champion_level",
+      "target": 10,
+      "reward": {
+        "legend_xp": 100,
+        "fragments": 10,
+        "gemstones": 30
+      },
+      "order": 204,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_lvl30",
+      "name": "{champion}: Veteran",
+      "text": "Reach level 30 with {champion}.",
+      "period": "achievement",
+      "stat": "champion_level",
+      "target": 30,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 2
+      },
+      "order": 205,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_lvl50",
+      "name": "{champion}: Paragon",
+      "text": "Reach level 50 with {champion}.",
+      "period": "achievement",
+      "stat": "champion_level",
+      "target": 50,
+      "reward": {
+        "legend_xp": 600,
+        "nova_crystals": 1
+      },
+      "order": 206,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_stars3",
+      "name": "{champion}: Three Stars",
+      "text": "Unlock 3 stars of {champion}'s constellation.",
+      "period": "achievement",
+      "stat": "stars_unlocked",
+      "target": 3,
+      "reward": {
+        "legend_xp": 150,
+        "gemstones": 60
+      },
+      "order": 207,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_stars6",
+      "name": "{champion}: Six Stars",
+      "text": "Unlock all 6 stars of {champion}'s constellation.",
+      "period": "achievement",
+      "stat": "stars_unlocked",
+      "target": 6,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1
+      },
+      "order": 208,
+      "each_champion": true
+    },
+    {
+      "id": "base:q_champ_levelups",
+      "name": "{champion}: Ascension",
+      "text": "Level up champions 10 times in battles with {champion}.",
+      "period": "achievement",
+      "stat": "champion_levelups",
+      "target": 10,
+      "reward": {
+        "legend_xp": 150,
+        "fragments": 10
+      },
+      "order": 209,
+      "each_champion": true
+    }
+  ]
+}

@@ -178,6 +178,7 @@ func reload_content() -> Variant:
 		progression.db = db
 	if goals != null:
 		goals.db = db
+		goals.invalidate()
 	if modes != null:
 		modes.db = db
 	if studio != null:
@@ -721,6 +722,7 @@ func _advance():
 				profile["wins"] += 1
 			elif game.winner == 1:
 				profile["losses"] += 1
+			_record_battle_goals()
 			saves.save(PROFILE, profile)
 		if not watching and tutorial == null:
 			_record_match()
@@ -855,6 +857,15 @@ func _side_entry(cfg, side_name, fallback):
 			champs.append(base)
 	var deck_name = str(db.decks[deck_id].get("name", deck_id)) if db.decks.has(deck_id) else ""
 	return {"name": side_name if side_name != "" else (deck_name if deck_name != "" else fallback), "deck": deck_id, "deck_name": deck_name, "champions": champs}
+
+# Quests and achievements count every battle against the AI (cards played, spells cast, level-ups...).
+func _record_battle_goals():
+	if goals == null or watching:
+		return
+	var champ = run.state.get("champion_id", "") if run != null else ""
+	var adv = run.state.get("adventure", "") if run != null else ""
+	var mode = run.state.get("mode_id", "") if run != null else ""
+	goals.record_battle(game.players[ME]["counters"], game.winner == ME, champ, adv, mode, local_now())
 
 func _record_match():
 	if history == null:
