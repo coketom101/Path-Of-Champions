@@ -1,0 +1,76 @@
+"""Android build: the staging step (tools/android/stage_project.py) and the export settings it relies on."""
+import configparser
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools", "android"))
+import stage_project  # noqa: E402
+
+
+def _write(path, text="x"):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+
+
+def test_stage_keeps_pictures_as_plain_files(tmp_path):
+    proj = tmp_path / "proj"
+    _write(str(proj / "project.godot"), "config_version=5\n")
+    _write(str(proj / "art" / ".gdignore"), "")
+    _write(str(proj / "art" / "README.txt"))
+    _write(str(proj / "art" / "cards" / "base--a.jpg"))
+    _write(str(proj / "art" / "relics" / "base--b.PNG"))
+    _write(str(proj / "content" / "base" / "cards.json"), "{}")
+    _write(str(proj / "tests" / "run_tests.gd"))
+    _write(str(proj / "tools" / "x.py"))
+    _write(str(proj / ".godot" / "cache"))
+    stage = tmp_path / "stage"
+    _write(str(stage / "old_file"))   # a stale stage is replaced
+    n = stage_project.stage(str(stage), str(proj))
+    assert n == 2
+    assert not (stage / "art" / ".gdignore").exists()
+    assert (proj / "art" / ".gdignore").exists(), "the real project is never changed"
+    keep = (stage / "art" / "cards" / "base--a.jpg.import").read_text()
+    assert 'importer="keep"' in keep
+    assert (stage / "art" / "relics" / "base--b.PNG.import").exists()
+    assert not (stage / "art" / "README.txt.import").exists()
+    assert (stage / "content" / "base" / "cards.json").exists()
+    for gone in ["tests", "tools", ".godot", "old_file"]:
+        assert not (stage / gone).exists(), gone
+
+
+def _presets():
+    cfg = configparser.ConfigParser(strict=False, interpolation=None)
+    cfg.read(os.path.join(ROOT, "export_presets.cfg"))
+    for section in cfg.sections():
+        if cfg.get(section, "platform", fallback="").strip('"') == "Android":
+            return cfg, section
+    return cfg, None
+
+
+def test_android_preset():
+    cfg, section = _presets()
+    assert section is not None, "export_presets.cfg has an Android preset"
+    assert cfg.get(section, "name").strip('"') == "Android"
+    assert "*.json" in cfg.get(section, "include_filter"), "raw JSON content must be exported"
+    excluded = cfg.get(section, "exclude_filter")
+    assert "tests/*" in excluded and "tools/*" in excluded
+    options = cfg[section + ".options"]
+    assert options.get("architectures/arm64-v8a") == "true"
+    assert options.get("gradle_build/use_gradle_build") == "false"
+    assert options.get("permissions/internet", "false") == "false", "the game is offline"
+
+
+def test_project_settings_for_android():
+    text = open(os.path.join(ROOT, "project.godot")).read()
+    assert "textures/vram_compression/import_etc2_astc=true" in text, "Android export needs ETC2/ASTC"
+    assert "config/quit_on_go_back=false" in text, "the back gesture goes to TouchInput, not quit"
+    assert "window/handheld/orientation=4" in text, "landscape on phones and tablets"
+
+
+def test_build_script_is_executable_shell():
+    path = os.path.join(ROOT, "tools", "android", "build_apk.sh")
+    assert os.access(path, os.X_OK)
+    assert subprocess.run(["bash", "-n", path]).returncode == 0

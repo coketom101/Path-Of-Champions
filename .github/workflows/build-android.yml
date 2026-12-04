@@ -1,0 +1,79 @@
+name: Android build
+
+# Builds the debug-signed APK (tools/android/build_apk.sh) and uploads it as the "android-apk" artifact.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  apk:
+    name: Android APK (debug-signed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Cache Godot and its Android templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-linux-android-templates
+      - name: Download Godot and the Android export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSLf -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSLf -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          unzip -q -j /tmp/templates.tpz templates/android_debug.apk templates/android_release.apk templates/version.txt -d "$dest"
+          rm /tmp/templates.tpz /tmp/godot.zip
+      - name: Point Godot at the runner's Android SDK and JDK
+        run: |
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK: $sdk"; ls "$sdk/build-tools" "$sdk/platform-tools" | head -20
+          mkdir -p ~/.config/godot
+          major_minor="${GODOT_VERSION%.*}"
+          cat > ~/.config/godot/editor_settings-${major_minor}.tres <<SETTINGS
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$sdk"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          SETTINGS
+          sed -i 's/^          //' ~/.config/godot/editor_settings-${major_minor}.tres
+          cat ~/.config/godot/editor_settings-${major_minor}.tres
+      - name: Build the APK
+        run: GODOT=~/godot/godot tools/android/build_apk.sh build/android/path-of-champions-android.apk
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build/android/path-of-champions-android.apk
+          retention-days: 14
+      - name: Upload the export log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-export-log
+          path: |
+            build/android_stage/export.log
+            build/android_stage/import.log
+          if-no-files-found: ignore

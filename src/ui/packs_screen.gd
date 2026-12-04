@@ -185,6 +185,8 @@ func on_browse():
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.filters = PackedStringArray(["*.astrapack ; Astralab packs", "*.json ; Pack files"])
 	dialog.title = "Choose a pack file"
+	if OS.has_feature("android"):
+		dialog.use_native_dialog = true   # the system file picker; it hands back a content:// path FileAccess can read
 	dialog.size = Vector2i(900, 600)
 	dialog.file_selected.connect(func(path):
 		io_path = path
