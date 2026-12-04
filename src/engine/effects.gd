@@ -354,6 +354,14 @@ static func run(c, effect, ctx, depth = 0):
 			c.toss(p, amount)
 		"copy_spell":
 			c.copy_spell(p, ctx)
+		"copy_to_hand":
+			# Creates copies of the event card (the spell cast, card played or card discarded) in your hand,
+			# with its items but not its hand changes. amount: the copies cost that much less.
+			var ev = c.db.strip_mods(str(_event_card(c, ctx)))
+			if ev != "" and c.db.materialize(ev):
+				var copy_id = ev if amount <= 0 else c.db.with_mods(ev, -amount)
+				for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+					c.create_in_hand(p, copy_id if copy_id != "" else ev)
 		"foresee":
 			c.foresee(p, amount)
 		"conjure":

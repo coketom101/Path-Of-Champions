@@ -52,6 +52,6 @@ Go to Settings > Art > **Reload art** (or restart the game). Settings > Art also
 
 ## Notes
 
-- The list has 416 pictures (0.30): 216 cards (champion forms included), 62 relics, 95 powers, 36 card items and 7 adventures. The Astralab packs already have their own pictures, so they aren't listed.
+- The list has 461 pictures (expansion batch 2): 245 cards (champion forms included), 66 relics, 107 powers, 36 card items and 7 adventures. The Astralab packs already have their own pictures, so they aren't listed.
 - The prompts describe this game's own original characters in one shared painted style. Keep any edits free of other games', studios' and artists' names, and of existing characters.
 - If you add cards later, run `python tools/art/make_art_list.py` to rebuild the list.

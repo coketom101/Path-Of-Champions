@@ -31,8 +31,30 @@ SHOWN = {"cards": "card art (cropped to the card's art window, top part matters 
 # Ascended forms whose first pictures hid the face (the OpenAI run, 2026-12-04).
 FACE_CLEAR = {"base:champ_grask"}
 
+# Cards whose name alone reads badly as a picture prompt (made-up creature names).
+CARD_LOOKS = {
+    "base:thistling": "full-body character illustration of a small round moor creature covered in thistle burrs and soft down, "
+                      "bright black eyes and tiny paws, peeking out of a burrow in the heather",
+    "base:burrow_scout": "full-body character illustration of a small round moor creature covered in thistle burrs, wearing a tiny "
+                         "leaf cloak, standing alert on a hedge bank as a lookout",
+    "base:beacon_spire": "wide environment painting of a tall dry-stone beacon tower on a moorland ridge, a signal fire blazing at its top",
+    "base:burrow_warren": "wide environment painting of a grassy hillside riddled with round burrow entrances under hedgerow roots, "
+                          "small glowing eyes in the dark holes",
+    "base:thicket_elder": "full-body character illustration of an old hedge-warden with a beard of moss and twigs, leaning on a "
+                          "blackthorn staff, small burr-covered moor creatures gathered at his feet",
+    "base:cinder_hound": "full-body character illustration of a lean hound made of cooling charcoal with glowing orange cracks, "
+                         "sparks trailing from its jaws",
+    "base:scaffold_crew": "full-body character illustration of three sturdy masons on wooden scaffolding hauling a carved stone block with ropes",
+    "base:waymarker_stone": "wide environment painting of a single carved waymarker stone on a misty moorland path, "
+                            "a faint amber rune pointing the way",
+}
+
 # Relics and powers whose name alone reads badly as a picture prompt (or names something else).
 OBJECT_LOOKS = {
+    "base:relic_cornerstone_chisel": "a worn steel stonemason's chisel with an amber rune carved into its handle, resting on a block of granite",
+    "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
+    "base:relic_faceted_lens": "a round cut-crystal lens in a brass rim, casting several small rainbows",
+    "base:relic_reed_whistle": "a small carved reed whistle tied with green thread, a sprig of heather tucked into the knot",
     "base:relic_rime_pin": "a silver brooch pin crusted with frost, a tiny ice crystal at its head",
     "base:relic_glacier_shard": "a jagged pale blue shard of glacier ice bound in iron wire, cold mist rising from it",
     "base:relic_winters_hold": "a heavy iron gauntlet clenched around a ball of swirling snow and blue light",
@@ -86,6 +108,18 @@ OBJECT_LOOKS = {
 }
 
 CHAMPION_LOOKS = {
+    "base:champ_hollis": ("a broad-shouldered middle-aged mason man with a short grey-streaked beard and dusty forearms, a canvas work coat "
+                          "and a mason's mallet on his belt, laying a carved standing stone on a windswept heather moor at dusk",
+                          "a ring of tall carved standing stones glowing with amber runes around him, a stone road unrolling across the moor behind him"),
+    "base:champ_vesna": ("a young woman scholar with soot-dark curly hair tied back and ash-grey eyes, a scorched ochre scholar's robe, "
+                         "letting loose pages fall from her hands into a low kiln fire in a deep stone workshop",
+                         "the burning pages circling her in a slow spiral of orange sparks, her calm face lit from below by the fire"),
+    "base:champ_caius": ("a slender older glass-cutter man with a neat white beard and round spectacles, a fitted teal coat with many small "
+                         "pockets of glass tools, holding a cut crystal lens up to the light in a tower workshop full of hanging prisms",
+                         "a spell of light splitting through the lens into many identical glowing copies that hover around him"),
+    "base:champ_tibbet": ("a wiry teenage reed-piper girl with a messy auburn braid and freckles, a patched moss-green cloak and muddy boots, "
+                          "playing a carved reed pipe on a hedge bank while small round burr-covered creatures peek out of burrows",
+                          "dozens of the little burr-covered creatures pouring out of the hillside around her, her pipe glowing green"),
     "base:champ_idris": ("a tall, thin archivist woman in her sixties with silver hair pinned up with ink-stained quills, a long grey coat "
                          "with deep pockets full of loose pages, standing between endless dim bookshelves while torn pages drift around her",
                          "the drifting pages now blank and glowing pale blue, her eyes calm, the shelves behind her fading into mist"),
@@ -234,11 +268,17 @@ def join(*parts):
 
 
 def load(dir_path, kind):
-    path = os.path.join(dir_path, kind + ".json")
-    if not os.path.exists(path):
-        return []
-    data = json.load(open(path, encoding="utf-8"))
-    return data.get(kind, []) if isinstance(data, dict) else []
+    """<kind>.json, then every <kind>/*.json fragment in name order (the same files the game loads)."""
+    paths = [os.path.join(dir_path, kind + ".json")]
+    sub = os.path.join(dir_path, kind)
+    if os.path.isdir(sub):
+        paths += [os.path.join(sub, n) for n in sorted(os.listdir(sub)) if n.endswith(".json")]
+    out = []
+    for path in paths:
+        if os.path.exists(path):
+            data = json.load(open(path, encoding="utf-8"))
+            out += data.get(kind, []) if isinstance(data, dict) else []
+    return out
 
 
 def champion_forms(cards, champions):
@@ -270,6 +310,8 @@ def card_prompt(card, forms):
         subject = "heroic character portrait of a fantasy champion called the %s" % card["name"].split(",")[-1].strip()
         return join(subject, cues, motif, palette, STYLE), "champion"
     name = card["name"]
+    if card["id"] in CARD_LOOKS:
+        return join(CARD_LOOKS[card["id"]], cues, motif, palette, STYLE), ("token" if card.get("token") else t)
     if t == "spell":
         subject = join("spell illustration evoking '%s'" % name, effect_cue(card) or "an arcane spell being cast")
     elif t == "landmark":

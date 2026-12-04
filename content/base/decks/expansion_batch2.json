@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "base:starter_hollis",
+      "name": "Cairnwright (starter)",
+      "champion": "base:hollis",
+      "format": "starter",
+      "cards": {
+        "base:hollis": 2,
+        "base:waymarker_stone": 3,
+        "base:masons_apprentice": 3,
+        "base:scaffold_crew": 3,
+        "base:foundation_rite": 2,
+        "base:beacon_spire": 2,
+        "base:archive": 2,
+        "base:acolyte": 2,
+        "base:war_drum": 2,
+        "base:brute": 2,
+        "base:ash_guard": 2
+      }
+    },
+    {
+      "id": "base:starter_vesna",
+      "name": "Charwick (starter)",
+      "champion": "base:vesna",
+      "format": "starter",
+      "cards": {
+        "base:vesna": 2,
+        "base:burn_the_notes": 3,
+        "base:ashreader": 3,
+        "base:kindled_script": 2,
+        "base:cinder_hound": 3,
+        "base:feed_the_flame": 2,
+        "base:rummage": 3,
+        "base:ash_scrounger": 3,
+        "base:rubble_golem": 2,
+        "base:bolt": 2
+      }
+    },
+    {
+      "id": "base:starter_caius",
+      "name": "Prismhand (starter)",
+      "champion": "base:caius",
+      "format": "starter",
+      "cards": {
+        "base:caius": 2,
+        "base:glint_dart": 3,
+        "base:lens_adept": 3,
+        "base:glassblower": 2,
+        "base:shatterlight": 2,
+        "base:facet_ward": 2,
+        "base:chant_of_echoes": 2,
+        "base:gear_sprite": 3,
+        "base:bolt": 2,
+        "base:study": 2,
+        "base:spark": 2
+      }
+    },
+    {
+      "id": "base:starter_tibbet",
+      "name": "Moorwhistle (starter)",
+      "champion": "base:tibbet",
+      "format": "starter",
+      "cards": {
+        "base:tibbet": 2,
+        "base:burrow_scout": 3,
+        "base:whistle_up": 3,
+        "base:burrow_warren": 2,
+        "base:thicket_elder": 2,
+        "base:swarming_bite": 2,
+        "base:dominion_recruiter": 3,
+        "base:forward_march": 2,
+        "base:bone_wisp": 3,
+        "base:recruit": 3
+      }
+    }
+  ]
+}

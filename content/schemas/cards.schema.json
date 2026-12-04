@@ -344,6 +344,7 @@
             "toss",
             "forge",
             "copy_spell",
+            "copy_to_hand",
             "foresee",
             "conjure",
             "gain_power",

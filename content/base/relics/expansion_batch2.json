@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_cornerstone_chisel",
+      "name": "Cornerstone Chisel",
+      "rarity": "epic",
+      "text": "Hollis only. Game Start: Add 1 Cornerstone and create a Waymarker Stone in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cornerstones",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "base:waymarker_stone"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_hollis"
+    },
+    {
+      "id": "base:relic_smouldering_quill",
+      "name": "Smouldering Quill",
+      "rarity": "epic",
+      "text": "Vesna only. The first time each round you discard a card, draw 1.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "base:champ_vesna"
+    },
+    {
+      "id": "base:relic_faceted_lens",
+      "name": "Faceted Lens",
+      "rarity": "epic",
+      "text": "Caius only. Game Start: Add 1 Refraction and create a Glint Dart in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "refractions",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "base:glint_dart"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_caius"
+    },
+    {
+      "id": "base:relic_reed_whistle",
+      "name": "Reed Whistle",
+      "rarity": "epic",
+      "text": "Tibbet only. Game Start: Summon a Thistling.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "thistlings_called",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_tibbet"
+    }
+  ]
+}

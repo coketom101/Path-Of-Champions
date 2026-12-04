@@ -325,3 +325,15 @@ Thomas asked for an art list and a free AI art tool.
 - GitHub Actions (.github/workflows/tests.yml): content validator, Python tests and the Godot 4.7.2 headless suite on every PR and on main.
 - Verified: 2852 checks, 0 failures, 180 tests; Python 25 passed.
 
+
+## Expansion batch 2 (2026-12-04): landmarks, discard, spell copies, swarm
+- Four original champions in LoR-style archetypes, designed fresh (names, numbers, text and looks are our own; nothing maps one-for-one to an existing card or champion):
+  - Hollis Cairnwright of Cairnmoor (landmark builder): makes a Waymarker Stone when summoned, grows +1|+1 and adds a Cornerstone for every landmark you play; at 3 Cornerstones becomes Hollis, Keeper of Cairns (every landmark grants all allies +1|+1; Round End deals 1 to the enemy Nexus per landmark).
+  - Vesna Charwick of Smoulderdeep (discard for power): every discard deals 1 to the weakest enemy; after 5 discards becomes Vesna, Kindled Voice (2 damage per discard, and discards and redraws at Round Start). Her cards pay with a discard: Burn the Notes, Ashreader, Feed the Flame; Kindled Script and Cinder Hound scale with cards discarded.
+  - Caius Prismhand of Prismhold (spell copying): once per round a cast spell comes back to hand as a copy (1 Refraction); at 3 Refractions becomes Caius, the Thousand Panes (copies cost 1 less, twice per round).
+  - Tibbet Moorwhistle of Burrowmere (swarm tokens): calls a Thistling (1|1) when summoned and every Round Start; at 6 Thistlings called becomes Tibbet of the Thousand Burrows (2 a round; when Tibbet attacks, all other allies get +1|+1 this round). Swarming Bite deals damage equal to your ally count.
+- Each has a levelled form, 5-6 new cards, a 25-card starter deck, three star powers (1, 3 and 6 stars), a signature relic, a six-star constellation with bonus stars, support cards and level rewards (5, 9, 13); all four join every adventure's champion list and card pool. Source: tools/roster_batch6.py, which writes its own fragment files (content/base/<kind>/expansion_batch2.json).
+- New effect: copy_to_hand {count?, amount?} creates copies of the event card (the spell cast, card played or discarded) in your hand, keeping items and dropping hand changes; amount lowers their cost. Schema, vocabulary and EFFECT_ENGINE.md updated.
+- make_art_list.py reads fragment files too and has CARD_LOOKS for made-up creature and place names; the art list now has 461 rows. The 45 new pictures (29 cards at medium quality, 16 relics and powers at low) were made with the OpenAI API and ship at display size; originals are in the project files (art/generated/).
+- Bot sims, The Ashen Road, 60 runs each: level 10 Caius 14, Hollis 11, Tibbet 10, Vesna 9 (roster range 0-25 of 30 at level 10, median about 7 of 30); level 1 Caius 4, Vesna 3, Hollis 1, Tibbet 0 (the whole roster struggles at level 1). Starter-deck round robin (10 games against each of the 27 others, normal AI): Hollis 46%, Vesna 45%, Caius 34%, Tibbet 32% (roster range 3-77%).
+- Verified: 2979 checks, 0 failures, 186 tests; Python 25 passed; validator OK; roster screen checked for Hollis and Tibbet. Art cost $1.42 (45 pictures).
