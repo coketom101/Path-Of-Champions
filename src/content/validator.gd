@@ -297,6 +297,20 @@ func _economy(e, extra):
 		_err("default_rewards must be an object")
 	else:
 		_outcomes(d, "default", extra)
+	for key in ["relic_upgrades", "duplicates", "vault"]:
+		if e.has(key) and typeof(e[key]) != TYPE_DICTIONARY:
+			_err(key + " must be an object")
+	if typeof(e.get("vault", {})) == TYPE_DICTIONARY:
+		var last = -1
+		for t in e.get("vault", {}).get("tiers", []):
+			if typeof(t) != TYPE_DICTIONARY or not _int_range(t.get("points"), last + 1, 100000):
+				_err("vault tiers need points that rise from tier to tier")
+				break
+			last = int(t["points"])
+			_bundle(t.get("rewards", {}), "vault tier", extra, false)
+	if typeof(e.get("relic_upgrades", {})) == TYPE_DICTIONARY and e.get("relic_upgrades", {}).has("max_rank") \
+			and not _int_range(e["relic_upgrades"]["max_rank"], 1, 5):
+		_err("relic_upgrades max_rank must be 1 to 5")
 	var per = e.get("adventure_rewards", {})
 	if typeof(per) != TYPE_DICTIONARY:
 		_err("adventure_rewards must be an object")
@@ -309,7 +323,8 @@ func _economy(e, extra):
 		else:
 			_outcomes(per[adv], str(adv), extra)
 	for key in e:
-		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards"]:
+		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
+				"relic_upgrades", "duplicates", "vault"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):
@@ -973,6 +988,8 @@ func _reward(r, w, extra, pools):
 		_err(w + ": target must be champion")
 	if r.has("support_items") and not _int_range(r["support_items"], 0, 3):
 		_err(w + ": support_items must be 0 to 3")
+	if r.has("versions") and not _int_range(r["versions"], 1, 3):
+		_err(w + ": versions must be 1 to 3")
 	if r.has("then"):
 		if typeof(r["then"]) != TYPE_DICTIONARY:
 			_err(w + ": then must be a reward object")

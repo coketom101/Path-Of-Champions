@@ -719,7 +719,7 @@ func test_adventure_shop_and_healer():
 	run.state["nexus"] = 5
 	check(run.enter("d1") and run.state["status"] == "shop", "shop entered")
 	var items = run.state["offer"]["items"]
-	check(items.size() == 5 and items[4]["kind"] == "item", "3 cards, 1 power and 1 item for sale")
+	check(items.size() in [5, 6] and items[4]["kind"] == "item" and (items.size() == 5 or items[5]["kind"] == "upgrade"), "3 cards, 1 power, 1 item and an upgrade for sale")
 	var price = items[0]["price"]
 	check(run.buy(0) and run.state["gold"] == 100 - price, "card bought")
 	check(not run.buy(0), "cannot buy twice")

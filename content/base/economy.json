@@ -104,7 +104,157 @@
         "fragments": 2
       },
       "wild_fragment_substitute": true,
-      "multiplier": 1
+      "multiplier": 1,
+      "relic_upgrades": {
+        "max_rank": 3,
+        "scale": [
+          1.0,
+          1.5,
+          2.0
+        ],
+        "fallback": [
+          {},
+          {
+            "max_nexus": 3
+          },
+          {
+            "max_nexus": 5,
+            "gold": 15
+          }
+        ],
+        "costs": {
+          "common": [
+            {
+              "gemstones": 40,
+              "stardust": 60
+            },
+            {
+              "gemstones": 80,
+              "stardust": 120
+            }
+          ],
+          "rare": [
+            {
+              "gemstones": 60,
+              "stardust": 90
+            },
+            {
+              "gemstones": 120,
+              "stardust": 180
+            }
+          ],
+          "epic": [
+            {
+              "gemstones": 90,
+              "stardust": 130,
+              "star_crystals": 1
+            },
+            {
+              "gemstones": 180,
+              "stardust": 260,
+              "star_crystals": 2
+            }
+          ],
+          "legendary": [
+            {
+              "gemstones": 120,
+              "stardust": 180,
+              "star_crystals": 2
+            },
+            {
+              "gemstones": 240,
+              "stardust": 360,
+              "nova_crystals": 1
+            }
+          ]
+        }
+      },
+      "duplicates": {
+        "relic": {
+          "common": {
+            "wild_fragments": 3,
+            "gemstones": 10
+          },
+          "rare": {
+            "wild_fragments": 6,
+            "gemstones": 20
+          },
+          "epic": {
+            "wild_fragments": 10,
+            "gemstones": 35
+          },
+          "legendary": {
+            "wild_fragments": 20,
+            "gemstones": 60
+          }
+        },
+        "fragment_overflow": "wild_fragments",
+        "max_level_xp": {
+          "per": 200,
+          "wild_fragments": 1
+        }
+      },
+      "vault": {
+        "name": "Weekly Cache",
+        "points": {
+          "battles_won": 3,
+          "elites_won": 5,
+          "bosses_won": 8,
+          "adventures_won": 15,
+          "nightmares_won": 25,
+          "modes_won": 10
+        },
+        "tiers": [
+          {
+            "points": 20,
+            "rewards": {
+              "gemstones": 40,
+              "stardust": 40
+            }
+          },
+          {
+            "points": 60,
+            "rewards": {
+              "gemstones": 60,
+              "wild_fragments": 8,
+              "stardust": 60
+            }
+          },
+          {
+            "points": 120,
+            "rewards": {
+              "gemstones": 90,
+              "wild_fragments": 12,
+              "star_crystals": 1
+            },
+            "relic_choice": {
+              "count": 3,
+              "min_rarity": "rare"
+            }
+          },
+          {
+            "points": 200,
+            "rewards": {
+              "gemstones": 120,
+              "wild_fragments": 20,
+              "stardust": 120,
+              "star_crystals": 1
+            }
+          },
+          {
+            "points": 320,
+            "rewards": {
+              "gemstones": 160,
+              "wild_fragments": 30,
+              "nova_crystals": 1
+            },
+            "relic_choice": {
+              "count": 3,
+              "min_rarity": "epic"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "base:economy_fast",
@@ -209,7 +359,157 @@
           }
         }
       },
-      "wild_fragment_substitute": true
+      "wild_fragment_substitute": true,
+      "relic_upgrades": {
+        "max_rank": 3,
+        "scale": [
+          1.0,
+          1.5,
+          2.0
+        ],
+        "fallback": [
+          {},
+          {
+            "max_nexus": 3
+          },
+          {
+            "max_nexus": 5,
+            "gold": 15
+          }
+        ],
+        "costs": {
+          "common": [
+            {
+              "gemstones": 20,
+              "stardust": 30
+            },
+            {
+              "gemstones": 40,
+              "stardust": 60
+            }
+          ],
+          "rare": [
+            {
+              "gemstones": 30,
+              "stardust": 45
+            },
+            {
+              "gemstones": 60,
+              "stardust": 90
+            }
+          ],
+          "epic": [
+            {
+              "gemstones": 45,
+              "stardust": 65,
+              "star_crystals": 1
+            },
+            {
+              "gemstones": 90,
+              "stardust": 130,
+              "star_crystals": 2
+            }
+          ],
+          "legendary": [
+            {
+              "gemstones": 60,
+              "stardust": 90,
+              "star_crystals": 2
+            },
+            {
+              "gemstones": 120,
+              "stardust": 180,
+              "nova_crystals": 1
+            }
+          ]
+        }
+      },
+      "duplicates": {
+        "relic": {
+          "common": {
+            "wild_fragments": 3,
+            "gemstones": 10
+          },
+          "rare": {
+            "wild_fragments": 6,
+            "gemstones": 20
+          },
+          "epic": {
+            "wild_fragments": 10,
+            "gemstones": 35
+          },
+          "legendary": {
+            "wild_fragments": 20,
+            "gemstones": 60
+          }
+        },
+        "fragment_overflow": "wild_fragments",
+        "max_level_xp": {
+          "per": 100,
+          "wild_fragments": 1
+        }
+      },
+      "vault": {
+        "name": "Weekly Cache",
+        "points": {
+          "battles_won": 3,
+          "elites_won": 5,
+          "bosses_won": 8,
+          "adventures_won": 15,
+          "nightmares_won": 25,
+          "modes_won": 10
+        },
+        "tiers": [
+          {
+            "points": 20,
+            "rewards": {
+              "gemstones": 40,
+              "stardust": 40
+            }
+          },
+          {
+            "points": 60,
+            "rewards": {
+              "gemstones": 60,
+              "wild_fragments": 8,
+              "stardust": 60
+            }
+          },
+          {
+            "points": 120,
+            "rewards": {
+              "gemstones": 90,
+              "wild_fragments": 12,
+              "star_crystals": 1
+            },
+            "relic_choice": {
+              "count": 3,
+              "min_rarity": "rare"
+            }
+          },
+          {
+            "points": 200,
+            "rewards": {
+              "gemstones": 120,
+              "wild_fragments": 20,
+              "stardust": 120,
+              "star_crystals": 1
+            }
+          },
+          {
+            "points": 320,
+            "rewards": {
+              "gemstones": 160,
+              "wild_fragments": 30,
+              "nova_crystals": 1
+            },
+            "relic_choice": {
+              "count": 3,
+              "min_rarity": "epic"
+            }
+          }
+        ]
+      }
     }
   ]
 }

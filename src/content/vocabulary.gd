@@ -172,7 +172,7 @@ const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion", "upgrade"]
 const COMBAT_NODE_TYPES = ["encounter", "elite", "boss"]
 const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity",
-	"target", "support_items", "then"]
+	"target", "support_items", "then", "versions"]
 # Reward "target": which cards an item choice may go on ("" any card, "champion" your champion cards).
 const REWARD_TARGETS = ["", "champion"]
 # Adventure "enemy_scaling" keys (AdventureRun.ENEMY_SCALING): percent of enemy Nexus per power, support, item; cap.

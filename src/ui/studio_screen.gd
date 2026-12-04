@@ -2,6 +2,9 @@ extends RefCounted
 # In-game content studio: list, search and filter content; edit it with forms and a visual
 # TRIGGER -> CONDITIONS -> EFFECTS -> RESTRICTIONS rule builder; preview, validate, undo/redo,
 # duplicate, save, playtest, import and export. All changes go through StudioModel.
+const RelicRanksScript = preload("res://src/progression/relic_ranks.gd")
+const ProgressionScript = preload("res://src/progression/progression.gd")
+const VaultScript = preload("res://src/progression/vault.gd")
 const StudioModel = preload("res://src/studio/studio_model.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
 const Describe = preload("res://src/content/describe.gd")
@@ -1906,6 +1909,77 @@ func _economy_form(form):
 		if a != "":
 			per[a] = {"win": dflt.get("win", {}).duplicate(true), "loss": dflt.get("loss", {}).duplicate(true)}
 			commit(), "(add an adventure)")
+	_economy_extras(form, d)
+
+# Relic upgrades, duplicate conversion and the Weekly Cache (src/progression/relic_ranks.gd, progression.gd, vault.gd).
+# A profile without these blocks uses the defaults, shown here; any edit writes the block into the profile.
+const ECO_RARITIES = ["common", "rare", "epic", "legendary"]
+func _economy_extras(form, d):
+	if typeof(d.get("relic_upgrades")) != TYPE_DICTIONARY:
+		d["relic_upgrades"] = RelicRanksScript.DEFAULT_RULES.duplicate(true)
+	var ru = d["relic_upgrades"]
+	_section(form, "RELIC UPGRADES")
+	ui._add_label(form, "Each rank multiplies the relic's damage, heal, stat and stack numbers (at least +1). Relics with no numbers give the start bonus instead.", 12, UITheme.DIM)
+	_int(form, "Highest rank", ru, "max_rank", 1, 5)
+	var costs = ru.get("costs", {})
+	ru["costs"] = costs
+	for rarity in ECO_RARITIES:
+		var list = costs.get(rarity, [])
+		costs[rarity] = list
+		for i in range(max(0, int(ru.get("max_rank", 3)) - 1)):
+			while list.size() <= i:
+				list.append(list[-1].duplicate() if not list.is_empty() else {"gemstones": 50})
+			ui._add_label(form, "%s relic, rank %d" % [rarity.capitalize(), i + 2], 13, UITheme.GOLD)
+			_bundle_editor(form, {"b": list[i]}, "b", false)
+	if typeof(d.get("duplicates")) != TYPE_DICTIONARY:
+		d["duplicates"] = ProgressionScript.DEFAULT_DUPLICATES.duplicate(true)
+	var du = d["duplicates"]
+	_section(form, "DUPLICATE RELICS")
+	ui._add_label(form, "A relic found again turns into these. Fragments of a champion whose stars are all bought become wild fragments.", 12, UITheme.DIM)
+	var table = du.get("relic", {})
+	du["relic"] = table
+	for rarity in ECO_RARITIES:
+		ui._add_label(form, rarity.capitalize(), 13, UITheme.GOLD)
+		_bundle_editor(form, table, rarity, false)
+	var mx = du.get("max_level_xp", {})
+	du["max_level_xp"] = mx
+	_int(form, "Max-level XP per wild fragment", mx, "per", 0, 100000)
+	if typeof(d.get("vault")) != TYPE_DICTIONARY:
+		d["vault"] = VaultScript.DEFAULTS.duplicate(true)
+	var va = d["vault"]
+	_section(form, "WEEKLY CACHE")
+	var pts = va.get("points", {})
+	va["points"] = pts
+	for stat in ["battles_won", "elites_won", "bosses_won", "adventures_won", "nightmares_won", "modes_won"]:
+		_int(form, "Embers per " + stat.replace("_", " ").trim_suffix(" won") + " won", pts, stat, 0, 999)
+	var tiers = va.get("tiers", [])
+	va["tiers"] = tiers
+	for i in range(tiers.size()):
+		var t = tiers[i]
+		var head = HBoxContainer.new()
+		form.add_child(head)
+		var title = ui._add_label(head, "TIER %d" % (i + 1), 14)
+		UITheme.heading(title, 14, UITheme.GOLD, 2, 800)
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_btn(head, "Remove", func(): tiers.remove_at(i); commit())
+		_int(form, "Embers needed", t, "points", 0, 100000)
+		_bundle_editor(form, t, "rewards", false)
+		var row = _row(form, "Relic choice (1 of 3)")
+		var on = CheckBox.new()
+		on.button_pressed = typeof(t.get("relic_choice")) == TYPE_DICTIONARY
+		on.toggled.connect(func(v):
+			if v:
+				t["relic_choice"] = {"count": 3, "min_rarity": "rare"}
+			else:
+				t.erase("relic_choice")
+			commit())
+		row.add_child(on)
+		if on.button_pressed:
+			_option(row, ECO_RARITIES, t["relic_choice"].get("min_rarity", "rare"), func(v): t["relic_choice"]["min_rarity"] = v; commit())
+	_btn(form, "Add a tier", func():
+		var last = int(tiers[-1]["points"]) if not tiers.is_empty() else 0
+		tiers.append({"points": last + 50, "rewards": {"gemstones": 50}})
+		commit())
 
 func _bundle_editor(form, owner, key, relics_ok):
 	var b = owner.get(key, {})

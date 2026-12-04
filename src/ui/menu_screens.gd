@@ -16,6 +16,8 @@ const HistoryScreen = preload("res://src/ui/history_screen.gd")
 const TournamentScreen = preload("res://src/ui/tournament_screen.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const SettingsScreen = preload("res://src/ui/settings_screen.gd")
+const CacheScreen = preload("res://src/ui/cache_screen.gd")
+const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -198,6 +200,7 @@ func show_menu():
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
 	_menu_item(col, "QUESTS", "Legend %d%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else ""],
 		show_quests, "Legend level, daily, weekly and monthly quests, and achievements")
+	_menu_item(col, "CACHE", _cache_caption(), show_cache, "The Weekly Cache: it fills as you play this week and opens when the week turns over")
 	_menu_item(col, "BATTLES", "", show_battles, "Play local: any two decks, vs the bot or hotseat. Simulation: bots play many games for win rates. Tournament: a bot round robin, or a bracket you can enter. History: your past battles, to watch again. Set battles: fixed fights")
 	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
 	_menu_item(col, "SANDBOX", "Sandbox profile is on" if ui.PROFILE == "sandbox" else "", ui.show_sandbox,
@@ -238,6 +241,24 @@ func _pin_bottom(c, x):
 	c.offset_bottom = 0
 	c.grow_horizontal = Control.GROW_DIRECTION_END   # grows right and up to its own size from that corner
 	c.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+# ---------- weekly cache ----------
+var cache_screen = null
+
+func show_cache():
+	if cache_screen == null:
+		cache_screen = CacheScreen.new(ui, self)
+	cache_screen.show()
+
+func _cache_caption():
+	if ui.goals == null:
+		return ""
+	var v = ui.vault()
+	v.refresh(ui.local_now())
+	var waiting = v.sealed().size() + v.pending().size()
+	if waiting > 0:
+		return "%d ready to open" % waiting
+	return "Tier %d  -  %d embers" % [v.tier(), v.points()] if v.points() > 0 else ""
 
 func _relic_count():
 	var n = 0
@@ -300,7 +321,7 @@ func _adventure_tabs(page, active):
 
 # ---------- game modes ----------
 const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
-	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic"}
+	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic", "world": "landmark"}
 
 # A painted picture per mode kind, reused from the screen backgrounds (art/backgrounds/<id>.jpg); a mode can name its own with "art".
 const MODE_PICTURE = {"random": "thornwild", "daily": "starweald", "weekly": "iron_dominion", "monthly": "saltspire",
@@ -362,6 +383,14 @@ func show_modes():
 				tag = "This month's trial, new in " + _duration(ui.modes.seconds_left(id, now))
 		ui._add_label(meta, tag, 13, UITheme.DIM)
 		ui._add_label(col, m.get("description", ""), 14)
+		# World adventures: the chapters in order, the checkpoints and the reward for finishing.
+		if m.get("kind", "") == "world":
+			var names = []
+			for i in range(m.get("chapters", []).size()):
+				var aid = m["chapters"][i]
+				names.append("%d. %s" % [i + 1, db().adventures.get(aid, {}).get("name", aid)])
+			ui._add_label(col, "Chapters:  " + "   ".join(PackedStringArray(names)), 13, UITheme.GOLD_DIM)
+			ui._add_label(col, "Checkpoints: %d   -   Nexus heals %d between chapters" % [int(m.get("checkpoints", 1)), int(m.get("chapter_heal", 10))], 13, UITheme.DIM)
 		# What this period's seed picked: the Nightmare, the enemy twist and the rule twists.
 		if why == "" and m.get("seed", "") != "":
 			var built = ui.modes.build(id, now, 1)
@@ -378,6 +407,8 @@ func show_modes():
 			var line = "Best: "
 			if m.get("kind", "") == "endless":
 				line += "floor %d" % int(best.get("floor", 1))
+			elif m.get("kind", "") == "world" and not best.get("won", false):
+				line += "reached chapter %d" % int(best.get("floor", 1))
 			else:
 				line += ("won" if best.get("won", false) else "%d battles won" % int(best.get("battles", 0)))
 			if db().champions.has(best.get("champion", "")):
@@ -822,7 +853,7 @@ func _relic_tab(body, id):
 		pick.item_selected.connect(_on_relic_picked.bind(id, i, pick))
 		v.add_child(pick)
 		if slots[i] != "":
-			var r = db().relics[slots[i]]
+			var r = db().ability_source(prog().ranked_relic(slots[i]))
 			var rrow = HBoxContainer.new()
 			rrow.add_theme_constant_override("separation", 8)
 			v.add_child(rrow)
@@ -838,10 +869,29 @@ func _relic_tab(body, id):
 	UITheme.caption(ui._add_label(body, "RELIC INVENTORY", 13))
 	if _relic_ids().is_empty():
 		ui._add_label(body, "No relics yet. Bosses and some rewards give relics; champion levels unlock signature relics.", 13, UITheme.DIM)
+	if not _relic_ids().is_empty():
+		ui._add_label(body, "Upgrade a relic to raise its numbers for every champion. A relic you find again turns into wild fragments and gemstones.", 12, UITheme.FAINT)
 	for rid in _relic_ids():
-		var r = db().relics[rid]
-		var l = ui._add_label(body, "%s  x%d   -   %s" % [r["name"], int(ui.profile["relics"].get(rid, 0)), r["text"]], 13)
+		var rank = prog().relic_rank(rid)
+		var r = db().ability_source(prog().ranked_relic(rid))
+		var line = HBoxContainer.new()
+		line.add_theme_constant_override("separation", 10)
+		body.add_child(line)
+		var l = ui._add_label(line, "%s   -   %s" % [r["name"] if rank > 1 else r["name"] + " " + RelicRanks.numeral(1), r["text"]], 13)
 		l.add_theme_color_override("font_color", RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if rank < prog().max_relic_rank():
+			var cost = prog().relic_upgrade_cost(rid)
+			var why = prog().why_cannot_upgrade_relic(rid)
+			var b = ui._add_button(line, "Upgrade to %s" % RelicRanks.numeral(rank + 1), _on_upgrade_relic.bind(id, rid))
+			b.name = "Upgrade_" + rid.replace(":", "_")
+			b.disabled = why != ""
+			var next = db().ability_source(RelicRanks.ranked_id(rid, rank + 1))
+			b.tooltip_text = "Costs %s.%s" % [", ".join(PackedStringArray(cost.keys().map(func(k): return "%d %s" % [int(cost[k]), CURRENCY_NAMES.get(k, k).to_lower()]))),
+				("\nNext: " + next["text"]) if next != null else ""] + ("\n" + why if why != "" else "")
+		else:
+			ui._add_label(line, "Max rank", 12, UITheme.GOLD_DIM)
 
 # Saved relic builds: name the current loadout and switch between builds outside an adventure.
 func _builds_section(body, id):
@@ -893,9 +943,20 @@ func _on_delete_build(id, index):
 func _relic_ids():
 	var out = []
 	for rid in db().relics:
+		if str(rid).contains(RelicRanks.SEP):   # upgraded relics are built from these, not listed
+			continue
 		if int(ui.profile["relics"].get(rid, 0)) > 0 or ui.profile.get("sandbox", false):
 			out.append(rid)
 	return out
+
+func _on_upgrade_relic(champ_id, relic_id):
+	ui.message = prog().why_cannot_upgrade_relic(relic_id)
+	if ui.message == "":
+		prog().upgrade_relic(relic_id)
+		ui.sfx("buy")
+		ui.message = "%s upgraded." % db().relics[relic_id]["name"]
+		ui.save_profile()
+	show_champions(champ_id)
 
 func _on_relic_picked(index, champ_id, slot, pick):
 	var rid = pick.get_item_metadata(index)

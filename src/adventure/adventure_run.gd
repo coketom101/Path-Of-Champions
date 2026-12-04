@@ -5,6 +5,7 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
+const World = preload("res://src/adventure/world.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -29,6 +30,9 @@ func _init(card_db, saved = null):
 		# Cards with items are derived cards; build them again (ids whose content is missing are kept as they are).
 		for id in state.get("deck", []):
 			db.materialize(id)
+		# Upgraded relics ("<id>+<rank>") are derived relics; build them again too.
+		for id in state.get("relics", []):
+			db.ability_source(id)
 
 # ---------- setup ----------
 # `who` is a champion id (uses its starter deck) or a deck id (tests, sandbox).
@@ -79,10 +83,14 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		"powers_gained": 0, "damage_taken": 0}}
 	if generated != null:
 		state["generated"] = generated
+	_relic_start_bonuses()
 	if mode != "":
 		state["mode"] = mode
 		state["mode_opts"] = mode_opts.duplicate(true)
 		state["floor"] = 1
+	if mode == "world" and typeof(mode_opts.get("world")) == TYPE_DICTIONARY:
+		state["world"] = mode_opts["world"].duplicate(true)
+		state["mode_opts"].erase("world")
 	if mode == "double" and db.champions.has(mode_opts.get("second", "")) and mode_opts["second"] != champion_id:
 		state["second_champion"] = mode_opts["second"]
 		state["supports"] = [mode_opts["second"]]
@@ -92,6 +100,21 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		_roll_draft()
 	_sync_rng()
 	_log("Adventure started: %s with %s" % [adv["name"], db.decks[deck_id]["name"]])
+	if state.has("world"):
+		state["world"]["checkpoint"] = World.snapshot(state)
+
+# Upgraded relics with no numbers to grow give a start bonus instead (src/progression/relic_ranks.gd "fallback").
+func _relic_start_bonuses():
+	for id in state["relics"]:
+		var src = db.ability_source(id)
+		if src == null:
+			continue
+		var b = src.get("start_bonus", {})
+		if int(b.get("max_nexus", 0)) > 0:
+			state["max_nexus"] += int(b["max_nexus"])
+			state["nexus"] += int(b["max_nexus"])
+		if int(b.get("gold", 0)) > 0:
+			state["gold"] += int(b["gold"])
 
 # ---------- double champion ----------
 # The first champion's starter deck makes room for the second champion: 3 copies of its card and two copies of
@@ -368,6 +391,7 @@ func _grant(reward):
 	var choose = reward.get("choose", "")
 	if choose != "":
 		var target = reward.get("target", "")
+		_versions = int(reward.get("versions", UPGRADE_VERSIONS))
 		var options = _roll_choices(choose, int(reward.get("count", 3)), reward.get("pool", ""), [], reward.get("min_rarity", ""), target)
 		if not options.is_empty():
 			state["status"] = "reward"
@@ -377,6 +401,8 @@ func _grant(reward):
 				state["offer"]["min_rarity"] = reward["min_rarity"]
 			if target != "":
 				state["offer"]["target"] = target
+			if choose == "upgrade":
+				state["offer"]["versions"] = _versions
 			if choose == "champion":
 				state["offer"]["items_per_card"] = int(reward.get("support_items", SUPPORT_ITEMS))
 				state["offer"]["support_items"] = _roll_support_items(options, state["offer"]["items_per_card"])
@@ -398,6 +424,8 @@ func _finish_node():
 	state["combat"] = {}
 	if node(id)["next"].is_empty() and state.get("mode", "") == "endless":
 		_next_floor()
+	elif node(id)["next"].is_empty() and state.has("world") and not World.is_last_chapter(state["world"]):
+		_chapter_done()
 	elif node(id)["next"].is_empty():
 		state["status"] = "won"
 		state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
@@ -424,6 +452,67 @@ func _next_floor():
 	state["status"] = "map"
 	heal_nexus(int(adventure().get("healer_amount", 8)))
 	_log("Floor %d begins." % f)
+
+# ---------- world adventures (src/adventure/world.gd) ----------
+# A chapter's last stop banks the chapter reward and waits on the "chapter" screen; next_chapter() opens the next map.
+func _chapter_done():
+	var w = state["world"]
+	var reward = World.chapter_reward(w, int(w["chapter"]))
+	World.bank(w, reward)
+	w["last_reward"] = reward
+	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
+	state["status"] = "chapter"
+	_log("Chapter %d complete!" % (int(w["chapter"]) + 1))
+
+func next_chapter():
+	if state["status"] != "chapter" or not state.has("world"):
+		return false
+	var w = state["world"]
+	var adv = World.chapter_adventure(db, w, int(w["chapter"]) + 1)
+	if adv == null:
+		return false
+	w["chapter"] = int(w["chapter"]) + 1
+	w.erase("last_reward")
+	state["generated"] = adv
+	state["floor"] = int(w["chapter"]) + 1
+	state["position"] = ""
+	state["completed"] = []
+	state["node"] = ""
+	state["offer"] = {}
+	state["combat"] = {}
+	state["status"] = "map"
+	heal_nexus(int(w.get("heal", World.DEFAULT_HEAL)))
+	_log("Chapter %d begins: %s" % [int(w["chapter"]) + 1, adv["name"]])
+	_sync_rng()
+	w["checkpoint"] = World.snapshot(state)
+	return true
+
+func checkpoints_left():
+	return int(state.get("world", {}).get("checkpoints", 0)) if state.has("world") else 0
+
+func can_restore_checkpoint():
+	return state["status"] == "defeated" and checkpoints_left() > 0 and typeof(state["world"].get("checkpoint")) == TYPE_DICTIONARY
+
+# Goes back to the start of the chapter the run fell in (the deck, Nexus and gold it had then). The bank and the
+# log stay; the map's rolls are reseeded so the chapter does not replay the same way.
+func restore_checkpoint():
+	if not can_restore_checkpoint():
+		return false
+	var w = state["world"]
+	var log = state["log"]
+	var snap = w["checkpoint"].duplicate(true)
+	w["checkpoints"] = int(w["checkpoints"]) - 1
+	w["restored"] = int(w.get("restored", 0)) + 1
+	state = snap
+	state["world"] = w
+	state["log"] = log
+	for id in state.get("deck", []):
+		db.materialize(id)
+	rng = Rng.new(abs(hash("%d:checkpoint:%d" % [int(state.get("seed", 0)), int(w["restored"])])) % 0x7fffffff + 1)
+	_sync_rng()
+	w["checkpoint"] = World.snapshot(state)
+	_log("Back to the checkpoint: chapter %d (%d checkpoint%s left)" % [int(w["chapter"]) + 1, int(w["checkpoints"]), "" if int(w["checkpoints"]) == 1 else "s"])
+	return true
 
 # ---------- combat ----------
 # Builds the Combat.setup() config for the current battle node.
@@ -606,8 +695,9 @@ func finish_combat(winner, nexus_left, persist = null):
 	state["persist"]["counters"].erase("gold_won")
 	if winner != 0:
 		state["combat"] = {}
-		# A revive token restarts this battle (new shuffle, same Nexus as before it) instead of ending the run.
-		if int(state.get("revives", 0)) > 0:
+		# A revive token restarts this battle (new shuffle, same Nexus as before it) instead of ending the run;
+		# in a world adventure a checkpoint can take the run back to the start of the chapter.
+		if int(state.get("revives", 0)) > 0 or can_restore_checkpoint_after_loss():
 			state["status"] = "defeated"
 			_log("Defeated at %s (a revive can retry it)" % current_node().get("name", "a battle"))
 			return true
@@ -631,6 +721,9 @@ func finish_combat(winner, nexus_left, persist = null):
 			_power_bonus(db.powers[pw].get("after_win", {}))
 	_grant(current_node().get("reward", {}))
 	return true
+
+func can_restore_checkpoint_after_loss():
+	return checkpoints_left() > 0 and typeof(state.get("world", {}).get("checkpoint")) == TYPE_DICTIONARY
 
 # ---------- revive tokens ----------
 func use_revive():
@@ -666,6 +759,7 @@ func reroll():
 	var offer = state["offer"]
 	var old = offer["options"]
 	var target = offer.get("target", "")
+	_versions = int(offer.get("versions", UPGRADE_VERSIONS))
 	var fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), old, offer.get("min_rarity", ""), target)
 	if fresh.size() < old.size():
 		fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), [], offer.get("min_rarity", ""), target)
@@ -882,8 +976,13 @@ func _power_bonus(b):
 		state["revives"] = int(state.get("revives", 0)) + int(b["revives"])
 
 # ---------- upgrade stops ----------
-# Up to `count` different cards from the deck, each with an upgrade item that fits it ({"item", "index", "card"}).
-func _roll_upgrade_offers(count, pool_name):
+# Up to `count` different cards from the deck, each with `versions` different upgrade items that fit it
+# ({"item": the first version, "items": every version, "index", "card"}). The player picks a card and one of its
+# versions (choose_upgrade); choose_reward(i) takes the first version. An upgrade reward or shop can set "versions"
+# (1 to 3; default UPGRADE_VERSIONS). A card with fewer fitting upgrades offers what it has.
+const UPGRADE_VERSIONS = 2
+
+func _roll_upgrade_offers(count, pool_name, versions = UPGRADE_VERSIONS):
 	var ups = _pool("upgrade", pool_name).filter(func(id): return db.items.has(id))
 	var cards = []
 	var seen = {}
@@ -899,9 +998,33 @@ func _roll_upgrade_offers(count, pool_name):
 	rng.shuffle(cards)
 	var out = []
 	for c in cards.slice(0, count):
-		var item = c["fits"][rng.next_int(c["fits"].size())]
-		out.append({"item": item, "index": c["index"], "card": state["deck"][c["index"]]})
+		var fits = c["fits"].duplicate()
+		var picks = []
+		for k in range(clamp(int(versions), 1, 3)):
+			if fits.is_empty():
+				break
+			var item = fits[rng.next_int(fits.size())]
+			fits.erase(item)
+			picks.append(item)
+		out.append({"item": picks[0], "items": picks, "index": c["index"], "card": state["deck"][c["index"]]})
 	return out
+
+# The versions an upgrade offer holds (old saves have only "item").
+static func upgrade_versions(offer) -> Array:
+	return offer.get("items", [offer.get("item", "")])
+
+# Picks the card of upgrade option `index` with its version `version` (0 = first).
+func choose_upgrade(index, version):
+	if state["status"] != "reward" or state["offer"].get("kind", "") != "upgrade":
+		return false
+	var opts = state["offer"]["options"]
+	if index < 0 or index >= opts.size():
+		return false
+	var versions = upgrade_versions(opts[index])
+	if version < 0 or version >= versions.size():
+		return false
+	opts[index]["item"] = versions[version]
+	return choose_reward(index)
 
 # ---------- card removal stops ----------
 # Removes cards from the deck for free (the node's "removals", default 1). The champion cannot be removed and
@@ -996,10 +1119,12 @@ func _apply_item(deck_index, item_id, expected = ""):
 	_log("Item: %s on %s" % [db.items[item_id]["name"], db.cards[id]["name"]])
 	return true
 
+var _versions = UPGRADE_VERSIONS   # upgrade versions for the roll in progress (reward/offer "versions")
+
 func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target = ""):
 	if kind == "upgrade":
 		var seen_cards = exclude.map(func(o): return o["card"])
-		var ups = _roll_upgrade_offers(count + exclude.size(), pool_name)
+		var ups = _roll_upgrade_offers(count + exclude.size(), pool_name, _versions)
 		var fresh = ups.filter(func(o): return not seen_cards.has(o["card"]))
 		return fresh.slice(0, count)
 	if kind == "item":
@@ -1142,6 +1267,11 @@ func _make_shop(cfg):
 		var r = _rarity("item", offer["item"])
 		items.append({"kind": "item", "id": offer["item"], "index": offer["index"], "card": offer["card"],
 			"price": int(prices.get("item_" + r, ITEM_PRICES.get(r, 40))), "sold": false})
+	# Upgrade wares (shop "upgrades", default 1): a card from your deck with two upgraded versions to choose from.
+	for offer in _roll_upgrade_offers(int(cfg.get("upgrades", 1)), cfg.get("upgrade_pool", ""), int(cfg.get("versions", UPGRADE_VERSIONS))):
+		var r = _rarity("item", offer["item"])
+		items.append({"kind": "upgrade", "id": offer["item"], "items": offer["items"], "index": offer["index"], "card": offer["card"],
+			"price": int(prices.get("upgrade_" + r, int(prices.get("item_" + r, ITEM_PRICES.get(r, 40))) - 5)), "sold": false})
 	return {"items": items, "removal_price": int(prices.get("removal", 25)), "removed": false}
 
 func _card_price(card_id, prices):
@@ -1155,21 +1285,27 @@ func why_cannot_buy(index):
 		return "No such item."
 	if items[index]["sold"]:
 		return "Already bought."
-	if items[index]["kind"] == "item" and not state["deck"].has(items[index]["card"]):
+	if items[index]["kind"] in ["item", "upgrade"] and not state["deck"].has(items[index]["card"]):
 		return "That card is no longer in your deck."
 	if state["gold"] < items[index]["price"]:
 		return "Not enough gold."
 	return ""
 
-func buy(index):
+# `version` picks which upgraded version an upgrade ware gives (0 = first).
+func buy(index, version = 0):
 	if why_cannot_buy(index) != "":
 		return false
 	var item = state["offer"]["items"][index]
+	if item["kind"] == "upgrade" and (version < 0 or version >= upgrade_versions(item).size()):
+		return false
 	state["gold"] -= item["price"]
 	item["sold"] = true
 	if item["kind"] == "card":
 		_add_card(item["id"])
 	elif item["kind"] == "item":
+		_apply_item(int(item["index"]), item["id"], item["card"])
+	elif item["kind"] == "upgrade":
+		item["id"] = upgrade_versions(item)[version]
 		_apply_item(int(item["index"]), item["id"], item["card"])
 	else:
 		_add_power(item["id"])

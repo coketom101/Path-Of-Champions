@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "items": [
+    {"id": "base:upgrade_keen", "name": "Keen", "rarity": "rare", "archetype": "upgrade", "applies_to": ["unit", "champion"],
+     "text": "Upgraded: +3|+1.", "power": 3, "health": 1},
+    {"id": "base:upgrade_stalwart", "name": "Stalwart", "rarity": "rare", "archetype": "upgrade", "applies_to": ["unit", "champion"],
+     "text": "Upgraded: +1|+3 and Tough.", "power": 1, "health": 3, "keywords": ["tough"]},
+    {"id": "base:upgrade_swift", "name": "Swift", "rarity": "rare", "archetype": "upgrade", "applies_to": ["unit", "champion"],
+     "text": "Upgraded: +1|+1 and Quick Attack.", "power": 1, "health": 1, "keywords": ["quick_attack"]},
+    {"id": "base:upgrade_enduring", "name": "Enduring", "rarity": "rare", "archetype": "upgrade", "applies_to": ["unit", "champion"],
+     "text": "Upgraded: +1|+2 and Regeneration.", "power": 1, "health": 2, "keywords": ["regeneration"]},
+    {"id": "base:upgrade_streamlined", "name": "Streamlined", "rarity": "rare", "archetype": "upgrade", "applies_to": ["unit"],
+     "text": "Upgraded: costs 1 less and +1|+1.", "cost": -1, "power": 1, "health": 1},
+    {"id": "base:upgrade_resonant", "name": "Resonant", "rarity": "rare", "archetype": "upgrade", "applies_to": ["spell"],
+     "text": "Upgraded: also draw 1.", "effects": [{"op": "draw", "amount": 1}]},
+    {"id": "base:upgrade_searing", "name": "Searing", "rarity": "rare", "archetype": "upgrade", "applies_to": ["spell"],
+     "text": "Upgraded: also deal 2 to the enemy Nexus.", "effects": [{"op": "damage", "target": "enemy_nexus", "amount": 2}]},
+    {"id": "base:upgrade_soothing", "name": "Soothing", "rarity": "rare", "archetype": "upgrade", "applies_to": ["spell"],
+     "text": "Upgraded: also heal your Nexus 3.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 3}]},
+    {"id": "base:upgrade_balanced", "name": "Balanced", "rarity": "rare", "archetype": "upgrade", "applies_to": ["equipment"],
+     "text": "Upgraded: +1|+1.", "power": 1, "health": 1},
+    {"id": "base:upgrade_fortified", "name": "Fortified", "rarity": "rare", "archetype": "upgrade", "applies_to": ["landmark"],
+     "text": "Upgraded: when played, heal your Nexus 3.", "abilities": [{"trigger": "on_play", "effects": [{"op": "heal", "target": "own_nexus", "amount": 3}]}]}
+  ]
+}

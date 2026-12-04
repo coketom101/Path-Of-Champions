@@ -516,8 +516,7 @@ func _pay(r, champ):
 	for name in r:
 		if name in ["legend_xp", "relics"]:
 			continue
-		var key = prog.currency_key(champ, name) if champ != "" else ("wild_fragments" if name == "fragments" else name)
-		prog.add_currency(key, int(r[name]))
+		prog.gain(champ, name, int(r[name]))
 	for rid in r.get("relics", []):
 		if db.relics.has(rid):
 			prog.grant_relic(rid)

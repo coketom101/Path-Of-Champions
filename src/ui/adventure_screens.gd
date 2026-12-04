@@ -7,6 +7,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
+const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -392,9 +393,16 @@ func show_reward():
 	if offer["kind"] == "champion":
 		row.add_theme_constant_override("separation", 16)
 		gap.custom_minimum_size.y = 6
+	if offer["kind"] == "upgrade" and offer["options"].any(func(o): return AdventureRunScript.upgrade_versions(o).size() > 1):
+		prompts["upgrade"] = "Choose a card and one of its upgraded versions. It stays on that card for the rest of this adventure."
+		head.text = prompts["upgrade"]
+		row.add_theme_constant_override("separation", 18)
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
-		if offer["kind"] in ["item", "upgrade"]:
+		if offer["kind"] == "upgrade":
+			faces.append(_upgrade_offer(row, id, i))
+			continue
+		if offer["kind"] == "item":
 			faces.append(_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286)))
 			continue
 		if offer["kind"] == "champion":
@@ -597,13 +605,72 @@ func show_defeated():
 	var main = parts[0]
 	var n = run().current_node()
 	var left = int(run().state.get("revives", 0))
-	var box = _scene(main, n.get("name", "Battle"), "Your Nexus fell. Spend a revive to fight this battle again from the start (your Nexus health is as it was before the battle), or end the adventure.", "champion", "defeat")
-	UITheme.primary(ui._add_button(box, "Revive and retry (%d left)" % left, _on_revive)).custom_minimum_size = Vector2(300, 46)
+	var text = "Your Nexus fell. Spend a revive to fight this battle again from the start (your Nexus health is as it was before the battle), or end the adventure."
+	var cps = run().checkpoints_left()
+	if run().state.has("world"):
+		text = "Your Nexus fell. Spend a revive to fight this battle again, go back to the checkpoint at the start of this chapter (with the deck, Nexus and gold you had then), or end the world adventure. Chapter rewards you banked are kept either way."
+	var box = _scene(main, n.get("name", "Battle"), text, "champion", "defeat")
+	var rb = ui._add_button(box, "Revive and retry (%d left)" % left, _on_revive)
+	rb.custom_minimum_size = Vector2(300, 46)
+	rb.disabled = left <= 0
+	if left > 0:
+		UITheme.primary(rb)
+	if run().state.has("world"):
+		var cb = ui._add_button(box, "Back to the chapter checkpoint (%d left)" % cps, _on_checkpoint)
+		cb.name = "CheckpointButton"
+		cb.custom_minimum_size = Vector2(300, 46)
+		cb.disabled = not run().can_restore_checkpoint()
+		if left <= 0 and not cb.disabled:
+			UITheme.primary(cb)
 	ui._add_button(box, "End the adventure", _on_give_up).custom_minimum_size = Vector2(300, 40)
 	ui.render_count += 1
 
 func _on_revive():
 	run().use_revive()
+	ui.save_run()
+	ui.show_run()
+
+func _on_checkpoint():
+	run().restore_checkpoint()
+	ui.save_run()
+	ui.show_run()
+
+# ---------- world adventures ----------
+# Between chapters: what the chapter banked, what the run has banked so far, and the way on to the next chapter.
+func show_chapter():
+	var w = run().state["world"]
+	var parts = _layout("Chapter complete")
+	var main = parts[0]
+	var done = int(w["chapter"]) + 1
+	var total = w["chapters"].size()
+	var next_id = w["chapters"][done] if done < total else ""
+	var next_name = db().adventures.get(next_id, {}).get("name", next_id)
+	var lines = ["Chapter %d of %d is done. Your deck, powers, gold and support champions carry on." % [done, total]]
+	var got = w.get("last_reward", {})
+	if not got.is_empty():
+		lines.append("Banked for this chapter: " + _bundle_text(got) + ".")
+	lines.append("Banked so far: " + (_bundle_text(w.get("earned", {})) if not w.get("earned", {}).is_empty() else "nothing yet") + ". You keep it even if a later chapter falls.")
+	lines.append("Next: Chapter %d, %s. Your Nexus heals %d on the way. Checkpoints left: %d." % [done + 1, next_name, int(w.get("heal", 10)), int(w.get("checkpoints", 0))])
+	if not w.get("win", {}).is_empty():
+		lines.append("Finish every chapter for: " + _bundle_text(w["win"]) + ".")
+	var box = _scene(main, w.get("name", "World adventure"), "\n".join(PackedStringArray(lines)), "landmark")
+	var b = ui._add_button(box, "Begin chapter %d" % (done + 1), _on_next_chapter)
+	b.name = "NextChapter"
+	UITheme.primary(b).custom_minimum_size = Vector2(300, 46)
+	ui.render_count += 1
+
+func _bundle_text(bundle):
+	var parts = []
+	for k in bundle:
+		if k == "relics":
+			parts.append("%d relic%s" % [bundle[k].size(), "" if bundle[k].size() == 1 else "s"])
+		else:
+			parts.append("%d %s" % [int(bundle[k]), str(k).replace("_", " ")])
+	return ", ".join(PackedStringArray(parts))
+
+func _on_next_chapter():
+	ui.sfx("reward")
+	run().next_chapter()
 	ui.save_run()
 	ui.show_run()
 
@@ -665,6 +732,46 @@ func _on_reward(i):
 	ui.save_run()
 	ui.show_run()
 
+# An upgrade offer: one framed group per card with each upgraded version side by side; clicking a version takes it.
+# Returns the first version's card (the reward reveal flips it).
+const UPGRADE_CARD = Vector2(150, 210)
+func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE_CARD, can = true):
+	var versions = AdventureRunScript.upgrade_versions(option)
+	if versions.size() <= 1:
+		var press = on_pick.bind(0) if on_pick.is_valid() else _on_reward.bind(i)
+		return _item_offer(parent, versions[0], option["card"], press, card_size if on_pick.is_valid() else Vector2(204, 286), "playable" if can else "none")
+	var panel = PanelContainer.new()
+	panel.name = "UpgradeChoice"
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	parent.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	panel.add_child(col)
+	var title = ui._add_label(col, db().cards.get(option["card"], {}).get("name", "Card").to_upper(), 14)
+	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var sub = ui._add_label(col, "Choose one version", 12, UITheme.DIM)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	col.add_child(row)
+	var first = null
+	for v in range(versions.size()):
+		var press = on_pick.bind(v) if on_pick.is_valid() else _on_upgrade.bind(i, v)
+		var b = _item_offer(row, versions[v], option["card"], press, card_size, "playable" if can else "none")
+		b.name = "Version%d" % v
+		if not can:
+			b.dim = true
+		if first == null:
+			first = b
+	return first
+
+func _on_upgrade(i, v):
+	ui.sfx("reward")
+	run().choose_upgrade(i, v)
+	ui.save_run()
+	ui.show_run()
+
 # ---------- shop ----------
 func show_shop():
 	var offer = run().state["offer"]
@@ -692,7 +799,9 @@ func show_shop():
 		var col = VBoxContainer.new()
 		row.add_child(col)
 		var b
-		if item["kind"] == "item":
+		if item["kind"] == "upgrade":
+			b = _upgrade_offer(col, item, i, _on_buy_version.bind(i), Vector2(120, 168), why == "")
+		elif item["kind"] == "item":
 			b = _item_offer(col, item["id"], item["card"], _on_buy.bind(i), Vector2(150, 210), "playable" if why == "" else "none")
 		else:
 			# Same header height as an item offer, so every card in the row lines up.
@@ -767,6 +876,16 @@ func _on_buy(i):
 	ui.message = why
 	if why == "":
 		run().buy(i)
+		ui.sfx("buy")
+		ui.save_run()
+	show_shop()
+
+# Buys an upgrade ware's version v (Callable.bind puts the bound shop index last).
+func _on_buy_version(v, i):
+	var why = run().why_cannot_buy(i)
+	ui.message = why
+	if why == "":
+		run().buy(i, v)
 		ui.sfx("buy")
 		ui.save_run()
 	show_shop()
@@ -945,6 +1064,19 @@ func show_end():
 		ui._add_label(main, line, 16, ui.PROMPT_COLOR)
 	for rid in run().state.get("relics_found", []):
 		ui._add_label(main, "Relic added to your inventory: %s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], 15)
+	if not result.get("currencies", {}).is_empty():
+		ui._add_label(main, "Rewards: " + _bundle_text(result["currencies"]) + ".", 15, ui.PROMPT_COLOR)
+	if not result.get("converted", {}).is_empty():
+		ui._add_label(main, "Duplicates and spare progress converted into: " + _bundle_text(result["converted"]) + ".", 15, UITheme.DIM)
+	var w = run().state.get("world", {})
+	if not w.is_empty():
+		ui._add_label(main, "%s: %d of %d chapters finished." % [w.get("name", "World"), int(w["chapter"]) + (1 if won else 0), w["chapters"].size()], 16, UITheme.GOLD_BRIGHT)
+	var vault = result.get("vault", {})
+	if int(vault.get("points", 0)) > 0:
+		var vline = "Weekly Cache: +%d embers." % int(vault["points"])
+		if not vault.get("tiers", []).is_empty():
+			vline += "  Tier %d reached!" % int(vault["tiers"][-1])
+		ui._add_label(main, vline, 15, UITheme.GOLD)
 	var mode = result.get("mode", {})
 	if not mode.is_empty():
 		var mline = "Floor reached: %d." % int(mode.get("floor", 1)) if run().state.get("mode", "") == "endless" else "Battles won: %d." % int(mode.get("battles", 0))

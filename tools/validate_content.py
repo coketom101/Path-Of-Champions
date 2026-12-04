@@ -280,10 +280,12 @@ def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
 def validate_reward(r, where, cards, power_ids, pools):
     errs = []
     allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity",
-               "target", "support_items", "then"}
+               "target", "support_items", "then", "versions"}
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
     if r.get("target", "") not in ("", "champion"):
         errs.append(f"{where}: target must be champion")
+    if "versions" in r and r["versions"] not in (1, 2, 3):
+        errs.append(f"{where}: versions must be 1 to 3")
     if "support_items" in r and r["support_items"] not in (0, 1, 2, 3):
         errs.append(f"{where}: support_items must be 0 to 3")
     if "then" in r:
@@ -568,7 +570,7 @@ def validate_power_levels(levels, keyword_ids):
                     errs.append(f"{lid} {side}: unknown key {k}")
     return errs
 
-MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial"}
+MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world"}
 MODE_START_KEYS = {"nexus", "gold", "revives", "rerolls", "powers"}
 MODE_MUTATOR_KEYS = {"enemy_powers", "player_powers", "enemy_nexus", "enemy_items", "ai_level"}
 
@@ -588,10 +590,39 @@ def _mode_rules(mid, rules, power_ids):
             errs.append(f"{mid}: start {k} must be a whole number")
     return errs
 
-def validate_modes(modes, power_ids):
+def _bundle_errs(where, bundle, relic_ids=None):
+    if not isinstance(bundle, dict):
+        return [f"{where}: must be an object of currencies"]
+    errs = [f"{where}: unknown currency {k}" for k in bundle if k not in CURRENCIES and not (k == "relics" and relic_ids is not None)]
+    errs += [f"{where}: {k} must be a whole number of 0 or more" for k, v in bundle.items() if k != "relics" and (not isinstance(v, int) or v < 0)]
+    if relic_ids is not None:
+        errs += [f"{where}: unknown relic {r}" for r in bundle.get("relics", []) if r not in relic_ids]
+    return errs
+
+def validate_world(m, adv_ids, relic_ids):
+    """World adventures (kind "world", src/adventure/world.gd): chapters, checkpoints and rewards."""
+    mid, errs = m.get("id", "?"), []
+    chapters = m.get("chapters", [])
+    if not isinstance(chapters, list) or not 2 <= len(chapters) <= 8:
+        errs.append(f"{mid}: a world needs 2 to 8 chapters")
+        chapters = []
+    errs += [f"{mid}: unknown chapter adventure {a}" for a in chapters if adv_ids is not None and a not in adv_ids]
+    if not 0 <= int(m.get("checkpoints", 1)) <= 10:
+        errs.append(f"{mid}: checkpoints must be 0 to 10")
+    if not 0 <= int(m.get("chapter_heal", 10)) <= 99:
+        errs.append(f"{mid}: chapter_heal must be 0 to 99")
+    cr = m.get("chapter_rewards", {})
+    for i, b in enumerate(cr if isinstance(cr, list) else [cr]):
+        errs += _bundle_errs(f"{mid} chapter reward {i + 1}", b)
+    errs += _bundle_errs(f"{mid} win reward", m.get("rewards", {}).get("win", {}), relic_ids)
+    return errs
+
+def validate_modes(modes, power_ids, adv_ids=None, relic_ids=frozenset()):
     errs = []
     for m in modes:
         mid = m.get("id", "?")
+        if m.get("kind") == "world":
+            errs += validate_world(m, adv_ids, relic_ids)
         if m.get("kind") not in MODE_KINDS:
             errs.append(f"{mid}: unknown kind {m.get('kind')}")
         if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 12:
@@ -616,6 +647,52 @@ def validate_modes(modes, power_ids):
         if not 0 <= int(m.get("champion_offers", 0)) <= 10:
             errs.append(f"{mid}: champion_offers must be 0 to 10")
     return errs
+
+RARITIES = ("common", "rare", "epic", "legendary")
+
+def validate_economy_extras(economy):
+    """Economy "relic_upgrades", "duplicates" and "vault" (src/progression/relic_ranks.gd, progression.gd, vault.gd)."""
+    errs = []
+    for eco in economy:
+        eid = eco.get("id", "?")
+        ru = eco.get("relic_upgrades", {})
+        if ru:
+            if not 1 <= int(ru.get("max_rank", 3)) <= 5:
+                errs.append(f"{eid}: relic_upgrades max_rank must be 1 to 5")
+            scale = ru.get("scale", [1.0])
+            if not isinstance(scale, list) or not scale or any(not isinstance(x, (int, float)) or not 1 <= x <= 5 for x in scale):
+                errs.append(f"{eid}: relic_upgrades scale must be a list of numbers from 1 to 5")
+            for rarity, costs in ru.get("costs", {}).items():
+                if rarity not in RARITIES:
+                    errs.append(f"{eid}: relic_upgrades unknown rarity {rarity}")
+                for i, c in enumerate(costs if isinstance(costs, list) else [costs]):
+                    errs += _bundle_errs(f"{eid} relic_upgrades {rarity} rank {i + 2}", c)
+            for i, b in enumerate(ru.get("fallback", [])):
+                errs += [f"{eid}: relic_upgrades fallback {i + 1} unknown field {k}" for k in b if k not in ("max_nexus", "gold")]
+        du = eco.get("duplicates", {})
+        if du:
+            for rarity, b in du.get("relic", {}).items():
+                if rarity not in RARITIES:
+                    errs.append(f"{eid}: duplicates unknown rarity {rarity}")
+                errs += _bundle_errs(f"{eid} duplicates {rarity}", b)
+            if du.get("fragment_overflow", "wild_fragments") not in ("", *CURRENCIES):
+                errs.append(f"{eid}: duplicates fragment_overflow must be a currency or empty")
+        va = eco.get("vault", {})
+        if va:
+            errs += [f"{eid}: vault unknown point source {k}" for k in va.get("points", {}) if k not in VAULT_POINT_STATS]
+            last = -1
+            for i, t in enumerate(va.get("tiers", [])):
+                if not isinstance(t.get("points"), int) or t["points"] <= last:
+                    errs.append(f"{eid}: vault tier {i + 1} points must rise from tier to tier")
+                last = t.get("points", last) if isinstance(t.get("points"), int) else last
+                errs += _bundle_errs(f"{eid} vault tier {i + 1}", t.get("rewards", {}))
+                rc = t.get("relic_choice")
+                if rc is not None and (not 1 <= int(rc.get("count", 3)) <= 5 or rc.get("min_rarity", "common") not in RARITIES):
+                    errs.append(f"{eid}: vault tier {i + 1} relic_choice needs count 1-5 and a rarity")
+    return errs
+
+VAULT_POINT_STATS = {"adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
+                     "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won"}
 
 MUSIC_SLOTS = {"menu", "map", "battle", "boss", "final_boss", "victory", "defeat", "shop", "healer"}
 MUSIC_FIELDS = {"id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "loop", "loop_offset", "volume_db", "notes"}
@@ -670,7 +747,9 @@ def validate_pack(pack):
     music_folder = ROOT / "assets/music" if pack.resolve() == (ROOT / "content/base").resolve() else pack
     errors += validate_music(opt("music"), music_folder, opt("adventures"), load(pack, "encounters")["encounters"])
     errors += validate_power_levels(opt("power_levels"), {k["id"] for k in opt("keywords")})
-    errors += validate_modes(opt("modes"), {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")})
+    errors += validate_modes(opt("modes"), {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")},
+                             {a["id"] for a in opt("adventures")}, {r["id"] for r in opt("relics")})
+    errors += validate_economy_extras(opt("economy"))
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])
 
