@@ -15,6 +15,8 @@ const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const CardText = preload("res://src/ui/card_text.gd")
+const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const StudioScreen = preload("res://src/ui/studio_screen.gd")
 const SandboxScreen = preload("res://src/ui/sandbox_screen.gd")
@@ -167,6 +169,7 @@ func reload_content() -> Variant:
 	content_problems = packs.load_into(fresh)
 	db = fresh
 	base_db = base
+	CardWidget.keyword_names = _all_keyword_names()
 	music_lib = MusicLibrary.new(db)
 	if music != null:
 		music.library = music_lib
@@ -179,6 +182,12 @@ func reload_content() -> Variant:
 	if studio != null:
 		studio.model.db = base_db
 	return content_problems
+
+func _all_keyword_names():
+	var out = []
+	for id in db.keywords:
+		out.append(str(db.keywords[id].get("name", "")))
+	return out
 
 func show_studio():
 	if studio == null:
@@ -485,10 +494,74 @@ func apply_settings():
 			sound.set_volumes(settings.get("sfx_volume", 70), settings.get("music_volume", 40))
 	if music != null:
 		music.set_volume(0 if settings.get("muted", false) else settings.get("music_volume", 40))
+	UITheme.text_scale = {"normal": 1.0, "large": 1.15, "larger": 1.3}.get(str(settings.get("text_size", "normal")), 1.0)
+	UITheme.colour_safe = bool(settings.get("colour_safe", false))
+	UITheme.reduced_motion = bool(settings.get("reduced_motion", false))
 	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
 		var want = DisplayServer.WINDOW_MODE_FULLSCREEN if settings.get("fullscreen", false) else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want and (want == DisplayServer.WINDOW_MODE_FULLSCREEN or DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN):
 			DisplayServer.window_set_mode(want)
+
+# Keyboard shortcuts (KeyBindings; rebound on the Settings screen). Returns the action handled, or "".
+func _unhandled_key_input(event):
+	if handle_key(event) != "":
+		get_viewport().set_input_as_handled()
+
+var key_capture = ""   # the Settings screen is waiting for a new key for this action
+
+func handle_key(event) -> String:
+	if key_capture != "" and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode in [KEY_CTRL, KEY_SHIFT, KEY_ALT, KEY_META]:
+			return ""
+		var id = key_capture
+		key_capture = ""
+		if event.keycode != KEY_ESCAPE:
+			KeyBindings.rebind(profile["settings"], id, KeyBindings.from_event(event))
+			save_profile()
+		if screen == "settings":
+			menus.show_settings()
+		return "rebind"
+	var action = KeyBindings.action_for(event, profile.get("settings", {}) if profile != null else {})
+	if action == "":
+		return ""
+	if screen != "combat" or game == null:
+		if action == "cancel" and touch_input != null and is_instance_valid(touch_input):
+			return action if touch_input.go_back() != "" else ""
+		return ""
+	match action:
+		"confirm":
+			var p = _primary()
+			if p[1] == null:
+				return ""
+			p[1].call()
+		"cancel":
+			if selected_hand == -1 and selected_unit == -1 and attack_group.is_empty() and blocks.is_empty():
+				return ""
+			_on_clear()
+		"select_all":
+			if watching or game.priority != ME or _defending() or not game.can_attack(ME):
+				return ""
+			_on_select_all()
+		"undo":
+			if not undo_allowed():
+				return ""
+			undo()
+		"redo":
+			if redo_stack.is_empty():
+				return ""
+			redo()
+		"skip":
+			if not can_skip():
+				return ""
+			skip()
+		"log":
+			_on_toggle_log()
+		_:
+			var i = int(action.trim_prefix("hand_")) - 1
+			if watching or i < 0 or i >= game.players[ME]["hand"].size():
+				return ""
+			_on_hand(i)
+	return action
 
 func show_packs():
 	if packs_ui == null:
@@ -674,7 +747,11 @@ func playback_delay():
 # How much animation battles show: "full", "reduced" (no bounces or splash) or "off".
 func effects_level():
 	var v = str(profile.get("settings", {}).get("effects", "full"))
-	return v if EFFECTS.has(v) else "full"
+	v = v if EFFECTS.has(v) else "full"
+	# Reduce motion keeps flashes and fades but drops lunges, fly-ins and shakes.
+	if v == "full" and profile.get("settings", {}).get("reduced_motion", false):
+		return "reduced"
+	return v
 
 # The Power Fantasy level id from the settings (adventures and encounters use it; see power_fantasy.gd).
 func power_fantasy():
@@ -1624,6 +1701,12 @@ func _show_inspect(text, w, info = {}):
 		if db.keywords.has(kw):
 			col.add_child(_keyword_box(db.keywords[kw]))
 			shown.append(CardView.keyword_line(db, kw))
+	# Keywords and rules words named in the card's text get a short explanation too (at most three).
+	var extra = 0
+	for e in CardText.glossary(str(info.get("text", "")), db.keywords):
+		if extra < 3 and not info.get("keyword_ids", []).has(e.get("keyword_id", "")):
+			col.add_child(_keyword_box(e))
+			extra += 1
 	# The keyword boxes already explain these, so the details leave them out.
 	var parts = []
 	for para in text.split("\n\n"):

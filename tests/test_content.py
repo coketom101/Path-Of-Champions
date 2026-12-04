@@ -72,6 +72,9 @@ def test_cross_script_references_exist():
               ("src/ui/card_view.gd", r"\bCardView\.(\w+)", ["src/ui/main.gd"]),
               ("src/ui/main.gd", r"\bui\.(\w+)", ["tests/run_tests.gd"])]
     builtin = {"new", "free"}
+    suites = [str(f.relative_to(ROOT)) for f in sorted((ROOT / "tests" / "suites").glob("*.gd"))]
+    checks[0][2].extend(suites)
+    checks[3][2].extend(suites)
     for owner, pattern, users in checks:
         for user in users:
             missing = set(re.findall(pattern, (ROOT / user).read_text())) - defined(owner) - builtin
