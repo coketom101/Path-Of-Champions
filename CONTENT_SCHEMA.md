@@ -77,7 +77,15 @@ Quest: id, name, text, period (daily, weekly, monthly or achievement), stat, tar
 Stats (counted when an adventure ends): adventures_played, adventures_won, nightmares_won, battles_won, elites_won, bosses_won, gold_earned, cards_added, items_added, powers_gained, supports_recruited, relics_found, champion_levels.
 Champion quests pay "fragments" as that champion's fragments; without a champion they become wild fragments. A champion or adventure quest only rotates in once it is unlocked.
 legend.json (base only): {id: "base:legend", max_level, xp_to_next [per level], xp {adventure_won, adventure_lost, per_battle_win}, rotation {daily, weekly, monthly: quests shown}, rewards [{level, reward {currencies, relics}, text}]}.
-Profiles keep `goals`: {legend_xp, lifetime {stat or stat@champion or stat@adventure: total}, periods {daily/weekly/monthly: {key, quests, progress, claimed}}, achievements [claimed ids]}.
+Profiles keep `goals`: {legend_xp, lifetime {stat or stat@champion or stat@adventure or stat@region:<region> or stat@mode:<mode id>: total}, periods {daily/weekly/monthly: {key, quests, progress, claimed, picks {quest id: picked value}, rerolls}}, achievements [claimed ids]}.
+
+Quest fields added in the quests and achievements batch 2:
+- Stats (vocabulary.gd GOAL_STATS): besides the run stats, `modes_won` (runs won in a game mode), battle stats counted from every battle against the AI (`cards_played`, `spells_cast`, `champion_levelups`, `nexus_strikes`, `units_destroyed`, `blocks`), `single_battles_won` (Play local and tournament battles), `tournaments_won`, and profile stats read live, achievements only (`champion_level`, `stars_unlocked` (bought stars only), `champions_unlocked`, `legend_level`, `endless_floor`, `regions_won`).
+- `region` (a champion region) or `mode` (a mode id): only runs and battles with a champion of that region, or in that mode, count. Not combined with champion or adventure.
+- `each_champion: true` (achievements without a champion): a template; every champion, including pack champions, gets its own achievement "<template id>@<champion id>". Names and text use {champion}. An explicit achievement with the same stat, target and champion replaces the generated one.
+- `pick` ("champion", "region" or "adventure"; daily, weekly and monthly only): when the period starts, the seed picks an unlocked champion, a region of an unlocked champion, or an open adventure (not a Nightmare). Names and text use {champion}, {region}, {adventure} (and {mode}).
+- `weight` (1-100, default 1): how likely the quest is to come up. `weekdays` (daily only, ["mon".."sun"]): offered only on those days.
+legend.json `schedule`: {reset_hour 0-23, week_start "mon".."sun", daily, weekly, monthly (quests shown, replaces `rotation`), rerolls {daily, weekly, monthly: swaps per period}}.
 
 ## modes.json (0.20, base only)
 Mode: id, name, description, kind (random, daily, weekly, boss_rush, endless, draft, double), picks and champion_copies (draft), order, difficulty (1-5: which adventures supply enemies), columns (5-12), seed ("day" or "week": the map comes from the date), attempts (per day or week), unlock {adventures_won}, enemy_power_pool + enemy_powers (how many to pick), player_power_pool + player_powers.

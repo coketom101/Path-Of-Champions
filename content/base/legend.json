@@ -66,6 +66,17 @@
         "weekly": 3,
         "monthly": 2
       },
+      "schedule": {
+        "reset_hour": 0,
+        "week_start": "mon",
+        "daily": 3,
+        "weekly": 3,
+        "monthly": 2,
+        "rerolls": {
+          "daily": 1,
+          "weekly": 1
+        }
+      },
       "rewards": [
         {
           "level": 2,

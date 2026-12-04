@@ -3254,7 +3254,7 @@ func test_quests_validation_and_packs():
 		"reward": {"legend_xp": -5, "rubies": 3, "relics": ["base:nope"]}, "colour": "red"}
 	var errs = v.validate("quests", bad)
 	check(errs.size() >= 7, "bad period, stat, target, champion, legend XP, currency, relic and field refused: " + str(errs))
-	check(Vocab.GOAL_STATS.size() == 13 and Vocab.QUEST_PERIODS.has("achievement"), "vocabulary")
+	check(Vocab.GOAL_STATS.size() >= 13 and Vocab.QUEST_PERIODS.has("achievement"), "vocabulary")
 	check(db.legend.has("base:legend") and db.legend["base:legend"]["xp_to_next"].size() == 49, "legend table loaded")
 	# The studio makes a valid quest from its template.
 	var t = StudioModel.template("quests")

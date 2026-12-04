@@ -153,6 +153,12 @@ func battle_over(cfg, winner_seat):
 	var mine = m["a"] if es[m["a"]]["you"] else m["b"]
 	var foe = m["b"] if mine == m["a"] else m["a"]
 	t.record_game(i, mine if winner_seat == 0 else (foe if winner_seat == 1 else -1), {"rounds": ui.game.round_num if ui.game != null else 0})
+	# Winning the whole bracket counts for quests and achievements, once.
+	var champ = int(t.state.get("champion", -1))
+	if champ >= 0 and es[champ].get("you", false) and not t.state.get("goal_counted", false) and ui.goals != null:
+		t.state["goal_counted"] = true
+		ui.goals.record_event({"tournaments_won": 1}, ui.local_now())
+		ui.saves.save(ui.PROFILE, ui.profile)
 	save()
 
 func refresh():

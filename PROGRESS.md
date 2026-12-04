@@ -549,3 +549,16 @@ Thomas asked for an art list and a free AI art tool.
 - Champion fields: `champion_spell` (a spell card) and `forms` (extra unit forms reached by Transform) are new and optional; both validators check them, and the in-game validator now also checks level rewards and unlock rules. Progression.combine_bonuses is shared with the playtest. Describe now says "Draw 1 champion from your deck" for draw {champion: true}.
 - tools/champion_editor_shot.gd renders any tab (xvfb-run, see the header).
 - Verified: tests/suites/champion_editor.gd (8 tests: complete new champion that loads and plays a battle, copying Veyra, rename, delete with shared parts, export/import with picture, validator, every tab with forms/rewards/variants/picture/playtest at 3 stars, base champion copy).
+
+## Quests, challenges and achievements batch 2 (2026-12-04, branch claude/project-thread-1d7moy)
+- Schedule in legend.json "schedule": reset hour, first day of the week, quests per period and swaps per period (1 daily, 1 weekly). Goals.key_for/time_left use it; keys for the default midnight and Monday are unchanged, so saved quests carry over.
+- Generated challenges: rotating quests can "pick" a champion, region or adventure from the period's seed (Featured Champion, Regional Patrol, Champion of the Week, Road of the Week, Pride of a region). Quests have weights, and daily quests can be limited to weekdays (Weekend Warrior on Saturday and Sunday). The same day gives the same quests and picks on every machine, offline.
+- Swap: one daily and one weekly quest can be swapped for another (seeded, so it is the same swap everywhere).
+- New stats: battle stats counted from every battle against the AI (cards played, spells cast, champion level-ups, Nexus strikes, enemy units destroyed, blocks), single battles won, tournaments won, mode wins (per mode), and live profile stats (champion level, bought stars, champions unlocked, legend level, deepest Endless floor, regions won).
+- Achievements: 32 new account achievements (cards, spells, level-ups, modes, tournaments, legend levels, unlocks, stars, regions, Endless floors) and 10 champion templates that give every champion (base and packs) achievements: first win, 3 wins (the old per-champion Path achievements stay as they were), 10 wins, a Nightmare win, levels 10/30/50, 3 and 6 stars, 10 level-ups in battle. 40 base champions now have 10 achievements each.
+- 21 new daily, weekly and monthly quests (content/base/quests/challenges_batch2.json).
+- Quests screen: Claim all, Swap buttons, achievements split into Account and Champions tabs with a champion picker and per-champion counts. The end-of-run screen names achievements as achievements. Studio quest editor: region, mode, every-champion templates, pick, weight and weekdays.
+- Rewards use only existing currencies; a test checks every currency can be earned offline (adventures, legend levels or quests).
+- Fixed: the "Mirela of's Path" and "Rhoswen of's Path" names.
+- Verified: tests/suites/quests_challenges.gd (8 tests), plus the 0.19 quest tests.
+

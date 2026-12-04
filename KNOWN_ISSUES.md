@@ -101,3 +101,9 @@
 - A picture replaced under the same file name can show the old picture until the game restarts in places that cached it (the studio clears the cache for the champion's own cards).
 - Deleting a champion keeps parts that other content still uses; a kept constellation or relic that names the deleted champion then shows as a problem until it is removed or re-pointed.
 - The page was checked in screenshots at 1280x800 only.
+
+## Quests, challenges and achievements batch 2 (2026-12-04)
+- Reward amounts are placeholders, not tuned against a real play rate. Champion achievements pay a Nova crystal at level 50, at 6 stars and for a Nightmare win per champion, so a full roster pays many Nova crystals over time.
+- Battle stats count battles against the AI only (adventures, Play local vs AI, tournaments). Hot-seat, replays, the tutorial and the sandbox don't count.
+- Profile-stat achievements (levels, stars, unlocks) are not listed on the end-of-run screen when a run finishes them; they show as ready on the menu and the Quests screen.
+- The schedule has no editor screen; change legend.json "schedule".
