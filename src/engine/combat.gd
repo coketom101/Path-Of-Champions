@@ -39,6 +39,9 @@ var choices = []
 const CONJURE_OPTIONS = 3
 const GLOOM_NEXUS = 10
 const EVOLVE_KEYWORDS = 6
+const LEGACY_CAP = 10    # Legacy remembers at most this much extra Power and Health per card
+const VOLLEY_CARD = "base:volley_blade"
+var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
 	db = card_db
@@ -116,7 +119,7 @@ func _with_items(deck, list):
 # Adventure-wide counters and once-per-adventure uses travel in and out of a battle here.
 func _persist(src):
 	var out = src.duplicate(true)
-	for key in ["counters", "uses"]:
+	for key in ["counters", "uses", "legacy"]:
 		if typeof(out.get(key)) != TYPE_DICTIONARY:
 			out[key] = {}
 	return out
@@ -174,7 +177,7 @@ func has_room(p):
 	return players[p]["board"].size() + players[p]["landmarks"].size() < MAX_BOARD
 
 func has_kw(u, kw):
-	return u["keywords"].has(kw) or u["keywords_temp"].has(kw) or u["keywords_equip"].has(kw)
+	return u["keywords"].has(kw) or u["keywords_temp"].has(kw) or u["keywords_equip"].has(kw) or int(u.get("stacks", {}).get(kw, 0)) > 0
 
 func keywords_of(u):
 	var out = []
@@ -182,7 +185,101 @@ func keywords_of(u):
 		for kw in u[list_name]:
 			if not out.has(kw):
 				out.append(kw)
+	for kw in u.get("stacks", {}):
+		if not out.has(kw) and int(u["stacks"][kw]) > 0:
+			out.append(kw)
 	return out
+
+# ---------- stacking keywords ----------
+# A stacking keyword (keywords.json "stacking": true) has a count on the unit: Sunder 3, Bloom 2...
+# Stacks live in u["stacks"]; a temporary or equipment grant of the keyword adds one more while it lasts.
+func is_stacking(kw):
+	return db.keywords.has(kw) and db.keywords[kw].get("stacking", false)
+
+func stacks_of(u, kw):
+	if u == null:
+		return 0
+	var n = int(u.get("stacks", {}).get(kw, 0))
+	if u["keywords_temp"].has(kw):
+		n += 1
+	if u["keywords_equip"].has(kw):
+		n += 1
+	return n
+
+# Every stacking keyword on a unit with its count (for Last Breath effects that read a unit that has died).
+func stack_counts(u):
+	var out = {}
+	for kw in keywords_of(u):
+		if is_stacking(kw):
+			out[kw] = stacks_of(u, kw)
+	return out
+
+func add_stacks(u, kw, n):
+	if u == null or n == 0:
+		return
+	if not u.has("stacks"):
+		u["stacks"] = {}
+	var v = max(0, int(u["stacks"].get(kw, 0)) + n)
+	if v == 0:
+		u["stacks"].erase(kw)
+	else:
+		u["stacks"][kw] = v
+	if n > 0:
+		_count(u["owner"], "stacks_added", n)
+		_broadcast(u["owner"], "ally_gains_stacks", {"event_unit": u["uid"]})
+
+# Removes all stored stacks of a keyword and returns how many there were.
+func take_stacks(u, kw):
+	if u == null:
+		return 0
+	var n = int(u.get("stacks", {}).get(kw, 0))
+	if u.has("stacks"):
+		u["stacks"].erase(kw)
+	return n
+
+# Stats that stacking keywords give per stack (keywords.json "stat_per_stack": {"power": 1, "health": 0}).
+func _stack_stat(u, stat):
+	var total = 0
+	for kw in u.get("stacks", {}):
+		var k = db.keywords.get(kw)
+		if k != null and k.has("stat_per_stack"):
+			total += int(k["stat_per_stack"].get(stat, 0)) * stacks_of(u, kw)
+	return total
+
+# Sets a unit's keywords from a card: plain keywords go in the list, stacking ones become stacks
+# (one each, or the card's "stacks" count).
+func _card_keywords(u, c, keep_stacks = false):
+	u["keywords"] = []
+	if not keep_stacks:
+		u["stacks"] = {}
+	var counts = c.get("stacks", {})
+	for kw in c.get("keywords", []):
+		if is_stacking(kw):
+			u["stacks"][kw] = max(int(u["stacks"].get(kw, 0)), int(counts.get(kw, 1)))
+		elif not u["keywords"].has(kw):
+			u["keywords"].append(kw)
+	for kw in counts:
+		if is_stacking(kw):
+			u["stacks"][kw] = max(int(u["stacks"].get(kw, 0)), int(counts[kw]))
+
+# Rivalry: marks the strongest enemy (ties: the one played first) as this unit's Rival.
+func mark_rival(u):
+	if u == null or not has_kw(u, "rivalry"):
+		return
+	u["rival"] = -1
+	var best = -1
+	for e in players[1 - u["owner"]]["board"]:
+		if best == -1 or power_of(e) > power_of(find_unit(best)):
+			best = e["uid"]
+	u["rival"] = best
+	if best != -1:
+		_log("%s marks %s as its Rival" % [card(u["card"])["name"], card(find_unit(best)["card"])["name"]])
+
+func rival_of(u) -> Variant:
+	if u == null or not has_kw(u, "rivalry"):
+		return null
+	var r = find_unit(u.get("rival", -1))
+	return r if r != null and r["owner"] != u["owner"] else null
 
 func is_champion(u):
 	return card(u["card"]).get("champion", false)
@@ -195,7 +292,7 @@ func equip_bonus(u, stat):
 func power_of(u):
 	if u["frozen"]:
 		return 0
-	return max(0, u["power"] + u["power_temp"] + equip_bonus(u, "power") + _deep_bonus(u) + _gloom_bonus(u))
+	return max(0, u["power"] + u["power_temp"] + equip_bonus(u, "power") + _deep_bonus(u) + _gloom_bonus(u) + _stack_stat(u, "power"))
 
 # Formidable units strike with their Health instead of their Power.
 func strike_power(u):
@@ -212,7 +309,7 @@ func can_be_pulled(u):
 	return not has_kw(u, "titanic")
 
 func health_of(u):
-	return u["health"] + u["health_temp"] + equip_bonus(u, "health") + _deep_bonus(u) - u["damage"]
+	return u["health"] + u["health_temp"] + equip_bonus(u, "health") + _deep_bonus(u) + _stack_stat(u, "health") - u["damage"]
 
 # Deep: +3|+3 while its owner's deck has 15 or fewer cards.
 func _deep_bonus(u):
@@ -517,6 +614,16 @@ func _attack(p, list):
 				return false
 			pulled.append(forced)
 		built.append({"attacker": u["uid"], "blocker": forced, "was_blocked": forced != -1, "forced": forced != -1})
+	# Oathbound: when one of your champions attacks, your Oathbound allies join the attack.
+	var champion_attacks = false
+	for uid in used:
+		if is_champion(find_unit(uid)):
+			champion_attacks = true
+	if champion_attacks:
+		for u in players[p]["board"]:
+			if has_kw(u, "oathbound") and not used.has(u["uid"]) and can_be_attacker(u) and built.size() < MAX_BOARD:
+				used.append(u["uid"])
+				built.append({"attacker": u["uid"], "blocker": -1, "was_blocked": false, "forced": false})
 	var all_scout = true
 	var names = []
 	for uid in used:
@@ -699,6 +806,9 @@ func _strike(source, target, amount = -1):
 		amount = strike_power(source)
 	if strike_power(source) <= 0:
 		return
+	# Rivalry: double damage when striking its Rival.
+	if rival_of(source) == target:
+		amount *= 2
 	var dealt = damage_unit(target, amount, false)
 	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target)})
 	_lifesteal(source, dealt)
@@ -733,11 +843,18 @@ func summon(p, card_id) -> Variant:
 	var mult = stat_mult(p, card_id)
 	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": max(0, PowerFantasy.scale(c["power"] + mods["p"], mult)),
 		"health": max(1, PowerFantasy.scale(c["health"] + mods["h"], mult)),
-		"power_temp": 0, "health_temp": 0, "damage": 0, "keywords": c.get("keywords", []).duplicate(),
-		"keywords_temp": [], "keywords_equip": [], "equip": "", "equip_round": 0,
+		"power_temp": 0, "health_temp": 0, "damage": 0, "keywords": [], "stacks": {},
+		"keywords_temp": [], "keywords_equip": [], "equip": "", "equip_round": 0, "rival": -1,
 		"frozen": false, "stunned": false, "doomed": false, "kills": 0, "silenced": false, "forge": 0}
+	_card_keywords(u, c)
 	next_uid += 1
 	players[p]["board"].append(u)
+	# Legacy: copies start with the stats this card kept from earlier battles of the adventure.
+	if has_kw(u, "legacy"):
+		var kept = players[p]["persist"].get("legacy", {}).get(db.base_of(card_id), {})
+		u["power"] += int(kept.get("p", 0))
+		u["health"] += int(kept.get("h", 0))
+	mark_rival(u)
 	if has_kw(u, "attune"):
 		players[p]["spell_mana"] = min(MAX_SPELL_MANA, players[p]["spell_mana"] + 1)
 	_queue_unit(u, "on_summon", {})
@@ -749,6 +866,8 @@ func silence(u):
 	u["silenced"] = true
 	u["keywords"] = []
 	u["keywords_temp"] = []
+	u["stacks"] = {}
+	u["rival"] = -1
 	_log("%s is silenced" % card(u["card"])["name"])
 
 # Returns a unit to its owner's hand as a fresh card. Equipment goes back to hand too.
@@ -772,7 +891,7 @@ func transform(u, into):
 	var old = card(u["card"])
 	var next_card = card(into)
 	_restat(u, u["card"], into)
-	u["keywords"] = next_card.get("keywords", []).duplicate()
+	_card_keywords(u, next_card)
 	u["card"] = into
 	u["silenced"] = false
 	_log("%s transforms into %s" % [old["name"], next_card["name"]])
@@ -997,6 +1116,109 @@ func conjure(p, card_type, subtype, max_cost):
 	elif options.size() > 1:
 		_ask(p, "create", options)
 
+# Legacy: each Legacy unit's card remembers the Power and Health it has above its printed stats
+# (the best seen this adventure, capped). Kept in persist, so it carries to the next battle of the run.
+func _store_legacy():
+	for p in range(players.size()):
+		for u in players[p]["board"]:
+			if not has_kw(u, "legacy"):
+				continue
+			var c = card(u["card"])
+			var mult = stat_mult(p, u["card"])
+			var gained_p = clamp(u["power"] - PowerFantasy.scale(int(c.get("power", 0)), mult), 0, LEGACY_CAP)
+			var gained_h = clamp(u["health"] - PowerFantasy.scale(int(c.get("health", 0)), mult), 0, LEGACY_CAP)
+			if not players[p]["persist"].has("legacy"):
+				players[p]["persist"]["legacy"] = {}
+			var store = players[p]["persist"]["legacy"]
+			var key = db.base_of(u["card"])
+			var old = store.get(key, {"p": 0, "h": 0})
+			store[key] = {"p": max(int(old.get("p", 0)), gained_p), "h": max(int(old.get("h", 0)), gained_h)}
+
+# Seize: takes control of an enemy unit (it keeps its stats, damage and equipment).
+func steal_unit(p, u):
+	if u == null or u["owner"] == p or not has_room(p):
+		return
+	players[u["owner"]]["board"].erase(u)
+	remove_from_combat(u["uid"])
+	u["owner"] = p
+	u["rival"] = -1
+	players[p]["board"].append(u)
+	mark_rival(u)
+	_count(p, "units_stolen", 1)
+	_count(p, "cards_stolen", 1)
+	_log("P%d: seized %s" % [p, card(u["card"])["name"]])
+	_broadcast(p, "you_steal", {"event_unit": u["uid"], "event_card": u["card"]})
+
+# Filch: takes a card from the enemy's hand (at random) or the top of their deck into your hand.
+func steal_card(p, from):
+	var foe = players[1 - p]
+	var id = ""
+	if from == "hand":
+		if foe["hand"].is_empty():
+			return
+		id = foe["hand"].pop_at(rng.next_int(foe["hand"].size()))
+	else:
+		if foe["deck"].is_empty():
+			return
+		id = foe["deck"].pop_front()
+	if players[p]["hand"].size() >= MAX_HAND:
+		_log("P%d: hand full; a stolen card is obliterated" % p)
+		return
+	players[p]["hand"].append(id)
+	_count(p, "cards_stolen", 1)
+	_log("P%d: stole a card from the enemy %s" % [p, from])
+	_broadcast(p, "you_steal", {"event_card": id})
+
+# Recruit: summons the first unit in your deck that fits (cost at most max_cost, a subtype), if there is room.
+func recruit(p, max_cost, subtype) -> Variant:
+	if not has_room(p):
+		return null
+	var deck = players[p]["deck"]
+	for i in range(deck.size()):
+		var c = card(deck[i])
+		if c["type"] != "unit" or (max_cost >= 0 and c["cost"] > max_cost):
+			continue
+		if subtype != "" and not c.get("subtypes", []).has(subtype):
+			continue
+		var id = deck.pop_at(i)
+		_count(p, "recruited", 1)
+		_log("P%d: recruited %s from the deck" % [p, c["name"]])
+		return summon(p, id)
+	return null
+
+# Volley: summons Ephemeral blades that are attacking. During your attack they join it; outside combat
+# (in your main phase) they make a free attack of their own that does not use the attack token.
+func volley(p, card_id, count, bonus = 0):
+	if card_id == "" or not db.materialize(card_id) or card(card_id)["type"] != "unit":
+		card_id = VOLLEY_CARD
+	var made = []
+	for i in range(max(0, count)):
+		var u = summon(p, card_id)
+		if u == null:
+			break
+		if not has_kw(u, "ephemeral"):
+			u["keywords"].append("ephemeral")
+		u["power"] += bonus
+		made.append(u["uid"])
+	if made.is_empty():
+		return
+	_count(p, "volley_units", made.size())
+	if attacking_player == p:
+		for uid in made:
+			attacks.append({"attacker": uid, "blocker": -1, "was_blocked": false, "forced": false})
+	elif attacking_player == -1 and phase == "main" and round_num > 0 and not _round_starting:
+		attacks = []
+		for uid in made:
+			attacks.append({"attacker": uid, "blocker": -1, "was_blocked": false, "forced": false})
+		attacking_player = p
+		phase = "block"
+		passes = 0
+		priority = 1 - p
+		_log("P%d: a volley attacks" % p)
+		for uid in made:
+			_queue_unit(find_unit(uid), "on_attack", {})
+			_broadcast(p, "ally_attacks", {"event_unit": uid})
+
 func _ask(p, kind, options):
 	choices.append({"player": p, "kind": kind, "options": options, "then": [], "resume": -1, "open": true})
 
@@ -1094,6 +1316,8 @@ func _remove_kw(u, kw):
 	u["keywords"].erase(kw)
 	u["keywords_temp"].erase(kw)
 	u["keywords_equip"].erase(kw)
+	if u.has("stacks"):
+		u["stacks"].erase(kw)
 
 func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
@@ -1110,7 +1334,7 @@ func _check_deaths():
 					u["damage"] = max(0, u["damage"] - (1 - health_of(u)))
 					_log("%s refuses to die" % card(u["card"])["name"])
 					continue
-				_queue_unit(u, "on_death", {}, p)
+				_queue_unit(u, "on_death", {"source_stacks": stack_counts(u)}, p)
 				players[p]["board"].erase(u)
 				players[p]["dead"].append(u["card"])
 				if has_kw(u, "hallowed"):
@@ -1128,6 +1352,14 @@ func _check_deaths():
 				_log("%s dies" % card(u["card"])["name"])
 				if u["equip"] != "":
 					_return_equipment(p, u["equip"], u["equip_round"])
+				# Rivalry: a unit whose Rival dies grows and marks a new Rival.
+				for e in players[1 - p]["board"]:
+					if e.get("rival", -1) == u["uid"] and has_kw(e, "rivalry"):
+						e["power"] += 1
+						e["health"] += 1
+						_count(e["owner"], "rivals_defeated", 1)
+						_queue_unit(e, "on_rival_defeated", {"event_card": u["card"]})
+						mark_rival(e)
 
 # ---------- triggers ----------
 # A unit triggers both its own abilities and those of its equipment.
@@ -1268,10 +1500,13 @@ func _check_evolve():
 func _level_up(u, into):
 	var next_card = card(into)
 	_restat(u, u["card"], into)
-	for kw in next_card.get("keywords", []):
+	var old_list = u["keywords"].duplicate()
+	_card_keywords(u, next_card, true)
+	for kw in old_list:
 		if not u["keywords"].has(kw):
 			u["keywords"].append(kw)
 	u["card"] = into
+	mark_rival(u)
 	_log("Level up: " + next_card["name"])
 	# Power Fantasy: the side's extra level-up payoff
 	var bonus = pf(u["owner"])["level_up"]
@@ -1374,6 +1609,7 @@ func _sandbox(p, action):
 func declare_winner(p, reason):
 	if phase == "over":
 		return
+	_store_legacy()
 	winner = p
 	phase = "over"
 	events.clear()
@@ -1393,6 +1629,7 @@ func _check_winner():
 		winner = 0
 	else:
 		return
+	_store_legacy()
 	phase = "over"
 	_log("Game over: draw" if winner == 2 else "P%d: won the game" % winner)
 
@@ -1424,7 +1661,16 @@ func _start_round():
 		for u in players[p]["board"].duplicate():
 			if has_kw(u, "corrupted"):
 				damage_unit(u, 1, true)
+			# Wither N: loses N Power and N Health for good (Cleanse removes Wither).
+			var w = stacks_of(u, "wither")
+			if w > 0:
+				u["power"] = max(0, u["power"] - w)
+				u["health"] -= w
+				_log("%s withers (%d)" % [card(u["card"])["name"], w])
+			if has_kw(u, "rivalry") and rival_of(u) == null:
+				mark_rival(u)
 	_check_deaths()
+	_round_starting = true
 	for p in [attacker, 1 - attacker]:
 		for u in players[p]["board"]:
 			_queue_unit(u, "round_start", {})
@@ -1432,6 +1678,7 @@ func _start_round():
 			_queue_landmark(l, "round_start", {})
 		_fire_powers(p, "round_start", {})
 	_resolve_events()
+	_round_starting = false
 	# Countdowns tick after Round Start abilities.
 	for p in [attacker, 1 - attacker]:
 		for l in players[p]["landmarks"].duplicate():
@@ -1439,6 +1686,7 @@ func _start_round():
 			_resolve_events()
 
 func _end_round():
+	_store_legacy()
 	for p in range(2):
 		for u in players[p]["board"]:
 			_queue_unit(u, "round_end", {})

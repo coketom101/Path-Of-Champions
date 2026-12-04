@@ -9,7 +9,9 @@
     {
       "id": "vulnerable",
       "name": "Vulnerable",
-      "text": "Any attacker can force this unit to block."
+      "text": "Any attacker can force this unit to block.",
+      "harmful": true,
+      "ai_value": -1.5
     },
     {
       "id": "overwhelm",
@@ -119,7 +121,9 @@
     {
       "id": "corrupted",
       "name": "Corrupted",
-      "text": "Round Start: I take 1 damage."
+      "text": "Round Start: I take 1 damage.",
+      "harmful": true,
+      "ai_value": -1.5
     },
     {
       "id": "formidable",
@@ -170,6 +174,190 @@
       "id": "support",
       "name": "Support",
       "text": "When attacking, triggers its Support ability on the ally attacking to its right."
+    },
+    {
+      "id": "oathbound",
+      "name": "Oathbound",
+      "text": "When one of your champions attacks, I join the attack.",
+      "ai_value": 0.8
+    },
+    {
+      "id": "rivalry",
+      "name": "Rivalry",
+      "text": "When summoned, I mark the strongest enemy as my Rival. I deal double damage when I strike my Rival. When my Rival dies, I get +1|+1 and mark a new Rival.",
+      "ai_value": 1.2
+    },
+    {
+      "id": "legacy",
+      "name": "Legacy",
+      "text": "My card remembers the stats I gain (up to +10|+10). Later in this adventure, my copies start with them.",
+      "ai_value": 0.8
+    },
+    {
+      "id": "sunder",
+      "name": "Sunder",
+      "stacking": true,
+      "ai_value": 1.0,
+      "text": "Sunder N: When I strike while attacking, deal N to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "conditions": [
+            {
+              "type": "source_is_attacking"
+            }
+          ],
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "stacks": "sunder"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "stacks": "sunder"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bloom",
+      "name": "Bloom",
+      "stacking": true,
+      "ai_value": 1.2,
+      "text": "Bloom N: Round Start: I get +N|+N.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "stacks": "bloom"
+              },
+              "health": {
+                "stacks": "bloom"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wither",
+      "name": "Wither",
+      "stacking": true,
+      "harmful": true,
+      "ai_value": -1.5,
+      "text": "Wither N: Round Start: I lose N Power and N Health for good. Cleanse removes Wither."
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "stacking": true,
+      "ai_value": 0.7,
+      "text": "Ember N: When I attack, I spend all my Ember to get +N|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "spend_stacks",
+              "target": "self",
+              "keyword": "ember",
+              "effects": [
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": {
+                    "spent": true
+                  },
+                  "health": 0,
+                  "duration": "round"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brood",
+      "name": "Brood",
+      "stacking": true,
+      "ai_value": 0.9,
+      "text": "Brood N: When I die, summon N Broodlings (1|1).",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:broodling",
+              "count": {
+                "stacks": "brood"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pickpocket",
+      "name": "Pickpocket",
+      "ai_value": 1.0,
+      "text": "When I strike the enemy Nexus, steal the top card of the enemy deck into your hand.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "muster",
+      "name": "Muster",
+      "ai_value": 1.5,
+      "text": "When summoned, summon the first unit in your deck that costs less than me.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": {
+                "sub": [
+                  {
+                    "stat": "cost",
+                    "of": "self"
+                  },
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

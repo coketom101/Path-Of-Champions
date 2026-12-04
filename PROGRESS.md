@@ -414,3 +414,11 @@ Thomas asked for an art list and a free AI art tool.
 - No jumps: with effects on, the old battle screen stays on top (reparented to a holder) while the new one is laid out hidden; the swap happens in the same frame the animations take hold, so dead units no longer vanish and survivors no longer jump for a frame.
 - Hover kept: after a move, the hand card under the pointer is lifted again straight away (main._restore_hover; dropped when the pointer leaves).
 - Verified: tests below; frame captures checked for the combat, drag and play arc.
+
+## Keywords batch 1: engine (2026-12-04, branch claude/project-thread-mx4zlp)
+- Thomas asked for more keywords and playstyles (steal, recruit, spawn, blade-dance style attacks, stacking keywords, champion keywords), all with our own names and rules. Target he set: 60-75 keywords, 60-70% of units with one, unique icons for all. Audit before: 34 keywords, 42% of collectible units, 20 keywords on at most one card (tools/keyword_audit.py prints this).
+- Engine (details in EFFECT_ENGINE.md "Keywords batch 1"): stacking keywords with visible counts (Sunder, Bloom, Wither, Ember, Brood), champion keywords (Oathbound, Rivalry, Legacy), Pickpocket and Muster; ops add_stacks, spend_stacks, cleanse, steal_unit (Seize), steal_card (Filch), recruit, volley; values stacks/spent/cost; keywords.json fields stacking, harmful, ai_value, stat_per_stack (the in-game validator accepts them). Most new keywords are data (keyword abilities); Wither, Oathbound, Rivalry and Legacy have engine rules.
+- AI: unit value uses each keyword's ai_value (per stack), curses count against a unit, and the new ops are scored. Studio: the new ops, conditions, triggers and counters appear in the rule builder (param kind "zone" for steal_card). Battle: units show "Sunder 3" style counts and a RIVAL marker.
+- Tokens: base:volley_blade (Spectral Blade), base:broodling in content/base/cards/keywords_batch1.json.
+- Next: supporting cards, relics and champions for each new keyword, spreading unused keywords onto cards, keyword icons, then keyword batch 2.
+- Verified: 3293 checks, 0 failures, 209 tests (block "keywords batch 1": 5 tests); Python 33 passed; validator OK.

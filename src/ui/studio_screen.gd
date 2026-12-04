@@ -1069,6 +1069,8 @@ func _param_editor(form, d, name, kind_name, depth, required):
 			_labeled_option(row, Vocab.HAND_CARDS.keys(), Vocab.HAND_CARDS, d.get(name, "hand"), func(x): d[name] = x; commit())
 		"pick":
 			_labeled_option(row, Vocab.PICKS.keys(), Vocab.PICKS, d.get(name, "cheapest"), func(x): d[name] = x; commit())
+		"zone":
+			_labeled_option(row, Vocab.ZONES.keys(), Vocab.ZONES, d.get(name, "deck"), func(x): d[name] = x; commit())
 		"item":
 			var item_ids = db().items.keys()
 			item_ids.sort()
@@ -1129,7 +1131,7 @@ func _value_editor(row, d, name, required):
 		var edit = LineEdit.new()
 		edit.text = JSON.stringify(v)
 		edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		edit.tooltip_text = "Examples: {\"count\":\"allies\"}  {\"counter\":\"kills\"}  {\"add\":[1,{\"round\":true}]}"
+		edit.tooltip_text = "Examples: {\"count\":\"allies\"}  {\"counter\":\"kills\"}  {\"add\":[1,{\"round\":true}]}  {\"stacks\":\"sunder\"}  {\"spent\":true}"
 		var apply = func(t):
 			var parsed = JSON.parse_string(t)
 			if parsed == null:
