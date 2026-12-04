@@ -530,6 +530,21 @@ func _encounter(e, extra):
 		_err("ai_level must be easy, normal or hard")
 	if not Vocab.PERSONALITIES.has(e.get("enemy", {}).get("personality", "midrange")):
 		_err("unknown AI personality")
+	_ai_weights(e.get("enemy", {}), "enemy")
+
+# "ai_weights": {weight name: number from 0 to 6} tunes the enemy's personality (Vocab.AI_WEIGHTS).
+func _ai_weights(foe, where):
+	if not foe.has("ai_weights"):
+		return
+	var aw = foe["ai_weights"]
+	if typeof(aw) != TYPE_DICTIONARY:
+		_err(where + ": ai_weights must be an object")
+		return
+	for k in aw:
+		if not Vocab.AI_WEIGHTS.has(k):
+			_err("%s: unknown AI weight %s" % [where, k])
+		elif not (typeof(aw[k]) == TYPE_INT or typeof(aw[k]) == TYPE_FLOAT) or aw[k] < 0 or aw[k] > 6:
+			_err("%s: AI weight %s must be a number from 0 to 6" % [where, k])
 
 func _music(m):
 	if not valid_music_path(m.get("file")):
@@ -819,6 +834,7 @@ func _adventure(a, extra):
 					_err("%s: unknown power %s" % [w, pw])
 			if not Vocab.PERSONALITIES.has(foe.get("personality", "midrange")):
 				_err(w + ": unknown AI personality")
+			_ai_weights(foe, w)
 			if not Vocab.AI_LEVELS.has(foe.get("ai_level", "normal")):
 				_err(w + ": ai_level must be easy, normal or hard")
 			_card_items(foe.get("items", []), w, extra)
