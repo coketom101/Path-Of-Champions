@@ -65,39 +65,50 @@
     },
     {
       "id": "base:star_garrow_6",
-      "name": "The Pass Holds",
+      "name": "The Mountain Takes",
       "rarity": "legendary",
-      "text": "Round End: If you have exactly 1 ally, heal it fully, grant it +1|+1 and heal your Nexus 2.",
+      "text": "While Garrow is on the board, when you summon a non-champion ally, your champions absorb it: they gain its Power and Health and it is obliterated.",
       "abilities": [
         {
-          "trigger": "round_end",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "heal",
-              "target": "strongest_ally",
-              "amount": 99
-            },
-            {
               "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "target": "ally_champions",
+              "power": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "health": {
+                "stat": "health",
+                "of": "event_unit"
+              },
               "duration": "permanent"
             },
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
+              "op": "obliterate",
+              "target": "event_unit"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": "==",
-              "right": 1
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_champion"
+              }
+            },
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:garrow"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:garrow_2"
+                }
+              ]
             }
           ]
         }
@@ -157,41 +168,15 @@
     },
     {
       "id": "base:star_ilse_6",
-      "name": "Daylong",
+      "name": "Second Light",
       "rarity": "legendary",
-      "text": "When you play your first card each round: if it's a unit, grant it +2|+2; if it's a spell, draw 1.",
+      "text": "When you play your first card each round (not a champion), create a copy of it in hand that costs 1 less.",
       "abilities": [
         {
           "trigger": "card_played",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "cards_played_round"
-              },
-              "op": "==",
-              "right": 1
-            },
-            {
-              "type": "event_card_type",
-              "card_type": "unit"
-            }
-          ]
-        },
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "draw",
+              "op": "copy_to_hand",
               "amount": 1
             }
           ],
@@ -205,8 +190,10 @@
               "right": 1
             },
             {
-              "type": "event_card_type",
-              "card_type": "spell"
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_champion"
+              }
             }
           ]
         }
@@ -258,25 +245,26 @@
     },
     {
       "id": "base:star_kettu_6",
-      "name": "The Land Moves",
+      "name": "Mountain Wakes",
       "rarity": "legendary",
-      "text": "Round Start: If you have 10 mana gems, grant your strongest ally +3|+3 and Overwhelm.",
+      "text": "Round Start: Gain 1 mana gem. Then, with 10 mana gems, reduce the cost of units in your hand by 2.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 3,
-              "health": 3,
-              "duration": "permanent"
-            },
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
-              "op": "grant_keyword",
-              "target": "strongest_ally",
-              "keyword": "overwhelm",
-              "duration": "permanent"
+              "op": "reduce_cost",
+              "cards": "hand_units",
+              "amount": 2
             }
           ],
           "conditions": [

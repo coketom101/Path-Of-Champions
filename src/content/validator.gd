@@ -1013,7 +1013,7 @@ func _param(kind, v, extra, depth):
 			if not _is_power(v, extra):
 				_err("unknown power or relic " + str(v))
 
-const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent"]
+const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost"]
 
 func _value(v, depth):
 	if _is_int(v):

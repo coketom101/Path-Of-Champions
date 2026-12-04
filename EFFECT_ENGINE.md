@@ -29,6 +29,7 @@ different targets in order. Effects name them chosen (first), chosen2, chosen3 o
 action carries `targets` (a list of uids, `target` is the first). As the spell resolves each pick is checked on its own: a pick
 that is gone or blocked by SpellShield drops out, and the spell fizzles only when none is left. legal_actions lists at most
 MAX_TARGET_COMBOS (36) plays per card; the AI scores each pick with the effects aimed at it.
+Six-star rework: frostbitten_enemies, stunned_enemies, corrupted_enemies (each enemy with that status right now; Frostbite and Stun last until Round End, so a round_end ability still sees them), attacking_allies (your units in the current attack; empty when you are not attacking).
 
 ## Ops
 - Damage and healing: damage, heal, drain (unit or Nexus targets).
@@ -81,6 +82,7 @@ Anywhere a number is expected (amount, power, health, count, times, compare side
 {"count": "allies"}                           // allies, enemies, hand, deck, enemy_deck, landmarks, equipped_allies, dead_allies, spell_mana, mana, gems
 {"stat": "health", "of": "chosen"}            // power or health of a target
 {"round": true}   {"nexus": "own"}   {"random": [1, 3]}
+{"event_cost": true}                          // cost of the event card (discarded, played, cast or created card); 0 without one
 {"add": [2, {"counter": "shards_detonated"}]}  // also mul, sub, div (whole numbers), min, max
 ```
 Example: "Deal damage equal to half the enemy's Health, at least 1":

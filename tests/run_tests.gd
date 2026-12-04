@@ -2007,9 +2007,8 @@ func test_roster_tamsin_spells():
 	completed = true
 
 func test_roster_corvin_deaths_and_revive():
-	var g = make_game(["base:star_corvin_6"])
+	var g = make_game()
 	var c = put(g, 0, "base:corvin")
-	var nexus = g.players[1]["nexus"]
 	for i in range(3):
 		var w = put(g, 0, "base:recruit")
 		g.priority = 0
@@ -2019,7 +2018,6 @@ func test_roster_corvin_deaths_and_revive():
 		check(g.players[0]["board"].filter(func(u): return u["card"] == "base:wisp").size() == 2, "Soul Harvest summons 2 Wisps")
 		g.players[0]["board"] = [c]   # make room on the board
 	check(g.power_of(c) == 6 and c["card"] == "base:corvin", "+1|+0 per fallen ally: %d" % g.power_of(c))
-	check(g.players[1]["nexus"] < nexus, "Toll of the Fen hits the enemy Nexus")
 	var b = put(g, 0, "base:bone_wisp")
 	b["damage"] = 5
 	g._settle()
@@ -6933,20 +6931,30 @@ func test_level_paths_chain_and_constellation_gate():
 	completed = true
 
 func test_level_paths_star_power_hook():
-	# Corvin's 6-star power has a Ferryman-only part (condition took_path).
+	# Corvin's 6-star power (Both Shores) gives him the gift of the path he did not take (condition took_path).
 	var g = make_game(["base:star_corvin_6"])
 	put(g, 0, "base:corvin")
-	var nexus = g.players[1]["nexus"]
 	run_effect(g, {"op": "kill", "target": "chosen"}, {"target": put(g, 1, "base:recruit")["uid"]})
 	check(g.players[0]["counters"].get("enemies_died", 0) == 1, "the enemy died")
-	check(g.players[1]["nexus"] == nexus, "an enemy death does nothing before the Ferryman path")
+	check(not g.players[0]["board"].any(func(u): return u["card"] == "base:bone_wisp"), "no path yet: nothing extra")
 	g.players[0]["counters"]["enemies_died"] = 4
 	g._settle()
 	check(Effects.condition(g, {"type": "took_path", "path": "ferryman"}, {"player": 0}), "took_path holds")
 	check(not Effects.condition(g, {"type": "took_path", "path": "fen_lord"}, {"player": 0}), "other path does not")
-	run_effect(g, {"op": "kill", "target": "chosen"}, {"target": put(g, 1, "base:recruit")["uid"]})
-	check(g.players[1]["nexus"] == nexus - 1, "Ferryman: enemy deaths hit the enemy Nexus")
-	check(g.players[0]["board"].any(func(u): return u["card"] == "base:bone_wisp"), "Ferryman summons a Bone Wisp")
+	# As the Ferryman he also revives at Round End, like the Lord of the Fen.
+	var w = put(g, 0, "base:recruit")
+	run_effect(g, {"op": "kill", "target": "chosen"}, {"target": w["uid"]})
+	end_round(g)
+	check(g.players[0]["board"].any(func(u): return u["card"] == "base:recruit"), "Ferryman + Both Shores: Round End revives")
+	# Lord of the Fen: enemy deaths summon Bone Wisps, twice each round.
+	var g2 = make_game(["base:star_corvin_6"])
+	put(g2, 0, "base:corvin")
+	g2.players[0]["counters"]["allies_died"] = 4
+	g2._settle()
+	check(Effects.condition(g2, {"type": "took_path", "path": "fen_lord"}, {"player": 0}), "took the Lord of the Fen path")
+	for i in range(3):
+		run_effect(g2, {"op": "kill", "target": "chosen"}, {"target": put(g2, 1, "base:recruit")["uid"]})
+	check(g2.players[0]["board"].filter(func(u): return u["card"] == "base:bone_wisp").size() == 2, "Lord of the Fen + Both Shores: 2 Bone Wisps a round")
 	completed = true
 
 func test_level_paths_ai_and_clone():

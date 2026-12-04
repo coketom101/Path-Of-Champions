@@ -120,15 +120,11 @@
     {
       "abilities": [
         {
-          "conditions": [
-            {
-              "type": "round_at_least",
-              "value": 6
-            }
-          ],
           "effects": [
             {
-              "amount": 5,
+              "amount": {
+                "round": true
+              },
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -141,9 +137,9 @@
       "champion": "astra_rev:champ_rev_eternus",
       "id": "astra_rev:star_eternus_6",
       "kind": "star_power",
-      "name": "The Last Revelation",
+      "name": "The Hour Approaches",
       "rarity": "legendary",
-      "text": "Round Start: From round 6, Awakening 5."
+      "text": "Round Start: Awakening equal to the round number."
     }
   ],
   "schema_version": 1

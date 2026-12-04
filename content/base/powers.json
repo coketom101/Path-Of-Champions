@@ -276,19 +276,36 @@
     },
     {
       "id": "base:star_veyra_6",
-      "name": "Crimson Covenant",
+      "name": "Blood Tide",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "When an ally survives damage, drain 1 from the enemy Nexus. Three times per round.",
+      "text": "Round Start: Grant all allies +0|+1, then deal 1 to them. When an ally survives damage, drain 1 from the enemy Nexus. Three times each round.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_survives_damage",
           "effects": [
             {
               "op": "drain",
-              "amount": 1,
-              "target": "enemy_nexus"
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ],
           "restriction": {
@@ -392,21 +409,41 @@
     },
     {
       "id": "base:star_orla_6",
-      "name": "Master Forge",
+      "name": "Living Arsenal",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "Round End: Grant your equipped allies +1|+1.",
+      "text": "When you equip an ally, grant it Overwhelm and Tough. Round Start: Create an Iron Edge in hand, and Iron Edges in your hand cost 0.",
       "abilities": [
         {
-          "trigger": "round_end",
+          "trigger": "ally_equipped",
           "effects": [
             {
-              "op": "buff",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent",
-              "target": "all_equipped_allies"
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:iron_edge",
+              "amount": 1
             }
           ]
         }
@@ -458,32 +495,34 @@
     },
     {
       "id": "base:star_kael_6",
-      "name": "Champion of the Pit",
+      "name": "Crowd's Verdict",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "Round Start: If you have 3 or more allies, Rally. Twice per game.",
+      "text": "When an ally kills a unit, grant your champions +1|+0. When your allies have killed 10 units in a battle, the crowd crowns you: you win.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_kills",
           "effects": [
             {
-              "op": "rally",
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "win_game",
+              "reason": "the crowd's verdict",
               "conditions": [
                 {
-                  "type": "compare",
-                  "left": {
-                    "count": "allies"
-                  },
-                  "op": ">=",
-                  "right": 3
+                  "type": "counter_at_least",
+                  "counter": "ally_kills",
+                  "value": 10
                 }
               ]
             }
-          ],
-          "restriction": {
-            "per_game": 2
-          }
+          ]
         }
       ]
     },
@@ -534,17 +573,26 @@
     },
     {
       "id": "base:star_ysolde_6",
-      "name": "Endless Winter",
+      "name": "Shattering Cold",
       "rarity": "legendary",
-      "text": "Round Start: Advance your landmarks 1.",
+      "text": "Round End: Deal 3 to each Frostbitten enemy. When an allied countdown ends, Frostbite the strongest enemy.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "advance_countdown",
-              "target": "all_ally_landmarks",
-              "amount": 1
+              "op": "damage",
+              "target": "frostbitten_enemies",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
             }
           ]
         }
@@ -592,21 +640,48 @@
     },
     {
       "id": "base:star_tamsin_6",
-      "name": "Clockwork Heart",
+      "name": "The Thirteenth Hour",
       "rarity": "legendary",
-      "text": "When you cast a spell, deal 1 to the enemy Nexus. Three times per round.",
+      "text": "Ticking Shards you create cost 0. When you cast your 13th spell in a battle, the clock strikes: deal 13 to the enemy Nexus.",
       "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:ticking_shard",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:ticking_shard"
+            }
+          ]
+        },
         {
           "trigger": "spell_cast",
           "effects": [
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 13
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast"
+              },
+              "op": ">=",
+              "right": 13
             }
           ],
           "restriction": {
-            "per_round": 3
+            "per_game": 1
           }
         }
       ],
@@ -654,41 +729,50 @@
     },
     {
       "id": "base:star_corvin_6",
-      "name": "Toll of the Fen",
+      "name": "Both Shores",
       "rarity": "legendary",
-      "text": "When an ally dies, deal 1 to the enemy Nexus. Three times per round. If Corvin became the Ferryman, enemy deaths do it too (three more times per round).",
+      "text": "Once Corvin levels up, he keeps the gift of the path he didn't take. Lord of the Fen: when an enemy dies, summon a Bone Wisp (twice each round). The Ferryman: Round End: revive your most recently dead ally.",
       "abilities": [
         {
-          "trigger": "ally_dies",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
+              "op": "summon",
+              "card": "base:bone_wisp"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "took_path",
+              "path": "fen_lord"
             }
           ],
           "restriction": {
-            "per_round": 3
+            "per_round": 2
           }
         },
         {
-          "trigger": "enemy_dies",
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ],
           "conditions": [
             {
               "type": "took_path",
               "path": "ferryman"
-            }
-          ],
-          "effects": [
+            },
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
             }
-          ],
-          "restriction": {
-            "per_round": 3
-          }
+          ]
         }
       ],
       "kind": "star_power",
@@ -742,19 +826,29 @@
     },
     {
       "id": "base:star_nerra_6",
-      "name": "High Tide",
+      "name": "Undercurrent",
       "rarity": "legendary",
-      "text": "When an ally attacks, grant it +1|+0 this round.",
+      "text": "When you summon an ally with 3 or less Power, grant it Elusive.",
       "abilities": [
         {
-          "trigger": "ally_attacks",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
+              "op": "grant_keyword",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 3
             }
           ]
         }
@@ -809,19 +903,51 @@
     },
     {
       "id": "base:star_kaito_6",
-      "name": "Rival's Fire",
+      "name": "Summit Unending",
       "rarity": "legendary",
-      "text": "When your champion levels up, grant your champions +1|+1.",
+      "text": "Game Start: Add 2 Ascension. Round Start: Add 1 Ascension. Then, with 12 or more Ascension, grant your champions +2|+2 and deal 1 to all enemies.",
       "abilities": [
         {
-          "trigger": "champion_levels_up",
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
           "effects": [
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "ascension",
+              "value": 12
             }
           ]
         }
@@ -875,9 +1001,9 @@
     },
     {
       "id": "base:star_varek_6",
-      "name": "Unyielding",
+      "name": "Duel to the Last",
       "rarity": "legendary",
-      "text": "When an ally kills a unit, add 1 Pride and grant your champions +1|+0.",
+      "text": "When an ally kills a unit, add 1 Pride. With 10 or more Pride, your champions have Double Attack.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -888,11 +1014,56 @@
               "amount": 1
             },
             {
-              "op": "buff",
+              "op": "grant_keyword",
               "target": "ally_champions",
-              "power": 1,
-              "health": 0,
+              "keyword": "double_attack",
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "pride",
+                  "value": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "double_attack",
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "pride",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "double_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "pride",
+              "value": 10
             }
           ]
         }
@@ -940,28 +1111,35 @@
     },
     {
       "id": "base:star_gorm_6",
-      "name": "Bottomless",
+      "name": "Devour",
       "rarity": "legendary",
-      "text": "When an allied Morsel dies, heal your Nexus 1 and deal 1 to the enemy Nexus.",
+      "text": "Round End: If Gorm has levelled up, he devours the weakest enemy (kill it) and you heal your Nexus 2.",
       "abilities": [
         {
-          "trigger": "ally_dies",
+          "trigger": "round_end",
           "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy"
+            },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
-            },
-            {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
             {
-              "type": "event_card_subtype",
-              "subtype": "morsel"
+              "type": "champion_on_board",
+              "card": "base:gorm_2"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1010,16 +1188,16 @@
     },
     {
       "id": "base:star_sorvane_6",
-      "name": "Iron Decree",
+      "name": "The Legion Returns",
       "rarity": "legendary",
-      "text": "When an allied Soldier dies, deal 1 to the enemy Nexus. Three times per round.",
+      "text": "Round End: Summon a Legion Soldier for each allied Soldier that died this round (up to 4).",
       "abilities": [
         {
           "trigger": "ally_dies",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
+              "op": "add_counter",
+              "counter": "legion_fallen",
               "amount": 1
             }
           ],
@@ -1028,10 +1206,68 @@
               "type": "event_card_subtype",
               "subtype": "soldier"
             }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": {
+                "min": [
+                  4,
+                  {
+                    "counter": "legion_fallen"
+                  }
+                ]
+              },
+              "effects": [
+                {
+                  "op": "summon",
+                  "card": "base:legion_soldier"
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "legion_fallen",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "legion_fallen"
+                  }
+                ]
+              }
+            }
           ],
-          "restriction": {
-            "per_round": 3
-          }
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "legion_fallen"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "legion_fallen",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "legion_fallen"
+                  }
+                ]
+              }
+            }
+          ]
         }
       ],
       "kind": "star_power",
@@ -1102,18 +1338,29 @@
     },
     {
       "id": "base:star_specimen_v_6",
-      "name": "Apex Design",
+      "name": "Hunger of the Vat",
       "rarity": "legendary",
-      "text": "Round Start: Summon a Lab Drone.",
+      "text": "When an enemy dies, add 1 Assimilated and grant your champions +1|+1. Twice each round.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "summon",
-              "card": "base:lab_drone"
+              "op": "add_counter",
+              "counter": "assimilated",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -1165,10 +1412,27 @@
     },
     {
       "id": "base:star_grask_6",
-      "name": "Endless Rage",
+      "name": "Blood Frenzy",
       "rarity": "legendary",
-      "text": "When an ally survives damage, add 1 Rage. Three times per round.",
+      "text": "Round Start: Grant all allies +2|+1 this round, then deal 1 to them. When an ally survives damage, add 1 Rage. Three times each round.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_survives_damage",
           "effects": [
@@ -1233,17 +1497,28 @@
     },
     {
       "id": "base:star_velzhar_6",
-      "name": "Rift Feast",
+      "name": "Rift Bloom",
       "rarity": "legendary",
-      "text": "When a Corrupted enemy dies, deal 1 to the enemy Nexus and draw 1. Once per round for the draw.",
+      "text": "Round Start: Corrupted enemies take 1 more damage. When a Corrupted enemy dies, Corrupt a random enemy.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "corrupted_enemies",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -1252,24 +1527,6 @@
               "keyword": "corrupted"
             }
           ]
-        },
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "draw",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "corrupted"
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
         }
       ],
       "kind": "star_power",
@@ -1320,19 +1577,17 @@
     },
     {
       "id": "base:star_hessa_6",
-      "name": "Masterwork",
+      "name": "Every Blade Remembers",
       "rarity": "legendary",
-      "text": "When you Forge an ally, grant it +0|+1.",
+      "text": "Round Start: Forge all your allies 1.",
       "abilities": [
         {
-          "trigger": "ally_forged",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
+              "op": "forge",
+              "target": "all_allies",
+              "amount": 1
             }
           ]
         }
@@ -1383,21 +1638,39 @@
     },
     {
       "id": "base:star_mirela_6",
-      "name": "Written in the Stars",
+      "name": "The Ninth Star",
       "rarity": "legendary",
-      "text": "When you Foresee, grant your strongest ally +1|+1.",
+      "text": "The ninth time you Foresee in a battle, the stars align: deal 9 to the enemy Nexus and grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "foreseen",
           "effects": [
             {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 9
+            },
+            {
               "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "foresees"
+              },
+              "op": ">=",
+              "right": 9
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -1456,21 +1729,20 @@
     },
     {
       "id": "base:star_lio_6",
-      "name": "Chorus",
+      "name": "Echoing Verse",
       "rarity": "legendary",
-      "text": "When you cast a spell, grant your strongest ally +1|+0.",
+      "text": "The first spell you cast each round is cast again.",
       "abilities": [
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "copy_spell"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -1525,27 +1797,23 @@
     },
     {
       "id": "base:star_rhoswen_6",
-      "name": "Unbroken",
+      "name": "The Dawn Comes",
       "rarity": "legendary",
-      "text": "Round Start: If your Nexus has 10 or less health, heal it 2.",
+      "text": "When your allies have blocked 15 times in a battle, the night is over: you win.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_blocks",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
+              "op": "win_game",
+              "reason": "the dawn comes"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "nexus": "own"
-              },
-              "op": "<=",
-              "right": 10
+              "type": "counter_at_least",
+              "counter": "blocks",
+              "value": 15
             }
           ]
         }
@@ -1605,17 +1873,24 @@
     },
     {
       "id": "base:star_tova_6",
-      "name": "Banner Unfurled",
+      "name": "Shoulder to Shoulder",
       "rarity": "legendary",
-      "text": "When your champion levels up, Rally.",
+      "text": "When an ally attacks, grant all attacking allies +1|+0 this round. Three times each round.",
       "abilities": [
         {
-          "trigger": "champion_levels_up",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "rally"
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",
@@ -1667,19 +1942,22 @@
     },
     {
       "id": "base:star_skarn_6",
-      "name": "Scrap Storm",
+      "name": "Junk to Treasure",
       "rarity": "legendary",
-      "text": "When you discard a card, deal 1 to a random enemy.",
+      "text": "When you discard a card, reduce the cost of the costliest card in your hand by 1. Three times each round.",
       "abilities": [
         {
           "trigger": "card_discarded",
           "effects": [
             {
-              "op": "damage",
-              "target": "random_enemy",
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",
@@ -1926,19 +2204,92 @@
     },
     {
       "id": "base:star_oren_6",
-      "name": "Pack Leader",
+      "name": "Pack Spirit",
       "rarity": "legendary",
-      "text": "Round Start: Grant your champions +1|+1.",
+      "text": "Round Start: Your allies share Oren's mask this round. Stag: Quick Attack. Serpent: Elusive. Bear: +0|+2 and Tough.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_stag"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_2_stag"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_serpent"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_2_serpent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
               "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_bear"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:oren_2_bear"
+                }
+              ]
             }
           ]
         }
@@ -2011,9 +2362,9 @@
     },
     {
       "id": "base:star_brisa_6",
-      "name": "Everyone Comes Home",
+      "name": "Kindred Shield",
       "rarity": "legendary",
-      "text": "Round Start: Heal all allies 2.",
+      "text": "Round Start: Heal all allies fully. The first time each round you cast a spell on an ally, grant all allies Barrier this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2021,9 +2372,28 @@
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 2
+              "amount": 20
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_ally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -2085,12 +2455,12 @@
     },
     {
       "id": "base:star_idris_6",
-      "name": "The Final Page",
+      "name": "Every Page Burns",
       "rarity": "legendary",
-      "text": "Round End: If the enemy has 5 or fewer cards in their deck, they discard 1 more.",
+      "text": "When your opponent draws a card, they discard the top card of their deck too (it counts as a page unwritten).",
       "abilities": [
         {
-          "trigger": "round_end",
+          "trigger": "enemy_draws",
           "effects": [
             {
               "op": "mill",
@@ -2101,16 +2471,6 @@
               "op": "add_counter",
               "counter": "pages_unwritten",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemy_deck"
-              },
-              "op": "<=",
-              "right": 5
             }
           ]
         }
@@ -2173,19 +2533,24 @@
     },
     {
       "id": "base:star_sefa_6",
-      "name": "No One Left Behind",
+      "name": "The Long Night Ends",
       "rarity": "legendary",
-      "text": "Round Start: If an ally has died, revive the most recent one.",
+      "text": "Once per battle, Round End: If 8 or more allies have died this battle, revive your 6 most recently dead allies.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "revive",
-              "count": 1
+              "count": 6
             }
           ],
           "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "allies_died",
+              "value": 8
+            },
             {
               "type": "compare",
               "left": {
@@ -2194,7 +2559,10 @@
               "op": ">=",
               "right": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_game": 1
+          }
         }
       ],
       "kind": "star_power",

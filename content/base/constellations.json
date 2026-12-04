@@ -102,7 +102,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Crimson Covenant",
+          "name": "6 Stars: Blood Tide",
           "kind": "star",
           "x": 5,
           "y": 1,
@@ -305,7 +305,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Crimson Covenant",
+          "name": "6 Stars: Blood Tide",
           "kind": "star",
           "x": 5,
           "y": 1,
@@ -509,7 +509,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Master Forge",
+          "name": "6 Stars: Living Arsenal",
           "kind": "star",
           "x": 5,
           "y": 1,
@@ -713,7 +713,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Champion of the Pit",
+          "name": "6 Stars: Crowd's Verdict",
           "kind": "star",
           "x": 5,
           "y": 1,
@@ -917,7 +917,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Endless Winter",
+          "name": "6 Stars: Shattering Cold",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1120,7 +1120,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Clockwork Heart",
+          "name": "6 Stars: The Thirteenth Hour",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1323,7 +1323,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Toll of the Fen",
+          "name": "6 Stars: Both Shores",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1526,7 +1526,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: High Tide",
+          "name": "6 Stars: Undercurrent",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1729,7 +1729,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Rival's Fire",
+          "name": "6 Stars: Summit Unending",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1932,7 +1932,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Unyielding",
+          "name": "6 Stars: Duel to the Last",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -2135,7 +2135,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Bottomless",
+          "name": "6 Stars: Devour",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -2338,7 +2338,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Iron Decree",
+          "name": "6 Stars: The Legion Returns",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -2541,7 +2541,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Apex Design",
+          "name": "6 Stars: Hunger of the Vat",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -2744,7 +2744,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Endless Rage",
+          "name": "6 Stars: Blood Frenzy",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -2947,7 +2947,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Rift Feast",
+          "name": "6 Stars: Rift Bloom",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -3150,7 +3150,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Masterwork",
+          "name": "6 Stars: Every Blade Remembers",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -3353,7 +3353,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Written in the Stars",
+          "name": "6 Stars: The Ninth Star",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -3556,7 +3556,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Chorus",
+          "name": "6 Stars: Echoing Verse",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -3759,7 +3759,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Unbroken",
+          "name": "6 Stars: The Dawn Comes",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -3962,7 +3962,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Banner Unfurled",
+          "name": "6 Stars: Shoulder to Shoulder",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -4165,7 +4165,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Scrap Storm",
+          "name": "6 Stars: Junk to Treasure",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -4368,7 +4368,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Pack Leader",
+          "name": "6 Stars: Pack Spirit",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -4571,7 +4571,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Everyone Comes Home",
+          "name": "6 Stars: Kindred Shield",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -4774,7 +4774,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Final Page",
+          "name": "6 Stars: Every Page Burns",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -4977,7 +4977,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: No One Left Behind",
+          "name": "6 Stars: The Long Night Ends",
           "kind": "star",
           "star": 6,
           "x": 5,

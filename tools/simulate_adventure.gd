@@ -3,6 +3,7 @@ extends SceneTree
 # godot --headless --path . -s tools/simulate_adventure.gd -- [runs] [adventure_id] [level=N] [-v]
 # level=N plays each champion with the start bonuses of champion level N (Nexus, gold, revives, rerolls; relic slots stay empty).
 # "stars" adds every constellation star of the champion's default constellation.
+# stars=N adds only the main stars 1..N of the active constellation (no bonus stars), to compare star levels (e.g. 5 vs 6).
 # The packs that ship with the game (content/packs) are loaded too; "nopacks" leaves them out.
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
@@ -41,6 +42,10 @@ func _initialize():
 			level = int(a.substr(6))
 	var profile = SaveSystem.new().new_profile("sim")
 	profile["settings"]["all_stars"] = args.has("stars")
+	var star_cap = -1
+	for a in args:
+		if a.begins_with("stars="):
+			star_cap = int(a.substr(6))
 	var prog = Progression.new(db, profile)
 	# ai=hard plays the player's side with the look-ahead AI.
 	var player_level = "normal"
@@ -78,7 +83,15 @@ func _initialize():
 					gen_opts["second"] = ids[(ids.find(deck) + 1) % ids.size()]
 				run_seed = built["seed"]
 			var bonuses = {}
-			if db.champions.has(deck) and (level > 1 or args.has("stars")):
+			if db.champions.has(deck) and star_cap >= 0:
+				var cid = prog.active_constellation(deck)
+				if cid != "":
+					var picked = []
+					for n in db.constellations[cid]["nodes"]:
+						if n.get("kind", "") == "star" and int(n.get("star", 0)) <= star_cap:
+							picked.append(n["id"])
+					profile["constellations"][cid] = picked
+			if db.champions.has(deck) and (level > 1 or args.has("stars") or star_cap >= 0):
 				prog.record(deck)["xp"] = prog.total_xp_for_level(deck, level)
 				bonuses = prog.start_bonuses(deck)
 			if mode_id != "" and db.champions.has(deck) and not modes.fixed_progress(mode_id).is_empty():
@@ -135,5 +148,5 @@ func _initialize():
 			else:
 				var at = run.state["node"]
 				ends[at] = ends.get(at, 0) + 1
-		print("%s%s%s: won %d/%d, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else ""), won, runs, float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
+		print("%s%s%s: won %d/%d, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	quit()

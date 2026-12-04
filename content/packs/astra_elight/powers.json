@@ -124,19 +124,21 @@
         {
           "effects": [
             {
-              "card": "astra_elight:elight_final",
-              "op": "create"
+              "duration": "permanent",
+              "keyword": "astra_elight:judgement_keyword",
+              "op": "grant_keyword",
+              "target": "event_unit"
             }
           ],
-          "trigger": "champion_levels_up"
+          "trigger": "ally_summoned"
         }
       ],
       "champion": "astra_elight:champ_elight_aurelian",
       "id": "astra_elight:star_aurelian_6",
       "kind": "star_power",
-      "name": "The Eternal Verdict",
+      "name": "Every Blade Judges",
       "rarity": "legendary",
-      "text": "When your champion levels up, create a Final Judgement in hand."
+      "text": "When you summon an ally, grant it Judgement."
     }
   ],
   "schema_version": 1

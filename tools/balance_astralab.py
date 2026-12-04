@@ -126,8 +126,9 @@ e_stars = [
           kind="star_power", champion=E_CHAMP),
     power(E, "star_aurelian_5", "Choir Ascendant", "Round Start: From round 4, grant all allies +0|+1.",
           [ab("round_start", [perm("all_allies", 0, 1)], [{"type": "round_at_least", "value": 4}])], kind="star_power", champion=E_CHAMP),
-    power(E, "star_aurelian_6", "The Eternal Verdict", "When your champion levels up, create a Final Judgement in hand.",
-          [ab("champion_levels_up", [create(E + ":elight_final")])], kind="star_power", champion=E_CHAMP),
+    # Six-star rework: the whole order judges, so a wide board pings the Nexus on every attack.
+    power(E, "star_aurelian_6", "Every Blade Judges", "When you summon an ally, grant it Judgement.",
+          [ab("ally_summoned", [kw("event_unit", JUDGEMENT)])], kind="star_power", champion=E_CHAMP),
 ]
 e_relic = power(E, "relic_sunforged_censer", "Sunforged Censer", "Aurelian only. Game Start: Create a Holy Retribution in hand.",
                 [ab("game_start", [create(E + ":elight_retribution")])], rarity="epic", champion=E_CHAMP)
@@ -240,8 +241,11 @@ t_stars = [
           [ab("round_end", [dmg("enemy_nexus", 2)], enemy_round_cards(">=", 3))], kind="star_power", champion=T_CHAMP),
     power(T, "star_malachar_5", "Spiteful Court", "When your champion levels up, create a Retribution in hand.",
           [ab("champion_levels_up", [create(T + ":torment_retribution")])], kind="star_power", champion=T_CHAMP),
-    power(T, "star_malachar_6", "Endless Torment", "The first card your opponent plays each round deals 1 to their Nexus.",
-          [ab("enemy_plays", [dmg("enemy_nexus", 1)], per_round=1)], kind="star_power", champion=T_CHAMP),
+    # Six-star rework: every card the opponent plays is a debt paid at Round End.
+    power(T, "star_malachar_6", "Reckoning", "Round End: Deal 1 to the enemy Nexus for each card your opponent played this round (up to 4).",
+          [ab("round_end", [dmg("enemy_nexus", {"min": [4, {"counter": "enemy_cards_played_round"}]})],
+              [{"type": "compare", "left": {"counter": "enemy_cards_played_round"}, "op": ">=", "right": 1}])],
+          kind="star_power", champion=T_CHAMP),
 ]
 t_relic = power(T, "relic_thorned_diadem", "Thorned Diadem",
                 "Malachar only. Game Start: Create a Chains of Agony in hand. Your opponent draws 1.",
@@ -357,8 +361,9 @@ r_stars = [
     power(R, "star_eternus_4", "Turning Ages", "Round End: Awakening 2.", [ab("round_end", [awaken(2)])], kind="star_power", champion=R_CHAMP),
     power(R, "star_eternus_5", "Wardens of the Seal", "The first time you summon an ally each round, grant it +0|+2.",
           [ab("ally_summoned", [perm("event_unit", 0, 2)], per_round=1)], kind="star_power", champion=R_CHAMP),
-    power(R, "star_eternus_6", "The Last Revelation", "Round Start: From round 6, Awakening 5.",
-          [ab("round_start", [awaken(5)], [{"type": "round_at_least", "value": 6}])], kind="star_power", champion=R_CHAMP),
+    # Six-star rework: the seal weakens faster every round (Awakening 1, 2, 3, ...).
+    power(R, "star_eternus_6", "The Hour Approaches", "Round Start: Awakening equal to the round number.",
+          [ab("round_start", [awaken({"round": True})])], kind="star_power", champion=R_CHAMP),
 ]
 r_relic = power(R, "relic_sealbreaker_key", "Sealbreaker Key", "Eternus only. Game Start: Awakening 8.",
                 [ab("game_start", [awaken(8)])], rarity="epic", champion=R_CHAMP)
