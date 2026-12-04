@@ -505,6 +505,11 @@ func use_profile(name):
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
 	progression.convert_old_duplicates()
+	# Quests and modes keep their own reference to the profile: rebuild them too, or they would keep
+	# recording into the profile that was left (and read a stale content database).
+	goals = Goals.new(db, profile, progression)
+	goals.refresh(local_now())
+	modes = Modes.new(db, profile)
 	history = MatchHistory.new(saves, PROFILE)
 	apply_settings()
 	run = null

@@ -574,7 +574,8 @@ func _bool(form, label, d, key):
 func _card_ids(unit_only = false):
 	var out = []
 	for id in db().content_card_ids():
-		if not unit_only or db().cards[id]["type"] == "unit":
+		# Only cards the studio model knows (the game's content can hold bundled pack cards the model does not see).
+		if (not unit_only or db().cards[id]["type"] == "unit") and model.get_entry("cards", id) != null:
 			out.append(id)
 	for id in model.pack["cards"]:
 		if not out.has(id) and (not unit_only or model.pack["cards"][id].get("type", "") == "unit"):
