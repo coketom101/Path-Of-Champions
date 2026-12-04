@@ -8,6 +8,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
+const ArtBanner = preload("res://src/ui/art_banner.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -1049,48 +1050,204 @@ func show_end():
 	var parts = _layout("Victory!" if won else "Defeat")
 	var main = parts[0]
 	var st = run().state["stats"]
-	ui._add_label(main, "You completed the adventure!" if won else "Your adventure has ended.", 20, ui.PROMPT_COLOR)
-	ui._add_label(main, "Battles won: %d\nGold earned: %d\nCards added: %d, removed: %d\nPowers gained: %d\nNexus damage taken: %d" % [
-		st["wins"], st["gold_earned"], st["cards_added"], st["cards_removed"], st["powers_gained"], st["damage_taken"]])
 	var result = run().state.get("result", {})
 	var champ = run().state.get("champion_id", "")
-	if champ != "" and not result.is_empty():
-		var line = "%s gained %d XP." % [db().champions[champ]["name"], int(result["xp"])]
-		if not result["levels"].is_empty():
-			line += "  Reached level %d!" % int(result["levels"][-1])
+	var has_champ = champ != "" and db().champions.has(champ)
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	main.add_child(scroll)
+	var body = VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 12)
+	scroll.add_child(body)
+	# the hero: your champion's card and painting, the verdict and the XP bar filling up through any level-ups
+	var hero_panel = PanelContainer.new()
+	hero_panel.name = "ResultsHero"
+	hero_panel.add_theme_stylebox_override("panel", UITheme.glass(won))
+	body.add_child(hero_panel)
+	if has_champ:
+		var banner = ArtBanner.new()
+		banner.name = "HeroBanner"
+		if won:
+			banner.tint = Color(0.10, 0.08, 0.06)   # the warm glass of a won run
+		hero_panel.add_child(banner.setup(db().art_file(db().champions[champ]["card"])))
+	var hero = HBoxContainer.new()
+	hero.add_theme_constant_override("separation", 22)
+	hero_panel.add_child(hero)
+	if has_champ:
+		var holder = Control.new()
+		holder.custom_minimum_size = Vector2(164, 230)
+		hero.add_child(holder)
+		ui._card_widget(holder, ui._card_info(db().champions[champ]["card"]), "none", Vector2(160, 225), false, func(): pass, "")
+	var info = VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_theme_constant_override("separation", 8)
+	hero.add_child(info)
+	UITheme.caption(ui._add_label(info, run().adventure()["name"].to_upper(), 13))
+	UITheme.heading(ui._add_label(info, "VICTORY" if won else "DEFEAT", 40), 40, UITheme.GOLD_BRIGHT if won else Color("#e07a7a"), 8, 800)
+	ui._add_label(info, "You completed the adventure!" if won else "Your adventure has ended.", 16, ui.PROMPT_COLOR)
+	if has_champ and not result.is_empty():
+		var xp = xp_bar_plan(int(result.get("xp", 0)), result.get("levels", []), ui.progression.level(champ), ui.progression.xp_progress(champ))
+		var lrow = HBoxContainer.new()
+		lrow.add_theme_constant_override("separation", 14)
+		info.add_child(lrow)
+		UITheme.heading(ui._add_label(lrow, "%s  -  LEVEL %d" % [db().champions[champ]["name"].to_upper(), xp["level"]], 20), 20, Color.WHITE, 2, 800)
+		var gained = ui._add_label(lrow, "+%d XP" % int(result.get("xp", 0)), 16, UITheme.GOLD_BRIGHT)
+		gained.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var bar = ProgressBar.new()
+		bar.name = "XpBar"
+		bar.max_value = 1000
+		bar.step = 0.1
+		bar.value = xp["from"] * 1000
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(0, 12)
+		info.add_child(bar)
+		if bar.is_inside_tree() and ui.effects_level() != "off":
+			var tw = bar.create_tween()
+			tw.tween_interval(0.35)
+			tw.tween_property(bar, "value", xp["to"] * 1000, 1.1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		else:
+			bar.value = xp["to"] * 1000
+		ui._add_label(info, xp["caption"], 12, UITheme.DIM)
+		if not result.get("levels", []).is_empty():
+			var chips = HFlowContainer.new()
+			chips.name = "LevelRewards"
+			chips.add_theme_constant_override("h_separation", 8)
+			chips.add_theme_constant_override("v_separation", 6)
+			info.add_child(chips)
 			for lvl in result["levels"]:
+				var texts = []
 				for e in ui.progression.rewards_at(champ, int(lvl)):
-					line += "\n  Level %d reward: %s" % [int(lvl), e.get("text", "")]
-		ui._add_label(main, line, 16, ui.PROMPT_COLOR)
-	for rid in run().state.get("relics_found", []):
-		ui._add_label(main, "Relic added to your inventory: %s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], 15)
+					texts.append(e.get("text", ""))
+				_result_chip(chips, "LEVEL %d" % int(lvl), ", ".join(PackedStringArray(texts)) if not texts.is_empty() else "Level up!", UITheme.GOLD_BRIGHT)
+	# the run in numbers
+	var stats_panel = _results_panel(body, "ResultsStats", "The run")
+	var grid = HFlowContainer.new()
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	stats_panel.add_child(grid)
+	for t in result_stats(st):
+		_stat_tile(grid, t[0], t[1])
+	# rewards: currencies, relics, the cache, legend, quests, worlds and modes
+	var lines = result_lines(result, run().state, won)
+	var relics = run().state.get("relics_found", []).filter(func(r): return db().relics.has(r))
+	if not lines.is_empty() or not relics.is_empty():
+		var rewards = _results_panel(body, "ResultsRewards", "Rewards")
+		var flow = HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+		rewards.add_child(flow)
+		for rid in relics:
+			_result_chip(flow, "RELIC", "%s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], Color("#d8a8ff"))
+		for l in lines:
+			_result_chip(flow, l[0], l[1], l[2])
+	var foot = HBoxContainer.new()
+	foot.alignment = BoxContainer.ALIGNMENT_END
+	main.add_child(foot)
+	UITheme.primary(ui._add_button(foot, "Back to main menu", ui.end_run)).custom_minimum_size = Vector2(240, 46)
+	ui.render_count += 1
+
+
+# ---------- results screen helpers ----------
+# Where the XP bar starts and ends (0..1 of the current level) and its caption. When the run levelled the champion
+# up, the bar fills from empty to the new level's progress; otherwise from before the run's XP to now.
+static func xp_bar_plan(gained, levels, level_now, progress) -> Dictionary:
+	var into = int(progress[0])
+	var needed = int(progress[1])
+	if needed <= 0:
+		return {"level": level_now, "from": 1.0, "to": 1.0, "caption": "Max level"}
+	var to = clamp(float(into) / needed, 0.0, 1.0)
+	var from = 0.0 if not levels.is_empty() else clamp(float(into - gained) / needed, 0.0, 1.0)
+	var caption = "%d / %d XP to level %d" % [into, needed, level_now + 1]
+	if not levels.is_empty():
+		caption = "Reached level %d!   " % int(levels[-1]) + caption
+	return {"level": level_now, "from": from, "to": to, "caption": caption}
+
+# [[number text, caption]] for the run's stat tiles.
+static func result_stats(st) -> Array:
+	return [[str(int(st.get("wins", 0))), "Battles won"], [str(int(st.get("gold_earned", 0))), "Gold earned"],
+		[str(int(st.get("cards_added", 0))), "Cards added"], [str(int(st.get("cards_removed", 0))), "Cards removed"],
+		[str(int(st.get("powers_gained", 0))), "Powers gained"], [str(int(st.get("damage_taken", 0))), "Nexus damage taken"]]
+
+# [[tag, text, colour]] for every reward line of a finished run (relics found are shown apart).
+func result_lines(result, state, won) -> Array:
+	var out = []
 	if not result.get("currencies", {}).is_empty():
-		ui._add_label(main, "Rewards: " + _bundle_text(result["currencies"]) + ".", 15, ui.PROMPT_COLOR)
+		out.append(["REWARDS", _bundle_text(result["currencies"]), UITheme.GOLD_BRIGHT])
 	if not result.get("converted", {}).is_empty():
-		ui._add_label(main, "Duplicates and spare progress converted into: " + _bundle_text(result["converted"]) + ".", 15, UITheme.DIM)
-	var w = run().state.get("world", {})
-	if not w.is_empty():
-		ui._add_label(main, "%s: %d of %d chapters finished." % [w.get("name", "World"), int(w["chapter"]) + (1 if won else 0), w["chapters"].size()], 16, UITheme.GOLD_BRIGHT)
+		out.append(["CONVERTED", "Duplicates and spare progress: " + _bundle_text(result["converted"]), UITheme.DIM])
+	var w = state.get("world", {})
+	if typeof(w) == TYPE_DICTIONARY and not w.is_empty():
+		out.append(["WORLD", "%s: %d of %d chapters finished" % [w.get("name", "World"), int(w["chapter"]) + (1 if won else 0), w["chapters"].size()], UITheme.GOLD_BRIGHT])
 	var vault = result.get("vault", {})
 	if int(vault.get("points", 0)) > 0:
-		var vline = "Weekly Cache: +%d embers." % int(vault["points"])
+		var vline = "+%d embers" % int(vault["points"])
 		if not vault.get("tiers", []).is_empty():
-			vline += "  Tier %d reached!" % int(vault["tiers"][-1])
-		ui._add_label(main, vline, 15, UITheme.GOLD)
+			vline += ", tier %d reached!" % int(vault["tiers"][-1])
+		out.append(["WEEKLY CACHE", vline, UITheme.GOLD])
 	var mode = result.get("mode", {})
 	if not mode.is_empty():
-		var mline = "Floor reached: %d." % int(mode.get("floor", 1)) if run().state.get("mode", "") == "endless" else "Battles won: %d." % int(mode.get("battles", 0))
+		var mline = "Floor reached: %d" % int(mode.get("floor", 1)) if state.get("mode", "") == "endless" else "Battles won: %d" % int(mode.get("battles", 0))
 		if mode.get("new_best", false):
-			mline += "  New best!"
-		ui._add_label(main, mline, 16, UITheme.GOLD_BRIGHT)
+			mline += ". New best!"
+		out.append(["MODE", mline, UITheme.GOLD_BRIGHT])
 	if int(result.get("legend_xp", 0)) > 0:
-		var legend_line = "Legend XP +%d." % int(result["legend_xp"])
+		var legend_line = "+%d Legend XP" % int(result["legend_xp"])
 		if not result.get("legend_levels", []).is_empty():
-			legend_line += "  Legend level %d!" % int(result["legend_levels"][-1])
-		ui._add_label(main, legend_line, 15, ui.PROMPT_COLOR)
+			legend_line += ", Legend level %d!" % int(result["legend_levels"][-1])
+		out.append(["LEGEND", legend_line, ui.PROMPT_COLOR])
 	for qid in result.get("quests_done", []):
-		if ui.goals.has_quest(qid):
-			var kind = "Achievement" if ui.goals.quest(qid).get("period", "") == "achievement" else "Quest"
-			ui._add_label(main, "%s complete: %s (claim it on the Quests screen)" % [kind, ui.goals.quest(qid)["name"]], 15, UITheme.GOLD_BRIGHT)
-	UITheme.primary(ui._add_button(main, "Back to main menu", ui.end_run)).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	ui.render_count += 1
+		if ui.goals != null and ui.goals.has_quest(qid):
+			var kind = "ACHIEVEMENT" if ui.goals.quest(qid).get("period", "") == "achievement" else "QUEST"
+			out.append([kind, "%s complete (claim it on the Quests screen)" % ui.goals.quest(qid)["name"], UITheme.GOLD_BRIGHT])
+	return out
+
+func _results_panel(parent, panel_name, title):
+	var panel = PanelContainer.new()
+	panel.name = panel_name
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	parent.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+	v.add_child(UITheme.SectionTitle.new(title))
+	return v
+
+func _stat_tile(parent, number, caption):
+	var tile = PanelContainer.new()
+	tile.name = "StatTile_" + caption.replace(" ", "_")
+	tile.add_theme_stylebox_override("panel", UITheme.glass(false, 8))
+	tile.custom_minimum_size = Vector2(138, 0)
+	parent.add_child(tile)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", -2)
+	tile.add_child(v)
+	var n = ui._add_label(v, number, 30)
+	UITheme.heading(n, 30, Color.WHITE, 1, 800)
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var c = ui._add_label(v, caption, 12, UITheme.DIM)
+	c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+func _result_chip(parent, tag, text, colour):
+	var chip = PanelContainer.new()
+	chip.name = "ResultChip"
+	var sb = UITheme.glass(false, 14)
+	sb.border_color = Color(colour, 0.6)
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	chip.add_theme_stylebox_override("panel", sb)
+	parent.add_child(chip)
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	chip.add_child(h)
+	var t = ui._add_label(h, tag, 11)
+	UITheme.heading(t, 11, colour, 2, 800)
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var l = ui._add_label(h, text, 13)
+	if text.length() > 70:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 460
+	else:
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	return chip
