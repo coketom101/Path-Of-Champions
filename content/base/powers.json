@@ -777,7 +777,7 @@
       "id": "base:star_corvin_6",
       "name": "Both Shores",
       "rarity": "legendary",
-      "text": "Game Start: Count 1 allied and 1 enemy death toward Corvin's level-up. Once Corvin levels up, he keeps the gift of the path he didn't take. Lord of the Fen: when an enemy dies, summon a Bone Wisp (twice each round). The Ferryman: Round End: revive your most recently dead ally.",
+      "text": "Game Start: Count 2 allied and 2 enemy deaths toward Corvin's level-up. The first time an ally dies each round, drain 1 from the enemy Nexus. Once Corvin levels up, he keeps the gift of the path he didn't take. Lord of the Fen: when an enemy dies, summon a Bone Wisp (twice each round). The Ferryman: Round End: revive your most recently dead ally.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -785,14 +785,27 @@
             {
               "op": "add_counter",
               "counter": "allies_died",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_counter",
               "counter": "enemies_died",
-              "amount": 1
+              "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         },
         {
           "trigger": "enemy_dies",
@@ -1064,11 +1077,64 @@
       "id": "base:star_varek_6",
       "name": "Duel to the Last",
       "rarity": "legendary",
-      "text": "When an ally kills a unit, add 1 Pride. With 8 or more Pride, your champions have Double Attack.",
+      "text": "Round Start: Grant your strongest ally Challenger and Quick Attack, and with 4 or more Pride, Double Attack. When an ally kills a unit, grant it +2|+2, heal your Nexus 1 and add 1 Pride. With 4 or more Pride, your champions have Double Attack.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "challenger",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "double_attack",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "double_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "pride",
+              "value": 4
+            }
+          ]
+        },
         {
           "trigger": "ally_kills",
           "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
             {
               "op": "add_counter",
               "counter": "pride",
@@ -1083,27 +1149,9 @@
                 {
                   "type": "counter_at_least",
                   "counter": "pride",
-                  "value": 8
+                  "value": 4
                 }
               ]
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "ally_champions",
-              "keyword": "double_attack",
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "counter_at_least",
-              "counter": "pride",
-              "value": 8
             }
           ]
         },
@@ -1124,7 +1172,7 @@
             {
               "type": "counter_at_least",
               "counter": "pride",
-              "value": 8
+              "value": 4
             }
           ]
         }
@@ -1868,8 +1916,25 @@
       "id": "base:star_rhoswen_6",
       "name": "The Dawn Comes",
       "rarity": "legendary",
-      "text": "When your allies have blocked 12 times in a battle, the night is over: you win.",
+      "text": "When an ally blocks, grant it +1|+1 and heal your Nexus 1. When your allies have blocked 10 times in a battle, the night is over: you win.",
       "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_blocks",
           "effects": [
@@ -1882,7 +1947,7 @@
             {
               "type": "counter_at_least",
               "counter": "blocks",
-              "value": 12
+              "value": 10
             }
           ]
         }
@@ -1944,7 +2009,7 @@
       "id": "base:star_tova_6",
       "name": "Shoulder to Shoulder",
       "rarity": "legendary",
-      "text": "When an ally attacks, grant all attacking allies +1|+0 this round. Three times each round.",
+      "text": "When an ally attacks, grant all attacking allies +1|+0 this round (three times each round). The first time each round you attack with 3 or more allies on board, Rally.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1959,6 +2024,27 @@
           ],
           "restriction": {
             "per_round": 3
+          }
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ],
+          "restriction": {
+            "per_round": 1
           }
         }
       ],
@@ -2526,8 +2612,23 @@
       "id": "base:star_idris_6",
       "name": "Every Page Burns",
       "rarity": "legendary",
-      "text": "When your opponent draws a card, they discard the top card of their deck too (it counts as a page unwritten). Round End: If their deck is empty, you win.",
+      "text": "Round Start: Your opponent discards the top card of their deck. When they draw a card, they discard the top card too. These count as pages unwritten. Round End: If their deck is empty, you win.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "side": "enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_draws",
           "effects": [
