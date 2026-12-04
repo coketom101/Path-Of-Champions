@@ -63,4 +63,3 @@
 ## Roster batch 7 (2026-12-04)
 - Garrow is the weakest of the three in bot play: the AI does not try to keep him alone and will play support units or attack with Cairn Echoes. He is near the roster median anyway.
 - Ilse's First Light reads the round's card count when an effect resolves: a Fast or Slow spell played first loses its bonus if you play another card before it resolves.
-- No pictures yet for the 35 new cards, relics and star powers (see PROGRESS).
