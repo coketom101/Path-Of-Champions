@@ -1,6 +1,7 @@
 extends SceneTree
 # Dev tool: a sheet of board tiles, one per keyword look (src/ui/keyword_fx.gd), to check them by eye.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/keyword_fx_sheet.gd -- out.png [time in seconds] [full|reduced|off]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/keyword_fx_sheet.gd -- out.png [time in seconds] [full|reduced|off] [icons]
+# With "icons" it shows icon strips instead (keywords, items and buffs with their counts) on a tile and full cards.
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
@@ -23,6 +24,9 @@ func _initialize():
 	bg.color = Color("#080b1c")
 	bg.size = Vector2(1280, 800)
 	root.add_child(bg)
+	if args.size() > 3 and args[3] == "icons":
+		_icon_demo()
+		return
 	var grid = GridContainer.new()
 	grid.columns = 7
 	grid.position = Vector2(14, 10)
@@ -62,6 +66,39 @@ func _initialize():
 		label.custom_minimum_size = Vector2(148, 14)
 		label.clip_text = true
 		cell.add_child(label)
+
+# Icon strips with counts: a tile and two full cards with a stacking keyword, a doubled item and a buff.
+func _icon_demo():
+	var row = HBoxContainer.new()
+	row.position = Vector2(40, 40)
+	row.scale = Vector2(2, 2)
+	row.add_theme_constant_override("separation", 14)
+	root.add_child(row)
+	var item_ids = []
+	for f in DirAccess.get_files_at("res://art/items"):
+		if f.ends_with(".jpg") or f.ends_with(".png"):
+			item_ids.append(f.get_basename().replace("--", ":"))
+	var items = []
+	if item_ids.size() >= 2:
+		items = [{"id": item_ids[0], "name": "a", "rarity": "rare"}, {"id": item_ids[0], "name": "a", "rarity": "rare"},
+			{"id": item_ids[1], "name": "b", "rarity": "epic"}]
+	var demo = {"id": "sheet:demo", "name": "Strip Demo", "kind": "unit", "type": "unit", "power": 5, "health": 4,
+		"base_power": 3, "base_health": 3, "keywords": ["Sunder 3", "Tough"], "keyword_ids": ["sunder", "tough"], "items": items,
+		"text": "When I attack, give my allies +1|+0 this round.", "art_file": "res://art/cards/base--brute.jpg", "cost": 4}
+	for big in [false, true, true]:
+		var w = CardWidget.new()
+		var info = demo.duplicate(true)
+		if big:
+			w.custom_minimum_size = Vector2(134, 188)
+		else:
+			w.custom_minimum_size = Vector2(148, 126)
+			info["tile"] = true
+			info["stats_edge"] = "top"
+		if widgets.size() % 2 == 0 and big:
+			info["power"] = 2
+		w.setup(info, "none", not big)
+		row.add_child(w)
+		widgets.append(w)
 
 func _process(_delta):
 	frames += 1

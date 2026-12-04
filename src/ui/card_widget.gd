@@ -354,6 +354,9 @@ func _draw():
 		_draw_crest(Vector2(size.x / 2, 6.0 * s), frame)
 	if t == "spell" and not champ:
 		_keystone(Vector2(size.x / 2, 9.0 * s), frame)
+	# Icons for keywords, items and stat changes, with their counts, just above the name banner.
+	if not compact:
+		_draw_icon_strip(Vector2(size.x / 2, panel_top - _banner_h() * 0.5 - 11.0 * s), s * 0.95, 6)
 	# Name banner with Power and Health set into its ends.
 	_banner(panel_top, frame, champ)
 	var name_col = Color(0.99, 0.96, 0.88)
@@ -455,16 +458,7 @@ func _draw_tile():
 	if champ:
 		# a champion's crest sits between its stats
 		_draw_crest(Vector2(frame_r.get_center().x, stat_y + 4.0 * s), frame)
-	# Item gems down the left edge, coloured by rarity.
-	var gems = info.get("items", [])
-	for i in range(min(gems.size(), 4)):
-		var gc = Vector2(frame_r.position.x + 9.0 * s, frame_r.get_center().y + (i - (min(gems.size(), 4) - 1) / 2.0) * 13.0 * s)
-		var gcol = ITEM_COLORS.get(gems[i].get("rarity", "common"), ITEM_COLORS["common"])
-		var g = 5.5 * s
-		draw_colored_polygon(PackedVector2Array([gc + Vector2(0, -g), gc + Vector2(g * 0.83, 0), gc + Vector2(0, g), gc + Vector2(-g * 0.83, 0)]), Color(0, 0, 0, 0.6))
-		g = 4.5 * s
-		draw_colored_polygon(PackedVector2Array([gc + Vector2(0, -g), gc + Vector2(g * 0.8, 0), gc + Vector2(0, g), gc + Vector2(-g * 0.8, 0)]), gcol)
-	_tile_icons(Vector2(frame_r.get_center().x, icon_y), s)
+	_draw_icon_strip(Vector2(frame_r.get_center().x, icon_y), s, 4)
 	# Power and Health sit on the corners of the edge that faces the centre line.
 	var r = tile_badge_r()
 	if info.has("power"):
@@ -499,7 +493,7 @@ var _words_cache = {}
 
 func _tile_words(art: Rect2, s: float):
 	var stats_top = str(info.get("stats_edge", "bottom")) == "top"
-	var edge = (10.5 * s) if stats_top and not info.get("keyword_ids", []).is_empty() else 0.0
+	var edge = (10.5 * s) if stats_top and not icon_entries().is_empty() else 0.0
 	if not stats_top and (info.has("power") or int(info.get("countdown", -1)) >= 0):
 		edge = tile_badge_r() * 1.1 - 2.0 * s   # above the badges, so the words get the full width
 	var side = 6.0 * s
@@ -572,36 +566,96 @@ func _draw_tile_art(art):
 		return
 	_draw_art(art)
 
-# Keyword icons in a dark capsule on the tile's edge (at most four, then "+n"); stacking keywords show their count.
-func _tile_icons(at: Vector2, s: float):
+# ---------- icon strip ----------
+# The card's keywords, items and stat changes as icons, each with a count when it stacks: a stacking keyword's
+# stacks (Sunder 3), how many copies of one item the card holds (x2), and the size of a buff or debuff (+2|+1).
+# [{"kind": "keyword"|"item"|"buff", "id", "name", "count", "rarity", "text"}] in that order (tested).
+func icon_entries() -> Array:
+	var out = []
 	var ids = info.get("keyword_ids", [])
 	var names = info.get("keywords", [])
-	if ids.is_empty():
+	for i in range(ids.size()):
+		var label = str(names[i]) if i < names.size() else str(ids[i])
+		var parts = label.split(" ")
+		var count = int(parts[-1]) if parts.size() > 1 and parts[-1].is_valid_int() else 1
+		out.append({"kind": "keyword", "id": str(ids[i]), "name": label, "count": count})
+	var items = {}
+	var order = []
+	for it in info.get("items", []):
+		var key = str(it.get("id", it.get("name", "")))
+		if not items.has(key):
+			items[key] = {"kind": "item", "id": key, "name": str(it.get("name", key)), "count": 0, "rarity": it.get("rarity", "common")}
+			order.append(key)
+		items[key]["count"] += 1
+	for key in order:
+		out.append(items[key])
+	if info.has("power") and info.has("base_power") and info.has("health") and info.has("base_health"):
+		var dp = int(info["power"]) - int(info["base_power"])
+		# damage is not a debuff: health is compared with what it would be undamaged (info.damage on board tiles)
+		var dh = int(info["health"]) + int(info.get("damage", 0)) - int(info["base_health"])
+		if dp != 0 or dh != 0:
+			out.append({"kind": "buff", "id": "buff", "name": "buff", "count": 1, "up": dp >= 0 and dh >= 0, "down": dp <= 0 and dh <= 0,
+				"text": "%s%d|%s%d" % ["+" if dp >= 0 else "", dp, "+" if dh >= 0 else "", dh]})
+	return out
+
+# Draws the strip centred at `at`: a dark capsule holding up to max_icons icons (then +n).
+func _draw_icon_strip(at: Vector2, s: float, max_icons: int):
+	var entries = icon_entries()
+	if entries.is_empty():
 		return
-	var shown = min(ids.size(), 4)
-	var more = ids.size() - shown
+	var buff = null
+	if entries[-1]["kind"] == "buff":
+		buff = entries.pop_back()
+	var shown = min(entries.size(), max_icons)
+	var more = entries.size() - shown
 	var icon = 15.0 * s
-	var gap = 2.0 * s
-	var w = shown * icon + (shown - 1) * gap + 8.0 * s + (12.0 * s if more > 0 else 0.0)
+	var gap = 2.5 * s
+	var fs = int(round(9.0 * s))
+	var buff_w = 0.0
+	if buff != null:
+		buff_w = UITheme.display(700, 0).get_string_size(buff["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 14.0 * s if UITheme.display(700, 0) != null else 30.0 * s
+	var w = shown * icon + max(0, shown - 1) * gap + 8.0 * s + (12.0 * s if more > 0 else 0.0) + buff_w
+	if shown == 0:
+		w = buff_w + 4.0 * s
 	var h = icon + 6.0 * s
 	var box = Rect2(at - Vector2(w / 2, h / 2), Vector2(w, h))
 	draw_style_box(_rounded(Color(0.02, 0.03, 0.10, 0.92), Color(UITheme.GOLD, 0.55), 1, int(h / 2)), box)
 	for i in range(shown):
+		var e = entries[i]
 		var c = Vector2(box.position.x + 4.0 * s + icon / 2 + i * (icon + gap), at.y)
-		var tex = texture(ArtFolder.keyword_icon(str(ids[i])))
+		var path = ArtFolder.keyword_icon(e["id"]) if e["kind"] == "keyword" else ArtFolder.find("items", e["id"])
+		var tex = texture(path)
+		if e["kind"] == "item":
+			# items sit in a ring of their rarity's colour
+			draw_circle(c, icon * 0.55, ITEM_COLORS.get(e.get("rarity", "common"), ITEM_COLORS["common"]))
 		if tex != null:
-			draw_texture_rect(tex, Rect2(c - Vector2(icon, icon) / 2, Vector2(icon, icon)), false)
+			if e["kind"] == "item":
+				draw_circle(c, icon * 0.45, Color(0.02, 0.03, 0.10))
+				draw_texture_rect(tex, Rect2(c - Vector2(icon, icon) * 0.42, Vector2(icon, icon) * 0.84), false)
+			else:
+				draw_texture_rect(tex, Rect2(c - Vector2(icon, icon) / 2, Vector2(icon, icon)), false)
 		else:
 			var g = icon * 0.4
-			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g), c + Vector2(g, 0), c + Vector2(0, g), c + Vector2(-g, 0)]), Color(UITheme.GOLD, 0.9))
-		var label = str(names[i]) if i < names.size() else ""
-		var parts = label.split(" ")
-		if parts.size() > 1 and parts[-1].is_valid_int():
-			var nc = c + Vector2(icon * 0.38, icon * 0.32)
-			draw_circle(nc, 5.0 * s, Color(0.02, 0.03, 0.10, 0.95))
-			_center_text(parts[-1], nc, int(round(9.0 * s)), UITheme.GOLD_BRIGHT, true)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g), c + Vector2(g, 0), c + Vector2(0, g), c + Vector2(-g, 0)]),
+				ITEM_COLORS.get(e.get("rarity", ""), Color(UITheme.GOLD, 0.9)))
+		if int(e["count"]) > 1:
+			var label = str(e["count"]) if e["kind"] == "keyword" else "x%d" % int(e["count"])
+			var nc = c + Vector2(icon * 0.45, icon * 0.36)
+			var nr = (6.0 if label.length() <= 1 else 8.0) * s
+			draw_style_box(_rounded(Color(0.02, 0.03, 0.10, 0.97), Color(UITheme.GOLD_BRIGHT, 0.9), 1, int(nr)), Rect2(nc - Vector2(nr, 6.0 * s), Vector2(nr * 2, 12.0 * s)))
+			_center_text(label, nc, int(round(10.0 * s)), UITheme.GOLD_BRIGHT, true)
+	var x = box.position.x + 4.0 * s + shown * (icon + gap)
 	if more > 0:
-		_center_text("+%d" % more, Vector2(box.end.x - 9.0 * s, at.y), int(round(10.0 * s)), UITheme.GOLD_BRIGHT, true)
+		_center_text("+%d" % more, Vector2(x + 4.0 * s, at.y), int(round(10.0 * s)), UITheme.GOLD_BRIGHT, true)
+		x += 12.0 * s
+	if buff != null:
+		# green and pointing up for a buff, red and pointing down for a debuff, gold with no arrow when mixed
+		var col = UITheme.good() if buff["up"] else (UITheme.bad().lightened(0.2) if buff["down"] else UITheme.GOLD_BRIGHT)
+		var ac = Vector2(x + 4.0 * s, at.y)
+		if buff["up"] or buff["down"]:
+			var d = 3.5 * s * (1 if buff["up"] else -1)
+			draw_colored_polygon(PackedVector2Array([ac + Vector2(-3.5 * s, d), ac + Vector2(0, -d), ac + Vector2(3.5 * s, d)]), col)
+		_center_text(buff["text"], Vector2(x + 5.0 * s + buff_w / 2, at.y), fs, col, true)
 
 # The name banner: a ribbon with pointed ends across the card at height y.
 func _banner(y, frame, champ):

@@ -2257,7 +2257,7 @@ func _item_marks(list):
 	var out = []
 	for iid in list:
 		var it = db.items.get(iid, {})
-		out.append({"name": it.get("name", iid), "rarity": it.get("rarity", "common")})
+		out.append({"id": iid, "name": it.get("name", iid), "rarity": it.get("rarity", "common")})
 	return out
 
 func _kw_names(list):
@@ -2471,6 +2471,7 @@ func _tile_info(info, side, u = null):
 	info["stats_edge"] = "top" if side == ME else "bottom"
 	if u != null:
 		info["uid"] = u["uid"]
+		info["damage"] = u["damage"]
 		var st = []
 		if u["frozen"]:
 			st.append("frostbite")

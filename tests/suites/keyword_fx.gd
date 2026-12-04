@@ -147,3 +147,27 @@ func test_tile_words_and_attack_all():
 	check(ui.lane_rows[0].is_ancestor_of(ui.unit_widgets[a["uid"]]), "they stand in the lane")
 	check(ui.lane_rows[0].find_child("AttackAll", true, false) == null, "the button goes once the lane is full")
 	completed = true
+
+func test_icon_strip_counts():
+	var w = CardWidget.new()
+	w.size = Vector2(134, 188)
+	w.setup({"id": "x", "name": "X", "kind": "unit", "type": "unit", "power": 5, "health": 3, "base_power": 3, "base_health": 3,
+		"keywords": ["Sunder 3", "Tough"], "keyword_ids": ["sunder", "tough"],
+		"items": [{"id": "base:a", "name": "A", "rarity": "rare"}, {"id": "base:b", "name": "B"}, {"id": "base:a", "name": "A", "rarity": "rare"}]}, "none", false)
+	var e = w.icon_entries()
+	check(e.size() == 5, "two keywords, two kinds of item and a buff: %s" % [e])
+	check(e[0]["kind"] == "keyword" and e[0]["id"] == "sunder" and e[0]["count"] == 3, "a stacking keyword shows its stacks")
+	check(e[1]["id"] == "tough" and e[1]["count"] == 1, "a plain keyword counts one")
+	check(e[2]["kind"] == "item" and e[2]["id"] == "base:a" and e[2]["count"] == 2 and e[3]["count"] == 1, "two copies of one item show x2")
+	check(e[4]["kind"] == "buff" and e[4]["text"] == "+2|+0" and e[4]["up"], "a buff shows its size")
+	w.info["power"] = 2
+	w.info["health"] = 1
+	check(w.icon_entries()[-1]["text"] == "-1|-2" and w.icon_entries()[-1]["down"], "a debuff too")
+	w.info["power"] = 3
+	w.info["health"] = 3
+	check(w.icon_entries()[-1]["kind"] == "item", "no change, no buff icon")
+	w.info["health"] = 1
+	w.info["damage"] = 2
+	check(w.icon_entries()[-1]["kind"] == "item", "damage alone is not a debuff")
+	w.free()
+	completed = true
