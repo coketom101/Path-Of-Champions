@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_agathe_1",
+      "name": "Open Door I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Marsh Lantern in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:marsh_lantern"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_agathe"
+    },
+    {
+      "id": "expansion1:star_agathe_2",
+      "name": "Hearth Light",
+      "rarity": "legendary",
+      "text": "When a unit crosses over to your side, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_agathe"
+    },
+    {
+      "id": "expansion1:star_agathe_3",
+      "name": "Open Door III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Marsh Lantern and a Bog Gift in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:marsh_lantern"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:bog_gift"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_agathe"
+    },
+    {
+      "id": "expansion1:star_agathe_4",
+      "name": "Warm Welcome",
+      "rarity": "legendary",
+      "text": "The first time a unit crosses over to your side each round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_agathe"
+    },
+    {
+      "id": "expansion1:star_agathe_5",
+      "name": "Wandering Eye",
+      "rarity": "legendary",
+      "text": "Round Start: Grant the enemy's strongest unit Fickle.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "fickle",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_agathe"
+    },
+    {
+      "id": "expansion1:star_agathe_6",
+      "name": "The Long Procession",
+      "rarity": "legendary",
+      "text": "Round Start: If the enemy has 3 or more units more than you, take their weakest unit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": {
+                "add": [
+                  {
+                    "count": "allies"
+                  },
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_agathe"
+    },
+    {
+      "id": "expansion1:star_dorrit_1",
+      "name": "First Glint I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Silvered Footman in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:silvered_footman"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dorrit"
+    },
+    {
+      "id": "expansion1:star_dorrit_2",
+      "name": "Cold Glass",
+      "rarity": "legendary",
+      "text": "When one of your Reflections shatters, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dorrit"
+    },
+    {
+      "id": "expansion1:star_dorrit_3",
+      "name": "First Glint III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Silvered Footman and a Glass Gaze in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:silvered_footman"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:glass_gaze"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dorrit"
+    },
+    {
+      "id": "expansion1:star_dorrit_4",
+      "name": "Splinters",
+      "rarity": "legendary",
+      "text": "When one of your Reflections shatters, deal 1 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dorrit"
+    },
+    {
+      "id": "expansion1:star_dorrit_5",
+      "name": "Hairline Cracks",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to each of your Reflections.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_reflections",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dorrit"
+    },
+    {
+      "id": "expansion1:star_dorrit_6",
+      "name": "Endless Hall",
+      "rarity": "legendary",
+      "text": "When one of your Reflections shatters, the ally it showed casts a new one (once a round).",
+      "abilities": [
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "reflect",
+              "target": "event_unit"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_dorrit"
+    }
+  ]
+}

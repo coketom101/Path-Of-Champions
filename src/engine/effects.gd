@@ -254,6 +254,8 @@ static func targets(c, spec, ctx):
 			return ["nexus%d" % p]
 		"enemy_nexus":
 			return ["nexus%d" % (1 - p)]
+		"enemy_reflections":
+			return c.board_ids(1 - p).filter(func(uid): return int(c.find_unit(uid).get("reflector", -1)) == p)
 	c.fail("Unknown target: " + str(spec))
 	return []
 
@@ -348,8 +350,15 @@ static func run(c, effect, ctx, depth = 0):
 						break
 				c.draw_card(who, false, wanted)
 		"summon":
+			# side: "own" (default), "enemy" (a gift for the opponent) or "fewer" (whichever side has fewer units, ties: own).
+			var who = p
+			match effect.get("side", "own"):
+				"enemy":
+					who = 1 - p
+				"fewer":
+					who = 1 - p if c.players[1 - p]["board"].size() < c.players[p]["board"].size() else p
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
-				c.summon(p, effect["card"])
+				c.summon(who, effect["card"])
 		"create":
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.create_in_hand(p, effect["card"])
@@ -493,6 +502,10 @@ static func run(c, effect, ctx, depth = 0):
 				var into = targets(c, effect.get("into", "strongest_other_ally"), sub)
 				if not into.is_empty() and into[0] != d:
 					c.graft(donor, c.find_unit(into[0]))
+		"reflect":
+			# Each target unit casts its Reflection onto the enemy's board (Combat.reflect).
+			for t in targets(c, effect.get("target", "self"), ctx):
+				c.reflect(c.find_unit(t))
 		"outfit":
 			# Gives each target unit a random ladder item of that rarity (Gilda's Outfit).
 			for t in targets(c, effect.get("target", "chosen"), ctx):

@@ -63,10 +63,23 @@ FINAL_LOOKS.update({
                           "army that marches past her stall, a grindstone throwing a fountain of golden sparks",
     "expansion1:peregrine_3": "floating calmly in the fen night inside a vast spiral of glowing charms and threads, every charm blazing gold and violet, "
                               "fate threads running from her needle to distant figures",
+    "expansion1:agathe_3": "standing on a stilt walkway above a night marsh holding a huge blazing lantern aloft, a long procession of soldiers, "
+                           "wisps and stray creatures crossing the water toward her light",
+    "expansion1:dorrit_3": "in the centre of a vast hall of mirrors where every pane holds a different reflected warrior stepping out of the glass, "
+                           "shards of light circling her like a halo",
 })
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
+    "expansion1:bog_mite": "a tiny round marsh beetle with a faintly glowing back, wandering across a mossy log toward a distant lantern",
+    "expansion1:fen_wisp": "a small pale-green will-o-wisp spirit with a wispy tail drifting over dark fen water at night",
+    "expansion1:bog_gift": "a wicker basket of glowing marsh beetles left on the doorstep of an enemy camp at dusk",
+    "expansion1:wisp_procession": "a winding line of pale will-o-wisps drifting across a misty marsh path between two camps",
+    "expansion1:whispered_promise": "a hooded marsh witch whispering into the ear of an armoured enemy soldier who glances back at his own camp",
+    "expansion1:glass_gaze": "a soldier staring into a tall standing mirror as his reflection steps out the other side onto a battlefield",
+    "expansion1:shatterpoint": "a tall mirror on a battlefield exploding into a burst of glittering shards, a reflected warrior breaking apart",
+    "expansion1:hall_of_mirrors": "a long glass gallery on a windswept salt coast lined with tall silver mirrors reflecting armed figures",
+    "base:reflection": "a pale translucent glass copy of a soldier standing on a battlefield, cracks running through its mirrored surface",
     "base:call_out": "a soldier pointing his sword across a muddy field straight at an enemy knight, both glaring, everyone else stepping back",
     "base:blood_feud": "two old family banners burning side by side over a skirmish in a marsh village, red light on clashing swords",
     "base:lay_eggs": "a cluster of glistening amber eggs laid in the hollow of a warrior's shield, faint shapes moving inside",
@@ -384,6 +397,12 @@ CHAMPION_LOOKS = {
                                    "tiny dangling charms, beads and buttons, threading a glowing bead on a needle in a misty fenland hut",
                                    "hundreds of charms on strings swaying around her, a few of them blazing gold and violet with luck, will-o-wisps drifting "
                                    "through the fen outside"),
+    "expansion1:champ_agathe": ("a tall thin middle-aged marsh woman with long dark braids threaded with reeds, a moss-green hooded cloak and a "
+                                "staff hung with small glass lanterns, standing on a rickety stilt walkway over a misty fen at dusk",
+                                "pale will-o-wisps drifting toward her lanterns from across the water, and silhouettes of soldiers following them"),
+    "expansion1:champ_dorrit": ("a short stocky young woman glassblower with cropped copper hair, leather gauntlets and a glowing blowpipe, a long "
+                                "apron dusted with white sand, standing in a seaside glass workshop full of tall silver mirrors",
+                                "mirrors around her each holding a different reflected warrior, one stepping out of the glass, salt wind and sea light"),
     "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
                          "hermit figures, walking slowly across a wide windswept steppe at dawn",
                          "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),

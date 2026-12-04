@@ -83,7 +83,9 @@
         "omen",
         "spellbound",
         "ascendant",
-        "inspire"
+        "inspire",
+        "fickle",
+        "reflect"
       ]
     },
     "condition": {
@@ -448,7 +450,8 @@
             "gain_gold",
             "outfit",
             "hone",
-            "talisman"
+            "talisman",
+            "reflect"
           ]
         },
         "target": {
@@ -479,7 +482,8 @@
             "stunned_enemies",
             "attacking_allies",
             "strongest_other_ally",
-            "weakest_other_ally"
+            "weakest_other_ally",
+            "enemy_reflections"
           ]
         },
         "into": {
@@ -561,7 +565,8 @@
         "side": {
           "enum": [
             "enemy",
-            "own"
+            "own",
+            "fewer"
           ]
         },
         "cards": {
@@ -956,7 +961,9 @@
             "ally_grafted",
             "on_struck",
             "ally_honed",
-            "talisman_rolled"
+            "talisman_rolled",
+            "ally_joins",
+            "reflection_shatters"
           ]
         },
         "conditions": {
@@ -1264,6 +1271,10 @@
           "minimum": 0,
           "maximum": 3,
           "description": "Talismans that land on this unit roll this many rarities higher"
+        },
+        "fickle_anchor": {
+          "type": "boolean",
+          "description": "Fickle units on this unit's side don't cross over while it is on the board"
         }
       },
       "allOf": [

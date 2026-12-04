@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_agathe",
+      "name": "Agathe Gloamwick",
+      "card": "expansion1:agathe",
+      "region": "Hollowfen",
+      "homeland": "Wickmere",
+      "description": "Agathe hangs lanterns over the marsh paths, and whatever follows the light ends up at her door. Soldiers, wisps, the odd lost goat: she has never asked anyone to change sides. They just do.",
+      "playstyle": "tempo",
+      "themes": [
+        "swarm",
+        "engine"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_agathe",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_wickmere_lamp",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:marsh_lantern",
+        "expansion1:bog_gift"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:marsh_lantern",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Marsh Lanterns start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:wisp_herder"
+            ]
+          },
+          "text": "Add a Wisp Herder to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_wickmere_lamp"
+            ]
+          },
+          "text": "Unlock the Wickmere Lamp relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:agathe",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:whispered_promise",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Whispered Promises start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wisp_herder",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Wisp Herders start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_dorrit",
+      "name": "Dorrit Glasswright",
+      "card": "expansion1:dorrit",
+      "region": "Saltspire",
+      "homeland": "Glassmouth",
+      "description": "Dorrit blows glass from the white sand of Glassmouth, and every pane she sells shows a little more than it should. Her enemies find their own ranks full of strangers wearing her friends' faces. Breaking them is the whole point.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_dorrit",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_cracked_hand_mirror",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:silvered_footman",
+        "expansion1:glass_gaze"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:silvered_footman",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Silvered Footmen start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:looking_glass_lancer"
+            ]
+          },
+          "text": "Add a Looking-Glass Lancer to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_cracked_hand_mirror"
+            ]
+          },
+          "text": "Unlock the Cracked Hand Mirror relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:dorrit",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:glass_gaze",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Glass Gazes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:looking_glass_lancer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Looking-Glass Lancers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

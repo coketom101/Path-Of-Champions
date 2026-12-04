@@ -23,7 +23,7 @@ const STYLES = {
 	"corrupted": "veins", "sunder": "cracks", "impact": "impact", "rivalry": "reticle", "spellbound": "runes",
 	"momentum": "streaks", "grudge": "shadow", "scavenger": "dread", "ascendant": "halo", "mantle": "halo",
 	"afterimage": "ghost", "brood": "veins", "evolve": "regrowth", "augment": "runes", "warcry": "sparks",
-	"oathbound": "gilded_thin",
+	"oathbound": "gilded_thin", "fickle": "spectral", "reflect": "ward",
 }
 # Statuses that are not keywords: what a frozen, stunned or silenced unit looks like.
 const STATUS_STYLES = {"frostbite": "frost", "stun": "daze", "silence": "hush"}

@@ -62,6 +62,8 @@ GLYPHS = {
     "ember": "a glowing coal with rising sparks",
     "brood": "a cluster of three small eggs",
     "pickpocket": "a hand slipping a coin out of a pouch",
+    "fickle": "a will-o-wisp flame drifting between two arrows pointing opposite ways",
+    "reflect": "a hand mirror showing a second faint figure",
     "muster": "a war horn with sound rings",
     "herald": "a long trumpet with a hanging banner",
     "echo_of_legend": "a star with three fading echo rings",

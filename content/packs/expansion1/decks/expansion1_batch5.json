@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_agathe",
+      "name": "Lantern-Keeper (starter)",
+      "champion": "expansion1:agathe",
+      "format": "starter",
+      "cards": {
+        "expansion1:agathe": 2,
+        "expansion1:marsh_lantern": 3,
+        "expansion1:bog_gift": 3,
+        "expansion1:wisp_procession": 2,
+        "expansion1:wisp_herder": 2,
+        "expansion1:whispered_promise": 3,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "expansion1:starter_dorrit",
+      "name": "Mirror-Maker (starter)",
+      "champion": "expansion1:dorrit",
+      "format": "starter",
+      "cards": {
+        "expansion1:dorrit": 2,
+        "expansion1:silvered_footman": 3,
+        "expansion1:mirror_polisher": 3,
+        "expansion1:glass_gaze": 2,
+        "expansion1:shatterpoint": 2,
+        "expansion1:looking_glass_lancer": 2,
+        "expansion1:hall_of_mirrors": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 2,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

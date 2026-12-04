@@ -681,6 +681,29 @@
           ]
         }
       ]
+    },
+    {
+      "id": "fickle",
+      "name": "Fickle",
+      "ai_value": 0.3,
+      "text": "Round Start: If the other side has fewer units than mine, I cross over, join them and stop being Fickle."
+    },
+    {
+      "id": "reflect",
+      "name": "Reflect",
+      "ai_value": 0.6,
+      "text": "When summoned, I cast my Reflection onto the enemy's board: a glass copy with my Power, 1 Health, no abilities and Vulnerable. When it dies, I gain my own Power and Health again and you draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reflect",
+              "target": "self"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

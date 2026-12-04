@@ -43,6 +43,7 @@ const GLOOM_NEXUS = 10
 const EVOLVE_KEYWORDS = 6
 const LEGACY_CAP = 10    # Legacy remembers at most this much extra Power and Health per card
 const VOLLEY_CARD = "base:volley_blade"
+const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -1433,6 +1434,67 @@ func steal_unit(p, u):
 	_log("P%d: seized %s" % [p, card(u["card"])["name"]])
 	_broadcast(p, "you_steal", {"event_unit": u["uid"], "event_card": u["card"]})
 
+# Moves a unit to the other side of the board (Fickle). Fires ally_joins for its new side.
+func switch_side(u):
+	var to = 1 - u["owner"]
+	if not has_room(to):
+		return
+	players[u["owner"]]["board"].erase(u)
+	remove_from_combat(u["uid"])
+	u["owner"] = to
+	u["rival"] = -1
+	players[to]["board"].append(u)
+	mark_rival(u)
+	_count(to, "units_joined", 1)
+	_log("P%d: %s crosses over" % [to, card(u["card"])["name"]])
+	_broadcast(to, "ally_joins", {"event_unit": u["uid"], "event_card": u["card"]})
+
+# Fickle: at Round Start each Fickle unit crosses to the other side if that side has fewer units, and stops being
+# Fickle (a unit defects once). A side with a unit whose card has "fickle_anchor" keeps its own Fickle units.
+func _fickle_drift():
+	for p in range(2):
+		if players[p]["board"].any(func(x): return card(x["card"]).get("fickle_anchor", false)):
+			continue
+		for u in players[p]["board"].duplicate():
+			if u["owner"] == p and has_kw(u, "fickle") and players[1 - p]["board"].size() < players[p]["board"].size() and has_room(1 - p):
+				_remove_kw(u, "fickle")
+				switch_side(u)
+
+# Reflect: summons a glass copy of u on the enemy's board (u's current Power, 1 Health, no abilities, Vulnerable).
+# When it dies, u gains u's Power and Health as they were when it was cast (see _shatter).
+# Player counter small_reflections: the copy has 1 Power too but still pays out in full.
+func reflect(u) -> Variant:
+	if u == null or u.has("reflection_of"):
+		return null
+	var foe = 1 - u["owner"]
+	var r = summon(foe, REFLECTION_CARD)
+	if r == null:
+		return null
+	var pw = power_of(u)
+	var hp = max(1, health_of(u))
+	var small = int(players[u["owner"]]["counters"].get("small_reflections", 0)) > 0
+	r["power"] = 1 if small else pw
+	r["health"] = 1
+	r["reflection_of"] = u["uid"]
+	r["reflector"] = u["owner"]
+	r["pays"] = [pw, hp]
+	_log("%s casts its Reflection" % card(u["card"])["name"])
+	return r
+
+# A Reflection died: its original (if still on its side) grows by the Reflection's stats and its owner draws 1.
+func _shatter(r):
+	var p = int(r.get("reflector", 1 - r["owner"]))
+	var orig = find_unit(r["reflection_of"])
+	var info = {"event_unit": -1, "event_card": ""}
+	if orig != null and orig["owner"] == p:
+		orig["power"] += int(r["pays"][0])
+		orig["health"] += int(r["pays"][1])
+		info = {"event_unit": orig["uid"], "event_card": orig["card"]}
+	_count(p, "reflections_shattered", 1)
+	_log("A Reflection shatters")
+	draw_card(p)
+	_broadcast(p, "reflection_shatters", info)
+
 # Capture: the holder takes another unit off the board and keeps it inside itself (u["captured"]).
 # The captured unit comes back to its owner's board when the holder dies, is recalled or obliterated.
 func capture(holder, u):
@@ -1678,6 +1740,8 @@ func _check_deaths():
 				if u["equip"] != "":
 					_return_equipment(p, u["equip"], u["equip_round"])
 				release_captured(u)
+				if u.has("reflection_of"):
+					_shatter(u)
 				# Rivalry: a unit whose Rival dies grows and marks a new Rival.
 				for e in players[1 - p]["board"]:
 					if e.get("rival", -1) == u["uid"] and has_kw(e, "rivalry"):
@@ -2039,6 +2103,7 @@ func _start_round():
 				_log("%s withers (%d)" % [card(u["card"])["name"], w])
 			if has_kw(u, "rivalry") and rival_of(u) == null:
 				mark_rival(u)
+	_fickle_drift()
 	_check_deaths()
 	_round_starting = true
 	for p in [attacker, 1 - attacker]:
