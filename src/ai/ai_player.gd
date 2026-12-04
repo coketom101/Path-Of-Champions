@@ -263,8 +263,8 @@ static func _harmful(c, kw):
 	return HARMFUL_KEYWORDS.has(kw) or c.db.keywords.get(kw, {}).get("harmful", false)
 
 # Targets that are your own side (for effects whose target is a group rather than the chosen unit).
-const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies"]
-const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_enemy"]
+const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies", "attacking_allies"]
+const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_enemy", "frostbitten_enemies", "stunned_enemies"]
 const MULTI_PICKS = {"chosen": 0, "chosen2": 1, "chosen3": 2, "all_chosen": -1}
 
 func _best_play(c, p) -> Variant:

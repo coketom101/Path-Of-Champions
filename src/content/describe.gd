@@ -20,6 +20,8 @@ static func value(db, v) -> String:
 		return "[%s on %s]" % [kw, Vocab.TARGETS.get(v.get("of", "self"), "?")]
 	if v.has("spent"):
 		return "[N spent]"
+	if v.has("event_cost"):
+		return "[cost of that card]"
 	if v.has("nexus"):
 		return "[%s Nexus health]" % ("your" if v["nexus"] == "own" else "enemy")
 	var symbols = {"add": " + ", "mul": " x ", "sub": " - ", "div": " / "}

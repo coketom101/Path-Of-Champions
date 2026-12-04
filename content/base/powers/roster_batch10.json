@@ -94,77 +94,41 @@
     },
     {
       "id": "base:star_rosalind_6",
-      "name": "Grand Finale",
+      "name": "Duet",
       "rarity": "legendary",
-      "text": "Round End: If you played both a unit and a spell this round, grant all allies +1|+1.",
+      "text": "Rosalind sings both parts. In Anthem or Crescendo, when you cast a spell, deal 1 to the weakest enemy. In Dirge or Requiem, when you play a unit, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "gf_u",
-              "amount": {
-                "sub": [
-                  0,
-                  {
-                    "counter": "gf_u"
-                  }
-                ]
-              }
-            },
-            {
-              "op": "add_counter",
-              "counter": "gf_s",
-              "amount": {
-                "sub": [
-                  0,
-                  {
-                    "counter": "gf_s"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "gf_u",
+              "op": "damage",
+              "target": "weakest_enemy",
               "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "event_card_type",
-              "card_type": "unit"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_2"
+                }
+              ]
             }
           ]
         },
         {
           "trigger": "card_played",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "gf_s",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_type",
-              "card_type": "spell"
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
           "effects": [
             {
               "op": "buff",
-              "target": "all_allies",
+              "target": "event_unit",
               "power": 1,
               "health": 1,
               "duration": "permanent"
@@ -172,20 +136,21 @@
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "counter": "gf_u"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "event_card_type",
+              "card_type": "unit"
             },
             {
-              "type": "compare",
-              "left": {
-                "counter": "gf_s"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_dirge"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_dirge_2"
+                }
+              ]
             }
           ]
         }
@@ -239,10 +204,30 @@
     },
     {
       "id": "base:star_hesper_6",
-      "name": "Crackling Air",
+      "name": "Storm Front",
       "rarity": "legendary",
-      "text": "Round Start: If you have 8 or more Charge, deal 1 to all enemies.",
+      "text": "Round Start and when you cast a spell: Add 1 more Charge. Round Start: With 6 or more Charge, deal 1 to all enemies.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -259,7 +244,7 @@
                 "counter": "charge"
               },
               "op": ">=",
-              "right": 8
+              "right": 6
             }
           ]
         }

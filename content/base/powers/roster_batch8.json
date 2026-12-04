@@ -62,24 +62,36 @@
     },
     {
       "id": "base:star_aldous_6",
-      "name": "Paid in Full",
+      "name": "Blood Ledger",
       "rarity": "legendary",
-      "text": "The first time your Nexus drops to half: Heal it 6 and grant all allies +2|+2.",
+      "text": "Round End: Drain 1 from the enemy Nexus for every 4 Toll you have paid this battle (up to 4).",
       "abilities": [
         {
-          "trigger": "nexus_half",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 6
-            },
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": {
+                "min": [
+                  4,
+                  {
+                    "div": [
+                      {
+                        "counter": "toll"
+                      },
+                      4
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "type": "counter_at_least",
+              "counter": "toll",
+              "value": 4
             }
           ]
         }
@@ -138,27 +150,36 @@
     },
     {
       "id": "base:star_mordaunt_6",
-      "name": "Nothing Sleeps",
+      "name": "Dread Dominion",
       "rarity": "legendary",
-      "text": "When an ally with Fearsome strikes the enemy Nexus, draw 1. Twice each round.",
+      "text": "When you summon an ally, grant it Fearsome. Round Start: With 3 or more Dread, Stun the strongest enemy.",
       "abilities": [
         {
-          "trigger": "ally_strikes_nexus",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "fearsome",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "fearsome"
+              "type": "counter_at_least",
+              "counter": "dread",
+              "value": 3
             }
-          ],
-          "restriction": {
-            "per_round": 2
-          }
+          ]
         }
       ],
       "kind": "star_power",
@@ -224,17 +245,25 @@
     },
     {
       "id": "base:star_corra_6",
-      "name": "Nothing Is Wasted",
+      "name": "A Dragon's Hoard",
       "rarity": "legendary",
-      "text": "Round Start: If you have 8 or more cards in hand, reduce the cost of the costliest card in your hand by 2.",
+      "text": "Round Start: Draw 1. Round End: If you have 10 cards in hand, the hoard is complete: you win.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "reduce_cost",
-              "cards": "costliest_hand_card",
-              "amount": 2
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "a dragon's hoard"
             }
           ],
           "conditions": [
@@ -244,7 +273,7 @@
                 "count": "hand"
               },
               "op": ">=",
-              "right": 8
+              "right": 10
             }
           ]
         }
@@ -308,35 +337,27 @@
     },
     {
       "id": "base:star_liesl_6",
-      "name": "Waking Dream",
+      "name": "Night Loom",
       "rarity": "legendary",
-      "text": "Round End: Create a random one of Loose Thread, Dream Weft or Tapestry Golem in hand.",
+      "text": "Cards you create cost 1 less. Round Start: Conjure a spell that costs 3 or less.",
       "abilities": [
         {
-          "trigger": "round_end",
+          "trigger": "card_created",
           "effects": [
             {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "create",
-                    "card": "base:loose_thread"
-                  }
-                ],
-                [
-                  {
-                    "op": "create",
-                    "card": "base:dream_weft"
-                  }
-                ],
-                [
-                  {
-                    "op": "create",
-                    "card": "base:tapestry_golem"
-                  }
-                ]
-              ]
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 3
             }
           ]
         }

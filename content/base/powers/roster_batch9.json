@@ -53,10 +53,25 @@
     },
     {
       "id": "base:star_maren_6",
-      "name": "Spring Eternal",
+      "name": "Wellspring",
       "rarity": "legendary",
-      "text": "When you heal an ally, grant it +1|+0. Twice each round.",
+      "text": "Round End: Heal all allies 2 and your Nexus 2. When you heal an ally, grant it +1|+1. Three times each round.",
       "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        },
         {
           "trigger": "you_heal",
           "effects": [
@@ -64,7 +79,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -74,7 +89,7 @@
             }
           ],
           "restriction": {
-            "per_round": 2
+            "per_round": 3
           }
         }
       ],
@@ -136,21 +151,59 @@
     },
     {
       "id": "base:star_anselm_6",
-      "name": "High Water",
+      "name": "Full Tide",
       "rarity": "legendary",
-      "text": "Round End: Create a Turning Tide in hand. It costs 0.",
+      "text": "When you summon an ally, grant it +1|+1 for every 2 Returns you have (up to +3|+3). Round End: Create a Turning Tide in hand.",
       "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "min": [
+                  3,
+                  {
+                    "div": [
+                      {
+                        "counter": "returns"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              },
+              "health": {
+                "min": [
+                  3,
+                  {
+                    "div": [
+                      {
+                        "counter": "returns"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "returns",
+              "value": 2
+            }
+          ]
+        },
         {
           "trigger": "round_end",
           "effects": [
             {
               "op": "create",
               "card": "base:turning_tide"
-            },
-            {
-              "op": "reduce_cost",
-              "cards": "newest_hand_card",
-              "amount": 1
             }
           ]
         }
@@ -240,10 +293,21 @@
     },
     {
       "id": "base:star_oswin_6",
-      "name": "The Tide Keeps Time",
+      "name": "Abyssal Chorus",
       "rarity": "legendary",
-      "text": "Round End: If your deck has 5 or fewer cards, shuffle 3 Tide-Cell Novices into it.",
+      "text": "When you summon an ally, grant it Deep. Round End: If your deck has 5 or fewer cards, shuffle 3 Tide-Cell Novices into it.",
       "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "deep",
+              "duration": "permanent"
+            }
+          ]
+        },
         {
           "trigger": "round_end",
           "effects": [

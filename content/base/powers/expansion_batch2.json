@@ -57,29 +57,61 @@
     },
     {
       "id": "base:star_hollis_6",
-      "name": "City of Stone",
+      "name": "The City Rises",
       "rarity": "legendary",
-      "text": "Round End: If you have 3 or more landmarks, grant all allies +1|+1.",
+      "text": "When you play a landmark, create a Waymarker Stone in hand (once each round). When you have played 6 landmarks in a battle, the city is built: you win.",
       "abilities": [
         {
-          "trigger": "round_end",
+          "trigger": "card_played",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "add_counter",
+              "counter": "city_stones",
+              "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "landmarks"
-              },
-              "op": ">=",
-              "right": 3
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:waymarker_stone"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the city is built"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "city_stones",
+              "value": 6
             }
           ]
         }
@@ -140,31 +172,24 @@
     },
     {
       "id": "base:star_vesna_6",
-      "name": "Nothing Wasted",
+      "name": "Bonfire of Pages",
       "rarity": "legendary",
-      "text": "Round Start: Discard your cheapest card, then draw 2.",
+      "text": "When you discard a card, deal damage equal to its cost (at least 1) to the strongest enemy.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_discarded",
           "effects": [
             {
-              "op": "discard",
-              "amount": 1,
-              "pick": "cheapest"
-            },
-            {
-              "op": "draw",
-              "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "hand"
-              },
-              "op": ">=",
-              "right": 1
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "max": [
+                  1,
+                  {
+                    "event_cost": true
+                  }
+                ]
+              }
             }
           ]
         }
@@ -213,21 +238,48 @@
     },
     {
       "id": "base:star_caius_6",
-      "name": "Endless Reflection",
+      "name": "Prism Storm",
       "rarity": "legendary",
-      "text": "The first spell you cast each round: create a copy of it in hand that costs 1 less.",
+      "text": "When you cast a spell, deal damage to the enemy Nexus equal to the number of spells you've cast this round, counting it (up to 3).",
       "abilities": [
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "copy_to_hand",
+              "op": "add_counter",
+              "counter": "prism_round",
               "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "min": [
+                  3,
+                  {
+                    "counter": "prism_round"
+                  }
+                ]
+              }
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "prism_round",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "prism_round"
+                  }
+                ]
+              }
+            }
+          ]
         }
       ],
       "kind": "star_power",
@@ -285,19 +337,24 @@
     },
     {
       "id": "base:star_tibbet_6",
-      "name": "The Whole Warren",
+      "name": "Hedge Tide",
       "rarity": "legendary",
-      "text": "Round End: If you have 5 or more allies, grant all allies +1|+0.",
+      "text": "Round Start: If you have fewer than 4 allies, summon Thistlings until you have 4.",
       "abilities": [
         {
-          "trigger": "round_end",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "summon",
+              "card": "base:thistling",
+              "count": {
+                "sub": [
+                  4,
+                  {
+                    "count": "allies"
+                  }
+                ]
+              }
             }
           ],
           "conditions": [
@@ -306,8 +363,8 @@
               "left": {
                 "count": "allies"
               },
-              "op": ">=",
-              "right": 5
+              "op": "<",
+              "right": 4
             }
           ]
         }

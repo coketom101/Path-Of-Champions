@@ -33,6 +33,8 @@ const TARGETS = {
 	"all_enemies": "all enemies", "all_units": "all units", "all_equipped_allies": "equipped allies", "random_ally": "a random ally",
 	"random_enemy": "a random enemy", "ally_champions": "your champions", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
 	"strongest_enemy": "the strongest enemy", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
+	"frostbitten_enemies": "each Frostbitten enemy", "stunned_enemies": "each Stunned enemy",
+	"attacking_allies": "your attacking allies",
 	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
 }
 

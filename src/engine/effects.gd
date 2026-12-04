@@ -10,7 +10,7 @@ const MAX_DEPTH = 8
 #   5 | {"counter": name, "scope": "game"|"adventure"} | {"count": what} | {"stat": "power"|"health", "of": target}
 #   {"round": true} | {"nexus": "own"|"enemy"} | {"random": [min, max]}
 #   {"stacks": keyword, "of": target (default "self")} | {"spent": true} (stacks spent by spend_stacks)
-#   {"stat": "cost", "of": target} (a unit's card cost)
+#   {"stat": "cost", "of": target} (a unit's card cost) | {"event_cost": true} (cost of the event card)
 #   {"add": [...]} {"mul": [...]} {"sub": [a, b]} {"div": [a, b]} {"min": [...]} {"max": [...]}
 static func value(c, v, ctx, depth = 0) -> int:
 	if typeof(v) == TYPE_INT:
@@ -36,6 +36,10 @@ static func value(c, v, ctx, depth = 0) -> int:
 		return c.stacks_of(su, v["stacks"])
 	if v.has("spent"):
 		return int(ctx.get("spent", 0))
+	if v.has("event_cost"):
+		# The cost of the event card (the card discarded, played, cast or created), hand changes included.
+		var ec = str(_event_card(c, ctx))
+		return int(c.card(ec).get("cost", 0)) if ec != "" and c.db.materialize(ec) else 0
 	if v.has("stat"):
 		var ts = targets(c, v.get("of", "event_unit"), ctx)
 		var u = c.find_unit(ts[0]) if not ts.is_empty() else null
@@ -218,6 +222,17 @@ static func targets(c, spec, ctx):
 			return _random_one(c, c.board_ids(p))
 		"ally_champions":
 			return c.board_ids(p).filter(func(uid): return c.is_champion(c.find_unit(uid)))
+		# Six-star rework: enemies with a status, and your allies in the current attack.
+		"frostbitten_enemies":
+			return c.board_ids(1 - p).filter(func(uid): return c.find_unit(uid).get("frozen", false))
+		"stunned_enemies":
+			return c.board_ids(1 - p).filter(func(uid): return c.find_unit(uid).get("stunned", false))
+		"attacking_allies":
+			var ids = []
+			for a in c.attacks:
+				if c.attacking_player == p and c.find_unit(a["attacker"]) != null:
+					ids.append(a["attacker"])
+			return ids
 		"strongest_ally":
 			return _extreme(c, c.board_ids(p), true)
 		"weakest_ally":

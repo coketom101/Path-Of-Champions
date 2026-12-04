@@ -59,28 +59,10 @@
     },
     {
       "id": "expansion1:star_dain_6",
-      "name": "No Equal",
+      "name": "Blood Feud",
       "rarity": "legendary",
-      "text": "When you summon an ally with Rivalry, grant it +1|+1. Round Start: Grant your strongest ally Rivalry.",
+      "text": "Round Start: Grant your strongest ally Rivalry. Round End: If your allies have defeated 6 Rivals this battle, you win.",
       "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "rivalry"
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
@@ -89,6 +71,22 @@
               "target": "strongest_ally",
               "keyword": "rivalry",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "a blood feud settled"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "rivals_defeated",
+              "value": 6
             }
           ]
         }
@@ -157,7 +155,7 @@
       "id": "expansion1:star_vessa_6",
       "name": "Endless Hive",
       "rarity": "legendary",
-      "text": "The first ally you summon each round gets Brood 1. Your Broodlings get +1|+1.",
+      "text": "When you summon a Broodling, give it Brood 1 and +1|+0 (so each Broodling hatches another when it dies).",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -167,20 +165,12 @@
               "target": "event_unit",
               "keyword": "brood",
               "amount": 1
-            }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
+            },
             {
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ],
@@ -246,10 +236,21 @@
     },
     {
       "id": "expansion1:star_hallam_6",
-      "name": "The Order Endures",
+      "name": "Oath Eternal",
       "rarity": "legendary",
-      "text": "When your champion attacks, grant your allies with Legacy +1|+0. Round Start: Grant your weakest ally Oathbound.",
+      "text": "Round Start: Grant all allies Oathbound. When your champion attacks, grant your allies with Legacy +1|+1.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "oathbound",
+              "duration": "permanent"
+            }
+          ]
+        },
         {
           "trigger": "ally_attacks",
           "effects": [
@@ -257,7 +258,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent",
               "with_keyword": "legacy"
             }
@@ -270,17 +271,6 @@
           "restriction": {
             "per_round": 1
           }
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "oathbound",
-              "duration": "permanent"
-            }
-          ]
         }
       ],
       "kind": "star_power",
@@ -326,28 +316,24 @@
     },
     {
       "id": "expansion1:star_ebba_6",
-      "name": "Endless Ranks",
+      "name": "The Line Holds",
       "rarity": "legendary",
-      "text": "Game Start: Create a Muster Horn in hand. Round Start: Recruit a unit that costs 1.",
+      "text": "When an ally dies, recruit a unit that costs the same or less from your deck. Twice each round.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "base:muster_horn"
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "ally_dies",
           "effects": [
             {
               "op": "recruit",
               "count": 1,
-              "max_cost": 1
+              "max_cost": {
+                "event_cost": true
+              }
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",

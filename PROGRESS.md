@@ -602,3 +602,62 @@ Thomas asked for an art list and a free AI art tool.
 - Validator (tools/validate_content.py): new kinds, seed month, twists, mutators/start keys, level/stars/champion_offers ranges.
 - Bot sims (simulate_adventure.gd, 6 champions x 8 runs, level 1): Uncharted Road 21%, Draft Road 19% with suggested picks (22% before with random offers, 5% in 0.21). Level 20 with all stars: Monthly Trial 12/12, Nightmare of the Week 6/12. Starfall Trial 4/12, Starless Road 1/12. Small samples; the monthly could be harder for maxed champions.
 - Verified: tests/suites/modes_extra.gd (7 tests): twists, monthly seed and attempts, the weekly Nightmare copy, fixed level and stars, draft offers and rerolls, Wild Draft offers and the screens.
+## Six-star rework (2026-12-04)
+Thomas asked for every 6-star power to feel game-changing and build-defining. All 51 champions (40 base, 3 Astralab, 8 Expansion 1) got a new, original 6-star power: some change the level-up (Corvin keeps both paths' gifts, Kaito and Specimen V climb faster, Hesper charges twice as fast), some add a way to win (Kael 8 kills, Rhoswen 12 blocks, Hollis 6 landmarks, Corra a full hand, Dain 6 Rivals, Idris an empty enemy deck before levelling, Tamsin's 13 Hours), and some change how the whole deck plays (Nerra's small allies are Elusive, Garrow absorbs every other unit, Vessa's Broodlings hatch forever, Hallam's whole order is Oathbound).
+- Source: tools/six_star_rework.py (base and Expansion 1; rewrites the powers in place by id, so constellations, art and saves keep working, and renames the 6-star node) and tools/balance_astralab.py (Astralab). Both are re-runnable; the JSON stays the source of truth after tuning.
+- Engine: new targets frostbitten_enemies, stunned_enemies, attacking_allies; new value {"event_cost": true} (cost of the event card). Schema, vocabulary, validators, describe and EFFECT_ENGINE.md updated. tools/simulate_adventure.gd takes stars=N (only main stars 1..N, no bonus stars) to compare star levels.
+- The new powers:
+  - Veyra: **Blood Tide**. Round Start: Grant all allies +0|+1 this round, then deal 1 to them. When an ally survives damage, drain 1 from the enemy Nexus. Twice each round.
+  - Orla: **Living Arsenal**. When you equip an ally, grant it Overwhelm and Tough. Round Start: Create an Iron Edge in hand, and Iron Edges in your hand cost 0.
+  - Kael: **Crowd's Verdict**. When an ally kills a unit, grant your champions +1|+0. When your allies have killed 8 units in a battle, the crowd crowns you: you win.
+  - Ysolde: **Shattering Cold**. Round End: Deal 3 to each Frostbitten enemy. When an allied countdown ends, Frostbite the strongest enemy.
+  - Tamsin: **The Thirteenth Hour**. Each card you play adds 1 Hour, and each spell you cast adds 1 more. At 13 Hours, the clock strikes: deal 13 to the enemy Nexus (once per battle).
+  - Corvin: **Both Shores**. Game Start: Count 1 allied and 1 enemy death toward Corvin's level-up. Once Corvin levels up, he keeps the gift of the path he didn't take. Lord of the Fen: when an enemy dies, summon a Bone Wisp (twice each round). The Ferryman: Round End: revive your most recently dead ally.
+  - Nerra: **Undercurrent**. When you summon an ally with 3 or less Power, grant it Elusive.
+  - Kaito: **Summit Unending**. Game Start: Add 2 Ascension. Round Start: Add 1 Ascension. Then, with 12 or more Ascension, grant your champions +2|+2 and deal 1 to all enemies.
+  - Varek: **Duel to the Last**. When an ally kills a unit, add 1 Pride. With 8 or more Pride, your champions have Double Attack.
+  - Gorm: **Devour**. Round End: If Gorm has levelled up, he devours the weakest enemy (kill it) and you heal your Nexus 2.
+  - Sorvane: **The Legion Returns**. Round End: Summon a Legion Soldier for each allied Soldier that died this round (up to 4).
+  - Specimen V: **Hunger of the Vat**. When an enemy dies, add 1 Assimilated and grant your champions +1|+1. Twice each round.
+  - Grask: **Blood Frenzy**. Round Start: Grant all allies +1|+1 this round, then deal 1 to them. When an ally survives damage, add 1 Rage. Three times each round.
+  - Vel'Zhar: **Rift Bloom**. Round Start: Corrupted enemies take 1 more damage. When a Corrupted enemy dies, Corrupt a random enemy.
+  - Hessa: **Every Blade Remembers**. Round Start: Forge all your allies 1 and grant them +0|+1.
+  - Mirela: **The Ninth Star**. The ninth time you Foresee in a battle, the stars align: deal 9 to the enemy Nexus and grant all allies +2|+2.
+  - Lio: **Echoing Verse**. The first two spells you cast each round are cast again.
+  - Rhoswen: **The Dawn Comes**. When your allies have blocked 12 times in a battle, the night is over: you win.
+  - Tova: **Shoulder to Shoulder**. When an ally attacks, grant all attacking allies +1|+0 this round. Three times each round.
+  - Skarn: **Junk to Treasure**. When you discard a card, reduce the cost of the costliest card in your hand by 1. Three times each round.
+  - Oren: **Pack Spirit**. Round Start: Your allies share Oren's mask this round. Stag: Quick Attack. Serpent: Elusive. Bear: +0|+2 and Tough.
+  - Brisa: **Kindred Shield**. Round Start: Heal all allies fully. The first time each round you cast a spell on an ally, grant all allies Barrier this round.
+  - Idris: **Every Page Burns**. When your opponent draws a card, they discard the top card of their deck too (it counts as a page unwritten). Round End: If their deck is empty, you win.
+  - Sefa: **The Long Night Ends**. Once per battle, Round End: If 8 or more allies have died this battle, revive your 6 most recently dead allies.
+  - Hollis: **The City Rises**. When you play a landmark, create a Waymarker Stone in hand (once each round). When you have played 6 landmarks in a battle, the city is built: you win.
+  - Vesna: **Bonfire of Pages**. When you discard a card, deal damage equal to its cost (at least 1) to the strongest enemy.
+  - Caius: **Prism Storm**. When you cast a spell, deal damage to the enemy Nexus equal to the number of spells you've cast this round, counting it (up to 3).
+  - Tibbet: **Hedge Tide**. Round Start: If you have fewer than 4 allies, summon Thistlings until you have 4.
+  - Rosalind: **Duet**. Rosalind sings both parts. In Anthem or Crescendo, when you cast a spell, deal 1 to the weakest enemy. In Dirge or Requiem, when you play a unit, grant it +1|+1.
+  - Hesper: **Storm Front**. Round Start and when you cast a spell: Add 1 more Charge. Round Start: With 6 or more Charge, deal 1 to all enemies.
+  - Garrow: **The Mountain Takes**. While Garrow is on the board, when you summon a non-champion ally, your champions absorb it: they gain its Power and Health and it is obliterated.
+  - Ilse: **Second Light**. When you play your first card each round (not a champion), create a copy of it in hand.
+  - Kettu: **Mountain Wakes**. Round Start: Gain 1 mana gem. Then, with 10 mana gems, reduce the cost of units in your hand by 2.
+  - Aldous: **Blood Ledger**. Round End: Drain 1 from the enemy Nexus for every 4 Toll you have paid this battle (up to 4).
+  - Mordaunt: **Dread Dominion**. When you summon an ally, grant it Fearsome. Round Start: With 3 or more Dread, Stun the strongest enemy.
+  - Corra: **A Dragon's Hoard**. Round Start: Draw 1. Round End: If you have 10 cards in hand, the hoard is complete: you win.
+  - Liesl: **Night Loom**. Cards you create cost 1 less. Round Start: Conjure a spell that costs 3 or less.
+  - Maren: **Wellspring**. Round End: Heal all allies 2 and your Nexus 2. When you heal an ally, grant it +1|+1. Three times each round.
+  - Anselm: **Full Tide**. When you summon an ally, grant it +1|+1 for every 2 Returns you have (up to +3|+3). Round End: Create a Turning Tide in hand.
+  - Oswin: **Abyssal Chorus**. When you summon an ally, grant it Deep. Round End: If your deck has 5 or fewer cards, shuffle 3 Tide-Cell Novices into it.
+  - Aurelian: **Every Blade Judges**. When you summon an ally, grant it Judgement.
+  - Eternus: **The Hour Approaches**. Round Start: Awakening equal to the round number.
+  - Malachar: **Reckoning**. Round End: Deal 1 to the enemy Nexus for each card your opponent played this round (up to 4).
+  - Tansy (Expansion 1): **Grand Larceny**. Cards you steal cost 2 less. Round Start: If Tansy has levelled up, Filch 1 from the top of the enemy deck.
+  - Seren (Expansion 1): **Storm of Edges**. When an ally attacks, Volley 1 (three times each round). When a Spectral Blade strikes the enemy Nexus, deal 1 more to it.
+  - Brannoc (Expansion 1): **Wildfire**. Round Start: Grant all allies 1 Ember. The first time each round an ally strikes the enemy Nexus, grant all allies 1 Sunder.
+  - Oriel (Expansion 1): **The Long Season**. Round Start: Each ally with Bloom gains 1 more Bloom and each enemy with Wither gains 1 more Wither. Then grant your weakest ally 1 Bloom and give the strongest enemy 1 Wither.
+  - Dain (Expansion 1): **Blood Feud**. Round Start: Grant your strongest ally Rivalry. Round End: If your allies have defeated 6 Rivals this battle, you win.
+  - Vessa (Expansion 1): **Endless Hive**. When you summon a Broodling, give it Brood 1 and +1|+0 (so each Broodling hatches another when it dies).
+  - Hallam (Expansion 1): **Oath Eternal**. Round Start: Grant all allies Oathbound. When your champion attacks, grant your allies with Legacy +1|+1.
+  - Ebba (Expansion 1): **The Line Holds**. When an ally dies, recruit a unit that costs the same or less from your deck. Twice each round.
+- Balance at 6 stars (tools/simulate_adventure.gd, Nightmare: The Ashen Road, level 30, 30 runs, stars=5 vs stars=6): roster median 5 -> 14 wins, mean 7.4 -> 14.4. The old 6-star powers added about +3 on Ashen Road. Biggest lifts after tuning: Grask, Veyra, Tansy, Kaito, Nerra (big swings are the point of the power, but watch them); smallest: Rhoswen, Varek, Tova, Corvin, Hollis, Idris, Mordaunt, Lio (weak champions at Nightmare whose powers need a board to work). Tuned during the work: Veyra drains twice a round and her +0|+1 lasts the round; Grask's frenzy is +1|+1; Tansy only filches once levelled and stolen cards cost 2 less (was 0); Tamsin no longer makes free Ticking Shards (13 Hours instead of the 13th spell); Ilse's copy keeps its cost; Hessa adds +0|+1; win thresholds lowered for Kael, Rhoswen, Hollis, Varek and Mordaunt.
+- Outlier tuning asked by the coordinator (Ashen Road, level 10, 60 runs, no stars, after the regional starter decks): Sefa 50 -> 32 (2|3, levels at 3 Rekindled, levelled form revives 1 and grants +0|+1, Second Dawn costs 3, one Fen Revenant swapped for a Spark Whelp), Oren 48 -> 32 (levels at 6 masks, weaker Stag and Bear masks, starter swaps 3 Steppe Hounds and 2 Thornwild Elks for 3 Herbwives and 2 Bramble Snares), Varek 2 -> 13 (3 mana, 4|5, levels at 4 Pride, levelled 6|6), Tamsin 4 -> 15 (3|5, levels at 4 spells), Hollis 2 -> 14 (2 mana, 3|5, levels at 2 Cornerstones, levelled 5|6), Mirela 5 -> 23 (3|4, levels at 3 Foresees, levelled 5|5). Roster median there is about 17.
+- Tests: tests/suites/six_star.gd (15 tests, every new power); the two Corvin tests in run_tests.gd now test Both Shores.

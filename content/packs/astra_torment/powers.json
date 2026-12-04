@@ -209,25 +209,39 @@
     {
       "abilities": [
         {
+          "conditions": [
+            {
+              "left": {
+                "counter": "enemy_cards_played_round"
+              },
+              "op": ">=",
+              "right": 1,
+              "type": "compare"
+            }
+          ],
           "effects": [
             {
-              "amount": 1,
+              "amount": {
+                "min": [
+                  4,
+                  {
+                    "counter": "enemy_cards_played_round"
+                  }
+                ]
+              },
               "op": "damage",
               "target": "enemy_nexus"
             }
           ],
-          "restriction": {
-            "per_round": 1
-          },
-          "trigger": "enemy_plays"
+          "trigger": "round_end"
         }
       ],
       "champion": "astra_torment:champ_torment_king",
       "id": "astra_torment:star_malachar_6",
       "kind": "star_power",
-      "name": "Endless Torment",
+      "name": "Reckoning",
       "rarity": "legendary",
-      "text": "The first card your opponent plays each round deals 1 to their Nexus."
+      "text": "Round End: Deal 1 to the enemy Nexus for each card your opponent played this round (up to 4)."
     }
   ],
   "schema_version": 1
