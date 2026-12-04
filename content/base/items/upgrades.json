@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "items": [
+    {"id": "base:upgrade_honed", "name": "Honed", "rarity": "rare", "archetype": "upgrade", "applies_to": ["unit", "champion"],
+     "text": "Upgraded: +1|+1.", "power": 1, "health": 1},
+    {"id": "base:upgrade_refined", "name": "Refined", "rarity": "rare", "archetype": "upgrade", "applies_to": ["spell", "equipment", "landmark"],
+     "text": "Upgraded: costs 1 less.", "cost": -1}
+  ]
+}

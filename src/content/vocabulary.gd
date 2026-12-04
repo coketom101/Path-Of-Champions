@@ -139,15 +139,18 @@ const ART_MOTIFS = ["crown", "flame", "eye", "skull", "gear", "wave", "snowflake
 const CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"]
 const STAR_NODE_KINDS = ["star", "bonus", "regional", "custom"]
 const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"]
-const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"]
+const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
+	"upgrade", "removal", "treasure"]
+# A secret stop's "secret" conditions (adventure_run.secret_open).
+const SECRET_KEYS = ["elites", "gold", "powers", "nexus", "visited"]
 const AI_LEVELS = ["easy", "normal", "hard"]
 const QUEST_PERIODS = ["daily", "weekly", "monthly", "achievement"]
 # What quests and achievements count, from finished adventures (Goals.run_stats).
 const GOAL_STATS = ["adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
 	"cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels"]
-const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion"]
+const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion", "upgrade"]
 const COMBAT_NODE_TYPES = ["encounter", "elite", "boss"]
-const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies"]
+const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity"]
 const RESTRICTIONS = {"per_round": "times per round", "per_game": "times per battle", "per_adventure": "times per adventure"}
 
 # Default values the editor fills in when a new op or condition is picked.

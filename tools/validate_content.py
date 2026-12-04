@@ -11,7 +11,9 @@ UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy
                "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy"}
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
-NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"}
+NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
+              "upgrade", "removal", "treasure"}
+SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited"}
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
@@ -227,12 +229,14 @@ def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
 
 def validate_reward(r, where, cards, power_ids, pools):
     errs = []
-    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies"}
+    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity"}
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
     errs += [f"{where}: unknown card {c}" for c in r.get("cards", []) if c not in cards]
     errs += [f"{where}: unknown power {p}" for p in r.get("powers", []) if p not in power_ids]
-    if r.get("choose", "") not in ("", "card", "power", "relic", "item", "champion"):
-        errs.append(f"{where}: choose must be card, power, relic, item or champion")
+    if r.get("choose", "") not in ("", "card", "power", "relic", "item", "champion", "upgrade"):
+        errs.append(f"{where}: choose must be card, power, relic, item, champion or upgrade")
+    if r.get("min_rarity", "common") not in ("common", "rare", "epic", "legendary"):
+        errs.append(f"{where}: min_rarity must be common, rare, epic or legendary")
     if "copies" in r and r["copies"] not in (1, 2, 3):
         errs.append(f"{where}: copies must be 1 to 3")
     if r.get("pool") and r["pool"] not in pools:
@@ -286,6 +290,13 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
             errs += [f"{where}: unknown card {c}" for c in foe.get("hand", []) + foe.get("board", []) if c not in cards]
         if "reward" in n:
             errs += validate_reward(n["reward"], where, cards, power_ids, pools)
+        if "secret" in n:
+            sc = n["secret"]
+            if not isinstance(sc, dict) or not sc:
+                errs.append(f"{where}: secret must be an object of conditions")
+            else:
+                errs += [f"{where}: unknown secret condition {k}" for k in sc if k not in SECRET_KEYS]
+                errs += [f"{where}: secret needs unknown node {x}" for x in sc.get("visited", []) if x not in nodes]
         if n["type"] == "event":
             opts = n.get("event", {}).get("options", [])
             if not opts:

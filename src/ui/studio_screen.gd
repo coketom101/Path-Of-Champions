@@ -14,7 +14,8 @@ const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "re
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
-	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion"}
+	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
+	"upgrade": "upgrade", "removal": "removal", "treasure": "treasure"}
 const CURRENCY_LABELS = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const MAX_UI_DEPTH = 3
@@ -1526,8 +1527,34 @@ func _stop_form(form, d, n):
 			_int(form, "Powers for sale", shop, "powers", 0, 4)
 		"event":
 			_event_editor(form, n)
-	if t in ["encounter", "elite", "boss", "gold", "card", "power", "relic"]:
-		_reward_editor(form, n, "reward", "REWARD")
+		"removal":
+			_int(form, "Cards removed", n, "removals", 1, 5)
+	if t in ["encounter", "elite", "boss", "gold", "card", "power", "relic", "treasure"]:
+		_reward_editor(form, n, "reward", "REWARD" if t != "treasure" else "REWARD (none = 30 gold and a rare or better power)")
+	_secret_editor(form, n)
+
+# A secret stop stays hidden on the map until every condition set here holds (all 0 = a normal stop).
+func _secret_editor(form, n):
+	ui._add_label(form, "SECRET STOP (hidden until all set conditions hold; all 0 = always shown)", 13, UITheme.GOLD)
+	for pair in [["elites", "Elite battles won", 20], ["gold", "Gold held", 999], ["powers", "Powers held", 30], ["nexus", "Nexus health", 200]]:
+		var key = pair[0]
+		var row = _row(form, pair[1])
+		var spin = SpinBox.new()
+		spin.min_value = 0
+		spin.max_value = pair[2]
+		spin.value = int(n.get("secret", {}).get(key, 0))
+		spin.value_changed.connect(func(v):
+			var sc = n.get("secret", {}).duplicate()
+			if int(v) == 0:
+				sc.erase(key)
+			else:
+				sc[key] = int(v)
+			if sc.is_empty():
+				n.erase("secret")
+			else:
+				n["secret"] = sc
+			commit())
+		row.add_child(spin)
 
 func _reward_editor(form, owner, key, title):
 	ui._add_label(form, title, 13, UITheme.GOLD)

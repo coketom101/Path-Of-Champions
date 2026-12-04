@@ -265,10 +265,15 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var t = w.create_tween().set_parallel(true)
 				t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
 				if abs(grow - 1.0) > 0.05:
+					# no hover while it grows or shrinks: the hover tween would fight over the scale
+					var filter = w.mouse_filter
+					w.mouse_filter = Control.MOUSE_FILTER_IGNORE
 					w.pivot_offset = Vector2.ZERO
 					w.scale = Vector2(grow, grow)
 					t.tween_property(w, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
-					t.chain().tween_callback(func(): w.pivot_offset = w.size / 2)
+					t.chain().tween_callback(func():
+						w.pivot_offset = w.size / 2
+						w.mouse_filter = filter)
 	# a champion about to level up shows its old face until the flip
 	for s in steps:
 		if s["anim"] == "level_up" and is_instance_valid(widgets.get(s["uid"])):

@@ -322,6 +322,8 @@ func show_run():
 			adventure_ui.show_shop()
 		"healer":
 			adventure_ui.show_healer()
+		"removal":
+			adventure_ui.show_removal()
 		"event":
 			adventure_ui.show_event()
 		"defeated":

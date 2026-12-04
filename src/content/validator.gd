@@ -709,6 +709,22 @@ func _adventure(a, extra):
 			_reward(n["reward"], w, extra, pools)
 		if t == "healer" and not _int_range(n.get("heal", 0), 0, 200):
 			_err(w + ": heal must be 0 to 200")
+		if t == "removal" and not _int_range(n.get("removals", 1), 1, 5):
+			_err(w + ": removals must be 1 to 5")
+		if n.has("secret"):
+			var sc = n["secret"]
+			if typeof(sc) != TYPE_DICTIONARY or sc.is_empty():
+				_err(w + ": secret must be an object of conditions")
+			else:
+				for k in sc:
+					if not Vocab.SECRET_KEYS.has(k):
+						_err("%s: unknown secret condition %s" % [w, k])
+					elif k == "visited":
+						for x in _ids_list(sc[k], w + " secret visited"):
+							if not nodes.has(x):
+								_err("%s: secret needs unknown stop %s" % [w, x])
+					elif not _int_range(sc[k], 0, 999):
+						_err("%s: secret %s must be 0 to 999" % [w, k])
 		if t == "event":
 			var opts = n.get("event", {}).get("options", []) if typeof(n.get("event")) == TYPE_DICTIONARY else []
 			if typeof(opts) != TYPE_ARRAY or opts.is_empty():
@@ -763,7 +779,9 @@ func _reward(r, w, extra, pools):
 		if not _is_power(pid, extra):
 			_err("%s: unknown power %s" % [w, pid])
 	if not Vocab.REWARD_CHOICES.has(r.get("choose", "")):
-		_err(w + ": choose must be card, power, relic, item or champion")
+		_err(w + ": choose must be card, power, relic, item, champion or upgrade")
+	if r.has("min_rarity") and not ["common", "rare", "epic", "legendary"].has(r["min_rarity"]):
+		_err(w + ": min_rarity must be common, rare, epic or legendary")
 	if r.has("copies") and not _int_range(r["copies"], 1, 3):
 		_err(w + ": copies must be 1 to 3")
 	if r.get("pool", "") != "" and not pools.has(r["pool"]):

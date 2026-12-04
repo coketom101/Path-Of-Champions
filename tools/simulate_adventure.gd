@@ -121,6 +121,8 @@ func _initialize():
 						run.leave()
 					"healer":
 						run.use_healer()
+					"removal":
+						run.leave()
 					"event":
 						run.pick_event(run.event_options().size() - 1)
 			floors += int(run.state.get("floor", 1))
