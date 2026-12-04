@@ -1,0 +1,84 @@
+{
+  "keywords": [
+    {
+      "id": "astra_rev:rev_awakening",
+      "name": "Awakening",
+      "text": "Awakening X: Permanently reduce the cost of all existing Eternus copies in your hand and deck by X."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 3,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "id": "astra_rev:rev_meditation",
+      "name": "Meditation",
+      "text": "Round Start: Awakening 3."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "on_attack"
+        }
+      ],
+      "id": "astra_rev:rev_devotion",
+      "name": "Devotion",
+      "text": "Attack: Awakening 2."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 5,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "on_death"
+        }
+      ],
+      "id": "astra_rev:rev_sacrifice",
+      "name": "Sacrifice",
+      "text": "When I am destroyed: Awakening 5."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 3,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "id": "astra_rev:rev_preservation",
+      "name": "Preservation",
+      "text": "Round Start: Heal your Nexus 3."
+    }
+  ],
+  "schema_version": 1
+}

@@ -84,7 +84,8 @@
             "round_at_least",
             "chance",
             "not",
-            "any"
+            "any",
+            "event_unit_is_ally"
           ]
         },
         "keyword": {
@@ -344,7 +345,9 @@
             "forge",
             "copy_spell",
             "foresee",
-            "conjure"
+            "conjure",
+            "gain_power",
+            "lose_power"
           ]
         },
         "target": {
@@ -473,6 +476,15 @@
             "equipment",
             "landmark"
           ]
+        },
+        "deck": {
+          "type": "boolean"
+        },
+        "unique": {
+          "type": "boolean"
+        },
+        "power_id": {
+          "$ref": "#/$defs/id"
         }
       },
       "allOf": [
@@ -700,7 +712,11 @@
             "landmark_destroyed",
             "enemy_frostbitten",
             "on_support",
-            "nexus_half"
+            "nexus_half",
+            "card_played",
+            "enemy_plays",
+            "enemy_draws",
+            "enemy_overdraws"
           ]
         },
         "conditions": {

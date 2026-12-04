@@ -1,0 +1,117 @@
+{
+  "constellations": [
+    {
+      "champion": "astra_rev:champ_rev_eternus",
+      "default": true,
+      "id": "astra_rev:const_rev_eternus",
+      "name": "Eternus Path",
+      "nodes": [
+        {
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "max_nexus": 1
+          },
+          "id": "s1",
+          "kind": "star",
+          "name": "1 Star",
+          "requires": [],
+          "star": 1,
+          "x": 0,
+          "y": 1
+        },
+        {
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "start_gold": 5
+          },
+          "id": "s2",
+          "kind": "star",
+          "name": "2 Stars",
+          "requires": [
+            "s1"
+          ],
+          "star": 2,
+          "x": 1,
+          "y": 1
+        },
+        {
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "max_nexus": 2
+          },
+          "id": "s3",
+          "kind": "star",
+          "name": "3 Stars",
+          "requires": [
+            "s2"
+          ],
+          "star": 3,
+          "x": 2,
+          "y": 1
+        },
+        {
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "heal_bonus": 1
+          },
+          "id": "s4",
+          "kind": "star",
+          "name": "4 Stars",
+          "requires": [
+            "s3"
+          ],
+          "star": 4,
+          "x": 3,
+          "y": 1
+        },
+        {
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "start_gold": 10
+          },
+          "id": "s5",
+          "kind": "star",
+          "name": "5 Stars",
+          "requires": [
+            "s4"
+          ],
+          "star": 5,
+          "x": 4,
+          "y": 1
+        },
+        {
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "max_nexus": 3
+          },
+          "id": "s6",
+          "kind": "star",
+          "name": "6 Stars",
+          "requires": [
+            "s5"
+          ],
+          "star": 6,
+          "x": 5,
+          "y": 1
+        }
+      ]
+    }
+  ],
+  "schema_version": 1
+}

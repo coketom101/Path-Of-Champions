@@ -1,0 +1,17 @@
+{
+  "champions": [
+    {
+      "card": "astra_elight:elight_aurelian",
+      "description": "Holy midrange-control archetype built around Judgement, healing and divine pressure.",
+      "id": "astra_elight:champ_elight_aurelian",
+      "level_rewards": [],
+      "name": "Aurelian",
+      "progression": "base:default_levels",
+      "region": "Order of the Eternal Light",
+      "starter_deck": "astra_elight:deck",
+      "support_cards": [],
+      "unlock": {}
+    }
+  ],
+  "schema_version": 1
+}

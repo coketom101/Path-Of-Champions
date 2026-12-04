@@ -1,0 +1,29 @@
+{
+  "decks": [
+    {
+      "cards": {
+        "astra_elight:elight_arbiter": 2,
+        "astra_elight:elight_aurelian": 3,
+        "astra_elight:elight_blade": 2,
+        "astra_elight:elight_cathedral": 2,
+        "astra_elight:elight_divine_blessing": 3,
+        "astra_elight:elight_final": 2,
+        "astra_elight:elight_herald": 2,
+        "astra_elight:elight_initiate": 3,
+        "astra_elight:elight_inquisitor": 3,
+        "astra_elight:elight_light": 2,
+        "astra_elight:elight_mark": 2,
+        "astra_elight:elight_oracle": 3,
+        "astra_elight:elight_protection": 2,
+        "astra_elight:elight_retribution": 3,
+        "astra_elight:elight_sacrifice": 2,
+        "astra_elight:elight_shield": 3,
+        "astra_elight:elight_throne": 1
+      },
+      "champion": "astra_elight:elight_aurelian",
+      "id": "astra_elight:deck",
+      "name": "Order of the Eternal Light"
+    }
+  ],
+  "schema_version": 1
+}

@@ -17,6 +17,19 @@ func _init(card_db):
 func _err(msg):
 	errors.append("%s: %s" % [where, msg])
 
+# Pack images: "images/<name>.<png|jpg|jpeg|webp>", lowercase letters, digits, _ and -; nothing outside the pack.
+static func valid_image_path(path):
+	if typeof(path) != TYPE_STRING or not path.begins_with("images/") or path.length() > 80:
+		return false
+	var name = path.substr(7)
+	var ext = name.get_extension()
+	if not ext in ["png", "jpg", "jpeg", "webp"] or name.get_basename() == "":
+		return false
+	for ch in name.get_basename():
+		if not ((ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") or ch == "_" or ch == "-"):
+			return false
+	return true
+
 static func valid_id(id):
 	if typeof(id) != TYPE_STRING:
 		return false
@@ -75,11 +88,23 @@ func validate(kind, entry, extra = {}) -> Array:
 		"adventures":
 			_adventure(entry, extra)
 		"keywords":
+			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
 			if typeof(entry.get("text")) != TYPE_STRING:
 				_err("needs text")
+			for key in entry:
+				if not key in ["id", "name", "text", "abilities"]:
+					_err("keywords only have id, name, text and abilities")
+			if entry.has("abilities"):
+				if typeof(entry["abilities"]) != TYPE_ARRAY:
+					_err("abilities must be a list")
+				else:
+					_abilities(entry["abilities"], extra)
 		_:
 			_err("this content type cannot be checked in game yet")
 	return errors
+
+func _is_keyword(kw, extra):
+	return keyword_ids.has(kw) or db.keywords.has(kw) or extra.get("keywords", {}).has(kw)
 
 func _has(table, id, extra, kind):
 	return db.get(kind).has(id) or extra.get(kind, {}).has(id)
@@ -97,8 +122,8 @@ func _card(c, extra):
 	if not Vocab.CARD_TYPES.has(t):
 		_err("type must be one of " + str(Vocab.CARD_TYPES))
 		return
-	if not _is_int(c.get("cost")) or int(c.get("cost", -1)) < 0 or int(c.get("cost", 0)) > 20:
-		_err("cost must be a whole number from 0 to 20")
+	if not _is_int(c.get("cost")) or int(c.get("cost", -1)) < 0 or int(c.get("cost", 0)) > 100:
+		_err("cost must be a whole number from 0 to 100")
 	if t in ["unit", "equipment"]:
 		for stat in ["power", "health"]:
 			if not _is_int(c.get(stat)) or int(c.get(stat, -1)) < 0 or int(c.get(stat, 0)) > 99:
@@ -119,7 +144,7 @@ func _card(c, extra):
 	if t == "landmark" and c.has("countdown") and (not _is_int(c["countdown"]) or int(c["countdown"]) < 1):
 		_err("countdown must be 1 or more")
 	for kw in c.get("keywords", []):
-		if not keyword_ids.has(kw):
+		if not _is_keyword(kw, extra):
 			_err("unknown keyword " + str(kw))
 	if c.has("art"):
 		var look = c["art"]
@@ -127,8 +152,10 @@ func _card(c, extra):
 			_err("art must be an object with motif and hue")
 		else:
 			for key in look:
-				if not key in ["motif", "hue"]:
+				if not key in ["motif", "hue", "image"]:
 					_err("unknown art field " + str(key))
+			if look.has("image") and not valid_image_path(look["image"]):
+				_err("art image must be a .png, .jpg or .webp file inside the pack's images folder")
 			if look.has("motif") and not Vocab.ART_MOTIFS.has(look["motif"]):
 				_err("unknown art motif " + str(look["motif"]))
 			if look.has("hue") and (not _is_int(look["hue"]) or int(look["hue"]) < 0 or int(look["hue"]) > 359):
@@ -480,8 +507,10 @@ func _adventure(a, extra):
 			_err("mutators enemy_nexus must be -50 to 100")
 		_card_items(mut.get("enemy_items", []), "mutators", extra)
 	var champs = a.get("champions", [])
-	if typeof(champs) != TYPE_ARRAY or champs.is_empty():
-		_err("needs at least one champion")
+	if a.has("any_champion") and typeof(a["any_champion"]) != TYPE_BOOL:
+		_err("any_champion must be true or false")
+	if typeof(champs) != TYPE_ARRAY or (champs.is_empty() and not a.get("any_champion", false)):
+		_err("needs at least one champion (or any_champion)")
 		champs = []
 	for ch in champs:
 		if not _has(null, ch, extra, "champions") and not _has(null, ch, extra, "decks"):
@@ -695,7 +724,7 @@ func _param(kind, v, extra, depth):
 			if not Vocab.TARGETS.has(v):
 				_err("unknown target " + str(v))
 		"keyword":
-			if not keyword_ids.has(v):
+			if not _is_keyword(v, extra):
 				_err("unknown keyword " + str(v))
 		"card":
 			_card_ref(v, extra)
@@ -746,6 +775,12 @@ func _param(kind, v, extra, depth):
 		"item":
 			if not _has(null, v, extra, "items"):
 				_err("unknown item " + str(v))
+		"bool":
+			if typeof(v) != TYPE_BOOL:
+				_err("expected true or false")
+		"power":
+			if not _is_power(v, extra):
+				_err("unknown power or relic " + str(v))
 
 const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div"]
 

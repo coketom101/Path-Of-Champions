@@ -61,6 +61,11 @@ static func effect(db, e) -> String:
 				shown = Vocab.PICKS.get(v if v != null else "cheapest", "?")
 			"item":
 				shown = db.items[v]["name"] if db.items.has(v) else str(v)
+			"power":
+				var src = db.ability_source(v) if v != null else null
+				shown = src["name"] if src != null else str(v)
+			"bool":
+				shown = ""
 			"duration":
 				shown = "this round" if v == "round" or (v == null and e["op"] == "buff") else ""
 			"side":
@@ -75,6 +80,19 @@ static func effect(db, e) -> String:
 			_:
 				shown = str(v) if v != null else ""
 		text = text.replace("{%s}" % name, shown)
+	if e["op"] == "draw":
+		var n = value(db, e.get("amount", 1))
+		if e.has("card"):
+			text = "Draw %s %s from %s deck" % [n, _card_name(db, e["card"]), "the enemy's" if e.get("side", "own") == "enemy" else "your"]
+		elif e.get("side", "own") == "enemy":
+			text = "Your opponent draws %s" % n
+		else:
+			text = "Draw %s" % n
+	if e["op"] == "reduce_cost":
+		if e.has("card"):
+			text = "Reduce the cost of %s in your hand by %s" % [_card_name(db, e["card"]), value(db, e.get("amount", 1))]
+		if e.get("deck", false):
+			text += " (and in your deck)"
 	if e["op"] == "conjure" and e.has("max_cost"):
 		text = text.replace(" cards to", " cards costing %s or less to" % value(db, e["max_cost"]))
 	while text.contains("  "):

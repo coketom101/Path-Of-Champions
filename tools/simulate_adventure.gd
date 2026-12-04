@@ -3,6 +3,8 @@ extends SceneTree
 # godot --headless --path . -s tools/simulate_adventure.gd -- [runs] [adventure_id] [level=N] [-v]
 # level=N plays each champion with the start bonuses of champion level N (Nexus, gold, revives, rerolls; relic slots stay empty).
 # "stars" adds every constellation star of the champion's default constellation.
+# The packs that ship with the game (content/packs) are loaded too; "nopacks" leaves them out.
+# only=a,b plays just those champions (ids or the part after the colon, e.g. only=champ_oren,champ_torment_king).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -16,6 +18,9 @@ func _initialize():
 	var runs = int(args[0]) if args.size() > 0 else 20
 	var db = CardDB.new()
 	db.load_pack("res://content/base")
+	if not args.has("nopacks"):
+		for p in load("res://src/packs/pack_manager.gd").new("user://sim_no_user_packs", "res://content/packs").load_into(db):
+			print("pack problem: ", p)
 	var verbose = args.has("-v")
 	var adv_id = args[1] if args.size() > 1 and args[1].contains(":") else db.adventures.keys()[0]
 	var level = 1
@@ -34,7 +39,11 @@ func _initialize():
 	var mode_id = adv_id if db.modes.has(adv_id) else ""
 	var modes = Modes.new(db, profile)
 	var floors = 0
-	var champs = db.champions.keys() if mode_id != "" else db.adventures[adv_id]["champions"]
+	var champs = db.champions.keys() if mode_id != "" else db.adventure_champions(db.adventures[adv_id])
+	for a in args:
+		if a.begins_with("only="):
+			var wanted = a.substr(5).split(",")
+			champs = champs.filter(func(id): return wanted.has(id) or wanted.has(id.get_slice(":", 1)))
 	for deck in champs:
 		floors = 0
 		var won = 0

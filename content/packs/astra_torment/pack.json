@@ -1,0 +1,12 @@
+{
+  "author": "Custom fan pack",
+  "credits": "Original custom card designs.",
+  "dependencies": [
+    "base"
+  ],
+  "description": "V3 balance and artwork preserved. Torment now listens for enemy card plays, successful draws and overdraws.",
+  "id": "astra_torment",
+  "name": "Reign of Torment",
+  "source": "Astralab pack reign_of_torment",
+  "version": "4"
+}

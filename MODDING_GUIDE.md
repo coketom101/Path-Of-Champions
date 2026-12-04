@@ -85,3 +85,10 @@ Rules:
 - Versions: every Update, Restore and Delete first copies the pack to `user://packs/_backups/<id>/<date>_v<version>` (the newest 10 are kept). Restore puts a backup back (the current files are backed up first). Saving in the studio backs up the `custom` pack too.
 - Saves: disabling a pack never edits saves. Relics from a disabled pack show as empty slots and come back when it is enabled; an adventure that needs a disabled pack is kept and can be continued once the pack is enabled again.
 - Nothing in a pack is ever run as code.
+
+## Pack keywords, images and Astralab packs (0.23)
+- `keywords.json` (optional): `{"keywords":[{"id":"my_pack:torment","name":"Torment","text":"...","abilities":[...]}]}`. Every unit with the keyword has its abilities (same format as card abilities); Silence removes them with the keyword.
+- Card images: put PNG, JPEG or WebP files in the pack's `images/` folder and set `"art": {"image": "images/my_card.webp"}` (lowercase letters, digits, `_` and `-`). The picture fills the card's art area.
+- Bundled packs: packs in `content/packs/` ship with the game. They load like installed packs, can be turned off, and cannot be deleted. An installed pack with the same id replaces one.
+- Astralab packs: Packs screen > Browse > pick a `.astrapack` > Import Astralab pack. The importer reads `pack.json`, `content.json` and `images/`, and nothing in the file is run. It converts cards, pack keywords (with their abilities), emblems (they become temporary powers), card art, and a deck list `.txt` from the same folder (lines like `3x Name [card_id]`). Every champion card becomes a playable champion with a plain six-star path. Anything with no match in this engine is left out or approximated and listed in `import_report.txt` in the pack folder. Examples: Fleeting, passive abilities, castSpell, per-unit counters, and filtered journal counts. Undying becomes Deathless, and stats over 99 are lowered to 99.
+- Command line: `godot --headless --path . -s tools/import_astralab.gd -- <pack.astrapack> <packs folder> [deck.txt]`.

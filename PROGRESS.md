@@ -189,3 +189,25 @@ Next: AI (look-ahead, difficulty levels, paced enemy turns), then polish and the
 - AI duel tool (tools/ai_duel.gd): Hard beat Normal in 64% of 200 games; Easy won 19% against Normal. About 0.6 ms per Hard decision.
 - Tests: 143 GDScript tests (2161 checks), 21 Python tests.
 Next: polish (card art variety, animations, audio, accessibility), constellation challenge mode and the Windows build.
+
+## Version 0.23 (2026-12-04)
+- Astralab import: an importer for Astralab `.astrapack` files (src/packs/astralab_import.gd), with an Import Astralab pack button and a Browse button on the Packs screen. It converts cards, pack keywords with abilities, emblems (as temporary powers), WebP/PNG/JPEG art and deck lists. Each champion becomes playable, with a plain six-star path. Anything without a match is listed in import_report.txt. The file is never run, names and sizes are checked, and the result goes through the normal pack validator.
+- Thomas's three original Astralab packs ship with the game as bundled packs (content/packs/), with his art: Reign of Torment (Malachar), Order of the Eternal Light (Aurelian) and The Final Revelation (Eternus). They can be turned off on the Packs screen but not deleted. Ben 10 and CLANNAD material was not imported.
+- New original champions in the playstyles Thomas asked for (tools/roster_batch4.py):
+  - Oren Ashmask (Thornwild) puts on a random beast mask every round (Stag, Serpent or Bear), and greater masks once he levels up.
+  - Brisa Hollowell (Hollowmere) grows stronger each time you cast a spell on an ally (Bond).
+  - Each has a starter deck, signature relic, six-star constellation and support cards, plus 9 new cards in the adventure pools.
+- Engine:
+  - Triggers when either side plays or draws a card, and per-round play counters.
+  - Pack keywords that carry abilities.
+  - Draw for the opponent, or draw a named card.
+  - Cost changes for named cards in the deck.
+  - Temporary powers (gain_power, lose_power).
+  - New condition event_unit_is_ally. Card cost limit raised to 100.
+  - Card art from image files.
+  - Adventures can allow any champion (any_champion), and all base adventures now do.
+  - A champion costing more than 10 is never offered as a support champion.
+- Simulator: loads the bundled packs and takes only=<champion ids>.
+- Simulation, The Ashen Road at level 1, 20 runs each: Aurelian 20/20, Eternus 16/20, Malachar 13/20, Oren 6/20, Brisa 3/20 (Veyra 4/20, Rhoswen 3/20). The Astralab packs are far stronger than base content, as designed in Astralab.
+- Tests: 152 GDScript tests (2317 checks), 21 Python tests.
+Next: balance options for the Astralab packs if Thomas wants them, then polish (card art variety, animations, audio, accessibility) and the Windows build.

@@ -6,6 +6,7 @@
       "name": "The Ashen Road",
       "difficulty": 1,
       "description": "A short first adventure: six stops, a shop, a healer and the Iron Warden at the end.",
+      "any_champion": true,
       "champions": [
         "base:champ_veyra",
         "base:champ_orla",
@@ -26,7 +27,9 @@
         "base:champ_lio",
         "base:champ_rhoswen",
         "base:champ_tova",
-        "base:champ_skarn"
+        "base:champ_skarn",
+        "base:champ_oren",
+        "base:champ_brisa"
       ],
       "start": {
         "nexus": 20,
@@ -148,7 +151,16 @@
           "base:forward_march",
           "base:junk_rat",
           "base:rummage",
-          "base:rubble_golem"
+          "base:rubble_golem",
+          "base:mask_carver",
+          "base:spirit_call",
+          "base:thornwild_elk",
+          "base:wild_stampede",
+          "base:hearth_guard",
+          "base:warm_meal",
+          "base:stand_together",
+          "base:village_lookout",
+          "base:unbroken_promise"
         ],
         "powers": [
           "base:power_vanguard",
@@ -393,6 +405,7 @@
       "difficulty": 2,
       "region": "Frostmere",
       "description": "Cross the frozen lake to the Rime Matron's hall. Eight stops, two elites and a boss who calls the cold.",
+      "any_champion": true,
       "champions": [
         "base:champ_veyra",
         "base:champ_orla",
@@ -413,7 +426,9 @@
         "base:champ_lio",
         "base:champ_rhoswen",
         "base:champ_tova",
-        "base:champ_skarn"
+        "base:champ_skarn",
+        "base:champ_oren",
+        "base:champ_brisa"
       ],
       "start": {
         "nexus": 20,
@@ -535,7 +550,16 @@
           "base:forward_march",
           "base:junk_rat",
           "base:rummage",
-          "base:rubble_golem"
+          "base:rubble_golem",
+          "base:mask_carver",
+          "base:spirit_call",
+          "base:thornwild_elk",
+          "base:wild_stampede",
+          "base:hearth_guard",
+          "base:warm_meal",
+          "base:stand_together",
+          "base:village_lookout",
+          "base:unbroken_promise"
         ],
         "powers": [
           "base:power_vanguard",
@@ -979,6 +1003,7 @@
       "difficulty": 3,
       "region": "Gearhaven",
       "description": "Below the clock city the Brass Foreman keeps the machines running at any cost. Nine stops with a mid-run miniboss.",
+      "any_champion": true,
       "champions": [
         "base:champ_veyra",
         "base:champ_orla",
@@ -999,7 +1024,9 @@
         "base:champ_lio",
         "base:champ_rhoswen",
         "base:champ_tova",
-        "base:champ_skarn"
+        "base:champ_skarn",
+        "base:champ_oren",
+        "base:champ_brisa"
       ],
       "start": {
         "nexus": 20,
@@ -1122,7 +1149,16 @@
           "base:forward_march",
           "base:junk_rat",
           "base:rummage",
-          "base:rubble_golem"
+          "base:rubble_golem",
+          "base:mask_carver",
+          "base:spirit_call",
+          "base:thornwild_elk",
+          "base:wild_stampede",
+          "base:hearth_guard",
+          "base:warm_meal",
+          "base:stand_together",
+          "base:village_lookout",
+          "base:unbroken_promise"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1533,6 +1569,7 @@
       "difficulty": 4,
       "region": "The Rift",
       "description": "The Hollow King rules the dead under the Rift and will not let them rest. Ten stops; the dead come back.",
+      "any_champion": true,
       "champions": [
         "base:champ_veyra",
         "base:champ_orla",
@@ -1553,7 +1590,9 @@
         "base:champ_lio",
         "base:champ_rhoswen",
         "base:champ_tova",
-        "base:champ_skarn"
+        "base:champ_skarn",
+        "base:champ_oren",
+        "base:champ_brisa"
       ],
       "start": {
         "nexus": 20,
@@ -1675,7 +1714,16 @@
           "base:forward_march",
           "base:junk_rat",
           "base:rummage",
-          "base:rubble_golem"
+          "base:rubble_golem",
+          "base:mask_carver",
+          "base:spirit_call",
+          "base:thornwild_elk",
+          "base:wild_stampede",
+          "base:hearth_guard",
+          "base:warm_meal",
+          "base:stand_together",
+          "base:village_lookout",
+          "base:unbroken_promise"
         ],
         "powers": [
           "base:power_vanguard",
@@ -2060,6 +2108,7 @@
       "difficulty": 5,
       "region": "Ashfall Keep",
       "description": "Storm the Ash Tyrant's keep. Eleven stops, two minibosses and a Titanic final boss.",
+      "any_champion": true,
       "champions": [
         "base:champ_veyra",
         "base:champ_orla",
@@ -2080,7 +2129,9 @@
         "base:champ_lio",
         "base:champ_rhoswen",
         "base:champ_tova",
-        "base:champ_skarn"
+        "base:champ_skarn",
+        "base:champ_oren",
+        "base:champ_brisa"
       ],
       "start": {
         "nexus": 20,
@@ -2203,7 +2254,16 @@
           "base:forward_march",
           "base:junk_rat",
           "base:rummage",
-          "base:rubble_golem"
+          "base:rubble_golem",
+          "base:mask_carver",
+          "base:spirit_call",
+          "base:thornwild_elk",
+          "base:wild_stampede",
+          "base:hearth_guard",
+          "base:warm_meal",
+          "base:stand_together",
+          "base:village_lookout",
+          "base:unbroken_promise"
         ],
         "powers": [
           "base:power_vanguard",
@@ -2620,6 +2680,7 @@
       "name": "Nightmare: The Ashen Road",
       "difficulty": 8,
       "description": "The first road, twisted. Enemies have +4 Nexus, every enemy unit arrives with +1|+1, and from round 6 the dark bites your Nexus.",
+      "any_champion": true,
       "champions": [
         "base:champ_veyra",
         "base:champ_orla",
@@ -2640,7 +2701,9 @@
         "base:champ_lio",
         "base:champ_rhoswen",
         "base:champ_tova",
-        "base:champ_skarn"
+        "base:champ_skarn",
+        "base:champ_oren",
+        "base:champ_brisa"
       ],
       "start": {
         "nexus": 20,
@@ -2762,7 +2825,16 @@
           "base:forward_march",
           "base:junk_rat",
           "base:rummage",
-          "base:rubble_golem"
+          "base:rubble_golem",
+          "base:mask_carver",
+          "base:spirit_call",
+          "base:thornwild_elk",
+          "base:wild_stampede",
+          "base:hearth_guard",
+          "base:warm_meal",
+          "base:stand_together",
+          "base:village_lookout",
+          "base:unbroken_promise"
         ],
         "powers": [
           "base:power_vanguard",
@@ -3022,6 +3094,7 @@
       "difficulty": 10,
       "region": "Ashfall Keep",
       "description": "The keep at full strength. Enemies have +6 Nexus, +1|+1 on every unit and Whetstones on their recruits; the dark bites from round 6.",
+      "any_champion": true,
       "champions": [
         "base:champ_veyra",
         "base:champ_orla",
@@ -3042,7 +3115,9 @@
         "base:champ_lio",
         "base:champ_rhoswen",
         "base:champ_tova",
-        "base:champ_skarn"
+        "base:champ_skarn",
+        "base:champ_oren",
+        "base:champ_brisa"
       ],
       "start": {
         "nexus": 20,
@@ -3165,7 +3240,16 @@
           "base:forward_march",
           "base:junk_rat",
           "base:rummage",
-          "base:rubble_golem"
+          "base:rubble_golem",
+          "base:mask_carver",
+          "base:spirit_call",
+          "base:thornwild_elk",
+          "base:wild_stampede",
+          "base:hearth_guard",
+          "base:warm_meal",
+          "base:stand_together",
+          "base:village_lookout",
+          "base:unbroken_promise"
         ],
         "powers": [
           "base:power_vanguard",

@@ -956,6 +956,100 @@
         "base:junk_rat",
         "base:rummage"
       ]
+    },
+    {
+      "id": "base:champ_oren",
+      "name": "Oren Ashmask",
+      "card": "base:oren",
+      "region": "Thornwild",
+      "description": "A wanderer who carves beast masks from storm-felled trees. Each round he wears a different one, and becomes it.",
+      "starter_deck": "base:starter_oren",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_carved_antler",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:thornwild_elk"
+            ]
+          },
+          "text": "Add a Thornwild Elk to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_carved_antler"
+            ]
+          },
+          "text": "Unlock the Carved Antler relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:oren",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ],
+      "support_cards": [
+        "base:mask_carver",
+        "base:thornwild_elk"
+      ]
+    },
+    {
+      "id": "base:champ_brisa",
+      "name": "Brisa Hollowell",
+      "card": "base:brisa",
+      "region": "Hollowmere",
+      "description": "The village's quiet guardian. Every time she steps in for someone, she gets a little harder to knock down.",
+      "starter_deck": "base:starter_brisa",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_hearthstone_charm",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:hearth_guard"
+            ]
+          },
+          "text": "Add a Hearth Guard to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_hearthstone_charm"
+            ]
+          },
+          "text": "Unlock the Hearthstone Charm relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:brisa",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ],
+      "support_cards": [
+        "base:hearth_guard",
+        "base:warm_meal"
+      ]
     }
   ]
 }

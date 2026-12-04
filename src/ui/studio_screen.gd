@@ -540,7 +540,7 @@ func _card_form(form):
 	_text(form, "Name", d, "name")
 	_enum(form, "Type", Vocab.CARD_TYPES, d, "type")
 	_fix_card_shape(d)
-	_int(form, "Mana cost", d, "cost", 0, 20)
+	_int(form, "Mana cost", d, "cost", 0, 100)
 	if d["type"] in ["unit", "equipment"]:
 		_int(form, "Power", d, "power", 0, 99)
 		_int(form, "Health", d, "health", 0 if d["type"] == "equipment" else 1, 99)
@@ -1048,7 +1048,7 @@ func _param_editor(form, d, name, kind_name, depth, required):
 		"scope":
 			_option(row, ["game", "adventure"], d.get(name, "game"), func(x): d[name] = x; commit())
 		"side":
-			_option(row, ["enemy", "own"], d.get(name, "enemy"), func(x): d[name] = x; commit())
+			_option(row, ["enemy", "own"], d.get(name, "own" if d.get("op", "") == "draw" else "enemy"), func(x): d[name] = x; commit())
 		"card_type":
 			if required:
 				_option(row, Vocab.CARD_TYPES, d.get(name, "unit"), func(x): d[name] = x; commit())
@@ -1069,6 +1069,20 @@ func _param_editor(form, d, name, kind_name, depth, required):
 			_option(row, item_ids, d.get(name, ""), func(x): d[name] = x; commit())
 		"compare":
 			_option(row, Vocab.COMPARE_OPS, d.get(name, ">="), func(x): d[name] = x; commit())
+		"bool":
+			var box = CheckBox.new()
+			box.button_pressed = d.get(name, false) == true
+			box.toggled.connect(func(on):
+				if on:
+					d[name] = true
+				else:
+					d.erase(name)
+				commit())
+			row.add_child(box)
+		"power":
+			var pids = db().powers.keys() + db().relics.keys()
+			pids.sort()
+			_option(row, pids, d.get(name, ""), func(x): d[name] = x; commit())
 		"counter", "string":
 			var edit = LineEdit.new()
 			edit.text = str(d.get(name, ""))
@@ -1405,7 +1419,11 @@ func _adventure_form(form):
 	_section(form, "REWARD POOLS")
 	var pools = d.get("pools", {})
 	d["pools"] = pools
-	var cards = _card_ids().filter(func(id): return not model.get_entry("cards", id).get("token", false))
+	var cards = _card_ids().filter(func(id):
+		var c = model.get_entry("cards", id)
+		if c == null:
+			c = db().cards.get(id, {})
+		return not c.get("token", false))
 	_id_list(form, "Cards", pools, "cards", cards)
 	_id_list(form, "Powers", pools, "powers", _ids_of("powers"))
 	_id_list(form, "Relics", pools, "relics", _ids_of("relics"))
@@ -1599,7 +1617,7 @@ func playtest_adventure(id, stop = ""):
 		show()
 		return false
 	var adv = ui.db.adventures[id]
-	var who = adv["champions"][0]
+	var who = ui.db.adventure_champions(adv)[0]
 	if ui.PROFILE != "sandbox":
 		ui.use_profile("sandbox")
 	ui.saves.delete_run(ui.PROFILE)

@@ -4501,6 +4501,820 @@
         "motif": "claw",
         "hue": 75
       }
+    },
+    {
+      "id": "base:oren_stag",
+      "name": "Oren, Stag Mask",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:oren"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, deal 1 to all enemies. Round End: I take off the mask.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      },
+      "level_up": {
+        "counter": "masks_worn",
+        "at_least": 4,
+        "into": "base:oren_2"
+      }
+    },
+    {
+      "id": "base:oren_serpent",
+      "name": "Oren, Serpent Mask",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:oren"
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus, draw 1 and heal your Nexus 2. Round End: I take off the mask.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      },
+      "level_up": {
+        "counter": "masks_worn",
+        "at_least": 4,
+        "into": "base:oren_2"
+      }
+    },
+    {
+      "id": "base:oren_bear",
+      "name": "Oren, Bear Mask",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "tough",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:oren"
+            }
+          ]
+        }
+      ],
+      "text": "When I block, grant me +2|+0 this round. Round End: I take off the mask.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      },
+      "level_up": {
+        "counter": "masks_worn",
+        "at_least": 4,
+        "into": "base:oren_2"
+      }
+    },
+    {
+      "id": "base:oren_2_stag",
+      "name": "Oren, Great Stag",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "overwhelm",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:oren_2"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, deal 2 to all enemies. Round End: I take off the mask.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:oren_2_serpent",
+      "name": "Oren, Great Serpent",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "elusive",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:oren_2"
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus, draw 1 and heal your Nexus 3. Round End: I take off the mask.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:oren_2_bear",
+      "name": "Oren, Great Bear",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 9,
+      "keywords": [
+        "tough",
+        "challenger",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 3,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "base:oren_2"
+            }
+          ]
+        }
+      ],
+      "text": "When I block, grant me +3|+0 this round. Round End: I take off the mask.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:mask_carver",
+      "name": "Mask Carver",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: add 1 mask worn (counts for Oren's level-up).",
+      "art": {
+        "motif": "horns",
+        "hue": 60
+      }
+    },
+    {
+      "id": "base:spirit_call",
+      "name": "Spirit Call",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1 this round. Add 1 mask worn.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "masks_worn",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "horns",
+        "hue": 60
+      }
+    },
+    {
+      "id": "base:thornwild_elk",
+      "name": "Thornwild Elk",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "horns",
+        "hue": 80
+      }
+    },
+    {
+      "id": "base:wild_stampede",
+      "name": "Wild Stampede",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Deal 1 to all enemies, then grant your allies +1|+0 this round.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 80
+      }
+    },
+    {
+      "id": "base:oren",
+      "name": "Oren Ashmask",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_stag"
+                  }
+                ],
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_serpent"
+                  }
+                ],
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_bear"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_stag"
+                  }
+                ],
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_serpent"
+                  }
+                ],
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_bear"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and at Round Start: I put on a random mask until Round End (Stag, Serpent or Bear). Level up: 4 masks worn.",
+      "champion": true,
+      "level_up": {
+        "counter": "masks_worn",
+        "at_least": 4,
+        "into": "base:oren_2"
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:oren_2",
+      "name": "Oren, Mask-Sworn",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_2_stag"
+                  }
+                ],
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_2_serpent"
+                  }
+                ],
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_2_bear"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_2_stag"
+                  }
+                ],
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_2_serpent"
+                  }
+                ],
+                [
+                  {
+                    "op": "transform",
+                    "target": "self",
+                    "card": "base:oren_2_bear"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and at Round Start: I put on a random great mask until Round End and grant my other allies +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:hearth_guard",
+      "name": "Hearth Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell on me, heal your Nexus 2.",
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:warm_meal",
+      "name": "Warm Meal",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Heal an ally 3 and grant it +0|+2 this round.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:stand_together",
+      "name": "Stand Together",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally Barrier this round and heal your Nexus 2.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:village_lookout",
+      "name": "Village Lookout",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal your Nexus 1.",
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:unbroken_promise",
+      "name": "Unbroken Promise",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant an ally +2|+2 and Tough this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "tough",
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:brisa",
+      "name": "Brisa Hollowell",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "bond",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_ally"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell on an ally, grant it +0|+1, heal your Nexus 1 and add 1 Bond. Level up: 4 Bond.",
+      "champion": true,
+      "level_up": {
+        "counter": "bond",
+        "at_least": 4,
+        "into": "base:brisa_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:brisa_2",
+      "name": "Brisa, Hearthwarden",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "tough",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell on an ally, grant it +1|+1 and Barrier this round. Round Start: Heal all allies 2 and your Nexus 2.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 15
+      }
     }
   ]
 }

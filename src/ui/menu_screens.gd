@@ -263,7 +263,7 @@ func show_adventures():
 		if why == "":
 			var go = ui._add_button(foot, "Choose champion", show_adventure_champions.bind(id))
 			UITheme.primary(go)
-			ui._add_label(foot, "%d champions can go" % adv["champions"].size(), 12, UITheme.DIM)
+			ui._add_label(foot, "%d champions can go" % db().adventure_champions(adv).size(), 12, UITheme.DIM)
 		else:
 			UITheme.heading(ui._add_label(foot, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
 	ui.render_count += 1
@@ -389,7 +389,7 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	flow.add_theme_constant_override("h_separation", 16)
 	flow.add_theme_constant_override("v_separation", 12)
 	scroll.add_child(flow)
-	for champ in adv["champions"]:
+	for champ in db().adventure_champions(adv):
 		if champ == first:
 			continue
 		var why = prog().why_locked(champ)

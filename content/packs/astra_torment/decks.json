@@ -1,0 +1,28 @@
+{
+  "decks": [
+    {
+      "cards": {
+        "astra_torment:torment_acolyte": 3,
+        "astra_torment:torment_chains": 3,
+        "astra_torment:torment_collector": 3,
+        "astra_torment:torment_colossus": 2,
+        "astra_torment:torment_decision": 3,
+        "astra_torment:torment_eternal": 1,
+        "astra_torment:torment_harvester": 2,
+        "astra_torment:torment_inquisitor": 3,
+        "astra_torment:torment_king": 3,
+        "astra_torment:torment_punisher": 2,
+        "astra_torment:torment_retribution": 2,
+        "astra_torment:torment_silence": 3,
+        "astra_torment:torment_temple": 2,
+        "astra_torment:torment_throne": 2,
+        "astra_torment:torment_toll": 3,
+        "astra_torment:torment_warden": 3
+      },
+      "champion": "astra_torment:torment_king",
+      "id": "astra_torment:deck",
+      "name": "Reign of Torment"
+    }
+  ],
+  "schema_version": 1
+}

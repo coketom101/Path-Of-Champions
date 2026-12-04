@@ -11,12 +11,13 @@ Content is never executed as code: values are small JSON expressions with a fixe
 - Added in 0.15:
   - Unit's own: on_block (event_unit = the attacker it blocks), on_damaged (any damage taken, even lethal), on_support (Support keyword; event_unit = the ally to its right).
   - Side-wide: ally_blocks, you_heal (a heal effect healed something of yours; event_unit or -1 for the Nexus), card_drawn (not the opening hand or mulligan), card_discarded, card_created (Create, copies, Conjure), ally_forged, foreseen, landmark_destroyed, enemy_frostbitten.
+- Added in 0.23 (side-wide): card_played (you played a card; event_card, event_unit = the unit it put on the board or -1), enemy_plays (your opponent played a card, same info), enemy_draws (your opponent drew a card, not opening hands), enemy_overdraws (your opponent drew with a full hand).
 - Added in 0.17: nexus_half (powers and relics of the side whose Nexus first drops to half its maximum or less; once per battle). Use it for boss phases.
 
 ## Conditions
 damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword {keyword}, event_is_other (event unit is not the ability's source),
 event_card_is {card}, event_card_type {card_type}, event_card_subtype {subtype} (0.12), event_unit_survives, source_is_champion, champion_on_board {card?},
-compare {left, op, right} (values), counter_at_least {counter, value, scope?}, round_at_least {value}, chance {percent},
+event_unit_is_ally (0.23), compare {left, op, right} (values), counter_at_least {counter, value, scope?}, round_at_least {value}, chance {percent},
 not {condition}, any {conditions}.
 
 ## Targets
@@ -36,6 +37,7 @@ all_ally_landmarks, all_enemy_landmarks, ally_champions (0.12; your champions on
 - Forge (0.15): forge {target, amount}: the unit's equipment gets +amount|+0 (it stays with that equipment while equipped); a unit with no equipment gets +amount|+0 itself.
 - Spell copies (0.15): copy_spell, used on a spell_cast trigger: casts the same spell again on the same target. A copy is not a cast (no spell_cast, no spells_cast count) and can't copy itself, so copies never chain.
 - Choices (0.15): foresee {amount} looks at the top cards of your deck and lets you put one on top; conjure {card_type?, subtype?, max_cost?} offers 3 different collectible cards (no champions, tokens or levelled forms) and creates the one you pick. See "Choices" below.
+- 0.23: draw {amount, side "enemy" (your opponent draws), card (draw that card from your deck, nothing if there is none)}; reduce_cost {card (only that card), deck true (copies still in your deck change too, for this battle)}; gain_power {power_id, unique} gives your side a power or relic for the rest of the battle; lose_power {power_id?} removes one copy (default: the power whose ability is running).
 - Counters: add_counter {counter, amount, scope game|adventure}. A champion's level_up may name any counter (built-in or custom, e.g. "ascension"), so custom resources like Rage or Pride can drive level-ups.
 
 ## Card items (0.13)
@@ -59,7 +61,7 @@ Corrupted (keyword, 0.12): at Round Start, after the draw, each Corrupted unit t
 Anywhere a number is expected (amount, power, health, count, times, compare sides) you can write an expression:
 ```json
 5
-{"counter": "vow_kills"}                      // this battle; built-in counters: ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks
+{"counter": "vow_kills"}                      // this battle; built-in counters: cards_played, cards_played_round, enemy_cards_played, enemy_cards_played_round (the _round ones reset at Round Start; 0.23), ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks
 {"counter": "blood_tithes", "scope": "adventure"}   // kept across battles in an adventure (also: encounters_won)
 {"count": "allies"}                           // allies, enemies, hand, deck, enemy_deck, landmarks, equipped_allies, dead_allies, spell_mana, mana, gems
 {"stat": "health", "of": "chosen"}            // power or health of a target
@@ -89,9 +91,12 @@ Added in 0.15 (our own rules, not official ones):
 - support: when attacking, runs its on_support abilities on the ally attacking to its right.
 Keyword texts are our own wording (content/base/keywords.json).
 
+## Pack keywords (0.23)
+A pack keyword can carry abilities. Every unit with that keyword runs them like its own card's abilities (limits are kept per unit and keyword), so keywords granted by effects bring their abilities along.
+
 ## Safety
 More than `max_effect_steps` (500) chained triggers stops resolution and sets `error`. Expressions and nesting are depth-limited (8).
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
 ## Not yet
-Cost changes for cards still in the deck, "everywhere" effects, player-chosen multiple targets.
+"Everywhere" effects, player-chosen multiple targets. (Cost changes for cards in the deck arrived in 0.23 for named cards.)

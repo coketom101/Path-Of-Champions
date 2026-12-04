@@ -2,6 +2,7 @@ extends RefCounted
 # Content packs screen (mod manager): install, update, enable/disable, order, duplicate, export, delete,
 # version backups and restore. Every change reloads the game's content and shows problems and conflicts.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const Astralab = preload("res://src/packs/astralab_import.gd")
 
 var ui
 var io_path = "user://exports/pack.json"
@@ -26,6 +27,7 @@ func show():
 	top.add_theme_constant_override("separation", 8)
 	page.add_child(top)
 	ui._add_label(top, "Pack file", 13, UITheme.DIM)
+	ui._add_button(top, "Browse", on_browse).tooltip_text = "Pick a pack file (.json or Astralab .astrapack)"
 	var path = LineEdit.new()
 	path.text = io_path
 	path.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -33,6 +35,7 @@ func show():
 	top.add_child(path)
 	UITheme.primary(ui._add_button(top, "Install", on_install)).tooltip_text = "Install a pack file as a new pack"
 	ui._add_button(top, "Update", on_update).tooltip_text = "Replace an installed pack with the file (the old version is backed up)"
+	ui._add_button(top, "Import Astralab pack", on_import_astralab).tooltip_text = "Convert an Astralab .astrapack (cards, keywords, art and a deck list .txt from the same folder) into a pack with playable champions"
 	if note != "":
 		ui._add_label(page, note, 14, UITheme.GOLD)
 	var cols = HBoxContainer.new()
@@ -156,6 +159,9 @@ func _pack_row(list, id, order):
 		_small(actions, "Restore", func():
 			var name = pick.get_item_text(pick.selected)
 			_changed(("Restored %s from %s (the current files were backed up first)." % [m["name"], name]) if pm().restore(id, name) else "Restore failed."))
+	if pm().is_bundled(id):
+		ui._add_label(v, "Comes with the game: it can be turned off but not deleted.", 12, UITheme.DIM)
+		return
 	var del = _small(actions, "Delete", func(): _changed(("Deleted %s (a backup was kept)." % m["name"]) if pm().delete_pack(id) else "Could not delete."))
 	del.add_theme_color_override("font_color", Color(1.0, 0.6, 0.55))
 
@@ -172,6 +178,50 @@ func _free_id(base):
 		id = "%s%d" % [base, n]
 		n += 1
 	return id
+
+func on_browse():
+	var dialog = FileDialog.new()
+	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	dialog.access = FileDialog.ACCESS_FILESYSTEM
+	dialog.filters = PackedStringArray(["*.astrapack ; Astralab packs", "*.json ; Pack files"])
+	dialog.title = "Choose a pack file"
+	dialog.size = Vector2i(900, 600)
+	dialog.file_selected.connect(func(path):
+		io_path = path
+		dialog.queue_free()
+		show())
+	dialog.canceled.connect(func(): dialog.queue_free())
+	ui.add_child(dialog)
+	dialog.popup_centered()
+
+# Converts an Astralab pack into one of our packs. A deck list .txt in the same folder is used when one matches.
+func on_import_astralab():
+	var result = import_astralab(io_path)
+	if not result["ok"]:
+		_changed(result["error"])
+		return
+	var left = result["report"].size()
+	_changed("Imported %s: %d cards, %d champions.%s" % [result["name"], result["cards"], result["champions"],
+		(" %d things were changed or left out; see import_report.txt in the pack folder." % left) if left > 0 else " Everything came over."])
+
+func import_astralab(path) -> Dictionary:
+	var imp = Astralab.new(ui.db)
+	var src = imp.read(path)
+	if src.has("error"):
+		return {"ok": false, "error": src["error"]}
+	var texts = []
+	var dir = path.get_base_dir()
+	for f in DirAccess.get_files_at(dir):
+		if f.get_extension().to_lower() == "txt" and FileAccess.get_size("%s/%s" % [dir, f]) < 200000:
+			texts.append(FileAccess.get_file_as_string("%s/%s" % [dir, f]))
+	var result = imp.convert(src, imp.best_deck_text(src, texts))
+	if result.has("error"):
+		return {"ok": false, "error": result["error"]}
+	var done = imp.install(result, pm().root, true)
+	if not done["ok"]:
+		return {"ok": false, "error": done["error"]}
+	return {"ok": true, "id": result["id"], "name": result["manifest"]["name"], "cards": result["content"]["cards"].size(),
+		"champions": result["content"]["champions"].size(), "report": result["report"]}
 
 func on_install():
 	var r = pm().import_pack(io_path, false)

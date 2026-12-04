@@ -1860,6 +1860,155 @@
           ]
         }
       ]
+    },
+    {
+      "id": "base:star_oren_1",
+      "name": "Wild Heart I",
+      "rarity": "legendary",
+      "text": "Game Start: Add 1 mask worn.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_oren"
+    },
+    {
+      "id": "base:star_oren_3",
+      "name": "Wild Heart III",
+      "rarity": "legendary",
+      "text": "Game Start: Add 2 masks worn and create a Spirit Call in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "masks_worn",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "base:spirit_call"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_oren"
+    },
+    {
+      "id": "base:star_oren_6",
+      "name": "Pack Leader",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_oren"
+    },
+    {
+      "id": "base:star_brisa_1",
+      "name": "Shelter I",
+      "rarity": "legendary",
+      "text": "When you cast a spell on an ally, heal your Nexus 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_ally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_brisa"
+    },
+    {
+      "id": "base:star_brisa_3",
+      "name": "Shelter III",
+      "rarity": "legendary",
+      "text": "When you cast a spell on an ally, heal your Nexus 1 and grant it +0|+1. Twice per round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_ally"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_brisa"
+    },
+    {
+      "id": "base:star_brisa_6",
+      "name": "Everyone Comes Home",
+      "rarity": "legendary",
+      "text": "Round Start: Heal all allies 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_brisa"
     }
   ]
 }

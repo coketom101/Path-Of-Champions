@@ -37,6 +37,10 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 - Partial: boss objectives (only via powers); Nightmare tuned for players with progression, not checked by players.
 - Missing: card upgrade, removal, treasure, secret boss stops; music. Random adventures added in 0.20 (map generator). (Item stops and enemy card items added in 0.13.)
 
+## Astralab import (0.23)
+- Done: .astrapack importer (cards, keywords with abilities, emblems as temporary powers, art, deck lists, champions with a plain six-star path), bundled original packs (Malachar, Aurelian, Eternus).
+- Partial: passive abilities, castSpell, per-unit counters, filtered journal counts and Fleeting are not converted.
+
 ## Enemy AI
 - Partial: effect-reading AI with 5 styles and 3 levels (0.22: Easy, Normal, Hard with a one-move look-ahead on a cloned battle that never reads the player's hidden cards); still weak with spells and sacrifice, no level-up or alt-win planning.
 - Missing: difficulty levels; landmark, equipment, champion, boss styles.

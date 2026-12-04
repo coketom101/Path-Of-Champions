@@ -1,0 +1,677 @@
+{
+  "cards": [
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 4,
+              "op": "damage",
+              "target": "all_enemies"
+            },
+            {
+              "amount": 6,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "on_summon"
+        },
+        {
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 2,
+              "op": "buff",
+              "power": 2,
+              "target": "all_allies"
+            }
+          ],
+          "trigger": "on_attack"
+        }
+      ],
+      "art": {
+        "image": "images/celestial_arbiter.webp"
+      },
+      "cost": 6,
+      "health": 9,
+      "id": "astra_elight:elight_arbiter",
+      "keywords": [
+        "tough",
+        "overwhelm",
+        "astra_elight:judgement_keyword",
+        "astra_elight:conviction_keyword",
+        "astra_elight:blessed_keyword"
+      ],
+      "name": "Celestial Arbiter",
+      "power": 9,
+      "text": "When I'm summoned, deal 4 to all enemy units and heal your Nexus 6. Attack: Grant all allies +2/+2.",
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 4,
+              "op": "heal",
+              "target": "own_nexus"
+            },
+            {
+              "card": "astra_elight:elight_divine_blessing",
+              "op": "create"
+            }
+          ],
+          "trigger": "on_summon"
+        }
+      ],
+      "art": {
+        "image": "images/aurelian_base.webp"
+      },
+      "champion": true,
+      "cost": 4,
+      "health": 7,
+      "id": "astra_elight:elight_aurelian",
+      "keywords": [
+        "tough",
+        "astra_elight:judgement_keyword",
+        "astra_elight:blessed_keyword",
+        "astra_elight:conviction_keyword"
+      ],
+      "level_up": {
+        "at_least": 6,
+        "counter": "cards_drawn",
+        "into": "astra_elight:elight_aurelian_l2"
+      },
+      "name": "Aurelian – The Eternal Judge",
+      "power": 4,
+      "text": "When I'm summoned, heal your Nexus 4 and create a Divine Blessing in hand. Level up: You've drawn 6+ cards.",
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 4,
+              "op": "heal",
+              "target": "all_allies"
+            },
+            {
+              "amount": 4,
+              "op": "heal",
+              "target": "own_nexus"
+            },
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 1,
+              "target": "all_allies"
+            },
+            {
+              "card": "astra_elight:elight_divine_blessing",
+              "op": "create"
+            }
+          ],
+          "trigger": "round_start"
+        },
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "op": "damage",
+              "target": "all_enemies"
+            }
+          ],
+          "trigger": "on_attack"
+        }
+      ],
+      "art": {
+        "image": "images/aurelian_lvl2.webp"
+      },
+      "champion": true,
+      "cost": 4,
+      "health": 9,
+      "id": "astra_elight:elight_aurelian_l2",
+      "keywords": [
+        "tough",
+        "lifesteal",
+        "astra_elight:judgement_keyword",
+        "astra_elight:blessed_keyword",
+        "astra_elight:conviction_keyword"
+      ],
+      "name": "Aurelian – Divine Retribution",
+      "power": 6,
+      "text": "Round Start: Heal all allies and your Nexus 4, grant all allies +1/+1 and create a Divine Blessing in hand. Attack: Deal 2 to all enemy units.",
+      "token": true,
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "op": "damage",
+              "target": "all_enemies"
+            },
+            {
+              "amount": 2,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "on_attack"
+        }
+      ],
+      "art": {
+        "image": "images/blade_of_retribution.webp"
+      },
+      "cost": 4,
+      "health": 6,
+      "id": "astra_elight:elight_blade",
+      "keywords": [
+        "challenger",
+        "astra_elight:conviction_keyword",
+        "astra_elight:judgement_keyword"
+      ],
+      "name": "Blade of Retribution",
+      "power": 5,
+      "text": "Attack: Deal 2 to all enemy units and heal your Nexus 2.",
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 4,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "on_summon"
+        },
+        {
+          "effects": [
+            {
+              "amount": 4,
+              "op": "heal",
+              "target": "own_nexus"
+            },
+            {
+              "amount": 1,
+              "op": "draw"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/cathedral_of_eternal_light.webp"
+      },
+      "cost": 3,
+      "id": "astra_elight:elight_cathedral",
+      "name": "Cathedral of Eternal Light",
+      "text": "When I'm summoned, heal your Nexus 4. Round Start: Heal your Nexus 4 and draw 1.",
+      "type": "landmark"
+    },
+    {
+      "art": {
+        "image": "images/divine_blessing.webp"
+      },
+      "cost": 1,
+      "effects": [
+        {
+          "amount": 5,
+          "op": "heal",
+          "target": "own_nexus"
+        },
+        {
+          "duration": "round",
+          "health": 3,
+          "op": "buff",
+          "power": 2,
+          "target": "chosen"
+        }
+      ],
+      "id": "astra_elight:elight_divine_blessing",
+      "name": "Divine Blessing",
+      "speed": "burst",
+      "target": "ally_unit",
+      "text": "Heal your Nexus 5. Give an ally +2/+3 this round.",
+      "type": "spell"
+    },
+    {
+      "art": {
+        "image": "images/final_judgement.webp"
+      },
+      "cost": 7,
+      "effects": [
+        {
+          "amount": 6,
+          "op": "damage",
+          "target": "all_enemies"
+        },
+        {
+          "amount": 4,
+          "op": "damage",
+          "target": "enemy_nexus"
+        },
+        {
+          "amount": 8,
+          "op": "heal",
+          "target": "own_nexus"
+        },
+        {
+          "amount": 2,
+          "op": "draw"
+        }
+      ],
+      "id": "astra_elight:elight_final",
+      "name": "Final Judgement",
+      "speed": "slow",
+      "text": "Deal 6 to all enemy units and 4 to their Nexus. Heal your Nexus 8 and draw 2.",
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 5,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "on_summon"
+        },
+        {
+          "effects": [
+            {
+              "amount": 3,
+              "op": "heal",
+              "target": "all_allies"
+            },
+            {
+              "amount": 3,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/herald_of_salvation.webp"
+      },
+      "cost": 5,
+      "health": 8,
+      "id": "astra_elight:elight_herald",
+      "keywords": [
+        "lifesteal",
+        "astra_elight:blessed_keyword",
+        "astra_elight:judgement_keyword"
+      ],
+      "name": "Herald of Salvation",
+      "power": 5,
+      "text": "When I'm summoned, heal your Nexus 5. Round Start: Heal all allies and your Nexus 3.",
+      "type": "unit"
+    },
+    {
+      "art": {
+        "image": "images/aurelian_holy_retribution.webp"
+      },
+      "cost": 3,
+      "effects": [
+        {
+          "amount": 5,
+          "op": "damage",
+          "target": "chosen"
+        },
+        {
+          "amount": 4,
+          "op": "heal",
+          "target": "own_nexus"
+        },
+        {
+          "card": "astra_elight:elight_aurelian",
+          "op": "shuffle_into_deck"
+        }
+      ],
+      "id": "astra_elight:elight_holy_retribution",
+      "name": "Aurelian's Holy Retribution",
+      "speed": "fast",
+      "target": "enemy_unit",
+      "text": "Deal 5 to an enemy unit. Heal your Nexus 4. Create an Aurelian in your deck.",
+      "token": true,
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "on_summon"
+        }
+      ],
+      "art": {
+        "image": "images/initiate_of_light.webp"
+      },
+      "cost": 1,
+      "health": 3,
+      "id": "astra_elight:elight_initiate",
+      "keywords": [
+        "astra_elight:blessed_keyword",
+        "astra_elight:judgement_keyword"
+      ],
+      "name": "Initiate of Light",
+      "power": 2,
+      "text": "When I'm summoned, heal your Nexus 2.",
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 1,
+              "target": "self"
+            }
+          ],
+          "trigger": "on_summon"
+        },
+        {
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 1,
+              "target": "self"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/inquisitor_of_dawn.webp"
+      },
+      "cost": 3,
+      "health": 5,
+      "id": "astra_elight:elight_inquisitor",
+      "keywords": [
+        "astra_elight:judgement_keyword",
+        "astra_elight:conviction_keyword",
+        "overwhelm"
+      ],
+      "name": "Inquisitor of Dawn",
+      "power": 4,
+      "text": "When I'm summoned and at Round Start, grant me +1/+1.",
+      "type": "unit"
+    },
+    {
+      "art": {
+        "image": "images/light_unending.webp"
+      },
+      "cost": 3,
+      "effects": [
+        {
+          "card": "astra_elight:elight_initiate",
+          "op": "create"
+        },
+        {
+          "amount": 1,
+          "op": "draw"
+        },
+        {
+          "amount": 5,
+          "op": "heal",
+          "target": "own_nexus"
+        }
+      ],
+      "id": "astra_elight:elight_light",
+      "name": "Light Unending",
+      "speed": "burst",
+      "text": "Create an Initiate of Light in hand. Draw 1 and heal your Nexus 5.",
+      "type": "spell"
+    },
+    {
+      "art": {
+        "image": "images/mark_of_judgement.webp"
+      },
+      "cost": 2,
+      "effects": [
+        {
+          "duration": "permanent",
+          "keyword": "astra_elight:judgement_keyword",
+          "op": "grant_keyword",
+          "target": "chosen"
+        },
+        {
+          "duration": "permanent",
+          "keyword": "astra_elight:blessed_keyword",
+          "op": "grant_keyword",
+          "target": "chosen"
+        },
+        {
+          "duration": "permanent",
+          "health": 2,
+          "op": "buff",
+          "power": 2,
+          "target": "chosen"
+        }
+      ],
+      "id": "astra_elight:elight_mark",
+      "name": "Mark of Judgement",
+      "speed": "burst",
+      "target": "ally_unit",
+      "text": "Grant an ally Judgement, Blessed and +2/+2.",
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 3,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "on_summon"
+        },
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "draw"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/divine_oracle.webp"
+      },
+      "cost": 3,
+      "health": 5,
+      "id": "astra_elight:elight_oracle",
+      "keywords": [
+        "astra_elight:blessed_keyword",
+        "astra_elight:judgement_keyword"
+      ],
+      "name": "Divine Oracle",
+      "power": 3,
+      "text": "When I'm summoned, heal your Nexus 3. Round Start: Draw 1.",
+      "type": "unit"
+    },
+    {
+      "art": {
+        "image": "images/divine_protection.webp"
+      },
+      "cost": 4,
+      "effects": [
+        {
+          "duration": "round",
+          "keyword": "spellshield",
+          "op": "grant_keyword",
+          "target": "all_allies"
+        },
+        {
+          "duration": "round",
+          "keyword": "tough",
+          "op": "grant_keyword",
+          "target": "all_allies"
+        },
+        {
+          "amount": 6,
+          "op": "heal",
+          "target": "own_nexus"
+        }
+      ],
+      "id": "astra_elight:elight_protection",
+      "name": "Divine Protection",
+      "speed": "burst",
+      "text": "Give all allies SpellShield and Tough this round. Heal your Nexus 6.",
+      "type": "spell"
+    },
+    {
+      "art": {
+        "image": "images/aurelian_holy_retribution.webp"
+      },
+      "cost": 3,
+      "effects": [
+        {
+          "amount": 5,
+          "op": "damage",
+          "target": "chosen"
+        },
+        {
+          "amount": 4,
+          "op": "heal",
+          "target": "own_nexus"
+        }
+      ],
+      "id": "astra_elight:elight_retribution",
+      "name": "Holy Retribution",
+      "speed": "fast",
+      "target": "enemy_unit",
+      "text": "Deal 5 to an enemy unit. Heal your Nexus 4.",
+      "type": "spell"
+    },
+    {
+      "art": {
+        "image": "images/sacred_sacrifice.webp"
+      },
+      "cost": 2,
+      "effects": [
+        {
+          "amount": 2,
+          "op": "draw"
+        },
+        {
+          "amount": 5,
+          "op": "heal",
+          "target": "own_nexus"
+        }
+      ],
+      "id": "astra_elight:elight_sacrifice",
+      "name": "Sacred Sacrifice",
+      "speed": "burst",
+      "text": "Draw 2. Heal your Nexus 5.",
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 4,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "on_summon"
+        },
+        {
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 0,
+              "target": "self"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/shield_of_the_faithful.webp"
+      },
+      "cost": 2,
+      "health": 5,
+      "id": "astra_elight:elight_shield",
+      "keywords": [
+        "tough",
+        "astra_elight:blessed_keyword"
+      ],
+      "name": "Shield of the Faithful",
+      "power": 3,
+      "text": "When I'm summoned, heal your Nexus 4. Round Start: Grant me +0/+1.",
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 5,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "on_summon"
+        },
+        {
+          "effects": [
+            {
+              "amount": 3,
+              "op": "heal",
+              "target": "all_allies"
+            },
+            {
+              "amount": 5,
+              "op": "heal",
+              "target": "own_nexus"
+            },
+            {
+              "card": "astra_elight:elight_retribution",
+              "op": "create"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/throne_of_judgement.webp"
+      },
+      "cost": 5,
+      "id": "astra_elight:elight_throne",
+      "name": "Throne of Judgement",
+      "text": "When I'm summoned, heal your Nexus 5. Round Start: Heal all allies 3 and your Nexus 5. Create a Holy Retribution in hand.",
+      "type": "landmark"
+    }
+  ],
+  "schema_version": 1
+}

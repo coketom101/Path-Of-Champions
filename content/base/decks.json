@@ -507,6 +507,42 @@
         "base:shieldbearer": 3,
         "base:tavern_brawler": 3
       }
+    },
+    {
+      "id": "base:starter_oren",
+      "name": "Ashmask (starter)",
+      "champion": "base:oren",
+      "format": "starter",
+      "cards": {
+        "base:oren": 2,
+        "base:mask_carver": 3,
+        "base:spirit_call": 3,
+        "base:thornwild_elk": 3,
+        "base:wild_stampede": 2,
+        "base:steppe_hound": 3,
+        "base:ranger": 3,
+        "base:troll": 2,
+        "base:brute": 2,
+        "base:ward": 2
+      }
+    },
+    {
+      "id": "base:starter_brisa",
+      "name": "Hearthwarden (starter)",
+      "champion": "base:brisa",
+      "format": "starter",
+      "cards": {
+        "base:brisa": 2,
+        "base:hearth_guard": 3,
+        "base:warm_meal": 3,
+        "base:stand_together": 3,
+        "base:village_lookout": 3,
+        "base:unbroken_promise": 2,
+        "base:shieldbearer": 3,
+        "base:ward": 2,
+        "base:troll": 2,
+        "base:scarred_veteran": 2
+      }
     }
   ]
 }

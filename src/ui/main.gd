@@ -24,7 +24,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.22.0"
+const VERSION = "0.23.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -73,6 +73,7 @@ var replay_queue = []
 var inspect_panel = null
 var base_db               # base content only; the studio edits on top of this
 var packs_root = "user://packs"   # tests point this elsewhere
+var bundled_packs_root = "res://content/packs"   # packs that ship with the game (read-only, can be disabled)
 var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 
@@ -119,7 +120,7 @@ func reload_content() -> Variant:
 		return null
 	var base = CardDB.new()
 	base.load_pack("res://content/base")
-	packs = PackManager.new(packs_root)
+	packs = PackManager.new(packs_root, bundled_packs_root)
 	content_problems = packs.load_into(fresh)
 	db = fresh
 	base_db = base
@@ -159,7 +160,7 @@ func start_adventure(adventure_id, who, seed_value = -1):
 		message = progression.why_adventure_locked(adventure_id)
 		menus.show_adventures()
 		return
-	if db.champions.has(who) and not db.adventures[adventure_id]["champions"].has(who):
+	if db.champions.has(who) and not db.adventure_champions(db.adventures[adventure_id]).has(who):
 		message = "That champion can't take this adventure."
 		menus.show_adventures()
 		return
@@ -1060,6 +1061,8 @@ func _card_info(id):
 		"keywords": _kw_names(data.get("keywords", [])), "text": data.get("text", "")}
 	if data.has("art"):
 		out["art"] = data["art"]
+	if db.art_file(id) != "":
+		out["art_file"] = db.art_file(id)
 	if data.has("items"):
 		out["items"] = _item_marks(data["items"])
 	if data["type"] in ["unit", "equipment"]:
@@ -1108,7 +1111,7 @@ func _unit_info(u):
 	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
 		"damaged": u["damage"] > 0, "keywords": _kw_names(game.keywords_of(u)), "status": status, "text": data.get("text", ""),
-		"art": data.get("art", {}), "items": _item_marks(data.get("items", []))}
+		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", []))}
 
 func _log_text():
 	var lines = []
@@ -1557,6 +1560,24 @@ func screenshot_setup(scenario):
 		"roster":
 			progression.add_xp("base:champ_ysolde", 1200)
 			menus.show_champions("base:champ_ysolde")
+		"astra_roster":
+			menus.show_champions("astra_torment:champ_torment_king")
+		"astra_stars":
+			menus.show_constellation("astra_torment:champ_torment_king")
+		"oren_roster":
+			menus.show_champions("base:champ_oren")
+		"astra_battle":
+			show_sandbox()
+			sandbox_ui.config["player"]["deck"] = "astra_elight:deck"
+			sandbox_ui.config["enemy"]["deck"] = "astra_torment:deck"
+			sandbox_ui.config["player"]["hand"] = ["astra_elight:elight_aurelian", "astra_elight:elight_arbiter", "astra_elight:elight_divine_blessing", "base:oren"]
+			sandbox_ui.config["player"]["board"] = ["astra_elight:elight_herald", "astra_elight:elight_cathedral"]
+			sandbox_ui.config["enemy"]["board"] = ["astra_torment:torment_king", "astra_torment:torment_warden", "base:brisa"]
+			sandbox_ui.config["player"]["gems"] = 6
+			sandbox_ui.start()
+			_on_confirm_mulligan()
+			show_state = false
+			_refresh()
 		"roster2":
 			progression.add_xp("base:champ_velzhar", 1200)
 			menus.show_champions("base:champ_velzhar")

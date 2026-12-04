@@ -544,6 +544,42 @@
         }
       ],
       "champion": "base:champ_skarn"
+    },
+    {
+      "id": "base:relic_carved_antler",
+      "name": "Carved Antler",
+      "rarity": "epic",
+      "text": "Oren only. Game Start: Create a Spirit Call in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spirit_call"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_oren"
+    },
+    {
+      "id": "base:relic_hearthstone_charm",
+      "name": "Hearthstone Charm",
+      "rarity": "epic",
+      "text": "Brisa only. Game Start: Create a Warm Meal in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:warm_meal"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_brisa"
     }
   ]
 }

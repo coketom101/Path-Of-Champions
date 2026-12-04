@@ -2,7 +2,9 @@
 - Read PROGRESS.md and KNOWN_ISSUES.md first. Full requirements live in the claude.ai Project instructions.
 - Godot 4 + GDScript. Scripts use `preload` constants, not `class_name`, so headless runs need no editor cache.
 - Godot can be downloaded in the cloud build environment (github.com releases, linux x86_64). Run tests with `godot --headless --path . -s tests/run_tests.gd`; render screens with `xvfb-run -a godot --path . -s tools/screenshot.gd -- <scenario> out.png`.
-- Last verified: 0.22 in Godot 4.7.2 Linux (2161 checks, 0 failures).
+- Last verified: 0.23 in Godot 4.7.2 Linux (2317 checks, 0 failures).
+- Bundled packs: content/packs/<id> (read-only, loaded by PackManager's bundled root; main.bundled_packs_root). The three astra_* packs were made with tools/import_astralab.gd from Thomas's own original Astralab packs; regenerate them with the tool rather than editing by hand. Never import or recreate the Ben 10 or CLANNAD packs (franchise characters); Oren and Brisa (tools/roster_batch4.py) are original champions in those playstyles.
+- Pack card art: art.image -> CardDB.art_files / art_file(id) -> info["art_file"] -> CardWidget.texture(). Pack keywords may have abilities (Combat._queue_unit).
 - AI levels: AIPlayer.new(style, level); Hard plays candidates on Combat.clone(); the opponent there only blocks with visible units and passes, and evaluate() must stay public-only (a test swaps hidden cards). Add any new per-battle state to Combat.CLONE_FIELDS or the players dicts. Enemy pacing: main._paced()/_ai_step (only inside the scene tree, so tests run instantly).
 - Modes: src/adventure/map_generator.gd builds maps from loaded adventures; src/adventure/modes.gd + modes.json; a run with state["generated"] uses that map (AdventureRun.adventure()). Endless floors regenerate in AdventureRun._next_floor.
 - Quests/legend: src/progression/goals.gd (profile["goals"]); main.local_now() is the clock (tests set clock_override). In tests never name a variable `g` unless it is a Combat (a Python test checks g.<name> against combat.gd).

@@ -40,6 +40,7 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 | enemy_powers | optional powers given to every enemy (adventure mutator) |
 | unlock | (0.17) {adventures_won: n, completed: [adventure ids]}; locked until both are met (sandbox ignores it) |
 | region, nightmare, art | (0.17) display: region name, Nightmare tag (bool), art {motif, hue} |
+| any_champion | (0.23) true: every loaded champion can take this adventure (pack champions too); `champions` is then optional |
 | mutators | (0.17) {enemy_powers, player_powers, enemy_nexus (added to every enemy), enemy_items [{card, item}]}; 0.22: ai_level (easy, normal, hard) for every enemy |
 | nodes | list of nodes (below) |
 
@@ -83,3 +84,9 @@ Generated adventures are normal adventures (they pass the validator) with `gener
 `user://profiles/<profile>_run.json` holds one active run: deck, Nexus, gold, powers, map position, pending offer, RNG state and, during a battle, its seed and action history. Profile saves are version 2 (adds `adventures` {started, won, lost, completed}); version 1 profiles are upgraded on load.
 
 Decks, powers, encounters, keywords and manifests have no formal schema yet. `text` is not generated from effects.
+
+## 0.23
+- Cards: cost 0-100. `art.image`: "images/<name>.png|jpg|jpeg|webp" inside the card's pack (packs only).
+- keywords.json in packs: {id, name, text, abilities?}.
+- Powers may carry `token: true` (made by cards, not offered as rewards unless a pool names them).
+- Effects: see EFFECT_ENGINE.md (draw side/card, reduce_cost card/deck, gain_power, lose_power; triggers card_played, enemy_plays, enemy_draws, enemy_overdraws; condition event_unit_is_ally).

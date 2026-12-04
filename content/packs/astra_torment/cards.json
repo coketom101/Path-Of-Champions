@@ -1,0 +1,654 @@
+{
+  "cards": [
+    {
+      "art": {
+        "image": "images/torment_acolyte.webp"
+      },
+      "cost": 1,
+      "health": 3,
+      "id": "astra_torment:torment_acolyte",
+      "keywords": [
+        "astra_torment:torment_keyword"
+      ],
+      "name": "Torment Acolyte",
+      "power": 2,
+      "rarity": "rare",
+      "text": "Torment.",
+      "type": "unit"
+    },
+    {
+      "art": {
+        "image": "images/torment_chains.webp"
+      },
+      "cost": 3,
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "amount": 4,
+          "op": "damage",
+          "target": "chosen"
+        },
+        {
+          "amount": 1,
+          "op": "damage",
+          "target": "enemy_nexus"
+        },
+        {
+          "amount": 1,
+          "op": "draw",
+          "side": "enemy"
+        }
+      ],
+      "id": "astra_torment:torment_chains",
+      "name": "Chains of Agony",
+      "rarity": "rare",
+      "speed": "fast",
+      "target": "enemy_unit",
+      "text": "Stun an enemy and deal 4 to it. Deal 1 to the enemy Nexus. Your opponent draws 1.",
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "conditions": [
+            {
+              "card_type": "spell",
+              "type": "event_card_type"
+            }
+          ],
+          "effects": [
+            {
+              "amount": 2,
+              "op": "drain",
+              "target": "enemy_nexus"
+            }
+          ],
+          "trigger": "enemy_plays"
+        },
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "draw",
+              "side": "enemy"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/torment_collector.webp"
+      },
+      "cost": 3,
+      "health": 4,
+      "id": "astra_torment:torment_collector",
+      "keywords": [
+        "astra_torment:torment_keyword"
+      ],
+      "name": "Blood Tax Collector",
+      "power": 4,
+      "rarity": "rare",
+      "text": "Torment. When your opponent plays a spell, drain 2 from their Nexus. Round Start: Your opponent draws 1.",
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "damage",
+              "target": "all_enemies"
+            }
+          ],
+          "trigger": "enemy_plays"
+        },
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "op": "draw",
+              "side": "enemy"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/torment_colossus.webp"
+      },
+      "cost": 6,
+      "health": 8,
+      "id": "astra_torment:torment_colossus",
+      "keywords": [
+        "overwhelm",
+        "tough",
+        "astra_torment:torment_keyword"
+      ],
+      "name": "Agony Colossus",
+      "power": 8,
+      "rarity": "rare",
+      "text": "Torment. Whenever your opponent plays a card, deal 1 to all enemy units. Round Start: Your opponent draws 2.",
+      "type": "unit"
+    },
+    {
+      "art": {
+        "image": "images/torment_decision.webp"
+      },
+      "cost": 1,
+      "effects": [
+        {
+          "amount": 2,
+          "op": "damage",
+          "target": "enemy_nexus"
+        },
+        {
+          "amount": 1,
+          "op": "draw",
+          "side": "enemy"
+        },
+        {
+          "op": "gain_power",
+          "power_id": "astra_torment:power_torment_decision_e"
+        }
+      ],
+      "id": "astra_torment:torment_decision",
+      "name": "Painful Decision",
+      "rarity": "rare",
+      "speed": "burst",
+      "text": "Deal 2 to the enemy Nexus. Your opponent draws 1. The next enemy card played this round deals 3 to their Nexus.",
+      "type": "spell"
+    },
+    {
+      "art": {
+        "image": "images/torment_eternal.webp"
+      },
+      "cost": 7,
+      "effects": [
+        {
+          "amount": 4,
+          "op": "damage",
+          "target": "enemy_nexus"
+        },
+        {
+          "amount": 2,
+          "op": "draw",
+          "side": "enemy"
+        },
+        {
+          "op": "gain_power",
+          "power_id": "astra_torment:power_torment_eternal_e",
+          "unique": true
+        }
+      ],
+      "id": "astra_torment:torment_eternal",
+      "name": "Eternal Suffering",
+      "rarity": "rare",
+      "speed": "slow",
+      "text": "Deal 4 to the enemy Nexus. Your opponent draws 2. For the rest of the game, the first two enemy cards each round deal 3 to their Nexus.",
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "op": "heal",
+              "target": "own_nexus"
+            },
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 1,
+              "target": "self"
+            }
+          ],
+          "trigger": "enemy_plays"
+        }
+      ],
+      "art": {
+        "image": "images/torment_harvester.webp"
+      },
+      "cost": 4,
+      "health": 6,
+      "id": "astra_torment:torment_harvester",
+      "keywords": [
+        "lifesteal",
+        "astra_torment:torment_keyword"
+      ],
+      "name": "Soul Harvester",
+      "power": 4,
+      "rarity": "rare",
+      "text": "Torment. Whenever your opponent plays a card, heal your Nexus 2 and grant me +1/+1.",
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 2,
+              "target": "self"
+            }
+          ],
+          "trigger": "enemy_plays"
+        }
+      ],
+      "art": {
+        "image": "images/torment_inquisitor.webp"
+      },
+      "cost": 3,
+      "health": 5,
+      "id": "astra_torment:torment_inquisitor",
+      "keywords": [
+        "fearsome",
+        "overwhelm",
+        "astra_torment:torment_keyword"
+      ],
+      "name": "Crimson Inquisitor",
+      "power": 4,
+      "rarity": "rare",
+      "text": "Torment. Whenever your opponent plays a card, permanently grant me +2/+1.",
+      "type": "unit"
+    },
+    {
+      "art": {
+        "image": "images/torment_king.webp"
+      },
+      "champion": true,
+      "cost": 4,
+      "health": 6,
+      "id": "astra_torment:torment_king",
+      "keywords": [
+        "tough",
+        "fearsome",
+        "astra_torment:torment_keyword"
+      ],
+      "level_up": {
+        "at_least": 8,
+        "counter": "enemy_cards_played",
+        "into": "astra_torment:torment_king_l2"
+      },
+      "name": "Malachar – The Torment King",
+      "power": 4,
+      "text": "Torment. Level up: Your opponent has played 8+ cards.",
+      "type": "unit"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "damage",
+              "target": "enemy_nexus"
+            }
+          ],
+          "trigger": "enemy_plays"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "counter": "enemy_cards_played_round"
+              },
+              "op": "==",
+              "right": 3,
+              "type": "compare"
+            }
+          ],
+          "effects": [
+            {
+              "amount": 3,
+              "op": "drain",
+              "target": "enemy_nexus"
+            },
+            {
+              "duration": "permanent",
+              "health": 2,
+              "op": "buff",
+              "power": 2,
+              "target": "self"
+            }
+          ],
+          "trigger": "enemy_plays"
+        }
+      ],
+      "art": {
+        "image": "images/torment_king_l2.webp"
+      },
+      "champion": true,
+      "cost": 4,
+      "health": 8,
+      "id": "astra_torment:torment_king_l2",
+      "keywords": [
+        "tough",
+        "fearsome",
+        "lifesteal",
+        "astra_torment:torment_keyword"
+      ],
+      "name": "Malachar – Lord of Agony",
+      "power": 5,
+      "text": "Torment. Whenever your opponent plays a card, deal 1 additional damage to their Nexus. On their third card each round, drain 3 and grant me +2/+2.",
+      "token": true,
+      "type": "unit"
+    },
+    {
+      "art": {
+        "image": "images/torment_toll.webp"
+      },
+      "cost": 2,
+      "effects": [
+        {
+          "amount": 3,
+          "op": "damage",
+          "target": "enemy_nexus"
+        },
+        {
+          "amount": 1,
+          "op": "draw"
+        },
+        {
+          "amount": 1,
+          "op": "draw",
+          "side": "enemy"
+        },
+        {
+          "card": "astra_torment:torment_king",
+          "op": "shuffle_into_deck"
+        }
+      ],
+      "id": "astra_torment:torment_king_spell",
+      "name": "Malachar's Blood Toll",
+      "speed": "fast",
+      "text": "Deal 3 to the enemy Nexus. Both players draw 1. Create a Malachar in your deck.",
+      "token": true,
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "conditions": [
+            {
+              "left": {
+                "counter": "enemy_cards_played_round"
+              },
+              "op": "==",
+              "right": 3,
+              "type": "compare"
+            }
+          ],
+          "effects": [
+            {
+              "amount": 4,
+              "op": "damage",
+              "target": "all_enemies"
+            },
+            {
+              "amount": 2,
+              "op": "damage",
+              "target": "enemy_nexus"
+            }
+          ],
+          "trigger": "enemy_plays"
+        },
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "draw",
+              "side": "enemy"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/torment_punisher.webp"
+      },
+      "cost": 5,
+      "health": 6,
+      "id": "astra_torment:torment_punisher",
+      "keywords": [
+        "challenger",
+        "astra_torment:torment_keyword"
+      ],
+      "name": "The Punisher",
+      "power": 6,
+      "rarity": "rare",
+      "text": "Torment. Round Start: Your opponent draws 1. On their third card each round, deal 4 to all enemy units and 2 to their Nexus.",
+      "type": "unit"
+    },
+    {
+      "art": {
+        "image": "images/torment_retribution.webp"
+      },
+      "cost": 5,
+      "effects": [
+        {
+          "amount": 2,
+          "op": "damage",
+          "target": "all_enemies"
+        },
+        {
+          "amount": {
+            "counter": "enemy_cards_played_round"
+          },
+          "op": "damage",
+          "target": "all_enemies"
+        },
+        {
+          "amount": 2,
+          "op": "damage",
+          "target": "enemy_nexus"
+        },
+        {
+          "amount": 1,
+          "op": "draw",
+          "side": "enemy"
+        }
+      ],
+      "id": "astra_torment:torment_retribution",
+      "name": "Retribution",
+      "rarity": "rare",
+      "speed": "fast",
+      "text": "Deal 2 to all enemy units, then deal 1 more to them for each enemy card played this round. Deal 2 to the enemy Nexus. Your opponent draws 1.",
+      "type": "spell"
+    },
+    {
+      "art": {
+        "image": "images/torment_silence.webp"
+      },
+      "cost": 4,
+      "effects": [
+        {
+          "amount": 2,
+          "op": "damage",
+          "target": "enemy_nexus"
+        },
+        {
+          "amount": 2,
+          "op": "draw",
+          "side": "enemy"
+        },
+        {
+          "op": "gain_power",
+          "power_id": "astra_torment:power_torment_silence_e"
+        }
+      ],
+      "id": "astra_torment:torment_silence",
+      "name": "Curse of Silence",
+      "rarity": "rare",
+      "speed": "burst",
+      "text": "Deal 2 to the enemy Nexus. Your opponent draws 2. This round, each enemy spell played deals 3 to their Nexus.",
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "draw",
+              "side": "enemy"
+            }
+          ],
+          "trigger": "round_start"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "counter": "enemy_cards_played_round"
+              },
+              "op": "==",
+              "right": 2,
+              "type": "compare"
+            }
+          ],
+          "effects": [
+            {
+              "amount": 2,
+              "op": "damage",
+              "target": "enemy_nexus"
+            },
+            {
+              "amount": 1,
+              "op": "draw"
+            },
+            {
+              "amount": 2,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
+          "trigger": "enemy_plays"
+        }
+      ],
+      "art": {
+        "image": "images/torment_temple.webp"
+      },
+      "cost": 3,
+      "id": "astra_torment:torment_temple",
+      "name": "Temple of Agony",
+      "rarity": "rare",
+      "text": "Round Start: Your opponent draws 1. On their second card each round, deal 2 to their Nexus, heal yours 2 and draw 1.",
+      "type": "landmark"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "op": "draw",
+              "side": "enemy"
+            }
+          ],
+          "trigger": "round_start"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "counter": "enemy_cards_played_round"
+              },
+              "op": "<=",
+              "right": 3,
+              "type": "compare"
+            }
+          ],
+          "effects": [
+            {
+              "amount": 2,
+              "op": "damage",
+              "target": "enemy_nexus"
+            }
+          ],
+          "trigger": "enemy_plays"
+        }
+      ],
+      "art": {
+        "image": "images/torment_throne.webp"
+      },
+      "cost": 5,
+      "id": "astra_torment:torment_throne",
+      "name": "Throne of Torment",
+      "rarity": "rare",
+      "text": "Round Start: Your opponent draws 2. Each of their first three cards played each round deals 2 to their Nexus.",
+      "type": "landmark"
+    },
+    {
+      "art": {
+        "image": "images/torment_toll.webp"
+      },
+      "cost": 2,
+      "effects": [
+        {
+          "amount": 3,
+          "op": "damage",
+          "target": "enemy_nexus"
+        },
+        {
+          "amount": 1,
+          "op": "draw"
+        },
+        {
+          "amount": 1,
+          "op": "draw",
+          "side": "enemy"
+        }
+      ],
+      "id": "astra_torment:torment_toll",
+      "name": "Blood Toll",
+      "rarity": "rare",
+      "speed": "fast",
+      "text": "Deal 3 to the enemy Nexus. Both players draw 1.",
+      "type": "spell"
+    },
+    {
+      "abilities": [
+        {
+          "conditions": [
+            {
+              "card_type": "unit",
+              "type": "event_card_type"
+            }
+          ],
+          "effects": [
+            {
+              "amount": 2,
+              "op": "damage",
+              "target": "event_unit"
+            }
+          ],
+          "trigger": "enemy_plays"
+        }
+      ],
+      "art": {
+        "image": "images/torment_warden.webp"
+      },
+      "cost": 2,
+      "health": 4,
+      "id": "astra_torment:torment_warden",
+      "keywords": [
+        "tough",
+        "astra_torment:torment_keyword"
+      ],
+      "name": "Chain Warden",
+      "power": 3,
+      "rarity": "rare",
+      "text": "Torment. When your opponent plays a unit, deal 2 to it.",
+      "type": "unit"
+    }
+  ],
+  "schema_version": 1
+}

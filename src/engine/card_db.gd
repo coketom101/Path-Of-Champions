@@ -15,6 +15,7 @@ var quests = {}
 var legend = {}
 var modes = {}
 var errors = []
+var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
 
 func load_pack(dir_path):
 	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes"]:
@@ -69,7 +70,7 @@ func ability_source(id) -> Variant:
 # Loads a player-made or imported pack. Its content is untrusted: each entry is validated against
 # the already-loaded content plus the pack itself, and only valid entries are added. Returns errors.
 # Order matters: an entry is checked only after the kinds it can refer to.
-const USER_KINDS = ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests"]
+const USER_KINDS = ["keywords", "cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests"]
 
 # `prefix`: when set, every id in the pack must start with it (a pack only adds content in its own namespace).
 func load_user_pack(dir_path, prefix = "") -> Array:
@@ -100,6 +101,9 @@ func load_user_pack(dir_path, prefix = "") -> Array:
 			var errs = checker.validate(kind, incoming[kind][id], incoming)
 			if errs.is_empty():
 				get(kind)[id] = incoming[kind][id]
+				var look = incoming[kind][id].get("art", {})
+				if kind == "cards" and typeof(look) == TYPE_DICTIONARY and look.has("image"):
+					art_files[id] = "%s/%s" % [dir_path, look["image"]]
 			else:
 				problems.append_array(errs)
 				incoming[kind].erase(id)
@@ -115,6 +119,19 @@ const MAX_ITEMS = 3
 # Content card ids only (no derived cards with items), for pickers and lists.
 func content_card_ids():
 	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP))
+
+# Champions that can take an adventure: its list, or every loaded champion when "any_champion" is true
+# (so champions from packs can play the base adventures).
+func adventure_champions(adv):
+	if adv.get("any_champion", false):
+		var all = champions.keys()
+		all.sort()
+		return all
+	return adv.get("champions", [])
+
+# The image file for a card's art ("" when it has none), for derived cards too.
+func art_file(id):
+	return art_files.get(base_of(id), "")
 
 static func base_of(id):
 	return strip_mods(id).get_slice(ITEM_SEP, 0)

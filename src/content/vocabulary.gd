@@ -2,7 +2,7 @@ extends RefCounted
 # Single in-game source for the effect-engine vocabulary. The studio's rule builder, the in-game
 # validator and the text generator read these tables; a test checks them against the JSON schema.
 # Param kinds: value, int, card, unit_card, keyword, duration, target, counter, scope, side, effects,
-# options, card_type, string, condition, conditions, compare, percent, hand, pick, item.
+# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power.
 
 const TRIGGERS = {
 	"game_start": "At Game Start", "round_start": "Round Start", "round_end": "Round End",
@@ -21,6 +21,8 @@ const TRIGGERS = {
 	"foreseen": "When you Foresee", "landmark_destroyed": "When an allied landmark is destroyed",
 	"enemy_frostbitten": "When you Frostbite an enemy", "on_support": "When I Support an ally (that unit is the ally)",
 	"nexus_half": "When your Nexus first falls to half health (once per battle)",
+	"card_played": "When you play a card", "enemy_plays": "When your opponent plays a card",
+	"enemy_draws": "When your opponent draws a card", "enemy_overdraws": "When your opponent draws with a full hand",
 }
 
 const TARGETS = {
@@ -36,7 +38,7 @@ const CARD_TYPES = ["unit", "spell", "equipment", "landmark"]
 const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
-	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks"]
+	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange"]
 const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
@@ -68,7 +70,7 @@ const OPS = {
 	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
-	"draw": {"params": {"amount": "value"}, "required": ["amount"], "text": "Draw {amount}"},
+	"draw": {"params": {"amount": "value", "side": "side", "card": "card"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "unit_card", "count": "value"}, "required": ["card"], "text": "Summon {count} {card}"},
 	"create": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Create {count} {card} in hand"},
 	"shuffle_into_deck": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into your deck"},
@@ -83,7 +85,9 @@ const OPS = {
 	"sequence": {"params": {"effects": "effects"}, "required": ["effects"], "text": "{effects}"},
 	"choose_random": {"params": {"options": "options"}, "required": ["options"], "text": "One at random: {options}"},
 	"win_game": {"params": {"reason": "string"}, "required": [], "text": "You win the game"},
-	"reduce_cost": {"params": {"cards": "hand", "amount": "value"}, "required": ["cards", "amount"], "text": "Reduce the cost of {cards} by {amount}"},
+	"reduce_cost": {"params": {"cards": "hand", "amount": "value", "card": "card", "deck": "bool"}, "required": ["cards", "amount"], "text": "Reduce the cost of {cards} by {amount}"},
+	"gain_power": {"params": {"power_id": "power", "unique": "bool"}, "required": ["power_id"], "text": "Gain the power {power_id} for this battle"},
+	"lose_power": {"params": {"power_id": "power"}, "required": [], "text": "Lose the power {power_id}"},
 	"buff_hand": {"params": {"cards": "hand", "power": "value", "health": "value"}, "required": ["cards"], "text": "Grant {cards} +{power}|+{health}"},
 	"give_item": {"params": {"cards": "hand", "item": "item"}, "required": ["cards", "item"], "text": "Give {cards} the item {item}"},
 	"discard": {"params": {"amount": "value", "pick": "pick"}, "required": ["amount"], "text": "Discard {amount} card(s) from your hand ({pick})"},
@@ -103,6 +107,7 @@ const CONDITIONS = {
 	"event_card_type": {"params": {"card_type": "card_type"}, "required": ["card_type"], "text": "the card is a {card_type}"},
 	"event_card_subtype": {"params": {"subtype": "string"}, "required": ["subtype"], "text": "the card is a {subtype}"},
 	"event_unit_survives": {"params": {}, "required": [], "text": "that unit survives"},
+	"event_unit_is_ally": {"params": {}, "required": [], "text": "that unit is your ally"},
 	"source_is_champion": {"params": {}, "required": [], "text": "I am a champion"},
 	"champion_on_board": {"params": {"card": "card"}, "required": [], "text": "you have a champion on board"},
 	"compare": {"params": {"left": "value", "op": "compare", "right": "value"}, "required": ["left", "right"], "text": "{left} {op} {right}"},
@@ -178,6 +183,10 @@ static func default_param(kind) -> Variant:
 			return "base:item_whetstone"
 		"compare":
 			return ">="
+		"bool":
+			return true
+		"power":
+			return "base:power_red_harvest"
 		"condition":
 			return {"type": "event_unit_is_champion"}
 		"conditions":

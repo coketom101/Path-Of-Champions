@@ -1,0 +1,4 @@
+Imported from an Astralab pack.
+Eternus – The Absolute: power 100 lowered to 99 (our limit)
+Eternus – The Absolute: health 100 lowered to 99 (our limit)
+Eternus – The Absolute: Undying is treated as Deathless (survives its first death)

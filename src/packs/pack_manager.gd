@@ -6,31 +6,54 @@ extends RefCounted
 # Rules: entries in pack X must have ids starting with "X:" (so packs never clash by accident). A pack changes
 # content it does not own only through overrides.json; when two packs patch the same field, the later pack in
 # the load order wins and the conflict is reported. Everything is validated; nothing is executed.
-const KINDS = ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests"]
+const KINDS = ["keywords", "cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests"]
 const CONFIG = "packs.json"
 const BACKUPS = "_backups"
 const MAX_BACKUPS = 10
 const Validator = preload("res://src/content/validator.gd")
 
 var root = "user://packs"
+var bundled_root = ""   # read-only packs that ship with the game (res://content/packs); "" for none
 var problems = []
 var conflicts = []
 
-func _init(packs_root = "user://packs"):
+func _init(packs_root = "user://packs", bundled = ""):
 	root = packs_root
+	bundled_root = bundled
 
+# A pack installed by the player lives under `root`. A bundled pack is read from the game folder unless the
+# player has installed one with the same id (that copy wins).
 func pack_dir(id):
+	if is_bundled(id):
+		return "%s/%s" % [bundled_root, id]
+	return own_dir(id)
+
+# Where the player's own copy of a pack lives (imports and restores always write here).
+func own_dir(id):
 	return "%s/%s" % [root, id]
+
+func bundled_ids():
+	var out = []
+	if bundled_root == "" or not DirAccess.dir_exists_absolute(bundled_root):
+		return out
+	for d in DirAccess.get_directories_at(bundled_root):
+		if not d.begins_with("_") and not d.begins_with(".") and FileAccess.file_exists("%s/%s/pack.json" % [bundled_root, d]):
+			out.append(d)
+	out.sort()
+	return out
+
+# Shipped with the game and not replaced by a player copy: it can be disabled but not deleted or changed.
+func is_bundled(id):
+	return bundled_ids().has(id) and not DirAccess.dir_exists_absolute("%s/%s" % [root, id])
 
 # ---------- listing and settings ----------
 func pack_ids():
-	var out = []
-	if not DirAccess.dir_exists_absolute(root):
-		return out
-	for d in DirAccess.get_directories_at(root):
-		if d.begins_with("_") or d.begins_with("."):
-			continue
-		out.append(d)
+	var out = bundled_ids()
+	if DirAccess.dir_exists_absolute(root):
+		for d in DirAccess.get_directories_at(root):
+			if d.begins_with("_") or d.begins_with(".") or out.has(d):
+				continue
+			out.append(d)
 	out.sort()
 	return out
 
@@ -223,7 +246,7 @@ func import_pack(path, replace = false):
 		if not replace:
 			return {"ok": false, "id": id, "error": "A pack called %s is installed already. Use Update to replace it." % id}
 		backup(id)
-	DirAccess.make_dir_recursive_absolute(pack_dir(id))
+	DirAccess.make_dir_recursive_absolute(own_dir(id))
 	var m = data.get("manifest", {})
 	if typeof(m) != TYPE_DICTIONARY:
 		m = {}
@@ -233,12 +256,12 @@ func import_pack(path, replace = false):
 	m["version"] = str(m.get("version", "1.0.0"))
 	if typeof(m.get("dependencies")) != TYPE_ARRAY:
 		m["dependencies"] = ["base"]
-	_write("%s/pack.json" % pack_dir(id), m)
+	_write("%s/pack.json" % own_dir(id), m)
 	for kind in KINDS:
 		var list = data["content"].get(kind, [])
-		_write("%s/%s.json" % [pack_dir(id), kind], {"schema_version": 1, kind: list if typeof(list) == TYPE_ARRAY else []})
+		_write("%s/%s.json" % [own_dir(id), kind], {"schema_version": 1, kind: list if typeof(list) == TYPE_ARRAY else []})
 	if typeof(data.get("overrides")) == TYPE_DICTIONARY:
-		_write("%s/overrides.json" % pack_dir(id), data["overrides"])
+		_write("%s/overrides.json" % own_dir(id), data["overrides"])
 	return {"ok": true, "id": id, "error": ""}
 
 # Copies a pack under a new id, renaming its own ids ("old:x" -> "new:x").
@@ -261,12 +284,10 @@ func duplicate_pack(id, new_id):
 
 # Deletes a pack after backing it up (it can be restored from the backup folder).
 func delete_pack(id):
-	if not pack_ids().has(id):
+	if not pack_ids().has(id) or is_bundled(id):
 		return false
 	backup(id)
-	for f in DirAccess.get_files_at(pack_dir(id)):
-		DirAccess.remove_absolute("%s/%s" % [pack_dir(id), f])
-	DirAccess.remove_absolute(pack_dir(id))
+	_remove_tree(pack_dir(id))
 	var s = settings()
 	s["order"].erase(id)
 	s["disabled"].erase(id)
@@ -288,15 +309,10 @@ func backup(id) -> String:
 		name = "%s_v%s_%d" % [stamp, manifest(id)["version"], n]
 		n += 1
 	var dest = "%s/%s" % [backup_dir(id), name]
-	DirAccess.make_dir_recursive_absolute(dest)
-	for f in DirAccess.get_files_at(pack_dir(id)):
-		DirAccess.copy_absolute("%s/%s" % [pack_dir(id), f], "%s/%s" % [dest, f])
+	_copy_tree(pack_dir(id), dest)
 	var all = backups(id)
 	while all.size() > MAX_BACKUPS:
-		var old = "%s/%s" % [backup_dir(id), all.pop_front()]
-		for f in DirAccess.get_files_at(old):
-			DirAccess.remove_absolute("%s/%s" % [old, f])
-		DirAccess.remove_absolute(old)
+		_remove_tree("%s/%s" % [backup_dir(id), all.pop_front()])
 	return name
 
 func backups(id):
@@ -311,16 +327,31 @@ func restore(id, name):
 	var src = "%s/%s" % [backup_dir(id), name]
 	if not DirAccess.dir_exists_absolute(src):
 		return false
-	if DirAccess.dir_exists_absolute(pack_dir(id)):
+	if DirAccess.dir_exists_absolute(own_dir(id)):
 		backup(id)
-		for f in DirAccess.get_files_at(pack_dir(id)):
-			DirAccess.remove_absolute("%s/%s" % [pack_dir(id), f])
-	DirAccess.make_dir_recursive_absolute(pack_dir(id))
-	for f in DirAccess.get_files_at(src):
-		DirAccess.copy_absolute("%s/%s" % [src, f], "%s/%s" % [pack_dir(id), f])
+		_remove_tree(own_dir(id))
+	_copy_tree(src, own_dir(id))
 	return true
 
 # ---------- helpers ----------
+# Copies a pack folder with its subfolders (images). Never follows names that climb out of it.
+static func _copy_tree(src, dest):
+	DirAccess.make_dir_recursive_absolute(dest)
+	for f in DirAccess.get_files_at(src):
+		DirAccess.copy_absolute("%s/%s" % [src, f], "%s/%s" % [dest, f])
+	for d in DirAccess.get_directories_at(src):
+		if d != "." and d != "..":
+			_copy_tree("%s/%s" % [src, d], "%s/%s" % [dest, d])
+
+static func _remove_tree(dir):
+	if not DirAccess.dir_exists_absolute(dir):
+		return
+	for d in DirAccess.get_directories_at(dir):
+		if d != "." and d != "..":
+			_remove_tree("%s/%s" % [dir, d])
+	for f in DirAccess.get_files_at(dir):
+		DirAccess.remove_absolute("%s/%s" % [dir, f])
+	DirAccess.remove_absolute(dir)
 static func _valid_id(id):
 	if id == "" or id.length() > 40:
 		return false

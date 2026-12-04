@@ -1,0 +1,17 @@
+{
+  "champions": [
+    {
+      "card": "astra_rev:rev_eternus",
+      "description": "Alternative victory through cost reduction.",
+      "id": "astra_rev:champ_rev_eternus",
+      "level_rewards": [],
+      "name": "Eternus",
+      "progression": "base:default_levels",
+      "region": "The Final Revelation",
+      "starter_deck": "astra_rev:deck",
+      "support_cards": [],
+      "unlock": {}
+    }
+  ],
+  "schema_version": 1
+}

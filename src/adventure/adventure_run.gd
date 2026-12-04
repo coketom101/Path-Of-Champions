@@ -411,7 +411,9 @@ func _support_candidates(pool_name):
 		in_deck[db.base_of(id)] = true
 	var out = []
 	for id in ids:
-		if db.champions.has(id) and id != state.get("champion_id", "") and not in_deck.has(db.champions[id]["card"]):
+		# A champion that costs more than a full mana bar (an alternate-win card) is never offered as support.
+		if db.champions.has(id) and id != state.get("champion_id", "") and not in_deck.has(db.champions[id]["card"]) \
+				and int(db.cards.get(db.champions[id]["card"], {}).get("cost", 0)) <= 10:
 			out.append(id)
 	return out
 

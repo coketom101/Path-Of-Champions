@@ -105,6 +105,8 @@ static func condition(c, cond, ctx):
 			return sid != "" and c.card(sid).get("subtypes", []).has(cond.get("subtype", ""))
 		"event_unit_survives":
 			return ev != null and c.health_of(ev) > 0
+		"event_unit_is_ally":
+			return ev != null and ev["owner"] == p
 		"source_is_champion":
 			var s = c.find_unit(ctx.get("source", -1))
 			return s != null and c.is_champion(s)
@@ -259,8 +261,10 @@ static func run(c, effect, ctx, depth = 0):
 	var amount = value(c, effect.get("amount", 0), ctx)
 	match effect["op"]:
 		"draw":
+			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
+			var who = 1 - p if effect.get("side", "own") == "enemy" else p
 			for i in range(amount):
-				c.draw_card(p)
+				c.draw_card(who, false, effect.get("card", ""))
 		"summon":
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.summon(p, effect["card"])
@@ -318,8 +322,21 @@ static func run(c, effect, ctx, depth = 0):
 			if not options.is_empty():
 				run_list(c, options[c.rng.next_int(options.size())], ctx, depth + 1)
 		"reduce_cost":
+			# card: only copies of that card. deck: true also changes the copies still in your deck (for this battle).
+			var only = effect.get("card", "")
 			for i in hand_indices(c, effect.get("cards", "hand"), p):
-				c.change_hand_card(p, i, -amount, 0, 0)
+				if only == "" or c.db.base_of(c.players[p]["hand"][i]) == only:
+					c.change_hand_card(p, i, -amount, 0, 0)
+			if effect.get("deck", false):
+				c.change_deck_cards(p, only, -amount)
+		"gain_power":
+			# Gives this side a power or relic for the rest of the battle (unique: not if it has one already).
+			var pid = effect.get("power_id", "")
+			if c.db.ability_source(pid) != null and not (effect.get("unique", false) and c.players[p]["powers"].has(pid)):
+				c.players[p]["powers"].append(pid)
+		"lose_power":
+			# Removes one copy of a power (default: the power whose ability is running).
+			c.players[p]["powers"].erase(effect.get("power_id", ctx.get("power", "")))
 		"buff_hand":
 			var pw = value(c, effect.get("power", 0), ctx)
 			var hp = value(c, effect.get("health", 0), ctx)

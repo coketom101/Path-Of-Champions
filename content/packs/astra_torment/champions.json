@@ -1,0 +1,17 @@
+{
+  "champions": [
+    {
+      "card": "astra_torment:torment_king",
+      "description": "Punishment control archetype.",
+      "id": "astra_torment:champ_torment_king",
+      "level_rewards": [],
+      "name": "Malachar",
+      "progression": "base:default_levels",
+      "region": "Reign of Torment",
+      "starter_deck": "astra_torment:deck",
+      "support_cards": [],
+      "unlock": {}
+    }
+  ],
+  "schema_version": 1
+}

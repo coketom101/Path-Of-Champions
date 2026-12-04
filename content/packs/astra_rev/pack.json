@@ -1,0 +1,12 @@
+{
+  "author": "Custom fan pack",
+  "credits": "Original custom card design and AI-generated artwork; V3 celestial artwork refresh.",
+  "dependencies": [
+    "base"
+  ],
+  "description": "100-cost alternative victory champion; experimental permanent discounts and 999 Nexus damage on Play.",
+  "id": "astra_rev",
+  "name": "The Final Revelation",
+  "source": "Astralab pack the_final_revelation",
+  "version": "3"
+}

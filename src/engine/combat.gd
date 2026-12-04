@@ -419,23 +419,41 @@ func _play(p, index, target):
 	if c["type"] == "unit":
 		var u = summon(p, id)
 		_queue_unit(u, "on_play", {})
+		_note_play(p, id, u["uid"] if u != null else -1)
 		_resolve_events()
 		priority = 1 - p
 	elif c["type"] == "landmark":
 		var l = place_landmark(p, id)
 		_queue_landmark(l, "on_play", {})
+		_note_play(p, id)
 		_resolve_events()
 		priority = 1 - p
 	elif c["type"] == "equipment":
 		equip(find_unit(target), id)
+		_note_play(p, id)
 		_resolve_events()
 		priority = 1 - p
 	elif c["speed"] in ["burst", "focus"]:
 		_cast({"player": p, "card": id, "target": target})
+		_note_play(p, id)
+		_resolve_events()
+		_check_winner()
 	else:
 		stack.append({"player": p, "card": id, "target": target})
+		_note_play(p, id)
+		_resolve_events()
 		priority = 1 - p
 	return true
+
+# Counts a played card for both sides and tells them (card_played for its owner, enemy_plays for the other side).
+# event_unit is the unit it put on the board (-1 for other cards).
+func _note_play(p, id, uid = -1):
+	for key in ["cards_played", "cards_played_round"]:
+		_count(p, key, 1)
+		_count(1 - p, "enemy_" + key, 1)
+	var info = {"event_card": id, "event_unit": uid}
+	_broadcast(p, "card_played", info)
+	_broadcast(1 - p, "enemy_plays", info.duplicate())
 
 func _cast(item):
 	var c = card(item["card"])
@@ -807,19 +825,33 @@ func add_to_hand(p, card_id):
 		players[p]["hand"].append(card_id)
 
 # `quiet`: opening hands and mulligans do not count as draws for triggers.
-func draw_card(p, quiet = false):
+# `wanted`: draw the first copy of that card in the deck instead of the top card (nothing if there is none).
+func draw_card(p, quiet = false, wanted = ""):
 	var pl = players[p]
 	if pl["deck"].is_empty():
-		pl["decked"] = true
+		if wanted == "":
+			pl["decked"] = true
 		return
-	var id = pl["deck"].pop_front()
+	var at = 0
+	if wanted != "":
+		at = -1
+		for i in range(pl["deck"].size()):
+			if db.base_of(pl["deck"][i]) == wanted:
+				at = i
+				break
+		if at == -1:
+			return
+	var id = pl["deck"].pop_at(at)
 	if pl["hand"].size() < MAX_HAND:
 		pl["hand"].append(id)
 		if not quiet:
 			_count(p, "cards_drawn", 1)
 			_broadcast(p, "card_drawn", {"event_card": id})
+			_broadcast(1 - p, "enemy_draws", {})
 	else:
 		_log("P%d: hand full; a card is obliterated" % p)
+		if not quiet:
+			_broadcast(1 - p, "enemy_overdraws", {})
 
 # Cards made by effects (Create, copies, Conjure). Augment allies grow each time.
 func create_in_hand(p, card_id):
@@ -847,6 +879,15 @@ func change_hand_card(p, index, cost, power, health):
 	var id = db.with_mods(hand[index], cost, power, health)
 	if id != "":
 		hand[index] = id
+
+# Changes the cost of cards still in the deck (only copies of `only`, or all when it is ""), for this battle.
+func change_deck_cards(p, only, cost):
+	var deck = players[p]["deck"]
+	for i in range(deck.size()):
+		if only == "" or db.base_of(deck[i]) == only:
+			var id = db.with_mods(deck[i], cost, 0, 0)
+			if id != "":
+				deck[i] = id
 
 func discard(p, amount, pick = "cheapest"):
 	var hand = players[p]["hand"]
@@ -1080,6 +1121,11 @@ func _queue_unit(u, trigger, info, p = -1):
 		p = u["owner"]
 	if not u.get("silenced", false):
 		_queue_abilities(u["card"], trigger, info, p, u["uid"], "u%d:%s" % [u["uid"], u["card"]])  # per form, so a levelled form starts with fresh limits
+		# Pack keywords can carry abilities (Torment, Blessed...): every unit with the keyword has them.
+		for kw in keywords_of(u):
+			var k = db.keywords.get(kw)
+			if k != null and k.has("abilities"):
+				_queue_list(k["abilities"], trigger, info, p, u["uid"], "k%d:%s" % [u["uid"], kw], kw)
 	if u["equip"] != "":
 		_queue_abilities(u["equip"], trigger, info, p, u["uid"], "q%d:%s" % [u["uid"], u["equip"]])
 
@@ -1089,12 +1135,14 @@ func _queue_landmark(l, trigger, info):
 	_queue_abilities(l["card"], trigger, info, l["owner"], l["uid"], "l%d" % l["uid"])
 
 func _queue_abilities(card_id, trigger, info, p, source, key_prefix):
-	var abilities = card(card_id).get("abilities", [])
+	_queue_list(card(card_id).get("abilities", []), trigger, info, p, source, key_prefix, card_id)
+
+func _queue_list(abilities, trigger, info, p, source, key_prefix, adv_id):
 	for i in range(abilities.size()):
 		if abilities[i]["trigger"] == trigger:
 			var ctx = {"player": p, "source": source, "event_unit": source}
 			ctx.merge(info, true)
-			events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [key_prefix, i], "adv_key": "%s:%d" % [card_id, i]})
+			events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [key_prefix, i], "adv_key": "%s:%d" % [adv_id, i]})
 
 # Side-wide events reach that side's units, landmarks, powers and relics.
 func _broadcast(p, trigger, info):
@@ -1113,7 +1161,7 @@ func _fire_powers(p, trigger, info):
 		var abilities = source["abilities"]
 		for i in range(abilities.size()):
 			if abilities[i]["trigger"] == trigger:
-				var ctx = {"player": p, "source": -1}
+				var ctx = {"player": p, "source": -1, "power": power_id}
 				ctx.merge(info, true)
 				events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [power_id, i], "adv_key": "%s:%d" % [power_id, i]})
 
@@ -1303,6 +1351,8 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
+		for key in ["cards_played_round", "enemy_cards_played_round"]:
+			pl["counters"].erase(key)
 		for u in pl["board"]:
 			if has_kw(u, "regeneration"):
 				u["damage"] = 0

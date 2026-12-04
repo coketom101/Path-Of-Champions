@@ -1,4 +1,15 @@
 # Test report (2026-12-04)
+## Version 0.23 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 2317 checks, 0 failures, 152 tests. New checks:
+- Engine: play and draw counters and triggers for both sides (Torment on plays, draws and overdraws but not opening hands; round counters reset); Chain Warden hits the unit just played; Awakening lowers Eternus's cost in hand and deck; named draw (and nothing when no copy is left).
+- Powers and keywords: temporary powers end themselves and unique ones are added once; granted pack keywords bring their abilities, and Silence removes them.
+- Importer: a test pack built in the test converts its cards, stats, keywords, level-up, art type and deck list; unsupported parts are reported; unsafe zip names are skipped, other files are refused; it installs, validates, loads as a texture and deletes with its images.
+- Bundled packs: listed, can't be deleted, can be turned off. Their three champions have 40-card decks and six-star paths, can take base adventures and play a battle. Malachar levels after 8 enemy cards; a 100-cost champion is never offered as support.
+- New champions: Oren takes masks, counts them, levels up and wears great masks; Brisa's Bond counts only spells on allies and levels her at 4; Hearth Guard heals only when it is the target.
+- Validator, text and screens: image paths, the cost limit of 100, keyword abilities, the new effect fields, any_champion; generated text for the new effects; the Packs screen imports an Astralab pack and the game sees the new champion.
+
+Python: 21 passed. Simulation, The Ashen Road at level 1, 20 runs each: Aurelian 20/20, Eternus 16/20, Malachar 13/20, Oren 6/20, Brisa 3/20, Veyra 4/20, Rhoswen 3/20. Screens checked: a battle with pack art, Malachar on the champions screen, his constellation, Oren, Packs screen with bundled packs.
+
 ## Version 0.22 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2161 checks, 0 failures, 143 tests (new: a cloned battle plays on without changing the original; Hard beats Normal and Easy loses to it over seeded duels; Hard's look-ahead leaves the battle untouched and makes the same decision when the player's hidden hand and deck are swapped; AI level setting, a battle's own level wins, stale paced steps do nothing, settings buttons, validator refuses unknown AI levels, adventure mutator sets the level). Python: 21 passed. AI duel (tools/ai_duel.gd, 200 games): Hard 64% against Normal, Easy 19% against Normal. Screens checked: Settings with Enemy AI and Enemy turns.
 

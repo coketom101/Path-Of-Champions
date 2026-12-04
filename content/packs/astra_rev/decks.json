@@ -1,0 +1,32 @@
+{
+  "decks": [
+    {
+      "cards": {
+        "astra_rev:rev_architect": 2,
+        "astra_rev:rev_cataclysm": 1,
+        "astra_rev:rev_crusader": 2,
+        "astra_rev:rev_disciple": 3,
+        "astra_rev:rev_eternus": 3,
+        "astra_rev:rev_gateway": 1,
+        "astra_rev:rev_guardian": 3,
+        "astra_rev:rev_herald": 2,
+        "astra_rev:rev_hourglass": 1,
+        "astra_rev:rev_intervention": 2,
+        "astra_rev:rev_keeper": 3,
+        "astra_rev:rev_prayer": 3,
+        "astra_rev:rev_prophet": 2,
+        "astra_rev:rev_protection": 2,
+        "astra_rev:rev_ritual": 1,
+        "astra_rev:rev_sacrificial": 2,
+        "astra_rev:rev_scriptures": 2,
+        "astra_rev:rev_shatter": 2,
+        "astra_rev:rev_temple": 1,
+        "astra_rev:rev_time": 2
+      },
+      "champion": "astra_rev:rev_eternus",
+      "id": "astra_rev:deck",
+      "name": "The Final Revelation"
+    }
+  ],
+  "schema_version": 1
+}

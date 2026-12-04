@@ -279,7 +279,41 @@ func _clip_point(p, q, r) -> Variant:
 # ---------- procedural art ----------
 # A small painted scene per card, seeded by its id: sky, a glowing moon, stars, layered ridges and a
 # type sigil. Shapes are cached and only rebuilt when the card is resized.
+# Pack card images, loaded once per file. Imported textures are used when the project has them; otherwise
+# the file is read directly (user packs, or a project without an import cache).
+static var _textures = {}
+
+static func texture(path) -> Variant:
+	if path == "":
+		return null
+	if _textures.has(path):
+		return _textures[path]
+	var tex = null
+	if path.begins_with("res://") and ResourceLoader.exists(path):
+		tex = load(path)
+	if tex == null:
+		var img = Image.load_from_file(ProjectSettings.globalize_path(path) if path.begins_with("res://") else path)
+		if img != null and not img.is_empty():
+			tex = ImageTexture.create_from_image(img)
+	_textures[path] = tex
+	return tex
+
+# Draws an image so it covers `area` (cropped to keep its shape; `focus` 0-1 picks how high the crop sits).
+func _draw_cover(tex, area, focus = 0.3):
+	var ts = tex.get_size()
+	var scale_by = max(area.size.x / ts.x, area.size.y / ts.y)
+	var src_size = area.size / scale_by
+	var src = Rect2(Vector2((ts.x - src_size.x) * 0.5, (ts.y - src_size.y) * focus), src_size)
+	draw_texture_rect_region(tex, area, src)
+
 func _draw_art(art):
+	var picture = texture(str(info.get("art_file", "")))
+	if picture != null:
+		_draw_cover(picture, art)
+		for i in range(6):
+			var t = float(i) / 6.0
+			draw_rect(Rect2(art.position.x, art.end.y - 14 + 14 * t, art.size.x, 14.0 / 6.0 + 1), Color(0.02, 0.03, 0.09, t * 0.8))
+		return
 	var kind = _kind()
 	var sky = SKIES.get(kind, SKIES["unit"])
 	var rng = RandomNumberGenerator.new()
