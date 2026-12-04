@@ -1,0 +1,81 @@
+name: Build Windows
+
+# Builds the Windows game folder (PathOfChampions.exe + .pck + art/) and uploads it as a zip artifact.
+# Runs on demand (Actions > Build Windows > Run workflow) and on version tags (v0.31, v1.0.0, ...).
+# A second job starts the built .exe on a real Windows runner (headless) and runs its --smoke-test.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  export:
+    name: Export Windows build
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.build.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot and export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-linux-windows-templates
+      - name: Download Godot and the Windows export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSLf -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSLf -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          unzip -oqj /tmp/templates.tpz 'templates/version.txt' 'templates/windows_*_x86_64*.exe' -d "$dest"
+          rm /tmp/templates.tpz
+          ls -la "$dest"
+      - name: Build
+        id: build
+        run: |
+          tools/windows/build_windows.sh ~/godot/godot build
+          name=$(basename build/path-of-champions-*-windows.zip .zip)
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - name: Upload the game folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: build/${{ steps.build.outputs.name }}/
+          if-no-files-found: error
+
+  smoke-test:
+    name: Smoke test on Windows
+    needs: export
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.export.outputs.name }}
+          path: game
+      - name: Run the exported game headless with --smoke-test
+        shell: pwsh
+        run: |
+          cd game
+          Get-ChildItem
+          & .\PathOfChampions.console.exe --headless -- --smoke-test 2>&1 | Tee-Object -FilePath smoke_output.txt
+          $code = $LASTEXITCODE
+          if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE RESULT: \d+ passed, 0 failed" -Quiet)) { Write-Error "Smoke test failed (exit $code)"; exit 1 }
+          if (Select-String -Path smoke_output.txt -Pattern "SCRIPT ERROR" -Quiet) { Write-Error "Script errors found"; exit 1 }
+      - name: Upload smoke test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows_smoke_output
+          path: game/smoke_output.txt
