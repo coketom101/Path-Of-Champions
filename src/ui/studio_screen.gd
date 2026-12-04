@@ -12,6 +12,8 @@ const CardDB = preload("res://src/engine/card_db.gd")
 const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
 	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
+const AdventureStructure = preload("res://src/adventure/adventure_structure.gd")
+const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const StudioChampion = preload("res://src/ui/studio_champion.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -1555,6 +1557,7 @@ func _adventure_form(form):
 	d["xp"] = xp
 	_int(form, "XP per battle won", xp, "per_win", 0, 9999)
 	_int(form, "XP for finishing", xp, "completion", 0, 99999)
+	_adventure_structure_form(form, d)
 	_section(form, "REWARD POOLS")
 	var pools = d.get("pools", {})
 	d["pools"] = pools
@@ -1566,6 +1569,54 @@ func _adventure_form(form):
 	_id_list(form, "Cards", pools, "cards", cards)
 	_id_list(form, "Powers", pools, "powers", _ids_of("powers"))
 	_id_list(form, "Relics", pools, "relics", _ids_of("relics"))
+
+# Standard structure (power, one battle, support champion; a mid-boss; a champion item stop), enemy effects and
+# enemy Nexus growth.
+func _adventure_structure_form(form, d):
+	_section(form, "STRUCTURE AND ENEMIES")
+	var missing = AdventureStructure.check(d)
+	if missing.is_empty():
+		ui._add_label(form, "Standard structure: a starting power, one battle, a support champion, a mid-boss and a champion item stop.", 13, UITheme.DIM)
+	else:
+		for line in missing:
+			ui._add_label(form, "! " + line, 13, Color(1.0, 0.75, 0.45))
+		var fix = _btn(form, "Add the standard opening and mid-boss rewards", func():
+			working = AdventureStructure.apply(working)
+			commit())
+		fix.tooltip_text = "Puts a power stop, your first battle and a support champion stop at the start; mid-bosses reward a champion item and a power"
+	var row = _row(form, "Enemy effects on battle stops")
+	var box = CheckBox.new()
+	box.button_pressed = d.get("node_effects", true)
+	box.tooltip_text = "Each battle stop without its own effect rolls one at random"
+	box.toggled.connect(func(on):
+		if on:
+			d.erase("node_effects")
+		else:
+			d["node_effects"] = false
+		commit())
+	row.add_child(box)
+	var sc = d.get("enemy_scaling", {})
+	ui._add_label(form, "Enemy Nexus grows with your strength (%% of its Nexus; defaults %d per power, %d per support, %d per item, at most %d)" % [
+		AdventureRun.ENEMY_SCALING["per_power"], AdventureRun.ENEMY_SCALING["per_support"], AdventureRun.ENEMY_SCALING["per_item"], AdventureRun.ENEMY_SCALING["max"]], 13, UITheme.DIM)
+	for pair in [["per_power", "Per power held"], ["per_support", "Per support champion"], ["per_item", "Per card item"], ["max", "Most in total"]]:
+		var key = pair[0]
+		var r2 = _row(form, pair[1])
+		var spin = SpinBox.new()
+		spin.min_value = 0
+		spin.max_value = 200
+		spin.value = float(sc.get(key, AdventureRun.ENEMY_SCALING[key]))
+		spin.value_changed.connect(func(v):
+			var own = d.get("enemy_scaling", {}).duplicate()
+			if int(v) == AdventureRun.ENEMY_SCALING[key]:
+				own.erase(key)
+			else:
+				own[key] = int(v)
+			if own.is_empty():
+				d.erase("enemy_scaling")
+			else:
+				d["enemy_scaling"] = own
+			commit())
+		r2.add_child(spin)
 
 func _stop_form(form, d, n):
 	_section(form, "STOP  " + n["id"])
@@ -1604,6 +1655,17 @@ func _stop_form(form, d, n):
 		_id_list(form, "Enemy powers", foe, "powers", _ids_of("powers") + _ids_of("relics"))
 		if foe.get("powers", []).is_empty():
 			foe.erase("powers")
+		# The stop's enemy effect: rolled from the effect pool (default), none, or a chosen power.
+		var effects = ["", "none"] + node_effect_ids()
+		var fx_names = _names("powers", effects)
+		fx_names["none"] = "No effect"
+		var fx_row = _row(form, "Enemy effect")
+		_labeled_option(fx_row, effects, fx_names, foe.get("effect", ""), func(v):
+			if v == "":
+				foe.erase("effect")
+			else:
+				foe["effect"] = v
+			commit(), "(rolled at random for each run)")
 	else:
 		n.erase("enemy")
 	match t:
@@ -1618,7 +1680,9 @@ func _stop_form(form, d, n):
 			_event_editor(form, n)
 		"removal":
 			_int(form, "Cards removed", n, "removals", 1, 5)
-	if t in ["encounter", "elite", "boss", "gold", "card", "power", "relic", "treasure"]:
+	if t in ["card", "power", "relic", "item", "champion"] and typeof(n.get("reward")) != TYPE_DICTIONARY:
+		n["reward"] = {"choose": t}   # what the stop gives when it has no reward of its own
+	if t in ["encounter", "elite", "boss", "gold", "card", "power", "relic", "treasure", "item", "champion"]:
 		_reward_editor(form, n, "reward", "REWARD" if t != "treasure" else "REWARD (none = 30 gold and a rare or better power)")
 	_secret_editor(form, n)
 
@@ -1645,6 +1709,32 @@ func _secret_editor(form, n):
 			commit())
 		row.add_child(spin)
 
+# Items on a support champion's support cards: 1 by default, 0 for none.
+func _support_items_field(form, r):
+	var row = _row(form, "Items on each support card")
+	var spin = SpinBox.new()
+	spin.min_value = 0
+	spin.max_value = 3
+	spin.value = int(r.get("support_items", 1))
+	spin.value_changed.connect(func(v):
+		if int(v) == 1:
+			r.erase("support_items")
+		else:
+			r["support_items"] = int(v)
+		commit())
+	row.add_child(spin)
+
+# Powers made for battle stops (a "node_effect" block), base and custom.
+func node_effect_ids():
+	var out = []
+	for id in _ids_of("powers"):
+		var p = model.get_entry("powers", id)
+		if p == null:
+			p = db().powers.get(id, {})
+		if typeof(p) == TYPE_DICTIONARY and p.has("node_effect"):
+			out.append(id)
+	return out
+
 func _reward_editor(form, owner, key, title):
 	ui._add_label(form, title, 13, UITheme.GOLD)
 	var r = owner.get(key, {})
@@ -1657,6 +1747,20 @@ func _reward_editor(form, owner, key, title):
 		_int_opt(form, "Options shown (0 = 3)", r, "count", 0, 5)
 	if r.get("choose", "") == "champion":
 		_int_opt(form, "Champion copies (0 = 2)", r, "copies", 0, 3)
+		_support_items_field(form, r)
+	if r.get("choose", "") == "item":
+		_enum(form, "Item goes on", Vocab.REWARD_TARGETS, r, "target", "(any card)")
+	# A chained choice ("then") opens after this one at the same stop, e.g. a champion item, then a power.
+	if r.get("choose", "") != "":
+		var then = r.get("then", {})
+		_option(_row(form, "Then choose"), Vocab.REWARD_CHOICES, then.get("choose", ""), func(v):
+			if v == "":
+				r.erase("then")
+			else:
+				r["then"] = {"choose": v}
+			commit(), "(nothing more)")
+		if then.get("choose", "") == "item":
+			_enum(form, "Then the item goes on", Vocab.REWARD_TARGETS, then, "target", "(any card)")
 
 func _event_editor(form, n):
 	var ev = n.get("event", {"text": "", "options": []})

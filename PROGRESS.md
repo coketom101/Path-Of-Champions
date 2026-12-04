@@ -759,3 +759,15 @@ Thomas asked for stronger adventure powers and relics, stronger champion and sup
 - Level rewards (299): at levels 3, 7, 11, 16 and 24 each champion's most-played starter cards start with Whetstone, Thrift Rune, Ward Charm, Insight Rune and Giant's Pulse (fallbacks Padded Vest and Blood Thorn when no spell fits). They go through the normal start_bonuses items, on every copy.
 - Idempotent through tools/power_level_pass_done.json ("kind|id"). After re-importing or re-balancing the Astralab packs (tools/balance_astralab.py), delete the astra_* lines from that file and run the pass again.
 - Tests: tests/suites/power_pass.gd (level 30 puts at least 4 items on every champion's starting deck, items stronger, no enemy or star power touched); older checks now read numbers from the db or use the new values.
+
+## Adventure flow, enemy effects and enemy growth (2026-12-04, branch claude/project-thread-k6mbv4)
+Thomas asked for an effect on every adventure battle, a fair opening, armed support champions, mid-bosses that give champion items and a power, champion item stops, and enemy health that grows with the player's power.
+- Opening: every adventure starts with a power pick ("Starting Boon", stop boon0), then one battle you cannot skip, then a support champion ("Sworn Ally", ally0) whose two support cards arrive with an item each (reward `support_items`, rolled with the offer and shown on the reward screen). tools/adventure_structure.py converted the seven base adventures (columns shift right by two); src/adventure/adventure_structure.gd checks and applies the structure (studio button too).
+- Mid-bosses: every adventure has one (new: The Ember Sentinel on both Ashen Roads, The Frost Herald on Frostmere). A boss stop with stops after it shows as MID-BOSS and rewards gold, a champion item, then a power (reward `then` chains choices; `target: "champion"` limits item offers to champion cards).
+- Champion item stops ("Armsmith's Camp" and the old item stops) on every map.
+- Enemy effects: 17 mild enemy powers (tools/node_effects_batch1.py -> content/base/powers/node_effects.json; 4 elite/boss only, 4 are trade-offs that also cost the enemy Nexus). Each battle stop rolls one from the run seed (AdventureRun.node_effect) unless it names one (enemy `effect`, or "none"). Shown on the map node (purple rune and name), in the stop details, and as an ENEMY EFFECT chip in the battle bar.
+- Enemy growth: enemy Nexus gains 4% per power held, 6% per support champion, 2% per card item (max 60%; adventure `enemy_scaling`). The map shows the grown Nexus.
+- Generated maps (random, modes, boss rush) have the same structure; endless floors after the first skip the opening.
+- Studio map editor: enemy effect picker, item target, items on support cards, a "then choose" step, the effects switch, enemy growth numbers and a structure check.
+- Tests: tests/suites/adventure_flow.gd (13 tests); older adventure tests walk through the opening (new_run skips the starting power by default).
+

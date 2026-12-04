@@ -67,6 +67,15 @@ Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion c
 - event option: label, cost {gold, nexus}, reward.
 The validator rejects unknown ids, broken links, unreachable nodes and routes that loop.
 
+### Adventure flow, enemy effects and enemy growth (2026-12-04)
+- Standard structure (src/adventure/adventure_structure.gd, `check`/`apply`; every base adventure and generated map has it): the run starts at one `power` stop (`boon0`, "Starting Boon"), whose routes lead only to battles (one battle you cannot skip), each of which leads only to one `champion` stop (`ally0`). A mid-boss is a `boss` stop with stops after it; its reward gives a champion item and a power. At least one `item` stop has reward `target: "champion"`. The studio map editor lists what a map is missing and has a button that adds the opening and mid-boss rewards.
+- reward `target`: "" (any card) or "champion" (item offers only go on your champion cards, yours and your supports').
+- reward `support_items`: items on each support card a support champion brings (default 1, 0 for none). Rolled with the offer (offer `support_items` {champion id: [[card, item], ...]}) so the reward screen shows them.
+- reward `then`: another reward object that opens after this one's choice (taken or skipped) at the same stop, e.g. `{"gold": 25, "choose": "item", "target": "champion", "then": {"choose": "power"}}`.
+- enemy `effect` on a battle stop: a power id, or "none". Without one, the stop rolls an effect from the adventure's `node_effect_pool`, else from every power with a `node_effect` block. The roll uses the run seed, floor and stop id (stable, nothing saved). Adventure `node_effects: false` rolls none.
+- power `node_effect`: {nodes: [encounter, elite, boss], weight (0-100, default 1)}. Base effects are content/base/powers/node_effects.json (tools/node_effects_batch1.py), all `"weight": 0` so they are never player rewards.
+- adventure `enemy_scaling`: {per_power, per_support, per_item, max}, percent of each enemy's Nexus added per power held, support champion and card item in the run, capped at `max` (defaults 4, 6, 2, 60; `{"max": 0}` turns it off). AdventureRun.enemy_nexus_bonus; the map shows "(+N for your strength)".
+
 ## relics.json, champions.json, progression.json (0.4)
 - relic: id, name, rarity (common/rare/epic/legendary), text, abilities (same as powers). Optional: champion (only that champion may equip), stackable, archetype (0.30, same tags as items).
 - champion: id, name, card (champion card), region (one of the nine base regions for base champions), homeland (optional flavour: where in the region the champion comes from), description, starter_deck, progression (template id), signature_relic, unlock {adventures_won, champion_level {champ: level}}, level_rewards [{level, reward, text}].

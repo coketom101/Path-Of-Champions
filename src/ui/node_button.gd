@@ -9,6 +9,8 @@ var caption = ""
 var sub = ""
 var radius = 24.0
 var pulse = 0.0
+var mark = ""   # a third line, such as the enemy effect of a battle stop; draws a small rune on the orb too
+const MARK_COLOR = Color(0.82, 0.6, 1.0)
 
 func setup(glyph_name, node_state, caption_text, sub_text = "", r = 24.0):
 	glyph = glyph_name
@@ -78,6 +80,15 @@ func _draw():
 	_text_center(font, caption.to_upper(), Vector2(c.x, c.y + r + 16), fs, col)
 	if sub != "":
 		_text_center(get_theme_default_font(), sub, Vector2(c.x, c.y + r + 30), 10, Color(UITheme.DIM, 0.9 if state != "locked" else 0.6))
+	if mark != "":
+		var at = c + Vector2(r * 0.72, -r * 0.72)
+		var d = 6.0
+		var rune = PackedVector2Array([at + Vector2(0, -d), at + Vector2(d, 0), at + Vector2(0, d), at + Vector2(-d, 0)])
+		draw_colored_polygon(rune, Color("#2a1440"))
+		rune.append(rune[0])
+		draw_polyline(rune, MARK_COLOR, 1.5, true)
+		_text_center(get_theme_default_font(), mark, Vector2(c.x, c.y + r + (43 if sub != "" else 30)), 10,
+			Color(MARK_COLOR, 0.95 if state != "locked" else 0.65))
 
 func _text_center(font, s, at, fs, col):
 	var w = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

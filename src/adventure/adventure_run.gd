@@ -367,15 +367,26 @@ func _grant(reward):
 		_add_power(power_id)
 	var choose = reward.get("choose", "")
 	if choose != "":
-		var options = _roll_choices(choose, int(reward.get("count", 3)), reward.get("pool", ""), [], reward.get("min_rarity", ""))
+		var target = reward.get("target", "")
+		var options = _roll_choices(choose, int(reward.get("count", 3)), reward.get("pool", ""), [], reward.get("min_rarity", ""), target)
 		if not options.is_empty():
 			state["status"] = "reward"
 			state["offer"] = {"kind": choose, "options": options, "count": int(reward.get("count", 3)),
 				"pool": reward.get("pool", ""), "copies": int(reward.get("copies", 2))}
 			if reward.has("min_rarity"):
 				state["offer"]["min_rarity"] = reward["min_rarity"]
+			if target != "":
+				state["offer"]["target"] = target
+			if choose == "champion":
+				state["offer"]["items_per_card"] = int(reward.get("support_items", SUPPORT_ITEMS))
+				state["offer"]["support_items"] = _roll_support_items(options, state["offer"]["items_per_card"])
+			if typeof(reward.get("then")) == TYPE_DICTIONARY:
+				state["offer"]["then"] = reward["then"].duplicate(true)
 			_sync_rng()
 			return
+	if typeof(reward.get("then")) == TYPE_DICTIONARY:
+		_grant(reward["then"])
+		return
 	_finish_node()
 
 func _finish_node():
@@ -404,6 +415,7 @@ func _next_floor():
 	opts["enemy_nexus"] = int(opts.get("enemy_nexus", 0)) + 2 * (f - 1)
 	opts["name"] = "%s - Floor %d" % [state.get("mode_opts", {}).get("name", "Endless Road"), f]
 	opts["id"] = state["adventure"]
+	opts["opening"] = false   # the opening (power, battle, support) is only for the first floor
 	state["generated"] = MapGenerator.new(db).generate(rng.next_int(0x7fffffff), opts)
 	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
 	state["position"] = ""
@@ -425,7 +437,13 @@ func encounter_config():
 	for pw in adv.get("enemy_powers", []) + mut.get("enemy_powers", []):
 		if not enemy_powers.has(pw):
 			enemy_powers.append(pw)
-	var enemy = {"nexus": int(foe.get("nexus", 20)) + int(mut.get("enemy_nexus", 0)), "powers": enemy_powers,
+	# The stop's enemy effect (authored or rolled) and the Nexus the enemy gains from the player's strength.
+	var effect = node_effect(n)
+	if effect != "" and not enemy_powers.has(effect):
+		enemy_powers.append(effect)
+	var nexus = int(foe.get("nexus", 20)) + int(mut.get("enemy_nexus", 0))
+	var grown = enemy_nexus_bonus(nexus)
+	var enemy = {"nexus": nexus + grown, "powers": enemy_powers,
 		"personality": foe.get("personality", "midrange"), "items": foe.get("items", []) + mut.get("enemy_items", [])}
 	if foe.has("cards"):
 		enemy["cards"] = foe["cards"].duplicate()
@@ -444,10 +462,94 @@ func encounter_config():
 	# Power Fantasy: the level frozen into this battle when it started (main.start_run_battle), else the run's.
 	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
 	return {"name": n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
+		"node_effect": effect, "enemy_nexus_bonus": grown,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers,
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
+
+# ---------- enemy effects on battle stops ----------
+# Every battle stop gives its enemy one extra power, its "effect", shown on the map before you choose the stop.
+# A stop can name one (enemy "effect": a power id, or "none" for no effect); otherwise one is rolled from the
+# effect pool: the adventure's "node_effect_pool", else every power with a "node_effect" block whose "nodes" list
+# has the stop's type. The roll comes from the run seed, the floor and the stop id, so it never changes during a
+# run and needs nothing saved. An adventure with "node_effects": false rolls none (named effects still apply).
+const NO_EFFECT = "none"
+
+func node_effect_pool(node_type):
+	var ids = adventure().get("node_effect_pool", [])
+	var out = []
+	if not ids.is_empty():
+		out = ids.filter(func(id): return db.powers.has(id))
+	else:
+		for id in db.powers:
+			var ne = db.powers[id].get("node_effect")
+			if typeof(ne) == TYPE_DICTIONARY and ne.get("nodes", COMBAT_TYPES).has(node_type):
+				out.append(id)
+	out.sort()
+	return out
+
+func node_effect(n) -> String:
+	if n == null or not COMBAT_TYPES.has(n.get("type", "")):
+		return ""
+	var named = str(n.get("enemy", {}).get("effect", ""))
+	if named == NO_EFFECT:
+		return ""
+	if named != "":
+		return named if db.ability_source(named) != null else ""
+	if not adventure().get("node_effects", true):
+		return ""
+	var pool = node_effect_pool(n["type"])
+	if pool.is_empty():
+		return ""
+	var roll = Rng.new(hash("%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), n["id"]]) & 0x7fffffff | 1)
+	roll.next_int(7)
+	var total = 0
+	for id in pool:
+		total += _effect_weight(id)
+	var pick = roll.next_int(max(1, total))
+	for id in pool:
+		pick -= _effect_weight(id)
+		if pick < 0:
+			return id
+	return pool[0]
+
+func _effect_weight(id):
+	return max(0, int(db.powers[id].get("node_effect", {}).get("weight", 1)))
+
+# A boss stop with more stops after it is a mid-boss (the last boss ends the adventure).
+func is_midboss(n):
+	return n != null and n.get("type", "") == "boss" and not n.get("next", []).is_empty()
+
+# ---------- enemy Nexus grows with the player's strength ----------
+# The stronger your run (powers held, support champions, card items), the more Nexus health enemies get, so
+# battles stay real fights while your deck feels powerful. Percent of the enemy's Nexus, per thing you hold,
+# capped at "max". An adventure can change any of these with "enemy_scaling" ({"max": 0} turns it off).
+const ENEMY_SCALING = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
+
+func enemy_scaling():
+	var out = ENEMY_SCALING.duplicate()
+	var own = adventure().get("enemy_scaling", {})
+	if typeof(own) == TYPE_DICTIONARY:
+		for k in own:
+			if out.has(k):
+				out[k] = own[k]
+	return out
+
+func run_items():
+	var n = 0
+	for id in state.get("deck", []):
+		n += str(id).count("@")
+	return n
+
+func enemy_scaling_percent():
+	var sc = enemy_scaling()
+	var pct = float(sc["per_power"]) * state.get("powers", []).size() + float(sc["per_support"]) * state.get("supports", []).size() \
+		+ float(sc["per_item"]) * run_items()
+	return clamp(pct, 0.0, max(0.0, float(sc["max"])))
+
+func enemy_nexus_bonus(nexus):
+	return int(round(float(nexus) * enemy_scaling_percent() / 100.0))
 
 func record_combat(history):
 	if state["status"] == "combat":
@@ -526,12 +628,15 @@ func reroll():
 		return false
 	var offer = state["offer"]
 	var old = offer["options"]
-	var fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), old, offer.get("min_rarity", ""))
+	var target = offer.get("target", "")
+	var fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), old, offer.get("min_rarity", ""), target)
 	if fresh.size() < old.size():
-		fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), [], offer.get("min_rarity", ""))
+		fresh = _roll_choices(offer["kind"], int(offer.get("count", old.size())), offer.get("pool", ""), [], offer.get("min_rarity", ""), target)
 	if fresh.is_empty():
 		return false
 	offer["options"] = fresh
+	if offer["kind"] == "champion":
+		offer["support_items"] = _roll_support_items(fresh, int(offer.get("items_per_card", 0)))
 	state["rerolls"] = int(state["rerolls"]) - 1
 	state["stats"]["rerolls_used"] = int(state["stats"].get("rerolls_used", 0)) + 1
 	_log("Rerolled the reward")
@@ -567,11 +672,57 @@ func _support_candidates(pool_name):
 			out.append(id)
 	return out
 
-func _add_support(champ_id, copies):
+# `items`: [[card id, item id], ...] rolled with the offer (_roll_support_items); each goes on one added copy.
+func _add_support(champ_id, copies, items = []):
+	var todo = items.duplicate(true)
 	for id in support_cards(champ_id, copies):
+		for i in range(todo.size()):
+			if todo[i][0] == id:
+				var with = db.with_item(id, todo[i][1])
+				if with != "":
+					id = with
+					state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + 1
+				todo.remove_at(i)
+				break
 		state["deck"].append(id)
 	state["supports"] = state.get("supports", []) + [champ_id]
 	_log("Support champion joined: " + db.champions[champ_id]["name"])
+
+# Support champions arrive armed: `per_card` random items (from the item pool, by rarity weight) on each of their
+# support cards (the units and spells that come with them, not the champion card). Rolled with the offer so the
+# reward screen can show them: {champion id: [[card id, item id], ...]}.
+const SUPPORT_ITEMS = 1
+func _roll_support_items(champ_ids, per_card):
+	var out = {}
+	if per_card <= 0:
+		return out
+	var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
+	var pool = _pool("item", "").filter(func(i): return db.items.has(i))
+	for cid in champ_ids:
+		var pairs = []
+		for card in db.champions[cid].get("support_cards", []):
+			if not db.cards.has(card):
+				continue
+			var fits = pool.filter(func(i): return db.why_no_item(card, i) == "")
+			for k in range(per_card):
+				if fits.is_empty():
+					break
+				var item = _weighted_item(fits, weights)
+				fits.erase(item)
+				pairs.append([card, item])
+		out[cid] = pairs
+	return out
+
+func _weighted_item(ids, weights):
+	var total = 0
+	for id in ids:
+		total += int(weights.get(_rarity("item", id), 1))
+	var roll = rng.next_int(max(1, total))
+	for id in ids:
+		roll -= int(weights.get(_rarity("item", id), 1))
+		if roll < 0:
+			return id
+	return ids[0]
 
 # ---------- rewards ----------
 func _pool(kind, pool_name):
@@ -750,11 +901,12 @@ func _rarity(kind, id):
 
 # Item offers are pairs: an item and the deck card it would go on ({"item", "index", "card"}).
 # Each offer picks a different card where it can, and only items that fit some card in the deck.
-func _roll_item_offers(count, pool_name):
+# target "champion" offers only items for the run's champion cards (yours and your supports').
+func _roll_item_offers(count, pool_name, target = ""):
 	var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
 	var candidates = []
 	for id in _pool("item", pool_name):
-		if db.items.has(id) and not item_targets(id).is_empty():
+		if db.items.has(id) and not item_targets(id, target).is_empty():
 			candidates.append(id)
 	var out = []
 	var used_cards = []
@@ -770,7 +922,7 @@ func _roll_item_offers(count, pool_name):
 				pick = id
 				break
 		candidates.erase(pick)
-		var targets = item_targets(pick)
+		var targets = item_targets(pick, target)
 		var fresh = targets.filter(func(i): return not used_cards.has(db.base_of(state["deck"][i])))
 		var pool = fresh if not fresh.is_empty() else targets
 		var index = pool[rng.next_int(pool.size())]
@@ -779,7 +931,7 @@ func _roll_item_offers(count, pool_name):
 	return out
 
 # Deck positions that can take this item (one per distinct card, first copy).
-func item_targets(item_id):
+func item_targets(item_id, target = ""):
 	var out = []
 	var seen = {}
 	for i in range(state["deck"].size()):
@@ -787,6 +939,8 @@ func item_targets(item_id):
 		if seen.has(id):
 			continue
 		seen[id] = true
+		if target == "champion" and not db.cards.get(db.base_of(id), {}).get("champion", false):
+			continue
 		if db.why_no_item(id, item_id) == "":
 			out.append(i)
 	return out
@@ -805,14 +959,14 @@ func _apply_item(deck_index, item_id, expected = ""):
 	_log("Item: %s on %s" % [db.items[item_id]["name"], db.cards[id]["name"]])
 	return true
 
-func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = ""):
+func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target = ""):
 	if kind == "upgrade":
 		var seen_cards = exclude.map(func(o): return o["card"])
 		var ups = _roll_upgrade_offers(count + exclude.size(), pool_name)
 		var fresh = ups.filter(func(o): return not seen_cards.has(o["card"]))
 		return fresh.slice(0, count)
 	if kind == "item":
-		var offers = _roll_item_offers(count + exclude.size(), pool_name)
+		var offers = _roll_item_offers(count + exclude.size(), pool_name, target)
 		var seen = exclude.map(func(o): return o["item"])
 		var kept = offers.filter(func(o): return not seen.has(o["item"]))
 		return kept.slice(0, count)
@@ -908,7 +1062,7 @@ func choose_reward(index):
 		if offer["kind"] == "card":
 			_add_card(id)
 		elif offer["kind"] == "champion":
-			_add_support(id, int(offer.get("copies", 2)))
+			_add_support(id, int(offer.get("copies", 2)), offer.get("support_items", {}).get(id, []))
 		elif offer["kind"] in ["item", "upgrade"]:
 			_apply_item(int(id["index"]), id["item"], id["card"])
 		elif offer["kind"] == "relic":
@@ -916,6 +1070,10 @@ func choose_reward(index):
 			_log("Found relic: " + db.relics[id]["name"])
 		else:
 			_add_power(id)
+	# A chained reward ("then") opens the next choice of the same stop.
+	if typeof(offer.get("then")) == TYPE_DICTIONARY:
+		_grant(offer["then"])
+		return true
 	_finish_node()
 	return true
 

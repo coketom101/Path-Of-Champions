@@ -14,14 +14,18 @@ func _init(card_db):
 # opts:
 #   id, name, description: shown in menus (id must look like pack:name)
 #   difficulty 1-5: which source adventures enemies come from and how much Nexus they get
-#   columns: map length, including the start and the boss (5-12)
+#   columns: map length, including the start and the boss (5-12; the opening adds 2)
 #   boss_rush: every battle is a boss, with a healer or reward between bosses
 #   enemy_powers: powers given to every enemy (weekly mutators)
 #   enemy_nexus: extra Nexus for every enemy (endless floors)
+#   opening: false leaves out the standard opening (power, one battle, support champion); endless floors after
+#            the first do. Maps always get a mid-boss and a champion item stop (src/adventure/adventure_structure.gd).
 func generate(seed_value, opts = {}):
 	rng = Rng.new(max(1, int(seed_value)))
 	var difficulty = clamp(int(opts.get("difficulty", 2)), 1, 5)
-	var columns = clamp(int(opts.get("columns", 7)), 5, 12)
+	var opening = opts.get("opening", true)
+	# The opening adds two columns in front of the map's own length.
+	var columns = clamp(int(opts.get("columns", 7)) + (2 if opening and not opts.get("boss_rush", false) else 0), 5, 14)
 	var src = _sources(difficulty)
 	var base = src["base"]
 	var nodes = []
@@ -29,7 +33,7 @@ func generate(seed_value, opts = {}):
 	if opts.get("boss_rush", false):
 		layout = _boss_rush_layout(columns)
 	else:
-		layout = _layout(columns)
+		layout = _layout(columns, opening)
 	var bonus = int(opts.get("enemy_nexus", 0))
 	for x in range(layout.size()):
 		var col = layout[x]
@@ -41,6 +45,11 @@ func generate(seed_value, opts = {}):
 			_fill(n, src, difficulty, bonus)
 			nodes.append(n)
 	_link(nodes, layout)
+	# Mid-bosses (bosses with stops after them) reward a champion item and a power.
+	for n in nodes:
+		if n["type"] == "boss" and not n["next"].is_empty():
+			n["reward"] = {"gold": int(n.get("reward", {}).get("gold", 25)), "choose": "item", "target": "champion", "then": {"choose": "power"}}
+			n["description"] = "Mid-boss: beat it for a champion item and a power."
 	var adv = {
 		"id": opts.get("id", "gen:random"), "name": opts.get("name", "Uncharted Road"),
 		"description": opts.get("description", "A road no map has drawn. Every step is new."),
@@ -92,12 +101,23 @@ func _sources(difficulty):
 			out[kind] = near_list
 	return out
 
-# Stop types per column. Column 0 is a battle, the last is the boss, the one before it offers rest.
-func _layout(columns):
-	var out = [["encounter"]]
-	var shop_at = 2 + rng.next_int(max(1, columns - 4))
-	var support_at = 1 + rng.next_int(max(1, columns - 3))
-	for x in range(1, columns - 2):
+# Stop types per column. With the opening: a power, one battle, then a support champion; otherwise column 0 is a
+# battle. A mid-boss stands alone in a middle column, one column offers a champion item stop ("champion_item"),
+# the last column is the boss and the one before it offers rest.
+func _layout(columns, opening = true):
+	var out = [["power"], ["encounter"], ["champion"]] if opening else [["encounter"]]
+	var first = out.size()
+	var last = columns - 2   # the rest column
+	var mid_at = first + max(1, (last - first) / 2)
+	var shop_at = first + rng.next_int(max(1, mid_at - first))
+	var item_at = first + rng.next_int(max(1, last - first))
+	if item_at == mid_at:
+		item_at = first
+	var support_at = -1 if opening else 1 + rng.next_int(max(1, columns - 3))
+	for x in range(first, last):
+		if x == mid_at:
+			out.append(["boss"])
+			continue
 		var count = 2 + rng.next_int(2)
 		var col = []
 		for i in range(count):
@@ -106,8 +126,11 @@ func _layout(columns):
 			col[0] = "shop"
 		if x == support_at:
 			col[col.size() - 1] = "champion"
+		if x == item_at:
+			col[1] = "champion_item"
 		if not col.has("encounter") and not col.has("elite"):
-			col[rng.next_int(col.size())] = "encounter"
+			var spots = range(col.size()).filter(func(i): return not col[i] in ["shop", "champion_item"])
+			col[spots[rng.next_int(spots.size())] if not spots.is_empty() else 0] = "encounter"
 		out.append(col)
 	out.append(["healer", "power"] if rng.next_int(2) == 0 else ["healer", "elite"])
 	out.append(["boss"])
@@ -129,7 +152,7 @@ func _pick_type(x):
 # Boss rush: two reward columns to build the deck first, then a boss in every other column with rest or a reward between them.
 func _boss_rush_layout(columns):
 	var bosses = max(3, (columns - 2) / 2)
-	var out = [["power", "item"], ["card", "champion"]]
+	var out = [["power"], ["champion"], ["champion_item", "card"]]
 	for i in range(bosses):
 		out.append(["boss"])
 		if i < bosses - 1:
@@ -169,7 +192,12 @@ func _fill(n, src, difficulty, bonus):
 			n["reward"] = {"gold": 15 + 5 * difficulty}
 		"champion":
 			n["name"] = "Wandering Ally"
-			n["description"] = "A champion offers to travel with you."
+			n["description"] = "A champion offers to travel with you. Their support cards arrive with an item each."
+		"champion_item":
+			n["type"] = "item"
+			n["name"] = "Armsmith's Camp"
+			n["description"] = "A smith who only works on champions: choose an item for one of your champion cards."
+			n["reward"] = {"choose": "item", "target": "champion"}
 		"card", "power", "item", "relic":
 			n["name"] = {"card": "Lost Satchel", "power": "Shrine", "item": "Tinker's Cart", "relic": "Old Reliquary"}[n["type"]]
 		"upgrade":

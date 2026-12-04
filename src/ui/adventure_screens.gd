@@ -15,7 +15,7 @@ const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "s
 const COLUMN_GAP = 136
 const ROW_GAP = 130
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
-	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support champion",
+	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support",
 	"upgrade": "Upgrade", "removal": "Card removal", "treasure": "Treasure"}
 const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion", "shop": "equipment",
 	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark", "item": "equipment", "champion": "champion",
@@ -181,9 +181,12 @@ func show_map():
 		if n["id"] == run().state.get("position", "") and not open.has(n["id"]):
 			state = "current"
 		var b = NodeButton.new()
-		var label = ("SECRET " + NODE_LABELS.get(n["type"], n["type"]).to_upper()) if n.has("secret") else NODE_LABELS.get(n["type"], n["type"])
+		var label = ("SECRET " + node_label(n).to_upper()) if n.has("secret") else node_label(n)
 		b.setup(NODE_GLYPHS.get(n["type"], "battle"), state, label, n.get("name", ""),
 			30.0 if n["type"] == "boss" or n.has("secret") else 24.0)
+		var fx = run().node_effect(n)
+		if fx != "" and state != "done":
+			b.mark = db().ability_source(fx)["name"]
 		b.position = centers[n["id"]] - b.center()
 		b.pressed.connect(_on_node.bind(n["id"]))
 		_hover(b, node_details(n))
@@ -191,14 +194,27 @@ func show_map():
 	view.queue_redraw()
 	ui.render_count += 1
 
+# Map caption of a stop: a boss with more stops after it is a mid-boss; item stops for champions say so.
+func node_label(n):
+	if run().is_midboss(n):
+		return "Mid-boss"
+	if n["type"] == "item" and n.get("reward", {}).get("target", "") == "champion":
+		return "Champion item"
+	return NODE_LABELS.get(n["type"], n["type"])
+
 func node_details(n):
-	var lines = ["%s: %s" % [NODE_LABELS.get(n["type"], n["type"]), n.get("name", "")]]
+	var lines = ["%s: %s" % [node_label(n), n.get("name", "")]]
 	if n.get("description", "") != "":
 		lines.append(n["description"])
 	if n["type"] in ["encounter", "elite", "boss"]:
 		var foe = n["enemy"]
 		var deck_name = db().decks[foe["deck"]]["name"] if foe.has("deck") else "custom deck"
-		lines.append("Enemy: %s, Nexus %d" % [deck_name, int(foe.get("nexus", 20))])
+		var nexus = int(foe.get("nexus", 20)) + int(run().adventure().get("mutators", {}).get("enemy_nexus", 0))
+		var grown = run().enemy_nexus_bonus(nexus)
+		lines.append("Enemy: %s, Nexus %d%s" % [deck_name, nexus + grown, (" (+%d for your strength)" % grown) if grown > 0 else ""])
+		var fx = run().node_effect(n)
+		if fx != "":
+			lines.append("Enemy effect: %s - %s" % [db().ability_source(fx)["name"], db().ability_source(fx)["text"].trim_prefix("Enemy effect. ")])
 		for pw in foe.get("powers", []):
 			lines.append("Enemy power: %s - %s" % [db().powers[pw]["name"], db().powers[pw]["text"]])
 	if n["type"] == "healer":
@@ -216,8 +232,15 @@ func node_details(n):
 	var bits = []
 	if r.has("gold"):
 		bits.append("%d gold" % int(r["gold"]))
-	if r.get("choose", "") != "":
-		bits.append("choose a " + r["choose"])
+	var step = r
+	while typeof(step) == TYPE_DICTIONARY:
+		if step.get("choose", "") == "item" and step.get("target", "") == "champion":
+			bits.append("choose an item for a champion")
+		elif step.get("choose", "") == "champion":
+			bits.append("choose a support champion (their support cards come with items)" if int(step.get("support_items", 1)) > 0 else "choose a support champion")
+		elif step.get("choose", "") != "":
+			bits.append("choose a " + step["choose"])
+		step = step.get("then")
 	if not bits.is_empty():
 		lines.append("Reward: " + ", ".join(PackedStringArray(bits)))
 	return CardView.join_lines(lines)
@@ -244,6 +267,10 @@ func show_reward():
 		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
 		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
 		"champion": "Choose a support champion. Their card and signature cards join your deck."}
+	if offer["kind"] == "item" and offer.get("target", "") == "champion":
+		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
+	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
+		prompts["champion"] = "Choose a support champion. Their card and signature cards join your deck, armed with items."
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var gap = Control.new()
@@ -260,7 +287,7 @@ func show_reward():
 			faces.append(_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286)))
 			continue
 		if offer["kind"] == "champion":
-			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i)))
+			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i), offer.get("support_items", {}).get(id, [])))
 			continue
 		var info = ui._card_info(id) if is_card else power_info(id)
 		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
@@ -319,7 +346,8 @@ func _on_reroll():
 	ui.show_run()
 
 # A support champion offer: the champion card, with the cards that join alongside it listed above.
-func _support_offer(parent, champ_id, copies, on_press):
+# `items`: [[card id, item id], ...] that come on its support cards (AdventureRun._roll_support_items).
+func _support_offer(parent, champ_id, copies, on_press, items = []):
 	var c = db().champions[champ_id]
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
@@ -332,7 +360,11 @@ func _support_offer(parent, champ_id, copies, on_press):
 	var names = []
 	for id in c.get("support_cards", []):
 		if db().cards.has(id):
-			names.append(db().cards[id]["name"])
+			var with = []
+			for pair in items:
+				if pair[0] == id and db().items.has(pair[1]):
+					with.append(db().items[pair[1]]["name"])
+			names.append(db().cards[id]["name"] + ("" if with.is_empty() else " (+%s)" % ", ".join(PackedStringArray(with))))
 	var line = "%dx champion" % copies + ("" if names.is_empty() else " + " + ", ".join(PackedStringArray(names)))
 	var sub = ui._add_label(col, line, 12, UITheme.DIM)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
