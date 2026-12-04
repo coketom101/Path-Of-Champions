@@ -38,6 +38,7 @@ const CombatPreview = preload("res://src/ui/combat_preview.gd")
 const SmokeTest = preload("res://src/build/smoke_test.gd")
 const Backgrounds = preload("res://src/content/backgrounds.gd")
 const Backdrop = preload("res://src/ui/backdrop.gd")
+const CentreLine = preload("res://src/ui/centre_line.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -1301,7 +1302,9 @@ var last_nexus = [-1, -1]
 var seen_units = {}
 var unit_widgets = {}   # uid -> CardWidget on the board now
 var nexus_widgets = [null, null]
-var board_rows = [null, null]
+var board_rows = [null, null]   # each side's back row (units not in the fight)
+var lane_rows = [null, null]    # each side's attack lane, meeting at the centre line
+var unit_drag = {}      # a board unit being dragged into or out of the lane: {uid, side, w, at, grab, dragging}
 var fx_before = {}      # BattleFx.snapshot at the previous render
 var fx_seen = 0         # how much of game.fx the last render has shown
 var fx_game = null      # the battle fx_seen belongs to
@@ -1425,29 +1428,40 @@ func _top_bar(box):
 	seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 func _build_left(box):
+	# the enemy's Nexus sits just above the centre line and yours just below it; your deck at the bottom
+	box.add_theme_constant_override("separation", 0)
 	_side_plate(box, FOE)
+	_spacer(box, CENTRE_Y - 4 - 92 - 30)
 	box.add_child(_nexus_orb(FOE))
-	var gap = Control.new()
-	gap.custom_minimum_size.y = 98
-	box.add_child(gap)
-	var r = _add_label(box, "ROUND %d" % game.round_num, 16)
-	UITheme.heading(r, 16, UITheme.DIM, 4, 700)
-	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var gap2 = Control.new()
-	gap2.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(gap2)
+	_spacer(box, 8)
 	box.add_child(_nexus_orb(ME))
+	var gap = Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(gap)
+	_deck_pile(box, ME)
+	_spacer(box, 6)
 	_side_plate(box, ME)
+
+func _spacer(box, h):
+	var c = Control.new()
+	c.custom_minimum_size.y = max(0, h)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(c)
+	return c
 
 func _side_plate(box, side):
 	var pl = game.players[side]
 	var row = HBoxContainer.new()
+	row.custom_minimum_size.y = 30
 	row.add_theme_constant_override("separation", 6)
 	box.add_child(row)
-	row.add_child(HudWidgets.token(pl["attack_token"], side == FOE))
 	var name = _add_label(row, "ENEMY" if side == FOE else "YOU", 13)
 	UITheme.heading(name, 13, UITheme.GOLD if pl["attack_token"] else UITheme.TEXT, 3, 700)
 	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if pl.get("passed", false) or (game.passes >= 1 and game.priority != side and game.phase == "main" and game.stack.is_empty()):
+		var passed = _add_label(row, "PASSED", 10)
+		UITheme.heading(passed, 10, UITheme.DIM, 2, 600)
+		passed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 func _nexus_orb(side):
 	var pl = game.players[side]
@@ -1455,35 +1469,33 @@ func _nexus_orb(side):
 	nexus_widgets[side] = orb
 	return orb
 
+# The table has four bands, like a card table seen from above: the enemy's back row, the enemy's attack lane,
+# your attack lane and your back row, with the two lanes meeting at the centre line. Units wait in the back
+# rows; attackers and blockers step into the lanes and face each other there, one column per fight.
+const ENEMY_HAND_H = 30
+const BACK_H = 148
+const LANE_H = 140
+const BAND_GAP = 6
+const CENTRE_Y = ENEMY_HAND_H + BACK_H + BAND_GAP + LANE_H + 1   # the centre line, from the top of the table
+const TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
+
 func _build_table(box):
+	box.add_theme_constant_override("separation", 0)
 	_enemy_hand(box)
-	_fill_board(_board_zone(box, FOE), FOE)
-	var middle = PanelContainer.new()
-	var line = StyleBoxFlat.new()
-	line.bg_color = Color(0.02, 0.03, 0.10, 0.55)
-	line.border_color = Color(UITheme.GOLD, 0.25)
-	line.border_width_top = 1
-	line.border_width_bottom = 1
-	line.content_margin_left = 12
-	line.content_margin_right = 12
-	middle.add_theme_stylebox_override("panel", line)
-	middle.custom_minimum_size.y = 50
-	box.add_child(middle)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	middle.add_child(row)
-	var info = VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	info.add_theme_constant_override("separation", 0)
-	row.add_child(info)
-	var prompt = _add_label(info, _prompt(), 15, PROMPT_COLOR)
-	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var stack_text = _stack_line()
-	if stack_text.strip_edges() != "":
-		var st = _add_label(info, stack_text, 12, Color(0.75, 0.65, 1.0))
-		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_fill_board(_board_zone(box, ME), ME)
+	var foe_back = _board_zone(box, FOE, BACK_H, true)
+	_spacer(box, BAND_GAP)
+	var foe_lane = _board_zone(box, FOE, LANE_H, false)
+	var line = CentreLine.new().setup(game.round_num, not combat_pairs().is_empty())
+	box.add_child(line)
+	var my_lane = _board_zone(box, ME, LANE_H, false)
+	_spacer(box, BAND_GAP)
+	var my_back = _board_zone(box, ME, BACK_H, true)
+	lane_rows = [my_lane, foe_lane] if ME == 0 else [foe_lane, my_lane]
+	var pairs = combat_pairs()
+	_fill_board(foe_back, FOE, pairs)
+	_fill_lane(foe_lane, FOE, pairs)
+	_fill_lane(my_lane, ME, pairs)
+	_fill_board(my_back, ME, pairs)
 	_fill_hand(box)
 
 func _enemy_hand(box):
@@ -1506,28 +1518,41 @@ func _enemy_hand(box):
 		w.rotation_degrees = (i - (n - 1) / 2.0) * -2.0
 		strip.add_child(w)
 
-func _board_zone(box, side):
+# A back row (framed, tinted for its side) or an attack lane (open, only a faint edge) holding one centred row.
+func _board_zone(box, side, height, back):
 	var panel = PanelContainer.new()
-	var s = UITheme.box(Color(0.03, 0.05, 0.14, 0.45), Color(0.30, 0.38, 0.70, 0.35), 1, 16)
-	if side == ME:
-		s.border_color = Color(0.45, 0.55, 0.95, 0.45)
+	var s
+	if back:
+		s = UITheme.box(Color(0.03, 0.05, 0.14, 0.45), Color(0.30, 0.38, 0.70, 0.35), 1, 14)
+		if side == ME:
+			s.border_color = Color(0.45, 0.55, 0.95, 0.5)
+		else:
+			s.border_color = Color(0.70, 0.40, 0.55, 0.42)
+	else:
+		s = StyleBoxFlat.new()
+		s.bg_color = Color(0.02, 0.03, 0.10, 0.14)
+		s.set_corner_radius_all(10)
+	s.content_margin_top = 4
+	s.content_margin_bottom = 4
 	panel.add_theme_stylebox_override("panel", s)
-	panel.custom_minimum_size.y = 168
+	panel.custom_minimum_size.y = height
+	panel.mouse_filter = Control.MOUSE_FILTER_PASS
 	box.add_child(panel)
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 10 if back else LANE_GAP)
 	panel.add_child(row)
 	return row
 
+# The right column is the dial: the enemy's deck at the top, then each side's attack-token moon and mana
+# (enemy above, yours below) around the round button, which sits on the centre line. The prompt for your
+# move and the secondary buttons go under it.
 func _build_right(box):
+	box.add_theme_constant_override("separation", 0)
 	_deck_pile(box, FOE)
-	var em = HudWidgets.mana(game.players[FOE]["mana"], game.players[FOE]["gems"], game.players[FOE]["spell_mana"])
-	mana_widgets[FOE] = em
-	box.add_child(em)
-	var gap = Control.new()
-	gap.custom_minimum_size.y = 46
-	box.add_child(gap)
+	_spacer(box, CENTRE_Y - 66 - 132 / 2 - 4 - 38)
+	box.add_child(_mana_row(FOE))
+	_spacer(box, 4)
 	var p = _primary()
 	var holder = CenterContainer.new()
 	box.add_child(holder)
@@ -1536,6 +1561,19 @@ func _build_right(box):
 	if p[1] != null:
 		ring.pressed.connect(p[1])
 	holder.add_child(ring)
+	_spacer(box, 4)
+	box.add_child(_mana_row(ME))
+	_spacer(box, 8)
+	var prompt = _add_label(box, _prompt(), 13, PROMPT_COLOR)
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.custom_minimum_size.x = RIGHT_W
+	prompt_label = prompt
+	var stack_text = _stack_line()
+	if stack_text.strip_edges() != "":
+		var st = _add_label(box, stack_text, 11, Color(0.75, 0.65, 1.0))
+		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		st.custom_minimum_size.x = RIGHT_W
+	_spacer(box, 6)
 	var controls = VBoxContainer.new()
 	controls.alignment = BoxContainer.ALIGNMENT_CENTER
 	controls.add_theme_constant_override("separation", 6)
@@ -1556,12 +1594,25 @@ func _build_right(box):
 		var apc = CenterContainer.new()
 		apc.add_child(ap)
 		controls.add_child(apc)
-	var gap2 = Control.new()
-	gap2.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(gap2)
-	mana_widgets[ME] = HudWidgets.mana(game.players[ME]["mana"], game.players[ME]["gems"], game.players[ME]["spell_mana"])
-	box.add_child(mana_widgets[ME])
-	_deck_pile(box, ME)
+
+var prompt_label = null
+var token_widgets = [null, null]   # each side's attack-token moon beside its mana
+
+# One side's attack-token moon and its mana (count, gem pips, spell-mana orbs).
+func _mana_row(side):
+	var pl = game.players[side]
+	var row = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 4)
+	row.custom_minimum_size.y = 38
+	var tok = HudWidgets.token(pl["attack_token"], side == FOE)
+	token_widgets[side] = tok
+	var mw = HudWidgets.mana(pl["mana"], pl["gems"], pl["spell_mana"])
+	mana_widgets[side] = mw
+	mw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(tok)
+	row.add_child(mw)
+	return row
 
 func _deck_pile(box, side):
 	var pl = game.players[side]
@@ -2360,20 +2411,40 @@ func _on_clear_and_pass():
 	selected_unit = -1
 	_on_pass()
 
-func _fill_board(row, side):
+# A back row: the side's units that are not in the fight, and its landmarks. Cards shrink to fit a full row.
+func _fill_board(row, side, pairs = []):
 	board_rows[side] = row
 	var pl = game.players[side]
-	var pairs = combat_pairs()
-	if not pairs.is_empty():
-		_fill_battle_lane(row, side, pairs)
-		return
-	if pl["board"].is_empty() and pl["landmarks"].is_empty():
+	var in_lane = _lane_units(side, pairs)
+	var units = pl["board"].filter(func(u): return not in_lane.has(u["uid"]))
+	var n = units.size() + pl["landmarks"].size()
+	if n == 0:
 		var empty = _add_label(row, "ENEMY BOARD" if side == FOE else "YOUR BOARD", 13)
-		UITheme.heading(empty, 13, Color(UITheme.FAINT, 0.6), 6, 600)
-	for u in pl["board"]:
-		_unit_slot(row, u, side, Vector2(112, 152), true)
+		UITheme.heading(empty, 13, Color(UITheme.FAINT, 0.5), 6, 600)
+		return
+	var size = board_card_size(n)
+	row.add_theme_constant_override("separation", 10 if size == BOARD_CARD else 4)
+	for u in units:
+		_unit_slot(row, u, side, size, true)
 	for l in pl["landmarks"]:
-		_landmark_card(row, l, side, Vector2(112, 152))
+		_landmark_card(row, l, side, size)
+
+# Units of this side standing in the lane for the fight in pairs.
+func _lane_units(side, pairs):
+	var out = {}
+	for p in pairs:
+		var uid = p["a"] if p["side"] == side else p["b"]
+		if uid != -1:
+			out[uid] = true
+	return out
+
+# Card size in a back row of n cards: full size while they fit, narrower after that.
+func board_card_size(n):
+	var room = _table_w() - 24
+	if n * (BOARD_CARD.x + 10) - 10 <= room:
+		return BOARD_CARD
+	var w = floor((room - 4 * (n - 1)) / float(max(1, n)))
+	return Vector2(w, round(w * BOARD_CARD.y / BOARD_CARD.x))
 
 # Each unit sits in a fixed slot, so animations can move the card without the row re-laying it out.
 func _unit_slot(parent, u, side, card_size, compact):
@@ -2386,7 +2457,116 @@ func _unit_slot(parent, u, side, card_size, compact):
 		_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
 	unit_widgets[u["uid"]] = w
 	target_widgets[u["uid"]] = w
+	if side == ME:
+		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
 	return slot
+
+# ---------- dragging units into the lane ----------
+# Press one of your units and move it: while you can attack, drop it into the lanes to make it an attacker (or on an
+# enemy to challenge it, for a Challenger) and drag an attacker back down to take it out again. While you block,
+# drop it in the column of an enemy attacker (or on the attacker) to block it, and drag it back down to stop.
+# Clicking still works as before; a drop is never also a click.
+const UNIT_DRAG_START = 12.0
+
+func _on_unit_input(event, uid, side, w):
+	if watching or game == null or game.priority != ME or game.phase in ["mulligan", "over"] or selected_hand != -1:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			unit_drag = {"uid": uid, "side": side, "w": w, "at": event.global_position, "dragging": false}
+		elif unit_drag.get("dragging", false) and unit_drag.get("uid") == uid:
+			w.accept_event()   # a drop is not also a click
+			var at = event.global_position
+			unit_drag = {}
+			_drop_unit(uid, at)
+		else:
+			unit_drag = {}
+	elif event is InputEventMouseMotion and unit_drag.get("uid", -1) == uid:
+		var pos = event.global_position
+		if not unit_drag["dragging"]:
+			if pos.distance_to(unit_drag["at"]) < UNIT_DRAG_START or not _unit_draggable(uid):
+				return
+			unit_drag["dragging"] = true
+			unit_drag["grab"] = pos - w.global_position
+			_hide_inspect()
+			w.held = true
+			w.z_index = 30
+			w.scale = Vector2(1.05, 1.05)
+		w.global_position = pos - unit_drag["grab"]
+
+func _unit_draggable(uid):
+	if _defending():
+		return true
+	return game.phase == "main" and game.can_attack(ME) and game.stack.is_empty()
+
+# What dropping your unit at a point does: works out where it landed, then drop_unit_on decides.
+func _drop_unit(uid, at):
+	var back_top = INF
+	if is_instance_valid(board_rows[ME]) and is_instance_valid(board_rows[ME].get_parent()):
+		back_top = board_rows[ME].get_parent().get_global_rect().position.y
+	var into_lanes = at.y < back_top
+	return drop_unit_on(uid, into_lanes, _unit_at(at, FOE) if into_lanes else -1, _attacker_at(at) if into_lanes else -1)
+
+# Your unit dropped into the lanes (into_lanes) or back in your back row, over enemy unit foe and in the column of
+# enemy attacker attacker (-1 for none). Returns true when your attack or blocks changed.
+func drop_unit_on(uid, into_lanes, foe, attacker):
+	var changed = false
+	if _defending():
+		var blocking = -1
+		for key in blocks:
+			if blocks[key] == uid:
+				blocking = key
+		if into_lanes and attacker != -1 and attacker != blocking:
+			if _can_assign_block(uid, attacker):
+				if blocking != -1:
+					blocks.erase(blocking)
+				blocks[attacker] = uid
+				changed = true
+			else:
+				message = "That unit can't block this attacker."
+		elif not into_lanes and blocking != -1:
+			blocks.erase(blocking)
+			changed = true
+		selected_unit = -1
+	elif game.can_attack(ME):
+		if into_lanes and not attack_group.has(uid) and game.can_be_attacker(game.find_unit(uid)):
+			attack_group[uid] = -1
+			changed = true
+		if into_lanes and foe != -1 and attack_group.has(uid):
+			if _can_challenge(uid, foe):
+				attack_group[uid] = foe
+				changed = true
+			elif foe != attack_group[uid]:
+				message = "Only a Challenger can pull that enemy into blocking."
+		elif not into_lanes and attack_group.has(uid):
+			attack_group.erase(uid)
+			changed = true
+		selected_unit = -1
+	_refresh()
+	return changed
+
+# The enemy unit whose card is under the point, or -1.
+func _unit_at(at, side):
+	for u in game.players[side]["board"]:
+		var w = unit_widgets.get(u["uid"])
+		if is_instance_valid(w) and w.get_global_rect().has_point(at):
+			return u["uid"]
+	return -1
+
+# The enemy attacker whose lane column holds the point (its card, or the space across from it), or -1.
+func _attacker_at(at):
+	var best = -1
+	var best_d = INF
+	for a in game.attacks:
+		var w = unit_widgets.get(a["attacker"])
+		if not is_instance_valid(w):
+			continue
+		var r = w.get_global_rect()
+		var d = abs(r.get_center().x - at.x)
+		if d <= r.size.x / 2 + LANE_GAP / 2 and d < best_d:
+			best = a["attacker"]
+			best_d = d
+	return best
 
 func _landmark_card(parent, l, side, card_size):
 	var info = _card_info(l["card"])
@@ -2397,12 +2577,12 @@ func _landmark_card(parent, l, side, card_size):
 	target_widgets[l["uid"]] = _card_widget(parent, info, "target" if _is_target(l["uid"]) else "none", card_size, true,
 		_on_landmark.bind(l["uid"]), CardView.details(game, side, l["card"]))
 
-# ---------- battle lane ----------
-# While a fight is declared (or you are lining up an attack) the units in it leave the bench and face each other as
-# big cards in the lane: each attacker above or below its blocker (or an open slot), every pair in one column.
-const LANE_CARD = Vector2(140, 192)
-const BENCH_W = 290
-const BENCH_CARD = Vector2(92, 126)
+# ---------- battle lanes ----------
+# While a fight is declared (or you are lining up an attack or blocks) the units in it leave the back rows and face
+# each other in the two lanes: each attacker in its side's lane, its blocker straight across the centre line (or an
+# open place), one column per pair, so the columns of the two lanes line up.
+const BOARD_CARD = Vector2(100, 132)
+const LANE_CARD = BOARD_CARD
 const LANE_GAP = 14
 
 # [{"a": attacker uid, "b": blocker uid or -1, "side": attacking side}] in lane order, or [] when there is no fight.
@@ -2411,8 +2591,8 @@ func combat_pairs():
 		return fight_lane
 	return _live_pairs()
 
-# A fight that has just been resolved stays in the lane while its blows play out (fight_lane, set in _refresh),
-# then the survivors go back to the bench.
+# A fight that has just been resolved stays in the lanes while its blows play out (fight_lane, set in _refresh),
+# then the survivors go back to the back rows.
 var fight_lane = []
 var fight_lane_step = -1
 var _last_fight = []
@@ -2455,82 +2635,37 @@ func _end_fight_lane(for_game, step):
 		if screen == "combat" and game.history.size() == step:
 			_refresh()
 
-# Width of one lane card for n pairs, so they always fit beside the bench.
+# Size of one lane card for n pairs: board size while they fit across the table.
 func lane_card_size(n):
-	var room = _table_w() - bench_width(combat_pairs()) - 40
+	var room = _table_w() - 24
 	var w = min(LANE_CARD.x, (room - LANE_GAP * max(0, n - 1)) / float(max(1, n)))
 	return Vector2(w, round(w * LANE_CARD.y / LANE_CARD.x))
 
-func _fill_battle_lane(row, side, pairs):
-	var pl = game.players[side]
+# One side's lane: its attacker or blocker for each pair (or an open place), in the shared column order.
+# An empty lane shows a faint hint while you can attack or must block.
+func _fill_lane(row, side, pairs):
+	lane_rows[side] = row
+	if pairs.is_empty():
+		var hint = ""
+		if side == ME and not watching and game.priority == ME and game.phase == "main" and game.can_attack(ME) and selected_hand == -1:
+			hint = "DRAG UNITS HERE TO ATTACK"
+		if hint != "":
+			var l = _add_label(row, hint, 11)
+			UITheme.heading(l, 11, Color(UITheme.FAINT, 0.55), 5, 600)
+		return
 	var size = lane_card_size(pairs.size())
-	var zone = row.get_parent()
-	if zone is Control:
-		zone.custom_minimum_size.y = LANE_CARD.y + 16
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	row.add_theme_constant_override("separation", 0)
-	# the bench: units not in the fight, small and overlapping when there are many
-	var in_lane = {}
-	for p in pairs:
-		var uid = p["a"] if p["side"] == side else p["b"]
-		if uid != -1:
-			in_lane[uid] = true
-	var bench_w = bench_width(pairs)
-	var bench = Control.new()
-	bench.custom_minimum_size = Vector2(bench_w, LANE_CARD.y)
-	bench.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(bench)
-	var benched = pl["board"].filter(func(u): return not in_lane.has(u["uid"]))
-	var n = benched.size() + pl["landmarks"].size()
-	var step = 0.0 if n <= 1 else min(BENCH_CARD.x + 6, (bench_w - 16 - BENCH_CARD.x) / float(n - 1))
-	var y = (LANE_CARD.y - BENCH_CARD.y) / 2.0
-	var i = 0
-	for u in benched:
-		var slot = _unit_slot(bench, u, side, BENCH_CARD, true)
-		slot.position = Vector2(8 + step * i, y)
-		i += 1
-	for l in pl["landmarks"]:
-		var holder = Control.new()
-		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		holder.position = Vector2(8 + step * i, y)
-		bench.add_child(holder)
-		_landmark_card(holder, l, side, BENCH_CARD)
-		i += 1
-	if n == 0:
-		var empty = _add_label(bench, "BENCH", 11)
-		UITheme.heading(empty, 11, Color(UITheme.FAINT, 0.45), 5, 600)
-		empty.position = Vector2(16, LANE_CARD.y / 2.0 - 8)
-	var divider = ColorRect.new()
-	divider.color = Color(UITheme.GOLD, 0.18)
-	divider.custom_minimum_size = Vector2(1, LANE_CARD.y - 24)
-	divider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(divider)
-	# the lane: one column per pair, lined up with the other side's lane
-	var lane = HBoxContainer.new()
-	lane.alignment = BoxContainer.ALIGNMENT_CENTER
-	lane.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	lane.add_theme_constant_override("separation", LANE_GAP)
-	row.add_child(lane)
 	for p in pairs:
 		var uid = p["a"] if p["side"] == side else p["b"]
 		var u = game.find_unit(uid) if uid != -1 else null
 		if u != null and u["owner"] == side:
-			_unit_slot(lane, u, side, size, true)   # full-art face: the art fills the card, stats and keywords on top
+			_unit_slot(row, u, side, size, true)
 		else:
-			lane.add_child(_open_slot(size, "" if p.has("done") else ("UNBLOCKED" if not game.attacks.is_empty() else "OPEN")))
-
-# The bench is as wide as the fuller side needs (both sides use the same width so the lanes line up), at most BENCH_W.
-func bench_width(pairs):
-	var most = 0
-	for side in range(2):
-		var in_lane = 0
-		for p in pairs:
-			var uid = p["a"] if p["side"] == side else p["b"]
-			if uid != -1 and game.find_unit(uid) != null and game.find_unit(uid)["owner"] == side:
-				in_lane += 1
-		most = max(most, game.players[side]["board"].size() - in_lane + game.players[side]["landmarks"].size())
-	return clamp(16 + BENCH_CARD.x + (BENCH_CARD.x + 6) * max(0, most - 1), 110, BENCH_W)
+			var text = ""
+			if not p.has("done"):
+				text = "UNBLOCKED" if not game.attacks.is_empty() else "OPEN"
+				if side == ME and _defending():
+					text = "BLOCK HERE"
+			row.add_child(_open_slot(size, text))
 
 # An empty place across from an attacker: nobody blocks it (yet).
 func _open_slot(size, text):
@@ -2562,15 +2697,21 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	parent.add_child(w)
 	return w
 
+const HAND_REST_Y = 10.0   # top of a resting hand card inside the hand strip
+const HAND_LIFT = 70.0     # how far a hovered hand card rises
+
 # The hand is fanned: cards overlap and tilt away from the centre.
 func _fill_hand(box):
 	var hand = game.players[ME]["hand"]
+	# the hand sits low, partly below the screen's edge, like cards held in front of you: a card under the pointer
+	# rises all the way out (HAND_LIFT) so it can be read in full
 	var holder = Control.new()
-	holder.custom_minimum_size = Vector2(0, 206)
+	holder.custom_minimum_size = Vector2(0, 96)
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(holder)
 	hand_holder = holder
-	var card_size = Vector2(134, 188)
+	var card_size = Vector2(134, 188) if game.phase != "mulligan" else Vector2(166, 233)
 	var avail = _table_w()
 	var n = hand.size()
 	var step = 142.0 if n <= 1 else min(142.0, (avail - card_size.x - 20) / float(n - 1))
@@ -2591,10 +2732,13 @@ func _fill_hand(box):
 			mark = "playable"
 		var w = _card_widget(holder, info, mark, card_size, false, _on_hand.bind(i), CardView.details(game, ME, id))
 		var offset = i - mid
-		w.position = Vector2(left + step * i, 14 + abs(offset) * abs(offset) * 1.8 - (18 if mark == "selected" else 0))
+		# while choosing a mulligan the hand is lifted to the middle of the empty table
+		var rest_y = float(CENTRE_Y - card_size.y / 2 - TABLE_H) if game.phase == "mulligan" else HAND_REST_Y
+		w.position = Vector2(left + step * i, rest_y + abs(offset) * abs(offset) * 1.8 - (18 if mark == "selected" else 0))
 		w.rotation_degrees = offset * 2.4
 		w.lift_home = w.position
 		w.lift_rot = w.rotation_degrees
+		w.lift_by = HAND_LIFT if game.phase != "mulligan" else 16.0
 		w.gui_input.connect(_on_hand_input.bind(i, w))
 		hand_widgets.append(w)
 		if mark == "none" and game.phase != "mulligan":
@@ -3053,6 +3197,8 @@ func screenshot_setup(scenario):
 		"combat":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
+		"mulligan":
+			start_game("base:enc_hours", 21)
 		"mythic_combat":
 			# Power Fantasy at Mythic: scaled stats in hand and on the board
 			profile["settings"]["power_fantasy"] = "base:power_mythic"

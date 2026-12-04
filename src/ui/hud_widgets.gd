@@ -39,7 +39,7 @@ static func mana(current, gems, spell):
 	w.value = current
 	w.max_value = gems
 	w.extra = spell
-	w.custom_minimum_size = Vector2(212, 22)
+	w.custom_minimum_size = Vector2(176, 34)
 	w.mouse_filter = Control.MOUSE_FILTER_PASS
 	w.tooltip_text = "Mana %d of %d, spell mana %d of 3" % [current, gems, spell]
 	return w
@@ -49,9 +49,10 @@ static func token(has_token, is_enemy):
 	w.kind = "token"
 	w.value = 1 if has_token else 0
 	w.enemy = is_enemy
-	w.custom_minimum_size = Vector2(30, 30)
+	w.custom_minimum_size = Vector2(38, 38)
 	w.mouse_filter = Control.MOUSE_FILTER_PASS
-	w.tooltip_text = ("Has the attack token: can attack this round" if has_token else "No attack token this round")
+	w.tooltip_text = ("%s the attack token: %s attack this round" % (["Enemy has", "they can"] if is_enemy else ["You have", "you can"])) if has_token \
+		else ("%s no attack token this round" % ("The enemy has" if is_enemy else "You have"))
 	return w
 
 # Mana row animation (battle_fx.gd): show the old values now, then blend to the current ones.
@@ -102,44 +103,65 @@ func _draw():
 			draw_string_outline(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
 			draw_string(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lerp(Color(1, 0.35, 0.3), pop))
 		"mana":
-			# while a change is animated (mana_t < 1), each gem blends from how it was to how it is now
+			# the mana count, a pip for each gem (lit while unspent) and three spell-mana orbs;
+			# while a change is animated (mana_t < 1), each pip blends from how it was to how it is now
 			var was = mana_from if mana_from.size() == 3 and mana_t < 1.0 else [value, max_value, extra]
 			var t = mana_t if mana_from.size() == 3 else 1.0
 			var glow = sin(t * PI)
+			var cy = size.y / 2
+			var shown = int(round(lerp(float(was[0]), float(value), t)))
+			var nfs = 26
+			var npos = Vector2(15 - font.get_string_size(str(shown), HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x / 2, cy + font.get_ascent(nfs) * 0.36)
+			draw_string_outline(font, npos, str(shown), HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, 5, Color(0, 0, 0, 0.75))
+			draw_string(font, npos, str(shown), HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, Color("#bfe2ff") if value > 0 else Color(UITheme.DIM, 0.8))
 			for i in range(10):
-				var center = Vector2(8 + i * 14.5, 11)
-				var poly = PackedVector2Array([center + Vector2(0, -8), center + Vector2(5.5, 0), center + Vector2(0, 8), center + Vector2(-5.5, 0)])
+				var center = Vector2(38 + i * 9.6, cy)
 				var slot = lerp(1.0 if i < was[1] else 0.0, 1.0 if i < max_value else 0.0, t)
 				var lit = lerp(1.0 if i < was[0] else 0.0, 1.0 if i < value else 0.0, t)
-				if slot > 0.0:
-					draw_colored_polygon(poly, Color(Color("#122452"), slot))
+				draw_circle(center, 3.9, Color(Color("#0c1534"), 0.55 + 0.45 * slot))
 				if lit > 0.0:
-					draw_colored_polygon(poly, Color(Color("#4aa8ff"), lit))
-					draw_colored_polygon(PackedVector2Array([center + Vector2(0, -8), center + Vector2(5.5, 0), center + Vector2(0, 0), center + Vector2(-5.5, 0)]), Color(Color("#a8dcff"), lit))
-				if glow > 0.01 and (i < value) != (i < was[0] or false) and i < max(value, was[0]):
+					draw_circle(center, 3.9, Color(Color("#4aa8ff"), lit))
+					draw_circle(center + Vector2(-1, -1.2), 1.5, Color(Color("#e6f4ff"), 0.8 * lit))
+				if glow > 0.01 and (i < value) != (i < was[0]) and i < max(value, was[0]):
 					var gc = Color("#bfe6ff") if i < value else Color("#ffffff")
-					draw_circle(center, 7.0 + 5.0 * glow, Color(gc, 0.35 * glow))
-				poly.append(poly[0])
-				draw_polyline(poly, Color(0.6, 0.8, 1.0, 0.2 + 0.65 * slot), 1.1, true)
+					draw_circle(center, 4.0 + 4.0 * glow, Color(gc, 0.35 * glow))
+				draw_arc(center, 3.9, 0, TAU, 14, Color(0.6, 0.8, 1.0, 0.18 + 0.6 * slot), 1.0, true)
 			for i in range(3):
-				var center = Vector2(10 * 14.5 + 22 + i * 15, 11)
+				var center = Vector2(38 + 10 * 9.6 + 6 + i * 12.5, cy)
 				var on = lerp(1.0 if i < was[2] else 0.0, 1.0 if i < extra else 0.0, t)
-				draw_circle(center, 6.5, Color("#1e1236"))
+				draw_circle(center, 5.2, Color("#1e1236"))
 				if on > 0.0:
-					draw_circle(center, 6.5, Color(Color("#b46cff"), on))
-					draw_circle(center + Vector2(-1.5, -2), 2.5, Color(1, 0.9, 1, 0.6 * on))
+					draw_circle(center, 5.2, Color(Color("#b46cff"), on))
+					draw_circle(center + Vector2(-1.3, -1.6), 2.0, Color(1, 0.9, 1, 0.6 * on))
 				if glow > 0.01 and (i < extra) != (i < was[2]):
-					draw_circle(center, 7.0 + 5.0 * glow, Color(0.85, 0.65, 1.0, 0.35 * glow))
-				draw_arc(center, 6.5, 0, TAU, 18, Color(0.85, 0.65, 1.0, 0.35 + 0.5 * on), 1.1, true)
+					draw_circle(center, 6.0 + 4.0 * glow, Color(0.85, 0.65, 1.0, 0.35 * glow))
+				draw_arc(center, 5.2, 0, TAU, 18, Color(0.85, 0.65, 1.0, 0.35 + 0.5 * on), 1.1, true)
 		"token":
+			# the attack token: a small grey moon, lit gold with a sword across it while this side holds the token
 			var c = size / 2
+			var r = min(size.x, size.y) / 2 - 3
 			var on = value > 0
-			draw_circle(c, 13, Color("#2a1a06") if on else Color(0.05, 0.07, 0.16, 0.8))
-			draw_arc(c, 13, 0, TAU, 24, UITheme.GOLD if on else UITheme.FAINT, 1.5, true)
-			var col = UITheme.GOLD_BRIGHT if on else UITheme.FAINT
-			draw_line(c + Vector2(-6, 6), c + Vector2(6, -6), col, 2.2, true)
-			draw_line(c + Vector2(-6, 2), c + Vector2(-2, 6), col, 2.0, true)
-			draw_line(c + Vector2(6, -6), c + Vector2(3, -6), col, 1.5, true)
+			if on:
+				for i in range(5):
+					draw_circle(c, r + 7 - i * 1.5, Color(UITheme.GOLD, 0.05 + i * 0.03))
+			var dark = Color("#1b1d2a")
+			var lite = Color("#9a96a0") if not on else Color("#c9b183")
+			for i in range(8):
+				var k = float(i) / 8
+				draw_circle(c + Vector2(-r * 0.22, -r * 0.22) * k, r * (1.0 - k * 0.8), dark.lerp(lite, k * 0.8))
+			for spot in [Vector2(0.32, 0.18), Vector2(-0.28, 0.35), Vector2(0.05, -0.38)]:
+				draw_circle(c + spot * r, r * 0.16, Color(0, 0, 0, 0.18))
+			draw_arc(c, r, 0, TAU, 32, UITheme.GOLD if on else Color(UITheme.FAINT, 0.8), 1.5 if on else 1.0, true)
+			if on:
+				var col = UITheme.GOLD_BRIGHT
+				var a = c + Vector2(-r * 0.55, r * 0.55)
+				var b = c + Vector2(r * 0.55, -r * 0.55)
+				draw_line(a, b, Color(0, 0, 0, 0.6), 4.5, true)
+				draw_line(a, b, col, 2.6, true)
+				var n = (b - a).normalized()
+				var guard = Vector2(-n.y, n.x) * r * 0.3
+				var at = a + n * r * 0.32
+				draw_line(at - guard, at + guard, col, 2.2, true)
 		"float":
 			var fs = value if value > 0 else 28
 			var base_y = fs * 0.86
