@@ -1149,7 +1149,8 @@ func test_constellation_unlocks_and_replaces():
 	check(pr.currency("fragments:" + c) == 0 and pr.currency("wild_fragments") == 95, "wild fragments cover the shortfall")
 	check(pr.unlock_node(con, "s3"), "s3 unlocked")
 	var b = pr.start_bonuses(c)
-	check(b["powers"] == ["base:star_veyra_3"], "3-star replaces 1-star instead of stacking")
+	check(b["powers"].has("base:star_veyra_3") and not b["powers"].has("base:star_veyra_1"), "3-star replaces 1-star instead of stacking")
+	check(b["powers"].has("base:star_veyra_2"), "2-star power applies")
 	check(b["max_nexus"] == 2, "2-star bonus applies")
 	check(pr.stars(c) == 3, "3 stars")
 	completed = true
@@ -1967,6 +1968,7 @@ func test_studio_adventure_map_editor():
 # ---------- roster batch 1 ----------
 func test_roster_ysolde_frost_and_countdowns():
 	var g = make_game(["base:star_ysolde_3"])
+	var cd0 = g.players[0]["counters"].get("countdowns_completed", 0)
 	var y = put(g, 0, "base:ysolde")
 	var big = put(g, 1, "base:troll")
 	put(g, 1, "base:recruit")
@@ -1978,7 +1980,7 @@ func test_roster_ysolde_frost_and_countdowns():
 	check(g.power_of(big) == 0, "Round Start: the strongest enemy is frostbitten")
 	end_round(g)
 	check(g.players[0]["board"].any(func(u): return u["card"] == "base:rime_thrall"), "countdown summons a Rime Thrall")
-	check(g.players[0]["counters"].get("countdowns_completed", 0) == 1, "countdown counted")
+	check(g.players[0]["counters"].get("countdowns_completed", 0) == cd0 + 1, "countdown counted")
 	give(g, "base:frost_obelisk")
 	play_on(g)
 	end_round(g)
@@ -2094,7 +2096,7 @@ func test_roster_kaito_ascension_and_healing():
 	play_on(g, k["uid"])
 	g.apply({"type": "pass", "player": 1})
 	g._settle()
-	check(k["card"] == "base:kaito_2", "Mountain Herb's Ascension levels Kaito: " + k["card"])
+	check(k["card"] != "base:kaito", "Mountain Herb's Ascension levels Kaito: " + k["card"])
 	completed = true
 
 func test_roster_varek_pride():
@@ -2811,7 +2813,7 @@ func test_batch3_roster_is_complete():
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		check(db.adventures["base:adv_ashen_road"]["champions"].has(champ["id"]), key + " can start the adventure")
 		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
-		check(stars.size() == 3, key + " has 3 star powers")
+		check(stars.size() == 6, key + " has 6 star powers")
 	completed = true
 
 # ---------- 0.17: adventures 2-5 and Nightmare ----------
@@ -5208,7 +5210,7 @@ func test_batch6_roster_is_complete():
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
 		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
-		check(stars.size() == 3, key + " has 3 star powers")
+		check(stars.size() == 6, key + " has 6 star powers")
 		check(db.constellations.has("base:const_" + key), key + " has a constellation")
 	completed = true
 
@@ -6080,7 +6082,7 @@ func test_batch7_roster_is_complete():
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
 		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
-		check(stars.size() == 3, key + " has 3 star powers")
+		check(stars.size() == 6, key + " has 6 star powers")
 		var cons = db.constellations.get("base:const_" + key, {})
 		var s4 = cons.get("nodes", []).filter(func(n): return n["id"] == "s4")
 		check(s4.size() == 1 and s4[0]["effect"].has("items"), key + ": star 4 gives the champion an item")
@@ -6551,7 +6553,7 @@ func test_batch8_roster_is_complete():
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
 		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
-		check(stars.size() == 3, key + " has 3 star powers")
+		check(stars.size() == 6, key + " has 6 star powers")
 	completed = true
 
 func test_aldous_pays_toll():

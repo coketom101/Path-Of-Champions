@@ -142,7 +142,7 @@
       "id": "expansion1:star_wynn_1",
       "name": "Lucky Start I",
       "rarity": "legendary",
-      "text": "Game Start: Add 5 Fortune.",
+      "text": "Game Start: Add 6 Fortune.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -150,7 +150,7 @@
             {
               "op": "add_counter",
               "counter": "fortune",
-              "amount": 5
+              "amount": 6
             }
           ]
         }
@@ -162,7 +162,7 @@
       "id": "expansion1:star_wynn_3",
       "name": "Lucky Start III",
       "rarity": "legendary",
-      "text": "Game Start: Add 5 Fortune and create a Loaded Bone in hand.",
+      "text": "Game Start: Add 8 Fortune and create a Loaded Bone in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -170,7 +170,7 @@
             {
               "op": "add_counter",
               "counter": "fortune",
-              "amount": 5
+              "amount": 8
             },
             {
               "op": "create",
@@ -234,9 +234,9 @@
     },
     {
       "id": "expansion1:star_twins_1",
-      "name": "Bond I",
+      "name": "Twin Bond I",
       "rarity": "legendary",
-      "text": "Game Start: Draw Ilka from your deck.",
+      "text": "Game Start: Draw Ilka from your deck and add 1 Hunt.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -245,6 +245,11 @@
               "op": "draw",
               "amount": 1,
               "card": "expansion1:ilka"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 1
             }
           ]
         }
@@ -254,9 +259,9 @@
     },
     {
       "id": "expansion1:star_twins_3",
-      "name": "Bond III",
+      "name": "Twin Bond III",
       "rarity": "legendary",
-      "text": "Game Start: Draw Corwen and Ilka from your deck.",
+      "text": "Game Start: Draw Corwen and Ilka from your deck and add 2 Hunt.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -270,6 +275,11 @@
               "op": "draw",
               "amount": 1,
               "card": "expansion1:ilka"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hunt",
+              "amount": 2
             }
           ]
         }
@@ -516,27 +526,7 @@
     },
     {
       "id": "expansion1:star_orrin_1",
-      "name": "First Strokes I",
-      "rarity": "legendary",
-      "text": "Game Start: Begin the Door.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_power",
-              "power_id": "expansion1:power_the_door",
-              "unique": true
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_orrin"
-    },
-    {
-      "id": "expansion1:star_orrin_3",
-      "name": "First Strokes III",
+      "name": "Open Door I",
       "rarity": "legendary",
       "text": "Game Start: Begin the Door and mark a random sigil.",
       "abilities": [
@@ -547,6 +537,484 @@
               "op": "gain_power",
               "power_id": "expansion1:power_the_door",
               "unique": true
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_blood"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_blood",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_blood"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ward"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ward",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ward"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ember"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ember",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ember"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_tide"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_tide",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_tide"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_crown"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_crown",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_crown"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_star"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_star",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_star"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ash"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ash",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ash"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_orrin"
+    },
+    {
+      "id": "expansion1:star_orrin_3",
+      "name": "Open Door III",
+      "rarity": "legendary",
+      "text": "Game Start: Begin the Door and mark 2 random sigils.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_power",
+              "power_id": "expansion1:power_the_door",
+              "unique": true
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_blood"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_blood",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_blood"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ward"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ward",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ward"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ember"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ember",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ember"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_tide"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_tide",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_tide"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_crown"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_crown",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_crown"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_star"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_star",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_star"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "marks",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ash"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "sigil_ash",
+                    "amount": 1,
+                    "conditions": [
+                      {
+                        "type": "compare",
+                        "left": {
+                          "counter": "sigil_ash"
+                        },
+                        "op": "<=",
+                        "right": 1
+                      }
+                    ]
+                  }
+                ]
+              ]
             },
             {
               "op": "choose_random",

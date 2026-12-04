@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Fine Print I",
+          "name": "1 Star: Signed in Red I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Fine Print",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,12 +38,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_severine_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Fine Print III",
+          "name": "3 Stars: Signed in Red III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Duelist's Ribbon",
+          "name": "4 Stars: Collateral",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "expansion1:severine",
                 "item": "base:item_duelists_ribbon"
               }
+            ],
+            "powers": [
+              "expansion1:star_severine_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Holder of Every Note",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "expansion1:settle_accounts"
+            ],
+            "powers": [
+              "expansion1:star_severine_5"
             ]
           }
         },
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Kiln Fire",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,7 +255,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_nim_2"
+            ]
           }
         },
         {
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Padded Vest",
+          "name": "4 Stars: Quick Study",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -290,12 +302,15 @@
                 "card": "expansion1:nim",
                 "item": "base:item_padded_vest"
               }
+            ],
+            "powers": [
+              "expansion1:star_nim_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Half-Formed No More",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -310,6 +325,9 @@
           "effect": {
             "cards": [
               "expansion1:unfired_golem"
+            ],
+            "powers": [
+              "expansion1:star_nim_5"
             ]
           }
         },
@@ -425,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Clean Cut I",
+          "name": "1 Star: Grafter's Kit I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -442,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Seedbed",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -454,12 +472,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_sola_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Clean Cut III",
+          "name": "3 Stars: Grafter's Kit III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -480,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Ram Plating",
+          "name": "4 Stars: Rootweave",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -498,12 +519,15 @@
                 "card": "expansion1:sola",
                 "item": "base:item_ram_plating"
               }
+            ],
+            "powers": [
+              "expansion1:star_sola_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Six-Fruit Warden",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -518,6 +542,9 @@
           "effect": {
             "cards": [
               "expansion1:hundred_branch_tree"
+            ],
+            "powers": [
+              "expansion1:star_sola_5"
             ]
           }
         },

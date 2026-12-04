@@ -3,9 +3,9 @@
   "powers": [
     {
       "id": "base:star_garrow_1",
-      "name": "Lone Vigil I",
+      "name": "Lone Watch I",
       "rarity": "legendary",
-      "text": "Game Start: Draw a Garrow Thane from your deck.",
+      "text": "Game Start: Draw a Garrow Thane from your deck and add 1 Vigil.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -14,6 +14,11 @@
               "op": "draw",
               "amount": 1,
               "card": "base:garrow"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
             }
           ]
         }
@@ -23,9 +28,9 @@
     },
     {
       "id": "base:star_garrow_3",
-      "name": "Lone Vigil III",
+      "name": "Lone Watch III",
       "rarity": "legendary",
-      "text": "Game Start: Draw a Garrow Thane from your deck. Round Start: If you have exactly 1 ally, grant it +1|+1.",
+      "text": "Game Start: Draw a Garrow Thane from your deck and add 1 Vigil. Round Start: If you have exactly 1 ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -34,6 +39,11 @@
               "op": "draw",
               "amount": 1,
               "card": "base:garrow"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
             }
           ]
         },
@@ -42,9 +52,9 @@
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -118,27 +128,7 @@
     },
     {
       "id": "base:star_ilse_1",
-      "name": "Morning Bell I",
-      "rarity": "legendary",
-      "text": "Game Start: Add 1 Dawn.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "dawns",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_ilse"
-    },
-    {
-      "id": "base:star_ilse_3",
-      "name": "Morning Bell III",
+      "name": "Morning Star I",
       "rarity": "legendary",
       "text": "Game Start: Add 1 Dawn. Round Start: Reduce the cost of the costliest card in your hand by 1.",
       "abilities": [
@@ -159,6 +149,55 @@
               "op": "reduce_cost",
               "cards": "costliest_hand_card",
               "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_ilse"
+    },
+    {
+      "id": "base:star_ilse_3",
+      "name": "Morning Star III",
+      "rarity": "legendary",
+      "text": "Game Start: Add 2 Dawns. Round Start: Reduce the cost of the costliest card in your hand by 1. When you play your first card each round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dawns",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
             }
           ]
         }
@@ -202,7 +241,7 @@
     },
     {
       "id": "base:star_kettu_1",
-      "name": "Rooted I",
+      "name": "Deep Roots I",
       "rarity": "legendary",
       "text": "Game Start: Gain 1 mana gem.",
       "abilities": [
@@ -221,7 +260,7 @@
     },
     {
       "id": "base:star_kettu_3",
-      "name": "Rooted III",
+      "name": "Deep Roots III",
       "rarity": "legendary",
       "text": "Game Start: Gain 1 mana gem and draw 1.",
       "abilities": [

@@ -3,9 +3,9 @@
   "powers": [
     {
       "id": "base:star_rosalind_1",
-      "name": "Overture I",
+      "name": "Opening Bar I",
       "rarity": "legendary",
-      "text": "Game Start: Add 1 Harmony.",
+      "text": "Game Start: Add 2 Harmony.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -13,7 +13,7 @@
             {
               "op": "add_counter",
               "counter": "harmony",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -23,9 +23,9 @@
     },
     {
       "id": "base:star_rosalind_3",
-      "name": "Overture III",
+      "name": "Opening Bar III",
       "rarity": "legendary",
-      "text": "Game Start: Add 2 Harmony. Round Start: If Rosalind is in Dirge or Requiem, gain 1 spell mana; in Anthem or Crescendo, grant your weakest ally +1|+0.",
+      "text": "Game Start: Add 3 Harmony. Round Start: If Rosalind is in Dirge or Requiem, gain 1 spell mana; in Anthem or Crescendo, grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -33,7 +33,7 @@
             {
               "op": "add_counter",
               "counter": "harmony",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -68,7 +68,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -160,9 +160,9 @@
     },
     {
       "id": "base:star_hesper_1",
-      "name": "Stored Storm I",
+      "name": "Stored Spark I",
       "rarity": "legendary",
-      "text": "Game Start: Add 2 Charge.",
+      "text": "Game Start: Add 3 Charge.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -170,7 +170,7 @@
             {
               "op": "add_counter",
               "counter": "charge",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -180,9 +180,9 @@
     },
     {
       "id": "base:star_hesper_3",
-      "name": "Stored Storm III",
+      "name": "Stored Spark III",
       "rarity": "legendary",
-      "text": "Game Start: Add 3 Charge and create an Open the Lamp in hand.",
+      "text": "Game Start: Add 4 Charge and create an Open the Lamp in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -190,7 +190,7 @@
             {
               "op": "add_counter",
               "counter": "charge",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "create",

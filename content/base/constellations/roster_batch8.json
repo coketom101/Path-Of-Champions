@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Grey Cloaks",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,7 +38,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_aldous_2"
+            ]
           }
         },
         {
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Blood Thorn",
+          "name": "4 Stars: Debt Collector",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "base:aldous",
                 "item": "base:item_blood_thorn"
               }
+            ],
+            "powers": [
+              "base:star_aldous_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Debt Unpaid",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "base:ledger_of_years"
+            ],
+            "powers": [
+              "base:star_aldous_5"
             ]
           }
         },
@@ -217,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Long Night I",
+          "name": "1 Star: Fog Shepherd I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Lullaby Hum",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,12 +255,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_mordaunt_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Long Night III",
+          "name": "3 Stars: Fog Shepherd III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Duelist's Ribbon",
+          "name": "4 Stars: Nightmare Herd",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -290,12 +302,15 @@
                 "card": "base:mordaunt",
                 "item": "base:item_duelists_ribbon"
               }
+            ],
+            "powers": [
+              "base:star_mordaunt_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Long Night",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -310,6 +325,9 @@
           "effect": {
             "cards": [
               "base:herd_the_nightmares"
+            ],
+            "powers": [
+              "base:star_mordaunt_5"
             ]
           }
         },
@@ -425,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Squirrelled Away I",
+          "name": "1 Star: Treasure Sense I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -442,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Pocket Change",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -454,12 +472,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_corra_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Squirrelled Away III",
+          "name": "3 Stars: Treasure Sense III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -480,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Hero's Mantle",
+          "name": "4 Stars: Glittering Pile",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -498,12 +519,15 @@
                 "card": "base:corra",
                 "item": "base:item_heros_mantle"
               }
+            ],
+            "powers": [
+              "base:star_corra_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Keeper of Debts",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -518,6 +542,9 @@
           "effect": {
             "cards": [
               "base:heap_of_heirlooms"
+            ],
+            "powers": [
+              "base:star_corra_5"
             ]
           }
         },
@@ -633,7 +660,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Night Weaving I",
+          "name": "1 Star: First Thread I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -650,7 +677,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Spare Spool",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -662,12 +689,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_liesl_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Night Weaving III",
+          "name": "3 Stars: First Thread III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -688,7 +718,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Gale Boots",
+          "name": "4 Stars: Endless Weave",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -706,12 +736,15 @@
                 "card": "base:liesl",
                 "item": "base:item_gale_boots"
               }
+            ],
+            "powers": [
+              "base:star_liesl_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Weaver of Mornings",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -726,6 +759,9 @@
           "effect": {
             "cards": [
               "base:dream_weft"
+            ],
+            "powers": [
+              "base:star_liesl_5"
             ]
           }
         },

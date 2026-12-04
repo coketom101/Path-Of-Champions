@@ -99,6 +99,11 @@
             {
               "card": "astra_torment:torment_toll",
               "op": "create"
+            },
+            {
+              "amount": 2,
+              "counter": "enemy_cards_played",
+              "op": "add_counter"
             }
           ],
           "trigger": "game_start"
@@ -109,10 +114,19 @@
       "kind": "star_power",
       "name": "Cruel Tithe I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Blood Toll in hand."
+      "text": "Game Start: Create a Blood Toll in hand and count 2 enemy cards played toward Malachar's level-up."
     },
     {
       "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "gain_gem"
+            }
+          ],
+          "trigger": "game_start"
+        },
         {
           "effects": [
             {
@@ -132,7 +146,7 @@
       "kind": "star_power",
       "name": "Weight of Chains",
       "rarity": "legendary",
-      "text": "The first time your opponent draws a card each round, heal your Nexus 1."
+      "text": "Game Start: Gain 1 mana gem. The first time your opponent draws a card each round, heal your Nexus 1."
     },
     {
       "abilities": [
@@ -145,6 +159,11 @@
             {
               "card": "astra_torment:torment_decision",
               "op": "create"
+            },
+            {
+              "amount": 3,
+              "counter": "enemy_cards_played",
+              "op": "add_counter"
             }
           ],
           "trigger": "game_start"
@@ -155,7 +174,7 @@
       "kind": "star_power",
       "name": "Cruel Tithe III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Blood Toll and a Painful Decision in hand."
+      "text": "Game Start: Create a Blood Toll and a Painful Decision in hand and count 3 enemy cards played toward Malachar's level-up."
     },
     {
       "abilities": [
@@ -192,6 +211,46 @@
         {
           "effects": [
             {
+              "amount": 1,
+              "card": "astra_torment:torment_king",
+              "op": "draw"
+            },
+            {
+              "amount": 1,
+              "card": "astra_torment:torment_king",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "game_start"
+        },
+        {
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ],
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 1,
+              "target": "event_unit"
+            },
+            {
+              "duration": "permanent",
+              "keyword": "spellshield",
+              "op": "grant_keyword",
+              "target": "event_unit"
+            }
+          ],
+          "trigger": "ally_summoned"
+        },
+        {
+          "effects": [
+            {
               "card": "astra_torment:torment_retribution",
               "op": "create"
             }
@@ -204,7 +263,7 @@
       "kind": "star_power",
       "name": "Spiteful Court",
       "rarity": "legendary",
-      "text": "When your champion levels up, create a Retribution in hand."
+      "text": "Game Start: Draw a Malachar from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and SpellShield. When your champion levels up, create a Retribution in hand."
     },
     {
       "abilities": [

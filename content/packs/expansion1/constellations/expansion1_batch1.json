@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Pocket Dice",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,7 +38,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_wynn_2"
+            ]
           }
         },
         {
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Swift Greaves",
+          "name": "4 Stars: House Edge",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "expansion1:wynn",
                 "item": "base:item_swift_greaves"
               }
+            ],
+            "powers": [
+              "expansion1:star_wynn_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The House Always Wins",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "expansion1:double_or_nothing"
+            ],
+            "powers": [
+              "expansion1:star_wynn_5"
             ]
           }
         },
@@ -217,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Bond I",
+          "name": "1 Star: Twin Bond I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Shared Shield",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,12 +255,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_twins_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Bond III",
+          "name": "3 Stars: Twin Bond III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Padded Vest on Corwen, Gale Boots on Ilka",
+          "name": "4 Stars: Bound by Blood",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -294,12 +306,15 @@
                 "card": "expansion1:ilka",
                 "item": "base:item_gale_boots"
               }
+            ],
+            "powers": [
+              "expansion1:star_twins_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Two Crowns",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -314,6 +329,9 @@
           "effect": {
             "cards": [
               "expansion1:half_crown_vow"
+            ],
+            "powers": [
+              "expansion1:star_twins_5"
             ]
           }
         },
@@ -429,7 +447,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Strokes I",
+          "name": "1 Star: Open Door I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -446,7 +464,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Fresh Ink",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -458,12 +476,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_orrin_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Strokes III",
+          "name": "3 Stars: Open Door III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -484,7 +505,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Spellward Charm",
+          "name": "4 Stars: Half-Open",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -502,12 +523,15 @@
                 "card": "expansion1:orrin",
                 "item": "base:item_spellward_charm"
               }
+            ],
+            "powers": [
+              "expansion1:star_orrin_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Door Ajar",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -522,6 +546,9 @@
           "effect": {
             "cards": [
               "expansion1:wet_ink"
+            ],
+            "powers": [
+              "expansion1:star_orrin_5"
             ]
           }
         },

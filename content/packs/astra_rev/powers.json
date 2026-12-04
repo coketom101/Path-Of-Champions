@@ -5,7 +5,7 @@
         {
           "effects": [
             {
-              "amount": 5,
+              "amount": 6,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -20,10 +20,19 @@
       "kind": "star_power",
       "name": "Patient Vigil I",
       "rarity": "legendary",
-      "text": "Game Start: Awakening 5."
+      "text": "Game Start: Awakening 6."
     },
     {
       "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "gain_gem"
+            }
+          ],
+          "trigger": "game_start"
+        },
         {
           "effects": [
             {
@@ -42,14 +51,14 @@
       "kind": "star_power",
       "name": "Martyr's Due",
       "rarity": "legendary",
-      "text": "When an ally dies, Awakening 2."
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, Awakening 2."
     },
     {
       "abilities": [
         {
           "effects": [
             {
-              "amount": 10,
+              "amount": 12,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -68,14 +77,14 @@
       "kind": "star_power",
       "name": "Patient Vigil III",
       "rarity": "legendary",
-      "text": "Game Start: Awakening 10 and create an Ancient Prayer in hand."
+      "text": "Game Start: Awakening 12 and create an Ancient Prayer in hand."
     },
     {
       "abilities": [
         {
           "effects": [
             {
-              "amount": 2,
+              "amount": 3,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -90,17 +99,27 @@
       "kind": "star_power",
       "name": "Turning Ages",
       "rarity": "legendary",
-      "text": "Round End: Awakening 2."
+      "text": "Round End: Awakening 3."
     },
     {
       "abilities": [
         {
           "effects": [
             {
+              "amount": 1,
+              "card": "astra_rev:rev_eternus",
+              "op": "draw"
+            }
+          ],
+          "trigger": "game_start"
+        },
+        {
+          "effects": [
+            {
               "duration": "permanent",
               "health": 2,
               "op": "buff",
-              "power": 0,
+              "power": 1,
               "target": "event_unit"
             }
           ],
@@ -115,7 +134,7 @@
       "kind": "star_power",
       "name": "Wardens of the Seal",
       "rarity": "legendary",
-      "text": "The first time you summon an ally each round, grant it +0|+2."
+      "text": "Game Start: Draw an Eternus from your deck. The first time you summon an ally each round, grant it +1|+2."
     },
     {
       "abilities": [

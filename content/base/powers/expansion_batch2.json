@@ -3,9 +3,9 @@
   "powers": [
     {
       "id": "base:star_hollis_1",
-      "name": "Laid Foundations I",
+      "name": "First Stone I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Waymarker Stone in hand.",
+      "text": "Game Start: Create a Waymarker Stone in hand and add 1 Cornerstone.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -13,6 +13,11 @@
             {
               "op": "create",
               "card": "base:waymarker_stone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "cornerstones",
+              "amount": 1
             }
           ]
         }
@@ -22,16 +27,22 @@
     },
     {
       "id": "base:star_hollis_3",
-      "name": "Laid Foundations III",
+      "name": "First Stone III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Waymarker Stone in hand. When you play a landmark, heal your Nexus 1.",
+      "text": "Game Start: Create 2 Waymarker Stones in hand and add 1 Cornerstone. When you play a landmark, heal your Nexus 1 and draw 1 (once each round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "create",
-              "card": "base:waymarker_stone"
+              "card": "base:waymarker_stone",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "cornerstones",
+              "amount": 1
             }
           ]
         },
@@ -42,6 +53,10 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -49,7 +64,10 @@
               "type": "event_card_type",
               "card_type": "landmark"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -119,13 +137,18 @@
     },
     {
       "id": "base:star_vesna_1",
-      "name": "Ashen Margins I",
+      "name": "Kindling I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Burn the Notes in hand.",
+      "text": "Game Start: Count 1 discard toward Vesna's level-up and create a Burn the Notes in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cards_discarded",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "base:burn_the_notes"
@@ -138,13 +161,18 @@
     },
     {
       "id": "base:star_vesna_3",
-      "name": "Ashen Margins III",
+      "name": "Kindling III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Burn the Notes in hand. When you discard a card, deal 1 to the enemy Nexus. Once per round.",
+      "text": "Game Start: Count 2 discards toward Vesna's level-up and create a Burn the Notes in hand. When you discard a card, deal 1 to the enemy Nexus (twice each round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cards_discarded",
+              "amount": 2
+            },
             {
               "op": "create",
               "card": "base:burn_the_notes"
@@ -161,7 +189,7 @@
             }
           ],
           "restriction": {
-            "per_round": 1
+            "per_round": 2
           }
         }
       ],
@@ -197,13 +225,18 @@
     },
     {
       "id": "base:star_caius_1",
-      "name": "Clear Facets I",
+      "name": "Facets I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Glint Dart in hand.",
+      "text": "Game Start: Add 1 Refraction and create a Glint Dart in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "refractions",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "base:glint_dart"
@@ -216,13 +249,18 @@
     },
     {
       "id": "base:star_caius_3",
-      "name": "Clear Facets III",
+      "name": "Facets III",
       "rarity": "legendary",
-      "text": "Game Start: Create 2 Glint Darts in hand.",
+      "text": "Game Start: Add 2 Refractions and create 2 Glint Darts in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "refractions",
+              "amount": 2
+            },
             {
               "op": "create",
               "card": "base:glint_dart",
@@ -285,17 +323,16 @@
     },
     {
       "id": "base:star_tibbet_1",
-      "name": "Hedge Kin I",
+      "name": "Burrow Call I",
       "rarity": "legendary",
-      "text": "Game Start: Summon a Thistling.",
+      "text": "Game Start: Summon a Thistling and count 1 Thistling called toward Tibbet's level-up.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "summon",
-              "card": "base:thistling",
-              "count": 1
+              "card": "base:thistling"
             },
             {
               "op": "add_counter",
@@ -310,9 +347,9 @@
     },
     {
       "id": "base:star_tibbet_3",
-      "name": "Hedge Kin III",
+      "name": "Burrow Call III",
       "rarity": "legendary",
-      "text": "Game Start: Summon 2 Thistlings.",
+      "text": "Game Start: Summon 2 Thistlings and count 2 Thistlings called toward Tibbet's level-up. When you summon a Thistling, grant it +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -326,6 +363,24 @@
               "op": "add_counter",
               "counter": "thistlings_called",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:thistling"
             }
           ]
         }

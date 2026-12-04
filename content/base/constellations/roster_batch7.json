@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Lone Vigil I",
+          "name": "1 Star: Lone Watch I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Summit Path",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,12 +38,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_garrow_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Lone Vigil III",
+          "name": "3 Stars: Lone Watch III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Ward Charm",
+          "name": "4 Stars: Mountain's Patience",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "base:garrow",
                 "item": "base:item_ward_charm"
               }
+            ],
+            "powers": [
+              "base:star_garrow_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Pass Unbroken",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "base:cairn_oath"
+            ],
+            "powers": [
+              "base:star_garrow_5"
             ]
           }
         },
@@ -217,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Morning Bell I",
+          "name": "1 Star: Morning Star I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Early Riser",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,12 +255,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_ilse_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Morning Bell III",
+          "name": "3 Stars: Morning Star III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Swift Greaves",
+          "name": "4 Stars: Morning Chorus",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -290,12 +302,15 @@
                 "card": "base:ilse",
                 "item": "base:item_swift_greaves"
               }
+            ],
+            "powers": [
+              "base:star_ilse_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Morning Bell",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -310,6 +325,9 @@
           "effect": {
             "cards": [
               "base:bellrope_acolyte"
+            ],
+            "powers": [
+              "base:star_ilse_5"
             ]
           }
         },
@@ -425,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Rooted I",
+          "name": "1 Star: Deep Roots I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -442,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: High Pasture",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -454,12 +472,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_kettu_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Rooted III",
+          "name": "3 Stars: Deep Roots III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -480,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Padded Vest",
+          "name": "4 Stars: Stone Patience",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -498,12 +519,15 @@
                 "card": "base:kettu",
                 "item": "base:item_padded_vest"
               }
+            ],
+            "powers": [
+              "base:star_kettu_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Mountain Awake",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -518,6 +542,9 @@
           "effect": {
             "cards": [
               "base:barrowback_titan"
+            ],
+            "powers": [
+              "base:star_kettu_5"
             ]
           }
         },

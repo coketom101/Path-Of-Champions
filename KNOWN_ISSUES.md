@@ -146,3 +146,7 @@
 - Board tiles crop each card picture to a landscape strip around its upper middle; a few pictures with the subject low in the frame lose part of it. The full card shows on hover.
 - Some keywords have no board look on purpose (ones that only act once, such as Last Breath, Attune, Herald, Omen); they show their icon only.
 - Board pictures use the small art copy without mipmaps, so they can look slightly grainy when shrunk; same as the old board cards.
+
+## Star power rework (2026-12-04)
+- With all six stars at level 30 most champions beat Nightmare Ashen Road nearly every time in bot simulations, even at Normal power; Story is easier still. The adventure flow thread is raising enemy Nexus with run power and adding enemy node effects to balance this.
+- Bot simulations do not use every star well (choices, timing), so a human player may find some stars stronger or weaker than the numbers say.

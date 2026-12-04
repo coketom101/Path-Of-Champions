@@ -7,6 +7,11 @@
             {
               "card": "astra_elight:elight_divine_blessing",
               "op": "create"
+            },
+            {
+              "amount": 2,
+              "counter": "cards_drawn",
+              "op": "add_counter"
             }
           ],
           "trigger": "game_start"
@@ -17,10 +22,19 @@
       "kind": "star_power",
       "name": "Dawn Vow I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Divine Blessing in hand."
+      "text": "Game Start: Create a Divine Blessing in hand and count 2 cards drawn toward Aurelian's level-up."
     },
     {
       "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "gain_gem"
+            }
+          ],
+          "trigger": "game_start"
+        },
         {
           "effects": [
             {
@@ -37,7 +51,7 @@
       "kind": "star_power",
       "name": "Lantern of Mercy",
       "rarity": "legendary",
-      "text": "Round End: Heal all allies 1."
+      "text": "Game Start: Gain 1 mana gem. Round End: Heal all allies 1."
     },
     {
       "abilities": [
@@ -50,6 +64,11 @@
             {
               "card": "astra_elight:elight_mark",
               "op": "create"
+            },
+            {
+              "amount": 4,
+              "counter": "cards_drawn",
+              "op": "add_counter"
             }
           ],
           "trigger": "game_start"
@@ -60,7 +79,7 @@
       "kind": "star_power",
       "name": "Dawn Vow III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Divine Blessing and a Mark of Judgement in hand."
+      "text": "Game Start: Create a Divine Blessing and a Mark of Judgement in hand and count 4 cards drawn toward Aurelian's level-up."
     },
     {
       "abilities": [
@@ -79,9 +98,21 @@
             }
           ],
           "restriction": {
-            "per_round": 1
+            "per_round": 2
           },
           "trigger": "ally_attacks"
+        },
+        {
+          "effects": [
+            {
+              "duration": "round",
+              "health": 1,
+              "op": "buff",
+              "power": 1,
+              "target": "ally_champions"
+            }
+          ],
+          "trigger": "round_start"
         }
       ],
       "champion": "astra_elight:champ_elight_aurelian",
@@ -89,10 +120,50 @@
       "kind": "star_power",
       "name": "Unbroken Faith",
       "rarity": "legendary",
-      "text": "When an ally with Judgement attacks, deal 1 more to the enemy Nexus. Once per round."
+      "text": "When an ally with Judgement attacks, deal 1 more to the enemy Nexus (twice each round). Round Start: Grant your champions +1|+1 this round."
     },
     {
       "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "card": "astra_elight:elight_aurelian",
+              "op": "draw"
+            },
+            {
+              "amount": 1,
+              "card": "astra_elight:elight_aurelian",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "game_start"
+        },
+        {
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ],
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 1,
+              "target": "event_unit"
+            },
+            {
+              "duration": "permanent",
+              "keyword": "lifesteal",
+              "op": "grant_keyword",
+              "target": "event_unit"
+            }
+          ],
+          "trigger": "ally_summoned"
+        },
         {
           "conditions": [
             {
@@ -117,7 +188,7 @@
       "kind": "star_power",
       "name": "Choir Ascendant",
       "rarity": "legendary",
-      "text": "Round Start: From round 4, grant all allies +0|+1."
+      "text": "Game Start: Draw an Aurelian from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Lifesteal. Round Start: From round 4, grant all allies +0|+1."
     },
     {
       "abilities": [

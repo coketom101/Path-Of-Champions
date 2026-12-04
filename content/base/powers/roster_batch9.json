@@ -3,13 +3,18 @@
   "powers": [
     {
       "id": "base:star_maren_1",
-      "name": "Mended I",
+      "name": "Clean Water I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Poultice in hand.",
+      "text": "Game Start: Add 2 Mended and create a Poultice in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mended",
+              "amount": 2
+            },
             {
               "op": "create",
               "card": "base:poultice"
@@ -22,13 +27,18 @@
     },
     {
       "id": "base:star_maren_3",
-      "name": "Mended III",
+      "name": "Clean Water III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Poultice in hand. The first time you heal each round, draw 1.",
+      "text": "Game Start: Add 2 Mended and create a Poultice in hand. The first time you heal each round, draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mended",
+              "amount": 2
+            },
             {
               "op": "create",
               "card": "base:poultice"
@@ -98,13 +108,18 @@
     },
     {
       "id": "base:star_anselm_1",
-      "name": "Ebb and Flow I",
+      "name": "Homeward I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Turning Tide in hand.",
+      "text": "Game Start: Add 1 Return and create a Turning Tide in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "returns",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "base:turning_tide"
@@ -117,13 +132,18 @@
     },
     {
       "id": "base:star_anselm_3",
-      "name": "Ebb and Flow III",
+      "name": "Homeward III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Turning Tide in hand. When you summon an ally, grant it +0|+1. Once each round.",
+      "text": "Game Start: Add 1 Return and create a Turning Tide in hand. When you summon an ally, grant it +1|+1 (once each round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "returns",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "base:turning_tide"
@@ -136,7 +156,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -213,26 +233,16 @@
     },
     {
       "id": "base:star_oswin_1",
-      "name": "Bell Below I",
+      "name": "Sinking Hymn I",
       "rarity": "legendary",
-      "text": "Game Start: Toss 3.",
+      "text": "Game Start: Toss 4.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "toss",
-              "amount": 3,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "count": "deck"
-                  },
-                  "op": ">",
-                  "right": 8
-                }
-              ]
+              "amount": 4
             }
           ]
         }
@@ -242,26 +252,16 @@
     },
     {
       "id": "base:star_oswin_3",
-      "name": "Bell Below III",
+      "name": "Sinking Hymn III",
       "rarity": "legendary",
-      "text": "Game Start: Toss 4. Round Start: If your deck has 15 or fewer cards, grant your strongest ally +1|+1.",
+      "text": "Game Start: Toss 6. Round Start: If your deck has 15 or fewer cards, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "toss",
-              "amount": 4,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "count": "deck"
-                  },
-                  "op": ">",
-                  "right": 8
-                }
-              ]
+              "amount": 6
             }
           ]
         },
@@ -271,8 +271,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
