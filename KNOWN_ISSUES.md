@@ -31,3 +31,4 @@
 - Champion art is procedural: each champion now has its own emblem and colour (card field "art"), but there is no image import yet.
 - Settings (0.14): the AI opponent still acts instantly, so the pace setting only affects sandbox replays. No audio or key binding settings yet.
 - Rules words (0.15): only the effect list that asked for a Foresee or Conjure waits for the choice; other triggers already queued resolve first. Hand changes are lost if a card goes back to the deck. Copies of spells use the original target and fizzle if it is gone. Conjure's pool is every collectible card (no champions or tokens), including champion-specific followers.
+- Balance (0.16): in AI-only simulations Rhoswen wins about half her runs while Tova and Mirela rarely finish; the simulated AI plays both sides, so these numbers only show which champions to look at first.

@@ -610,6 +610,272 @@
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
+    },
+    {
+      "id": "base:champ_hessa",
+      "name": "Hessa Brightanvil",
+      "card": "base:hessa",
+      "region": "Cinderholt",
+      "description": "A smith who never stops tempering: every Forge makes her allies' gear hit harder.",
+      "starter_deck": "base:starter_hessa",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_ember_tongs",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:hearthsteel_hammer"
+            ]
+          },
+          "text": "Add a Hearthsteel Hammer to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_ember_tongs"
+            ]
+          },
+          "text": "Unlock the Ember Tongs relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hessa",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_mirela",
+      "name": "Mirela of the Ninth Star",
+      "card": "base:mirela",
+      "region": "Starweald",
+      "description": "Reads what is coming and pulls the right answer out of the stars.",
+      "starter_deck": "base:starter_mirela",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_astrolabe_pendant",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:star_chart"
+            ]
+          },
+          "text": "Add a Star Chart to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_astrolabe_pendant"
+            ]
+          },
+          "text": "Unlock the Astrolabe Pendant relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:mirela",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_lio",
+      "name": "Lio the Twice-Spoken",
+      "card": "base:lio",
+      "region": "Mirrorvale",
+      "description": "Every spell Lio speaks comes back as an echo once Lio finds the voice.",
+      "starter_deck": "base:starter_lio",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_twin_quill",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:twin_bolt"
+            ]
+          },
+          "text": "Add a Twin Bolt to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_twin_quill"
+            ]
+          },
+          "text": "Unlock the Twin Quill relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:lio",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_rhoswen",
+      "name": "Rhoswen of the Last Watch",
+      "card": "base:rhoswen",
+      "region": "Greyhollow",
+      "description": "The last guard on the wall. She will not fall, and neither will those who stand with her.",
+      "starter_deck": "base:starter_rhoswen",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_watch_lantern",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:greyhollow_sentinel"
+            ]
+          },
+          "text": "Add a Greyhollow Sentinel to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_watch_lantern"
+            ]
+          },
+          "text": "Unlock the Watch Lantern relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rhoswen",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_tova",
+      "name": "Captain Tova Reedmarsh",
+      "card": "base:tova",
+      "region": "Harrowgate",
+      "description": "Leads from the front rank and makes everyone beside her fight better.",
+      "starter_deck": "base:starter_tova",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_signal_horn",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:drill_sergeant"
+            ]
+          },
+          "text": "Add a Drill Sergeant to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_signal_horn"
+            ]
+          },
+          "text": "Unlock the Signal Horn relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:tova",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_skarn",
+      "name": "Skarn the Scrap-Picker",
+      "card": "base:skarn",
+      "region": "Scraphollow",
+      "description": "Throws away whatever is in his hands for something better, and gets meaner with every piece of junk.",
+      "starter_deck": "base:starter_skarn",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_rusted_hook",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:junk_rat"
+            ]
+          },
+          "text": "Add a Junk Rat to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_rusted_hook"
+            ]
+          },
+          "text": "Unlock the Rusted Hook relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:skarn",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ]
     }
   ]
 }

@@ -1060,7 +1060,7 @@ func _queue_unit(u, trigger, info, p = -1):
 	if p == -1:
 		p = u["owner"]
 	if not u.get("silenced", false):
-		_queue_abilities(u["card"], trigger, info, p, u["uid"], "u%d" % u["uid"])
+		_queue_abilities(u["card"], trigger, info, p, u["uid"], "u%d:%s" % [u["uid"], u["card"]])  # per form, so a levelled form starts with fresh limits
 	if u["equip"] != "":
 		_queue_abilities(u["equip"], trigger, info, p, u["uid"], "q%d:%s" % [u["uid"], u["equip"]])
 

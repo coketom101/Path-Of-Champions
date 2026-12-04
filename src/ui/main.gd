@@ -22,7 +22,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.15.0"
+const VERSION = "0.16.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -1480,6 +1480,18 @@ func screenshot_setup(scenario):
 			for id in ["base:kaito_4", "base:varek", "base:gorm", "base:sorvane", "base:specimen_v_3", "base:grask_3", "base:velzhar",
 					"base:legion_soldier", "base:morsel", "base:lab_drone", "base:rift_touch", "base:feast"]:
 				_card_widget(flow2, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"cards3":
+			_clear_screen()
+			var flow4 = HFlowContainer.new()
+			flow4.add_theme_constant_override("h_separation", 18)
+			flow4.add_theme_constant_override("v_separation", 18)
+			screen_root.add_child(flow4)
+			for id in ["base:hessa", "base:mirela", "base:lio", "base:rhoswen", "base:tova", "base:skarn",
+					"base:hessa_2", "base:mirela_2", "base:lio_2", "base:rhoswen_2", "base:tova_2", "base:skarn_2"]:
+				_card_widget(flow4, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"roster3":
+			progression.add_xp("base:champ_mirela", 1200)
+			menus.show_champions("base:champ_mirela")
 		"studio_stars", "studio_map":
 			packs_root = "user://shot_packs"
 			reload_content()

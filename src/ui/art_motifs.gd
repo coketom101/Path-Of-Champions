@@ -138,6 +138,56 @@ static func draw(ci, name, c, r, col):
 				c + Vector2(r * 0.7, r * 0.2), c + Vector2(-r * 0.5, r * 0.2)])
 			_closed(ci, pts, Color(col, 0.18), col, lw)
 			ci.draw_circle(c + Vector2(0.05 * r, -r * 0.3), r * 0.16, col)
+		"anvil":
+			# Anvil body with a horn to the left, a hammer raised above.
+			var body = PackedVector2Array([c + Vector2(-r * 0.85, -r * 0.05), c + Vector2(r * 0.7, -r * 0.05), c + Vector2(r * 0.55, r * 0.2),
+				c + Vector2(r * 0.25, r * 0.25), c + Vector2(r * 0.35, r * 0.7), c + Vector2(-r * 0.35, r * 0.7), c + Vector2(-r * 0.25, r * 0.25),
+				c + Vector2(-r * 0.45, r * 0.2)])
+			_closed(ci, body, shade, col, lw)
+			ci.draw_line(c + Vector2(-r * 0.2, -r * 0.95), c + Vector2(r * 0.45, -r * 0.4), col, lw * 1.4, true)
+			var head = PackedVector2Array([c + Vector2(-r * 0.45, -r * 0.75), c + Vector2(-r * 0.05, -r * 1.05), c + Vector2(r * 0.1, -r * 0.85), c + Vector2(-r * 0.3, -r * 0.55)])
+			_closed(ci, head, Color(col, 0.5), col, lw)
+			for k in range(3):
+				var ang = -PI * 0.15 - k * 0.35
+				ci.draw_line(c + Vector2(r * 0.6, -r * 0.2) + Vector2(cos(ang), sin(ang)) * r * 0.1, c + Vector2(r * 0.6, -r * 0.2) + Vector2(cos(ang), sin(ang)) * r * 0.32, Color(col, 0.7), 1.0, true)
+		"moon":
+			# Crescent with three small stars.
+			var pts = PackedVector2Array()
+			for i in range(25):
+				var a = PI * 0.25 + PI * 1.5 * i / 24.0
+				pts.append(c + Vector2(cos(a), sin(a)) * r * 0.8)
+			for i in range(25):
+				var a = PI * 1.75 - PI * 1.5 * i / 24.0
+				pts.append(c + Vector2(r * 0.3, 0) + Vector2(cos(a), sin(a)) * r * 0.62)
+			_closed(ci, pts, Color(col, 0.22), col, lw)
+			for sp in [Vector2(r * 0.55, -r * 0.6), Vector2(r * 0.8, r * 0.1), Vector2(r * 0.45, r * 0.65)]:
+				ci.draw_line(c + sp + Vector2(-r * 0.09, 0), c + sp + Vector2(r * 0.09, 0), col, 1.2, true)
+				ci.draw_line(c + sp + Vector2(0, -r * 0.09), c + sp + Vector2(0, r * 0.09), col, 1.2, true)
+		"mirror":
+			# Two overlapping diamonds: a shape and its echo.
+			for k in [-1.0, 1.0]:
+				var o = c + Vector2(k * r * 0.25, 0)
+				var pts = PackedVector2Array([o + Vector2(0, -r * 0.8), o + Vector2(r * 0.5, 0), o + Vector2(0, r * 0.8), o + Vector2(-r * 0.5, 0)])
+				_closed(ci, pts, Color(col, 0.12 if k < 0 else 0.25), Color(col, 0.6 if k < 0 else 1.0), lw)
+			ci.draw_circle(c, r * 0.1, col)
+		"lantern":
+			ci.draw_arc(c + Vector2(0, -r * 0.62), r * 0.22, PI, TAU, 12, col, lw, true)
+			var frame = PackedVector2Array([c + Vector2(-r * 0.4, -r * 0.45), c + Vector2(r * 0.4, -r * 0.45), c + Vector2(r * 0.5, r * 0.55), c + Vector2(-r * 0.5, r * 0.55)])
+			_closed(ci, frame, shade, col, lw)
+			ci.draw_line(c + Vector2(-r * 0.55, r * 0.62), c + Vector2(r * 0.55, r * 0.62), col, lw * 1.3, true)
+			ci.draw_circle(c + Vector2(0, r * 0.1), r * 0.24, Color(col, 0.35))
+			var fl = PackedVector2Array([c + Vector2(0, -r * 0.2), c + Vector2(r * 0.12, r * 0.12), c + Vector2(0, r * 0.3), c + Vector2(-r * 0.12, r * 0.12)])
+			_closed(ci, fl, Color(col, 0.9), col, 1.0)
+		"claw":
+			# Three curved talon marks.
+			for k in range(3):
+				var x = (k - 1) * r * 0.42
+				var pts = PackedVector2Array()
+				for i in range(13):
+					var t = float(i) / 12.0
+					pts.append(c + Vector2(x + sin(t * PI * 0.6) * r * 0.25, -r * 0.85 + t * r * 1.7))
+				ci.draw_polyline(pts, col, lw * (2.2 - abs(k - 1) * 0.5), true)
+				ci.draw_polyline(pts, Color(col, 0.3), lw * 4.0, true)
 
 static func _closed(ci, pts, fill, col, lw):
 	ci.draw_colored_polygon(pts, fill)

@@ -431,6 +431,119 @@
         }
       ],
       "champion": "base:champ_velzhar"
+    },
+    {
+      "id": "base:relic_ember_tongs",
+      "name": "Ember Tongs",
+      "rarity": "epic",
+      "text": "Hessa only. Game Start: Create a Quench in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:quench"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_hessa"
+    },
+    {
+      "id": "base:relic_astrolabe_pendant",
+      "name": "Astrolabe Pendant",
+      "rarity": "epic",
+      "text": "Mirela only. Game Start: Foresee 3.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_mirela"
+    },
+    {
+      "id": "base:relic_twin_quill",
+      "name": "Twin Quill",
+      "rarity": "epic",
+      "text": "Lio only. Game Start: Reduce the cost of the spells in your hand by 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_spells",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_lio"
+    },
+    {
+      "id": "base:relic_watch_lantern",
+      "name": "Watch Lantern",
+      "rarity": "epic",
+      "text": "Rhoswen only. The first time an ally blocks each battle, grant it Deathless.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "deathless"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "champion": "base:champ_rhoswen"
+    },
+    {
+      "id": "base:relic_signal_horn",
+      "name": "Signal Horn",
+      "rarity": "epic",
+      "text": "Tova only. Game Start: Create a Banner Squire in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:banner_squire"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_tova"
+    },
+    {
+      "id": "base:relic_rusted_hook",
+      "name": "Rusted Hook",
+      "rarity": "epic",
+      "text": "Skarn only. Game Start: Create a Rummage in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:rummage"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_skarn"
     }
   ]
 }

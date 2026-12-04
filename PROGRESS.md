@@ -111,4 +111,18 @@ Next (gap audit order): card items and the card item and reward editors, missing
 - 19 new original cards that use them (for example Oathstone Golem, Seer's Glance, Wild Conjuring, Haggle, Echo Scribe), added to the adventure card pool.
 - Studio rule builder, validator, schema, card text generator and AI all know the new words.
 - Tests: 114 GDScript tests (1375 checks), 21 Python tests.
-Next (gap audit order): more roster batches, adventures 2-5 and Nightmare, support champions and revive tokens.
+
+## Version 0.16 (2026-12-04)
+- Roster batch 3 (tools/roster_batch3.py): six original champions built on the 0.15 rules words, each with two forms, a 25-card starter deck, a signature relic, three star powers, a six-star constellation and a level 13 Champion's Crest:
+  - Hessa Brightanvil (Cinderholt): Forge and equipment.
+  - Mirela of the Ninth Star (Starweald): Foresee and Conjure.
+  - Lio the Twice-Spoken (Mirrorvale): spell echoes.
+  - Rhoswen, Last Watch (Greyhollow): Deathless and blocking.
+  - Captain Tova Reedmarsh (Harrowgate): Support.
+  - Skarn the Scrap-Picker (Scraphollow): discard.
+  - 17 new support cards were added to the adventure card pool.
+- Five new card-art emblems: anvil, moon, mirror, lantern, claw.
+- Fix: limits such as "once per round" are now kept per champion form, so a champion that levels up mid-round can use its new form's abilities.
+- AI: Support units attack just before an ally so their Support lands.
+- Tests: 117 GDScript tests (1471 checks), 21 Python tests.
+Next (gap audit order): adventures 2-5 and Nightmare, support champions and revive tokens, quests and challenges.

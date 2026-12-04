@@ -1255,6 +1255,416 @@
       ],
       "kind": "star_power",
       "champion": "base:champ_velzhar"
+    },
+    {
+      "id": "base:star_hessa_1",
+      "name": "Steady Hands I",
+      "rarity": "legendary",
+      "text": "Round Start: Forge your strongest ally 1. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_hessa"
+    },
+    {
+      "id": "base:star_hessa_3",
+      "name": "Steady Hands III",
+      "rarity": "legendary",
+      "text": "Round Start: Forge your strongest ally 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_hessa"
+    },
+    {
+      "id": "base:star_hessa_6",
+      "name": "Masterwork",
+      "rarity": "legendary",
+      "text": "When you Forge an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_forged",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_hessa"
+    },
+    {
+      "id": "base:star_mirela_1",
+      "name": "Far Sight I",
+      "rarity": "legendary",
+      "text": "Round Start: Foresee 2. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_mirela"
+    },
+    {
+      "id": "base:star_mirela_3",
+      "name": "Far Sight III",
+      "rarity": "legendary",
+      "text": "Round Start: Foresee 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_mirela"
+    },
+    {
+      "id": "base:star_mirela_6",
+      "name": "Written in the Stars",
+      "rarity": "legendary",
+      "text": "When you Foresee, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_mirela"
+    },
+    {
+      "id": "base:star_lio_1",
+      "name": "Resonance I",
+      "rarity": "legendary",
+      "text": "The first spell you cast each battle is cast again.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_spell"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_lio"
+    },
+    {
+      "id": "base:star_lio_3",
+      "name": "Resonance III",
+      "rarity": "legendary",
+      "text": "The first spell you cast each battle is cast again. Game Start: Create a Spark in hand.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_spell"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_lio"
+    },
+    {
+      "id": "base:star_lio_6",
+      "name": "Chorus",
+      "rarity": "legendary",
+      "text": "When you cast a spell, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_lio"
+    },
+    {
+      "id": "base:star_rhoswen_1",
+      "name": "Hold the Line I",
+      "rarity": "legendary",
+      "text": "When an ally blocks, grant it +0|+1 this round. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_rhoswen"
+    },
+    {
+      "id": "base:star_rhoswen_3",
+      "name": "Hold the Line III",
+      "rarity": "legendary",
+      "text": "When an ally blocks, grant it +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_rhoswen"
+    },
+    {
+      "id": "base:star_rhoswen_6",
+      "name": "Unbroken",
+      "rarity": "legendary",
+      "text": "Round Start: If your Nexus has 10 or less health, heal it 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_rhoswen"
+    },
+    {
+      "id": "base:star_tova_1",
+      "name": "Drilled Ranks I",
+      "rarity": "legendary",
+      "text": "When an ally attacks, grant it +1|+0 this round. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_tova"
+    },
+    {
+      "id": "base:star_tova_3",
+      "name": "Drilled Ranks III",
+      "rarity": "legendary",
+      "text": "When an ally attacks, grant it +1|+0 this round. Twice per round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_tova"
+    },
+    {
+      "id": "base:star_tova_6",
+      "name": "Banner Unfurled",
+      "rarity": "legendary",
+      "text": "When your champion levels up, Rally.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_tova"
+    },
+    {
+      "id": "base:star_skarn_1",
+      "name": "Finders Keepers I",
+      "rarity": "legendary",
+      "text": "When you discard a card, draw 1. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_skarn"
+    },
+    {
+      "id": "base:star_skarn_3",
+      "name": "Finders Keepers III",
+      "rarity": "legendary",
+      "text": "When you discard a card, draw 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_skarn"
+    },
+    {
+      "id": "base:star_skarn_6",
+      "name": "Scrap Storm",
+      "rarity": "legendary",
+      "text": "When you discard a card, deal 1 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_skarn"
     }
   ]
 }

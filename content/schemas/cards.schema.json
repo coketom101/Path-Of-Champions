@@ -875,7 +875,12 @@
                 "sun",
                 "helix",
                 "maw",
-                "banner"
+                "banner",
+                "anvil",
+                "moon",
+                "mirror",
+                "lantern",
+                "claw"
               ]
             },
             "hue": {

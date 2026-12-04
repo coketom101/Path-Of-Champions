@@ -3463,7 +3463,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "support"
       ],
@@ -3656,6 +3656,851 @@
         }
       ],
       "text": "Toss 3, then draw 1."
+    },
+    {
+      "id": "base:apprentice_smith",
+      "name": "Apprentice Smith",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Forge me 1."
+    },
+    {
+      "id": "base:quench",
+      "name": "Quench",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Forge an ally 2.",
+      "effects": [
+        {
+          "op": "forge",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:hearthsteel_hammer",
+      "name": "Hearthsteel Hammer",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "keywords": [],
+      "text": "When equipped: Forge the wearer 1.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:hessa",
+      "name": "Hessa Brightanvil",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Forge your strongest ally 1. Level up: you have Forged 5 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "forges",
+        "at_least": 5,
+        "into": "base:hessa_2"
+      },
+      "art": {
+        "motif": "anvil",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:hessa_2",
+      "name": "Hessa, Bellowmaster",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "tough",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "all_equipped_allies",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Forge your equipped allies 1. When you equip an ally, Forge it 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:omen_reader",
+      "name": "Omen Reader",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you Foresee, grant me +1|+0."
+    },
+    {
+      "id": "base:glimpse",
+      "name": "Glimpse",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Foresee 2.",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "base:star_chart",
+      "name": "Star Chart",
+      "type": "landmark",
+      "cost": 2,
+      "countdown": 2,
+      "text": "Round Start: Foresee 2. Countdown 2: Draw 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:mirela",
+      "name": "Mirela of the Ninth Star",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Foresee 3. Round Start: Foresee 2. Level up: you have Foreseen 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "foresees",
+        "at_least": 4,
+        "into": "base:mirela_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "base:mirela_2",
+      "name": "Mirela, Starbound",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            },
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 3
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Foresee 2, then Conjure a spell that costs 3 or less. When you Foresee, draw 1 (once per round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 300
+      }
+    },
+    {
+      "id": "base:twin_bolt",
+      "name": "Twin Bolt",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to a unit. If you have cast 3 or more spells this battle, deal 1 more.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spells_cast",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "target": "any_unit"
+    },
+    {
+      "id": "base:chant_of_echoes",
+      "name": "Chant of Echoes",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Draw 1. Reduce the cost of the spells in your hand by 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "hand_spells",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "base:echo_novice",
+      "name": "Echo Novice",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "augment"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        }
+      ],
+      "text": "Augment. When played: Create a Spark in hand."
+    },
+    {
+      "id": "base:lio",
+      "name": "Lio the Twice-Spoken",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, grant me +1|+0 this round. Level up: you have cast 6 spells.",
+      "champion": true,
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 6,
+        "into": "base:lio_2"
+      },
+      "art": {
+        "motif": "mirror",
+        "hue": 160
+      }
+    },
+    {
+      "id": "base:lio_2",
+      "name": "Lio, Echo Voice",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_spell"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Cast a copy of it (once per round) and grant me +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 160
+      }
+    },
+    {
+      "id": "base:greyhollow_sentinel",
+      "name": "Greyhollow Sentinel",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I block: Grant me +2|+0 this round."
+    },
+    {
+      "id": "base:night_watch",
+      "name": "Night Watch",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally Deathless this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "deathless",
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:last_watch_bell",
+      "name": "Last Watch Bell",
+      "type": "landmark",
+      "cost": 3,
+      "countdown": 3,
+      "text": "Countdown 3: Grant all allies Deathless.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "deathless"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:rhoswen",
+      "name": "Rhoswen, Last Watch",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "deathless"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally blocks, grant it +0|+1 this round. Level up: your allies have blocked 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "blocks",
+        "at_least": 3,
+        "into": "base:rhoswen_2"
+      },
+      "art": {
+        "motif": "lantern",
+        "hue": 210
+      }
+    },
+    {
+      "id": "base:rhoswen_2",
+      "name": "Rhoswen, the Unfallen",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "deathless",
+        "gloom",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "deathless"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me Deathless. When an ally blocks, grant it +1|+1 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 210
+      }
+    },
+    {
+      "id": "base:drill_sergeant",
+      "name": "Drill Sergeant",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "support"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_support",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Support: Grant the supported ally Quick Attack this round."
+    },
+    {
+      "id": "base:forward_march",
+      "name": "Forward March",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Grant your allies +1|+1 this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        }
+      ]
+    },
+    {
+      "id": "base:tova",
+      "name": "Captain Tova Reedmarsh",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "support"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_support",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "command",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Support: Grant the supported ally +2|+0 this round and add 1 Command. Level up: 4 Command.",
+      "champion": true,
+      "level_up": {
+        "counter": "command",
+        "at_least": 4,
+        "into": "base:tova_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 140
+      }
+    },
+    {
+      "id": "base:tova_2",
+      "name": "Tova, Harrow Banner",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "support",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_support",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Support: Grant it +2|+1 and Overwhelm this round. When I attack, grant other allies +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 140
+      }
+    },
+    {
+      "id": "base:junk_rat",
+      "name": "Junk Rat",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you discard a card, grant me +1|+0."
+    },
+    {
+      "id": "base:rummage",
+      "name": "Rummage",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Discard a random card, then draw 2.",
+      "effects": [
+        {
+          "op": "discard",
+          "amount": 1,
+          "pick": "random"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "base:rubble_golem",
+      "name": "Rubble Golem",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you discard a card, grant me +1|+0."
+    },
+    {
+      "id": "base:skarn",
+      "name": "Skarn the Scrap-Picker",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Discard your cheapest card, then draw 2. Level up: you have discarded 4 cards.",
+      "champion": true,
+      "level_up": {
+        "counter": "cards_discarded",
+        "at_least": 4,
+        "into": "base:skarn_2"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 75
+      }
+    },
+    {
+      "id": "base:skarn_2",
+      "name": "Skarn, Scrap King",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 75
+      }
     }
   ]
 }

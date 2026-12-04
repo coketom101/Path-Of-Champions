@@ -20,7 +20,13 @@
         "base:champ_sorvane",
         "base:champ_specimen_v",
         "base:champ_grask",
-        "base:champ_velzhar"
+        "base:champ_velzhar",
+        "base:champ_hessa",
+        "base:champ_mirela",
+        "base:champ_lio",
+        "base:champ_rhoswen",
+        "base:champ_tova",
+        "base:champ_skarn"
       ],
       "start": {
         "nexus": 20,
@@ -125,7 +131,24 @@
           "base:wild_conjuring",
           "base:haggle",
           "base:letters_home",
-          "base:clear_the_clutter"
+          "base:clear_the_clutter",
+          "base:apprentice_smith",
+          "base:quench",
+          "base:hearthsteel_hammer",
+          "base:omen_reader",
+          "base:glimpse",
+          "base:star_chart",
+          "base:twin_bolt",
+          "base:chant_of_echoes",
+          "base:echo_novice",
+          "base:greyhollow_sentinel",
+          "base:night_watch",
+          "base:last_watch_bell",
+          "base:drill_sergeant",
+          "base:forward_march",
+          "base:junk_rat",
+          "base:rummage",
+          "base:rubble_golem"
         ],
         "powers": [
           "base:power_vanguard",

@@ -398,6 +398,115 @@
         "base:troll": 2,
         "base:duelist": 3
       }
+    },
+    {
+      "id": "base:starter_hessa",
+      "name": "Brightanvil (starter)",
+      "champion": "base:hessa",
+      "format": "starter",
+      "cards": {
+        "base:hessa": 2,
+        "base:apprentice_smith": 3,
+        "base:quench": 3,
+        "base:hearthsteel_hammer": 3,
+        "base:hearth_smith": 2,
+        "base:iron_edge": 3,
+        "base:oath_plate": 2,
+        "base:oathstone_golem": 2,
+        "base:shieldbearer": 3,
+        "base:troll": 2
+      }
+    },
+    {
+      "id": "base:starter_mirela",
+      "name": "Ninth Star (starter)",
+      "champion": "base:mirela",
+      "format": "starter",
+      "cards": {
+        "base:mirela": 2,
+        "base:omen_reader": 3,
+        "base:lantern_ghost": 3,
+        "base:seers_glance": 3,
+        "base:star_chart": 2,
+        "base:wild_conjuring": 2,
+        "base:moth": 3,
+        "base:ward": 2,
+        "base:spark": 1,
+        "base:shieldbearer": 2,
+        "base:duelist": 2
+      }
+    },
+    {
+      "id": "base:starter_lio",
+      "name": "Twice-Spoken (starter)",
+      "champion": "base:lio",
+      "format": "starter",
+      "cards": {
+        "base:lio": 2,
+        "base:twin_bolt": 3,
+        "base:chant_of_echoes": 3,
+        "base:echo_novice": 3,
+        "base:echo_scribe": 2,
+        "base:spark": 3,
+        "base:bolt": 2,
+        "base:study": 2,
+        "base:ward": 2,
+        "base:shieldbearer": 3
+      }
+    },
+    {
+      "id": "base:starter_rhoswen",
+      "name": "Last Watch (starter)",
+      "champion": "base:rhoswen",
+      "format": "starter",
+      "cards": {
+        "base:rhoswen": 2,
+        "base:greyhollow_sentinel": 3,
+        "base:watchful_sentry": 3,
+        "base:undying_squire": 3,
+        "base:mourning_knight": 2,
+        "base:night_watch": 3,
+        "base:last_watch_bell": 1,
+        "base:shieldbearer": 3,
+        "base:troll": 2,
+        "base:ward": 3
+      }
+    },
+    {
+      "id": "base:starter_tova",
+      "name": "Reedmarsh (starter)",
+      "champion": "base:tova",
+      "format": "starter",
+      "cards": {
+        "base:tova": 2,
+        "base:banner_squire": 3,
+        "base:drill_sergeant": 3,
+        "base:forward_march": 3,
+        "base:tavern_brawler": 3,
+        "base:duelist": 3,
+        "base:skirmisher": 2,
+        "base:warcry": 2,
+        "base:ward": 1,
+        "base:shieldbearer": 3
+      }
+    },
+    {
+      "id": "base:starter_skarn",
+      "name": "Scrap-Picker (starter)",
+      "champion": "base:skarn",
+      "format": "starter",
+      "cards": {
+        "base:skarn": 2,
+        "base:ash_scrounger": 3,
+        "base:junk_rat": 3,
+        "base:rummage": 3,
+        "base:rubble_golem": 2,
+        "base:clear_the_clutter": 2,
+        "base:brute": 2,
+        "base:spark": 2,
+        "base:shieldbearer": 3,
+        "base:tavern_brawler": 3
+      }
     }
   ]
 }

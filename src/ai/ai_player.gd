@@ -274,4 +274,15 @@ func _attackers(c, p):
 				risky = true
 		if all_in or entry.has("challenge") or not risky or personality == "aggressive":
 			group.append(entry)
+	# Support helps the ally attacking to its right, so Support units go first, each before a non-Support ally.
+	var helpers = group.filter(func(e): return c.has_kw(c.find_unit(e["attacker"]), "support"))
+	if not helpers.is_empty() and helpers.size() < group.size():
+		var others = group.filter(func(e): return not helpers.has(e))
+		var ordered = []
+		for i in range(max(helpers.size(), others.size())):
+			if i < helpers.size():
+				ordered.append(helpers[i])
+			if i < others.size():
+				ordered.append(others[i])
+		group = ordered
 	return group
