@@ -1,4 +1,5 @@
 extends RefCounted
+const KeyBindings = preload("res://src/ui/key_bindings.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
@@ -1120,6 +1121,10 @@ func show_settings():
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	page.add_child(scroll)
+	settings_scroll = scroll
+	var keep = settings_scroll_y
+	scroll.get_v_scroll_bar().value_changed.connect(func(y): settings_scroll_y = y)
+	_restore_scroll.call_deferred(weakref(scroll), keep)
 	var v = VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 10)
@@ -1206,6 +1211,8 @@ func show_settings():
 		cb.toggled.connect(func(on): set_setting(opt[0], on))
 		row.add_child(cb)
 		ui._add_label(row, opt[2], 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_accessibility_section(v, settings)
+	_controls_section(v)
 	UITheme.caption(ui._add_label(v, "SOUND", 13))
 	var mute_row = HBoxContainer.new()
 	v.add_child(mute_row)
@@ -1352,6 +1359,69 @@ func reload_art():
 	ArtFolder.reset()
 	ui.CardWidget._textures = {}
 	ui.message = "Art reloaded."
+	show_settings()
+
+# ---------- accessibility and controls ----------
+var settings_scroll = null
+var settings_scroll_y = 0.0
+const TEXT_SIZES = [["normal", "Normal"], ["large", "Large"], ["larger", "Larger"]]
+
+func _restore_scroll(ref, y):
+	var scroll = ref.get_ref()
+	if scroll != null:
+		scroll.scroll_vertical = int(y)
+
+func _setting_row(v, label):
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	v.add_child(row)
+	ui._add_label(row, label, 14).custom_minimum_size.x = 220
+	return row
+
+func _accessibility_section(v, settings):
+	UITheme.caption(ui._add_label(v, "ACCESSIBILITY", 13))
+	var size_row = _setting_row(v, "Card text size")
+	for opt in TEXT_SIZES:
+		UITheme.chip(ui._add_button(size_row, opt[1], set_setting.bind("text_size", opt[0])), str(settings.get("text_size", "normal")) == opt[0])
+	for opt in [["colour_safe", "Colour-blind safe colours", "Blue and orange instead of green and red for playable cards, gains and losses. Spell speeds also have their own symbols."],
+			["reduced_motion", "Reduce motion", "No card lunges, fly-ins, shakes or hover zooms. Flashes and fades stay so you can follow the battle."]]:
+		var row = _setting_row(v, opt[1])
+		var cb = CheckBox.new()
+		cb.button_pressed = settings.get(opt[0], false)
+		cb.toggled.connect(func(on): set_setting(opt[0], on))
+		row.add_child(cb)
+		ui._add_label(row, opt[2], 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+func _controls_section(v):
+	UITheme.caption(ui._add_label(v, "CONTROLS", 13))
+	ui._add_label(v, "Keyboard shortcuts in battle. Click a key to change it, then press the new key (Escape keeps the old one).", 12, UITheme.DIM)
+	var grid = GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 6)
+	v.add_child(grid)
+	var all = KeyBindings.bindings(ui.profile["settings"])
+	for a in KeyBindings.ACTIONS:
+		var name = ui._add_label(grid, a[1], 13)
+		name.custom_minimum_size.x = 300
+		name.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var b = Button.new()
+		b.text = "Press a key..." if ui.key_capture == a[0] else KeyBindings.label(all[a[0]])
+		b.custom_minimum_size = Vector2(140, 30)
+		b.pressed.connect(capture_key.bind(a[0]))
+		UITheme.chip(b, ui.key_capture == a[0])
+		grid.add_child(b)
+	var reset = ui._add_button(v, "Reset keys", reset_keys)
+	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+func capture_key(id):
+	ui.key_capture = id
+	show_settings()
+
+func reset_keys():
+	KeyBindings.reset(ui.profile["settings"])
+	ui.key_capture = ""
+	ui.save_profile()
 	show_settings()
 
 func set_setting(key, value):

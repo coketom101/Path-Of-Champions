@@ -431,6 +431,9 @@ static func _old_face(w, s, make_card):
 	_show_face(w, old_info)
 
 static func _show_face(w, face):
+	if w.has_method("show_face"):
+		w.show_face(face)
+		return
 	w.info = face
 	if "name_label" in w and w.name_label != null:
 		w.name_label.text = str(face.get("name", ""))

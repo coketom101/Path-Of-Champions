@@ -1,12 +1,22 @@
 extends Button
-# A drawn card: frame, cost gem, procedural painted art, name plate, keyword tags, rules text and stat badges.
-# Everything is drawn in code from card data, so no image assets are needed (custom art can be added later).
+# A drawn card in the game's own full-art style. The picture (or the painted procedural scene) fills the
+# card; the name sits on a banner across the lower part with Power and Health set into its ends, and the
+# rules text is laid over a dark veil below it. Each card type has its own frame:
+#   units      steel frame, full art
+#   champions  gold double frame, crest and corner flourishes, full art
+#   spells     the picture sits in a pointed arch whose keystone and frame show the speed (colour and glyph)
+#   landmarks  the picture sits behind a battlement skyline
+#   equipment  the picture sits in a shield
+# Compact cards (board units) keep the art, the name banner, keywords and big stats, without rules text.
 # info: name, cost, power, health, kind, type, text, keywords, id, base_power, base_health, base_cost, damaged,
-#       countdown, status, subtitle, back (draw the card back instead).
+#       countdown, status, subtitle, speed, items, art, art_file, back (draw the card back instead), art_only.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const CardText = preload("res://src/ui/card_text.gd")
 
-const FRAME_COLORS = {"unit": Color("#7f8bc4"), "champion": Color("#e2b85a"), "spell": Color("#5aa0ff"),
+const FRAME_COLORS = {"unit": Color("#9aa6d8"), "champion": Color("#e2b85a"), "spell": Color("#5aa0ff"),
 	"equipment": Color("#5fd0a8"), "landmark": Color("#e08a4a")}
+# Spell frames by speed. Each speed also has its own keystone glyph, so colour is never the only cue.
+const SPEED_COLORS = {"burst": Color("#ffb54a"), "fast": Color("#b88cff"), "slow": Color("#5c9bff"), "focus": Color("#3fd6c4")}
 # Sky palettes for the art: [top, horizon, glow]
 const Motifs = preload("res://src/ui/art_motifs.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -18,13 +28,19 @@ const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 const ITEM_COLORS = {"common": Color("#9fd8c8"), "rare": Color("#6fb0ff"), "epic": Color("#c88cff"), "legendary": Color("#ffd36a")}
 const MARK_COLORS = {"playable": Color(0.40, 0.95, 0.55), "selected": Color("#e2b85a"), "target": Color(0.40, 0.82, 1.0),
 	"committed": Color(1.0, 0.55, 0.18)}
+const VEIL = Color(0.02, 0.03, 0.09)
+
+static var keyword_names = []   # every loaded keyword's name, for highlighting rules text (main.reload_content)
 
 var info = {}
 var mark = "none"
 var compact = false    # board units: no rules text, bigger stats
 var dim = false
-var name_label
 var text_label
+var name_label         # hidden: holds the shown name for code that reads it (the name is drawn in _draw)
+var panel_top = 0.0    # where the name banner's centre sits; the art shows above it
+var _name_size = 12
+var _name_lines = []   # the name split over two lines when one line would be too small to read
 var _art_cache = null  # [size, kind, polys...] recomputed when size changes
 var stat_pop = 0.0:    # 0..1 swell of the health badge as a hit lands (battle_fx.gd)
 	set(v):
@@ -51,106 +67,212 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	if info.get("back", false) or info.get("art_only", false):
 		resized.connect(queue_redraw)
 		return self
-	name_label = _label(13 if not compact else 11, Color(0.98, 0.96, 0.90))
-	var f = UITheme.display(700, 0)
-	if f != null:
-		name_label.add_theme_font_override("font", f)
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	name_label.text = info.get("name", "")
-	name_label.clip_text = false
-	name_label.max_lines_visible = 2
-	if name_label.text.length() > 13:
-		name_label.add_theme_font_size_override("font_size", 10 if compact else 11)
+	name_label = Label.new()
+	name_label.visible = false
+	name_label.text = str(info.get("name", ""))
+	add_child(name_label)
 	text_label = RichTextLabel.new()
 	text_label.bbcode_enabled = true
 	text_label.scroll_active = false
+	text_label.fit_content = false
 	text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text_label.clip_contents = true
-	var fs = 11 if not compact else 10
-	text_label.add_theme_font_size_override("normal_font_size", fs)
-	text_label.add_theme_font_size_override("bold_font_size", fs)
-	text_label.add_theme_color_override("default_color", Color(0.88, 0.87, 0.93))
-	text_label.add_theme_constant_override("line_separation", -2)
+	text_label.add_theme_color_override("default_color", Color(0.93, 0.92, 0.96))
+	text_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	text_label.add_theme_constant_override("outline_size", 3)
+	text_label.add_theme_constant_override("line_separation", -1)
 	add_child(text_label)
-	var lines = []
-	if not info.get("keywords", []).is_empty():
-		lines.append("[color=#f3d48a][b]%s[/b][/color]" % _esc("  ".join(PackedStringArray(info["keywords"]))))
-	for s in info.get("status", []):
-		lines.append("[color=#ffb070]%s[/color]" % _esc(s))
-	if not compact and info.get("text", "") != "":
-		lines.append(_esc(info["text"]))
-	if not compact and not info.get("items", []).is_empty():
-		var names = []
-		for it in info["items"]:
-			names.append(it.get("name", ""))
-		lines.append("[color=#8fe0c8]%s[/color]" % _esc("  ".join(PackedStringArray(names))))
-	text_label.text = "[center]" + "\n".join(PackedStringArray(lines)) + "[/center]"
+	text_label.text = body_bbcode()
 	resized.connect(_layout)
+	if not is_inside_tree():
+		# Text can only be measured once the card is in the tree.
+		ready.connect(_layout, CONNECT_ONE_SHOT)
 	mouse_entered.connect(func(): _hover(true))
 	mouse_exited.connect(func(): _hover(false))
 	_layout()
 	return self
 
+# Shows another face of the card (a champion's level-up flip): name, text, art and stats from `face`.
+func show_face(face):
+	info = face
+	if name_label != null:
+		name_label.text = str(info.get("name", ""))
+	if text_label != null:
+		text_label.text = body_bbcode()
+		_layout()
+	queue_redraw()
+
+# The keyword line, status lines, rules text and item names as BBCode (tests read it).
+func body_bbcode() -> String:
+	var pal = palette()
+	var p = CardText.PALETTES[pal]
+	var lines = []
+	if not info.get("keywords", []).is_empty():
+		var kws = []
+		for k in info["keywords"]:
+			kws.append(_esc(k))
+		lines.append("[color=%s][b]%s[/b][/color]" % [p["keyword"], "  ◆  ".join(PackedStringArray(kws))])
+	for s in info.get("status", []):
+		lines.append("[color=%s]%s[/color]" % [p["loss"], _esc(s)])
+	if not compact and info.get("text", "") != "":
+		var names = keyword_names if not keyword_names.is_empty() else info.get("keywords", [])
+		lines.append(CardText.rich(str(info["text"]), names, pal))
+	if not compact and not info.get("items", []).is_empty():
+		var names = []
+		for it in info["items"]:
+			names.append(_esc(it.get("name", "")))
+		lines.append("[color=#8fe0c8]%s[/color]" % "  ".join(PackedStringArray(names)))
+	return "[center]" + "\n".join(PackedStringArray(lines)) + "[/center]"
+
+static func palette():
+	return "colour_safe" if UITheme.colour_safe else "standard"
+
 static func _esc(t):
 	return str(t).replace("[", "[lb]")
 
-func _label(font_size, color):
-	var l = Label.new()
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", font_size)
-	l.add_theme_color_override("font_color", color)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	l.add_theme_constant_override("outline_size", 3)
-	l.add_theme_constant_override("line_spacing", -2)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.clip_text = true
-	add_child(l)
-	return l
+# Scale of everything drawn on the card, relative to a 150-pixel-wide card.
+func k() -> float:
+	return clamp(size.x / 150.0, 0.55, 2.0)
 
-func _art_bottom():
-	return size.y * (0.50 if not compact else 0.56)
+func _kind():
+	return info.get("kind", "unit")
+
+func _type():
+	return str(info.get("type", "unit"))
+
+func speed() -> String:
+	if info.has("speed"):
+		return str(info["speed"]).to_lower()
+	var sub = str(info.get("subtitle", "")).to_lower()
+	for s in SPEED_COLORS:
+		if sub.begins_with(s):
+			return s
+	return "slow"
+
+func frame_color() -> Color:
+	if _type() == "spell":
+		return SPEED_COLORS.get(speed(), FRAME_COLORS["spell"])
+	return FRAME_COLORS.get(_kind(), FRAME_COLORS["unit"])
+
+func _banner_h():
+	return 20.0 * k()
 
 func _layout():
+	if text_label == null:
+		return
 	var w = size.x
 	var h = size.y
-	var ab = _art_bottom()
-	var name_h = 30 if not compact else 28
-	name_label.position = Vector2(6, ab - name_h * 0.45)
-	name_label.size = Vector2(w - 12, name_h)
-	text_label.position = Vector2(8, ab + name_h * 0.55)
-	text_label.size = Vector2(w - 16, max(10, h - ab - name_h * 0.55 - (22 if not compact else 14)))
+	var s = k()
+	var scale_t = UITheme.text_scale
+	var bh = _banner_h()
+	var margin = 9.0 * s
+	text_label.position = Vector2(margin, 0)
+	if compact:
+		# Keywords and status sit just above the banner, which sits low so the art stays big.
+		panel_top = h - 17.0 * s
+		var fs = int(round(9.5 * s * scale_t))
+		_set_font(fs)
+		text_label.size = Vector2(w - margin * 2, 200)
+		var th = min(text_label.get_content_height(), h * 0.4)
+		text_label.size = Vector2(w - margin * 2, th + 2)
+		text_label.position = Vector2(margin, panel_top - bh * 0.5 - th - 2.0 * s)
+	else:
+		var fs = int(round(11.5 * s * scale_t))
+		var min_fs = int(round(8.0 * s))
+		var bottom = h - (14.0 if _type_line() != "" else 7.0) * s
+		var top_limit = h * 0.44 + bh * 0.5 + 3.0 * s
+		var tw = w - margin * 2
+		var th = 0.0
+		while true:
+			_set_font(fs)
+			text_label.size = Vector2(tw, 400)
+			th = text_label.get_content_height()
+			if bottom - th >= top_limit or fs <= min_fs:
+				break
+			fs -= 1
+		var body_top = max(top_limit, bottom - th)
+		# Spells, landmarks and equipment keep a taller text body so the frame reads as their own.
+		var lowest = h * (0.62 if _type() in ["spell", "equipment", "landmark"] else 0.70)
+		body_top = min(body_top, lowest + bh * 0.5 + 3.0 * s)
+		panel_top = body_top - bh * 0.5 - 3.0 * s
+		text_label.position = Vector2(margin, body_top)
+		text_label.size = Vector2(tw, max(8.0, bottom - body_top + 2))
+	_name_size = _fit_name(w - 2 * (2.1 * _badge_r() + 2.5 * s) if info.has("power") else w - 30.0 * s)
 	pivot_offset = size / 2
 	_art_cache = null
 	queue_redraw()
 
+func _set_font(fs):
+	text_label.add_theme_font_size_override("normal_font_size", fs)
+	text_label.add_theme_font_size_override("bold_font_size", fs)
+
+func _badge_r():
+	return (10.5 if not compact else 13.0) * k()
+
+# The largest name size (down to a floor) that fits the banner on one line. A long name that would go
+# below the floor is split over two lines instead (_name_lines).
+func _fit_name(room) -> int:
+	var font = _name_font()
+	var name = str(info.get("name", ""))
+	var fs = int(round((13.0 if not compact else 11.5) * k() * min(UITheme.text_scale, 1.15)))
+	var floor_fs = int(round(9.5 * k()))
+	_name_lines = []
+	while fs > floor_fs and font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		fs -= 1
+	if font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= room or not " " in name:
+		return fs
+	# Split at the space nearest the middle.
+	var best = -1
+	for i in range(name.length()):
+		if name[i] == " " and (best == -1 or abs(i - name.length() / 2) < abs(best - name.length() / 2)):
+			best = i
+	_name_lines = [name.substr(0, best).strip_edges(), name.substr(best + 1).strip_edges()]
+	fs = int(_banner_h() * 0.46)
+	var two_floor = int(round(7.0 * k()))
+	while fs > two_floor and max(font.get_string_size(_name_lines[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x,
+			font.get_string_size(_name_lines[1], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x) > room:
+		fs -= 1
+	return fs
+
+func _name_font():
+	var font = UITheme.display(700, -1)
+	return font if font != null else get_theme_default_font()
+
 func _hover(on):
 	if held:
 		return
+	var motion = not UITheme.reduced_motion
 	if lift_home != null:
 		# a hand card rises from its bottom edge so the pointer stays on it, straightens and comes to the front
 		pivot_offset = Vector2(size.x / 2, size.y)
 		stop_lift()
+		z_index = 20 if on else 0
+		if not motion:
+			position = lift_home + (Vector2(0, -16) if on else Vector2.ZERO)
+			rotation_degrees = 0.0 if on else lift_rot
+			scale = Vector2(1.16, 1.16) if on else Vector2.ONE
+			return
 		var lt = create_tween().set_parallel(true)
 		_lift_tween = lt
 		lt.tween_property(self, "scale", Vector2(1.16, 1.16) if on else Vector2.ONE, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		lt.tween_property(self, "position", lift_home + (Vector2(0, -16) if on else Vector2.ZERO), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		lt.tween_property(self, "rotation_degrees", 0.0 if on else lift_rot, 0.11)
-		z_index = 20 if on else 0
+		return
+	z_index = 5 if on else 0
+	if not motion:
+		scale = Vector2(1.07, 1.07) if on else Vector2.ONE
 		return
 	var t = create_tween()
 	t.tween_property(self, "scale", Vector2(1.07, 1.07) if on else Vector2.ONE, 0.09)
-	z_index = 5 if on else 0
-
-func _kind():
-	return info.get("kind", "unit")
 
 func _draw():
 	var rect = Rect2(Vector2.ZERO, size)
+	var s = k()
+	var radius = 10.0 * s
 	if MARK_COLORS.has(mark):
-		var glow = MARK_COLORS[mark]
+		var glow = UITheme.mark_color(mark)
 		for i in range(4):
-			draw_style_box(_rounded(Color(glow, 0.10 + 0.08 * i), Color(0, 0, 0, 0), 0, 14), rect.grow(8 - i * 2))
+			draw_style_box(_rounded(Color(glow, 0.10 + 0.08 * i), Color(0, 0, 0, 0), 0, radius + 4), rect.grow(8 - i * 2))
 	if info.get("back", false):
 		_draw_back(rect)
 		return
@@ -158,127 +280,292 @@ func _draw():
 		_draw_art(rect)
 		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(UITheme.GOLD, 0.5), 1, 10), rect)
 		return
-	var frame = FRAME_COLORS.get(_kind(), FRAME_COLORS["unit"])
+	var frame = frame_color()
 	var champ = _kind() == "champion"
-	# Shadow, body and frame
-	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, 12), Rect2(3, 5, size.x, size.y))
-	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, 10), rect)
-	var ab = _art_bottom()
-	var art = Rect2(5, 5, size.x - 10, ab - 5)
+	var t = _type()
+	# Shadow and body
+	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, radius + 2), Rect2(3, 5, size.x, size.y))
+	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, radius), rect)
+	# The picture fills the card inside the frame.
+	var art = rect.grow(-3.0 * s)
 	_draw_art(art)
-	_shape_art(art, frame)
-	# Text panel: dark gradient below the art
-	var panel = Rect2(5, ab, size.x - 10, size.y - ab - 5)
-	for i in range(8):
-		var t = float(i) / 8.0
-		draw_rect(Rect2(panel.position.x, panel.position.y + panel.size.y * t, panel.size.x, panel.size.y / 8.0 + 1),
-			Color("#121a3c").lerp(Color("#070b1e"), t))
-	# Name plate
-	var plate_h = 22 if not compact else 20
-	var plate = Rect2(3, ab - plate_h * 0.5, size.x - 6, plate_h)
-	draw_style_box(_rounded(Color(0.02, 0.03, 0.09, 0.92), Color(frame, 0.75), 1, 4), plate)
-	draw_line(Vector2(plate.position.x + 10, plate.end.y + 2), Vector2(plate.end.x - 10, plate.end.y + 2), Color(frame, 0.35), 1.0)
-	# Frame border (double line for champions)
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.95), 2 if not champ else 3, 10), rect)
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.10), 1, 8), rect.grow(-4))
+	var windowed = t in ["spell", "equipment", "landmark"] and not champ
+	var bh = _banner_h()
+	if windowed:
+		# The art shows through the type's window; the rest of the card is the type's own body.
+		var win = Rect2(art.position, Vector2(art.size.x, panel_top - art.position.y + bh * 0.2))
+		_shape_art(win, frame)
+		var body = Color("#0a0f26").lerp(frame, 0.13)
+		draw_rect(Rect2(art.position.x, win.end.y, art.size.x, art.end.y - win.end.y), Color(body, 0.97))
+		_body_pattern(Rect2(art.position.x, win.end.y, art.size.x, art.end.y - win.end.y), frame)
+	else:
+		# A veil rises from the bottom so the text reads over any picture.
+		var veil_top = panel_top - 34.0 * s
+		var steps = 10
+		for i in range(steps):
+			var f = float(i) / steps
+			var y0 = veil_top + (panel_top - veil_top) * f
+			draw_rect(Rect2(art.position.x, y0, art.size.x, (panel_top - veil_top) / steps + 1), Color(VEIL, 0.88 * f))
+		draw_rect(Rect2(art.position.x, panel_top, art.size.x, art.end.y - panel_top), Color(VEIL, 0.9))
+	# Frame: steel for units, gold double line for champions, the type colour otherwise.
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.95), int(round((2.0 if not champ else 3.0) * s)), radius), rect)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.10), 1, max(2, radius - 3)), rect.grow(-4.0 * s))
 	if champ:
-		_draw_crest(Vector2(size.x / 2, 6), frame)
-	# Cost gem: navy with a gold ring
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.55), 1, max(2, radius - 4)), rect.grow(-5.5 * s))
+		_flourishes(rect.grow(-6.0 * s), frame)
+		_draw_crest(Vector2(size.x / 2, 6.0 * s), frame)
+	if t == "spell" and not champ:
+		_keystone(Vector2(size.x / 2, 9.0 * s), frame)
+	# Name banner with Power and Health set into its ends.
+	_banner(panel_top, frame, champ)
+	var name_col = Color(0.99, 0.96, 0.88)
+	if _name_lines.is_empty():
+		_center_text(str(info.get("name", "")), Vector2(size.x / 2, panel_top), _name_size, name_col, true, _name_font())
+	else:
+		var gap = _name_size * 0.52
+		_center_text(_name_lines[0], Vector2(size.x / 2, panel_top - gap), _name_size, name_col, true, _name_font())
+		_center_text(_name_lines[1], Vector2(size.x / 2, panel_top + gap), _name_size, name_col, true, _name_font())
+	# Cost gem
 	if info.has("cost"):
-		var c = Vector2(17, 17)
-		draw_circle(c, 15, Color(0, 0, 0, 0.5))
-		draw_circle(c, 14, Color("#0b1640"))
-		draw_circle(c, 11, Color("#14245e"))
-		draw_arc(c, 14, 0, TAU, 32, UITheme.GOLD, 2.0, true)
-		# Green when the cost was cut in hand, red when it went up.
+		var c = Vector2(17, 17) * s
 		var cost_col = Color.WHITE
 		if info.has("base_cost") and int(info["cost"]) != int(info["base_cost"]):
-			cost_col = Color("#7dff9a") if int(info["cost"]) < int(info["base_cost"]) else Color("#ff8a7a")
-		_center_text(str(info["cost"]), c, 16, cost_col, true)
+			cost_col = UITheme.good() if int(info["cost"]) < int(info["base_cost"]) else UITheme.bad()
+		_cost_gem(c, 13.0 * s)
+		_center_text(str(info["cost"]), c, int(round(16 * s)), cost_col, true)
 	# Item gems down the left edge, coloured by rarity.
 	var gems = info.get("items", [])
 	for i in range(gems.size()):
-		var gc = Vector2(17, 40 + i * 15)
+		var gc = Vector2(17, 40 + i * 15) * s
 		var gcol = ITEM_COLORS.get(gems[i].get("rarity", "common"), ITEM_COLORS["common"])
-		var pts = PackedVector2Array([gc + Vector2(0, -6), gc + Vector2(5, 0), gc + Vector2(0, 6), gc + Vector2(-5, 0)])
-		draw_colored_polygon(pts, Color(0, 0, 0, 0.6))
-		var inner = PackedVector2Array([gc + Vector2(0, -5), gc + Vector2(4, 0), gc + Vector2(0, 5), gc + Vector2(-4, 0)])
-		draw_colored_polygon(inner, gcol)
-		draw_line(gc + Vector2(-2, -1), gc + Vector2(0, -3), Color(1, 1, 1, 0.6), 1.0)
+		var g = 6.0 * s
+		draw_colored_polygon(PackedVector2Array([gc + Vector2(0, -g), gc + Vector2(g * 0.83, 0), gc + Vector2(0, g), gc + Vector2(-g * 0.83, 0)]), Color(0, 0, 0, 0.6))
+		g = 5.0 * s
+		draw_colored_polygon(PackedVector2Array([gc + Vector2(0, -g), gc + Vector2(g * 0.8, 0), gc + Vector2(0, g), gc + Vector2(-g * 0.8, 0)]), gcol)
 	if int(info.get("countdown", -1)) >= 0:
-		var cc = Vector2(size.x - 17, 17)
-		draw_circle(cc, 14, Color("#2a1206"))
-		draw_arc(cc, 14, 0, TAU, 32, UITheme.GOLD, 2, true)
-		for k in range(12):
-			var ang = TAU * k / 12.0
-			draw_line(cc + Vector2(cos(ang), sin(ang)) * 10, cc + Vector2(cos(ang), sin(ang)) * 12, Color(UITheme.GOLD, 0.6), 1)
-		_center_text(str(info["countdown"]), cc, 14, UITheme.GOLD_BRIGHT, true)
-	# Stat badges
-	var r = 13 if not compact else 14
+		var cc = Vector2(size.x - 17.0 * s, 17.0 * s)
+		var cr = 13.0 * s
+		draw_circle(cc, cr + 1, Color(0, 0, 0, 0.5))
+		draw_circle(cc, cr, Color("#2a1206"))
+		draw_arc(cc, cr, 0, TAU, 32, UITheme.GOLD, 2, true)
+		for q in range(12):
+			var ang = TAU * q / 12.0
+			draw_line(cc + Vector2(cos(ang), sin(ang)) * cr * 0.72, cc + Vector2(cos(ang), sin(ang)) * cr * 0.88, Color(UITheme.GOLD, 0.6), 1)
+		_center_text(str(info["countdown"]), cc, int(round(14 * s)), UITheme.GOLD_BRIGHT, true)
+	# Stats
+	var r = _badge_r()
 	if info.has("power"):
-		var pc = Vector2(r + 3, size.y - r - 3)
+		var pc = Vector2(r + 1.5 * s, panel_top)
 		var buffed_p = int(info["power"]) > int(info.get("base_power", info["power"]))
-		_badge(pc, r, Color("#d88a1e"), Color("#5a3006"))
-		_center_text(str(info["power"]), pc, 15, Color(0.7, 1.0, 0.7) if buffed_p else Color.WHITE, true)
+		_power_badge(pc, r)
+		_center_text(str(info["power"]), pc, int(round(15 * s * (1.1 if compact else 1.0))), UITheme.good() if buffed_p else Color.WHITE, true)
 	if info.has("health"):
-		var hc = Vector2(size.x - r - 3, size.y - r - 3)
+		var hc = Vector2(size.x - r - 1.5 * s, panel_top)
 		var hr = r * (1.0 + 0.45 * stat_pop)
-		_badge(hc, hr, Color("#c42a3a").lerp(Color("#ff6a5a"), stat_pop), Color("#4a0a12"))
+		_health_badge(hc, hr)
 		var col = Color.WHITE
 		if info.get("damaged", false):
-			col = Color(1.0, 0.6, 0.6)
+			col = UITheme.bad().lightened(0.3)
 		elif int(info["health"]) > int(info.get("base_health", info["health"])):
-			col = Color(0.7, 1.0, 0.7)
-		_center_text(str(info["health"]), hc, int(15 * (1.0 + 0.5 * stat_pop)), col, true)
+			col = UITheme.good()
+		_center_text(str(info["health"]), hc, int(round(15 * s * (1.1 if compact else 1.0) * (1.0 + 0.5 * stat_pop))), col, true)
 	var type_line = _type_line()
 	if type_line != "" and not compact:
-		_center_text(type_line, Vector2(size.x / 2, size.y - 10), 9, Color(frame.lightened(0.2), 0.9), true)
+		_center_text(type_line, Vector2(size.x / 2, size.y - 8.0 * s), int(round(8.5 * s)), Color(frame.lightened(0.25), 0.95), true)
 	if dim:
-		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, 10), rect)
+		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), rect)
 
-# Each card type gets its own art window: spells a round one, landmarks an arch, equipment a shield;
-# units and champions keep the full painting. The corners outside the window are filled with the card body.
+# The name banner: a ribbon with pointed ends across the card at height y.
+func _banner(y, frame, champ):
+	var s = k()
+	var bh = _banner_h()
+	var l = 4.0 * s
+	var r = size.x - 4.0 * s
+	var e = bh * 0.5
+	var pts = PackedVector2Array([Vector2(l, y), Vector2(l + e, y - bh / 2), Vector2(r - e, y - bh / 2), Vector2(r, y),
+		Vector2(r - e, y + bh / 2), Vector2(l + e, y + bh / 2)])
+	var fill = Color(0.03, 0.04, 0.11, 0.96) if not champ else Color(0.10, 0.07, 0.03, 0.96)
+	draw_colored_polygon(pts, fill)
+	# A lighter band along the top edge gives the ribbon some depth.
+	draw_colored_polygon(PackedVector2Array([Vector2(l + e, y - bh / 2), Vector2(r - e, y - bh / 2), Vector2(r - e * 0.6, y - bh * 0.2), Vector2(l + e * 0.6, y - bh * 0.2)]), Color(frame, 0.10))
+	var outline = pts.duplicate()
+	outline.append(pts[0])
+	draw_polyline(outline, Color(frame, 0.85), max(1.0, 1.2 * s), true)
+	if champ:
+		for x in [l + e * 1.6, r - e * 1.6]:
+			draw_circle(Vector2(x, y - bh / 2), 1.6 * s, frame)
+			draw_circle(Vector2(x, y + bh / 2), 1.6 * s, frame)
+
+# Power: a cut diamond in amber.
+func _power_badge(c, r):
+	var pts = PackedVector2Array([c + Vector2(0, -r * 1.1), c + Vector2(r * 1.05, 0), c + Vector2(0, r * 1.1), c + Vector2(-r * 1.05, 0)])
+	var shadow = PackedVector2Array()
+	for p in pts:
+		shadow.append(p + Vector2(0, 1.5))
+	draw_colored_polygon(shadow, Color(0, 0, 0, 0.55))
+	draw_colored_polygon(pts, Color("#5a3006"))
+	var inner = PackedVector2Array()
+	for p in pts:
+		inner.append(c + (p - c) * 0.82)
+	draw_colored_polygon(inner, Color("#d88a1e"))
+	draw_colored_polygon(PackedVector2Array([inner[0], inner[1], c, inner[3]]), Color(1, 1, 1, 0.12))
+	var outline = pts.duplicate()
+	outline.append(pts[0])
+	draw_polyline(outline, Color(1, 0.9, 0.7, 0.6), 1.2, true)
+
+# Health: a flat-topped hexagon in crimson.
+func _health_badge(c, r):
+	var pts = PackedVector2Array()
+	for i in range(6):
+		var a = TAU * i / 6.0
+		pts.append(c + Vector2(cos(a), sin(a)) * r * 1.05)
+	var shadow = PackedVector2Array()
+	for p in pts:
+		shadow.append(p + Vector2(0, 1.5))
+	draw_colored_polygon(shadow, Color(0, 0, 0, 0.55))
+	draw_colored_polygon(pts, Color("#4a0a12"))
+	var inner = PackedVector2Array()
+	for p in pts:
+		inner.append(c + (p - c) * 0.82)
+	draw_colored_polygon(inner, Color("#c42a3a").lerp(Color("#ff6a5a"), stat_pop))
+	draw_colored_polygon(PackedVector2Array([inner[3], inner[4], inner[5], inner[0], c]), Color(1, 1, 1, 0.10))
+	var outline = pts.duplicate()
+	outline.append(pts[0])
+	draw_polyline(outline, Color(1, 0.9, 0.7, 0.6), 1.2, true)
+
+# Cost: a sapphire with an eight-pointed gold ring.
+func _cost_gem(c, r):
+	var star = PackedVector2Array()
+	for i in range(16):
+		var rad = r * (1.22 if i % 2 == 0 else 1.0)
+		var a = -PI / 2 + TAU * i / 16.0
+		star.append(c + Vector2(cos(a), sin(a)) * rad)
+	draw_colored_polygon(star, Color(0, 0, 0, 0.55))
+	var ring = PackedVector2Array()
+	for p in star:
+		ring.append(c + (p - c) * 0.95)
+	draw_colored_polygon(ring, UITheme.GOLD_DEEP)
+	var outline = ring.duplicate()
+	outline.append(ring[0])
+	draw_polyline(outline, UITheme.GOLD, 1.3, true)
+	draw_circle(c, r * 0.80, Color("#0b1640"))
+	draw_circle(c, r * 0.66, Color("#17307a"))
+	draw_circle(c + Vector2(-r * 0.2, -r * 0.25), r * 0.3, Color(1, 1, 1, 0.12))
+
+# The spell keystone at the top of the arch: the speed's glyph in its colour.
+func _keystone(c, col):
+	var s = k()
+	var r = 7.5 * s
+	var pts = PackedVector2Array([c + Vector2(-r, -r * 0.6), c + Vector2(r, -r * 0.6), c + Vector2(r * 0.7, r), c + Vector2(-r * 0.7, r)])
+	draw_colored_polygon(pts, Color("#0a0f26"))
+	var outline = pts.duplicate()
+	outline.append(pts[0])
+	draw_polyline(outline, col, 1.4, true)
+	var g = c + Vector2(0, r * 0.15)
+	var gr = r * 0.55
+	match speed():
+		"burst":   # a four-point flash
+			var star = PackedVector2Array()
+			for i in range(8):
+				var rad = gr if i % 2 == 0 else gr * 0.35
+				var a = -PI / 2 + TAU * i / 8.0
+				star.append(g + Vector2(cos(a), sin(a)) * rad)
+			draw_colored_polygon(star, col)
+		"fast":    # two chevrons
+			for dx in [-gr * 0.45, gr * 0.35]:
+				draw_polyline(PackedVector2Array([g + Vector2(dx - gr * 0.3, -gr * 0.7), g + Vector2(dx + gr * 0.35, 0), g + Vector2(dx - gr * 0.3, gr * 0.7)]), col, 1.6 * s, true)
+		"focus":   # a ring with a dot
+			draw_arc(g, gr * 0.8, 0, TAU, 20, col, 1.4 * s, true)
+			draw_circle(g, gr * 0.3, col)
+		_:         # slow: an hourglass
+			draw_colored_polygon(PackedVector2Array([g + Vector2(-gr * 0.7, -gr * 0.8), g + Vector2(gr * 0.7, -gr * 0.8), g]), col)
+			draw_colored_polygon(PackedVector2Array([g, g + Vector2(gr * 0.7, gr * 0.8), g + Vector2(-gr * 0.7, gr * 0.8)]), Color(col, 0.7))
+
+# Faint lines across a spell, landmark or equipment body, in the frame colour.
+func _body_pattern(area: Rect2, col):
+	if area.size.y < 4:
+		return
+	var s = k()
+	var y = area.position.y + 6.0 * s
+	while y < area.end.y - 2:
+		draw_line(Vector2(area.position.x + 10.0 * s, y), Vector2(area.end.x - 10.0 * s, y), Color(col, 0.05), 1.0)
+		y += 7.0 * s
+
+# Gold curls in a champion's corners.
+func _flourishes(r: Rect2, col):
+	var s = k()
+	var len = 14.0 * s
+	for corner in [[r.position, Vector2(1, 1)], [Vector2(r.end.x, r.position.y), Vector2(-1, 1)],
+			[Vector2(r.position.x, r.end.y), Vector2(1, -1)], [r.end, Vector2(-1, -1)]]:
+		var p = corner[0]
+		var d = corner[1]
+		draw_line(p + Vector2(d.x * 3 * s, d.y * len), p + Vector2(d.x * 3 * s, d.y * 3 * s), Color(col, 0.8), 1.3, true)
+		draw_line(p + Vector2(d.x * 3 * s, d.y * 3 * s), p + Vector2(d.x * len, d.y * 3 * s), Color(col, 0.8), 1.3, true)
+		draw_arc(p + Vector2(d.x * 8 * s, d.y * 8 * s), 3.0 * s, 0, TAU, 12, Color(col, 0.7), 1.0, true)
+
+# Each windowed type gets its own window over the art: spells a pointed arch, landmarks a battlement
+# skyline, equipment a shield. The parts of the card outside the window are filled with the card body.
 func art_shape(art: Rect2) -> PackedVector2Array:
-	var k = info.get("type", "unit")
+	var k_type = _type()
+	var s = k()
 	var cx = art.position.x + art.size.x / 2.0
 	var pts = PackedVector2Array()
-	if k == "spell":
-		var r = min(art.size.x / 2.0 - 6, art.size.y / 2.0 - 2)
-		var c = Vector2(cx, art.position.y + art.size.y / 2.0 + 1)
-		for i in range(49):
-			var a = PI / 2 + TAU * i / 48.0
-			pts.append(c + Vector2(cos(a), sin(a)) * r)
-	elif k == "landmark":
-		var l = art.position.x + 7
-		var rr = art.end.x - 7
-		var r2 = (rr - l) / 2.0
-		var top = art.position.y + 3 + r2
-		var bottom = art.end.y
-		pts.append(Vector2(cx, bottom))
-		pts.append(Vector2(l, bottom))
-		for i in range(25):
-			var a = PI + PI * i / 24.0
-			pts.append(Vector2(cx, top) + Vector2(cos(a), sin(a) * 0.8) * r2)
-		pts.append(Vector2(rr, bottom))
-	elif k == "equipment":
-		var l = art.position.x + 8
-		var rr = art.end.x - 8
-		var t = art.position.y + 4
-		var b = art.end.y
+	var l = art.position.x + 6.0 * s
+	var rr = art.end.x - 6.0 * s
+	var b = art.end.y
+	if k_type == "spell":
+		# A pointed (two-centred) arch: each side is an arc centred on the opposite spring point.
+		var span = rr - l
+		var spring = art.position.y + span * 0.62
+		pts.append(Vector2(cx, b))
+		pts.append(Vector2(l, b))
+		pts.append(Vector2(l, spring))
+		var steps = 14
+		var a0 = PI
+		var a1 = PI + acos(0.5)   # where the left arc (centred on the right spring) meets the apex
+		for i in range(1, steps + 1):
+			var a = lerp(a0, a1, float(i) / steps)
+			pts.append(Vector2(rr, spring) + Vector2(cos(a), sin(a)) * span)
+		var apex = pts[pts.size() - 1]
+		apex.x = cx
+		pts[pts.size() - 1] = apex
+		for i in range(1, steps + 1):
+			var a = lerp(-acos(0.5), 0.0, float(i) / steps)
+			pts.append(Vector2(l, spring) + Vector2(cos(a), sin(a)) * span)
+		pts.append(Vector2(rr, b))
+		# Clamp the apex inside the art.
+		for i in range(pts.size()):
+			pts[i].y = max(pts[i].y, art.position.y + 4.0 * s)
+	elif k_type == "landmark":
+		# A skyline of towers: low walls with two raised towers and a central spire.
+		var top = art.position.y + 10.0 * s
+		var wall = art.position.y + 30.0 * s
+		var span = rr - l
+		var xs = [0.0, 0.18, 0.18, 0.30, 0.30, 0.44, 0.50, 0.56, 0.70, 0.70, 0.82, 0.82, 1.0]
+		var ys = [wall, wall, top + 8.0 * s, top + 8.0 * s, wall, wall, top - 4.0 * s, wall, wall, top + 8.0 * s, top + 8.0 * s, wall, wall]
+		pts.append(Vector2(cx, b))
+		pts.append(Vector2(l, b))
+		for i in range(xs.size()):
+			pts.append(Vector2(l + span * xs[i], ys[i]))
+		pts.append(Vector2(rr, b))
+	elif k_type == "equipment":
+		var t = art.position.y + 6.0 * s
 		var h = b - t
 		pts.append(Vector2(cx, b))
-		pts.append(Vector2(l, t + h * 0.62))
-		pts.append(Vector2(l, t + h * 0.16))
+		pts.append(Vector2(l, b - h * 0.12))
+		pts.append(Vector2(l, t + h * 0.12))
+		pts.append(Vector2(cx - (rr - l) * 0.18, t + h * 0.04))
 		pts.append(Vector2(cx, t))
-		pts.append(Vector2(rr, t + h * 0.16))
-		pts.append(Vector2(rr, t + h * 0.62))
+		pts.append(Vector2(cx + (rr - l) * 0.18, t + h * 0.04))
+		pts.append(Vector2(rr, t + h * 0.12))
+		pts.append(Vector2(rr, b - h * 0.12))
 	return pts
 
 func _shape_art(art: Rect2, frame: Color):
 	var pts = art_shape(art)
 	if pts.size() < 3:
 		return
-	var body = Color("#0a0f26").lerp(frame, 0.16)
+	var body = Color("#0a0f26").lerp(frame, 0.13)
 	var cx = art.position.x + art.size.x / 2.0
 	# Split at the top point (the one nearest the top centre) into a left and a right half, each a simple polygon.
 	var top_i = 0
@@ -295,20 +582,15 @@ func _shape_art(art: Rect2, frame: Color):
 	for poly in [left, right]:
 		var clean = _dedupe(poly)
 		if clean.size() >= 3 and not Geometry2D.triangulate_polygon(clean).is_empty():
-			draw_colored_polygon(clean, body)
-	var outline = pts.duplicate()
-	outline.append(pts[0])
-	draw_polyline(outline, Color(frame, 0.9), 2.0, true)
-	draw_polyline(outline, Color(1, 1, 1, 0.12), 1.0, true)
-
-static func _dedupe(poly: PackedVector2Array) -> PackedVector2Array:
-	var out = PackedVector2Array()
-	for p in poly:
-		if out.is_empty() or out[out.size() - 1].distance_to(p) > 0.5:
-			out.append(p)
-	if out.size() > 1 and out[0].distance_to(out[out.size() - 1]) <= 0.5:
-		out.remove_at(out.size() - 1)
-	return out
+			draw_colored_polygon(clean, Color(body, 0.97))
+		elif clean.size() >= 3:
+			for tri in Geometry2D.decompose_polygon_in_convex(clean):
+				draw_colored_polygon(tri, Color(body, 0.97))
+	var outline = PackedVector2Array()
+	for i in range(1, pts.size()):
+		outline.append(pts[i])
+	draw_polyline(outline, Color(frame, 0.95), 2.0 * k(), true)
+	draw_polyline(outline, Color(1, 1, 1, 0.14), 1.0, true)
 
 func _type_line():
 	if info.has("subtitle"):
@@ -328,16 +610,26 @@ func _badge(c, r, fill, dark):
 	draw_arc(c, r, 0, TAU, 28, Color(1, 0.9, 0.7, 0.55), 1.2, true)
 
 func _draw_crest(at, color):
-	var pts = PackedVector2Array([at + Vector2(-14, 0), at + Vector2(-10, -8), at + Vector2(-5, -2), at + Vector2(0, -11),
-		at + Vector2(5, -2), at + Vector2(10, -8), at + Vector2(14, 0)])
+	var s = k()
+	var pts = PackedVector2Array([at + Vector2(-14, 0) * s, at + Vector2(-10, -8) * s, at + Vector2(-5, -2) * s, at + Vector2(0, -11) * s,
+		at + Vector2(5, -2) * s, at + Vector2(10, -8) * s, at + Vector2(14, 0) * s])
 	var fill = pts.duplicate()
-	fill.append(at + Vector2(14, 3))
-	fill.append(at + Vector2(-14, 3))
+	fill.append(at + Vector2(14, 3) * s)
+	fill.append(at + Vector2(-14, 3) * s)
 	draw_colored_polygon(fill, Color("#3a2608"))
-	pts.append(at + Vector2(14, 3))
-	pts.append(at + Vector2(-14, 3))
+	pts.append(at + Vector2(14, 3) * s)
+	pts.append(at + Vector2(-14, 3) * s)
 	pts.append(pts[0])
 	draw_polyline(pts, color, 1.5, true)
+
+static func _dedupe(poly: PackedVector2Array) -> PackedVector2Array:
+	var out = PackedVector2Array()
+	for p in poly:
+		if out.is_empty() or out[out.size() - 1].distance_to(p) > 0.5:
+			out.append(p)
+	if out.size() > 1 and out[0].distance_to(out[out.size() - 1]) <= 0.5:
+		out.remove_at(out.size() - 1)
+	return out
 
 func _draw_back(rect):
 	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, 10), Rect2(3, 5, size.x, size.y))
@@ -412,7 +704,7 @@ func _draw_cover(tex, area, focus = 0.3):
 func _draw_art(art):
 	var picture = texture(str(info.get("art_file", "")))
 	if picture != null:
-		_draw_cover(picture, art)
+		_draw_cover(picture, art, 0.2)
 		for i in range(6):
 			var t = float(i) / 6.0
 			draw_rect(Rect2(art.position.x, art.end.y - 14 + 14 * t, art.size.x, 14.0 / 6.0 + 1), Color(0.02, 0.03, 0.09, t * 0.8))
@@ -548,8 +840,8 @@ func _draw_sigil(kind, c, r, col):
 			draw_colored_polygon(pts, Color(col, 0.18))
 			draw_polyline(pts, col, lw, true)
 
-func _center_text(s, at, font_size, color, display = false):
-	var font = UITheme.display(800, 0) if display else null
+func _center_text(s, at, font_size, color, display = false, use_font = null):
+	var font = use_font if use_font != null else (UITheme.display(800, 0) if display else null)
 	if font == null:
 		font = get_theme_default_font()
 	var dims = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)

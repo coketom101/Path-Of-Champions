@@ -83,3 +83,11 @@
 - The AI picks a path by the form's stats and ability count (Hard: one look-ahead); it does not plan which path to steer towards before a level-up.
 - The flip shows the old form's Power from before the move; buffs gained in the same move appear with the new face.
 - Only Kael, Corvin and Rhoswen branch so far; other champions keep a single level-up.
+## Full-art frames (2026-12-04)
+- The frames were checked in screenshots at 1280x800 only (hand, board, library, shop, hover preview), not on a real phone screen. Very long names on small board cards drop to about 7 px; the hover/long-press preview shows them full size.
+- Rules words are highlighted by matching capitalised words, so a card name that contains one (for example a unit called "... Countdown") is highlighted too.
+
+## Adventure powers batch 1 and accessibility (2026-12-04)
+- The 48 new powers were played in one bot game each (no errors), not balanced against players. Legendary powers such as Everwinter (Frostbite all enemies each round) and Titan's Stride are meant to feel strong; watch them in play.
+- Card text size scales card text and names only; the rest of the UI keeps its sizes.
+- Keyboard shortcuts work in battle only (plus Escape for Back elsewhere). Keyboard focus navigation of menus is not there yet.
