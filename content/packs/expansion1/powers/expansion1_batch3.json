@@ -139,7 +139,7 @@
       "id": "expansion1:star_quenna_3",
       "name": "Price on Their Heads III",
       "rarity": "legendary",
-      "text": "Game Start: Add 1 Bounty. When a marked enemy dies, gain 1 adventure gold and draw 1 (once each round).",
+      "text": "Game Start: Add 1 Bounty and create a Dead or Alive in hand. When a marked enemy dies, gain 1 adventure gold and draw 1 (once each round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -148,6 +148,15 @@
               "op": "add_counter",
               "counter": "bounties",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:dead_or_alive"
             }
           ]
         },
@@ -192,7 +201,7 @@
       "id": "expansion1:star_quenna_6",
       "name": "Open Season",
       "rarity": "legendary",
-      "text": "Round Start: Mark the strongest and the weakest enemy.",
+      "text": "Round Start: Mark the strongest and the weakest enemy, then deal 1 to each marked enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -208,6 +217,12 @@
               "target": "weakest_enemy",
               "keyword": "vulnerable",
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "vulnerable"
             }
           ]
         }

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Loaded Bone in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Loaded Bone in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -251,7 +251,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_orrin",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Wet Ink in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Wet Ink in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -361,7 +361,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Pact of Blades in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Pact of Blades in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -491,7 +491,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Kiln Lesson in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Kiln Lesson in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -594,7 +594,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Budding Sapling.",
+      "text": "Game Start: Gain 1 mana gem and summon a Budding Sapling.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -804,7 +804,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Wanted Poster in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Wanted Poster in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -832,11 +832,18 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
-      "text": "When a marked enemy dies, grant your champions +1|+1.",
+      "text": "When a marked enemy dies, grant all allies +1|+0 and your champions another +1|+1.",
       "abilities": [
         {
           "trigger": "enemy_dies",
           "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
             {
               "op": "buff",
               "target": "ally_champions",
@@ -910,7 +917,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Spare Cog in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Spare Cog in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1020,7 +1027,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tansy",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Filch 1 from the enemy hand.",
+      "text": "Game Start: Gain 1 mana gem and filch 1 from the enemy hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1251,7 +1258,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brannoc",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Stoke in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Stoke in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1453,7 +1460,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dain",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Bitter Contender.",
+      "text": "Game Start: Gain 1 mana gem and summon a Bitter Contender.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1559,7 +1566,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Broodling.",
+      "text": "Game Start: Gain 1 mana gem and summon a Broodling.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1666,7 +1673,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hallam",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Summon an Oathsworn Page.",
+      "text": "Game Start: Gain 1 mana gem and summon an Oathsworn Page.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1772,7 +1779,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Recruit a unit that costs 2 or less.",
+      "text": "Game Start: Gain 1 mana gem and recruit a unit that costs 2 or less.",
       "abilities": [
         {
           "trigger": "game_start",

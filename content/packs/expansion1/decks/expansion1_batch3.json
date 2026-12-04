@@ -30,12 +30,11 @@
         "expansion1:wanted_poster": 3,
         "expansion1:tracker_hound": 3,
         "expansion1:snare_line": 2,
-        "expansion1:dead_or_alive": 2,
-        "expansion1:bounty_collector": 2,
+        "expansion1:dead_or_alive": 3,
+        "expansion1:bounty_collector": 3,
         "base:duelist": 3,
         "base:troll": 2,
         "base:shieldbearer": 2,
-        "base:recruit": 2,
         "base:greyhollow_sentinel": 2,
         "base:bolt": 2
       }

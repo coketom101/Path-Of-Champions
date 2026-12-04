@@ -466,7 +466,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Also gain 2 spell mana.",
+      "text": "Game Start: Gain 1 mana gem and gain 2 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1278,7 +1278,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Lab Drone.",
+      "text": "Game Start: Gain 1 mana gem and summon a Lab Drone.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1615,7 +1615,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Hearthsteel Hammer in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Hearthsteel Hammer in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1724,7 +1724,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Conjure a spell that costs 3 or less.",
+      "text": "Game Start: Gain 1 mana gem and conjure a spell that costs 3 or less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1833,7 +1833,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Chant of Echoes in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Chant of Echoes in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1934,7 +1934,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Watchful Sentry.",
+      "text": "Game Start: Gain 1 mana gem and summon a Watchful Sentry.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2034,7 +2034,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Banner Squire.",
+      "text": "Game Start: Gain 1 mana gem and summon a Banner Squire.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2146,7 +2146,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Rummage in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Rummage in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2381,7 +2381,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_brisa",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Warm Meal in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Warm Meal in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2495,7 +2495,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Also draw 1.",
+      "text": "Game Start: Gain 1 mana gem and draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2605,7 +2605,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Kindling Acolyte.",
+      "text": "Game Start: Gain 1 mana gem and summon a Kindling Acolyte.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2953,7 +2953,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Also gain 2 spell mana.",
+      "text": "Game Start: Gain 1 mana gem and gain 2 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3385,7 +3385,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Draw a Cairn Oath from your deck.",
+      "text": "Game Start: Gain 1 mana gem and draw a Cairn Oath from your deck.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4082,7 +4082,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Loose Thread in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Loose Thread in hand.",
       "abilities": [
         {
           "trigger": "game_start",

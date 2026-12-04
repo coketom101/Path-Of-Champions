@@ -678,12 +678,12 @@ XD["dagny"] = {
 XD["quenna"] = {
     "s1": ("Price on Their Heads I", "Game Start: Add 1 Bounty. When a marked enemy dies, gain 1 adventure gold.",
            [gs(add("bounties", 1)), ab("enemy_dies", [{"op": "gain_gold", "amount": 1}], MARKED)]),
-    "s3": ("Price on Their Heads III", "Game Start: Add 1 Bounty. When a marked enemy dies, gain 1 adventure gold and draw 1 (once each round).",
-           [gs(add("bounties", 1)), ab("enemy_dies", [{"op": "gain_gold", "amount": 1}], MARKED),
+    "s3": ("Price on Their Heads III", "Game Start: Add 1 Bounty and create a Dead or Alive in hand. When a marked enemy dies, gain 1 adventure gold and draw 1 (once each round).",
+           [gs(add("bounties", 1)), gs(create(X + ":dead_or_alive")), ab("enemy_dies", [{"op": "gain_gold", "amount": 1}], MARKED),
             ab("enemy_dies", [draw()], MARKED, per_round=1)]),
     "s2": ("Posted Notice", "Game Start: Create a Wanted Poster in hand.", [gs(create(X + ":wanted_poster"))]),
-    "s4": ("Dead or Alive", "When a marked enemy dies, grant your champions +1|+1.",
-           [ab("enemy_dies", [buff("ally_champions", 1, 1)], MARKED)]),
+    "s4": ("Dead or Alive", "When a marked enemy dies, grant all allies +1|+0 and your champions another +1|+1.",
+           [ab("enemy_dies", [buff("all_allies", 1, 0), buff("ally_champions", 1, 1)], MARKED)]),
     "s5": ("Every Name Collected", "quick_attack", "Quick Attack", "", [], True),
 }
 XD["juniper"] = {
@@ -782,7 +782,12 @@ XD["ebba"] = {
 # ---------- building the powers ----------
 def star2(key, design, champ_id):
     name, kicker, abilities = design
-    return {"name": name, "text": "Game Start: Gain 1 mana gem. " + kicker,
+    if kicker.startswith("Game Start: "):
+        kicker = kicker[len("Game Start: "):]
+        kicker = "Game Start: Gain 1 mana gem and " + (kicker[0].lower() + kicker[1:]).replace("also ", "", 1)
+    else:
+        kicker = "Game Start: Gain 1 mana gem. " + kicker
+    return {"name": name, "text": kicker,
             "abilities": [gs(gem(1))] + abilities}
 
 

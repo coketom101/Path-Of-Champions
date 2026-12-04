@@ -808,3 +808,10 @@ Thomas, playing 0.32 on his phone: lists often would not scroll (constellations,
 ## Champion page in the astralab.win look (astralab look thread, 2026-12-04)
 - The champion page's hero area sits on a glass panel ("ChampionHero") with the champion's painting fading in from the right (src/ui/art_banner.gd, "HeroBanner"); the roster ("RosterPanel") and the tab body ("ChampionTabBody") are glass panels, the roster heading is a section title.
 - Test: tests/suites/astral_screens.gd test_champion_page_hero_banner; tools/scroll_check.gd reports 0 problems at 1280x800 and 2400x1080 touch.
+
+
+## Quenna retune and star text cleanup (2026-12-04, branch claude/project-thread-qm8foc)
+- After the star rework and the Nightmare enemy scaling, Quenna won almost no Nightmare runs (0 to 3 of 10). Her marks now hurt: both forms have Challenger and Tough; Quenna's summon marks the strongest enemy and deals 2 to each marked enemy; each Bounty also grants her +1|+1; her level 2 deals 2 to each marked enemy at Round Start. Stars: 3-star also creates a Dead or Alive, 4-star grants all allies +1|+0 and champions another +1|+1, 6-star deals 1 to each marked enemy after marking. Starter deck: 2 Recruits out, a third Dead or Alive and Bounty Collector in; Bounty Collector has Tough.
+- Sims (level 30, 6 stars, Normal, 20 runs, with the Nightmare enemy scaling): Nightmare Ashen Road 0/10 before, 13/20 now; Nightmare Crown 1/10 before, 4/20 now (most losses are to The Feast Lord at g1, see KNOWN_ISSUES).
+- tools/star_powers_rework.py: 2-star texts that start with "Game Start:" now read "Game Start: Gain 1 mana gem and ..." instead of repeating "Game Start:".
+- Tests: tests/suites/quenna_retune.gd.
