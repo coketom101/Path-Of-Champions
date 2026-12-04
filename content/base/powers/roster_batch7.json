@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:star_garrow_1",
+      "name": "Lone Vigil I",
+      "rarity": "legendary",
+      "text": "Game Start: Draw a Garrow Thane from your deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:garrow"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_garrow"
+    },
+    {
+      "id": "base:star_garrow_3",
+      "name": "Lone Vigil III",
+      "rarity": "legendary",
+      "text": "Game Start: Draw a Garrow Thane from your deck. Round Start: If you have exactly 1 ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:garrow"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_garrow"
+    },
+    {
+      "id": "base:star_garrow_6",
+      "name": "The Pass Holds",
+      "rarity": "legendary",
+      "text": "Round End: If you have exactly 1 ally, heal it fully, grant it +1|+1 and heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "strongest_ally",
+              "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_garrow"
+    },
+    {
+      "id": "base:star_ilse_1",
+      "name": "Morning Bell I",
+      "rarity": "legendary",
+      "text": "Game Start: Add 1 Dawn.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dawns",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_ilse"
+    },
+    {
+      "id": "base:star_ilse_3",
+      "name": "Morning Bell III",
+      "rarity": "legendary",
+      "text": "Game Start: Add 1 Dawn. Round Start: Reduce the cost of the costliest card in your hand by 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dawns",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_ilse"
+    },
+    {
+      "id": "base:star_ilse_6",
+      "name": "Daylong",
+      "rarity": "legendary",
+      "text": "When you play your first card each round: if it's a unit, grant it +2|+2; if it's a spell, draw 1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            },
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            },
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_ilse"
+    },
+    {
+      "id": "base:star_kettu_1",
+      "name": "Rooted I",
+      "rarity": "legendary",
+      "text": "Game Start: Gain 1 mana gem.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_kettu"
+    },
+    {
+      "id": "base:star_kettu_3",
+      "name": "Rooted III",
+      "rarity": "legendary",
+      "text": "Game Start: Gain 1 mana gem and draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_kettu"
+    },
+    {
+      "id": "base:star_kettu_6",
+      "name": "The Land Moves",
+      "rarity": "legendary",
+      "text": "Round Start: If you have 10 mana gems, grant your strongest ally +3|+3 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 10
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_kettu"
+    }
+  ]
+}

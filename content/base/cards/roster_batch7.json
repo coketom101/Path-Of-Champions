@@ -1,0 +1,899 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:summit_horn",
+      "name": "Summit Horn",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Draw a Garrow Thane from your deck.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1,
+          "card": "base:garrow"
+        }
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:cairn_oath",
+      "name": "Cairn Oath",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +2|+2 this round. If it's your only ally, grant it permanently instead.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "!=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "banner",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:sentinels_ward",
+      "name": "Sentinel's Ward",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant an ally Barrier and SpellShield this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "spellshield",
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "mirror",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:pass_collapse",
+      "name": "Pass Collapse",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Deal 2 to all enemies. If you have 1 or fewer allies, deal 3 instead.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 3,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:cairn_echo",
+      "name": "Cairn Echo",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "ephemeral"
+      ],
+      "abilities": [],
+      "text": "Ephemeral. One of the old watch, back for one more night.",
+      "art": {
+        "motif": "horns",
+        "hue": 210
+      }
+    },
+    {
+      "id": "base:roll_call",
+      "name": "Roll Call",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Summon 2 Cairn Echoes.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "base:cairn_echo",
+          "count": 2
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "base:watchfire_cairn",
+      "name": "Watchfire Cairn",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: If you have exactly 1 ally, grant it +1|+0 and heal it 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "strongest_ally",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:garrow",
+      "name": "Garrow Thane",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vigil",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If I'm your only ally, grant me +1|+1 and add 1 Vigil. When I block while I'm your only ally, grant me +2|+0 this round and add 1 Vigil. Level up: 3 Vigil.",
+      "champion": true,
+      "level_up": {
+        "counter": "vigil",
+        "at_least": 3,
+        "into": "base:garrow_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:garrow_2",
+      "name": "Garrow, the Pass Unbroken",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "tough",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If I'm your only ally, grant me +2|+0 and Barrier this round. When I attack while I'm your only ally, draw 1. When I block while I'm your only ally, grant me +2|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:matins_novice",
+      "name": "Matins Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "First Light: Grant me +1|+1.",
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:sunrise_charge",
+      "name": "Sunrise Charge",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy. First Light: Deal 4 instead.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "!=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:bellrope_acolyte",
+      "name": "Bellrope Acolyte",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "First Light: Draw 1.",
+      "art": {
+        "motif": "banner",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:long_shadow",
+      "name": "Long Shadow",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Grant all allies +1|+0 this round. First Light: +2|+1 instead.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "!=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 260
+      }
+    },
+    {
+      "id": "base:sunrise_vigil",
+      "name": "Sunrise Vigil",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:matins_novice"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "First Light: Summon a Matins Novice.",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:ilse",
+      "name": "Ilse Morrowlark",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "dawns",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play your first card each round, grant me +1|+0 this round and add 1 Dawn. Level up: 4 Dawns.",
+      "champion": true,
+      "level_up": {
+        "counter": "dawns",
+        "at_least": 4,
+        "into": "base:ilse_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:ilse_2",
+      "name": "Ilse, Morning Bell",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play your first card each round, grant all allies +1|+0 this round and draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:shellback_hermit",
+      "name": "Shellback Hermit",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 mana gem.",
+      "art": {
+        "motif": "horns",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:deep_rains",
+      "name": "Deep Rains",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Gain 1 mana gem. Draw 1.",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:stonebloom",
+      "name": "Stonebloom",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Countdown 3: Gain 1 mana gem and refill 3 mana.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "refill_mana",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "countdown": 3,
+      "art": {
+        "motif": "sun",
+        "hue": 90
+      }
+    },
+    {
+      "id": "base:barrowback_titan",
+      "name": "Barrowback Titan",
+      "type": "unit",
+      "cost": 9,
+      "power": 9,
+      "health": 9,
+      "keywords": [
+        "titanic",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to all enemies.",
+      "art": {
+        "motif": "horns",
+        "hue": 80
+      }
+    },
+    {
+      "id": "base:quake_stride",
+      "name": "Quake Stride",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "text": "Deal damage to all enemies equal to half your strongest ally's Power (at least 1).",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "max": [
+              1,
+              {
+                "div": [
+                  {
+                    "stat": "power",
+                    "of": "strongest_ally"
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 70
+      }
+    },
+    {
+      "id": "base:kettu",
+      "name": "Old Kettu",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "high_ground",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 mana gem. Level up: a round starts while I'm on the board and you have 8 or more mana gems.",
+      "champion": true,
+      "level_up": {
+        "counter": "high_ground",
+        "at_least": 1,
+        "into": "base:kettu_2"
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 85
+      }
+    },
+    {
+      "id": "base:kettu_2",
+      "name": "Old Kettu, Mountain Awake",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "titanic",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Reduce the cost of the costliest card in your hand by 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 85
+      }
+    }
+  ]
+}

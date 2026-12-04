@@ -60,3 +60,7 @@
 - Game feel (2026-12-04): because the battle screen is still rebuilt after each move, dead units vanish and survivors sit in their new slots for one frame before the animation starts; the planned live board removes this. Hover state resets after each move until the pointer moves. Drag and shake strength are tuned from frame captures only, not on real hardware.
 - Windows build (2026-12-04): the .exe is not code-signed, so SmartScreen warns on first start ("More info" > "Run anyway"). Pictures live in the "art" folder beside the .exe, not in the .pck: moving the .exe alone loses them (the game still runs with drawn art). Saves use Godot's default folder (%APPDATA%\Godot\app_userdata\Path of Champions - Offline Edition), so a rename of config/name in project.godot would start fresh saves. The smoke test runs headless, so it does not cover the renderer, audio or input on a real Windows PC.
 
+
+## Roster batch 7 (2026-12-04)
+- Garrow is the weakest of the three in bot play: the AI does not try to keep him alone and will play support units or attack with Cairn Echoes. He is near the roster median anyway.
+- Ilse's First Light reads the round's card count when an effect resolves: a Fast or Slow spell played first loses its bonus if you play another card before it resolves.
