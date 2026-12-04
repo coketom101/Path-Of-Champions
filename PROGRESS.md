@@ -771,3 +771,8 @@ Thomas asked for an effect on every adventure battle, a fair opening, armed supp
 - Studio map editor: enemy effect picker, item target, items on support cards, a "then choose" step, the effects switch, enemy growth numbers and a structure check.
 - Tests: tests/suites/adventure_flow.gd (13 tests); older adventure tests walk through the opening (new_run skips the starting power by default).
 
+
+## Support champion panel (adventure flow thread, 2026-12-04)
+- Support champion offers now show one framed panel per champion: the champion card, every support card it brings (built as the armed derived card, so its items are on it), each item's icon and name, and a Choose button (adventure_screens._support_offer, last_support_panels for tests).
+- Adventure screens have their own hover overlay (InspectPanel in adventure_screens._layout), so hovering any card in the panel shows the big card preview with its item text.
+- Screenshot scenario `support_hover`; test test_support_offer_panel_shows_armed_cards_and_hover in tests/suites/adventure_flow.gd.

@@ -79,6 +79,16 @@ func _layout(title):
 	if ui.message != "":
 		ui._add_label(main, ui.message, 15, ui.PROMPT_COLOR)
 	_build_sidebar(side)
+	# Hovering a card on these screens shows it large with its keywords and items (main._show_inspect).
+	var hover = Control.new()
+	hover.name = "InspectPanel"
+	hover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hover.visible = false
+	hover.z_index = 20
+	hover.top_level = false
+	ui.screen_root.add_child(hover)
+	ui.inspect_panel = hover
+	ui.inspect_label = null
 	return [main, side]
 
 func _pill(parent, name, value, color):
@@ -281,6 +291,10 @@ func show_reward():
 	row.add_theme_constant_override("separation", 34)
 	main.add_child(row)
 	var faces = []
+	last_support_panels = []
+	if offer["kind"] == "champion":
+		row.add_theme_constant_override("separation", 16)
+		gap.custom_minimum_size.y = 6
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
 		if offer["kind"] in ["item", "upgrade"]:
@@ -345,35 +359,93 @@ func _on_reroll():
 	ui.save_run()
 	ui.show_run()
 
-# A support champion offer: the champion card, with the cards that join alongside it listed above.
-# `items`: [[card id, item id], ...] that come on its support cards (AdventureRun._roll_support_items).
+# A support champion offer: one framed panel with the champion card and every support card that joins with it,
+# each shown with the items it arrives with. Hovering any card shows it large with its items; clicking any card
+# or the button below picks this champion. Returns the champion card (the reward reveal flips it).
+const SUPPORT_CARD = Vector2(150, 210)
+const SUPPORT_SMALL = Vector2(108, 151)
+var last_support_panels = []   # [{champion, cards: [shown card ids]}] of the last support screen, for tests
+
 func _support_offer(parent, champ_id, copies, on_press, items = []):
 	var c = db().champions[champ_id]
+	var panel = PanelContainer.new()
+	var st = UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.9), UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
+	st.content_margin_left = 12
+	st.content_margin_right = 12
+	st.content_margin_top = 10
+	st.content_margin_bottom = 10
+	panel.add_theme_stylebox_override("panel", st)
+	panel.name = "SupportPanel_%d" % last_support_panels.size()
+	panel.set_meta("support_champion", champ_id)
+	parent.add_child(panel)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
-	parent.add_child(col)
+	panel.add_child(col)
 	var title = ui._add_label(col, c["name"].to_upper(), 14)
 	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.custom_minimum_size.x = 204
+	title.custom_minimum_size.x = SUPPORT_SMALL.x * 2 + 12
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var names = []
+	var region = str(c.get("region", ""))
+	if region != "":
+		var r = ui._add_label(col, region, 11, UITheme.DIM)
+		r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# The champion card, with how many copies join.
+	var top = VBoxContainer.new()
+	top.alignment = BoxContainer.ALIGNMENT_CENTER
+	top.add_theme_constant_override("separation", 2)
+	col.add_child(top)
+	var champ_detail = "%s\n%s\n\n%dx champion card joins your deck.\n\n%s" % [c["name"], c.get("description", ""), copies, CardView.card_info(db(), c["card"])]
+	var holder = CenterContainer.new()
+	top.add_child(holder)
+	var face = ui._card_widget(holder, ui._card_info(c["card"]), "playable", SUPPORT_CARD, false, on_press, champ_detail)
+	_hover(face, champ_detail)
+	var copies_label = ui._add_label(top, "x%d CHAMPION" % copies, 12)
+	UITheme.heading(copies_label, 12, UITheme.GOLD, 2, 700)
+	copies_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# The support cards, each with its items.
+	var shown = []
+	var row = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+	col.add_child(row)
 	for id in c.get("support_cards", []):
-		if db().cards.has(id):
-			var with = []
-			for pair in items:
-				if pair[0] == id and db().items.has(pair[1]):
-					with.append(db().items[pair[1]]["name"])
-			names.append(db().cards[id]["name"] + ("" if with.is_empty() else " (+%s)" % ", ".join(PackedStringArray(with))))
-	var line = "%dx champion" % copies + ("" if names.is_empty() else " + " + ", ".join(PackedStringArray(names)))
-	var sub = ui._add_label(col, line, 12, UITheme.DIM)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.custom_minimum_size.x = 204
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var detail = "%s\n%s\n\nJoins your deck: %s\n\n%s" % [c["name"], c.get("description", ""), line, CardView.card_info(db(), c["card"])]
-	var b = ui._card_widget(col, ui._card_info(c["card"]), "playable", Vector2(204, 286), false, on_press, detail)
-	_hover(b, detail)
-	return b
+		if not db().cards.has(id):
+			continue
+		var with = []
+		for pair in items:
+			if pair[0] == id and db().items.has(pair[1]):
+				with.append(pair[1])
+		var card_id = id
+		for it in with:
+			var armed = db().with_item(card_id, it)
+			if armed != "":
+				card_id = armed
+		shown.append(card_id)
+		var cell = VBoxContainer.new()
+		cell.add_theme_constant_override("separation", 3)
+		row.add_child(cell)
+		var lines = []
+		for it in with:
+			lines.append("Item: %s - %s" % [db().items[it]["name"], db().items[it]["text"]])
+		var detail = "%s\n%s\n\n%s" % [db().cards[id]["name"], CardView.join_lines(lines) if not lines.is_empty() else "No item.", CardView.card_info(db(), card_id)]
+		var w = ui._card_widget(cell, ui._card_info(card_id), "playable", SUPPORT_SMALL, false, on_press, detail)
+		_hover(w, detail)
+		for it in with:
+			var line = HBoxContainer.new()
+			line.add_theme_constant_override("separation", 4)
+			line.custom_minimum_size.x = SUPPORT_SMALL.x
+			cell.add_child(line)
+			item_icon(line, it, 20)
+			var name = ui._add_label(line, db().items[it]["name"], 11)
+			name.add_theme_color_override("font_color", RARITY_COLORS.get(db().items[it].get("rarity", "common"), UITheme.TEXT))
+			name.custom_minimum_size.x = SUPPORT_SMALL.x - 24
+			name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var pick = ui._add_button(col, "Choose", on_press)
+	UITheme.primary(pick)
+	pick.custom_minimum_size = Vector2(0, 34)
+	last_support_panels.append({"champion": champ_id, "cards": shown})
+	return face
 
 # ---------- draft ----------
 func show_draft():

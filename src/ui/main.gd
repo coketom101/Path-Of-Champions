@@ -3658,7 +3658,7 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "midboss_reward":
+		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "support_hover", "midboss_reward":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
@@ -3678,9 +3678,19 @@ func screenshot_setup(scenario):
 				run.enter("ally0")
 				run.choose_reward(-1)
 				run.enter("b2")
-			elif scenario == "support_reward":
+			elif scenario == "support_reward" or scenario == "support_hover":
 				run.choose_reward(0)
 				run.enter("ally0")
+				if scenario == "support_hover":   # hover the first support card of the first panel
+					profile["settings"]["effects"] = "off"
+					show_run()
+					var cards = []
+					for n in screen_root.find_children("*", "Button", true, false):
+						if n is CardWidget and str(n.info.get("id", "")).contains("@"):
+							cards.append(n)
+					if not cards.is_empty():
+						cards[0].mouse_entered.emit()
+					return
 			elif scenario == "midboss_reward":
 				run.choose_reward(0)
 				run.enter("ally0")

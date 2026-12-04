@@ -7,6 +7,7 @@ const AdventureStructure = preload("res://src/adventure/adventure_structure.gd")
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const Validator = preload("res://src/content/validator.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
+const CardWidget = preload("res://src/ui/card_widget.gd")
 const ADV = "base:adv_ashen_road"
 
 func _run(seed_value = 11, adv = ADV, champ = "base:champ_veyra"):
@@ -378,3 +379,46 @@ func _find(node, name) -> Variant:
 		if c.name == name:
 			return c
 	return null
+
+func test_support_offer_panel_shows_armed_cards_and_hover():
+	var ui = runner.make_adventure_ui()
+	if ui.saves.load_run(ui.PROFILE) != null:
+		ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure(ADV, "base:champ_veyra", 91)
+	var run = ui.run
+	var a = ui.adventure_ui
+	_skip(run, "boon0")
+	run.enter("a1")
+	run.finish_combat(0, 18)
+	run.choose_reward(-1)
+	a._on_node("ally0")
+	var offer = run.state["offer"]
+	check(a.last_support_panels.size() == offer["options"].size(), "one panel per offered champion")
+	for i in range(offer["options"].size()):
+		var cid = offer["options"][i]
+		var panel = a.last_support_panels[i]
+		check(panel["champion"] == cid, "panel for " + cid)
+		var supports = db.champions[cid]["support_cards"].filter(func(x): return db.cards.has(x))
+		check(panel["cards"].size() == supports.size(), "every support card shown for " + cid)
+		for pair in offer["support_items"].get(cid, []):
+			check(panel["cards"].any(func(x): return db.base_of(x) == pair[0] and x.contains(pair[1])), "support card shown with its item: " + str(pair))
+	var panels = _all(ui).filter(func(n): return n.has_meta("support_champion") and not n.is_queued_for_deletion())
+	check(panels.size() == offer["options"].size(), "framed panels drawn: %d" % panels.size())
+	# Hovering a support card shows it large, with its item named in the details.
+	var pair = offer["support_items"][offer["options"][0]][0]
+	var widget = null
+	for n in _all(panels[0]):
+		if n is CardWidget and str(n.info.get("id", "")).contains(pair[1]):
+			widget = n
+	check(widget != null, "the armed card is a card widget in the panel")
+	if widget != null:
+		widget.mouse_entered.emit()
+		check(ui.inspect_text.contains(db.items[pair[1]]["name"]), "hover names the item: " + ui.inspect_text)
+		check(is_instance_valid(ui.inspect_panel) and ui.inspect_panel.visible, "hover shows the big preview")
+		# Clicking a support card picks that champion.
+		widget.pressed.emit()
+		check(run.state["supports"] == [offer["options"][0]] and run.state["deck"].has(pair[0] + "@" + pair[1]), "clicking a card in the panel picks its champion")
+	ui.abandon_run()
+	ui.free()
+	completed = true
+
