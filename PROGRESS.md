@@ -282,3 +282,7 @@ Thomas asked for an art list and a free AI art tool.
 - Batch generator (tools/art/generate_art.py, standard library only): drives ComfyUI running on the player's PC with FLUX.1 schnell (Apache 2.0) or SDXL base 1.0. It saves each picture under its game name, skips existing ones, and has --only, --limit, --redo and --seed. It was tested against a mock ComfyUI server, not a real one (this build machine has no graphics card).
 - How-to for Thomas: tools/art/HOW_TO.md (also in /mnt/project-files/art/).
 - Tests: 167 GDScript tests (2575 checks), 22 Python tests.
+
+## 0.26.1 addendum (2026-12-04): OpenAI art backend
+- tools/art/generate_art.py: `--backend openai` (key from OPENAI_API_KEY, never printed; default model gpt-image-2.6-flare, `--quality low|medium|high`, JPEG output saved as .jpg), `--sample N` (a test batch spread over categories, champions first), `--dry-run`, `--api-base`. Pictures in any format the game reads count as already made. A refused key (401) or an empty account (insufficient_quota) stops the run after one request; 429/5xx are retried with doubling waits.
+- Verified: new Python test test_art_generator_openai_backend runs the script against a local mock API (retry, skip, key/credit stops); ComfyUI path re-run against the mock ComfyUI. 23 Python tests pass. No real OpenAI call yet: no key in the cloud environment, and api.openai.com is not on its network allowlist.

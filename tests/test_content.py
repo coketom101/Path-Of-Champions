@@ -151,3 +151,81 @@ def test_art_list_covers_content_and_names_no_one():
         for banned in ["runeterra", "riot", "legends of", "astralab", "dragon ball", "ben 10", "clannad", "artstation", "greg rutkowski"]:
             assert banned not in text, (r["id"], banned)
         assert r["size"] in ("896x1152", "1024x1024", "1152x896")
+
+
+def _mock_openai(responses):
+    """A local stand-in for the image API: answers each POST with the next (status, body) and records requests."""
+    import http.server, threading, base64 as b64
+    seen = []
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+        def do_POST(self):
+            n = int(self.headers.get("Content-Length", 0))
+            seen.append({"path": self.path, "auth": self.headers.get("Authorization"),
+                         "body": json.loads(self.rfile.read(n))})
+            status, body = responses.pop(0) if responses else (200, None)
+            if body is None:
+                body = {"data": [{"b64_json": b64.b64encode(b"\xff\xd8\xff fake jpeg").decode()}]}
+            raw = json.dumps(body).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, seen
+
+
+def test_art_generator_openai_backend(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "tools" / "art"))
+    import generate_art as ga
+    rows = [
+        {"category": "cards", "what": "champion", "id": "t:a", "name": "A", "file": "cards/t--a.png", "size": "896x1152", "prompt": "a lantern keeper", "negative": "text, watermark"},
+        {"category": "cards", "what": "follower", "id": "t:b", "name": "B", "file": "cards/t--b.png", "size": "896x1152", "prompt": "a moth", "negative": ""},
+        {"category": "relics", "what": "relic", "id": "t:c", "name": "C", "file": "relics/t--c.png", "size": "1024x1024", "prompt": "a ring", "negative": ""},
+        {"category": "powers", "what": "power", "id": "t:d", "name": "D", "file": "powers/t--d.png", "size": "1024x1024", "prompt": "a flame", "negative": ""},
+    ]
+    csv_path = tmp_path / "list.csv"
+    import csv as _csv
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        w = _csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    out = tmp_path / "art"
+    (out / "cards").mkdir(parents=True)
+    (out / "cards" / "t--b.webp").write_bytes(b"old")  # any extension counts as already made
+
+    # the prompt carries the negative words; the body asks for a JPEG at the row's size
+    body = ga.openai_body(rows[0], "m", "medium")
+    assert body["prompt"] == "a lantern keeper Avoid: text, watermark." and body["size"] == "896x1152"
+    assert body["output_format"] == "jpeg" and body["quality"] == "medium"
+    # a test batch spreads over categories
+    assert {r["category"] for r in ga.sample(rows, 3)} == {"cards", "relics", "powers"}
+
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    args = ["--backend", "openai", "--csv", str(csv_path), "--out", str(out)]
+    assert ga.main(args) == 1  # no key: stops before calling anything
+
+    srv, seen = _mock_openai([(503, {"error": {"message": "busy"}})])
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setattr(ga.time, "sleep", lambda s: None)
+    try:
+        assert ga.main(args + ["--api-base", "http://127.0.0.1:%d/v1" % srv.server_port]) == 0
+    finally:
+        srv.shutdown()
+    assert (out / "cards" / "t--a.jpg").read_bytes().startswith(b"\xff\xd8")
+    assert (out / "relics" / "t--c.jpg").exists() and (out / "powers" / "t--d.jpg").exists()
+    assert not (out / "cards" / "t--b.jpg").exists()  # skipped
+    assert len(seen) == 4 and seen[0]["path"] == "/v1/images/generations"  # one retry after the 503
+    assert seen[0]["auth"] == "Bearer sk-test"
+
+    # a refused key or an empty account stops the whole run after one request
+    for status, err in [(401, {"error": {"message": "bad key"}}), (429, {"error": {"code": "insufficient_quota", "message": "no"}})]:
+        srv, seen = _mock_openai([(status, err)])
+        try:
+            rc = ga.main(args + ["--api-base", "http://127.0.0.1:%d/v1" % srv.server_port, "--redo", "t:a,t:c"])
+        finally:
+            srv.shutdown()
+        assert rc == 2 and len(seen) == 1

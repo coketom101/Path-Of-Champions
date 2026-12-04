@@ -24,6 +24,25 @@ This needs Python 3 from https://www.python.org. The script saves each picture i
 
 **By hand.** Open `art_list.csv` in Excel. Each row has the prompt to paste, the size and the file name. Save the picture under that name in the game's `art` folder.
 
+## Or: use OpenAI's image API (paid)
+
+If you'd rather not install anything, the same script can use OpenAI's image API instead of ComfyUI. The pictures come back as JPEGs and are saved in the same places.
+
+- **It costs money per picture.** A ChatGPT Plus subscription does not include API use: the API is billed separately at https://platform.openai.com (Settings > Billing). Set a monthly limit there before a big run.
+- Make a key at https://platform.openai.com/api-keys. Never put the key in a file in this project or paste it into a chat.
+- Windows: run `setx OPENAI_API_KEY "sk-..."` once, then open a new terminal.
+
+```
+python tools/art/generate_art.py --backend openai --sample 10          (ten varied pictures to judge the look)
+python tools/art/generate_art.py --backend openai --only relics        (one kind)
+python tools/art/generate_art.py --backend openai --quality high       (everything still missing; high costs more)
+python tools/art/generate_art.py --backend openai --sample 10 --dry-run   (list what it would make, spend nothing)
+```
+
+- The default model is `gpt-image-2.6-flare`; `--openai-model gpt-image-2.6-sunburst` picks the other current one.
+- A refused key or an empty account stops the run at once, so you are never charged for a run of failures. Busy answers are retried with growing waits.
+- Pictures you already have (in any format) are skipped, the same as with ComfyUI. `--redo <id>` replaces one.
+
 ## 3. See it in the game
 
 Go to Settings > Art > **Reload art** (or restart the game). Settings > Art also shows how many pictures were found and opens the folder.
