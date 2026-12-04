@@ -414,3 +414,10 @@ Thomas asked for an art list and a free AI art tool.
 - No jumps: with effects on, the old battle screen stays on top (reparented to a holder) while the new one is laid out hidden; the swap happens in the same frame the animations take hold, so dead units no longer vanish and survivors no longer jump for a frame.
 - Hover kept: after a move, the hand card under the pointer is lifted again straight away (main._restore_hover; dropped when the pointer leaves).
 - Verified: tests below; frame captures checked for the combat, drag and play arc.
+
+
+## Combat outcome previews and spell telegraphs (2026-12-04)
+- src/ui/combat_preview.gd (no UI, tested): predict(game, me, attack_group, blocks) runs the battle forward on Combat.clone() with public moves only (your attack or blocks, no blocks from the other side, passes) and returns which units take damage or die and what each Nexus loses. Modes: attack (while choosing attackers; the enemy is assumed not to block), block (your blocks as assigned), fight (blocks set) and stack (spells waiting: what they do if you let them resolve). main.preview is computed in _refresh.
+- Drawn by aim_layer.gd: a skull on units that die, "-N" on units that are hurt, "-N" (or "LETHAL") by the Nexus; "if unblocked" while you are choosing attackers.
+- Spell telegraphs: each waiting spell with a target gets an arrow from its side of the table to the target, labelled with the spell's name (purple for the enemy, blue for yours), with the preview showing what it will do.
+- Known limit: the preview assumes nobody casts anything more; effects that pick at random use the clone's copy of the random state.

@@ -30,6 +30,7 @@ const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
+const CombatPreview = preload("res://src/ui/combat_preview.gd")
 const SmokeTest = preload("res://src/build/smoke_test.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
@@ -1107,6 +1108,7 @@ var hand_holder = null
 var target_widgets = {} # uid -> widget for every unit and landmark (arrow snapping, drops)
 var play_origin = {}    # {"card", "rect"} of the card you just played, so it flies from your hand
 var restored_hover = null  # a hand card lifted by _restore_hover after a rebuild
+var preview = {}        # CombatPreview.predict for the fight you are setting up (drawn by aim_layer.gd)
 
 func _refresh():
 	if screen != "combat":
@@ -1131,6 +1133,7 @@ func _refresh():
 		add_child(stale)
 		for child in screen_root.get_children():
 			child.reparent(stale)
+	preview = {} if watching else CombatPreview.predict(game, ME, attack_group, blocks)
 	_clear_screen()
 	if stale != null:
 		screen_root.modulate.a = 0.0   # the new screen shows when the old one goes
