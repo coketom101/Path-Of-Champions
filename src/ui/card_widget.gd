@@ -37,6 +37,7 @@ var mark = "none"
 var compact = false    # board units: no rules text, bigger stats
 var dim = false
 var text_label
+var name_label         # hidden: holds the shown name for code that reads it (the name is drawn in _draw)
 var panel_top = 0.0    # where the name banner's centre sits; the art shows above it
 var _name_size = 12
 var _name_lines = []   # the name split over two lines when one line would be too small to read
@@ -66,6 +67,10 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	if info.get("back", false) or info.get("art_only", false):
 		resized.connect(queue_redraw)
 		return self
+	name_label = Label.new()
+	name_label.visible = false
+	name_label.text = str(info.get("name", ""))
+	add_child(name_label)
 	text_label = RichTextLabel.new()
 	text_label.bbcode_enabled = true
 	text_label.scroll_active = false
@@ -86,6 +91,16 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	mouse_exited.connect(func(): _hover(false))
 	_layout()
 	return self
+
+# Shows another face of the card (a champion's level-up flip): name, text, art and stats from `face`.
+func show_face(face):
+	info = face
+	if name_label != null:
+		name_label.text = str(info.get("name", ""))
+	if text_label != null:
+		text_label.text = body_bbcode()
+		_layout()
+	queue_redraw()
 
 # The keyword line, status lines, rules text and item names as BBCode (tests read it).
 func body_bbcode() -> String:
