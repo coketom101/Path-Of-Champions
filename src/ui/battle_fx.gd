@@ -9,6 +9,8 @@ const STRIKE_GAP = 0.2      # seconds between one strike and the next in a comba
 const LUNGE_IN = 0.13       # attacker moving to its target
 const LUNGE_OUT = 0.22      # and back
 const CAST_GAP = 0.45
+const BIG_HIT = 5           # damage numbers this size or more are drawn bigger, with a bigger burst
+const HUGE_HIT = 10         # and these are huge and golden (Power Fantasy fights reach them often)
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 
 # What the board looks like now, for the next plan().
@@ -69,7 +71,8 @@ static func plan(before, after, events, level):
 		if before["units"].has(uid):
 			var was = before["units"][uid]["health"]
 			if now["health"] < was:
-				out.append({"anim": "hit", "at": impact.get(uid, after_cast), "uid": uid, "amount": was - now["health"], "shake": full})
+				out.append({"anim": "hit", "at": impact.get(uid, after_cast), "uid": uid, "amount": was - now["health"], "shake": full,
+					"size": hit_size(was - now["health"])})
 			elif now["health"] > was:
 				out.append({"anim": "heal", "at": after_cast, "uid": uid, "amount": now["health"] - was})
 		else:
@@ -88,16 +91,27 @@ static func plan(before, after, events, level):
 	for p in range(2):
 		var d = after["nexus"][p] - before["nexus"][p]
 		if d < 0:
-			out.append({"anim": "nexus_hit", "at": impact.get("nexus%d" % p, after_cast), "side": p, "amount": -d, "shake": full})
+			out.append({"anim": "nexus_hit", "at": impact.get("nexus%d" % p, after_cast), "side": p, "amount": -d, "shake": full,
+				"size": hit_size(-d)})
 		elif d > 0:
 			out.append({"anim": "nexus_heal", "at": after_cast, "side": p, "amount": d})
+	# champion level-ups: a golden flourish once the blows that caused them have landed
+	for e in events:
+		if e.get("t") == "level_up" and after["units"].has(e["uid"]):
+			out.append({"anim": "level_up", "at": max(struck if n > 0 else 0.0, after_cast) + 0.1, "uid": e["uid"], "big": full})
 	return out
+
+# "normal", "big" or "huge": how a damage number of this size is drawn.
+static func hit_size(amount):
+	return "huge" if amount >= HUGE_HIT else ("big" if amount >= BIG_HIT else "normal")
+
+const NUMBER_FONT = {"normal": 28, "big": 40, "huge": 56}
 
 # How long a plan takes to finish, in seconds.
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else 0.5))
+		end = max(end, float(s["at"]) + (1.0 if s["anim"] in ["cast", "level_up"] else 0.5))
 	return end
 
 # ---------- running a plan on widgets (only inside the scene tree) ----------
@@ -140,11 +154,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 			"hit":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
+					var size = s.get("size", "normal")
 					_flash(w, Color(1.9, 0.6, 0.55), at)
-					_number(w, "-%d" % s["amount"], Color(1.0, 0.4, 0.4), at)
+					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else Color(1.0, 0.4, 0.4), at, NUMBER_FONT.get(size, 28))
 					if s.get("shake", false):
 						_shake(w, at)
-					_burst(layer, _center_of(w), Color(1.0, 0.45, 0.3), at)
+					_burst(layer, _center_of(w), Color(1.0, 0.45, 0.3), at, {"normal": 1.0, "big": 1.5, "huge": 2.1}.get(size, 1.0))
 			"heal":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
@@ -165,9 +180,14 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if is_instance_valid(orb):
 					var hurt = a == "nexus_hit"
 					_flash(orb, Color(1.9, 0.6, 0.55) if hurt else Color(0.7, 1.6, 0.8), at)
-					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.4, 0.4) if hurt else Color(0.5, 1.0, 0.5), at)
+					var nsize = s.get("size", "normal") if hurt else "normal"
+					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (Color(1.0, 0.4, 0.4) if hurt else Color(0.5, 1.0, 0.5)), at, NUMBER_FONT.get(nsize, 28))
 					if hurt:
-						_burst(layer, _center_of(orb), Color(1.0, 0.35, 0.25), at, 1.4)
+						_burst(layer, _center_of(orb), Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4))
+			"level_up":
+				var w = widgets.get(s["uid"])
+				if is_instance_valid(w):
+					_level_flourish(layer, w, at, s.get("big", true))
 			"cast":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))
@@ -175,13 +195,26 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						_show_cast(layer, c, s["side"], at, center)
 
 # A damage or healing number rising from a widget, when the hit lands.
-static func _number(w, text, color, at):
+static func _number(w, text, color, at, font_size = 28):
 	var t = w.create_tween()
 	t.tween_interval(at)
 	t.tween_callback(func():
-		var f = HudWidgets.floating(text, color)
-		f.position = Vector2(w.size.x / 2 - 14, 0)
+		var f = HudWidgets.floating(text, color, font_size)
+		f.position = Vector2(w.size.x / 2 - font_size * 0.5, -font_size * 0.3)
 		w.add_child(f))
+
+# A champion levelling up: golden flash, a swelling pop, two bursts and a "LEVEL UP" banner.
+static func _level_flourish(layer, w, at, big):
+	_flash(w, Color(2.2, 1.8, 0.7), at)
+	_burst(layer, _center_of(w), Color(1.0, 0.85, 0.35), at, 2.4)
+	_burst(layer, _center_of(w), Color(1.0, 0.95, 0.7), at + 0.18, 3.2)
+	_number(w, "LEVEL UP", Color(1.0, 0.86, 0.35), at, 30)
+	if big:
+		w.pivot_offset = w.size / 2
+		var t = w.create_tween()
+		t.tween_interval(at)
+		t.tween_property(w, "scale", Vector2(1.18, 1.18), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(w, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
 static func _center_of(n):
 	return n.get_global_rect().get_center()

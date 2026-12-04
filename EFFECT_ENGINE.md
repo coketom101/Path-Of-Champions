@@ -95,6 +95,9 @@ Keyword texts are our own wording (content/base/keywords.json).
 ## Pack keywords (0.23)
 A pack keyword can carry abilities. Every unit with that keyword runs them like its own card's abilities (limits are kept per unit and keyword), so keywords granted by effects bring their abilities along.
 
+## Power Fantasy scaling
+`damage`, `heal`, `drain` and `forge` amounts and `buff`/`buff_hand` Power and Health go through `Combat.effect_amount(player, n, ctx)`, which applies the side's Power Fantasy `effects` multiplier (and `power_effects` when the ability comes from a power or relic). Other numbers (draws, mana, counts, mill) are never scaled. Summoned units, level-ups and transforms use `Combat.stat_mult`. See src/engine/power_fantasy.gd and CONTENT_SCHEMA.md.
+
 ## Safety
 More than `max_effect_steps` (500) chained triggers stops resolution and sets `error`. Expressions and nesting are depth-limited (8).
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.

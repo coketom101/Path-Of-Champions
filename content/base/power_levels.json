@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "power_levels": [
+    {
+      "id": "base:power_normal",
+      "name": "Normal",
+      "order": 0,
+      "description": "Cards play exactly as printed.",
+      "player": {},
+      "enemy": {}
+    },
+    {
+      "id": "base:power_heroic",
+      "name": "Heroic",
+      "order": 1,
+      "description": "Your champions and cards hit much harder. Enemies grow too, so every fight is bigger.",
+      "player": {"unit_stats": 1.5, "champion_stats": 2.0, "effects": 1.5, "power_effects": 1.3333, "nexus": 1.5,
+        "level_up_needed": 0.75, "level_up": {"power": 2, "health": 2, "heal": true}},
+      "enemy": {"unit_stats": 1.2, "champion_stats": 1.2, "effects": 1.2, "nexus": 1.25}
+    },
+    {
+      "id": "base:power_mythic",
+      "name": "Mythic",
+      "order": 2,
+      "description": "A true power fantasy: towering champions, huge spells and star powers, and level-ups that change the battle. Enemies are mighty too.",
+      "player": {"unit_stats": 2.0, "champion_stats": 3.0, "effects": 2.0, "power_effects": 1.5, "nexus": 2.0,
+        "level_up_needed": 0.5, "level_up": {"power": 4, "health": 4, "keywords": ["overwhelm"], "heal": true}},
+      "enemy": {"unit_stats": 1.4, "champion_stats": 1.4, "effects": 1.4, "nexus": 1.5}
+    }
+  ]
+}

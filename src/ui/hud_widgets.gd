@@ -45,13 +45,14 @@ static func token(has_token, is_enemy):
 	w.tooltip_text = ("Has the attack token: can attack this round" if has_token else "No attack token this round")
 	return w
 
-static func floating(text, color):
+static func floating(text, color, font_size = 28):
 	var w = new()
 	w.kind = "float"
 	w.label = text
 	w.tint = color
+	w.value = font_size
 	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	w.size = Vector2(60, 30)
+	w.size = Vector2(60, 30) * (font_size / 28.0)
 	return w
 
 func _ready():
@@ -103,8 +104,10 @@ func _draw():
 			draw_line(c + Vector2(-6, 2), c + Vector2(-2, 6), col, 2.0, true)
 			draw_line(c + Vector2(6, -6), c + Vector2(3, -6), col, 1.5, true)
 		"float":
-			draw_string_outline(font, Vector2(0, 24), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, 6, Color.BLACK)
-			draw_string(font, Vector2(0, 24), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, tint)
+			var fs = value if value > 0 else 28
+			var base_y = fs * 0.86
+			draw_string_outline(font, Vector2(0, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6 + fs / 14, Color.BLACK)
+			draw_string(font, Vector2(0, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tint)
 
 # A glowing planet: halo, shaded sphere with surface bands, rim light and a health arc.
 func _draw_planet(c, r):
