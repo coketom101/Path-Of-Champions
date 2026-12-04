@@ -2672,6 +2672,13 @@ func _fill_lane(row, side, pairs):
 		if hint != "":
 			var l = _add_label(row, hint, 11)
 			UITheme.heading(l, 11, Color(UITheme.FAINT, 0.55), 5, 600)
+			# one press sends every unit that can attack into the lane (the A key does the same)
+			if game.players[ME]["board"].any(func(u): return game.can_be_attacker(u)):
+				var all = _bar_button(row, "\u2694  Attack with all", _on_select_all)
+				all.name = "AttackAll"
+				all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				UITheme.primary(all)
+				all.tooltip_text = "Send every unit that can attack into the lane (key A)"
 		return
 	var size = lane_card_size(pairs.size())
 	for p in pairs:

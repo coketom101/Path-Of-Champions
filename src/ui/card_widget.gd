@@ -8,8 +8,8 @@ extends Button
 #   landmarks  the picture sits behind a battlement skyline
 #   equipment  the picture sits in a shield
 # Compact cards keep the art, the name banner, keywords and big stats, without rules text.
-# Board tiles (compact cards with info.tile: units and landmarks on the battle board) show only the picture in a
-# landscape frame, with Power and Health set on the edge that faces the centre line (info.stats_edge "top" or
+# Board tiles (compact cards with info.tile: units and landmarks on the battle board) show the picture in a
+# landscape frame with the name and a short rules text over its bottom, with Power and Health set on the edge that faces the centre line (info.stats_edge "top" or
 # "bottom"), keyword icons on the other edge, and each keyword's own look (keyword_fx.gd) on and around it.
 # info: name, cost, power, health, kind, type, text, keywords, id, base_power, base_health, base_cost, damaged,
 #       countdown, status, subtitle, speed, items, art, art_file, back (draw the card back instead), art_only,
@@ -440,6 +440,7 @@ func _draw_tile():
 	var art = frame_r.grow(-3.0 * s)
 	_draw_tile_art(art)
 	KeywordFx.draw(self, art, fx_styles, "over", t, _fx_seed)
+	_tile_words(art, s)
 	# Frame: bright steel for units, a gold double rim for champions, the type colour for landmarks.
 	var rim = Color("#c9d2ee") if _kind() == "unit" else frame
 	draw_style_box(_rounded(Color(0, 0, 0, 0), Color("#1a2040"), int(round(4.0 * s)), radius), frame_r)
@@ -491,6 +492,74 @@ func _draw_tile():
 	KeywordFx.draw(self, frame_r, fx_styles, "top", t, _fx_seed)
 	if dim:
 		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), frame_r)
+
+# The name and rules text over a veil at the bottom of the picture: the name on one line, the rules text in up to
+# two lines (cut with "…"; the full card shows on hover). They keep clear of the badges or icons on that edge.
+var _words_cache = {}
+
+func _tile_words(art: Rect2, s: float):
+	var stats_top = str(info.get("stats_edge", "bottom")) == "top"
+	var edge = (10.5 * s) if stats_top and not info.get("keyword_ids", []).is_empty() else 0.0
+	if not stats_top and (info.has("power") or int(info.get("countdown", -1)) >= 0):
+		edge = tile_badge_r() * 1.1 - 2.0 * s   # above the badges, so the words get the full width
+	var side = 6.0 * s
+	var width = art.size.x - 2.0 * side
+	if width < 30:
+		return
+	var name_fs = int(round(10.5 * s * min(UITheme.text_scale, 1.15)))
+	var text_fs = int(round(8.5 * s * UITheme.text_scale))
+	var body_font = get_theme_default_font()
+	var key = "%s|%s|%d|%d|%d" % [info.get("name", ""), info.get("text", ""), int(width), name_fs, text_fs]
+	if not _words_cache.has(key):
+		_words_cache = {key: [_fit_text(_name_font(), str(info.get("name", "")), width, name_fs, 1),
+			_fit_text(body_font, str(info.get("text", "")), width, text_fs, 2)]}
+	var words = _words_cache[key]
+	var text_h = 0.0
+	if words[1] != "":
+		text_h = body_font.get_multiline_string_size(words[1], HORIZONTAL_ALIGNMENT_CENTER, width, text_fs).y
+	var name_h = _name_font().get_height(name_fs)
+	var bottom = art.end.y - edge - 1.0 * s
+	var top = bottom - text_h - name_h - 2.0 * s
+	# a veil rising from the bottom so the words read over any picture
+	var veil_top = max(art.position.y, top - 12.0 * s)
+	var mid = veil_top + (art.end.y - veil_top) * 0.6
+	var x0 = art.position.x
+	var x1 = art.end.x
+	var clear = Color(VEIL, 0.0)
+	var dark = Color(VEIL, 0.86)
+	draw_polygon(PackedVector2Array([Vector2(x0, veil_top), Vector2(x1, veil_top), Vector2(x1, mid), Vector2(x0, mid)]),
+		PackedColorArray([clear, clear, dark, dark]))
+	draw_rect(Rect2(x0, mid, art.size.x, art.end.y - mid), dark)
+	var name_font = _name_font()
+	var asc = name_font.get_ascent(name_fs)
+	draw_string_outline(name_font, Vector2(art.position.x + side, top + asc), words[0], HORIZONTAL_ALIGNMENT_CENTER, width, name_fs, 3, Color(0, 0, 0, 0.9))
+	draw_string(name_font, Vector2(art.position.x + side, top + asc), words[0], HORIZONTAL_ALIGNMENT_CENTER, width, name_fs, Color(0.99, 0.96, 0.88))
+	if words[1] != "":
+		var ty = top + name_h + 1.0 * s + body_font.get_ascent(text_fs)
+		draw_multiline_string_outline(body_font, Vector2(art.position.x + side, ty), words[1], HORIZONTAL_ALIGNMENT_CENTER, width, text_fs, 2, 2, Color(0, 0, 0, 0.9))
+		draw_multiline_string(body_font, Vector2(art.position.x + side, ty), words[1], HORIZONTAL_ALIGNMENT_CENTER, width, text_fs, 2, Color(0.9, 0.9, 0.95))
+
+# The text cut to fit max_lines lines of `width` at font size fs, ending in "…" when cut.
+static func _fit_text(font: Font, text: String, width: float, fs: int, max_lines: int) -> String:
+	text = text.strip_edges()
+	if text == "" or font == null:
+		return text
+	var limit = font.get_height(fs) * max_lines + 1.0
+	if max_lines == 1:
+		if font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= width:
+			return text
+	elif font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, width, fs).y <= limit:
+		return text
+	var words = text.split(" ")
+	while words.size() > 1:
+		words.remove_at(words.size() - 1)
+		var cut = " ".join(words).rstrip(",.;:") + "\u2026"
+		if max_lines == 1:
+			if font.get_string_size(cut, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= width:
+				return cut
+		elif font.get_multiline_string_size(cut, HORIZONTAL_ALIGNMENT_LEFT, width, fs).y <= limit:
+			return cut
+	return words[0] if words.size() > 0 else ""
 
 # The picture, cropped to the landscape tile around the upper middle of the art, where faces usually are.
 func _draw_tile_art(art):

@@ -114,3 +114,36 @@ func test_keyword_board_fx_is_validated():
 	check(v.validate("keywords", {"id": "p:a", "name": "A", "text": "x", "board_fx": "mist"}).is_empty(), "a known look is accepted")
 	check(not v.validate("keywords", {"id": "p:b", "name": "B", "text": "x", "board_fx": "sparkles"}).is_empty(), "an unknown look is refused")
 	completed = true
+
+func test_tile_words_and_attack_all():
+	# board tiles carry the name and a short rules text, cut with "…" when too long
+	var font = ThemeDB.fallback_font
+	check(CardWidget._fit_text(font, "Short text.", 300, 10, 2) == "Short text.", "short text is kept")
+	var long_text = "When I am summoned, deal 2 damage to every enemy unit, then draw a card for each unit that died and heal your Nexus by that much."
+	var cut = CardWidget._fit_text(font, long_text, 120, 10, 2)
+	check(cut.ends_with("…") and cut.length() < long_text.length(), "long text is cut: %s" % cut)
+	check(font.get_multiline_string_size(cut, HORIZONTAL_ALIGNMENT_LEFT, 120, 10).y <= font.get_height(10) * 2 + 1, "the cut text fits two lines")
+	check(not CardWidget._fit_text(font, "A Very Long Champion Name Indeed", 60, 12, 1).is_empty(), "a long name is cut, not dropped")
+	# one button in the empty lane sends every unit that can attack
+	var ui = runner.make_studio_ui("attack_all")
+	ui.start_game("base:enc_hours", 7)
+	ui._on_confirm_mulligan()
+	var gm = ui.game
+	for p in range(2):
+		gm.players[p]["board"].clear()
+		gm.players[p]["landmarks"].clear()
+	var a = runner.put(gm, 0, "base:recruit")
+	var b = runner.put(gm, 0, "base:recruit")
+	gm.phase = "main"
+	gm.stack.clear()
+	gm.priority = 0
+	gm.players[0]["attack_token"] = true
+	ui._refresh()
+	var button = ui.lane_rows[0].find_child("AttackAll", true, false)
+	check(button != null, "the empty lane offers Attack with all")
+	if button != null:
+		button.pressed.emit()
+	check(ui.attack_group.has(a["uid"]) and ui.attack_group.has(b["uid"]), "both units are lined up to attack")
+	check(ui.lane_rows[0].is_ancestor_of(ui.unit_widgets[a["uid"]]), "they stand in the lane")
+	check(ui.lane_rows[0].find_child("AttackAll", true, false) == null, "the button goes once the lane is full")
+	completed = true
