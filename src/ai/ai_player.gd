@@ -1,14 +1,39 @@
 extends RefCounted
-# Heuristic opponent. Reads only public state and its own hand.
+# Opponent AI. Reads only public state and its own hand.
+# Difficulty:
+#   easy   - the heuristic, but it sometimes skips a play or a block (deterministic, from the battle state).
+#   normal - the heuristic: scores each play from its effect data, attacks and blocks by simple trades.
+#   hard   - look-ahead: tries its best plays, attacks and blocks on a copy of the battle (Combat.clone) and
+#            keeps the one that leaves the best position. The copy is judged only on public things (boards,
+#            Nexus, hand sizes); the opponent's answers in the copy are limited to blocks from the visible board.
 const Effects = preload("res://src/engine/effects.gd")
+const DIFFICULTIES = ["easy", "normal", "hard"]
+const LOOKAHEAD_CANDIDATES = 6
 var personality = "midrange"
+var difficulty = "normal"
+var lookahead_runs = 0   # how many copies were played out (tests, tuning)
 
-func _init(style = "midrange"):
+func _init(style = "midrange", level = "normal"):
 	personality = style
+	difficulty = level if DIFFICULTIES.has(level) else "normal"
 
 func choose(c, p):
 	if not c.choices.is_empty():
 		return {"type": "choose", "player": p, "index": _pick_option(c, p, c.choices[0])}
+	if difficulty == "hard" and c.phase != "mulligan":
+		var deep = _choose_hard(c, p)
+		if deep != null:
+			return deep
+		if not (c.phase == "block" and c.stack.is_empty() and p != c.attacking_player):
+			# The look-ahead found no attack worth making; still develop the board by the heuristic.
+			var dev = _best_play(c, p)
+			if dev != null and dev["score"] > 0.0:
+				return dev["action"]
+			return {"type": "pass", "player": p}
+	if difficulty == "easy" and c.phase != "mulligan" and _slip(c, 3):
+		if c.phase == "block" and c.stack.is_empty() and p != c.attacking_player:
+			return {"type": "block", "player": p, "blocks": {}}
+		return {"type": "pass", "player": p}
 	if c.phase == "mulligan":
 		var swap = []
 		for i in range(c.players[p]["hand"].size()):
@@ -30,6 +55,144 @@ func choose(c, p):
 	return {"type": "pass", "player": p}
 
 const HARMFUL_KEYWORDS = ["corrupted", "vulnerable"]
+
+# Easy mode mistakes: about 1 in `every` decisions, chosen from the battle state so replays repeat them.
+func _slip(c, every):
+	return (c.history.size() * 7 + c.round_num * 13) % every == 0
+
+# ---------- look-ahead (hard) ----------
+# Position value for player p, from public information only.
+func evaluate(c, p):
+	if c.phase == "over":
+		return 1000.0 if c.winner == p else (-1000.0 if c.winner == 1 - p else -500.0)
+	var me = c.players[p]
+	var foe = c.players[1 - p]
+	var score = 0.0
+	for u in me["board"]:
+		score += _value(c, u)
+	for u in foe["board"]:
+		score -= _value(c, u)
+	score += 1.5 * (me["landmarks"].size() - foe["landmarks"].size())
+	score += _nexus_value(me["nexus"]) - _nexus_value(foe["nexus"])
+	score += 0.7 * (me["hand"].size() - foe["hand"].size())
+	return score
+
+# Nexus health is worth more as it runs low.
+static func _nexus_value(n):
+	return 0.8 * n - (4.0 if n <= 5 else 0.0) - (6.0 if n <= 2 else 0.0)
+
+# Plays `action` on a copy and lets it settle: spells resolve, the opponent blocks from its visible board,
+# combat finishes. Returns the copy, or null if the action is not legal.
+func _simulate(c, p, action) -> Variant:
+	var s = c.clone()
+	lookahead_runs += 1
+	if not s.apply(action):
+		return null
+	var guard = 0
+	while s.phase != "over" and guard < 40:
+		guard += 1
+		if not s.choices.is_empty():
+			s.apply({"type": "choose", "player": s.choices[0]["player"], "index": _pick_option(s, s.choices[0]["player"], s.choices[0])})
+			continue
+		if s.stack.is_empty() and s.attacks.is_empty():
+			break
+		if s.phase == "block" and s.stack.is_empty() and s.priority != s.attacking_player:
+			var defender = s.priority
+			if not s.apply({"type": "block", "player": defender, "blocks": _blocks(s, defender)}):
+				break
+			continue
+		if not s.apply({"type": "pass", "player": s.priority}):
+			break
+	return s
+
+func _choose_hard(c, p) -> Variant:
+	var base = evaluate(c, p)
+	var options = []
+	# The best few plays by the heuristic, each tried on a copy.
+	var plays = []
+	for a in c.legal_actions(p):
+		if a["type"] != "play":
+			continue
+		var info = c.card(c.players[p]["hand"][a["index"]])
+		plays.append({"action": a, "h": _score_play(c, p, info, a.get("target", -1))})
+	plays.sort_custom(func(x, y): return x["h"] > y["h"])
+	for entry in plays.slice(0, LOOKAHEAD_CANDIDATES):
+		if entry["h"] < -2.0:
+			continue
+		var s = _simulate(c, p, entry["action"])
+		if s != null:
+			# The look-ahead sees what happens now; a little of the heuristic keeps longer-term value (champions, draws).
+			options.append({"action": entry["action"], "score": evaluate(s, p) - base + 0.25 * entry["h"]})
+	var blocking = c.phase == "block" and c.stack.is_empty() and p != c.attacking_player
+	if blocking:
+		for blocks in _block_options(c, p):
+			var action = {"type": "block", "player": p, "blocks": blocks}
+			var s = _simulate(c, p, action)
+			if s != null:
+				options.append({"action": action, "score": evaluate(s, p) - base, "block": true})
+	elif c.can_attack(p) and c.stack.is_empty():
+		for group in _attack_options(c, p):
+			var action = {"type": "attack", "player": p, "attackers": group}
+			var s = _simulate(c, p, action)
+			if s != null:
+				options.append({"action": action, "score": evaluate(s, p) - base + 0.3, "attack": true})
+	var best = null
+	for o in options:
+		if best == null or o["score"] > best["score"]:
+			best = o
+	if blocking:
+		# A block must be declared; keep the best block unless a play is clearly better first.
+		var block_best = null
+		for o in options:
+			if o.get("block", false) and (block_best == null or o["score"] > block_best["score"]):
+				block_best = o
+		if best != null and not best.get("block", false) and block_best != null and best["score"] < block_best["score"] + 2.0:
+			best = block_best
+		return best["action"] if best != null else null
+	if best == null or best["score"] <= 0.25:
+		return null   # nothing beats waiting; the normal rules decide between passing and attacking
+	return best["action"]
+
+# Attack groups worth trying: the heuristic group, everyone who can attack, and the safe attackers only.
+func _attack_options(c, p):
+	var out = []
+	var seen = {}
+	var heuristic = _attackers(c, p)
+	var everyone = []
+	var safe = []
+	for u in c.players[p]["board"]:
+		if not c.can_be_attacker(u) or c.strike_power(u) <= 0:
+			continue
+		everyone.append({"attacker": u["uid"]})
+		var risky = false
+		for d in c.players[1 - p]["board"]:
+			if c.can_block(d, u) and c.power_of(d) >= c.health_of(u):
+				risky = true
+		if not risky:
+			safe.append({"attacker": u["uid"]})
+	for group in [heuristic, everyone, safe]:
+		var key = JSON.stringify(group)
+		if not group.is_empty() and not seen.has(key):
+			seen[key] = true
+			out.append(group)
+	return out
+
+# Block sets worth trying: the heuristic, no blocks, and blocking the biggest attacker with the sturdiest unit.
+func _block_options(c, p):
+	var out = [_blocks(c, p), {}]
+	var biggest = null
+	for a in c.attacks:
+		var att = c.find_unit(a["attacker"])
+		if att != null and not a["was_blocked"] and a["blocker"] == -1 and (biggest == null or c.power_of(att) > c.power_of(biggest)):
+			biggest = att
+	if biggest != null:
+		var wall = null
+		for b in c.players[p]["board"]:
+			if c.can_block(b, biggest) and (wall == null or c.health_of(b) > c.health_of(wall)):
+				wall = b
+		if wall != null:
+			out.append({biggest["uid"]: wall["uid"]})
+	return out
 
 # Foresee and Conjure: the AI prefers the strongest card it can play next round.
 func _pick_option(c, p, choice):

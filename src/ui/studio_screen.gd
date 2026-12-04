@@ -827,6 +827,9 @@ func _encounter_form(form):
 		_int(form, "Nexus health", s, "nexus", 1, 200)
 		if side == "enemy":
 			_enum(form, "AI style", Vocab.PERSONALITIES, s, "personality")
+			_enum(form, "AI level", [""] + Vocab.AI_LEVELS, s, "ai_level", "(player's setting)")
+			if s.get("ai_level", "") == "":
+				s.erase("ai_level")
 		_id_list(form, "Powers and relics", s, "powers", _ids_of("powers") + _ids_of("relics"))
 		_int(form, "Mana gems at round 1 (0 = normal)", s, "gems", 0, 10)
 		if int(s.get("gems", 0)) == 0:
@@ -1438,6 +1441,9 @@ func _stop_form(form, d, n):
 		_labeled_option(row, decks, _names("decks", decks), foe.get("deck", ""), func(v): foe["deck"] = v; foe.erase("cards"); commit())
 		_int(form, "Enemy Nexus", foe, "nexus", 1, 200)
 		_enum(form, "AI style", Vocab.PERSONALITIES, foe, "personality")
+		_enum(form, "AI level", [""] + Vocab.AI_LEVELS, foe, "ai_level", "(player's setting)")
+		if foe.get("ai_level", "") == "":
+			foe.erase("ai_level")
 		_id_list(form, "Enemy powers", foe, "powers", _ids_of("powers") + _ids_of("relics"))
 		if foe.get("powers", []).is_empty():
 			foe.erase("powers")

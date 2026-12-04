@@ -38,7 +38,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 - Missing: card upgrade, removal, treasure, secret boss stops; music. Random adventures added in 0.20 (map generator). (Item stops and enemy card items added in 0.13.)
 
 ## Enemy AI
-- Partial: effect-reading AI with 5 styles (one step ahead; weak with spells and sacrifice; no level-up or alt-win planning); hidden info by convention only.
+- Partial: effect-reading AI with 5 styles and 3 levels (0.22: Easy, Normal, Hard with a one-move look-ahead on a cloned battle that never reads the player's hidden cards); still weak with spells and sacrifice, no level-up or alt-win planning.
 - Missing: difficulty levels; landmark, equipment, champion, boss styles.
 
 ## Studio, sandbox, modes, packs

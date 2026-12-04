@@ -341,6 +341,8 @@ func _encounter(e, extra):
 					var t = db.cards.get(cid, extra.get("cards", {}).get(cid, {})).get("type", "")
 					if not t in ["unit", "landmark"]:
 						_err("%s can only start on the board as a unit or landmark" % cid)
+	if not Vocab.AI_LEVELS.has(e.get("enemy", {}).get("ai_level", "normal")):
+		_err("ai_level must be easy, normal or hard")
 	if not Vocab.PERSONALITIES.has(e.get("enemy", {}).get("personality", "midrange")):
 		_err("unknown AI personality")
 
@@ -543,6 +545,8 @@ func _adventure(a, extra):
 					_err("%s: unknown power %s" % [w, pw])
 			if not Vocab.PERSONALITIES.has(foe.get("personality", "midrange")):
 				_err(w + ": unknown AI personality")
+			if not Vocab.AI_LEVELS.has(foe.get("ai_level", "normal")):
+				_err(w + ": ai_level must be easy, normal or hard")
 			_card_items(foe.get("items", []), w, extra)
 			if foe.has("gems") and not _int_range(foe["gems"], 1, 10):
 				_err(w + ": enemy gems must be 1 to 10")

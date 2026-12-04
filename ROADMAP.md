@@ -23,5 +23,5 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 5. Support champions, revive tokens, rerolls, saved relic builds (done in 0.18).
 6. Legend levels, quests, daily/weekly/monthly challenges, achievements (done in 0.19).
 7. Modes: random maps, daily seeded, weekly, boss rush, endless (done in 0.20); draft and double champion (done in 0.21).
-8. AI look-ahead, difficulty levels, more styles.
+8. AI look-ahead, difficulty levels, paced enemy turns (done in 0.22); more styles next.
 9. Animations, settings, audio, art import, accessibility, balance reports, Windows build.

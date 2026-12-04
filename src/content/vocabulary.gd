@@ -119,6 +119,7 @@ const CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crysta
 const STAR_NODE_KINDS = ["star", "bonus", "regional", "custom"]
 const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"]
 const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"]
+const AI_LEVELS = ["easy", "normal", "hard"]
 const QUEST_PERIODS = ["daily", "weekly", "monthly", "achievement"]
 # What quests and achievements count, from finished adventures (Goals.run_stats).
 const GOAL_STATS = ["adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",

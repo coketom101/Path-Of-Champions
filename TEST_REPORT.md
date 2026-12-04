@@ -1,4 +1,7 @@
 # Test report (2026-12-04)
+## Version 0.22 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 2161 checks, 0 failures, 143 tests (new: a cloned battle plays on without changing the original; Hard beats Normal and Easy loses to it over seeded duels; Hard's look-ahead leaves the battle untouched and makes the same decision when the player's hidden hand and deck are swapped; AI level setting, a battle's own level wins, stale paced steps do nothing, settings buttons, validator refuses unknown AI levels, adventure mutator sets the level). Python: 21 passed. AI duel (tools/ai_duel.gd, 200 games): Hard 64% against Normal, Easy 19% against Normal. Screens checked: Settings with Enemy AI and Enemy turns.
+
 ## Version 0.21 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2098 checks, 0 failures, 139 tests (new: draft starts with the champion and bonus cards, offers 3 non-champion, non-token cards, survives save and load, ends after 22 picks with at most 3 copies; double-champion deck keeps its size, adds 3 second-champion copies and its support cards, records the second champion, does not offer it as a support, plays a battle, ignores the same champion twice; two-step champion picker, different champions required, draft screen and picks). Python: 21 passed. Simulation at level 1, 3 runs per champion: Draft Road 5%, Twin Banners 27%. Screens checked: draft, second champion picker.
 

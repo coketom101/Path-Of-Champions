@@ -24,7 +24,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.21.0"
+const VERSION = "0.22.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -289,7 +289,8 @@ func start_run_battle():
 			game.setup(cfg)
 			run.record_combat([])
 			break
-	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"))
+	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"), ai_level(cfg["enemy"]))
+	ai_token += 1
 	battle_name = cfg["name"]
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
@@ -354,7 +355,8 @@ func start_config(enc, seed_value = -1):
 	battle_name = enc.get("name", "Battle")
 	game = Combat.new(db, seed_value)
 	game.setup(enc)
-	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"))
+	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"), ai_level(enc["enemy"]))
+	ai_token += 1
 	screen = "combat"
 	recorded = false
 	message = ""
@@ -501,9 +503,39 @@ func _ai_must_act():
 		return not game.players[FOE]["mulligan_done"]
 	return game.priority == FOE
 
+# How hard the AI plays: the battle's own "ai_level" if it sets one, else the player's setting.
+func ai_level(enemy_cfg):
+	return enemy_cfg.get("ai_level", profile.get("settings", {}).get("ai_difficulty", "normal"))
+
+# Watching enemy turns: in the running game the AI makes one move at a time with a pause between moves.
+# Tests and the headless tools are not in the scene tree, so the AI acts at once there.
+const ENEMY_PACES = {"instant": 0.0, "fast": 0.3, "normal": 0.6, "slow": 1.0}
+var ai_busy = false
+var ai_token = 0
+
+func _paced():
+	return is_inside_tree() and ai_enabled and ENEMY_PACES.get(profile.get("settings", {}).get("enemy_pace", "normal"), 0.6) > 0.0
+
+func _ai_step(token):
+	ai_busy = false
+	if token != ai_token or game == null or screen != "combat" or not _ai_must_act():
+		return
+	var action = ai.choose(game, FOE)
+	if not game.apply(action):
+		message = "AI produced an illegal action: " + str(action)
+	elif not game.log_lines.is_empty():
+		message = "Enemy: " + str(game.log_lines[-1])
+	_advance()
+
 func _advance():
 	var guard = 0
+	var paced = _paced()
 	while _ai_must_act() and guard < 100:
+		if paced:
+			if not ai_busy:
+				ai_busy = true
+				get_tree().create_timer(ENEMY_PACES.get(profile["settings"].get("enemy_pace", "normal"), 0.6)).timeout.connect(_ai_step.bind(ai_token))
+			break
 		guard += 1
 		var action = ai.choose(game, FOE)
 		if not game.apply(action):

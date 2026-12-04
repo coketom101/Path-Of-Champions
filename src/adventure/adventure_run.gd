@@ -294,6 +294,8 @@ func encounter_config():
 	else:
 		enemy["deck"] = foe["deck"]
 	# Encounter starting state: mana gems, spell mana, a fixed hand and a starting board.
+	if foe.has("ai_level") or mut.has("ai_level"):
+		enemy["ai_level"] = foe.get("ai_level", mut.get("ai_level", "normal"))
 	for key in ["gems", "spell_mana", "hand", "board"]:
 		if foe.has(key):
 			enemy[key] = foe[key].duplicate() if typeof(foe[key]) == TYPE_ARRAY else foe[key]

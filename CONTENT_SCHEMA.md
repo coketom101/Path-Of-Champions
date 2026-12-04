@@ -40,12 +40,12 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 | enemy_powers | optional powers given to every enemy (adventure mutator) |
 | unlock | (0.17) {adventures_won: n, completed: [adventure ids]}; locked until both are met (sandbox ignores it) |
 | region, nightmare, art | (0.17) display: region name, Nightmare tag (bool), art {motif, hue} |
-| mutators | (0.17) {enemy_powers, player_powers, enemy_nexus (added to every enemy), enemy_items [{card, item}]} |
+| mutators | (0.17) {enemy_powers, player_powers, enemy_nexus (added to every enemy), enemy_items [{card, item}]}; 0.22: ai_level (easy, normal, hard) for every enemy |
 | nodes | list of nodes (below) |
 
 Node: id, type, name, x (column), y (row), next [node ids; empty = final node], description.
 Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion choice; reward {choose: "champion", count, copies, pool}), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}).
-- enemy: deck or cards, nexus, powers, personality, items [{card, item}]; 0.17: gems, spell_mana, hand [card ids], board [card ids].
+- enemy: deck or cards, nexus, powers, personality, items [{card, item}]; 0.17: gems, spell_mana, hand [card ids], board [card ids]; 0.22: ai_level (easy, normal, hard; overrides the player's Enemy AI setting).
 - reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card", "power", "relic", "item" or "champion"), count, pool, copies (champion cards added by a support champion, 1-3, default 2).
 - pools: a pool named `champions` limits support champion offers (default: every champion except yours and any already in the deck).
 - start: revives and rerolls can also be set here (added to the champion's level bonuses).

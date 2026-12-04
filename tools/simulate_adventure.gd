@@ -25,6 +25,11 @@ func _initialize():
 	var profile = SaveSystem.new().new_profile("sim")
 	profile["settings"]["all_stars"] = args.has("stars")
 	var prog = Progression.new(db, profile)
+	# ai=hard plays the player's side with the look-ahead AI.
+	var player_level = "normal"
+	for a in args:
+		if a.begins_with("ai="):
+			player_level = a.substr(3)
 	# A mode id (base:mode_random, base:mode_endless, ...) plays a generated map per run.
 	var mode_id = adv_id if db.modes.has(adv_id) else ""
 	var modes = Modes.new(db, profile)
@@ -67,7 +72,7 @@ func _initialize():
 						var g = Combat.new(db, run.state["combat"]["seed"])
 						var cfg = run.encounter_config()
 						g.setup(cfg)
-						var bots = [AIPlayer.new("midrange"), AIPlayer.new(cfg["enemy"]["personality"])]
+						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], cfg["enemy"].get("ai_level", "normal"))]
 						var steps = 0
 						while g.phase != "over" and g.error == "" and steps < 3000:
 							steps += 1

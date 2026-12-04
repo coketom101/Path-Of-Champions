@@ -179,3 +179,13 @@ Next: draft and double-champion modes, then AI improvements, polish and the Wind
 - Simulation at level 1, 3 runs per champion: Draft 5% (the bot takes the first card offered), Twin Banners 27% at difficulty 4.
 - Tests: 139 GDScript tests (2098 checks), 21 Python tests.
 Next: AI (look-ahead, difficulty levels, paced enemy turns), then polish and the Windows build.
+
+## Version 0.22 (2026-12-04)
+- Enemy AI levels: Easy (sometimes misses plays and blocks, chosen by the battle seed so it is reproducible), Normal (the existing heuristic) and Hard (tries its best few moves, attacks and blocks on a copy of the battle, plays them out and keeps the one that leaves it best off).
+- Hard uses only public information: on its copy the player only blocks with visible units and passes, and the score counts the player's hand size, never its cards. A test swaps the player's hidden hand and deck and checks the decision does not change.
+- Combat.clone() copies a battle exactly (used by the look-ahead).
+- Settings: "Enemy AI" (Easy/Normal/Hard) and "Enemy turns" (Instant/Fast/Normal/Slow). With a pace, the enemy's moves play one at a time so you can follow them.
+- A battle can set its own level: `ai_level` on an encounter's enemy, a map enemy or an adventure's mutators, with pickers in the studio and the sandbox.
+- AI duel tool (tools/ai_duel.gd): Hard beat Normal in 64% of 200 games; Easy won 19% against Normal. About 0.6 ms per Hard decision.
+- Tests: 143 GDScript tests (2161 checks), 21 Python tests.
+Next: polish (card art variety, animations, audio, accessibility), constellation challenge mode and the Windows build.

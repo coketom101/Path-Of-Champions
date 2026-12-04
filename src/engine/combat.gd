@@ -41,6 +41,19 @@ func _init(card_db, seed_value = 1):
 	db = card_db
 	rng = Rng.new(seed_value)
 
+# A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
+# The copy has no history or log; its random numbers continue from the same state.
+const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error"]
+
+func clone():
+	var c = get_script().new(db, 1)
+	c.rng.state = rng.state
+	for key in CLONE_FIELDS:
+		var v = get(key)
+		c.set(key, v.duplicate(true) if typeof(v) == TYPE_ARRAY or typeof(v) == TYPE_DICTIONARY else v)
+	return c
+
 # config: {player: {deck, nexus, powers}, enemy: {...}}
 func setup(config):
 	players = []

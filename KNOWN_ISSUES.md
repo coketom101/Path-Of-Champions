@@ -1,7 +1,7 @@
 # Known issues and limits
 - 0.3 has been tested in Godot on Linux only; not yet played on Windows.
-- AI is a one-step heuristic: no lookahead, little combo or level-up planning. It never swaps equipment and keeps at most 2 landmarks. It reads only its own hand and public state by convention, not enforced.
-- UI: the enemy acts instantly (open the log to read what happened). No attack/strike movement yet.
+- AI: Normal is a one-step heuristic; Hard (0.22) looks one move ahead, then plays the rest with the heuristic, so it still plans little around combos and level-ups. It never swaps equipment and keeps at most 2 landmarks. Hard never plays or scores the player's hidden cards (tested by swapping them); Easy and Normal read only public state by convention. Hard does not guess at the player's tricks.
+- UI: enemy moves play one at a time with the Enemy turns setting (0.22), but there is no attack/strike movement yet.
 - Studio: edits only the custom pack (user://packs/custom); other packs are managed on the Packs screen (install, enable, order, back up) but edited as JSON or by exporting and re-importing. No editors yet for constellations, adventure maps, rewards or card items (edit JSON for those). The champion editor covers basic fields only. Nested effects deeper than 3 levels and condition-type parameters are shown read-only. Invalid entries stay editable in the studio; the game leaves them out until fixed.
 - Display font: for an exported Windows build the export filter must include *.ttf, or the UI falls back to the default font.
 - Playing into a full board is blocked instead of offering to replace a card.
@@ -29,7 +29,7 @@
 - Roster batch 2 (0.12) balance is untested with players. AI-vs-AI on The Ashen Road (40 runs each, after one tuning pass): Kaito 9, Grask 9, Sorvane 8, Specimen V 5, Vel'Zhar 4, Gorm 3, Varek 2 wins (batch 1 and the first three in the same range, 2-13). The AI picks challenge targets and sacrifice spells (Feast, Assimilate, Spend the Ranks) simply, so Varek and Gorm look weaker here than they may be.
 - Card items (0.13): a card's rules text is not rewritten for its items (except the countdown number); item names and gems show on the card and full item text in the details. The AI-only simulation always takes the first item offer. There are no item removal or upgrade stops yet, and the AI opponent does not choose items (enemy items are set per battle).
 - Champion art is procedural: each champion now has its own emblem and colour (card field "art"), but there is no image import yet.
-- Settings (0.14): the AI opponent still acts instantly, so the pace setting only affects sandbox replays. No audio or key binding settings yet.
+- Settings: no audio or key binding settings yet.
 - Rules words (0.15): only the effect list that asked for a Foresee or Conjure waits for the choice; other triggers already queued resolve first. Hand changes are lost if a card goes back to the deck. Copies of spells use the original target and fizzle if it is gone. Conjure's pool is every collectible card (no champions or tokens), including champion-specific followers.
 - Balance (0.16): in AI-only simulations Rhoswen wins about half her runs while Tova and Mirela rarely finish; the simulated AI plays both sides, so these numbers only show which champions to look at first.
 - Nightmare adventures: the AI-only simulation wins 0-6% at level 30 without stars and 43-56% at level 30 with all stars (no relics). Kael, Lio and Skarn won none of their Nightmare runs. Not yet checked by a player.

@@ -1003,6 +1003,8 @@ func _on_variant(index, champ_id, pick):
 
 # ---------- settings ----------
 const SPEEDS = {"slow": "Slow", "normal": "Normal", "fast": "Fast"}
+const AI_LEVELS = {"easy": "Easy", "normal": "Normal", "hard": "Hard"}
+const PACES = {"instant": "Instant", "fast": "Fast", "normal": "Normal", "slow": "Slow"}
 
 func show_settings():
 	ui.screen = "settings"
@@ -1047,6 +1049,21 @@ func show_settings():
 	for key in SPEEDS:
 		var sb = ui._add_button(speed_row, SPEEDS[key], set_setting.bind("speed", key))
 		UITheme.chip(sb, settings.get("speed", "normal") == key)
+	var ai_row = HBoxContainer.new()
+	ai_row.add_theme_constant_override("separation", 8)
+	v.add_child(ai_row)
+	ui._add_label(ai_row, "Enemy AI", 14).custom_minimum_size.x = 220
+	for key in AI_LEVELS:
+		var ab = ui._add_button(ai_row, AI_LEVELS[key], set_setting.bind("ai_difficulty", key))
+		UITheme.chip(ab, settings.get("ai_difficulty", "normal") == key)
+	ui._add_label(v, "Easy sometimes misses plays and blocks. Hard tries its best moves ahead before it acts. Some battles set their own level.", 12, UITheme.DIM)
+	var pace_row = HBoxContainer.new()
+	pace_row.add_theme_constant_override("separation", 8)
+	v.add_child(pace_row)
+	ui._add_label(pace_row, "Enemy turns", 14).custom_minimum_size.x = 220
+	for key in PACES:
+		var pb = ui._add_button(pace_row, PACES[key], set_setting.bind("enemy_pace", key))
+		UITheme.chip(pb, settings.get("enemy_pace", "normal") == key)
 	UITheme.caption(ui._add_label(v, "DISPLAY", 13))
 	var fs_row = HBoxContainer.new()
 	v.add_child(fs_row)
