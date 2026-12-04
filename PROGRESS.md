@@ -293,3 +293,9 @@ Thomas asked for an art list and a free AI art tool.
 - Board units now sit in fixed slots so animations (and the raised "attacking" offset) are not undone by the row layout.
 - tools/anim_frames.gd records the animations frame by frame (used for screenshots/0.27/battle_animations.gif). The "battle" screenshot scenario was fixed (it stopped at the mulligan).
 - Verified: 2608 checks, 0 failures, 169 tests; Python 23 passed; frames checked by eye.
+
+## Version 0.28 (2026-12-04): tournaments and sandbox extras
+- Battles > Tournament: a bot round robin (3 to 10 decks, 1 to 10 games per pairing, a won game is 1 point, ties go to the head-to-head result) or a single elimination bracket for 4 or 8 decks, best of 1 or 3. In a bracket you can enter your own deck: bots play their matches, yours open as normal battles, and the result goes back to the bracket (and into match history as a tournament game). The tournament is saved in the profile and resumes after a restart. Bot level and seed are set up front; the same seed gives the same tournament.
+- Sandbox: "Attacks first" (you, opponent, or random by seed) and "Decks in list order (no shuffle)". Encounters can use the same fields ("first", and "no_shuffle" per side; see CONTENT_SCHEMA.md), and both validators check "first".
+- Fixed the two static checks the 0.27 zip failed. With 0.28 the astralab feature list from the gap review is covered; next is the original archetype expansion.
+- Verified: 2695 checks, 0 failures, 173 tests; Python 24 passed; screens checked.

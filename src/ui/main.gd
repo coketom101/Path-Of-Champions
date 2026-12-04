@@ -29,7 +29,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.27"
+const VERSION = "0.28"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -610,6 +610,8 @@ func _advance():
 			saves.save(PROFILE, profile)
 		if not watching and tutorial == null:
 			_record_match()
+		if not watching and battle_config.get("source", "") == "tournament":
+			menus.tournament().battle_over(battle_config, game.winner)
 	if not ai_enabled and game.phase != "over":
 		_hotseat_swap()
 	if run != null:
@@ -701,6 +703,14 @@ func show_history():
 	menus.show_battles()
 
 # What kind of battle this is, for the history.
+# Back to Battles > Tournament (after a tournament battle); bot matches carry on from there.
+func show_tournament():
+	menus.battles_tab = "tournament"
+	menus.show_battles()
+	var tt = menus.tournament()
+	if tt.t != null and not tt.t.is_over() and not tt.t.waiting_for_you():
+		tt.run()
+
 func _match_kind():
 	if run != null:
 		return "adventure"
@@ -1854,6 +1864,8 @@ func _primary():
 	if game.phase == "over":
 		if run != null:
 			return ["CONTINUE" if game.winner == ME else "RESULTS", _on_battle_done, true]
+		if battle_config.get("source", "") == "tournament":
+			return ["BRACKET", show_tournament, true]
 		return ["AGAIN", start_config.bind(battle_config), false]
 	if game.phase == "mulligan":
 		return ["KEEP" if mulligan_pick.is_empty() else "SWAP %d" % mulligan_pick.size(), _on_confirm_mulligan, true]
@@ -2195,6 +2207,32 @@ func fx_demo_step(n):
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
 func screenshot_setup(scenario):
 	match scenario:
+		"tournament_setup", "tournament_bracket", "tournament_rr", "sandbox_setup":
+			if scenario == "sandbox_setup":
+				show_sandbox()
+				sandbox_ui.set_first("random")
+				sandbox_ui.set_unshuffled(true)
+				sandbox_ui.show()
+				return
+			var tt = menus.tournament()
+			tt.t = null
+			menus.battles_tab = "tournament"
+			if scenario != "tournament_setup":
+				tt.format = "bracket" if scenario == "tournament_bracket" else "round_robin"
+				tt.size = 8 if scenario == "tournament_bracket" else 6
+				tt.games = 2
+				tt.yours = "base:starter_brisa" if scenario == "tournament_bracket" else ""
+				tt.seed_value = 12
+				tt.t = tt.Tournament.new(db)
+				tt.t.start(tt.format, tt.entrants(), {"seed": 12, "games": 2, "best_of": 1})
+				tt.t.run_bots()
+				if scenario == "tournament_bracket":
+					# you win your first match, so the picture shows a bracket in progress
+					var i = tt.t.next_match()
+					var m = tt.t.state["matches"][i]
+					tt.t.record_game(i, m["a"] if tt.t.state["entrants"][m["a"]]["you"] else m["b"])
+					tt.t.run_bots()
+			menus.show_battles()
 		"fx_combat":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()

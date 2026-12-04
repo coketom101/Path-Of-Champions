@@ -45,3 +45,4 @@
 - Nightmare adventures: the AI-only simulation wins 0-6% at level 30 without stars and 43-56% at level 30 with all stars (no relics). Kael, Lio and Skarn won none of their Nightmare runs. Not yet checked by a player.
 - The simulator always takes the first reward and never rerolls; support champion choices are therefore untuned.
 - Fixed in 0.17: enemy card items set on an encounter were not passed to the battle.
+- Tournaments (0.28): bot matches play one game at a time in the background only while the Tournament tab is open (leave and come back to carry on). Brackets are single elimination for 4 or 8 decks; a bracket match drawn (stalled) more than 4 extra times goes to the higher seed. You can enter brackets but not round robins.

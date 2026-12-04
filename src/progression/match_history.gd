@@ -4,7 +4,7 @@ extends RefCounted
 # up to MAX_MATCHES. Used by src/ui/history_screen.gd; main.gd records a battle when it ends.
 const MAX_MATCHES = 50
 const KIND_NAMES = {"adventure": "Adventure", "local": "Play local", "hotseat": "Hotseat", "set": "Set battle",
-	"sandbox": "Sandbox", "custom": "Custom battle"}
+	"sandbox": "Sandbox", "custom": "Custom battle", "tournament": "Tournament"}
 
 var saves
 var profile_id = "default"

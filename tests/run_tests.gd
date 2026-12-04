@@ -71,7 +71,7 @@ func test_all_scripts_compile():
 			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd",
 			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd",
 			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd",
-			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/battle_fx.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd",
+			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/battle_fx.gd", "res://src/sim/tournament.gd", "res://src/ui/tournament_screen.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd",
 			"res://src/progression/goals.gd", "res://src/adventure/map_generator.gd", "res://src/adventure/modes.gd",
 			"res://tools/simulate_adventure.gd", "res://tools/screenshot.gd", "res://src/packs/astralab_import.gd", "res://tools/import_astralab.gd",
 			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd", "res://src/tutorial/tutorial.gd", "res://src/sim/batch_sim.gd", "res://src/ui/sim_screen.gd", "res://src/content/deck_rules.gd", "res://src/ui/deckbuilder_screen.gd", "res://src/progression/match_history.gd", "res://src/ui/history_screen.gd", "res://src/content/art_folder.gd"]:
@@ -4737,4 +4737,139 @@ func test_who_goes_first_and_unshuffled_decks():
 	sb.set_unshuffled(false)
 	sb.set_first(0)
 	check(not sb.battle_config()["player"].has("no_shuffle") and not sb.battle_config().has("first"), "defaults leave the config clean")
+	completed = true
+
+const Tournament = preload("res://src/sim/tournament.gd")
+
+func _champion_decks(n):
+	var out = []
+	for id in ["base:starter_veyra", "base:starter_kael", "base:starter_oren", "base:starter_brisa", "base:starter_hessa", "base:starter_corvin"]:
+		if db.decks.has(id) and out.size() < n:
+			out.append(id)
+	return out
+
+func test_tournament_round_robin_and_bracket():
+	check(Tournament.why_not("round_robin", [{"deck": "a"}, {"deck": "b"}]) != "", "a round robin needs 3 decks")
+	check(Tournament.why_not("bracket", [{"deck": "a"}, {"deck": "b"}, {"deck": "c"}]) != "", "a bracket needs 4 or 8")
+	var decks = _champion_decks(4)
+	check(decks.size() == 4, "four starter decks to play with")
+	var ents = []
+	for d in decks:
+		ents.append({"deck": d})
+	check(Tournament.why_not("round_robin", [{"deck": decks[0], "you": true}, {"deck": decks[1]}, {"deck": decks[2]}]) != "", "you cannot enter a round robin")
+	# round robin: 4 decks, 6 pairings, 2 games each
+	var rr = Tournament.new(db)
+	check(rr.start("round_robin", ents, {"seed": 3, "games": 2}) == "", "round robin starts")
+	check(rr.state["matches"].size() == 6 and not rr.is_over(), "every deck meets every other once")
+	rr.run_bots()
+	check(rr.is_over() and rr.games_played() == 12, "12 games played")
+	var table = rr.standings()
+	var total = 0
+	for r in table:
+		total += r["played"]
+		check(r["played"] == 6 and r["won"] + r["lost"] + r["drawn"] == 6, "each deck played 6 games")
+	check(total == 24, "every game counts for both decks")
+	check(table[0]["points"] >= table[-1]["points"] and rr.winner() == table[0]["entrant"], "the table is sorted and the top wins")
+	var again = Tournament.new(db)
+	again.start("round_robin", ents, {"seed": 3, "games": 2})
+	again.run_bots()
+	var same = true
+	for k in range(table.size()):
+		same = same and again.standings()[k]["points"] == table[k]["points"] and again.standings()[k]["entrant"] == table[k]["entrant"]
+	check(same, "the same seed gives the same tournament")
+	var saved = Tournament.new(db, JSON.parse_string(JSON.stringify(rr.state)))
+	check(saved.is_over() and saved.winner() == rr.winner(), "a saved tournament loads back")
+	# bracket with you in it: bots play round 1 around you, then it waits for your match
+	var bents = [{"deck": decks[0], "you": true, "name": "You"}]
+	for k in range(1, 4):
+		bents.append({"deck": decks[k]})
+	var br = Tournament.new(db)
+	check(br.start("bracket", bents, {"seed": 9, "best_of": 3}) == "", "bracket starts")
+	check(br.state["matches"].size() == 2 and br.rounds_total() == 2, "two semi-finals")
+	br.run_bots()
+	check(br.waiting_for_you() and not br.is_over(), "it stops at your match")
+	var i = br.next_match()
+	var cfg = br.your_battle(i)
+	check(cfg["player"]["deck"] == decks[0] and cfg["source"] == "tournament" and cfg["tournament_match"] == i, "your battle uses your deck")
+	var other = br.state["matches"][1 - i] if br.state["matches"].size() == 2 else null
+	check(other == null or other["winner"] >= 0, "the other semi-final was played by bots")
+	var m = br.state["matches"][i]
+	var me = 0
+	br.record_game(i, me)
+	check(m["winner"] == -1, "best of 3: one win is not enough")
+	br.record_game(i, -1)
+	br.record_game(i, me)
+	check(m["winner"] == me and br.state["matches"].size() == 3 and br.state["round"] == 2, "two wins take you to the final")
+	check(br.waiting_for_you(), "and the final is yours to play")
+	var fin = br.next_match()
+	var foe = br.state["matches"][fin]["a"] if br.state["matches"][fin]["b"] == me else br.state["matches"][fin]["b"]
+	br.record_game(fin, foe)
+	br.record_game(fin, foe)
+	check(br.is_over() and br.winner() == foe, "losing the final crowns the other deck")
+	# 8-deck bracket, bots only
+	var big = []
+	for k in range(8):
+		big.append({"deck": decks[k % 4], "name": "Deck %d" % k})
+	var b8 = Tournament.new(db)
+	b8.start("bracket", big, {"seed": 2})
+	b8.run_bots()
+	check(b8.is_over() and b8.state["matches"].size() == 7 and b8.winner() >= 0, "8 decks: 7 matches to a champion")
+	completed = true
+
+func test_tournament_screen():
+	var ui = make_studio_ui("tourney")
+	ui.profile.erase("tournament")
+	ui.menus.battles_tab = "tournament"
+	ui.menus.show_battles()
+	var ts = ui.menus.tournament()
+	check(ts.t == null and ui.screen == "battles", "the setup shows first")
+	ts.format = "bracket"
+	ts.size = 4
+	ts.yours = _champion_decks(1)[0]
+	ts.seed_value = 4
+	ui.menus.show_battles()
+	check(ts.entrants().size() == 4 and ts.entrants()[0]["you"], "you and three bot decks")
+	ts.start()
+	check(ts.t != null and ts.t.waiting_for_you(), "bots play until your match")
+	check(ui.profile["tournament"]["format"] == "bracket", "the tournament is saved in the profile")
+	ts.play_yours()
+	check(ui.screen == "combat" and ui.battle_config["source"] == "tournament", "your match opens as a battle")
+	var before = ts.t.games_played()
+	_finish_battle(ui, AIPlayer.new("aggressive", "normal"))
+	check(ui.game.phase == "over", "the battle finished")
+	check(ts.t.games_played() == before + 1, "its result went back to the tournament")
+	check(ui._primary()[0] == "BRACKET", "the battle offers the way back")
+	check(ui.history.matches[0]["kind"] == "tournament", "and it is in the match history as a tournament game")
+	ui.show_tournament()
+	check(ui.menus.battles_tab == "tournament" and ui.screen == "battles", "back on the Tournament tab")
+	# a fresh screen picks the saved tournament up
+	var again = load("res://src/ui/tournament_screen.gd").new(ui)
+	check(again.t != null and again.t.games_played() == ts.t.games_played(), "a saved tournament resumes")
+	ts.new_tournament()
+	check(ts.t != null and ts.confirm_new, "New asks first")
+	ts.new_tournament()
+	check(ts.t == null and ui.profile["tournament"].is_empty(), "then discards it")
+	ts.format = "round_robin"
+	ts.size = 3
+	ts.games = 1
+	ts.start()
+	check(ts.t.is_over() and ts.t.games_played() == 3, "a bot round robin plays out")
+	ui.menus.show_battles()
+	ts.new_tournament()
+	ts.new_tournament()
+	completed = true
+
+func test_tournament_tiebreak_is_head_to_head():
+	var decks = _champion_decks(3)
+	var t = Tournament.new(db)
+	t.start("round_robin", [{"deck": decks[0]}, {"deck": decks[1]}, {"deck": decks[2]}], {"seed": 1, "games": 3})
+	# 1 beats 0 two games to one; 0 beats 2 three times; 1 beats 2 twice: 0 and 1 both end on 4 points, 2 losses each
+	var plan = {"0-1": [1, 1, 0], "0-2": [0, 0, 0], "1-2": [1, 1, 2]}
+	var ms = t.state["matches"]
+	for i in range(ms.size()):
+		for w in plan["%d-%d" % [ms[i]["a"], ms[i]["b"]]]:
+			t.record_game(i, w)
+	var table = t.standings()
+	check(table[0]["points"] == 4 and table[1]["points"] == 4 and table[0]["lost"] == table[1]["lost"], "level on points and losses")
+	check(table[0]["entrant"] == 1 and t.winner() == 1, "the deck that won the meeting between them comes first")
 	completed = true
