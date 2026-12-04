@@ -2318,12 +2318,14 @@ func drop_zone():
 # per card and target until the battle changes. Drawn by aim_layer.gd while you aim or drag the card.
 var _play_preview_key = ""
 var _play_preview = {}
+var _play_preview_game = null
 func play_preview(index, target = -1):
 	if game == null or watching or index < 0:
 		return {}
-	var key = "%d:%d:%d:%d" % [game.get_instance_id(), game.history.size(), index, target]
-	if key != _play_preview_key:
+	var key = "%d:%d:%d" % [game.history.size(), index, target]
+	if key != _play_preview_key or not is_same(_play_preview_game, game):
 		_play_preview_key = key
+		_play_preview_game = game
 		var act = {"type": "play", "player": ME, "index": index}
 		if target != -1:
 			act["target"] = target
