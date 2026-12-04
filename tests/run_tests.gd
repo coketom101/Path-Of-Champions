@@ -5344,6 +5344,8 @@ func test_tibbet_calls_the_thistlings():
 	var mate = put(g2, 0, "base:thistling")
 	check(g2.apply({"type": "attack", "player": 0, "attackers": [{"attacker": t2["uid"]}]}), "Tibbet attacks")
 	check(g2.power_of(mate) == 2 and g2.health_of(mate) == 2, "other allies get +1|+1 this round")
+	completed = true
+
 # ---------- music ----------
 const MusicLibrary = preload("res://src/content/music_library.gd")
 const MusicPlayer = preload("res://src/ui/music_player.gd")
