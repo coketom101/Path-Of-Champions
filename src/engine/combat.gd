@@ -581,6 +581,7 @@ func _strike_attacker(a, defender):
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1)
 		_queue_unit(att, "on_nexus_strike", {})
+		_count(att["owner"], "nexus_strikes", 1)
 		_broadcast(att["owner"], "ally_strikes_nexus", {"event_unit": att["uid"]})
 		_after_strike(att)
 
@@ -783,6 +784,7 @@ func _check_deaths():
 				if has_kw(u, "hallowed"):
 					for ally in players[p]["board"]:
 						ally["power_temp"] += 1
+				_count(p, "allies_died", 1)
 				_broadcast(p, "ally_dies", {"event_unit": -1, "event_card": u["card"]})
 				if attacking_player != -1:
 					for a in attacks:

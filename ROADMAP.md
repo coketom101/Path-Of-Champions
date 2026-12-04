@@ -7,7 +7,7 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 3 Effect engine
 [x] triggers/conditions/targets/queue [~] keywords (23 of the brief's list) [~] champion level-up (3 counters) [x] equipment [x] landmarks/countdown [x] expressions and scaling [x] custom counters [ ] multi-target choice [ ] cost modifiers
 ## Phase 4 Path of Champions play
-[~] roster (3 original champions) [x] star powers [x] relics (inventory, slots, loadouts) [ ] items [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (1, power-based mechanic) [x] events [ ] random maps [ ] revive tokens
+[~] roster (7 original champions; batch 1 of the original roster added in 0.11) [x] star powers [x] relics (inventory, slots, loadouts) [ ] items [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (1, power-based mechanic) [x] events [ ] random maps [ ] revive tokens
 ## Phase 5 Progression
 [x] levels 1-50 (editable table) [x] constellations (variants, bonus stars) [x] currencies [ ] quests/challenges/achievements [ ] legend levels [x] unlocks (rule-based) [x] adventure records on profile [x] mid-run saving
 ## Phase 6 Studio

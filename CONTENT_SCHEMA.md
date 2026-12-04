@@ -11,7 +11,7 @@ All: id, name, type, cost. Optional: text, token.
 | landmark | - | abilities, countdown (1+) |
 
 Spell targets: any_unit, ally_unit, enemy_unit, any_landmark, ally_landmark, enemy_landmark, ally_countdown.
-Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed.
+Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes.
 
 ## Other files
 - decks.json: id, name, cards {id: copies}. Optional: champion (must be in the deck), format. `format: "starter"` marks an adventure starting deck (10-40 cards); other decks must have exactly 30.

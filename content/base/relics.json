@@ -193,6 +193,91 @@
         }
       ],
       "champion": "base:champ_orla"
+    },
+    {
+      "id": "base:relic_heart_of_rime",
+      "name": "Heart of Rime",
+      "rarity": "epic",
+      "text": "Ysolde only. Game Start: Create a Frost Obelisk in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:frost_obelisk"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_ysolde"
+    },
+    {
+      "id": "base:relic_mainspring",
+      "name": "Mainspring",
+      "rarity": "epic",
+      "text": "Tamsin only. Game Start: Gain 2 spell mana and create a Ticking Shard in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "base:ticking_shard"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_tamsin"
+    },
+    {
+      "id": "base:relic_ferrymans_coin",
+      "name": "Ferryman's Coin",
+      "rarity": "epic",
+      "text": "Corvin only. When an ally dies, grant your strongest ally +1|+1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "base:champ_corvin"
+    },
+    {
+      "id": "base:relic_tidebell",
+      "name": "Tidebell",
+      "rarity": "epic",
+      "text": "Nerra only. When an ally strikes the enemy Nexus, draw 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "base:champ_nerra"
     }
   ]
 }

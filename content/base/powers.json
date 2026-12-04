@@ -486,6 +486,262 @@
           }
         }
       ]
+    },
+    {
+      "id": "base:star_ysolde_1",
+      "name": "Hoarfrost I",
+      "rarity": "legendary",
+      "text": "When an allied countdown ends, Frostbite a random enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "random_enemy"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_ysolde"
+    },
+    {
+      "id": "base:star_ysolde_3",
+      "name": "Hoarfrost III",
+      "rarity": "legendary",
+      "text": "When an allied countdown ends, Frostbite a random enemy and grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "random_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_ysolde"
+    },
+    {
+      "id": "base:star_ysolde_6",
+      "name": "Endless Winter",
+      "rarity": "legendary",
+      "text": "Round Start: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_ysolde"
+    },
+    {
+      "id": "base:star_tamsin_1",
+      "name": "Wind-Up I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Ticking Shard in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ticking_shard"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_tamsin"
+    },
+    {
+      "id": "base:star_tamsin_3",
+      "name": "Wind-Up III",
+      "rarity": "legendary",
+      "text": "Round Start: Create a Ticking Shard in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ticking_shard"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_tamsin"
+    },
+    {
+      "id": "base:star_tamsin_6",
+      "name": "Clockwork Heart",
+      "rarity": "legendary",
+      "text": "When you cast a spell, deal 1 to the enemy Nexus. Three times per round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_tamsin"
+    },
+    {
+      "id": "base:star_corvin_1",
+      "name": "Restless Dead I",
+      "rarity": "legendary",
+      "text": "Game Start: Summon a Bone Wisp.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:bone_wisp"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_corvin"
+    },
+    {
+      "id": "base:star_corvin_3",
+      "name": "Restless Dead III",
+      "rarity": "legendary",
+      "text": "Game Start: Summon 2 Bone Wisps.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:bone_wisp",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_corvin"
+    },
+    {
+      "id": "base:star_corvin_6",
+      "name": "Toll of the Fen",
+      "rarity": "legendary",
+      "text": "When an ally dies, deal 1 to the enemy Nexus. Three times per round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_corvin"
+    },
+    {
+      "id": "base:star_nerra_1",
+      "name": "Undertow I",
+      "rarity": "legendary",
+      "text": "When an ally strikes the enemy Nexus, deal 1 to the enemy Nexus. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_nerra"
+    },
+    {
+      "id": "base:star_nerra_3",
+      "name": "Undertow III",
+      "rarity": "legendary",
+      "text": "When an ally strikes the enemy Nexus, deal 1 to the enemy Nexus. Three times per round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_nerra"
+    },
+    {
+      "id": "base:star_nerra_6",
+      "name": "High Tide",
+      "rarity": "legendary",
+      "text": "When an ally attacks, grant it +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_nerra"
     }
   ]
 }

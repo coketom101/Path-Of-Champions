@@ -709,7 +709,10 @@
                 "ally_kills",
                 "allies_survived_damage",
                 "allies_equipped",
-                "countdowns_completed"
+                "countdowns_completed",
+                "spells_cast",
+                "allies_died",
+                "nexus_strikes"
               ]
             },
             "at_least": {

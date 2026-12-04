@@ -72,3 +72,9 @@ Next: constellation and adventure map editors (drag and drop), reward and card i
 - Constellations and adventures are now pack content (studio, pack manager, CardDB.load_user_pack) with in-game validation (validator.gd): loops, reachability, references, costs, positions.
 - Tests: 87 GDScript tests (935 checks), 21 Python tests.
 Next: reward and card item editors, card items, quests and challenges, more champions and adventures, attack animations, Windows export.
+
+## Version 0.11 (2026-12-04)
+- Original roster, batch 1 (Thomas asked for the full PoC roster; we agreed on original champions in the same style instead of Riot's): Ysolde, Rime Oracle (Frostmere); Tamsin, Clockwright (Gearhaven); Corvin, Grave Tender (Hollowfen); Nerra, Tidecaller (Saltspire). Each has a champion card with a level-up and a levelled form, 4 unique cards, a 25-card starter deck, a signature relic, 3 star powers (1-star, 3-star upgrade that replaces it, 6-star) in a constellation with bonus stars, level rewards and access to The Ashen Road. New cards joined the adventure reward pool.
+- Engine: new built-in counters allies_died and nexus_strikes; spells_cast, allies_died and nexus_strikes can drive level-ups (schema, vocabulary, validator, docs).
+- Tests: 92 GDScript tests (1007 checks), 21 Python tests.
+Next: roster batch 2, reward and card item editors, card items, quests and challenges.

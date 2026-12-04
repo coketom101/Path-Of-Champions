@@ -1,4 +1,7 @@
 # Test report (2026-12-04)
+## Version 0.11 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 1007 checks, 0 failures, 92 tests (new: Ysolde frostbite, Frost Obelisk countdown and level-up; Tamsin spell damage, Gear Sprite growth, level-up and Ticking Shards; Corvin growth per fallen ally, Soul Harvest, Bone Wisp Last Breath, level-up and Round End revive; Nerra Nexus-strike growth, Powder Imp, Undertow star power and level-up; every new champion has a level-up card, starter deck, signature relic, six stars and adventure access). In-game validator passes all base content. Python: 21 passed. Simulation: see KNOWN_ISSUES. Screens checked: champions roster, Tamsin constellation.
+
 ## Version 0.10 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 935 checks, 0 failures, 87 tests (new: in-game validation of constellations and adventures incl. loops, unreachable stops, unknown content; constellation editor with real mouse click, drag, right-click link, add, rename, delete, undo, save and champion variant; adventure map editor with branches, loops, unreachable stops, events, every stop type, renaming a start stop, playtest from a chosen stop in the sandbox profile; base adventure duplicated and drawn). Python: 21 passed. Screens checked by screenshot: studio constellation editor, studio map editor.
 

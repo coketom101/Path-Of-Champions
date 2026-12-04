@@ -85,6 +85,134 @@
           "text": "Add a Thorn Duelist to the starting deck"
         }
       ]
+    },
+    {
+      "id": "base:champ_ysolde",
+      "name": "Ysolde, Rime Oracle",
+      "card": "base:ysolde",
+      "region": "Frostmere",
+      "description": "Freezes the strongest enemy and raises frozen thralls from her obelisks.",
+      "starter_deck": "base:starter_ysolde",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_heart_of_rime",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:snowbound_seer"
+            ]
+          },
+          "text": "Add a Snowbound Seer to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_heart_of_rime"
+            ]
+          },
+          "text": "Unlock the Heart of Rime relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_tamsin",
+      "name": "Tamsin, Clockwright",
+      "card": "base:tamsin",
+      "region": "Gearhaven",
+      "description": "Every spell she casts winds up another blast at the enemy Nexus.",
+      "starter_deck": "base:starter_tamsin",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_mainspring",
+      "unlock": {},
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:tinker_bench"
+            ]
+          },
+          "text": "Add a Tinker's Bench to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_mainspring"
+            ]
+          },
+          "text": "Unlock the Mainspring relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_corvin",
+      "name": "Corvin, Grave Tender",
+      "card": "base:corvin",
+      "region": "Hollowfen",
+      "description": "Grows with every fallen ally and calls the dead back each round.",
+      "starter_deck": "base:starter_corvin",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_ferrymans_coin",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:lantern_keeper"
+            ]
+          },
+          "text": "Add a Lantern Keeper to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_ferrymans_coin"
+            ]
+          },
+          "text": "Unlock the Ferryman's Coin relic"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_nerra",
+      "name": "Nerra, Tidecaller",
+      "card": "base:nerra",
+      "region": "Saltspire",
+      "description": "Slips past blockers and turns every hit on the enemy Nexus into another raid.",
+      "starter_deck": "base:starter_nerra",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_tidebell",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:powder_imp"
+            ]
+          },
+          "text": "Add a Powder Imp to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_tidebell"
+            ]
+          },
+          "text": "Unlock the Tidebell relic"
+        }
+      ]
     }
   ]
 }

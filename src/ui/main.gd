@@ -22,7 +22,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.10.0"
+const VERSION = "0.11.0"
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
 const CARD_WIDTH = 140
@@ -1343,6 +1343,15 @@ func screenshot_setup(scenario):
 			progression.equip_relic("base:champ_veyra", 0, "base:relic_crimson_vial")
 			progression.equip_relic("base:champ_veyra", 1, "base:relic_old_tome")
 			menus.show_champions("base:champ_veyra")
+		"roster":
+			progression.add_xp("base:champ_ysolde", 1200)
+			menus.show_champions("base:champ_ysolde")
+		"roster_stars":
+			progression.add_currency("fragments:base:champ_tamsin", 200)
+			progression.add_currency("star_crystals", 3)
+			for n in ["s1", "s2", "s3"]:
+				progression.unlock_node("base:const_tamsin", n)
+			menus.show_constellation("base:champ_tamsin")
 		"adventures":
 			menus.show_adventures()
 		"cards":

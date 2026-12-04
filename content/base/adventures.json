@@ -9,7 +9,11 @@
       "champions": [
         "base:champ_veyra",
         "base:champ_orla",
-        "base:champ_kael"
+        "base:champ_kael",
+        "base:champ_ysolde",
+        "base:champ_tamsin",
+        "base:champ_corvin",
+        "base:champ_nerra"
       ],
       "start": {
         "nexus": 20,
@@ -74,7 +78,15 @@
           "base:abyss_lurker",
           "base:temple_guard",
           "base:ram_charger",
-          "base:star_novice"
+          "base:star_novice",
+          "base:rime_lance",
+          "base:snowbound_seer",
+          "base:gear_sprite",
+          "base:static_burst",
+          "base:lantern_keeper",
+          "base:bone_wisp",
+          "base:reef_runner",
+          "base:broadside"
         ],
         "powers": [
           "base:power_vanguard",

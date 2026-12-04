@@ -1860,3 +1860,108 @@ func test_studio_adventure_map_editor():
 	s.show()
 	check(s.canvas.buttons.size() == copy["nodes"].size(), "every stop drawn")
 	completed = true
+
+# ---------- roster batch 1 ----------
+func test_roster_ysolde_frost_and_countdowns():
+	var g = make_game(["base:star_ysolde_3"])
+	var y = put(g, 0, "base:ysolde")
+	var big = put(g, 1, "base:troll")
+	put(g, 1, "base:recruit")
+	g.players[0]["landmarks"].clear()
+	give(g, "base:frost_obelisk")
+	play_on(g)
+	check(g.players[0]["landmarks"].size() == 1, "obelisk placed")
+	end_round(g)
+	check(g.power_of(big) == 0, "Round Start: the strongest enemy is frostbitten")
+	end_round(g)
+	check(g.players[0]["board"].any(func(u): return u["card"] == "base:rime_thrall"), "countdown summons a Rime Thrall")
+	check(g.players[0]["counters"].get("countdowns_completed", 0) == 1, "countdown counted")
+	give(g, "base:frost_obelisk")
+	play_on(g)
+	end_round(g)
+	end_round(g)
+	check(y["card"] == "base:ysolde_2", "levelled after two countdowns")
+	completed = true
+
+func test_roster_tamsin_spells():
+	var g = make_game(["base:relic_mainspring"])
+	var t = put(g, 0, "base:tamsin")
+	var sprite = put(g, 0, "base:gear_sprite")
+	var nexus = g.players[1]["nexus"]
+	for i in range(4):
+		give(g, "base:overclock")
+		play_on(g, sprite["uid"])
+	check(g.players[1]["nexus"] == nexus - 4, "each spell deals 1 to the enemy Nexus")
+	check(sprite["power"] >= 5, "Gear Sprite grows with every spell")
+	check(t["card"] == "base:tamsin", "not levelled yet")
+	give(g, "base:overclock")
+	play_on(g, sprite["uid"])
+	check(t["card"] == "base:tamsin_2", "levelled after five spells")
+	var hand = g.players[0]["hand"].size()
+	give(g, "base:overclock")
+	play_on(g, sprite["uid"])
+	check(g.players[0]["hand"].has("base:ticking_shard"), "levelled Tamsin makes a Ticking Shard")
+	completed = true
+
+func test_roster_corvin_deaths_and_revive():
+	var g = make_game(["base:star_corvin_6"])
+	var c = put(g, 0, "base:corvin")
+	var nexus = g.players[1]["nexus"]
+	for i in range(3):
+		var w = put(g, 0, "base:recruit")
+		g.priority = 0
+		give(g, "base:soul_harvest")
+		play_on(g, w["uid"])
+		g.apply({"type": "pass", "player": 1})
+		check(g.players[0]["board"].filter(func(u): return u["card"] == "base:wisp").size() == 2, "Soul Harvest summons 2 Wisps")
+		g.players[0]["board"] = [c]   # make room on the board
+	check(g.power_of(c) == 6 and c["card"] == "base:corvin", "+1|+0 per fallen ally: %d" % g.power_of(c))
+	check(g.players[1]["nexus"] < nexus, "Toll of the Fen hits the enemy Nexus")
+	var b = put(g, 0, "base:bone_wisp")
+	b["damage"] = 5
+	g._settle()
+	check(c["card"] == "base:corvin_2", "levelled after four allies died")
+	check(g.players[0]["board"].any(func(u): return u["card"] == "base:wisp"), "Bone Wisp's Last Breath summons a Wisp")
+	var count = g.players[0]["board"].size()
+	end_round(g)
+	check(g.players[0]["board"].any(func(u): return u["card"] == "base:bone_wisp" or u["card"] == "base:recruit"), "Round End revives an ally")
+	completed = true
+
+func test_roster_nerra_nexus_strikes():
+	var g = make_game(["base:star_nerra_3"])
+	var n = put(g, 0, "base:nerra")
+	var imp = put(g, 0, "base:powder_imp")
+	var nexus = g.players[1]["nexus"]
+	check(g.apply({"type": "attack", "player": 0, "attackers": [{"attacker": imp["uid"]}]}), "attack")
+	g.apply({"type": "block", "player": 1, "blocks": {}})
+	g.apply({"type": "pass", "player": 0})
+	check(g.players[1]["nexus"] == nexus - 3, "imp strike 1 + imp ability 1 + Undertow 1: %d" % (nexus - g.players[1]["nexus"]))
+	check(g.power_of(n) == 4, "Nerra grows when another ally strikes the Nexus")
+	g.players[0]["counters"]["nexus_strikes"] = 2
+	g.players[0]["attack_token"] = true
+	end_round(g)
+	end_round(g)
+	g.players[0]["attack_token"] = true
+	if g.priority != 0:
+		g.apply({"type": "pass", "player": g.priority})
+	check(g.apply({"type": "attack", "player": 0, "attackers": [{"attacker": imp["uid"]}]}), "second attack")
+	g.apply({"type": "block", "player": 1, "blocks": {}})
+	g.apply({"type": "pass", "player": 0})
+	check(n["card"] == "base:nerra_2", "levelled after three Nexus strikes")
+	completed = true
+
+func test_roster_champions_are_complete():
+	for key in ["ysolde", "tamsin", "corvin", "nerra"]:
+		var ch = db.champions["base:champ_" + key]
+		check(db.cards.has(ch["card"]) and db.cards[ch["card"]].has("level_up"), key + " has a champion card with a level-up")
+		check(db.decks[ch["starter_deck"]]["cards"].has(ch["card"]), key + " starter deck has the champion")
+		check(db.relics.has(ch["signature_relic"]), key + " has a signature relic")
+		var stars = 0
+		for cid in db.constellations:
+			if db.constellations[cid]["champion"] == ch["id"]:
+				for node in db.constellations[cid]["nodes"]:
+					if node["kind"] == "star":
+						stars += 1
+		check(stars == 6, key + " has six stars")
+		check(db.adventures["base:adv_ashen_road"]["champions"].has(ch["id"]), key + " can play The Ashen Road")
+	completed = true

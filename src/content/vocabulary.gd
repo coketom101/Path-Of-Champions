@@ -27,7 +27,7 @@ const CARD_TARGETS = ["any_unit", "ally_unit", "enemy_unit", "any_landmark", "al
 const CARD_TYPES = ["unit", "spell", "equipment", "landmark"]
 const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
-const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed"]
+const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange"]
 const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]

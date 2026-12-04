@@ -35,7 +35,7 @@ all_ally_landmarks, all_enemy_landmarks.
 Anywhere a number is expected (amount, power, health, count, times, compare sides) you can write an expression:
 ```json
 5
-{"counter": "vow_kills"}                      // this battle; built-in counters: ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast
+{"counter": "vow_kills"}                      // this battle; built-in counters: ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes
 {"counter": "blood_tithes", "scope": "adventure"}   // kept across battles in an adventure (also: encounters_won)
 {"count": "allies"}                           // allies, enemies, hand, deck, enemy_deck, landmarks, equipped_allies, dead_allies, spell_mana, mana, gems
 {"stat": "health", "of": "chosen"}            // power or health of a target

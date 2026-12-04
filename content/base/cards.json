@@ -1095,6 +1095,592 @@
         "attune",
         "fated"
       ]
+    },
+    {
+      "id": "base:rime_thrall",
+      "name": "Rime Thrall",
+      "type": "unit",
+      "cost": 1,
+      "power": 0,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me +1|+0."
+    },
+    {
+      "id": "base:frost_obelisk",
+      "name": "Frost Obelisk",
+      "type": "landmark",
+      "cost": 2,
+      "countdown": 2,
+      "text": "Countdown 2: Summon a Rime Thrall.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:rime_thrall"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:rime_lance",
+      "name": "Rime Lance",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy and Frostbite it.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        }
+      ],
+      "target": "enemy_unit"
+    },
+    {
+      "id": "base:snowbound_seer",
+      "name": "Snowbound Seer",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an allied countdown ends, draw 1. Once per round."
+    },
+    {
+      "id": "base:ysolde",
+      "name": "Ysolde, Rime Oracle",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Frostbite the strongest enemy. Level up: 2 allied countdowns end.",
+      "champion": true,
+      "level_up": {
+        "counter": "countdowns_completed",
+        "at_least": 2,
+        "into": "base:ysolde_2"
+      }
+    },
+    {
+      "id": "base:ysolde_2",
+      "name": "Ysolde, Winter's Mouth",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Frostbite the strongest enemy and advance your landmarks 1.",
+      "champion": true,
+      "token": true
+    },
+    {
+      "id": "base:gear_sprite",
+      "name": "Gear Sprite",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, grant me +1|+0."
+    },
+    {
+      "id": "base:overclock",
+      "name": "Overclock",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +2|+0 this round. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:static_burst",
+      "name": "Static Burst",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 1 to all enemies.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "base:tinker_bench",
+      "name": "Tinker's Bench",
+      "type": "landmark",
+      "cost": 2,
+      "countdown": 2,
+      "text": "Countdown 2: Create 2 Ticking Shards in hand.",
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ticking_shard",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:tamsin",
+      "name": "Tamsin, Clockwright",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, deal 1 to the enemy Nexus. Level up: cast 5 spells.",
+      "champion": true,
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 5,
+        "into": "base:tamsin_2"
+      }
+    },
+    {
+      "id": "base:tamsin_2",
+      "name": "Tamsin, Master of Gears",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ticking_shard"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you cast a spell, deal 1 to the enemy Nexus and create a Ticking Shard in hand. Once per round for the Shard.",
+      "champion": true,
+      "token": true
+    },
+    {
+      "id": "base:bone_wisp",
+      "name": "Bone Wisp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Summon a Wisp."
+    },
+    {
+      "id": "base:lantern_keeper",
+      "name": "Lantern Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally dies, draw 1. Once per round."
+    },
+    {
+      "id": "base:soul_harvest",
+      "name": "Soul Harvest",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Kill an ally. Summon 2 Wisps.",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "summon",
+          "card": "base:wisp",
+          "count": 2
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:fen_revenant",
+      "name": "Fen Revenant",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned, revive your most recently dead ally."
+    },
+    {
+      "id": "base:corvin",
+      "name": "Corvin, Grave Tender",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally dies, grant me +1|+0. Level up: 4 allies have died.",
+      "champion": true,
+      "level_up": {
+        "counter": "allies_died",
+        "at_least": 4,
+        "into": "base:corvin_2"
+      }
+    },
+    {
+      "id": "base:corvin_2",
+      "name": "Corvin, Lord of the Fen",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When an ally dies, grant me +1|+0. Round End: Revive your most recently dead ally.",
+      "champion": true,
+      "token": true
+    },
+    {
+      "id": "base:reef_runner",
+      "name": "Reef Runner",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:powder_imp",
+      "name": "Powder Imp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus, deal 1 to the enemy Nexus."
+    },
+    {
+      "id": "base:broadside",
+      "name": "Broadside",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy and 1 to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit"
+    },
+    {
+      "id": "base:riptide",
+      "name": "Riptide",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +1|+0 and Elusive this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit"
+    },
+    {
+      "id": "base:nerra",
+      "name": "Nerra, Tidecaller",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally strikes the enemy Nexus, grant me +1|+0. Level up: allies strike the enemy Nexus 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "nexus_strikes",
+        "at_least": 3,
+        "into": "base:nerra_2"
+      }
+    },
+    {
+      "id": "base:nerra_2",
+      "name": "Nerra, Storm Admiral",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "elusive",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When I strike the enemy Nexus, Rally. Once per round.",
+      "champion": true,
+      "token": true
     }
   ]
 }

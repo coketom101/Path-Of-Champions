@@ -190,6 +190,81 @@
         "base:ram_charger": 2,
         "base:star_novice": 1
       }
+    },
+    {
+      "id": "base:starter_ysolde",
+      "name": "Rime Oracle (starter)",
+      "champion": "base:ysolde",
+      "format": "starter",
+      "cards": {
+        "base:ysolde": 2,
+        "base:rime_thrall": 3,
+        "base:frost_obelisk": 3,
+        "base:rime_lance": 2,
+        "base:snowbound_seer": 2,
+        "base:chill": 3,
+        "base:shieldbearer": 3,
+        "base:troll": 2,
+        "base:glacier_cairn": 2,
+        "base:scribe": 2,
+        "base:recruit": 1
+      }
+    },
+    {
+      "id": "base:starter_tamsin",
+      "name": "Clockwright (starter)",
+      "champion": "base:tamsin",
+      "format": "starter",
+      "cards": {
+        "base:tamsin": 2,
+        "base:gear_sprite": 3,
+        "base:overclock": 3,
+        "base:static_burst": 2,
+        "base:tinker_bench": 2,
+        "base:spark": 2,
+        "base:bolt": 2,
+        "base:shardwright": 3,
+        "base:scribe": 2,
+        "base:troll": 2,
+        "base:shieldbearer": 2
+      }
+    },
+    {
+      "id": "base:starter_corvin",
+      "name": "Grave Tender (starter)",
+      "champion": "base:corvin",
+      "format": "starter",
+      "cards": {
+        "base:corvin": 2,
+        "base:bone_wisp": 3,
+        "base:lantern_keeper": 2,
+        "base:soul_harvest": 2,
+        "base:fen_revenant": 2,
+        "base:mourner": 3,
+        "base:recruit": 3,
+        "base:grave_call": 2,
+        "base:troll": 2,
+        "base:spark": 2,
+        "base:horror": 2
+      }
+    },
+    {
+      "id": "base:starter_nerra",
+      "name": "Tidecaller (starter)",
+      "champion": "base:nerra",
+      "format": "starter",
+      "cards": {
+        "base:nerra": 2,
+        "base:reef_runner": 3,
+        "base:powder_imp": 3,
+        "base:broadside": 2,
+        "base:riptide": 3,
+        "base:skirmisher": 3,
+        "base:ranger": 2,
+        "base:bolt": 2,
+        "base:recruit": 3,
+        "base:troll": 2
+      }
     }
   ]
 }
