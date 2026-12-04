@@ -54,6 +54,8 @@ func test_decoding_budget_spreads_loads_over_frames():
 	check(CardWidget.card_texture(pics[0], 100, true) != null, "first picture of the frame loads")
 	CardWidget.pending_art = false
 	check(CardWidget.card_texture(pics[1], 100, true) == null and CardWidget.pending_art, "the next waits for a later frame")
+	CardWidget.pending_art = false
+	check(CardWidget.card_texture(pics[1], 300, true) != null and not CardWidget.pending_art, "a big preview loads at once")
 	check(CardWidget.card_texture(pics[1], 100, false) != null, "without a budget it loads now")
 	CardWidget.art_budget_usec = keep
 	CardWidget.clear_art_cache()

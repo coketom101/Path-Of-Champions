@@ -730,14 +730,15 @@ static func card_texture(path, width, budget = false) -> Variant:
 		_art.erase(key)
 		_art[key] = hit
 		return hit
-	if budget and art_budget_usec > 0:
+	# Big previews are one picture the player is looking at: they load at once. The budget is for screens full of small cards.
+	if budget and art_budget_usec > 0 and tier == "small":
 		var frame = Engine.get_process_frames()
 		if frame != _budget_frame:
 			_budget_frame = frame
 			_budget_used = 0
 		if _budget_used >= art_budget_usec:
 			pending_art = true
-			return _art.get("small|" + path, null)
+			return null
 	var start = Time.get_ticks_usec()
 	var img = null
 	var tex = null
@@ -770,8 +771,9 @@ static func clear_art_cache():
 func _draw_art(art):
 	pending_art = false
 	var picture = card_texture(str(info.get("art_file", "")), size.x, is_inside_tree())
-	if pending_art:
-		queue_redraw.call_deferred()
+	if pending_art and is_inside_tree() and not get_tree().process_frame.is_connected(queue_redraw):
+		# Try again next frame (never deferred within this one: that would loop while the frame's budget is spent).
+		get_tree().process_frame.connect(queue_redraw, CONNECT_ONE_SHOT)
 	if picture == null and pending_art:
 		# Still loading: a dark wash now, the picture on a later frame.
 		draw_rect(art, Color(0.07, 0.08, 0.13))
