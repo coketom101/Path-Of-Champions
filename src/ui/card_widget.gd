@@ -701,8 +701,81 @@ func _draw_cover(tex, area, focus = 0.3):
 	var src = Rect2(Vector2((ts.x - src_size.x) * 0.5, (ts.y - src_size.y) * focus), src_size)
 	draw_texture_rect_region(tex, area, src)
 
+# Card pictures (704 px wide files) are kept in two sizes: a small copy for hand, board and grid cards
+# and the file's own size for big previews. Both caches drop the least recently used picture past their
+# limit, and on screen at most art_budget_usec per frame is spent decoding (the rest load over the next
+# frames), so opening a screen full of cards does not stall on a phone.
+const SMALL_ART_WIDTH = 352
+const SMALL_CARD_UP_TO = 170
+static var art_cache_limit = {"small": 420, "full": 40}
+static var art_budget_usec = 6000   # 0 = no limit (screenshots)
+static var _art = {}
+static var _budget_frame = -1
+static var _budget_used = 0
+static var art_loads = 0   # pictures decoded so far (tests)
+
+static func art_tier(width):
+	return "small" if width <= SMALL_CARD_UP_TO else "full"
+
+# The picture at `path` for a card drawn `width` px wide, or null. With budget, a picture that does not
+# fit in this frame's decoding time returns null (or its small copy) and pending_art is set.
+static var pending_art = false
+static func card_texture(path, width, budget = false) -> Variant:
+	if path == "":
+		return null
+	var tier = art_tier(width)
+	var key = tier + "|" + path
+	if _art.has(key):
+		var hit = _art[key]
+		_art.erase(key)
+		_art[key] = hit
+		return hit
+	if budget and art_budget_usec > 0:
+		var frame = Engine.get_process_frames()
+		if frame != _budget_frame:
+			_budget_frame = frame
+			_budget_used = 0
+		if _budget_used >= art_budget_usec:
+			pending_art = true
+			return _art.get("small|" + path, null)
+	var start = Time.get_ticks_usec()
+	var img = null
+	var tex = null
+	if path.begins_with("res://") and ResourceLoader.exists(path):
+		var res = load(path)
+		if res is Texture2D:
+			tex = res
+			# An imported picture is used as it is unless it can be shrunk for small cards.
+			if tier == "small" and res.get_width() > SMALL_ART_WIDTH:
+				img = res.get_image()
+				if img != null and img.is_compressed():
+					img = null
+	if img == null and tex == null:
+		img = ArtFolder.load_image(path)
+	if img != null:
+		if tier == "small" and img.get_width() > SMALL_ART_WIDTH:
+			img.resize(SMALL_ART_WIDTH, max(1, int(round(float(SMALL_ART_WIDTH) * img.get_height() / img.get_width()))), Image.INTERPOLATE_CUBIC)
+		tex = ImageTexture.create_from_image(img)
+	art_loads += 1
+	_budget_used += Time.get_ticks_usec() - start
+	_art[key] = tex
+	var same_tier = _art.keys().filter(func(k): return k.begins_with(tier + "|"))
+	for i in range(same_tier.size() - art_cache_limit[tier]):
+		_art.erase(same_tier[i])
+	return tex
+
+static func clear_art_cache():
+	_art.clear()
+
 func _draw_art(art):
-	var picture = texture(str(info.get("art_file", "")))
+	pending_art = false
+	var picture = card_texture(str(info.get("art_file", "")), size.x, is_inside_tree())
+	if pending_art:
+		queue_redraw.call_deferred()
+	if picture == null and pending_art:
+		# Still loading: a dark wash now, the picture on a later frame.
+		draw_rect(art, Color(0.07, 0.08, 0.13))
+		return
 	if picture != null:
 		_draw_cover(picture, art, 0.2)
 		for i in range(6):

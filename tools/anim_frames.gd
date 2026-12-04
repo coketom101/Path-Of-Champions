@@ -16,6 +16,7 @@ var last = 170
 var scenario = "fx_combat"
 
 func _initialize():
+	load("res://src/ui/card_widget.gd").art_budget_usec = 0   # every picture on the first frame
 	var args = OS.get_cmdline_user_args()
 	if args.size() > 0:
 		out = args[0]
