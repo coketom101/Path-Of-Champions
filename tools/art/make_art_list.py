@@ -59,6 +59,17 @@ CARD_LOOKS = {
     "base:shellback_hermit": "full-body character illustration of an old hermit with a long white beard and a walking staff, sitting cross-legged "
                              "on the mossy shell of a giant tortoise among small stone huts",
     "base:stonebloom": "wide environment painting of giant stone flowers opening on a windswept steppe, glowing blue light at their centres",
+    "base:greyward_pilgrim": "full-body character illustration of a hooded grey pilgrim with ash-dusted robes carrying a dim lantern across a dark river ferry",
+    "base:duskmarrow_collector": "full-body character illustration of a gaunt toll collector in a long charcoal coat holding a brass ledger and a chain of old coins, "
+                                 "lit by a pale green lamp",
+    "base:fog_lamb": "full-body character illustration of an eerie woolly lamb made of drifting grey fog with glowing pale eyes, standing on a misty moor",
+    "base:moor_hound": "full-body character illustration of a lean black hound with mist pouring from its jaws, leaping over heather on a night moor",
+    "base:shepherds_crook": "a tall crooked shepherd's staff of dark wood wrapped in fog, a small iron lantern hanging from its hook",
+    "base:keepsake_peddler": "full-body character illustration of a cheerful young peddler woman with a backpack overflowing with trinkets, lockets and keys",
+    "base:heap_of_heirlooms": "full-body character illustration of a lumbering golem made of piled antique chests, clocks, candlesticks and picture frames",
+    "base:magpie_fence": "full-body character illustration of a sly thin man in a patched velvet coat lined with stolen silver spoons, a magpie on his shoulder",
+    "base:pattern_apprentice": "full-body character illustration of a young weaver girl holding glowing silver threads that float around her like ribbons",
+    "base:tapestry_golem": "full-body character illustration of a tall figure stepping out of a woven tapestry, its body made of embroidered cloth and loose threads",
     "base:barrowback_titan": "full-body character illustration of a colossal horned beast of earth and rock with grassy burial mounds on its back, "
                              "striding across a wide steppe as the ground cracks",
 }
@@ -67,6 +78,10 @@ CARD_LOOKS = {
 OBJECT_LOOKS = {
     "base:relic_cairnstone_shard": "a flat grey shard of cairn stone carved with a watchtower rune, a faint blue ward glowing around it",
     "base:relic_bronze_matin_bell": "a small bronze hand bell with a worn wooden handle, warm sunrise light glinting on its rim",
+    "base:relic_bridge_keepers_ledger": "a thick leather ledger with a tarnished brass clasp, pages of names, a single grey feather marking a page",
+    "base:relic_shepherds_bell": "a small dented sheep bell on a leather strap, wisps of pale fog spilling out of it",
+    "base:relic_pawnbrokers_scale": "a small brass balance scale with mismatched keepsakes on each pan, a ring and a pocket watch",
+    "base:relic_silver_shuttle": "a silver weaving shuttle trailing a glowing thread that curls into the shape of a tiny bird",
     "base:relic_moss_grown_bell": "an old iron bell overgrown with green moss and tiny ferns, hanging from a knotted rope",
     "base:relic_cornerstone_chisel": "a worn steel stonemason's chisel with an amber rune carved into its handle, resting on a block of granite",
     "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
@@ -135,6 +150,18 @@ CHAMPION_LOOKS = {
     "base:champ_ilse": ("a slight young woman bell-ringer with short sandy hair and a pale blue monastic robe, hands on a thick bell rope, "
                         "standing in an open stone belfry on a sea cliff with the first light of sunrise behind her",
                         "a great bronze bell ringing above her, rings of golden light spreading across the clouds, larks circling the tower"),
+    "base:champ_aldous": ("a tall elderly ferryman man with ash-grey skin and hair, a long dark coat with silver buttons, holding a lantern on a pole "
+                          "at the bow of a narrow boat on a black river",
+                          "the ferryman standing in his boat surrounded by pale drifting spirits of travellers, his lantern blazing green, the river glowing"),
+    "base:champ_mordaunt": ("a lean dark-haired shepherd man in a ragged grey cloak with a long crook, a flock of fog-made sheep with glowing eyes around him "
+                            "on a moonlit moor",
+                            "the shepherd raising his crook as huge shapes of nightmare beasts made of fog rise behind him under a full moon"),
+    "base:champ_corra": ("a sharp-eyed middle-aged woman pawnbroker with a silver-streaked bun, half-moon spectacles and a waistcoat hung with keys, "
+                         "behind a counter piled with keepsakes",
+                         "the pawnbroker standing among towering shelves of glowing keepsakes, golden light from every trinket swirling around her"),
+    "base:champ_liesl": ("a young woman weaver with braided auburn hair and a thread-covered apron, sitting at a great loom whose cloth glows with "
+                         "starlit patterns",
+                         "the weaver with silver threads streaming from her hands as woven animals and people step out of a glowing tapestry"),
     "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
                          "hermit figures, walking slowly across a wide windswept steppe at dawn",
                          "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),

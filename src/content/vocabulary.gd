@@ -2,7 +2,7 @@ extends RefCounted
 # Single in-game source for the effect-engine vocabulary. The studio's rule builder, the in-game
 # validator and the text generator read these tables; a test checks them against the JSON schema.
 # Param kinds: value, int, card, unit_card, keyword, duration, target, counter, scope, side, effects,
-# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power.
+# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power, zone.
 
 const TRIGGERS = {
 	"game_start": "At Game Start", "round_start": "Round Start", "round_end": "Round End",
@@ -23,6 +23,8 @@ const TRIGGERS = {
 	"nexus_half": "When your Nexus first falls to half health (once per battle)",
 	"card_played": "When you play a card", "enemy_plays": "When your opponent plays a card",
 	"enemy_draws": "When your opponent draws a card", "enemy_overdraws": "When your opponent draws with a full hand",
+	"you_steal": "When you steal a card or unit", "on_rival_defeated": "When my Rival dies",
+	"ally_gains_stacks": "When an ally gains stacks of a keyword",
 }
 
 const TARGETS = {
@@ -38,7 +40,8 @@ const CARD_TYPES = ["unit", "spell", "equipment", "landmark"]
 const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
-	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played"]
+	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
+	"cards_stolen", "units_stolen", "recruited", "volley_units", "rivals_defeated", "stacks_added"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange"]
 const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
@@ -50,6 +53,8 @@ const HAND_CARDS = {
 }
 # Which card a discard takes (param kind "pick").
 const PICKS = {"cheapest": "cheapest first", "costliest": "costliest first", "random": "at random"}
+# Where a stolen card comes from (param kind "zone").
+const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at random)"}
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {
@@ -96,6 +101,13 @@ const OPS = {
 	"copy_spell": {"params": {}, "required": [], "text": "Cast a copy of that spell"},
 	"copy_to_hand": {"params": {"count": "value", "amount": "value"}, "required": [], "text": "Create {count} copy of that card in your hand, costing {amount} less"},
 	"foresee": {"params": {"amount": "value"}, "required": ["amount"], "text": "Foresee {amount} (look at the top cards of your deck and put one on top)"},
+	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
+	"spend_stacks": {"params": {"target": "target", "keyword": "keyword", "effects": "effects", "always": "bool"}, "required": ["target", "keyword", "effects"], "text": "Spend all {keyword} on {target}, then (N = the number spent): {effects}"},
+	"cleanse": {"params": {"target": "target"}, "required": ["target"], "text": "Cleanse {target} (remove harmful keywords, Frostbite and Stun)"},
+	"steal_unit": {"params": {"target": "target"}, "required": ["target"], "text": "Seize {target} (take control of it)"},
+	"steal_card": {"params": {"from": "zone", "amount": "value"}, "required": [], "text": "Filch {amount}: steal from {from} into your hand"},
+	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "string"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
+	"volley": {"params": {"count": "value", "card": "unit_card", "power": "value"}, "required": ["count"], "text": "Volley {count}: summon {count} attacking Spectral Blades (+{power}|+0) that vanish after striking"},
 	"conjure": {"params": {"card_type": "card_type", "subtype": "string", "max_cost": "value"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
 }
 
@@ -110,6 +122,8 @@ const CONDITIONS = {
 	"event_unit_survives": {"params": {}, "required": [], "text": "that unit survives"},
 	"event_unit_is_ally": {"params": {}, "required": [], "text": "that unit is your ally"},
 	"source_is_champion": {"params": {}, "required": [], "text": "I am a champion"},
+	"source_is_attacking": {"params": {}, "required": [], "text": "I am attacking"},
+	"event_unit_has_stacks": {"params": {"keyword": "keyword", "value": "value"}, "required": ["keyword"], "text": "that unit has at least {value} {keyword}"},
 	"champion_on_board": {"params": {"card": "card"}, "required": [], "text": "you have a champion on board"},
 	"compare": {"params": {"left": "value", "op": "compare", "right": "value"}, "required": ["left", "right"], "text": "{left} {op} {right}"},
 	"counter_at_least": {"params": {"counter": "counter", "value": "value", "scope": "scope"}, "required": ["counter", "value"], "text": "counter {counter} is at least {value}"},
@@ -142,6 +156,11 @@ static func default_effect(op):
 		e[name] = default_param(OPS[op]["params"][name])
 	if op == "foresee":
 		e["amount"] = 3
+	if op == "add_stacks":
+		e["keyword"] = "sunder"
+	if op == "spend_stacks":
+		e["keyword"] = "ember"
+		e["target"] = "self"
 	return e
 
 static func default_condition(t):
@@ -180,6 +199,8 @@ static func default_param(kind) -> Variant:
 			return "hand_units"
 		"pick":
 			return "cheapest"
+		"zone":
+			return "deck"
 		"item":
 			return "base:item_whetstone"
 		"compare":

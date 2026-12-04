@@ -305,3 +305,10 @@ def test_sound_effect_files_are_listed_imported_and_credited():
         assert doc["sounds"].get(name), f"{name} has files"
     assert doc["credits"] and all(c["license"] == "CC0" and c["source_url"].startswith("https://opengameart.org/content/") for c in doc["credits"])
     assert (folder / "CREDITS.md").is_file()
+
+
+def test_keyword_audit_runs():
+    sys.path.insert(0, str(ROOT / "tools"))
+    from keyword_audit import audit
+    report = audit(str(ROOT / "content/base"))
+    assert report.startswith("Keywords:") and "Collectible units with a keyword" in report

@@ -92,6 +92,23 @@ Added in 0.15 (our own rules, not official ones):
 - support: when attacking, runs its on_support abilities on the ally attacking to its right.
 Keyword texts are our own wording (content/base/keywords.json).
 
+## Keywords batch 1 (stacking, champion keywords, steal, recruit, volley)
+Our own keywords and rules (names, rules and wording are original):
+- Stacking keywords (keywords.json `"stacking": true`) have a count on the unit, shown as "Sunder 3". Counts live in `u["stacks"]`; a card prints them with `"stacks": {"sunder": 2}` (a stacking keyword in `keywords` alone is 1 stack). A permanent `grant_keyword` adds stacks (`amount`, default 1); a temporary or equipment grant adds one while it lasts. Silence clears stacks; transform takes the new card's. `stat_per_stack` ({power, health}) gives stats per stack; `harmful` marks curses that `cleanse` removes; `ai_value` is what the AI thinks one keyword (or stack) is worth.
+- sunder N: when it strikes while attacking (a blocker or the Nexus), deal N to the enemy Nexus (data abilities).
+- bloom N: Round Start: +N|+N for good (data ability).
+- wither N (harmful): Round Start: loses N Power and N Health for good (engine, after Corrupted).
+- ember N: when it attacks, spends all Ember for +N|+0 this round (data: spend_stacks).
+- brood N: when it dies, summons N base:broodling (data: Last Breath reads the stacks the unit had through ctx source_stacks).
+- oathbound: when one of your champions attacks, joins the attack (engine, in _attack).
+- rivalry: when summoned (and at Round Start if it has none, and when it levels up) marks the enemy with the most Power as its Rival (`u["rival"]`); strikes on its Rival deal double; when the Rival dies it gets +1|+1 (counter rivals_defeated, trigger on_rival_defeated) and marks a new one. A Rival that changes sides stops being a Rival.
+- legacy: at Round End and when the battle ends, the card remembers the Power and Health the unit has above its printed stats (best seen, capped at +10 each, `Combat.LEGACY_CAP`) in `persist.legacy[base card id]`; copies summoned later in the adventure start with it.
+- pickpocket: when it strikes the enemy Nexus, steal_card from the top of the enemy deck (data).
+- muster: when summoned, recruit the first unit in your deck costing less than it (data: max_cost = {"sub": [{"stat": "cost", "of": "self"}, 1]}).
+New ops: add_stacks {target, keyword, amount} (negative removes), spend_stacks {target, keyword, effects, always?} (removes all, then runs effects once per unit with `{"spent": true}` = the number spent), cleanse {target} (harmful keywords and their stacks, Frostbite, Stun), steal_unit {target} (Seize: take control, if you have room), steal_card {from deck|hand, amount} (Filch), recruit {count, max_cost?, subtype?} (summon the first fitting unit from your deck), volley {count, card?, power?} (summon Ephemeral attacking blades, default base:volley_blade; during your attack they join it, in your main phase they make a free attack that keeps the token, otherwise they just stay until Round End).
+New values: `{"stacks": kw, "of": target}` (default self), `{"spent": true}`, `{"stat": "cost", "of": target}`. New conditions: source_is_attacking, event_unit_has_stacks {keyword, value}. New triggers: you_steal, on_rival_defeated, ally_gains_stacks. New counters: cards_stolen, units_stolen, recruited, volley_units, rivals_defeated, stacks_added.
+`python tools/keyword_audit.py` reports keyword counts and card coverage against the target (60-75 keywords, 60-70% of units).
+
 ## Pack keywords (0.23)
 A pack keyword can carry abilities. Every unit with that keyword runs them like its own card's abilities (limits are kept per unit and keyword), so keywords granted by effects bring their abilities along.
 

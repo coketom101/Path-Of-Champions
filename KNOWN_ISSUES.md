@@ -64,3 +64,8 @@
 ## Roster batch 7 (2026-12-04)
 - Garrow is the weakest of the three in bot play: the AI does not try to keep him alone and will play support units or attack with Cairn Echoes. He is near the roster median anyway.
 - Ilse's First Light reads the round's card count when an effect resolves: a Fast or Slow spell played first loses its bonus if you play another card before it resolves.
+
+## Roster batch 8 (2026-12-04)
+- Corra relies on holding cards; the bot plays greedily, so her sims undersell her and a human who holds cards will level her faster.
+- Liesl is in the upper part of the roster in bot play (36 of 60); watch her if players find her too strong.
+- Aldous can pay his Nexus down to 1; the bot does not weigh that risk.

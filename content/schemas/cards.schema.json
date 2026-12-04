@@ -57,7 +57,17 @@
         "augment",
         "evolve",
         "lurk",
-        "support"
+        "support",
+        "oathbound",
+        "rivalry",
+        "legacy",
+        "sunder",
+        "bloom",
+        "wither",
+        "ember",
+        "brood",
+        "pickpocket",
+        "muster"
       ]
     },
     "condition": {
@@ -85,7 +95,9 @@
             "chance",
             "not",
             "any",
-            "event_unit_is_ally"
+            "event_unit_is_ally",
+            "source_is_attacking",
+            "event_unit_has_stacks"
           ]
         },
         "keyword": {
@@ -293,6 +305,20 @@
               "subtype"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "event_unit_has_stacks"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "keyword"
+            ]
+          }
         }
       ]
     },
@@ -348,7 +374,14 @@
             "foresee",
             "conjure",
             "gain_power",
-            "lose_power"
+            "lose_power",
+            "add_stacks",
+            "spend_stacks",
+            "cleanse",
+            "steal_unit",
+            "steal_card",
+            "recruit",
+            "volley"
           ]
         },
         "target": {
@@ -486,6 +519,15 @@
         },
         "power_id": {
           "$ref": "#/$defs/id"
+        },
+        "from": {
+          "enum": [
+            "deck",
+            "hand"
+          ]
+        },
+        "always": {
+          "type": "boolean"
         }
       },
       "allOf": [
@@ -511,7 +553,10 @@
                   "transform",
                   "create_copy",
                   "set_stats",
-                  "forge"
+                  "forge",
+                  "add_stacks",
+                  "cleanse",
+                  "steal_unit"
                 ]
               }
             }
@@ -664,6 +709,37 @@
               "item"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "add_stacks",
+                  "spend_stacks"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "keyword"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "spend_stacks"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "effects"
+            ]
+          }
         }
       ]
     },
@@ -717,7 +793,10 @@
             "card_played",
             "enemy_plays",
             "enemy_draws",
-            "enemy_overdraws"
+            "enemy_overdraws",
+            "you_steal",
+            "on_rival_defeated",
+            "ally_gains_stacks"
           ]
         },
         "conditions": {
@@ -926,6 +1005,17 @@
           "type": "string",
           "maxLength": 300,
           "description": "Optional flavour text, shown in card details."
+        },
+        "stacks": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/keyword"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
         }
       },
       "allOf": [
@@ -1150,7 +1240,8 @@
             "stat": {
               "enum": [
                 "power",
-                "health"
+                "health",
+                "cost"
               ]
             },
             "of": {
@@ -1220,6 +1311,12 @@
               },
               "minItems": 2,
               "maxItems": 2
+            },
+            "stacks": {
+              "$ref": "#/$defs/keyword"
+            },
+            "spent": {
+              "const": true
             }
           },
           "additionalProperties": false

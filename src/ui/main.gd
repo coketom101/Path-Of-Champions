@@ -1955,6 +1955,14 @@ func _kw_names(list):
 		out.append(db.keywords[kw]["name"] if db.keywords.has(kw) else kw)
 	return out
 
+# A unit's keyword names, with the count for stacking keywords ("Sunder 3").
+func _unit_kw_names(u):
+	var out = []
+	for kw in game.keywords_of(u):
+		var name = db.keywords[kw]["name"] if db.keywords.has(kw) else kw
+		out.append("%s %d" % [name, game.stacks_of(u, kw)] if game.is_stacking(kw) else name)
+	return out
+
 func _unit_info(u):
 	var data = game.card(u["card"])
 	var status = _unit_markers(u)
@@ -1968,7 +1976,7 @@ func _unit_info(u):
 		status.append("SILENCED")
 	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
-		"damaged": u["damage"] > 0, "keywords": _kw_names(game.keywords_of(u)), "keyword_ids": game.keywords_of(u), "status": status, "text": data.get("text", ""),
+		"damaged": u["damage"] > 0, "keywords": _unit_kw_names(u), "keyword_ids": game.keywords_of(u), "status": status, "text": data.get("text", ""),
 		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", []))}
 
 func _log_text():
@@ -2204,6 +2212,9 @@ func _unit_markers(u):
 			out.append("blocked by " + _unit_name(blocks[key]))
 	if _is_target(uid):
 		out.append("(valid target)")
+	for other in game.players[1 - u["owner"]]["board"]:
+		if game.rival_of(other) == u:
+			out.append("RIVAL of " + _unit_name(other["uid"]))
 	return out
 
 func _unit_mark(u, side):

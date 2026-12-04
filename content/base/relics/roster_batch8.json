@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_bridge_keepers_ledger",
+      "name": "Bridge-Keeper's Ledger",
+      "rarity": "epic",
+      "text": "Aldous only. Game Start: Pay 3 from your Nexus, add 3 Toll and draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": {
+                "min": [
+                  3,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  3,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_aldous"
+    },
+    {
+      "id": "base:relic_shepherds_bell",
+      "name": "Shepherd's Bell",
+      "rarity": "epic",
+      "text": "Mordaunt only. Round Start: If Mordaunt Vale is on the board, stun the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:mordaunt"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:mordaunt_2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_mordaunt"
+    },
+    {
+      "id": "base:relic_pawnbrokers_scale",
+      "name": "Pawnbroker's Scale",
+      "rarity": "epic",
+      "text": "Corra only. Game Start: Draw 1 and add 1 Hoard.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "hoard",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_corra"
+    },
+    {
+      "id": "base:relic_silver_shuttle",
+      "name": "Silver Shuttle",
+      "rarity": "epic",
+      "text": "Liesl only. Game Start: Create a Dream Weft in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:dream_weft"
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_liesl"
+    }
+  ]
+}
