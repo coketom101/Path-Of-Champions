@@ -1108,6 +1108,8 @@ var hand_holder = null
 var target_widgets = {} # uid -> widget for every unit and landmark (arrow snapping, drops)
 var play_origin = {}    # {"card", "rect"} of the card you just played, so it flies from your hand
 var restored_hover = null  # a hand card lifted by _restore_hover after a rebuild
+var mana_widgets = [null, null]
+var deck_piles = [null, null]
 var preview = {}        # CombatPreview.predict for the fight you are setting up (drawn by aim_layer.gd)
 
 func _refresh():
@@ -1316,6 +1318,7 @@ func _board_zone(box, side):
 func _build_right(box):
 	_deck_pile(box, FOE)
 	var em = HudWidgets.mana(game.players[FOE]["mana"], game.players[FOE]["gems"], game.players[FOE]["spell_mana"])
+	mana_widgets[FOE] = em
 	box.add_child(em)
 	var gap = Control.new()
 	gap.custom_minimum_size.y = 46
@@ -1351,7 +1354,8 @@ func _build_right(box):
 	var gap2 = Control.new()
 	gap2.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(gap2)
-	box.add_child(HudWidgets.mana(game.players[ME]["mana"], game.players[ME]["gems"], game.players[ME]["spell_mana"]))
+	mana_widgets[ME] = HudWidgets.mana(game.players[ME]["mana"], game.players[ME]["gems"], game.players[ME]["spell_mana"])
+	box.add_child(mana_widgets[ME])
 	_deck_pile(box, ME)
 
 func _deck_pile(box, side):
@@ -1362,6 +1366,7 @@ func _deck_pile(box, side):
 	var pile = Control.new()
 	pile.custom_minimum_size = Vector2(50, 66)
 	row.add_child(pile)
+	deck_piles[side] = pile
 	for i in range(min(3, pl["deck"].size())):
 		var w = CardWidget.new()
 		w.custom_minimum_size = Vector2(44, 60)
@@ -1829,15 +1834,16 @@ func _plan_fx(old_rects, stale = null):
 		if is_inside_tree():
 			_restore_hover.call_deferred()
 		return
-	BattleFx.hold(last_fx_plan, unit_widgets, nexus_widgets)
+	var more = {"hand": hand_widgets.duplicate(), "mana": mana_widgets.duplicate(), "deck_nodes": deck_piles.duplicate()}
+	BattleFx.hold(last_fx_plan, unit_widgets, nexus_widgets, more)
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.z_index = 15
 	screen_root.add_child(layer)
-	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate(), play_origin, stale)
+	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate(), play_origin, stale, more)
 	play_origin = {}
 
-func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null):
+func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, more = {}):
 	if not is_instance_valid(layer):
 		if is_instance_valid(stale):
 			stale.queue_free()
@@ -1853,7 +1859,11 @@ func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null):
 		var center = Vector2.ZERO
 		if is_instance_valid(board_rows[0]) and is_instance_valid(board_rows[1]):
 			center = (board_rows[0].get_global_rect().get_center() + board_rows[1].get_global_rect().get_center()) / 2.0
-		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center, origin)
+		var decks = []
+		for n in more.get("deck_nodes", []):
+			decks.append(n.get_global_rect() if is_instance_valid(n) else Rect2())
+		more["deck"] = decks
+		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center, origin, more)
 
 # The screen is rebuilt after each move, so the hand card under the pointer is lifted again straight away
 # instead of waiting for the pointer to move.
