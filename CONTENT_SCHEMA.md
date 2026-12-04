@@ -163,3 +163,7 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 ## Fickle and Reflect fields (expansion 1 batch 5)
 - Cards: `fickle_anchor` (true: your Fickle units stay on your side while this unit is on the board). Keywords `fickle`, `reflect`; token card base:reflection.
 - Effect params: summon `side` ("own", "enemy", "fewer"); op `reflect`; target `enemy_reflections`. Triggers `ally_joins`, `reflection_shatters`. Counters `units_joined`, `reflections_shattered`, `small_reflections`.
+
+## Din and Gambit fields (expansion 1 batch 6)
+- Cards: `clamour` (1-10: extra Din when played). Keywords `hushed` (adds no Din), `clamour`. Call cards base:call_* (content/base/cards/gambit_calls.json).
+- Ops `din {amount, at_least}` and `gambit {pay}`. Count `din`. Triggers `wyrm_wakes_on_enemy`, `gambit_pays`. Counters `wyrm_feasts`, `wyrm_bite`, `din_restart`, `insight`, `units_played`.

@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_wenna",
+      "name": "Wenna Hushfoot",
+      "card": "expansion1:wenna",
+      "region": "Frostmere",
+      "homeland": "Rimecairn",
+      "description": "Wenna robs the hoard of an ice wyrm that sleeps under the battlefield. Every sound might wake it, and she has learned to make sure the loudest sound is always someone else's.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "engine"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_wenna",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_wyrmscale_charm",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:tiptoe_courier",
+        "expansion1:quiet_theft"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tiptoe_courier",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Tiptoe Couriers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:rime_prowler"
+            ]
+          },
+          "text": "Add a Rime Prowler to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_wyrmscale_charm"
+            ]
+          },
+          "text": "Unlock the Wyrmscale Charm relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wenna",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:quiet_theft",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Quiet Thefts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hoard_sentinel",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Hoard Sentinels start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_corisande",
+      "name": "Corisande Pike",
+      "card": "expansion1:corisande",
+      "region": "Iron Dominion",
+      "homeland": "Pikehold",
+      "description": "Corisande has never won a battle by being stronger. She wins by being right about what the other side does next, and she is right far more often than is comfortable.",
+      "playstyle": "midrange",
+      "themes": [
+        "removal",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_corisande",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_readers_baton",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:read_the_field",
+        "expansion1:feint_captain"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:pike_sergeant",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Pike Sergeants start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:pike_sergeant"
+            ]
+          },
+          "text": "Add a Pike Sergeant to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_readers_baton"
+            ]
+          },
+          "text": "Unlock the Reader's Baton relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:corisande",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:read_the_field",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Read the Fields start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:feint_captain",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Feint Captains start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

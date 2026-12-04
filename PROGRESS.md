@@ -879,3 +879,12 @@ Two champions whose keywords put units on the enemy's side (pipeline 3 design do
 - Content: tools/expansion1_batch5.py -> content/packs/expansion1/<kind>/expansion1_batch5.json; token base:reflection in content/base/cards/reflection.json. Art: 36 OpenAI pictures ($1.08).
 - Balance (Ashen Road level 10, 60 runs): Agathe 20, Dorrit 22. First tries were 4 and 4 (full-stat Reflections gave the enemy too much; Fickle swung units back and forth).
 - Tests: tests/suites/expansion1_batch5.gd (11 tests).
+
+## Expansion 1 batch 6: Wenna and Corisande (2026-12-04, branch claude/project-thread-tolslr)
+Two champions who play the opponent (pipeline 3 design doc).
+- Wenna Hushfoot (Frostmere, Rimecairn): the Din. Once she stirs the Wyrm, every card played adds its cost to a shared meter shown in the battle bar; at 20 the Wyrm wakes on whoever played the card (6 Nexus damage, their two strongest units Stunned). Hushed cards add nothing, Clamour adds more, effects can push it to 19 but never wake it. Levels when the Wyrm wakes on the enemy (1, then 3 times).
+- Corisande Pike (Iron Dominion, Pikehold): Gambit. Secretly call the enemy's move before Round End (attack, spell, unit, quiet); a correct call pays and adds Insight. Levels at 4 and 9 Insight.
+- Engine: Combat din/_add_din/stir_din/_wyrm_wakes and ask_gambit/_settle_gambits; ops din, gambit; triggers wyrm_wakes_on_enemy, gambit_pays; AI avoids tipping the Din and reads the enemy for its calls; battle bar chips DIN and GAMBIT; choice panel title GAMBIT.
+- Content: tools/expansion1_batch6.py -> content/packs/expansion1/<kind>/expansion1_batch6.json; call cards in content/base/cards/gambit_calls.json. Art: 38 OpenAI pictures ($1.15).
+- Balance (Ashen Road level 10, 60 runs): Wenna 19, Corisande 19 (first try 31: no Gambit on summon, Read the Field costs 2, smaller payouts, level-ups at 4/9 Insight).
+- Tests: tests/suites/expansion1_batch6.gd (12 tests).

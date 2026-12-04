@@ -92,6 +92,7 @@ static func count(c, what, p):
 		"gems": return c.players[p]["gems"]
 		"levelups": return int(c.players[p]["counters"].get("champion_levelups", 0))
 		"fine_items": return ItemRarity.fine_items(c, p)
+		"din": return max(0, c.din)
 	c.fail("Unknown count: " + str(what))
 	return 0
 
@@ -502,6 +503,12 @@ static func run(c, effect, ctx, depth = 0):
 				var into = targets(c, effect.get("into", "strongest_other_ally"), sub)
 				if not into.is_empty() and into[0] != d:
 					c.graft(donor, c.find_unit(into[0]))
+		"din":
+			# Stirs the Wyrm (Wenna): the Din starts (at least `at_least`) and moves by amount (effects never wake it).
+			c.stir_din(value(c, effect.get("amount", 0), ctx), value(c, effect.get("at_least", 0), ctx))
+		"gambit":
+			# Corisande: its player secretly calls the enemy's next move; `pay` runs at Round End if the call came true.
+			c.ask_gambit(p, effect.get("pay", []), ctx)
 		"reflect":
 			# Each target unit casts its Reflection onto the enemy's board (Combat.reflect).
 			for t in targets(c, effect.get("target", "self"), ctx):

@@ -27,8 +27,9 @@ PLAYSTYLE = {
                  "base:champ_specimen_v", "base:champ_oren", "base:champ_kaito", "base:champ_rosalind",
                  "base:champ_tibbet", "base:champ_hollis", "expansion1:champ_ebba", "expansion1:champ_vessa",
                  "expansion1:champ_brannoc", "expansion1:champ_nim", "expansion1:champ_sola", "expansion1:champ_twins",
-                 "expansion1:champ_gilda", "expansion1:champ_peregrine", "expansion1:champ_dorrit"],
-    "control": ["base:champ_ysolde", "base:champ_velzhar", "base:champ_mirela", "base:champ_mordaunt",
+                 "expansion1:champ_gilda", "expansion1:champ_peregrine", "expansion1:champ_dorrit",
+                 "expansion1:champ_corisande"],
+    "control": ["expansion1:champ_wenna", "base:champ_ysolde", "base:champ_velzhar", "base:champ_mirela", "base:champ_mordaunt",
                 "base:champ_rhoswen", "base:champ_brisa", "base:champ_maren", "astra_elight:champ_elight_aurelian",
                 "astra_torment:champ_torment_king", "expansion1:champ_oriel"],
     "combo": ["base:champ_lio", "base:champ_caius", "base:champ_idris", "base:champ_hesper", "base:champ_vesna",
@@ -49,7 +50,7 @@ DIFFICULTY = {
                "base:champ_skarn", "base:champ_aldous", "base:champ_corra", "base:champ_liesl", "base:champ_oswin",
                "base:champ_anselm", "astra_rev:champ_rev_eternus", "expansion1:champ_wynn", "expansion1:champ_orrin",
                "expansion1:champ_severine", "expansion1:champ_nim", "expansion1:champ_sola", "expansion1:champ_tansy",
-               "expansion1:champ_agathe"],
+               "expansion1:champ_agathe", "expansion1:champ_wenna"],
     # everyone else listed in PLAYSTYLE is "intermediate"
 }
 
@@ -80,6 +81,7 @@ THEMES = {
     "expansion1:champ_vessa": ["swarm"], "expansion1:champ_hallam": ["swarm"], "expansion1:champ_ebba": ["swarm"],
     "expansion1:champ_gilda": ["equipment", "growth"], "expansion1:champ_peregrine": ["growth", "engine"],
     "expansion1:champ_agathe": ["swarm", "engine"], "expansion1:champ_dorrit": ["growth", "removal"],
+    "expansion1:champ_wenna": ["defence", "engine"], "expansion1:champ_corisande": ["removal", "engine"],
 }
 
 

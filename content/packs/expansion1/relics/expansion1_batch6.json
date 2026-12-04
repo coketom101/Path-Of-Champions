@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_wyrmscale_charm",
+      "name": "Wyrmscale Charm",
+      "rarity": "epic",
+      "text": "Wenna only. Game Start: The Wyrm stirs (the Din is at least 4) and bites 2 harder.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "din",
+              "at_least": 4
+            },
+            {
+              "op": "add_counter",
+              "counter": "wyrm_bite",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_wenna"
+    },
+    {
+      "id": "expansion1:relic_readers_baton",
+      "name": "Reader's Baton",
+      "rarity": "epic",
+      "text": "Corisande only. When one of your Gambits comes true, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_corisande"
+    }
+  ]
+}

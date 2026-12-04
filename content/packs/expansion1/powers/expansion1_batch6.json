@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_wenna_1",
+      "name": "Light Feet I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Tiptoe Courier in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:tiptoe_courier"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna"
+    },
+    {
+      "id": "expansion1:star_wenna_2",
+      "name": "Thin Ice",
+      "rarity": "legendary",
+      "text": "When the Wyrm wakes on the enemy, heal your Nexus 3.",
+      "abilities": [
+        {
+          "trigger": "wyrm_wakes_on_enemy",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna"
+    },
+    {
+      "id": "expansion1:star_wenna_3",
+      "name": "Light Feet III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Tiptoe Courier and a Quiet Theft in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:tiptoe_courier"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:quiet_theft"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna"
+    },
+    {
+      "id": "expansion1:star_wenna_4",
+      "name": "Rumble",
+      "rarity": "legendary",
+      "text": "Round Start: If the Wyrm has stirred, the Din rises by 2 (never past 19).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "din",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "din"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna"
+    },
+    {
+      "id": "expansion1:star_wenna_5",
+      "name": "Cold Breath",
+      "rarity": "legendary",
+      "text": "When the Wyrm wakes on the enemy, Frostbite every enemy.",
+      "abilities": [
+        {
+          "trigger": "wyrm_wakes_on_enemy",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna"
+    },
+    {
+      "id": "expansion1:star_wenna_6",
+      "name": "Glutton",
+      "rarity": "legendary",
+      "text": "When the Wyrm wakes on the enemy, it also eats their strongest unit.",
+      "abilities": [
+        {
+          "trigger": "wyrm_wakes_on_enemy",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_wenna"
+    },
+    {
+      "id": "expansion1:star_corisande_1",
+      "name": "Sharp Eyes I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Read the Field in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:read_the_field"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande"
+    },
+    {
+      "id": "expansion1:star_corisande_2",
+      "name": "Steady Nerve",
+      "rarity": "legendary",
+      "text": "When one of your Gambits comes true, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande"
+    },
+    {
+      "id": "expansion1:star_corisande_3",
+      "name": "Sharp Eyes III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Read the Field and a Feint Captain in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:read_the_field"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:feint_captain"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande"
+    },
+    {
+      "id": "expansion1:star_corisande_4",
+      "name": "Second Guess",
+      "rarity": "legendary",
+      "text": "The first time a Gambit of yours comes true each round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande"
+    },
+    {
+      "id": "expansion1:star_corisande_5",
+      "name": "Pressed Advantage",
+      "rarity": "legendary",
+      "text": "When one of your Gambits comes true, grant your weakest ally +2|+2.",
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande"
+    },
+    {
+      "id": "expansion1:star_corisande_6",
+      "name": "Checkmate",
+      "rarity": "legendary",
+      "text": "When one of your Gambits comes true, the enemy's strongest unit is Stunned at the next Round Start.",
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "checkmate",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "checkmate",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "checkmate"
+                  },
+                  -1
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "checkmate",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_corisande"
+    }
+  ]
+}

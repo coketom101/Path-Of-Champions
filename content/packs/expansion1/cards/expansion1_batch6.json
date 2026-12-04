@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:tiptoe_courier",
+      "name": "Tiptoe Courier",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "hushed"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "din"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If the Din is 12 or more, draw 1.",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:snowfield_decoy",
+      "name": "Snowfield Decoy",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "hushed"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "din",
+              "amount": -4
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: The Din falls by 4.",
+      "art": {
+        "motif": "snowflake",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:avalanche_horn",
+      "name": "Avalanche Horn",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Clamour 5 (adds 7 Din). Frostbite an enemy.",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        }
+      ],
+      "target": "enemy_unit",
+      "keywords": [
+        "clamour"
+      ],
+      "clamour": 5,
+      "art": {
+        "motif": "horns",
+        "hue": 210
+      }
+    },
+    {
+      "id": "expansion1:quiet_theft",
+      "name": "Quiet Theft",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Draw 1. If the Din is 12 or more, draw 1 more.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "din"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ],
+      "keywords": [
+        "hushed"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "expansion1:rime_prowler",
+      "name": "Rime Prowler",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "hushed",
+        "elusive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:wyrm_bell",
+      "name": "Wyrm Bell",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: The Wyrm stirs: the Din rises by 3 (never past 19).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "din",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "keywords": [
+        "hushed"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hoard_sentinel",
+      "name": "Hoard Sentinel",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "hushed"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "din"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If the Din is 12 or more, grant me Barrier this round.",
+      "art": {
+        "motif": "crown",
+        "hue": 195
+      }
+    },
+    {
+      "id": "expansion1:wenna",
+      "name": "Wenna Hushfoot",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "hushed",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "din",
+              "at_least": 8
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "with_keyword": "hushed",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "din"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The Wyrm stirs (the Din is at least 8). Round Start: If the Din is 12 or more, grant your Hushed allies +2|+0 this round. Level up: the Wyrm wakes on the enemy.",
+      "champion": true,
+      "level_up": {
+        "counter": "wyrm_feasts",
+        "at_least": 1,
+        "into": "expansion1:wenna_2"
+      },
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:wenna_2",
+      "name": "Wenna, Thief of the Hoard",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "hushed",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "din_restart",
+              "amount": 10
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "with_keyword": "hushed",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "din"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        },
+        {
+          "trigger": "wyrm_wakes_on_enemy",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I level up: after the Wyrm wakes, the Din starts again at 10. Round Start: If the Din is 12 or more, grant your Hushed allies +2|+0 this round. When the Wyrm wakes on the enemy, draw 2. Level up: the Wyrm wakes on the enemy 3 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "wyrm_feasts",
+        "at_least": 3,
+        "into": "expansion1:wenna_3"
+      },
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:feint_captain",
+      "name": "Feint Captain",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Make a Gambit. If it comes true, grant me +1|+1.",
+      "art": {
+        "motif": "banner",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:read_the_field",
+      "name": "Read the Field",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Make a Gambit. If it comes true, draw 2.",
+      "effects": [
+        {
+          "op": "gambit",
+          "pay": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:bait_banner",
+      "name": "Bait Banner",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Make a Gambit. If it comes true, deal 2 to the enemy's strongest unit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "damage",
+                  "target": "strongest_enemy",
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 0
+      }
+    },
+    {
+      "id": "expansion1:called_shot",
+      "name": "Called Shot",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy. Make a Gambit: if it comes true, deal 2 to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "gambit",
+          "pay": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 20
+      }
+    },
+    {
+      "id": "expansion1:pike_sergeant",
+      "name": "Pike Sergeant",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "gambit_pays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When one of your Gambits comes true, grant me +1|+1.",
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "expansion1:corisande",
+      "name": "Corisande Pike",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Make a Gambit (secretly call the enemy's move before Round End). If it comes true, draw 1. Level up: 4 Insight (Gambits that came true).",
+      "champion": true,
+      "level_up": {
+        "counter": "insight",
+        "at_least": 4,
+        "into": "expansion1:corisande_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 25
+      }
+    },
+    {
+      "id": "expansion1:corisande_2",
+      "name": "Corisande, the Reader",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Make two Gambits. Each that comes true: draw 1. Level up: 9 Insight.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "insight",
+        "at_least": 9,
+        "into": "expansion1:corisande_3"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 25
+      }
+    },
+    {
+      "id": "expansion1:wenna_3",
+      "name": "Wenna, Wyrm-Rider",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "hushed",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wyrm_bite",
+              "amount": 4
+            },
+            {
+              "op": "add_counter",
+              "counter": "din_restart",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_is_other"
+              }
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "with_keyword": "hushed",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "din"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        },
+        {
+          "trigger": "wyrm_wakes_on_enemy",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I level up: the Wyrm bites 4 harder, and after it wakes the Din starts again at 12. Round Start: If the Din is 12 or more, grant your Hushed allies +2|+0 this round. When the Wyrm wakes on the enemy, draw 2.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:corisande_3",
+      "name": "Corisande, Who Saw It Coming",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                },
+                {
+                  "op": "damage",
+                  "target": "enemy_nexus",
+                  "amount": 2
+                },
+                {
+                  "op": "buff",
+                  "target": "all_allies",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            },
+            {
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "draw",
+                  "amount": 1
+                },
+                {
+                  "op": "damage",
+                  "target": "enemy_nexus",
+                  "amount": 2
+                },
+                {
+                  "op": "buff",
+                  "target": "all_allies",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Make two Gambits. Each that comes true: draw 1, deal 2 to the enemy Nexus and grant your allies +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 25
+      }
+    }
+  ]
+}
