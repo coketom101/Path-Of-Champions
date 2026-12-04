@@ -7,7 +7,7 @@ extends RefCounted
 #   so Godot doesn't import the pictures; the Android build packs them in as plain files, see tools/android/stage_project.py)
 #   3. user://art (the game's save-data folder).
 const EXTS = ["png", "jpg", "jpeg", "webp"]
-const KINDS = ["cards", "relics", "powers", "items", "adventures"]
+const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords"]
 
 static var _found = {}          # "kind|id" -> path ("" when there is none)
 static var roots_override = []  # tests point this at their own folders
@@ -60,6 +60,11 @@ static func find(kind, id) -> String:
 			break
 	_found[key] = hit
 	return hit
+
+# A keyword's icon (art/keywords/base--sunder.png), or "". Base keywords have plain ids; pack keywords are "pack:id".
+static func keyword_icon(kw_id) -> String:
+	var id = str(kw_id)
+	return find("keywords", id if ":" in id else "base:" + id)
 
 # Forget what was found (after pictures are added or removed).
 static func reset():

@@ -1253,7 +1253,7 @@ func show_settings():
 	var total = 0
 	for k in counts:
 		total += counts[k]
-	ui._add_label(v, ("%d pictures found (%d cards, %d relics, %d powers, %d items, %d adventures). " % [total, counts["cards"], counts["relics"], counts["powers"], counts["items"], counts["adventures"]] if total > 0 else "No pictures yet. ")
+	ui._add_label(v, ("%d pictures found (%d cards, %d relics, %d powers, %d items, %d adventures, %d keyword icons). " % [total, counts["cards"], counts["relics"], counts["powers"], counts["items"], counts["adventures"], counts["keywords"]] if total > 0 else "No pictures yet. ")
 		+ "Pictures named after a card, relic, power or adventure in the art folder replace the drawn art. The art kit lists every name and a prompt for each.", 12, UITheme.DIM)
 	var art_row = HBoxContainer.new()
 	art_row.add_theme_constant_override("separation", 8)

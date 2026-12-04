@@ -25,6 +25,7 @@ const TRIGGERS = {
 	"enemy_draws": "When your opponent draws a card", "enemy_overdraws": "When your opponent draws with a full hand",
 	"you_steal": "When you steal a card or unit", "on_rival_defeated": "When my Rival dies",
 	"ally_gains_stacks": "When an ally gains stacks of a keyword",
+	"on_struck": "When a unit strikes me (that unit is the striker)",
 }
 
 const TARGETS = {
@@ -41,9 +42,9 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "recruited", "volley_units", "rivals_defeated", "stacks_added"]
+	"cards_stolen", "units_stolen", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange"]
-const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems"]
+const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
@@ -75,7 +76,7 @@ const OPS = {
 	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
-	"draw": {"params": {"amount": "value", "side": "side", "card": "card"}, "required": ["amount"], "text": "Draw {amount}"},
+	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "unit_card", "count": "value"}, "required": ["card"], "text": "Summon {count} {card}"},
 	"create": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Create {count} {card} in hand"},
 	"shuffle_into_deck": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into your deck"},
@@ -104,6 +105,8 @@ const OPS = {
 	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
 	"spend_stacks": {"params": {"target": "target", "keyword": "keyword", "effects": "effects", "always": "bool"}, "required": ["target", "keyword", "effects"], "text": "Spend all {keyword} on {target}, then (N = the number spent): {effects}"},
 	"cleanse": {"params": {"target": "target"}, "required": ["target"], "text": "Cleanse {target} (remove harmful keywords, Frostbite and Stun)"},
+	"summon_copy": {"params": {"ephemeral": "bool", "without": "keyword"}, "required": [], "text": "Summon a copy of that card (Ephemeral if set, without {without})"},
+	"inherit": {"params": {"target": "target"}, "required": ["target"], "text": "{target} take the keywords and stacks of the unit that died"},
 	"steal_unit": {"params": {"target": "target"}, "required": ["target"], "text": "Seize {target} (take control of it)"},
 	"steal_card": {"params": {"from": "zone", "amount": "value"}, "required": [], "text": "Filch {amount}: steal from {from} into your hand"},
 	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "string"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
@@ -123,6 +126,7 @@ const CONDITIONS = {
 	"event_unit_is_ally": {"params": {}, "required": [], "text": "that unit is your ally"},
 	"source_is_champion": {"params": {}, "required": [], "text": "I am a champion"},
 	"source_is_attacking": {"params": {}, "required": [], "text": "I am attacking"},
+	"event_card_is_champion": {"params": {}, "required": [], "text": "that card is a champion"},
 	"event_unit_has_stacks": {"params": {"keyword": "keyword", "value": "value"}, "required": ["keyword"], "text": "that unit has at least {value} {keyword}"},
 	"champion_on_board": {"params": {"card": "card"}, "required": [], "text": "you have a champion on board"},
 	"compare": {"params": {"left": "value", "op": "compare", "right": "value"}, "required": ["left", "right"], "text": "{left} {op} {right}"},

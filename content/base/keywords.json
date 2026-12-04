@@ -358,6 +358,329 @@
           ]
         }
       ]
+    },
+    {
+      "id": "herald",
+      "name": "Herald",
+      "ai_value": 1.2,
+      "text": "When summoned, draw a champion from your deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "champion": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo_of_legend",
+      "name": "Echo of Legend",
+      "ai_value": 0.8,
+      "text": "When one of your champions levels up, I get +2|+2.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mantle",
+      "name": "Mantle",
+      "ai_value": 0.8,
+      "text": "When an allied champion dies, I take its keywords and get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "conditions": [
+            {
+              "type": "event_card_is_champion"
+            }
+          ],
+          "effects": [
+            {
+              "op": "inherit",
+              "target": "self"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warcry",
+      "name": "Warcry",
+      "ai_value": 0.7,
+      "text": "When one of your champions attacks, I get +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ],
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afterimage",
+      "name": "Afterimage",
+      "ai_value": 1.0,
+      "text": "When I die, summon an Ephemeral copy of me without Afterimage.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true,
+              "without": "afterimage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brimming",
+      "name": "Brimming",
+      "ai_value": 0.8,
+      "text": "I have +1|+0 for each card in your hand beyond 3.",
+      "stat_from_count": {
+        "count": "hand",
+        "minus": 3,
+        "power": 1,
+        "health": 0
+      }
+    },
+    {
+      "id": "undertow",
+      "name": "Undertow",
+      "ai_value": 1.0,
+      "text": "When I block a unit with less Power than me, return it to its owner's hand.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<",
+              "right": {
+                "stat": "power",
+                "of": "self"
+              }
+            }
+          ],
+          "effects": [
+            {
+              "op": "recall",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grudge",
+      "name": "Grudge",
+      "ai_value": 0.7,
+      "text": "When another ally dies, I get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "momentum",
+      "name": "Momentum",
+      "ai_value": 0.8,
+      "text": "When I attack, I get +1|+0 for good.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thorns",
+      "name": "Thorns",
+      "stacking": true,
+      "ai_value": 0.8,
+      "text": "Thorns N: When a unit strikes me, deal N to it.",
+      "abilities": [
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": {
+                "stacks": "thorns"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "martyr",
+      "name": "Martyr",
+      "ai_value": 0.8,
+      "text": "When I die, grant your champions +2|+2.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scavenger",
+      "name": "Scavenger",
+      "ai_value": 0.8,
+      "text": "When an enemy dies, I get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omen",
+      "name": "Omen",
+      "ai_value": 0.6,
+      "text": "When summoned, Foresee 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spellbound",
+      "name": "Spellbound",
+      "ai_value": 0.7,
+      "text": "When you cast a spell, I get +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ascendant",
+      "name": "Ascendant",
+      "ai_value": 1.0,
+      "text": "I have +2|+2 for each time your champions have levelled up this battle.",
+      "stat_from_count": {
+        "count": "levelups",
+        "minus": 0,
+        "power": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "inspire",
+      "name": "Inspire",
+      "ai_value": 0.8,
+      "text": "When summoned, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

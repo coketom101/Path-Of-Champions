@@ -114,6 +114,8 @@ func validate(kind, entry, extra = {}) -> Array:
 					_err("keywords only have " + ", ".join(PackedStringArray(KEYWORD_KEYS)))
 			if entry.has("stat_per_stack") and typeof(entry["stat_per_stack"]) != TYPE_DICTIONARY:
 				_err("stat_per_stack must be {power, health}")
+			if entry.has("stat_from_count") and (typeof(entry["stat_from_count"]) != TYPE_DICTIONARY or not Vocab.COUNTS.has(entry["stat_from_count"].get("count", ""))):
+				_err("stat_from_count must be {count, minus, power, health} with a known count")
 			if entry.has("abilities"):
 				if typeof(entry["abilities"]) != TYPE_ARRAY:
 					_err("abilities must be a list")
@@ -125,7 +127,7 @@ func validate(kind, entry, extra = {}) -> Array:
 
 # id, name, text, abilities; stacking (a count on the unit), harmful (Cleanse removes it),
 # ai_value (how much the AI likes one, per stack; negative for curses), stat_per_stack ({power, health}).
-const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack"]
+const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count"]
 
 func _is_keyword(kw, extra):
 	return keyword_ids.has(kw) or db.keywords.has(kw) or extra.get("keywords", {}).has(kw)
