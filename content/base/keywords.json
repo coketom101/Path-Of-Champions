@@ -120,6 +120,56 @@
       "id": "corrupted",
       "name": "Corrupted",
       "text": "Round Start: I take 1 damage."
+    },
+    {
+      "id": "formidable",
+      "name": "Formidable",
+      "text": "Strikes with its Health instead of its Power."
+    },
+    {
+      "id": "titanic",
+      "name": "Titanic",
+      "text": "Can't be Stunned or Frostbitten, and Challenger or Vulnerable can't pull it into a block."
+    },
+    {
+      "id": "brash",
+      "name": "Brash",
+      "text": "Can only be blocked by units with 3 or more Health."
+    },
+    {
+      "id": "deathless",
+      "name": "Deathless",
+      "text": "The first time it would die, it stays with 1 Health instead and loses Deathless."
+    },
+    {
+      "id": "spirit",
+      "name": "Spirit",
+      "text": "Can block Elusive units."
+    },
+    {
+      "id": "gloom",
+      "name": "Gloom",
+      "text": "Has +2|+0 while your Nexus has 10 or less health."
+    },
+    {
+      "id": "augment",
+      "name": "Augment",
+      "text": "Gets +1|+0 each time you create a card."
+    },
+    {
+      "id": "evolve",
+      "name": "Evolve",
+      "text": "Gets +2|+2 once your other allies together have 6 or more different keywords."
+    },
+    {
+      "id": "lurk",
+      "name": "Lurk",
+      "text": "While in your hand, gets +1|+0 each time you attack."
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "text": "When attacking, triggers its Support ability on the ally attacking to its right."
     }
   ]
 }

@@ -3324,6 +3324,338 @@
         "motif": "eye",
         "hue": 265
       }
+    },
+    {
+      "id": "base:oathstone_golem",
+      "name": "Oathstone Golem",
+      "type": "unit",
+      "cost": 4,
+      "power": 1,
+      "health": 6,
+      "keywords": [
+        "formidable"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:reedback_colossus",
+      "name": "Reedback Colossus",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "titanic",
+        "overwhelm"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:tavern_brawler",
+      "name": "Tavern Brawler",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "brash"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:undying_squire",
+      "name": "Undying Squire",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "deathless"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:lantern_ghost",
+      "name": "Lantern Ghost",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "spirit"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "Spirit. When played: Foresee 3."
+    },
+    {
+      "id": "base:mourning_knight",
+      "name": "Mourning Knight",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "gloom"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:tinker_apprentice",
+      "name": "Tinker Apprentice",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "augment"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 2
+            }
+          ]
+        }
+      ],
+      "text": "Augment. When played: Conjure a spell that costs 2 or less."
+    },
+    {
+      "id": "base:tidepool_mimic",
+      "name": "Tidepool Mimic",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "evolve"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:reed_stalker",
+      "name": "Reed Stalker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "lurk"
+      ],
+      "abilities": []
+    },
+    {
+      "id": "base:banner_squire",
+      "name": "Banner Squire",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "support"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_support",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Support: Grant the supported ally +1|+1 this round."
+    },
+    {
+      "id": "base:hearth_smith",
+      "name": "Hearth Smith",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When played: Forge all allies by 1."
+    },
+    {
+      "id": "base:ash_scrounger",
+      "name": "Ash Scrounger",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When played: Discard your cheapest card, then draw 2."
+    },
+    {
+      "id": "base:watchful_sentry",
+      "name": "Watchful Sentry",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ],
+      "text": "When I block: Frostbite the attacker."
+    },
+    {
+      "id": "base:echo_scribe",
+      "name": "Echo Scribe",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "restriction": {
+            "per_round": 1
+          },
+          "effects": [
+            {
+              "op": "copy_spell"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Cast a copy of it (once per round)."
+    },
+    {
+      "id": "base:seers_glance",
+      "name": "Seer's Glance",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Foresee 3, then draw 1."
+    },
+    {
+      "id": "base:wild_conjuring",
+      "name": "Wild Conjuring",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "unit",
+          "max_cost": 3
+        }
+      ],
+      "text": "Conjure a unit that costs 3 or less."
+    },
+    {
+      "id": "base:haggle",
+      "name": "Haggle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "reduce_cost",
+          "cards": "costliest_hand_card",
+          "amount": 2
+        }
+      ],
+      "text": "Reduce the cost of the costliest card in your hand by 2."
+    },
+    {
+      "id": "base:letters_home",
+      "name": "Letters Home",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff_hand",
+          "cards": "hand_units",
+          "power": 1,
+          "health": 1
+        }
+      ],
+      "text": "Grant the units in your hand +1|+1."
+    },
+    {
+      "id": "base:clear_the_clutter",
+      "name": "Clear the Clutter",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "toss",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Toss 3, then draw 1."
     }
   ]
 }

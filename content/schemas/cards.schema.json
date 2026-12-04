@@ -47,7 +47,17 @@
         "hallowed",
         "impact",
         "fated",
-        "corrupted"
+        "corrupted",
+        "formidable",
+        "titanic",
+        "brash",
+        "deathless",
+        "spirit",
+        "gloom",
+        "augment",
+        "evolve",
+        "lurk",
+        "support"
       ]
     },
     "condition": {
@@ -325,7 +335,16 @@
             "sequence",
             "choose_random",
             "win_game",
-            "mill"
+            "mill",
+            "reduce_cost",
+            "buff_hand",
+            "give_item",
+            "discard",
+            "toss",
+            "forge",
+            "copy_spell",
+            "foresee",
+            "conjure"
           ]
         },
         "target": {
@@ -419,6 +438,41 @@
             "enemy",
             "own"
           ]
+        },
+        "cards": {
+          "enum": [
+            "hand",
+            "hand_units",
+            "hand_spells",
+            "hand_champions",
+            "random_hand_card",
+            "newest_hand_card",
+            "costliest_hand_card"
+          ]
+        },
+        "item": {
+          "$ref": "#/$defs/id"
+        },
+        "pick": {
+          "enum": [
+            "cheapest",
+            "costliest",
+            "random"
+          ]
+        },
+        "max_cost": {
+          "$ref": "#/$defs/value"
+        },
+        "subtype": {
+          "type": "string"
+        },
+        "card_type": {
+          "enum": [
+            "unit",
+            "spell",
+            "equipment",
+            "landmark"
+          ]
         }
       },
       "allOf": [
@@ -443,7 +497,8 @@
                   "obliterate",
                   "transform",
                   "create_copy",
-                  "set_stats"
+                  "set_stats",
+                  "forge"
                 ]
               }
             }
@@ -468,7 +523,12 @@
                   "advance_countdown",
                   "gain_spell_mana",
                   "add_counter",
-                  "mill"
+                  "mill",
+                  "reduce_cost",
+                  "discard",
+                  "toss",
+                  "forge",
+                  "foresee"
                 ]
               }
             }
@@ -559,6 +619,38 @@
               "options"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "reduce_cost",
+                  "buff_hand",
+                  "give_item"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cards"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "give_item"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "item"
+            ]
+          }
         }
       ]
     },
@@ -595,7 +687,19 @@
             "ally_attacks",
             "spell_cast",
             "champion_levels_up",
-            "enemy_dies"
+            "enemy_dies",
+            "on_block",
+            "ally_blocks",
+            "on_damaged",
+            "you_heal",
+            "card_drawn",
+            "card_discarded",
+            "card_created",
+            "ally_forged",
+            "foreseen",
+            "landmark_destroyed",
+            "enemy_frostbitten",
+            "on_support"
           ]
         },
         "conditions": {
@@ -728,7 +832,7 @@
             "counter": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]{0,39}$",
-              "description": "Built-in: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died; or any custom counter raised with add_counter"
+              "description": "Built-in: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks; or any custom counter raised with add_counter"
             },
             "at_least": {
               "type": "integer",

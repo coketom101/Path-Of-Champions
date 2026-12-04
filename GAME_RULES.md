@@ -34,7 +34,8 @@ All balance numbers are placeholders.
 - Frostbite: power 0 this round. Stun: removed from combat, cannot attack or block this round. Barrier expires at round end.
 
 ## Keywords implemented
-See content/base/keywords.json. Scout is simplified; last_breath is a label (use an on_death ability). Others in the requirements are not implemented.
+See content/base/keywords.json (34 keywords). Scout is simplified; last_breath is a label (use an on_death ability). 0.15 added Formidable, Titanic, Brash, Deathless, Spirit, Gloom, Augment, Evolve, Lurk and Support with our own rules (see EFFECT_ENGINE.md); they are not copies of any official wording or values.
+Foresee and Conjure are our own names for "look at the top cards and choose one" and "choose one of three cards to create".
 
 ## Champions and relics (0.4)
 Placeholder values: XP from level n to n+1 is 100 + 40 x (n - 1); 40 XP per battle win, 300 for completing The Ashen Road. Relic slots: 1 at level 1, 2 at level 4, 3 at level 10. Relics are not used up. A relic found in a run joins the inventory when the run ends, win or lose.

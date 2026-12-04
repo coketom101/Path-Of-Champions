@@ -103,4 +103,12 @@ Next (gap audit order): card items and the card item and reward editors, missing
 - Settings screen from the main menu: choose the reward profile (normal, accelerated, sandbox or a pack profile), sandbox replay pace and full screen. Settings are saved on the profile.
 - Progression pays out relics from reward bundles.
 - Tests: 108 GDScript tests (1228 checks), 21 Python tests.
-Next (gap audit order): missing rules words, more roster batches, adventures 2-5 and Nightmare.
+
+## Version 0.15 (2026-12-04)
+- Rules words (gap audit item 2): cost cuts, stat buffs and items for cards in hand (shown in green on the card); discard from hand; Toss; Forge; casting a copy of a spell; Foresee (look at the top cards of your deck and put one on top) and Conjure (choose 1 of 3 cards to create). Foresee and Conjure pause for the player's choice with a picker on the battle screen; the AI makes its own choices.
+- 12 new triggers (block, damaged, heal, draw, discard, create, Forge, Foresee, landmark destroyed, Frostbite, Support) and 7 new counters for level-ups.
+- 10 new keywords with our own rules: Formidable, Titanic, Brash, Deathless, Spirit, Gloom, Augment, Evolve, Lurk, Support (34 keywords in all).
+- 19 new original cards that use them (for example Oathstone Golem, Seer's Glance, Wild Conjuring, Haggle, Echo Scribe), added to the adventure card pool.
+- Studio rule builder, validator, schema, card text generator and AI all know the new words.
+- Tests: 114 GDScript tests (1375 checks), 21 Python tests.
+Next (gap audit order): more roster batches, adventures 2-5 and Nightmare, support champions and revive tokens.

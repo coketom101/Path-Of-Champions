@@ -8,6 +8,9 @@ Content is never executed as code: values are small JSON expressions with a fixe
 - Landmarks: on_play, on_summon, on_countdown, on_death, round_start, round_end.
 - Side-wide (reach that side's units, landmarks, powers and relics): ally_summoned, ally_dies (event_card set; the unit is gone), ally_kills, ally_attacks, ally_strikes_nexus, ally_survives_damage, ally_equipped, ally_countdown_completes, spell_cast (event_card = the spell), champion_levels_up, enemy_dies (0.12; event_card and event_keywords are a snapshot of the dead unit, so keyword conditions still work after it is gone).
 - Powers and relics only: game_start, round_start, round_end.
+- Added in 0.15:
+  - Unit's own: on_block (event_unit = the attacker it blocks), on_damaged (any damage taken, even lethal), on_support (Support keyword; event_unit = the ally to its right).
+  - Side-wide: ally_blocks, you_heal (a heal effect healed something of yours; event_unit or -1 for the Nexus), card_drawn (not the opening hand or mulligan), card_discarded, card_created (Create, copies, Conjure), ally_forged, foreseen, landmark_destroyed, enemy_frostbitten.
 
 ## Conditions
 damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword {keyword}, event_is_other (event unit is not the ability's source),
@@ -27,10 +30,21 @@ all_ally_landmarks, all_enemy_landmarks, ally_champions (0.12; your champions on
 - Cards: draw, create, create_copy (copy of target into your hand), summon {count}, revive {count} (newest dead allies first), shuffle_into_deck, mill {side}.
 - Resources: rally, refill_mana, gain_gem, gain_spell_mana.
 - Landmarks: advance_countdown, destroy_landmark.
+- Hand (0.15): reduce_cost {cards, amount}, buff_hand {cards, power, health} (units only), give_item {cards, item}. `cards` picks from your hand: hand, hand_units, hand_spells, hand_champions, random_hand_card, newest_hand_card, costliest_hand_card.
+- Discard and deck (0.15): discard {amount, pick cheapest|costliest|random}, toss {amount} (obliterates non-champion cards from the bottom of your deck).
+- Forge (0.15): forge {target, amount}: the unit's equipment gets +amount|+0 (it stays with that equipment while equipped); a unit with no equipment gets +amount|+0 itself.
+- Spell copies (0.15): copy_spell, used on a spell_cast trigger: casts the same spell again on the same target. A copy is not a cast (no spell_cast, no spells_cast count) and can't copy itself, so copies never chain.
+- Choices (0.15): foresee {amount} looks at the top cards of your deck and lets you put one on top; conjure {card_type?, subtype?, max_cost?} offers 3 different collectible cards (no champions, tokens or levelled forms) and creates the one you pick. See "Choices" below.
 - Counters: add_counter {counter, amount, scope game|adventure}. A champion's level_up may name any counter (built-in or custom, e.g. "ascension"), so custom resources like Rage or Pride can drive level-ups.
 
 ## Card items (0.13)
 Items (content/base/items.json) attach to a card in a deck. A card with items is a derived card whose id is the base id plus each item id joined by "@" (base:recruit@base:item_whetstone); CardDB.materialize builds it from the base card: stats, cost and countdown change, keywords are added, item abilities are appended (units, equipment, landmarks), and for spells the item's effects are appended (cast_again repeats the spell's own effects first). Derived cards run through the same engine as any card. A champion's level_up points at the levelled form with the same items, so items survive level-ups. Up to 3 items per card; the same item only once.
+
+## Hand changes (0.15)
+A card in hand whose cost or stats changed is a derived card too: its id gets "~c<cost>,p<power>,h<health>" (base:colossus~c-2,p0,h0). CardDB.with_mods builds it; base_of and items_on read through it, and pickers never list it. When the card is played, a unit keeps the stat changes as its own stats and goes on the board as the plain card; other cards drop the changes. Changes do not carry over between battles.
+
+## Choices (0.15)
+Foresee and Conjure ask a player to choose. The engine stores the choice in `choices`; until it is answered only that player can act, with {"type": "choose", "player", "index"} (the other side has no legal actions, and other actions are refused). The rest of the effect list that asked waits and runs after the choice (Seer's Glance: Foresee 3, then draw 1 draws the chosen card). Other queued triggers carry on meanwhile. Priority goes to the chooser and returns to whoever had it. Choices are recorded in the action history, so replays reproduce them. The AI picks the strongest card it can play next round.
 
 ## Level-up chains (0.12)
 A levelled form may have its own level_up. After every action the engine levels each champion as many forms as its counters allow (at most 6 steps, so a chain that loops back cannot spin). Kaito, Specimen V, Grask and Vel'Zhar use 3-4 forms.
@@ -44,7 +58,7 @@ Corrupted (keyword, 0.12): at Round Start, after the draw, each Corrupted unit t
 Anywhere a number is expected (amount, power, health, count, times, compare sides) you can write an expression:
 ```json
 5
-{"counter": "vow_kills"}                      // this battle; built-in counters: ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes
+{"counter": "vow_kills"}                      // this battle; built-in counters: ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks
 {"counter": "blood_tithes", "scope": "adventure"}   // kept across battles in an adventure (also: encounters_won)
 {"count": "allies"}                           // allies, enemies, hand, deck, enemy_deck, landmarks, equipped_allies, dead_allies, spell_mana, mana, gems
 {"stat": "health", "of": "chosen"}            // power or health of a target
@@ -60,7 +74,18 @@ adventure limits per card/power/relic id, stored in the run.
 
 ## Keywords with rules in the engine
 challenger, vulnerable, overwhelm, quick_attack, double_attack, tough, barrier, spellshield, regeneration, lifesteal, elusive,
-fearsome, ephemeral, fury, scout (simplified), immobile, cant_block, deep, attune, hallowed, impact, fated. last_breath is a label.
+fearsome, ephemeral, fury, scout (simplified), immobile, cant_block, deep, attune, hallowed, impact, fated, corrupted. last_breath is a label.
+Added in 0.15 (our own rules, not official ones):
+- formidable: strikes with Health instead of Power.
+- titanic: can't be Stunned or Frostbitten, and Challenger or Vulnerable can't pull it.
+- brash: only units with 3+ Health can block it.
+- deathless: the first time it would die, it stays at 1 Health and loses Deathless.
+- spirit: can block Elusive units.
+- gloom: +2|+0 while its owner's Nexus has 10 or less.
+- augment: +1|+0 each time its owner creates a card.
+- evolve: +2|+2 once its owner's other allies together have 6+ different keywords.
+- lurk: +1|+0 in hand each time its owner attacks.
+- support: when attacking, runs its on_support abilities on the ally attacking to its right.
 Keyword texts are our own wording (content/base/keywords.json).
 
 ## Safety
@@ -68,4 +93,4 @@ More than `max_effect_steps` (500) chained triggers stops resolution and sets `e
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
 ## Not yet
-Cost modifiers on cards in hand/deck, "everywhere" effects, Predict/Invoke/Manifest choices, spell copying, player-chosen multiple targets, card items.
+Cost changes for cards still in the deck, "everywhere" effects, player-chosen multiple targets.

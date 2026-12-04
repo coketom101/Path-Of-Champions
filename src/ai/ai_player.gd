@@ -7,6 +7,8 @@ func _init(style = "midrange"):
 	personality = style
 
 func choose(c, p):
+	if not c.choices.is_empty():
+		return {"type": "choose", "player": p, "index": _pick_option(c, p, c.choices[0])}
 	if c.phase == "mulligan":
 		var swap = []
 		for i in range(c.players[p]["hand"].size()):
@@ -28,6 +30,21 @@ func choose(c, p):
 	return {"type": "pass", "player": p}
 
 const HARMFUL_KEYWORDS = ["corrupted", "vulnerable"]
+
+# Foresee and Conjure: the AI prefers the strongest card it can play next round.
+func _pick_option(c, p, choice):
+	var best = 0
+	var best_score = -999.0
+	var mana_next = min(c.MAX_GEMS, c.players[p]["gems"] + 1)
+	for i in range(choice["options"].size()):
+		var info = c.card(choice["options"][i])
+		var score = float(info["cost"]) + (3.0 if info.get("champion", false) else 0.0)
+		if info["cost"] > mana_next:
+			score -= 2.0 * (info["cost"] - mana_next)
+		if score > best_score:
+			best = i
+			best_score = score
+	return best
 
 func _value(c, u):
 	var gear = 1.0 if u["equip"] != "" else 0.0
@@ -177,6 +194,23 @@ func _score_effect(c, p, e, target, depth = 0):
 			return 3.0 if not c.players[p]["attack_token"] and c.players[p]["board"].size() >= 2 else -2.0
 		"summon", "create":
 			return 3.0
+		"conjure":
+			return 2.5
+		"foresee":
+			return 1.0
+		"reduce_cost", "buff_hand", "give_item":
+			var n = Effects.hand_indices_preview(c, e.get("cards", "hand"), p)
+			if e["op"] == "reduce_cost":
+				return 0.8 * n * max(1, _amount(c, p, e, target))
+			return 0.8 * n
+		"discard":
+			return -1.5 * min(c.players[p]["hand"].size(), _amount(c, p, e, target))
+		"toss":
+			return 0.2
+		"forge":
+			if u != null and not mine:
+				return -1.0
+			return 1.5 if u != null and u["equip"] != "" else 1.0
 	return 0.5
 
 func _blocks(c, p):
@@ -225,11 +259,11 @@ func _attackers(c, p):
 			total += c.power_of(u)
 	var all_in = total >= c.players[1 - p]["nexus"]
 	for u in c.players[p]["board"]:
-		if not c.can_be_attacker(u) or c.power_of(u) <= 0:
+		if not c.can_be_attacker(u) or c.strike_power(u) <= 0:
 			continue
 		var entry = {"attacker": u["uid"]}
 		for d in foes:
-			if (c.has_kw(u, "challenger") or c.has_kw(d, "vulnerable")) and not pulled.has(d["uid"]):
+			if (c.has_kw(u, "challenger") or c.has_kw(d, "vulnerable")) and not pulled.has(d["uid"]) and c.can_be_pulled(d):
 				if c.power_of(u) >= c.health_of(d) and c.health_of(u) > c.power_of(d):
 					entry["challenge"] = d["uid"]
 					pulled.append(d["uid"])

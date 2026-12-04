@@ -30,6 +30,12 @@ var error = ""
 var max_effect_steps = 500
 var _resolving = false
 var sandbox = false      # allows "sandbox" actions (testing tools); set from the battle config
+# Pending choices (Foresee, Conjure): [{player, kind, options, then: [{effects, ctx}], resume, open}].
+# While one is pending only its player may act, with a "choose" action.
+var choices = []
+const CONJURE_OPTIONS = 3
+const GLOOM_NEXUS = 10
+const EVOLVE_KEYWORDS = 6
 
 func _init(card_db, seed_value = 1):
 	db = card_db
@@ -68,7 +74,7 @@ func setup(config):
 				elif c["type"] == "landmark":
 					place_landmark(p, id)
 		for i in range(max(0, 4 - pl["hand"].size())):
-			draw_card(p)
+			draw_card(p, true)
 	events = []   # a starting board does not trigger Summon abilities
 
 # Encounter card items: [{card, item}] puts the item on every copy of that card in the deck.
@@ -160,12 +166,26 @@ func is_champion(u):
 func equip_bonus(u, stat):
 	if u["equip"] == "":
 		return 0
-	return card(u["equip"]).get(stat, 0)
+	return card(u["equip"]).get(stat, 0) + (u.get("forge", 0) if stat == "power" else 0)
 
 func power_of(u):
 	if u["frozen"]:
 		return 0
-	return max(0, u["power"] + u["power_temp"] + equip_bonus(u, "power") + _deep_bonus(u))
+	return max(0, u["power"] + u["power_temp"] + equip_bonus(u, "power") + _deep_bonus(u) + _gloom_bonus(u))
+
+# Formidable units strike with their Health instead of their Power.
+func strike_power(u):
+	if has_kw(u, "formidable"):
+		return 0 if u["frozen"] else max(0, health_of(u))
+	return power_of(u)
+
+# Gloom: +2|+0 while its owner's Nexus has 10 or less health.
+func _gloom_bonus(u):
+	return 2 if has_kw(u, "gloom") and players[u["owner"]]["nexus"] <= GLOOM_NEXUS else 0
+
+# Challenger and Vulnerable cannot pull a Titanic unit.
+func can_be_pulled(u):
+	return not has_kw(u, "titanic")
 
 func health_of(u):
 	return u["health"] + u["health_temp"] + equip_bonus(u, "health") + _deep_bonus(u) - u["damage"]
@@ -217,6 +237,8 @@ func target_options(p, c):
 func why_not_playable(p, hand_index):
 	if phase == "over":
 		return "The game is over."
+	if not choices.is_empty():
+		return "A choice must be made first."
 	if phase == "mulligan":
 		return "Finish the mulligan first."
 	if p != priority:
@@ -234,17 +256,20 @@ func why_not_playable(p, hand_index):
 		return "Slow and Focus spells can't be played now."
 	if c["type"] in ["unit", "landmark"] and not has_room(p):
 		return "Your board is full."
-	if c["type"] == "equipment" and players[p]["hand"].count(id) <= players[p]["equip_locked"].get(id, 0):
+	if c["type"] == "equipment" and _hand_count(p, db.strip_mods(id)) <= players[p]["equip_locked"].get(db.strip_mods(id), 0):
 		return "That equipment was already played this round."
 	if needs_target(c) and target_options(p, c).is_empty():
 		return "There is no valid target for %s." % c["name"]
 	return ""
 
+func _hand_count(p, clean_id):
+	return players[p]["hand"].filter(func(x): return db.strip_mods(x) == clean_id).size()
+
 func can_play(p, hand_index):
 	return why_not_playable(p, hand_index) == ""
 
 func can_attack(p):
-	if phase != "main" or p != priority or not stack.is_empty() or not players[p]["attack_token"]:
+	if not choices.is_empty() or phase != "main" or p != priority or not stack.is_empty() or not players[p]["attack_token"]:
 		return false
 	for u in players[p]["board"]:
 		if can_be_attacker(u):
@@ -257,9 +282,11 @@ func can_be_attacker(u):
 func can_block(blocker, attacker):
 	if blocker["stunned"] or has_kw(blocker, "immobile") or has_kw(blocker, "cant_block"):
 		return false
-	if has_kw(attacker, "elusive") and not has_kw(blocker, "elusive"):
+	if has_kw(attacker, "elusive") and not (has_kw(blocker, "elusive") or has_kw(blocker, "spirit")):
 		return false
 	if has_kw(attacker, "fearsome") and power_of(blocker) < 3:
+		return false
+	if has_kw(attacker, "brash") and health_of(blocker) < 3:
 		return false
 	return true
 
@@ -271,6 +298,11 @@ func legal_actions(p):
 	if phase == "mulligan":
 		if not players[p]["mulligan_done"]:
 			out.append({"type": "mulligan", "player": p, "indices": []})
+		return out
+	if not choices.is_empty():
+		if choices[0]["player"] == p:
+			for i in range(choices[0]["options"].size()):
+				out.append({"type": "choose", "player": p, "index": i})
 		return out
 	if p != priority:
 		return out
@@ -297,6 +329,8 @@ func apply(action):
 	if p != 0 and p != 1:
 		return false
 	var ok = false
+	if not choices.is_empty() and action.get("type", "") != "choose":
+		return false
 	match action.get("type", ""):
 		"mulligan":
 			ok = _mulligan(p, action.get("indices", []))
@@ -310,6 +344,8 @@ func apply(action):
 			ok = _pass(p)
 		"sandbox":
 			ok = _sandbox(p, action)
+		"choose":
+			ok = _choose(p, int(action.get("index", -1)))
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
@@ -331,7 +367,7 @@ func _mulligan(p, indices):
 		back.append(pl["hand"][i])
 		pl["hand"].remove_at(i)
 	for i in range(back.size()):
-		draw_card(p)
+		draw_card(p, true)
 	pl["deck"].append_array(back)
 	if not back.is_empty():
 		rng.shuffle(pl["deck"])
@@ -362,6 +398,9 @@ func _play(p, index, target):
 		return false
 	_pay(p, c)
 	players[p]["hand"].remove_at(index)
+	# Hand changes end here: a unit keeps its stat changes (see summon); other cards go back to plain.
+	if c["type"] != "unit":
+		id = db.strip_mods(id)
 	passes = 0
 	_log("P%d: played %s" % [p, c["name"]])
 	if c["type"] == "unit":
@@ -407,11 +446,9 @@ func _cast(item):
 			_log(c["name"] + " fizzles")
 			return
 	var ctx = {"player": item["player"], "source": -1, "target": t}
-	for e in c["effects"]:
-		Effects.run(self, e, ctx)
-		_check_deaths()
+	Effects.run_list(self, c["effects"], ctx)
 	_count(item["player"], "spells_cast", 1)
-	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT else -1})
+	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT else -1, "event_target": t})
 	_resolve_events()
 	_check_winner()
 
@@ -431,7 +468,7 @@ func _attack(p, list):
 			var d = find_unit(forced)
 			if d == null or not board_ids(1 - p).has(forced) or pulled.has(forced):
 				return false
-			if not (has_kw(u, "challenger") or has_kw(d, "vulnerable")):
+			if not (has_kw(u, "challenger") or has_kw(d, "vulnerable")) or not can_be_pulled(d):
 				return false
 			pulled.append(forced)
 		built.append({"attacker": u["uid"], "blocker": forced, "was_blocked": forced != -1, "forced": forced != -1})
@@ -452,9 +489,18 @@ func _attack(p, list):
 	passes = 0
 	priority = 1 - p
 	_log("P%d: attacked with %s" % [p, ", ".join(PackedStringArray(names))])
-	for uid in used:
+	for i in range(used.size()):
+		var uid = used[i]
 		_queue_unit(find_unit(uid), "on_attack", {})
 		_broadcast(p, "ally_attacks", {"event_unit": uid})
+		# Support: an attacker helps the ally attacking to its right (the next one in the attack order).
+		if i + 1 < used.size() and has_kw(find_unit(uid), "support"):
+			_queue_unit(find_unit(uid), "on_support", {"event_unit": used[i + 1]})
+	# Lurk: units with Lurk in hand grow each time you attack.
+	var hand = players[p]["hand"]
+	for i in range(hand.size()):
+		if card(hand[i])["type"] == "unit" and card(hand[i]).get("keywords", []).has("lurk"):
+			change_hand_card(p, i, 0, 1, 0)
 	_resolve_events()
 	return true
 
@@ -487,6 +533,9 @@ func _block(p, blocks):
 			var blocker = find_unit(a["blocker"])
 			var blocked = find_unit(a["attacker"])
 			_log("P%d: %s blocks %s" % [p, card(blocker["card"])["name"], card(blocked["card"])["name"]])
+			_count(p, "blocks", 1)
+			_queue_unit(blocker, "on_block", {"event_unit": blocked["uid"]})
+			_broadcast(p, "ally_blocks", {"event_unit": blocker["uid"]})
 	if plan.is_empty():
 		_log("P%d: declared no new blocks" % p)
 	phase = "combat_response"
@@ -554,7 +603,7 @@ func _resolve_combat():
 				_strike_attacker(a, defender)
 		else:
 			var blk = find_unit(a["blocker"])
-			var back = 0 if blk == null else power_of(blk)
+			var back = 0 if blk == null else strike_power(blk)
 			_strike_attacker(a, defender)
 			if blk != null:
 				_strike(blk, att, back)
@@ -575,7 +624,7 @@ func _strike_attacker(a, defender):
 	var blk = find_unit(a["blocker"])
 	if blk != null:
 		var lethal = max(0, health_of(blk))
-		var power = power_of(att)
+		var power = strike_power(att)
 		var excess = 0
 		if has_kw(att, "overwhelm"):
 			var needed = lethal + (1 if has_kw(blk, "tough") else 0)
@@ -588,9 +637,9 @@ func _strike_attacker(a, defender):
 		if has_kw(att, "impact") and power > 0:
 			damage_nexus(defender, 1)
 	elif not a["was_blocked"] or has_kw(att, "overwhelm"):
-		if power_of(att) <= 0:
+		if strike_power(att) <= 0:
 			return
-		var dealt = damage_nexus(defender, power_of(att))
+		var dealt = damage_nexus(defender, strike_power(att))
 		_lifesteal(att, dealt)
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1)
@@ -601,8 +650,8 @@ func _strike_attacker(a, defender):
 
 func _strike(source, target, amount = -1):
 	if amount < 0:
-		amount = power_of(source)
-	if power_of(source) <= 0:
+		amount = strike_power(source)
+	if strike_power(source) <= 0:
 		return
 	var dealt = damage_unit(target, amount, false)
 	_lifesteal(source, dealt)
@@ -630,11 +679,14 @@ func _lifesteal(u, dealt):
 func summon(p, card_id) -> Variant:
 	if not has_room(p):
 		return null
+	# Stat changes made in hand become the unit's own stats; the unit uses the plain card.
+	var mods = db.mods_of(card_id)
+	card_id = db.strip_mods(card_id)
 	var c = card(card_id)
-	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": c["power"], "health": c["health"],
+	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": max(0, c["power"] + mods["p"]), "health": max(1, c["health"] + mods["h"]),
 		"power_temp": 0, "health_temp": 0, "damage": 0, "keywords": c.get("keywords", []).duplicate(),
 		"keywords_temp": [], "keywords_equip": [], "equip": "", "equip_round": 0,
-		"frozen": false, "stunned": false, "doomed": false, "kills": 0, "silenced": false}
+		"frozen": false, "stunned": false, "doomed": false, "kills": 0, "silenced": false, "forge": 0}
 	next_uid += 1
 	players[p]["board"].append(u)
 	if has_kw(u, "attune"):
@@ -688,6 +740,7 @@ func equip(u, equip_id):
 	u["equip_round"] = round_num
 	u["keywords_equip"] = card(equip_id).get("keywords", []).duplicate()
 	if old_id != "":
+		u["forge"] = 0   # Forging belongs to the equipment that was on the unit
 		_return_equipment(p, old_id, old_round)
 		# Swapping equipment never kills the wearer.
 		var max_health = u["health"] + u["health_temp"] + equip_bonus(u, "health")
@@ -734,12 +787,14 @@ func destroy_landmark(l):
 		return
 	_queue_landmark(l, "on_death", {})
 	players[l["owner"]]["landmarks"].erase(l)
+	_broadcast(l["owner"], "landmark_destroyed", {"event_card": l["card"]})
 
 func add_to_hand(p, card_id):
 	if players[p]["hand"].size() < MAX_HAND:
 		players[p]["hand"].append(card_id)
 
-func draw_card(p):
+# `quiet`: opening hands and mulligans do not count as draws for triggers.
+func draw_card(p, quiet = false):
 	var pl = players[p]
 	if pl["deck"].is_empty():
 		pl["decked"] = true
@@ -747,8 +802,185 @@ func draw_card(p):
 	var id = pl["deck"].pop_front()
 	if pl["hand"].size() < MAX_HAND:
 		pl["hand"].append(id)
+		if not quiet:
+			_count(p, "cards_drawn", 1)
+			_broadcast(p, "card_drawn", {"event_card": id})
 	else:
 		_log("P%d: hand full; a card is obliterated" % p)
+
+# Cards made by effects (Create, copies, Conjure). Augment allies grow each time.
+func create_in_hand(p, card_id):
+	if not db.materialize(card_id) or players[p]["hand"].size() >= MAX_HAND:
+		return
+	players[p]["hand"].append(card_id)
+	_count(p, "cards_created", 1)
+	for u in players[p]["board"]:
+		if has_kw(u, "augment"):
+			u["power"] += 1
+	_broadcast(p, "card_created", {"event_card": card_id})
+
+# Event hooks used by Effects for heals and Frostbite.
+func healed(p, uid):
+	_broadcast(p, "you_heal", {"event_unit": uid})
+
+func frostbit_enemy(p, uid):
+	_broadcast(p, "enemy_frostbitten", {"event_unit": uid})
+
+# Changes a card in hand (cost, power, health); see CardDB.with_mods.
+func change_hand_card(p, index, cost, power, health):
+	var hand = players[p]["hand"]
+	if index < 0 or index >= hand.size():
+		return
+	var id = db.with_mods(hand[index], cost, power, health)
+	if id != "":
+		hand[index] = id
+
+func discard(p, amount, pick = "cheapest"):
+	var hand = players[p]["hand"]
+	for n in range(amount):
+		if hand.is_empty():
+			return
+		var i = 0
+		match pick:
+			"random":
+				i = rng.next_int(hand.size())
+			"costliest", "cheapest":
+				for k in range(hand.size()):
+					var ck = card(hand[k])["cost"]
+					var ci = card(hand[i])["cost"]
+					if (pick == "costliest" and ck > ci) or (pick == "cheapest" and ck < ci):
+						i = k
+		var id = hand[i]
+		hand.remove_at(i)
+		_log("P%d: discarded %s" % [p, card(id)["name"]])
+		_count(p, "cards_discarded", 1)
+		_broadcast(p, "card_discarded", {"event_card": db.strip_mods(id)})
+
+# Toss: obliterates non-champion cards from the bottom of the deck.
+func toss(p, amount):
+	var deck = players[p]["deck"]
+	var i = deck.size() - 1
+	var done = 0
+	while i >= 0 and done < amount:
+		if not card(deck[i]).get("champion", false):
+			deck.remove_at(i)
+			done += 1
+		i -= 1
+	if done > 0:
+		_count(p, "cards_tossed", done)
+		_log("P%d: tossed %d" % [p, done])
+
+# Forge: the unit's equipment gets +N|+0 (a unit with no equipment gets it itself).
+func forge(u, amount):
+	if u["equip"] != "":
+		u["forge"] = u.get("forge", 0) + amount
+	else:
+		u["power"] += amount
+	_count(u["owner"], "forges", 1)
+	_broadcast(u["owner"], "ally_forged", {"event_unit": u["uid"]})
+
+# Casts the spell from a spell_cast event again, on the same target. Copies never count as casts
+# and cannot copy themselves, so a copy can never chain into more copies.
+func copy_spell(p, ctx):
+	if ctx.get("copy", false) or not db.cards.has(ctx.get("event_card", "")):
+		return
+	var c = card(ctx["event_card"])
+	if c["type"] != "spell":
+		return
+	var t = ctx.get("event_target", -1)
+	if needs_target(c) and typeof(t) == TYPE_INT and find_unit(t) == null and find_landmark(t) == null:
+		_log(c["name"] + " copy fizzles")
+		return
+	_log("P%d: casts a copy of %s" % [p, c["name"]])
+	Effects.run_list(self, c["effects"], {"player": p, "source": -1, "target": t, "copy": true}, 1)
+
+# Foresee N: look at the top N cards of your deck and choose one to put on top.
+func foresee(p, amount):
+	var deck = players[p]["deck"]
+	var n = min(max(0, amount), deck.size())
+	_count(p, "foresees", 1)
+	_broadcast(p, "foreseen", {})
+	if n >= 2:
+		_ask(p, "top", deck.slice(0, n))
+
+# Conjure: choose one of three different cards (optionally of a type, subtype or at most a cost) to create.
+func conjure(p, card_type, subtype, max_cost):
+	var pool = []
+	for id in db.content_card_ids():
+		var c = card(id)
+		if c.get("token", false) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false):
+			continue
+		if card_type != "" and c["type"] != card_type:
+			continue
+		if subtype != "" and not c.get("subtypes", []).has(subtype):
+			continue
+		if max_cost >= 0 and c["cost"] > max_cost:
+			continue
+		pool.append(id)
+	pool.sort()
+	var options = []
+	while not pool.is_empty() and options.size() < CONJURE_OPTIONS:
+		options.append(pool.pop_at(rng.next_int(pool.size())))
+	if options.size() == 1:
+		create_in_hand(p, options[0])
+	elif options.size() > 1:
+		_ask(p, "create", options)
+
+func _ask(p, kind, options):
+	choices.append({"player": p, "kind": kind, "options": options, "then": [], "resume": -1, "open": true})
+
+# Effects.run_list asks these while running a list of effects.
+func choice_open():
+	return not choices.is_empty() and choices.back()["open"]
+
+func defer(effects, ctx):
+	if not effects.is_empty() and choice_open():
+		choices.back()["then"].append({"effects": effects, "ctx": ctx})
+
+func close_choices():
+	for ch in choices:
+		ch["open"] = false
+
+func _choose(p, index):
+	if choices.is_empty() or choices[0]["player"] != p:
+		return false
+	var ch = choices[0]
+	if index < 0 or index >= ch["options"].size():
+		return false
+	choices.pop_front()
+	var picked = ch["options"][index]
+	match ch["kind"]:
+		"create":
+			_log("P%d: chose %s" % [p, card(picked)["name"]])
+			create_in_hand(p, picked)
+		"top":
+			var deck = players[p]["deck"]
+			var at = -1
+			if index < deck.size() and deck[index] == picked:
+				at = index
+			else:
+				at = deck.slice(0, ch["options"].size()).find(picked)
+			if at > 0:
+				deck.remove_at(at)
+				deck.push_front(picked)
+			_log("P%d: put a card on top of the deck" % p)
+	# The rest of the effects that waited for this choice run now; if they ask again, what is left waits for that choice.
+	var frames = ch["then"]
+	for i in range(frames.size()):
+		Effects.run_list(self, frames[i]["effects"], frames[i]["ctx"], 1)
+		if choice_open():
+			for k in range(i + 1, frames.size()):
+				choices.back()["then"].append(frames[k])
+			break
+	close_choices()
+	_resolve_events()
+	if not choices.is_empty():
+		if choices[0]["resume"] == -1:
+			choices[0]["resume"] = ch["resume"]
+		priority = choices[0]["player"]
+	elif ch["resume"] != -1:
+		priority = ch["resume"]
+	return true
 
 func damage_unit(u, amount, noncombat):
 	if amount <= 0 or u["doomed"]:
@@ -762,6 +994,7 @@ func damage_unit(u, amount, noncombat):
 		return 0
 	var dealt = min(amount, max(0, health_of(u)))
 	u["damage"] += amount
+	_queue_unit(u, "on_damaged", {"event_unit": u["uid"], "noncombat": noncombat})
 	if health_of(u) > 0:
 		var p = u["owner"]
 		_count(p, "allies_survived_damage", 1)
@@ -792,6 +1025,14 @@ func _check_deaths():
 	for p in range(2):
 		for u in players[p]["board"].duplicate():
 			if u["doomed"] or u["spent"] or health_of(u) <= 0:
+				# Deathless: the first time it would die, it stays with 1 Health and loses Deathless.
+				if has_kw(u, "deathless"):
+					_remove_kw(u, "deathless")
+					u["doomed"] = false
+					u["spent"] = false
+					u["damage"] = max(0, u["damage"] - (1 - health_of(u)))
+					_log("%s refuses to die" % card(u["card"])["name"])
+					continue
 				_queue_unit(u, "on_death", {}, p)
 				players[p]["board"].erase(u)
 				players[p]["dead"].append(u["card"])
@@ -889,9 +1130,7 @@ func _resolve_events():
 		used["round"] += 1
 		used["game"] += 1
 		uses[ev["key"]] = used
-		for e in ability["effects"]:
-			Effects.run(self, e, ev["ctx"])
-			_check_deaths()
+		Effects.run_list(self, ability["effects"], ev["ctx"])
 	events.clear()
 	_resolving = false
 
@@ -903,6 +1142,7 @@ func fail(message):
 func _settle():
 	_check_deaths()
 	_resolve_events()
+	_check_evolve()
 	for p in range(2):
 		for u in players[p]["board"]:
 			# A levelled form can have its own level-up, so a champion can climb several forms at once
@@ -915,6 +1155,31 @@ func _settle():
 	_resolve_events()
 	_check_deaths()
 	_check_winner()
+	# A pending choice takes priority; the player who had it gets it back after choosing.
+	if not choices.is_empty() and phase != "over":
+		close_choices()
+		if choices[0]["resume"] == -1:
+			choices[0]["resume"] = priority
+		priority = choices[0]["player"]
+	elif phase == "over":
+		choices.clear()
+
+# Evolve: +2|+2 once, when your other allies together have 6 or more different keywords.
+func _check_evolve():
+	for p in range(2):
+		for u in players[p]["board"]:
+			if u.get("evolved", false) or not has_kw(u, "evolve"):
+				continue
+			var seen = {}
+			for ally in players[p]["board"]:
+				if ally != u:
+					for kw in keywords_of(ally):
+						seen[kw] = true
+			if seen.size() >= EVOLVE_KEYWORDS:
+				u["evolved"] = true
+				u["power"] += 2
+				u["health"] += 2
+				_log("%s evolves" % card(u["card"])["name"])
 
 func _level_up(u, into):
 	var old = card(u["card"])

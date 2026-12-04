@@ -665,6 +665,15 @@ func _param(kind, v, extra, depth):
 		"string":
 			if typeof(v) != TYPE_STRING:
 				_err("expected text")
+		"hand":
+			if not Vocab.HAND_CARDS.has(v):
+				_err("unknown hand cards " + str(v))
+		"pick":
+			if not Vocab.PICKS.has(v):
+				_err("pick must be one of " + str(Vocab.PICKS.keys()))
+		"item":
+			if not _has(null, v, extra, "items"):
+				_err("unknown item " + str(v))
 
 const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div"]
 

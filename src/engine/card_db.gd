@@ -111,15 +111,44 @@ const MAX_ITEMS = 3
 
 # Content card ids only (no derived cards with items), for pickers and lists.
 func content_card_ids():
-	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP))
+	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP))
 
 static func base_of(id):
-	return str(id).get_slice(ITEM_SEP, 0)
+	return strip_mods(id).get_slice(ITEM_SEP, 0)
 
 static func items_on(id):
-	var parts = str(id).split(ITEM_SEP)
+	var parts = strip_mods(id).split(ITEM_SEP)
 	parts.remove_at(0)
 	return Array(parts)
+
+# ---------- hand changes ----------
+# A card in hand whose cost or stats were changed during a battle is a derived card too:
+# "<card id>~c-2,p1,h0" (cost, power, health changes). It exists only in hand; playing it
+# turns the changes into the unit's stats and the card id goes back to plain (see Combat.summon).
+const MOD_SEP = "~"
+
+static func strip_mods(id):
+	return str(id).get_slice(MOD_SEP, 0)
+
+static func mods_of(id):
+	var out = {"c": 0, "p": 0, "h": 0}
+	var s = str(id)
+	if not s.contains(MOD_SEP):
+		return out
+	for part in s.get_slice(MOD_SEP, 1).split(","):
+		if part.length() >= 2 and out.has(part[0]) and part.substr(1).is_valid_int():
+			out[part[0]] = int(part.substr(1))
+	return out
+
+# The id of `id` with extra hand changes added to the ones it already has ("" if it cannot be built).
+func with_mods(id, cost = 0, power = 0, health = 0):
+	var m = mods_of(id)
+	m["c"] += cost
+	m["p"] += power
+	m["h"] += health
+	var clean = strip_mods(id)
+	var out = clean if m["c"] == 0 and m["p"] == 0 and m["h"] == 0 else "%s%sc%d,p%d,h%d" % [clean, MOD_SEP, m["c"], m["p"], m["h"]]
+	return out if materialize(out) else ""
 
 # What an item can go on: "unit" (followers), "champion", "spell", "equipment", "landmark".
 func item_slot(card_id):
@@ -151,12 +180,31 @@ func why_no_item(card_id, item_id):
 func with_item(card_id, item_id):
 	if why_no_item(card_id, item_id) != "":
 		return ""
-	var id = str(card_id) + ITEM_SEP + item_id
-	return id if materialize(id) else ""
+	var id = strip_mods(card_id) + ITEM_SEP + item_id
+	if not materialize(id):
+		return ""
+	# Hand changes (cost, stats) stay on the card when it gets an item.
+	var m = mods_of(card_id)
+	return with_mods(id, m["c"], m["p"], m["h"]) if str(card_id).contains(MOD_SEP) else id
 
 # Makes sure a (possibly derived) card id exists in `cards`. Returns false if it cannot be built.
 func materialize(id):
 	if cards.has(id):
+		return true
+	if str(id).contains(MOD_SEP):
+		var clean = strip_mods(id)
+		if not materialize(clean):
+			return false
+		var m = mods_of(id)
+		var mc = cards[clean].duplicate(true)
+		mc["id"] = id
+		mc["cost"] = max(0, int(mc["cost"]) + m["c"])
+		if mc["type"] == "unit":
+			mc["power"] = max(0, int(mc.get("power", 0)) + m["p"])
+			mc["health"] = max(1, int(mc.get("health", 1)) + m["h"])
+		mc["hand_mods"] = m
+		mc["base_cost"] = int(cards[clean]["cost"])
+		cards[id] = mc
 		return true
 	var base_id = base_of(id)
 	if not cards.has(base_id):

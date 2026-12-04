@@ -1,7 +1,7 @@
 extends Button
 # A drawn card: frame, cost gem, procedural painted art, name plate, keyword tags, rules text and stat badges.
 # Everything is drawn in code from card data, so no image assets are needed (custom art can be added later).
-# info: name, cost, power, health, kind, type, text, keywords, id, base_power, base_health, damaged,
+# info: name, cost, power, health, kind, type, text, keywords, id, base_power, base_health, base_cost, damaged,
 #       countdown, status, subtitle, back (draw the card back instead).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
@@ -162,7 +162,11 @@ func _draw():
 		draw_circle(c, 14, Color("#0b1640"))
 		draw_circle(c, 11, Color("#14245e"))
 		draw_arc(c, 14, 0, TAU, 32, UITheme.GOLD, 2.0, true)
-		_center_text(str(info["cost"]), c, 16, Color.WHITE, true)
+		# Green when the cost was cut in hand, red when it went up.
+		var cost_col = Color.WHITE
+		if info.has("base_cost") and int(info["cost"]) != int(info["base_cost"]):
+			cost_col = Color("#7dff9a") if int(info["cost"]) < int(info["base_cost"]) else Color("#ff8a7a")
+		_center_text(str(info["cost"]), c, 16, cost_col, true)
 	# Item gems down the left edge, coloured by rarity.
 	var gems = info.get("items", [])
 	for i in range(gems.size()):

@@ -5,17 +5,18 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 
 ## Combat and rules
 - Done: turn structure (mana, spell mana, token, priority, rounds, mulligan, draw, board 6, hand 10, Nexus); attacks, blocks, Rally, Scout, free attacks; spell stack (Burst/Focus/Fast/Slow); equipment, landmarks, Countdown; level-ups (8 counters); transform, create, copy, summon, revive, recall, obliterate, kill; alternative victory, deck exhaustion, seeds and replay.
-- Partial: discard (top of deck only, no discard from hand, no Toss); Forge (buffs only, no Forge effect or trigger).
-- Missing: champion spells; card cost changes; Capture; Predict/Invoke/Manifest/Improvise-style effects; spell copying; choosing several targets.
+- Done (0.15): discard from hand and Toss; Forge effect and trigger; cost changes and buffs for cards in hand; give items to cards in hand; spell copying; Foresee (look at the top cards and choose one) and Conjure (choose 1 of 3 to create), with an in-battle choice picker.
+- Missing: champion spells; Capture; cost changes for cards still in the deck; choosing several targets.
 
 ## Keywords and archetypes
 - Done: 23 keywords (Challenger, Vulnerable, Overwhelm, Quick Attack, Double Attack, Tough, Barrier, SpellShield, Regeneration, Lifesteal, Elusive, Fearsome, Ephemeral, Last Breath, Fury, Scout, Immobile, Can't Block, Deep, Attune, Hallowed, Impact, Fated) plus Frostbite, Stun, Silence effects.
 - Partial: ticking bombs and frozen thralls (original Ticking Shard, Rime Thrall).
-- Missing: Formidable, Lurk, Augment, Evolve, Brash, Deathless, Spirit, Gloom, Titanic, Support; other archetypes (blade dance, celestial, moon weapons, world runes, sand soldiers, darkness, traps, boons, mecha units, stance swaps, weaponmasters, portals, mists, day/night, reputation, plunder, flow).
+- Done (0.15): Formidable, Titanic, Brash, Deathless, Spirit, Gloom, Augment, Evolve, Lurk, Support (34 keywords in all; our own rules, see EFFECT_ENGINE.md).
+- Missing: other archetypes (blade dance, celestial, moon weapons, world runes, sand soldiers, darkness, traps, boons, mecha units, stance swaps, weaponmasters, portals, mists, day/night, reputation, plunder, flow).
 
 ## Effect engine
 - Done: trigger/condition/target/effect/limit pipeline with loop guard; per round/battle/adventure limits; expressions, counters, scaling; imports validated, never run.
-- Partial: triggers (23; missing on block, on damage, on heal, on draw, on discard, on frostbite, on forge, on landmark destroyed, on battle won, on adventure finished); effects (32; missing cost changes, give items, gold in battle, duplicate landmarks, copy spells).
+- Partial: triggers (35; 0.15 added on block, ally blocks, on damaged, heal, draw, discard, create, Forge, Foresee, landmark destroyed, enemy Frostbitten, Support; missing on battle won, on adventure finished); effects (41; 0.15 added cost changes, hand buffs, give items, discard, Toss, Forge, copy spells, Foresee, Conjure; missing gold in battle, duplicate landmarks).
 
 ## Champions and progression
 - Done: full champion kit for all 7; levels 1-50 with editable rewards and template; XP, fragments, unlock rules.

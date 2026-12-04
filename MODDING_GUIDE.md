@@ -28,6 +28,17 @@ Champion with its own resource and several forms (0.12): raise a custom counter 
 ```
 Subtypes tag cards for conditions: `"subtypes":["soldier"]` plus a condition `{"type":"event_card_subtype","subtype":"soldier"}` on an ally_dies ability.
 
+Choices, hand changes and the 0.15 keywords:
+```json
+{"id":"base:seers_glance","name":"Seer's Glance","type":"spell","cost":1,"speed":"burst","text":"Foresee 3, then draw 1.",
+ "effects":[{"op":"foresee","amount":3},{"op":"draw","amount":1}]}
+{"id":"base:haggle","name":"Haggle","type":"spell","cost":1,"speed":"burst","text":"Reduce the cost of the costliest card in your hand by 2.",
+ "effects":[{"op":"reduce_cost","cards":"costliest_hand_card","amount":2}]}
+{"id":"base:echo_scribe","name":"Echo Scribe","type":"unit","cost":5,"power":3,"health":4,"text":"When you cast a spell: Cast a copy of it (once per round).",
+ "abilities":[{"trigger":"spell_cast","restriction":{"per_round":1},"effects":[{"op":"copy_spell"}]}]}
+```
+A Support unit: `"keywords":["support"]` plus an `on_support` ability whose `event_unit` is the ally attacking to its right.
+
 Card item (0.13), in items.json:
 ```json
 {"id":"base:item_spark_gem","name":"Spark Gem","rarity":"rare","text":"When summoned, deal 1 to the enemy Nexus.",

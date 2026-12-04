@@ -209,7 +209,45 @@ static func _extreme(c, ids, highest):
 
 # ---------- effects ----------
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
-	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats"]
+	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge"]
+
+# Hand positions an effect changes. Picks of one card are deterministic apart from the random one.
+static func hand_indices(c, which, p):
+	var hand = c.players[p]["hand"]
+	var all = range(hand.size())
+	match which:
+		"hand":
+			return all
+		"hand_units":
+			return all.filter(func(i): return c.card(hand[i])["type"] == "unit")
+		"hand_spells":
+			return all.filter(func(i): return c.card(hand[i])["type"] == "spell")
+		"hand_champions":
+			return all.filter(func(i): return c.card(hand[i]).get("champion", false))
+		"random_hand_card":
+			return [] if hand.is_empty() else [c.rng.next_int(hand.size())]
+		"newest_hand_card":
+			return [] if hand.is_empty() else [hand.size() - 1]
+		"costliest_hand_card":
+			var best = -1
+			for i in all:
+				if best == -1 or c.card(hand[i])["cost"] > c.card(hand[best])["cost"]:
+					best = i
+			return [] if best == -1 else [best]
+	c.fail("Unknown hand cards: " + str(which))
+	return []
+
+# Runs a list of effects in order. When one of them asks a player to choose (Foresee, Conjure), the rest
+# of the list waits and runs after the choice (Combat.defer); the rest of the engine carries on.
+static func run_list(c, list, ctx, depth = 0):
+	for i in range(list.size()):
+		run(c, list[i], ctx, depth)
+		c._check_deaths()
+		if c.choice_open():
+			c.defer(list.slice(i + 1), ctx)
+			break
+	if depth == 0:
+		c.close_choices()
 
 static func run(c, effect, ctx, depth = 0):
 	if depth > MAX_DEPTH:
@@ -228,7 +266,7 @@ static func run(c, effect, ctx, depth = 0):
 				c.summon(p, effect["card"])
 		"create":
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
-				c.add_to_hand(p, effect["card"])
+				c.create_in_hand(p, effect["card"])
 		"shuffle_into_deck":
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				var deck = c.players[p]["deck"]
@@ -266,18 +304,43 @@ static func run(c, effect, ctx, depth = 0):
 		"repeat":
 			var times = min(MAX_REPEAT, value(c, effect.get("times", 1), ctx))
 			for i in range(times):
-				for e in effect["effects"]:
-					run(c, e, ctx, depth + 1)
-					c._check_deaths()
+				run_list(c, effect["effects"], ctx, depth + 1)
+				if c.choice_open():
+					var rest = []
+					for k in range(times - i - 1):
+						rest.append_array(effect["effects"])
+					c.defer(rest, ctx)
+					return
 		"sequence":
-			for e in effect["effects"]:
-				run(c, e, ctx, depth + 1)
-				c._check_deaths()
+			run_list(c, effect["effects"], ctx, depth + 1)
 		"choose_random":
 			var options = effect["options"]
 			if not options.is_empty():
-				for e in options[c.rng.next_int(options.size())]:
-					run(c, e, ctx, depth + 1)
+				run_list(c, options[c.rng.next_int(options.size())], ctx, depth + 1)
+		"reduce_cost":
+			for i in hand_indices(c, effect.get("cards", "hand"), p):
+				c.change_hand_card(p, i, -amount, 0, 0)
+		"buff_hand":
+			var pw = value(c, effect.get("power", 0), ctx)
+			var hp = value(c, effect.get("health", 0), ctx)
+			for i in hand_indices(c, effect.get("cards", "hand"), p):
+				if c.card(c.players[p]["hand"][i])["type"] == "unit":
+					c.change_hand_card(p, i, 0, pw, hp)
+		"give_item":
+			for i in hand_indices(c, effect.get("cards", "hand"), p):
+				var added = c.db.with_item(c.players[p]["hand"][i], effect.get("item", ""))
+				if added != "":
+					c.players[p]["hand"][i] = added
+		"discard":
+			c.discard(p, amount, effect.get("pick", "cheapest"))
+		"toss":
+			c.toss(p, amount)
+		"copy_spell":
+			c.copy_spell(p, ctx)
+		"foresee":
+			c.foresee(p, amount)
+		"conjure":
+			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1)
 		_:
 			if TARGETED_OPS.has(effect["op"]):
 				var list = targets(c, effect["target"], ctx)
@@ -294,7 +357,10 @@ static func _on_target(c, effect, t, ctx, amount):
 			"damage":
 				c.damage_nexus(side, amount)
 			"heal":
+				var before = c.players[side]["nexus"]
 				c.heal_nexus(side, amount)
+				if c.players[side]["nexus"] > before and side == p:
+					c.healed(p, -1)
 			"drain":
 				c.heal_nexus(p, c.damage_nexus(side, amount))
 		return
@@ -311,7 +377,10 @@ static func _on_target(c, effect, t, ctx, amount):
 		"damage":
 			c.damage_unit(u, amount, true)
 		"heal":
-			u["damage"] = max(0, u["damage"] - amount)
+			var healed = min(u["damage"], max(0, amount))
+			u["damage"] -= healed
+			if healed > 0 and u["owner"] == p:
+				c.healed(p, u["uid"])
 		"drain":
 			c.heal_nexus(p, c.damage_unit(u, amount, true))
 		"buff":
@@ -333,10 +402,18 @@ static func _on_target(c, effect, t, ctx, amount):
 		"remove_keyword":
 			c._remove_kw(u, effect["keyword"])
 		"frostbite":
+			if c.has_kw(u, "titanic"):
+				return
 			u["frozen"] = true
+			if u["owner"] != p:
+				c.frostbit_enemy(p, u["uid"])
 		"stun":
+			if c.has_kw(u, "titanic"):
+				return
 			u["stunned"] = true
 			c.remove_from_combat(u["uid"])
+		"forge":
+			c.forge(u, max(1, amount))
 		"kill":
 			u["doomed"] = true
 		"silence":
@@ -348,4 +425,10 @@ static func _on_target(c, effect, t, ctx, amount):
 		"transform":
 			c.transform(u, effect["card"])
 		"create_copy":
-			c.add_to_hand(p, u["card"])
+			c.create_in_hand(p, u["card"])
+
+# How many hand cards an effect would change, without rolling the random pick (for the AI).
+static func hand_indices_preview(c, which, p):
+	if which == "random_hand_card":
+		return min(1, c.players[p]["hand"].size())
+	return hand_indices(c, which, p).size()

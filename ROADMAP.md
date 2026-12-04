@@ -5,7 +5,7 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 2 Combat prototype
 [x] mana [x] cards/units [x] attack/block [x] spells [x] priority [x] Nexus [x] basic AI [x] test encounter
 ## Phase 3 Effect engine
-[x] triggers/conditions/targets/queue [~] keywords (23 of the brief's list) [~] champion level-up (3 counters) [x] equipment [x] landmarks/countdown [x] expressions and scaling [x] custom counters [ ] multi-target choice [ ] cost modifiers
+[x] triggers/conditions/targets/queue [x] keywords (34; the brief's list done in 0.15) [~] champion level-up (3 counters) [x] equipment [x] landmarks/countdown [x] expressions and scaling [x] custom counters [ ] multi-target choice [x] cost modifiers in hand (0.15) [x] discard/Toss/Forge/spell copies/Foresee/Conjure (0.15)
 ## Phase 4 Path of Champions play
 [~] roster (14 original champions; batch 1 in 0.11, batch 2 from Thomas's concepts in 0.12) [x] star powers [x] relics (inventory, slots, loadouts) [x] items (0.13) [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (1, power-based mechanic) [x] events [ ] random maps [ ] revive tokens
 ## Phase 5 Progression
@@ -17,7 +17,7 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 
 ## Next milestones (from the 0.11 gap audit, COVERAGE.md)
 1. Card items: item system, starting-deck items, item stops, card item editor (done in 0.13); reward editor and settings (done in 0.14).
-2. Missing rules words: cost changes, discard and Toss, several targets, spell copying, Forge effect, Predict-style effects (original names), missing triggers, 10 missing keywords.
+2. Missing rules words (done in 0.15 except choosing several targets and deck cost changes).
 3. Roster batches 2 and 3 (11+ original factions), more relics and adventure powers.
 4. Adventures 2-5 up to Nightmare, boss phases, missing stop types.
 5. Support champions, revive tokens, rerolls, saved relic builds.

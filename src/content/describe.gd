@@ -55,6 +55,12 @@ static func effect(db, e) -> String:
 				shown = db.keywords[v]["name"] if db.keywords.has(v) else str(v)
 			"card", "unit_card":
 				shown = _card_name(db, v)
+			"hand":
+				shown = Vocab.HAND_CARDS.get(v, "?")
+			"pick":
+				shown = Vocab.PICKS.get(v if v != null else "cheapest", "?")
+			"item":
+				shown = db.items[v]["name"] if db.items.has(v) else str(v)
 			"duration":
 				shown = "this round" if v == "round" or (v == null and e["op"] == "buff") else ""
 			"side":
@@ -69,7 +75,11 @@ static func effect(db, e) -> String:
 			_:
 				shown = str(v) if v != null else ""
 		text = text.replace("{%s}" % name, shown)
-	text = text.strip_edges().replace("  ", " ")
+	if e["op"] == "conjure" and e.has("max_cost"):
+		text = text.replace(" cards to", " cards costing %s or less to" % value(db, e["max_cost"]))
+	while text.contains("  "):
+		text = text.replace("  ", " ")
+	text = text.strip_edges()
 	var conds = e.get("conditions", [])
 	if not conds.is_empty():
 		text = "If %s: %s" % [conditions(db, conds), text]

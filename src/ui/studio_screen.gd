@@ -1042,7 +1042,23 @@ func _param_editor(form, d, name, kind_name, depth, required):
 		"side":
 			_option(row, ["enemy", "own"], d.get(name, "enemy"), func(x): d[name] = x; commit())
 		"card_type":
-			_option(row, Vocab.CARD_TYPES, d.get(name, "unit"), func(x): d[name] = x; commit())
+			if required:
+				_option(row, Vocab.CARD_TYPES, d.get(name, "unit"), func(x): d[name] = x; commit())
+			else:
+				_option(row, [""] + Vocab.CARD_TYPES, d.get(name, ""), func(x):
+					if x == "":
+						d.erase(name)
+					else:
+						d[name] = x
+					commit(), "(any)")
+		"hand":
+			_labeled_option(row, Vocab.HAND_CARDS.keys(), Vocab.HAND_CARDS, d.get(name, "hand"), func(x): d[name] = x; commit())
+		"pick":
+			_labeled_option(row, Vocab.PICKS.keys(), Vocab.PICKS, d.get(name, "cheapest"), func(x): d[name] = x; commit())
+		"item":
+			var item_ids = db().items.keys()
+			item_ids.sort()
+			_option(row, item_ids, d.get(name, ""), func(x): d[name] = x; commit())
 		"compare":
 			_option(row, Vocab.COMPARE_OPS, d.get(name, ">="), func(x): d[name] = x; commit())
 		"counter", "string":

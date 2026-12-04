@@ -22,7 +22,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.14.0"
+const VERSION = "0.15.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -737,6 +737,8 @@ func _build_overlays():
 	var overlay = Control.new()
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen_root.add_child(overlay)
+	if _my_choice():
+		_choice_panel(overlay)
 	inspect_panel = PanelContainer.new()
 	inspect_panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), UITheme.GOLD_DIM, Color(0, 0, 0, 0.6), 1, 10, 16))
 	inspect_panel.custom_minimum_size = Vector2(300, 0)
@@ -791,6 +793,46 @@ func _build_overlays():
 		var t = banner.create_tween().set_parallel(true)
 		t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.tween_property(banner, "modulate:a", 1.0, 0.3)
+
+# Foresee and Conjure ask the player to pick a card; the battle waits until they do.
+func _my_choice():
+	return game != null and not game.choices.is_empty() and game.choices[0]["player"] == ME and game.phase != "over"
+
+func _choice_panel(overlay):
+	var ch = game.choices[0]
+	var shade = ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.55)
+	shade.position = Vector2(0, 0)
+	shade.size = Vector2(1280, 720)
+	overlay.add_child(shade)
+	var panel = PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.97), UITheme.GOLD, Color(0, 0, 0, 0.7), 2, 12, 18))
+	overlay.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	var title = _add_label(v, "FORESEE" if ch["kind"] == "top" else "CONJURE", 24)
+	UITheme.heading(title, 24)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var hint = _add_label(v, "Choose the card to put on top of your deck." if ch["kind"] == "top" else "Choose a card to create in your hand.", 14, UITheme.DIM)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(row)
+	var card_size = Vector2(150, 210)
+	for i in range(ch["options"].size()):
+		var holder = Control.new()
+		holder.custom_minimum_size = card_size
+		row.add_child(holder)
+		var id = ch["options"][i]
+		_card_widget(holder, _card_info(id), "playable", card_size, false, _on_choose.bind(i), CardView.details(game, ME, id))
+	var w = 60 + ch["options"].size() * (card_size.x + 16)
+	panel.position = Vector2((1280 - w) / 2.0, 170)
+	panel.custom_minimum_size = Vector2(w, 0)
+
+func _on_choose(i):
+	_do({"type": "choose", "player": ME, "index": i})
 
 var tool_side = 0
 var tool_card = ""
@@ -920,6 +962,13 @@ func _card_info(id):
 		out["subtitle"] = CardView.subtype_line(data)
 	if data.has("countdown"):
 		out["countdown"] = data["countdown"]
+	# A card changed in hand shows its new cost and stats against the plain card.
+	if data.has("hand_mods"):
+		var plain = db.cards[db.strip_mods(id)]
+		out["base_cost"] = plain["cost"]
+		if data["type"] == "unit":
+			out["base_power"] = plain["power"]
+			out["base_health"] = plain["health"]
 	return out
 
 # Item gems on a card: [{name, rarity}].
@@ -993,6 +1042,8 @@ func _prompt():
 		return "VICTORY!" if game.winner == ME else "DEFEAT"
 	if game.phase == "mulligan":
 		return "Mulligan: click any cards you want to swap, then confirm."
+	if _my_choice():
+		return "Choose one of the cards."
 	if game.priority != ME:
 		return "Waiting for the enemy."
 	if selected_hand != -1:
@@ -1024,6 +1075,8 @@ func _primary():
 		return ["AGAIN", start_config.bind(battle_config), false]
 	if game.phase == "mulligan":
 		return ["KEEP" if mulligan_pick.is_empty() else "SWAP %d" % mulligan_pick.size(), _on_confirm_mulligan, true]
+	if _my_choice():
+		return ["CHOOSE", null, false]
 	if game.priority != ME:
 		return ["WAIT", null, false]
 	if selected_hand != -1:
@@ -1042,7 +1095,7 @@ func _build_controls(box):
 				_bar_button(box, "Back to studio", show_studio)
 			_bar_button(box, "Main menu", show_menu)
 		return
-	if game.phase == "mulligan" or game.priority != ME or selected_hand != -1:
+	if game.phase == "mulligan" or game.priority != ME or selected_hand != -1 or _my_choice():
 		return
 	if not _defending() and game.can_attack(ME):
 		var all = _bar_button(box, "Select all", _on_select_all)
@@ -1348,6 +1401,25 @@ func screenshot_setup(scenario):
 			while steps < 400 and game.phase != "over" and not (game.round_num >= 5 and game.priority == ME and game.phase == "main"):
 				steps += 1
 				_do(bot.choose(game, ME))
+		"choice", "cards_rules":
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			game.players[ME]["hand"] = ["base:wild_conjuring", "base:haggle", "base:letters_home", "base:colossus", "base:reed_stalker", "base:oathstone_golem"]
+			game.players[ME]["gems"] = 10
+			game.players[ME]["mana"] = 10
+			game.priority = ME
+			if scenario == "choice":
+				_do({"type": "play", "player": ME, "index": 0})
+				_advance()
+			else:
+				_do({"type": "play", "player": ME, "index": 1})
+				_do({"type": "play", "player": ME, "index": 1})
+				if game.priority != ME:
+					_advance()
+				var g = game
+				if not g.stack.is_empty():
+					g.apply({"type": "pass", "player": FOE})
+				_refresh()
 		"sandbox", "sandbox_battle":
 			show_sandbox()
 			sandbox_ui.load_encounter("base:enc_showcase")

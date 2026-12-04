@@ -1,4 +1,7 @@
 # Test report (2026-12-04)
+## Version 0.15 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 1375 checks, 0 failures, 114 tests (new: cost cuts and hand buffs carried onto the board, items plus hand changes, give_item; discard, Toss skipping champions, Forge with and without equipment, draw/discard/heal/landmark/create/Forge/Frostbite triggers, on_block; all 10 new keywords; Foresee waits and the draw takes the chosen card, Conjure filters and priority return, AI answers choices, choices refused for the other side, spell copies once per round and not counted as casts, choices in the replay history; validator and card text for the new words; battle screen choice picker and changed costs). Python: 21 passed. Simulation (20 runs per champion) completes without engine errors; win rates are in the same range as 0.14. Screens checked: Conjure picker, hand with changed costs.
+
 ## Version 0.14 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 1228 checks, 0 failures, 108 tests (new: reward profile chosen in Settings changes adventure payouts; studio reward profile saved in the user pack and validated; relics paid out on a win; settings saved on the profile). Python: 21 passed, content validator passes. Screens checked: Settings, studio Rewards tab, menu.
 
