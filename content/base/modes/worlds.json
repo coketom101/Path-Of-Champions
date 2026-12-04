@@ -10,15 +10,37 @@
       "description": "A world adventure in three chapters: the Ashen Road, the frozen passes of Frostmere and the Undercity below Gearhaven, as one long run. Your deck, powers, gold and support champions carry from chapter to chapter. Each chapter banks a reward you keep even if the run falls later, and the start of every chapter is a checkpoint you can go back to twice.",
       "difficulty": 3,
       "columns": 8,
-      "chapters": ["base:adv_ashen_road", "base:adv_frostmere", "base:adv_undercity"],
+      "chapters": [
+        "base:adv_ashen_road",
+        "base:adv_frostmere",
+        "base:adv_undercity"
+      ],
       "checkpoints": 2,
       "chapter_heal": 10,
       "chapter_rewards": [
-        {"fragments": 10, "gemstones": 30, "stardust": 40},
-        {"fragments": 15, "gemstones": 45, "stardust": 60}
+        {
+          "fragments": 10,
+          "gemstones": 30,
+          "stardust": 40
+        },
+        {
+          "fragments": 15,
+          "gemstones": 45,
+          "stardust": 60
+        }
       ],
-      "rewards": {"win": {"fragments": 45, "gemstones": 120, "stardust": 180, "star_crystals": 2, "wild_fragments": 15}},
-      "unlock": {"adventures_won": 1}
+      "rewards": {
+        "win": {
+          "fragments": 45,
+          "gemstones": 120,
+          "stardust": 180,
+          "star_crystals": 2,
+          "wild_fragments": 15
+        }
+      },
+      "unlock": {
+        "adventures_won": 1
+      }
     },
     {
       "id": "base:world_crown_descent",
@@ -29,15 +51,130 @@
       "description": "A harder world adventure: down through the Undercity and the Rift Below to the Crown of Ash. One checkpoint for the whole road, bigger chapter rewards and a Nova Crystal at the end.",
       "difficulty": 5,
       "columns": 9,
-      "chapters": ["base:adv_undercity", "base:adv_rift_below", "base:adv_crown_of_ash"],
+      "chapters": [
+        "base:adv_undercity",
+        "base:adv_rift_below",
+        "base:adv_crown_of_ash"
+      ],
       "checkpoints": 1,
       "chapter_heal": 8,
       "chapter_rewards": [
-        {"fragments": 15, "gemstones": 50, "stardust": 70},
-        {"fragments": 20, "gemstones": 70, "stardust": 100, "star_crystals": 1}
+        {
+          "fragments": 15,
+          "gemstones": 50,
+          "stardust": 70
+        },
+        {
+          "fragments": 20,
+          "gemstones": 70,
+          "stardust": 100,
+          "star_crystals": 1
+        }
       ],
-      "rewards": {"win": {"fragments": 60, "gemstones": 200, "stardust": 300, "star_crystals": 2, "nova_crystals": 1, "wild_fragments": 25}},
-      "unlock": {"adventures_won": 3}
+      "rewards": {
+        "win": {
+          "fragments": 60,
+          "gemstones": 200,
+          "stardust": 300,
+          "star_crystals": 2,
+          "nova_crystals": 1,
+          "wild_fragments": 25
+        }
+      },
+      "unlock": {
+        "adventures_won": 3
+      }
+    },
+    {
+      "id": "base:world_wildwater",
+      "name": "The Wildwater Road",
+      "kind": "world",
+      "order": 15,
+      "art": "thornwild",
+      "description": "A gentler world adventure in three chapters: through the Thornwild, along the Saltspire shallows and into the Hollowfen marsh. Your deck, powers, gold and support champions carry from chapter to chapter, each chapter banks a reward, and you can go back to a chapter's start twice.",
+      "difficulty": 2,
+      "columns": 8,
+      "chapters": [
+        "base:adv_thornwild_ramble",
+        "base:adv_saltspire_shallows",
+        "base:adv_hollowfen_vigil"
+      ],
+      "checkpoints": 2,
+      "chapter_heal": 10,
+      "chapter_rewards": [
+        {
+          "fragments": 10,
+          "gemstones": 30,
+          "stardust": 40
+        },
+        {
+          "fragments": 15,
+          "gemstones": 45,
+          "stardust": 60
+        }
+      ],
+      "rewards": {
+        "win": {
+          "fragments": 45,
+          "gemstones": 120,
+          "stardust": 180,
+          "star_crystals": 2,
+          "wild_fragments": 15
+        }
+      },
+      "unlock": {
+        "adventures_won": 1
+      }
+    },
+    {
+      "id": "base:world_iron_descent",
+      "name": "The Iron Descent",
+      "kind": "world",
+      "order": 16,
+      "art": "iron_dominion",
+      "description": "The longest world adventure: four chapters from the Starweald observatory across the Iron March and down through the Deep Forge to the Blood Pits. Two checkpoints for the whole road, rich chapter rewards and a Nova Crystal at the end.",
+      "difficulty": 5,
+      "columns": 9,
+      "chapters": [
+        "base:adv_starweald_observatory",
+        "base:adv_iron_march",
+        "base:adv_deep_forge",
+        "base:adv_blood_pits"
+      ],
+      "checkpoints": 2,
+      "chapter_heal": 8,
+      "chapter_rewards": [
+        {
+          "fragments": 15,
+          "gemstones": 50,
+          "stardust": 70
+        },
+        {
+          "fragments": 20,
+          "gemstones": 70,
+          "stardust": 100,
+          "star_crystals": 1
+        },
+        {
+          "fragments": 25,
+          "gemstones": 90,
+          "stardust": 130,
+          "star_crystals": 1
+        }
+      ],
+      "rewards": {
+        "win": {
+          "fragments": 80,
+          "gemstones": 260,
+          "stardust": 400,
+          "star_crystals": 3,
+          "nova_crystals": 1,
+          "wild_fragments": 35
+        }
+      },
+      "unlock": {
+        "adventures_won": 3
+      }
     }
   ]
 }
