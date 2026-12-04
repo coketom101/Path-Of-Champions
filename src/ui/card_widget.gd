@@ -7,9 +7,13 @@ extends Button
 #   spells     the picture sits in a pointed arch whose keystone and frame show the speed (colour and glyph)
 #   landmarks  the picture sits behind a battlement skyline
 #   equipment  the picture sits in a shield
-# Compact cards (board units) keep the art, the name banner, keywords and big stats, without rules text.
+# Compact cards keep the art, the name banner, keywords and big stats, without rules text.
+# Board tiles (compact cards with info.tile: units and landmarks on the battle board) show only the picture in a
+# landscape frame, with Power and Health set on the edge that faces the centre line (info.stats_edge "top" or
+# "bottom"), keyword icons on the other edge, and each keyword's own look (keyword_fx.gd) on and around it.
 # info: name, cost, power, health, kind, type, text, keywords, id, base_power, base_health, base_cost, damaged,
-#       countdown, status, subtitle, speed, items, art, art_file, back (draw the card back instead), art_only.
+#       countdown, status, subtitle, speed, items, art, art_file, back (draw the card back instead), art_only,
+#       tile, stats_edge, keyword_ids, fx_status (board tiles).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 
@@ -20,6 +24,7 @@ const SPEED_COLORS = {"burst": Color("#ffb54a"), "fast": Color("#b88cff"), "slow
 # Sky palettes for the art: [top, horizon, glow]
 const Motifs = preload("res://src/ui/art_motifs.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 	"champion": [Color("#2a1a12"), Color("#b8742c"), Color("#ffe2a0")],
 	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
@@ -35,6 +40,11 @@ static var keyword_names = []   # every loaded keyword's name, for highlighting 
 var info = {}
 var mark = "none"
 var compact = false    # board units: no rules text, bigger stats
+var tile = false       # a board tile: picture, stats and keyword looks only (see the top of this file)
+var fx_styles = []     # the keyword looks this tile shows (KeywordFx.styles_for)
+var fx_time = 0.0      # seconds the keyword looks have been moving
+var _fx_seed = 0
+var _fx_wait = 0.0
 var dim = false
 var text_label
 var name_label         # hidden: holds the shown name for code that reads it (the name is drawn in _draw)
@@ -61,6 +71,7 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	info = card_info
 	mark = card_mark
 	compact = is_compact
+	tile = compact and info.get("tile", false)
 	text = ""
 	flat = true
 	focus_mode = Control.FOCUS_NONE
@@ -91,7 +102,21 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	mouse_entered.connect(func(): _hover(true))
 	mouse_exited.connect(func(): _hover(false))
 	_layout()
+	_update_fx()
 	return self
+
+# The keyword looks follow the card's keywords and statuses; moving looks redraw the tile about 30 times a second.
+func _update_fx():
+	fx_styles = KeywordFx.styles_for(info.get("keyword_ids", []), info.get("fx_status", [])) if tile else []
+	_fx_seed = hash(str(info.get("uid", info.get("id", ""))))
+	set_process(KeywordFx.animated(fx_styles))
+
+func _process(delta):
+	fx_time += delta
+	_fx_wait -= delta
+	if _fx_wait <= 0.0:
+		_fx_wait = 1.0 / 30.0
+		queue_redraw()
 
 # Shows another face of the card (a champion's level-up flip): name, text, art and stats from `face`.
 func show_face(face):
@@ -101,6 +126,7 @@ func show_face(face):
 	if text_label != null:
 		text_label.text = body_bbcode()
 		_layout()
+	_update_fx()
 	queue_redraw()
 
 # The keyword line, status lines, rules text and item names as BBCode (tests read it).
@@ -170,6 +196,12 @@ func _layout():
 	var bh = _banner_h()
 	var margin = 9.0 * s
 	text_label.position = Vector2(margin, 0)
+	text_label.visible = not tile
+	if tile:
+		panel_top = tile_frame().get_center().y
+		pivot_offset = size / 2
+		queue_redraw()
+		return
 	if compact:
 		# Keywords and status sit just above the banner, which sits low so the art stays big.
 		panel_top = h - 17.0 * s
@@ -272,6 +304,9 @@ func _draw():
 	var rect = Rect2(Vector2.ZERO, size)
 	var s = k()
 	var radius = 10.0 * s
+	if tile and not info.get("back", false):
+		_draw_tile()
+		return
 	if MARK_COLORS.has(mark):
 		var glow = UITheme.mark_color(mark)
 		for i in range(4):
@@ -377,6 +412,127 @@ func _draw():
 		_center_text(type_line, Vector2(size.x / 2, size.y - 8.0 * s), int(round(8.5 * s)), Color(frame.lightened(0.25), 0.95), true)
 	if dim:
 		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), rect)
+
+# ---------- board tiles ----------
+# Radius of a tile's stat badges; the framed picture leaves room for them above and below.
+func tile_badge_r() -> float:
+	return clamp(size.x * 0.1, 8.0, 16.0)
+
+# The framed picture of a board tile: the whole width, inset at top and bottom by most of a badge.
+func tile_frame() -> Rect2:
+	var e = tile_badge_r() * 0.9
+	return Rect2(0, e, size.x, max(8.0, size.y - 2.0 * e))
+
+func _draw_tile():
+	var frame_r = tile_frame()
+	var s = clamp(size.x / 130.0, 0.55, 2.0)
+	var radius = clamp(size.x * 0.08, 5.0, 14.0)
+	var frame = frame_color()
+	var champ = _kind() == "champion"
+	var t = fx_time if KeywordFx.level == "full" else 0.0
+	KeywordFx.draw(self, frame_r, fx_styles, "under", t, _fx_seed)
+	if MARK_COLORS.has(mark):
+		var glow = UITheme.mark_color(mark)
+		for i in range(4):
+			draw_style_box(_rounded(Color(glow, 0.12 + 0.09 * i), Color(0, 0, 0, 0), 0, radius + 4), frame_r.grow(8 - i * 2))
+	draw_style_box(_rounded(Color(0, 0, 0, 0.5), Color(0, 0, 0, 0), 0, radius + 2), Rect2(frame_r.position + Vector2(2, 4), frame_r.size))
+	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, radius), frame_r)
+	var art = frame_r.grow(-3.0 * s)
+	_draw_tile_art(art)
+	KeywordFx.draw(self, art, fx_styles, "over", t, _fx_seed)
+	# Frame: bright steel for units, a gold double rim for champions, the type colour for landmarks.
+	var rim = Color("#c9d2ee") if _kind() == "unit" else frame
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color("#1a2040"), int(round(4.0 * s)), radius), frame_r)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(rim, 0.95), int(round((2.0 if not champ else 2.5) * s)), radius), frame_r)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.16), 1, max(2, radius - 3)), frame_r.grow(-3.0 * s))
+	if champ:
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.6), 1, max(2, radius - 4)), frame_r.grow(-4.5 * s))
+	KeywordFx.draw(self, frame_r, fx_styles, "frame", t, _fx_seed)
+	var stats_top = str(info.get("stats_edge", "bottom")) == "top"
+	var stat_y = frame_r.position.y if stats_top else frame_r.end.y
+	var icon_y = frame_r.end.y if stats_top else frame_r.position.y
+	if champ:
+		# a champion's crest sits between its stats
+		_draw_crest(Vector2(frame_r.get_center().x, stat_y + 4.0 * s), frame)
+	# Item gems down the left edge, coloured by rarity.
+	var gems = info.get("items", [])
+	for i in range(min(gems.size(), 4)):
+		var gc = Vector2(frame_r.position.x + 9.0 * s, frame_r.get_center().y + (i - (min(gems.size(), 4) - 1) / 2.0) * 13.0 * s)
+		var gcol = ITEM_COLORS.get(gems[i].get("rarity", "common"), ITEM_COLORS["common"])
+		var g = 5.5 * s
+		draw_colored_polygon(PackedVector2Array([gc + Vector2(0, -g), gc + Vector2(g * 0.83, 0), gc + Vector2(0, g), gc + Vector2(-g * 0.83, 0)]), Color(0, 0, 0, 0.6))
+		g = 4.5 * s
+		draw_colored_polygon(PackedVector2Array([gc + Vector2(0, -g), gc + Vector2(g * 0.8, 0), gc + Vector2(0, g), gc + Vector2(-g * 0.8, 0)]), gcol)
+	_tile_icons(Vector2(frame_r.get_center().x, icon_y), s)
+	# Power and Health sit on the corners of the edge that faces the centre line.
+	var r = tile_badge_r()
+	if info.has("power"):
+		var pc = Vector2(r + 1.0, stat_y)
+		var buffed_p = int(info["power"]) > int(info.get("base_power", info["power"]))
+		_power_badge(pc, r)
+		_center_text(str(info["power"]), pc, int(round(r * 1.25)), UITheme.good() if buffed_p else Color.WHITE, true)
+	if info.has("health"):
+		var hc = Vector2(size.x - r - 1.0, stat_y)
+		var hr = r * (1.0 + 0.45 * stat_pop)
+		_health_badge(hc, hr)
+		var col = Color.WHITE
+		if info.get("damaged", false):
+			col = UITheme.bad().lightened(0.3)
+		elif int(info["health"]) > int(info.get("base_health", info["health"])):
+			col = UITheme.good()
+		_center_text(str(info["health"]), hc, int(round(r * 1.25 * (1.0 + 0.5 * stat_pop))), col, true)
+	if int(info.get("countdown", -1)) >= 0:
+		var cc = Vector2(frame_r.get_center().x, stat_y)
+		var cr = r * 0.95
+		draw_circle(cc, cr + 1, Color(0, 0, 0, 0.5))
+		draw_circle(cc, cr, Color("#2a1206"))
+		draw_arc(cc, cr, 0, TAU, 32, UITheme.GOLD, 2, true)
+		_center_text(str(info["countdown"]), cc, int(round(r * 1.1)), UITheme.GOLD_BRIGHT, true)
+	KeywordFx.draw(self, frame_r, fx_styles, "top", t, _fx_seed)
+	if dim:
+		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), frame_r)
+
+# The picture, cropped to the landscape tile around the upper middle of the art, where faces usually are.
+func _draw_tile_art(art):
+	var picture = card_texture(str(info.get("art_file", "")), size.x, is_inside_tree())
+	if picture != null:
+		_draw_cover(picture, art, 0.22)
+		for i in range(5):
+			var f = float(i) / 5.0
+			draw_rect(Rect2(art.position.x, art.end.y - 10 + 10 * f, art.size.x, 10.0 / 5.0 + 1), Color(0.02, 0.03, 0.09, f * 0.5))
+		return
+	_draw_art(art)
+
+# Keyword icons in a dark capsule on the tile's edge (at most four, then "+n"); stacking keywords show their count.
+func _tile_icons(at: Vector2, s: float):
+	var ids = info.get("keyword_ids", [])
+	var names = info.get("keywords", [])
+	if ids.is_empty():
+		return
+	var shown = min(ids.size(), 4)
+	var more = ids.size() - shown
+	var icon = 15.0 * s
+	var gap = 2.0 * s
+	var w = shown * icon + (shown - 1) * gap + 8.0 * s + (12.0 * s if more > 0 else 0.0)
+	var h = icon + 6.0 * s
+	var box = Rect2(at - Vector2(w / 2, h / 2), Vector2(w, h))
+	draw_style_box(_rounded(Color(0.02, 0.03, 0.10, 0.92), Color(UITheme.GOLD, 0.55), 1, int(h / 2)), box)
+	for i in range(shown):
+		var c = Vector2(box.position.x + 4.0 * s + icon / 2 + i * (icon + gap), at.y)
+		var tex = texture(ArtFolder.keyword_icon(str(ids[i])))
+		if tex != null:
+			draw_texture_rect(tex, Rect2(c - Vector2(icon, icon) / 2, Vector2(icon, icon)), false)
+		else:
+			var g = icon * 0.4
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g), c + Vector2(g, 0), c + Vector2(0, g), c + Vector2(-g, 0)]), Color(UITheme.GOLD, 0.9))
+		var label = str(names[i]) if i < names.size() else ""
+		var parts = label.split(" ")
+		if parts.size() > 1 and parts[-1].is_valid_int():
+			var nc = c + Vector2(icon * 0.38, icon * 0.32)
+			draw_circle(nc, 5.0 * s, Color(0.02, 0.03, 0.10, 0.95))
+			_center_text(parts[-1], nc, int(round(9.0 * s)), UITheme.GOLD_BRIGHT, true)
+	if more > 0:
+		_center_text("+%d" % more, Vector2(box.end.x - 9.0 * s, at.y), int(round(10.0 * s)), UITheme.GOLD_BRIGHT, true)
 
 # The name banner: a ribbon with pointed ends across the card at height y.
 func _banner(y, frame, champ):
