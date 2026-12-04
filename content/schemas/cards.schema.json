@@ -1079,6 +1079,96 @@
           "additionalProperties": false
         }
       ]
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "rarity",
+        "applies_to",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rarity": {
+          "enum": [
+            "common",
+            "rare",
+            "epic",
+            "legendary"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "applies_to": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "unit",
+              "champion",
+              "spell",
+              "equipment",
+              "landmark"
+            ]
+          }
+        },
+        "champion": {
+          "$ref": "#/$defs/id"
+        },
+        "power": {
+          "type": "integer",
+          "minimum": -9,
+          "maximum": 9
+        },
+        "health": {
+          "type": "integer",
+          "minimum": -9,
+          "maximum": 9
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": -9,
+          "maximum": 9
+        },
+        "countdown": {
+          "type": "integer",
+          "minimum": -9,
+          "maximum": 9
+        },
+        "keywords": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/keyword"
+          }
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "cast_again": {
+          "type": "boolean"
+        }
+      }
     }
   }
 }

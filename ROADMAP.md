@@ -7,16 +7,16 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 3 Effect engine
 [x] triggers/conditions/targets/queue [~] keywords (23 of the brief's list) [~] champion level-up (3 counters) [x] equipment [x] landmarks/countdown [x] expressions and scaling [x] custom counters [ ] multi-target choice [ ] cost modifiers
 ## Phase 4 Path of Champions play
-[~] roster (14 original champions; batch 1 in 0.11, batch 2 from Thomas's concepts in 0.12) [x] star powers [x] relics (inventory, slots, loadouts) [ ] items [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (1, power-based mechanic) [x] events [ ] random maps [ ] revive tokens
+[~] roster (14 original champions; batch 1 in 0.11, batch 2 from Thomas's concepts in 0.12) [x] star powers [x] relics (inventory, slots, loadouts) [x] items (0.13) [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (1, power-based mechanic) [x] events [ ] random maps [ ] revive tokens
 ## Phase 5 Progression
 [x] levels 1-50 (editable table) [x] constellations (variants, bonus stars) [x] currencies [ ] quests/challenges/achievements [ ] legend levels [x] unlocks (rule-based) [x] adventure records on profile [x] mid-run saving
 ## Phase 6 Studio
-[x] studio model (undo/redo, duplicate, search, filter, validation, save, import/export) [x] card editor [x] power/relic editor [x] deck editor [x] battle (encounter) editor [~] champion editor (basic fields) [x] visual rule builder (trigger, conditions, effects, limits, nested effects, expressions) [x] playtest [x] constellation editor (0.10, drag and drop) [x] adventure map editor (0.10, drag and drop, playtest from any stop) [ ] reward editor [ ] card item editor
+[x] studio model (undo/redo, duplicate, search, filter, validation, save, import/export) [x] card editor [x] power/relic editor [x] deck editor [x] battle (encounter) editor [~] champion editor (basic fields) [x] visual rule builder (trigger, conditions, effects, limits, nested effects, expressions) [x] playtest [x] constellation editor (0.10, drag and drop) [x] adventure map editor (0.10, drag and drop, playtest from any stop) [ ] reward editor [x] card item editor (0.13)
 ## Phase 7-9
 [~] presentation pass (0.8: new menu, battle board, map, champion and studio screens) [x] pack manager (0.9: several packs, enable/disable, order, dependencies, overrides and conflicts, import/update/duplicate/export, version backups and restore) [x] sandbox (0.9: battle lab, hotseat, tools, replay, state inspector, sandbox profile) [ ] content, balancing, advanced AI, Windows export
 
 ## Next milestones (from the 0.11 gap audit, COVERAGE.md)
-1. Card items: item system, starting-deck items, item stops, card item and reward editors.
+1. Card items: item system, starting-deck items, item stops, card item editor (done in 0.13); reward editor (next).
 2. Missing rules words: cost changes, discard and Toss, several targets, spell copying, Forge effect, Predict-style effects (original names), missing triggers, 10 missing keywords.
 3. Roster batches 2 and 3 (11+ original factions), more relics and adventure powers.
 4. Adventures 2-5 up to Nightmare, boss phases, missing stop types.

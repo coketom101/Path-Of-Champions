@@ -56,6 +56,8 @@ func validate(kind, entry, extra = {}) -> Array:
 	match kind:
 		"cards":
 			_card(entry, extra)
+		"items":
+			_item(entry, extra)
 		"powers", "relics":
 			_power(entry, extra)
 		"decks":
@@ -145,6 +147,65 @@ func _card(c, extra):
 			_err("level-up needs at_least 1 or more")
 		_card_ref(lu.get("into", ""), extra, true)
 
+# A list of {card, item} pairs (level rewards, stars, enemy decks): both must exist and the item must fit the card.
+func _card_items(list, w, extra):
+	if typeof(list) != TYPE_ARRAY:
+		_err(w + ": items must be a list of {card, item}")
+		return
+	for p in list:
+		if typeof(p) != TYPE_DICTIONARY:
+			_err(w + ": each item entry needs a card and an item")
+			continue
+		var cid = p.get("card", "")
+		var iid = p.get("item", "")
+		if not _has(null, cid, extra, "cards"):
+			_err("%s: unknown card %s" % [w, cid])
+		elif not _has(null, iid, extra, "items"):
+			_err("%s: unknown item %s" % [w, iid])
+		else:
+			var c = db.cards.get(cid, extra.get("cards", {}).get(cid, {}))
+			var it = db.items.get(iid, extra.get("items", {}).get(iid, {}))
+			var slot = "champion" if c.get("type", "") == "unit" and c.get("champion", false) else c.get("type", "")
+			if not it.get("applies_to", []).has(slot):
+				_err("%s: %s cannot go on %s" % [w, it.get("name", iid), c.get("name", cid)])
+
+func _item(it, extra):
+	if not Vocab.RARITIES.has(it.get("rarity", "")):
+		_err("unknown rarity")
+	if typeof(it.get("text")) != TYPE_STRING:
+		_err("needs text")
+	var slots = it.get("applies_to", [])
+	if typeof(slots) != TYPE_ARRAY or slots.is_empty():
+		_err("needs at least one card kind it can go on")
+		slots = []
+	for slot in slots:
+		if not Vocab.ITEM_SLOTS.has(slot):
+			_err("unknown card kind " + str(slot))
+	for key in ["power", "health", "cost", "countdown"]:
+		if it.has(key) and (not _is_int(it[key]) or abs(int(it[key])) > 9):
+			_err("%s must be a whole number from -9 to 9" % key)
+	if it.has("countdown") and slots != ["landmark"]:
+		_err("countdown changes fit landmark items only")
+	for kw in it.get("keywords", []):
+		if not keyword_ids.has(kw):
+			_err("unknown keyword " + str(kw))
+	var spell_only = slots == ["spell"]
+	if it.has("effects") or it.get("cast_again", false):
+		if not spell_only:
+			_err("spell effects only fit items that go on spells only")
+		elif it.has("effects"):
+			_effects(it["effects"], extra, 0, "")
+	if it.has("abilities"):
+		if slots.has("spell"):
+			_err("abilities do not fit spells")
+		else:
+			_abilities(it["abilities"], extra)
+	if it.has("champion") and not _has(null, it["champion"], extra, "champions"):
+		_err("unknown champion " + str(it["champion"]))
+	for key in it:
+		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again"]:
+			_err("unknown field " + str(key))
+
 func _power(p, extra):
 	if not Vocab.RARITIES.has(p.get("rarity", "common")):
 		_err("unknown rarity")
@@ -188,6 +249,7 @@ func _encounter(e, extra):
 			_err("%s starting mana gems must be 0 to 10" % side)
 		if s.has("spell_mana") and (not _is_int(s["spell_mana"]) or int(s["spell_mana"]) < 0 or int(s["spell_mana"]) > 3):
 			_err("%s starting spell mana must be 0 to 3" % side)
+		_card_items(s.get("items", []), side, extra)
 		for key in ["hand", "board"]:
 			if typeof(s.get(key, [])) != TYPE_ARRAY:
 				_err("%s %s must be a list of cards" % [side, key])
@@ -280,6 +342,8 @@ func _star_effect(e, w, extra):
 	for k in e:
 		if not Vocab.STAR_EFFECT_KEYS.has(k):
 			_err("%s: unknown effect %s" % [w, k])
+		elif k == "items":
+			_card_items(e[k], w, extra)
 		elif k in ["powers", "cards", "relics"]:
 			for id in _ids_list(e[k], w + " " + k):
 				if k == "cards":
@@ -322,7 +386,10 @@ func _adventure(a, extra):
 		pools = {}
 	for name in pools:
 		for id in _ids_list(pools[name], "pool " + name):
-			if _has(null, id, extra, "cards"):
+			if name == "items":
+				if not _has(null, id, extra, "items"):
+					_err("item pool has unknown item " + str(id))
+			elif _has(null, id, extra, "cards"):
 				if db.cards.get(id, extra.get("cards", {}).get(id, {})).get("token", false):
 					_err("pool %s contains token %s" % [name, id])
 			elif not _is_power(id, extra):
@@ -369,6 +436,7 @@ func _adventure(a, extra):
 					_err("%s: unknown power %s" % [w, pw])
 			if not Vocab.PERSONALITIES.has(foe.get("personality", "midrange")):
 				_err(w + ": unknown AI personality")
+			_card_items(foe.get("items", []), w, extra)
 		if n.has("reward"):
 			_reward(n["reward"], w, extra, pools)
 		if t == "healer" and not _int_range(n.get("heal", 0), 0, 200):
@@ -426,8 +494,8 @@ func _reward(r, w, extra, pools):
 	for pid in _ids_list(r.get("powers", []), w + " powers"):
 		if not _is_power(pid, extra):
 			_err("%s: unknown power %s" % [w, pid])
-	if not r.get("choose", "") in ["", "card", "power", "relic"]:
-		_err(w + ": choose must be card, power or relic")
+	if not r.get("choose", "") in ["", "card", "power", "relic", "item"]:
+		_err(w + ": choose must be card, power, relic or item")
 	if r.get("pool", "") != "" and not pools.has(r["pool"]):
 		_err("%s: unknown pool %s" % [w, r["pool"]])
 	for k in ["gold", "heal", "max_nexus", "count"]:

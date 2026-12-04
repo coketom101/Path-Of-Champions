@@ -288,7 +288,7 @@
           },
           "reward": {
             "gold": 20,
-            "choose": "card"
+            "choose": "item"
           },
           "description": "Seasoned pit fighters."
         },
@@ -305,7 +305,17 @@
             "powers": [
               "base:power_wardens_call"
             ],
-            "personality": "midrange"
+            "personality": "midrange",
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_padded_vest"
+              },
+              {
+                "card": "base:bolt",
+                "item": "base:item_mending_rune"
+              }
+            ]
           },
           "reward": {
             "gold": 50,

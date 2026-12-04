@@ -13,6 +13,10 @@ All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowerc
 Spell targets: any_unit, ally_unit, enemy_unit, any_landmark, ally_landmark, enemy_landmark, ally_countdown.
 Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, or any custom counter name (lowercase letter first, then a-z, 0-9, _; up to 40 characters) that add_counter raises. A levelled form may level up again.
 
+## items.json (0.13)
+id, name, rarity, text, applies_to (any of unit = followers, champion, spell, equipment, landmark). Optional: champion (only that champion's card), power, health, cost, countdown (-9 to 9; countdown only for landmark-only items), keywords (units and equipment), abilities (not on spell items), effects and cast_again (spell-only items).
+Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items, constellation node effect.items, encounter player/enemy items, adventure enemy items (every copy of that card gets the item). Adventures: stop type "item", reward choose "item", pools.items (default: all items), shop config items (default 1) and item_pool; prices item_common/rare/epic/legendary.
+
 ## Other files
 - decks.json: id, name, cards {id: copies}. Optional: champion (must be in the deck), format. `format: "starter"` marks an adventure starting deck (10-40 cards); other decks must have exactly 30.
 - powers.json: id, name, rarity, text, abilities.

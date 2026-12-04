@@ -10,10 +10,11 @@ var champions = {}
 var progression = {}
 var constellations = {}
 var economy = {}
+var items = {}
 var errors = []
 
 func load_pack(dir_path):
-	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy"]:
+	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items"]:
 		var path = "%s/%s.json" % [dir_path, kind]
 		if not FileAccess.file_exists(path):
 			continue
@@ -65,7 +66,7 @@ func ability_source(id) -> Variant:
 # Loads a player-made or imported pack. Its content is untrusted: each entry is validated against
 # the already-loaded content plus the pack itself, and only valid entries are added. Returns errors.
 # Order matters: an entry is checked only after the kinds it can refer to.
-const USER_KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]
+const USER_KINDS = ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]
 
 # `prefix`: when set, every id in the pack must start with it (a pack only adds content in its own namespace).
 func load_user_pack(dir_path, prefix = "") -> Array:
@@ -100,3 +101,123 @@ func load_user_pack(dir_path, prefix = "") -> Array:
 				problems.append_array(errs)
 				incoming[kind].erase(id)
 	return problems
+
+# ---------- card items ----------
+# A card with items is a derived card whose id is the base id plus each item id, joined by "@"
+# ("base:recruit@base:item_whetstone"). Content ids cannot contain "@", so derived ids never clash.
+# Derived cards are built on demand (materialize) and never saved as content; a run's deck stores the ids.
+const ITEM_SEP = "@"
+const MAX_ITEMS = 3
+
+# Content card ids only (no derived cards with items), for pickers and lists.
+func content_card_ids():
+	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP))
+
+static func base_of(id):
+	return str(id).get_slice(ITEM_SEP, 0)
+
+static func items_on(id):
+	var parts = str(id).split(ITEM_SEP)
+	parts.remove_at(0)
+	return Array(parts)
+
+# What an item can go on: "unit" (followers), "champion", "spell", "equipment", "landmark".
+func item_slot(card_id):
+	var c = cards.get(base_of(card_id), {})
+	if c.get("type", "") == "unit" and c.get("champion", false):
+		return "champion"
+	return c.get("type", "")
+
+# Why `item_id` cannot be added to `card_id`, or "" if it can.
+func why_no_item(card_id, item_id):
+	if not items.has(item_id):
+		return "unknown item"
+	if not cards.has(base_of(card_id)):
+		return "unknown card"
+	var item = items[item_id]
+	if not item.get("applies_to", []).has(item_slot(card_id)):
+		return "%s cannot go on a %s" % [item["name"], item_slot(card_id)]
+	var only = item.get("champion", "")
+	if only != "" and champions.get(only, {}).get("card", "") != base_of(card_id):
+		return "%s only goes on %s" % [item["name"], champions.get(only, {}).get("name", only)]
+	var have = items_on(card_id)
+	if have.has(item_id):
+		return "already has " + item["name"]
+	if have.size() >= MAX_ITEMS:
+		return "a card holds at most %d items" % MAX_ITEMS
+	return ""
+
+# The derived card id for card_id with one more item ("" if not allowed). Builds the card.
+func with_item(card_id, item_id):
+	if why_no_item(card_id, item_id) != "":
+		return ""
+	var id = str(card_id) + ITEM_SEP + item_id
+	return id if materialize(id) else ""
+
+# Makes sure a (possibly derived) card id exists in `cards`. Returns false if it cannot be built.
+func materialize(id):
+	if cards.has(id):
+		return true
+	var base_id = base_of(id)
+	if not cards.has(base_id):
+		return false
+	var list = items_on(id)
+	if list.is_empty() or list.size() > MAX_ITEMS:
+		return false
+	var c = cards[base_id].duplicate(true)
+	var slot = item_slot(base_id)
+	for item_id in list:
+		var item = items.get(item_id)
+		if item == null or not item.get("applies_to", []).has(slot):
+			return false
+		_apply_item(c, item)
+	c["id"] = id
+	c["items"] = list.duplicate()
+	c.erase("token")
+	# Items stay on a champion when it levels up: the levelled form gets the same items.
+	if c.has("level_up"):
+		var into = str(c["level_up"]["into"]) + ITEM_SEP + ITEM_SEP.join(PackedStringArray(list))
+		var rule = c["level_up"].duplicate()
+		rule["into"] = into
+		c["level_up"] = rule
+		cards[id] = c   # registered first, so a chain that loops back cannot recurse forever
+		if not materialize(into):
+			c["level_up"]["into"] = cards[base_id]["level_up"]["into"]
+		return true
+	cards[id] = c
+	return true
+
+func _apply_item(c, item):
+	if c.has("power"):
+		c["power"] = max(0, int(c["power"]) + int(item.get("power", 0)))
+	if c.has("health"):
+		var lo = 1 if c["type"] == "unit" else 0
+		c["health"] = max(lo, int(c["health"]) + int(item.get("health", 0)))
+	c["cost"] = max(0, int(c["cost"]) + int(item.get("cost", 0)))
+	if c.has("countdown"):
+		var before = int(c["countdown"])
+		c["countdown"] = max(1, before + int(item.get("countdown", 0)))
+		if c.has("text") and before != c["countdown"]:
+			c["text"] = str(c["text"]).replace("Countdown %d" % before, "Countdown %d" % c["countdown"])
+	if c["type"] in ["unit", "equipment"]:
+		var kws = c.get("keywords", []).duplicate()
+		for kw in item.get("keywords", []):
+			if not kws.has(kw):
+				kws.append(kw)
+		c["keywords"] = kws
+	if c["type"] == "spell":
+		var extra = []
+		if item.get("cast_again", false):
+			extra.append_array(c["effects"].duplicate(true))
+		extra.append_array(item.get("effects", []).duplicate(true))
+		c["effects"] = c["effects"] + extra
+	else:
+		c["abilities"] = c.get("abilities", []) + item.get("abilities", []).duplicate(true)
+
+# Builds every derived id in a list (used when a saved run or battle loads). Unknown ids are dropped.
+func materialize_all(ids):
+	var out = []
+	for id in ids:
+		if materialize(id):
+			out.append(id)
+	return out

@@ -5,7 +5,8 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
-const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event"]
+const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item"]
+const ITEM_PRICES = {"common": 25, "rare": 40, "epic": 60, "legendary": 80}
 
 var db
 var state = {}
@@ -17,6 +18,9 @@ func _init(card_db, saved = null):
 	if saved != null:
 		state = saved
 		rng.state = int(state["rng"])
+		# Cards with items are derived cards; build them again (ids whose content is missing are kept as they are).
+		for id in state.get("deck", []):
+			db.materialize(id)
 
 # ---------- setup ----------
 # `who` is a champion id (uses its starter deck) or a deck id (tests, sandbox).
@@ -30,6 +34,13 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = []):
 	var nexus = int(begin.get("nexus", 20)) + int(bonuses.get("max_nexus", 0))
 	var deck = db.deck_list(deck_id)
 	deck.append_array(bonuses.get("cards", []))
+	# Starting items (champion levels, constellation stars) go on every copy of that card.
+	for pair in bonuses.get("items", []):
+		for i in range(deck.size()):
+			if db.base_of(deck[i]) == pair.get("card", ""):
+				var id = db.with_item(deck[i], pair.get("item", ""))
+				if id != "":
+					deck[i] = id
 	var powers = begin.get("powers", []).duplicate()
 	for pw in bonuses.get("powers", []):
 		if not powers.has(pw):
@@ -90,7 +101,7 @@ func enter(node_id):
 			state["offer"] = _make_shop(n.get("shop", {}))
 		"healer":
 			state["status"] = "healer"
-		"card", "power", "relic":
+		"card", "power", "relic", "item":
 			_grant(n.get("reward", {"choose": n["type"]}))
 		"gold":
 			_grant(n.get("reward", {}))
@@ -196,10 +207,78 @@ func finish_combat(winner, nexus_left, persist = null):
 # ---------- rewards ----------
 func _pool(kind, pool_name):
 	var pools = adventure().get("pools", {})
-	var key = pool_name if pool_name != "" else {"card": "cards", "power": "powers", "relic": "relics"}[kind]
+	var key = pool_name if pool_name != "" else {"card": "cards", "power": "powers", "relic": "relics", "item": "items"}[kind]
+	if kind == "item" and not pools.has(key):
+		var all = db.items.keys()
+		all.sort()
+		return all
 	return pools.get(key, [])
 
+func _rarity(kind, id):
+	if kind == "item":
+		return db.items[id].get("rarity", "common")
+	return db.ability_source(id).get("rarity", "common")
+
+# Item offers are pairs: an item and the deck card it would go on ({"item", "index", "card"}).
+# Each offer picks a different card where it can, and only items that fit some card in the deck.
+func _roll_item_offers(count, pool_name):
+	var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
+	var candidates = []
+	for id in _pool("item", pool_name):
+		if db.items.has(id) and not item_targets(id).is_empty():
+			candidates.append(id)
+	var out = []
+	var used_cards = []
+	while out.size() < count and not candidates.is_empty():
+		var total = 0
+		for id in candidates:
+			total += int(weights.get(_rarity("item", id), 1))
+		var roll = rng.next_int(max(1, total))
+		var pick = candidates[0]
+		for id in candidates:
+			roll -= int(weights.get(_rarity("item", id), 1))
+			if roll < 0:
+				pick = id
+				break
+		candidates.erase(pick)
+		var targets = item_targets(pick)
+		var fresh = targets.filter(func(i): return not used_cards.has(db.base_of(state["deck"][i])))
+		var pool = fresh if not fresh.is_empty() else targets
+		var index = pool[rng.next_int(pool.size())]
+		used_cards.append(db.base_of(state["deck"][index]))
+		out.append({"item": pick, "index": index, "card": state["deck"][index]})
+	return out
+
+# Deck positions that can take this item (one per distinct card, first copy).
+func item_targets(item_id):
+	var out = []
+	var seen = {}
+	for i in range(state["deck"].size()):
+		var id = state["deck"][i]
+		if seen.has(id):
+			continue
+		seen[id] = true
+		if db.why_no_item(id, item_id) == "":
+			out.append(i)
+	return out
+
+# Puts an item on the card at deck_index. `expected` guards against the deck having changed since the offer.
+func _apply_item(deck_index, item_id, expected = ""):
+	if expected != "" and (deck_index >= state["deck"].size() or state["deck"][deck_index] != expected):
+		deck_index = state["deck"].find(expected)
+	if deck_index < 0 or deck_index >= state["deck"].size():
+		return false
+	var id = db.with_item(state["deck"][deck_index], item_id)
+	if id == "":
+		return false
+	state["deck"][deck_index] = id
+	state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + 1
+	_log("Item: %s on %s" % [db.items[item_id]["name"], db.cards[id]["name"]])
+	return true
+
 func _roll_choices(kind, count, pool_name):
+	if kind == "item":
+		return _roll_item_offers(count, pool_name)
 	var candidates = []
 	for id in _pool(kind, pool_name):
 		if kind == "power" and state["powers"].has(id):
@@ -238,6 +317,8 @@ func choose_reward(index):
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
 			_add_card(id)
+		elif offer["kind"] == "item":
+			_apply_item(int(id["index"]), id["item"], id["card"])
 		elif offer["kind"] == "relic":
 			state["relics_found"].append(id)
 			_log("Found relic: " + db.relics[id]["name"])
@@ -267,6 +348,10 @@ func _make_shop(cfg):
 	for id in _roll_choices("power", int(cfg.get("powers", 1)), cfg.get("power_pool", "")):
 		var rarity = db.powers[id].get("rarity", "common")
 		items.append({"kind": "power", "id": id, "price": int(prices.get("power_" + rarity, 40)), "sold": false})
+	for offer in _roll_item_offers(int(cfg.get("items", 1)), cfg.get("item_pool", "")):
+		var r = _rarity("item", offer["item"])
+		items.append({"kind": "item", "id": offer["item"], "index": offer["index"], "card": offer["card"],
+			"price": int(prices.get("item_" + r, ITEM_PRICES.get(r, 40))), "sold": false})
 	return {"items": items, "removal_price": int(prices.get("removal", 25)), "removed": false}
 
 func _card_price(card_id, prices):
@@ -280,6 +365,8 @@ func why_cannot_buy(index):
 		return "No such item."
 	if items[index]["sold"]:
 		return "Already bought."
+	if items[index]["kind"] == "item" and not state["deck"].has(items[index]["card"]):
+		return "That card is no longer in your deck."
 	if state["gold"] < items[index]["price"]:
 		return "Not enough gold."
 	return ""
@@ -292,6 +379,8 @@ func buy(index):
 	item["sold"] = true
 	if item["kind"] == "card":
 		_add_card(item["id"])
+	elif item["kind"] == "item":
+		_apply_item(int(item["index"]), item["id"], item["card"])
 	else:
 		_add_power(item["id"])
 	return true
@@ -304,7 +393,7 @@ func why_cannot_remove(deck_index):
 		return "You already removed a card here."
 	if deck_index < 0 or deck_index >= state["deck"].size():
 		return "No such card."
-	if state["deck"][deck_index] == state["champion"]:
+	if db.base_of(state["deck"][deck_index]) == state["champion"]:
 		return "Your champion cannot be removed."
 	if state["gold"] < state["offer"]["removal_price"]:
 		return "Not enough gold."

@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "base:item_whetstone",
+      "name": "Whetstone",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+1|+0.",
+      "power": 1
+    },
+    {
+      "id": "base:item_padded_vest",
+      "name": "Padded Vest",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+0|+2.",
+      "health": 2
+    },
+    {
+      "id": "base:item_lean_build",
+      "name": "Lean Build",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "text": "Costs 1 less.",
+      "cost": -1
+    },
+    {
+      "id": "base:item_swift_greaves",
+      "name": "Swift Greaves",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "Quick Attack.",
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "base:item_ward_charm",
+      "name": "Ward Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "Barrier.",
+      "keywords": [
+        "barrier"
+      ]
+    },
+    {
+      "id": "base:item_blood_thorn",
+      "name": "Blood Thorn",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "Lifesteal.",
+      "keywords": [
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "base:item_ember_heart",
+      "name": "Ember Heart",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "text": "When summoned, deal 1 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_last_gift",
+      "name": "Last Gift",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "text": "Last Breath: Draw 1.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_lantern_wisp",
+      "name": "Lantern Wisp",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "text": "When summoned, summon a Wisp.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_champions_crest",
+      "name": "Champion's Crest",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "text": "+1|+1 and Tough.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "base:item_heros_mantle",
+      "name": "Hero's Mantle",
+      "rarity": "rare",
+      "applies_to": [
+        "champion"
+      ],
+      "text": "When summoned, draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_echo_rune",
+      "name": "Echo Rune",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "text": "The spell happens twice.",
+      "cast_again": true
+    },
+    {
+      "id": "base:item_thrift_rune",
+      "name": "Thrift Rune",
+      "rarity": "common",
+      "applies_to": [
+        "spell",
+        "equipment"
+      ],
+      "text": "Costs 1 less.",
+      "cost": -1
+    },
+    {
+      "id": "base:item_insight_rune",
+      "name": "Insight Rune",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "text": "Also draw 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "base:item_mending_rune",
+      "name": "Mending Rune",
+      "rarity": "common",
+      "applies_to": [
+        "spell"
+      ],
+      "text": "Also heal your Nexus 2.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "base:item_quick_gears",
+      "name": "Quickened Gears",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "text": "Countdown 1 less.",
+      "countdown": -1
+    },
+    {
+      "id": "base:item_cornerstone",
+      "name": "Cornerstone",
+      "rarity": "common",
+      "applies_to": [
+        "landmark"
+      ],
+      "text": "When played, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_tempered",
+      "name": "Tempered",
+      "rarity": "common",
+      "applies_to": [
+        "equipment"
+      ],
+      "text": "+1|+0.",
+      "power": 1
+    }
+  ]
+}

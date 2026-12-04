@@ -29,6 +29,9 @@ all_ally_landmarks, all_enemy_landmarks, ally_champions (0.12; your champions on
 - Landmarks: advance_countdown, destroy_landmark.
 - Counters: add_counter {counter, amount, scope game|adventure}. A champion's level_up may name any counter (built-in or custom, e.g. "ascension"), so custom resources like Rage or Pride can drive level-ups.
 
+## Card items (0.13)
+Items (content/base/items.json) attach to a card in a deck. A card with items is a derived card whose id is the base id plus each item id joined by "@" (base:recruit@base:item_whetstone); CardDB.materialize builds it from the base card: stats, cost and countdown change, keywords are added, item abilities are appended (units, equipment, landmarks), and for spells the item's effects are appended (cast_again repeats the spell's own effects first). Derived cards run through the same engine as any card. A champion's level_up points at the levelled form with the same items, so items survive level-ups. Up to 3 items per card; the same item only once.
+
 ## Level-up chains (0.12)
 A levelled form may have its own level_up. After every action the engine levels each champion as many forms as its counters allow (at most 6 steps, so a chain that loops back cannot spin). Kaito, Specimen V, Grask and Vel'Zhar use 3-4 forms.
 

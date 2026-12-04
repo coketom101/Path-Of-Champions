@@ -2,7 +2,7 @@ extends RefCounted
 # Content studio data model: the player's own pack ("custom"), with undo/redo, duplication, search,
 # validation, saving, and import/export. No UI here, so everything is testable headlessly.
 const Validator = preload("res://src/content/validator.gd")
-const KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]
+const KINDS = ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]
 const PACK_ID = "custom"
 const MAX_UNDO = 100
 
@@ -121,6 +121,8 @@ static func template(kind):
 	match kind:
 		"cards":
 			return {"name": "New Unit", "type": "unit", "cost": 2, "power": 2, "health": 2, "keywords": [], "abilities": []}
+		"items":
+			return {"name": "New Item", "rarity": "common", "text": "+1|+0.", "applies_to": ["unit", "champion"], "power": 1}
 		"powers":
 			return {"name": "New Power", "rarity": "common", "text": "", "abilities": [{"trigger": "round_start", "effects": [{"op": "draw", "amount": 1}]}]}
 		"relics":

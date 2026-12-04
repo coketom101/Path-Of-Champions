@@ -97,7 +97,7 @@ func rewards_at(champ_id, lvl):
 func start_bonuses(champ_id):
 	var lvl = level(champ_id)
 	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "relic_slots": int(template(champ_id).get("base_relic_slots", 1)),
-		"powers": [], "cards": []}
+		"powers": [], "cards": [], "items": []}
 	var sources = []
 	for e in all_rewards(champ_id):
 		if int(e["level"]) <= lvl:
@@ -110,6 +110,9 @@ func start_bonuses(champ_id):
 			for id in r.get(key, []):
 				if key == "cards" or not b[key].has(id):
 					b[key].append(id)
+		for pair in r.get("items", []):
+			if typeof(pair) == TYPE_DICTIONARY:
+				b["items"].append(pair)
 	b["relic_slots"] = min(b["relic_slots"], 3)
 	return b
 

@@ -126,9 +126,37 @@ static func ability(db, a) -> String:
 
 # Rules text for a whole card or power: abilities and spell effects.
 static func entry_text(db, entry) -> String:
+	if entry.has("applies_to"):
+		return item_text(db, entry)
 	var lines = []
 	if entry.has("effects"):
 		lines.append(effects(db, entry["effects"]) + ".")
 	for a in entry.get("abilities", []):
 		lines.append(ability(db, a))
 	return "\n".join(PackedStringArray(lines))
+
+# Rules text for a card item: stat changes, keywords, then extra effects and abilities.
+static func item_text(db, it) -> String:
+	var parts = []
+	var p = int(it.get("power", 0))
+	var h = int(it.get("health", 0))
+	if p != 0 or h != 0:
+		parts.append("%s%d|%s%d." % ["+" if p >= 0 else "", p, "+" if h >= 0 else "", h])
+	var cost = int(it.get("cost", 0))
+	if cost != 0:
+		parts.append("Costs %d %s." % [abs(cost), "less" if cost < 0 else "more"])
+	var cd = int(it.get("countdown", 0))
+	if cd != 0:
+		parts.append("Countdown %d %s." % [abs(cd), "less" if cd < 0 else "more"])
+	var kws = []
+	for kw in it.get("keywords", []):
+		kws.append(db.keywords[kw]["name"] if db.keywords.has(kw) else kw)
+	if not kws.is_empty():
+		parts.append(", ".join(PackedStringArray(kws)) + ".")
+	if it.get("cast_again", false):
+		parts.append("The spell happens twice.")
+	if it.has("effects") and not it["effects"].is_empty():
+		parts.append("Also: " + effects(db, it["effects"]) + ".")
+	for a in it.get("abilities", []):
+		parts.append(ability(db, a))
+	return " ".join(PackedStringArray(parts))

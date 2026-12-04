@@ -29,6 +29,18 @@
             ]
           },
           "text": "Unlock the Crimson Vial relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:veyra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -60,6 +72,18 @@
             ]
           },
           "text": "Unlock the Forge Spark relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:orla",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -83,6 +107,18 @@
             ]
           },
           "text": "Add a Thorn Duelist to the starting deck"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:kael",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -114,6 +150,18 @@
             ]
           },
           "text": "Unlock the Heart of Rime relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ysolde",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -145,6 +193,18 @@
             ]
           },
           "text": "Unlock the Mainspring relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:tamsin",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -178,6 +238,18 @@
             ]
           },
           "text": "Unlock the Ferryman's Coin relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:corvin",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -211,6 +283,18 @@
             ]
           },
           "text": "Unlock the Tidebell relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:nerra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -242,6 +326,18 @@
             ]
           },
           "text": "Unlock the Lotus Band relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:kaito",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -275,6 +371,18 @@
             ]
           },
           "text": "Unlock the Ember Gauntlet relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:varek",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -308,6 +416,18 @@
             ]
           },
           "text": "Unlock the Glutton's Tusk relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:gorm",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -341,6 +461,18 @@
             ]
           },
           "text": "Unlock the Tyrant's Seal relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:sorvane",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -374,6 +506,18 @@
             ]
           },
           "text": "Unlock the Vat Core relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:specimen_v",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -407,6 +551,18 @@
             ]
           },
           "text": "Unlock the Chain of Fury relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:grask",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     },
@@ -440,6 +596,18 @@
             ]
           },
           "text": "Unlock the Rift Shard relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:velzhar",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
       ]
     }

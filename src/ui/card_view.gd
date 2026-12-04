@@ -57,7 +57,16 @@ static func face(db, card_id):
 		lines.append(keyword_names(db, data["keywords"]))
 	if data.get("text", "") != "":
 		lines.append(data["text"])
+	lines.append_array(item_lines(db, data))
 	return join_lines(lines)
+
+# "Item: Whetstone - +1|+0." for each item on a card.
+static func item_lines(db, data):
+	var out = []
+	for iid in data.get("items", []):
+		var it = db.items.get(iid, {})
+		out.append("Item: %s - %s" % [it.get("name", iid), it.get("text", "")])
+	return out
 
 static func unit_face(game, u, markers):
 	var data = game.card(u["card"])

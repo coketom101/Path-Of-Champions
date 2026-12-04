@@ -41,6 +41,7 @@ func setup(config):
 	for side in ["player", "enemy"]:
 		var s = config[side]
 		var deck = s["cards"].duplicate() if s.has("cards") else db.deck_list(s["deck"])
+		deck = _with_items(db.materialize_all(deck), s.get("items", []))
 		if not s.get("no_shuffle", false):
 			rng.shuffle(deck)
 		players.append({"nexus": int(s.get("nexus", 20)), "max_nexus": int(s.get("max_nexus", s.get("nexus", 20))),
@@ -57,10 +58,10 @@ func setup(config):
 			pl["gems"] = clamp(int(s["gems"]) - 1, 0, MAX_GEMS - 1)
 		pl["spell_mana"] = clamp(int(s.get("spell_mana", 0)), 0, MAX_SPELL_MANA)
 		for id in s.get("hand", []):
-			if db.cards.has(id) and pl["hand"].size() < MAX_HAND:
+			if db.materialize(id) and pl["hand"].size() < MAX_HAND:
 				pl["hand"].append(id)
 		for id in s.get("board", []):
-			if db.cards.has(id):
+			if db.materialize(id):
 				var c = card(id)
 				if c["type"] == "unit":
 					summon(p, id)
@@ -69,6 +70,18 @@ func setup(config):
 		for i in range(max(0, 4 - pl["hand"].size())):
 			draw_card(p)
 	events = []   # a starting board does not trigger Summon abilities
+
+# Encounter card items: [{card, item}] puts the item on every copy of that card in the deck.
+func _with_items(deck, list):
+	for entry in list:
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		for i in range(deck.size()):
+			if db.base_of(deck[i]) == entry.get("card", ""):
+				var id = db.with_item(deck[i], entry.get("item", ""))
+				if id != "":
+					deck[i] = id
+	return deck
 
 # Adventure-wide counters and once-per-adventure uses travel in and out of a battle here.
 func _persist(src):
@@ -923,11 +936,11 @@ func _sandbox(p, action):
 	var id = action.get("card", "")
 	match action.get("op", ""):
 		"add_hand":
-			if not db.cards.has(id) or players[p]["hand"].size() >= MAX_HAND:
+			if not db.materialize(id) or players[p]["hand"].size() >= MAX_HAND:
 				return false
 			players[p]["hand"].append(id)
 		"summon":
-			if not db.cards.has(id):
+			if not db.materialize(id):
 				return false
 			if card(id)["type"] == "landmark":
 				if place_landmark(p, id) == null:

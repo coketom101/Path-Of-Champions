@@ -14,6 +14,7 @@ const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
 	"equipment": [Color("#06201e"), Color("#2f8a74"), Color("#c0ffe8")],
 	"landmark": [Color("#24100a"), Color("#a8502a"), Color("#ffc890")]}
+const ITEM_COLORS = {"common": Color("#9fd8c8"), "rare": Color("#6fb0ff"), "epic": Color("#c88cff"), "legendary": Color("#ffd36a")}
 const MARK_COLORS = {"playable": Color(0.40, 0.95, 0.55), "selected": Color("#e2b85a"), "target": Color(0.40, 0.82, 1.0),
 	"committed": Color(1.0, 0.55, 0.18)}
 
@@ -65,6 +66,11 @@ func setup(card_info, card_mark = "none", is_compact = false):
 		lines.append("[color=#ffb070]%s[/color]" % _esc(s))
 	if not compact and info.get("text", "") != "":
 		lines.append(_esc(info["text"]))
+	if not compact and not info.get("items", []).is_empty():
+		var names = []
+		for it in info["items"]:
+			names.append(it.get("name", ""))
+		lines.append("[color=#8fe0c8]%s[/color]" % _esc("  ".join(PackedStringArray(names))))
 	text_label.text = "[center]" + "\n".join(PackedStringArray(lines)) + "[/center]"
 	resized.connect(_layout)
 	mouse_entered.connect(func(): _hover(true))
@@ -157,6 +163,16 @@ func _draw():
 		draw_circle(c, 11, Color("#14245e"))
 		draw_arc(c, 14, 0, TAU, 32, UITheme.GOLD, 2.0, true)
 		_center_text(str(info["cost"]), c, 16, Color.WHITE, true)
+	# Item gems down the left edge, coloured by rarity.
+	var gems = info.get("items", [])
+	for i in range(gems.size()):
+		var gc = Vector2(17, 40 + i * 15)
+		var gcol = ITEM_COLORS.get(gems[i].get("rarity", "common"), ITEM_COLORS["common"])
+		var pts = PackedVector2Array([gc + Vector2(0, -6), gc + Vector2(5, 0), gc + Vector2(0, 6), gc + Vector2(-5, 0)])
+		draw_colored_polygon(pts, Color(0, 0, 0, 0.6))
+		var inner = PackedVector2Array([gc + Vector2(0, -5), gc + Vector2(4, 0), gc + Vector2(0, 5), gc + Vector2(-4, 0)])
+		draw_colored_polygon(inner, gcol)
+		draw_line(gc + Vector2(-2, -1), gc + Vector2(0, -3), Color(1, 1, 1, 0.6), 1.0)
 	if int(info.get("countdown", -1)) >= 0:
 		var cc = Vector2(size.x - 17, 17)
 		draw_circle(cc, 14, Color("#2a1206"))
@@ -263,7 +279,7 @@ func _draw_art(art):
 	var kind = _kind()
 	var sky = SKIES.get(kind, SKIES["unit"])
 	var rng = RandomNumberGenerator.new()
-	rng.seed = hash(str(info.get("id", info.get("name", ""))))
+	rng.seed = hash(str(info.get("id", info.get("name", ""))).get_slice("@", 0))
 	var hue_shift = 0.0 if kind == "champion" else rng.randf_range(-0.04, 0.04)
 	var look = info.get("art", {})
 	if typeof(look) != TYPE_DICTIONARY:

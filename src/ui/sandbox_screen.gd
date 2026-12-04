@@ -151,7 +151,7 @@ func _side(cols, side, title):
 	_spin(v, "Spell mana", s, "spell_mana", 0, 3, 0)
 	if side == "enemy":
 		_pick(v, "AI style", Vocab.PERSONALITIES, s.get("personality", "midrange"), func(x): s["personality"] = x, func(x): return x.capitalize())
-	var card_ids = db().cards.keys()
+	var card_ids = db().content_card_ids()
 	card_ids.sort_custom(func(a, b): return db().cards[a]["name"] < db().cards[b]["name"])
 	var board_ids = card_ids.filter(func(id): return db().cards[id]["type"] in ["unit", "landmark"])
 	_list(v, "Starting hand", s, "hand", card_ids, func(id): return db().cards[id]["name"], 10)

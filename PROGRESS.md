@@ -90,3 +90,11 @@ Next (gap audit order): card items and the card item and reward editors, missing
 ## Version 0.12.1 (2026-12-04)
 - Originality pass on batch 2: renamed every name, form, card, relic, star power, region, colour and description that pointed at the characters behind Thomas's concepts (for example Mountain Herb, Palm Strike, Kaito, Tempest Form / Sky Sage, Varek, Ashen Duelist, Mawfen, Vat Core, Specimen V, Apex, Vel'Zhar the Rift-born). Card ids changed with them (0.12 was not played yet). Mechanics unchanged. Rule for future batches: generic mechanics (forms, absorbing, rage) are fine; no names, signature attacks, looks or colours that point to the source.
 - Tests: 101 GDScript tests (1154 checks), 21 Python tests.
+
+## Version 0.13 (2026-12-04)
+- Card items (gap audit item 1): 18 original items (content/base/items.json) for followers, champions, spells, equipment and landmarks. A card can hold up to 3; items change stats, cost or countdown, add keywords or abilities, add spell effects or make a spell happen twice. Items stay on a champion through level-ups. Cards with items are derived cards (id base@item...), built on demand and rebuilt when a saved run loads.
+- Where items come from: item stops and item rewards (three offers, each on a different deck card; the Pit Veterans battle now rewards an item), one item in every shop, champion level 13 (Champion's Crest on the champion cards), constellation and level rewards can grant items, and battles can give the enemy items (the Iron Warden boss has two).
+- Studio: new Items tab with a card item editor (what it goes on, stat changes, keywords, abilities or extra spell effects, generated text, preview); packs can carry items (validated like other content). Studio export/import moved to its own row so the tabs fit the window.
+- UI: item gems and item names on cards, item text in card details, item offers show the card as it will look, deck list shows items, map glyph for item stops.
+- Tests: 107 GDScript tests (1214 checks), 21 Python tests.
+Next (gap audit order): reward editor, missing rules words, more roster batches, adventures 2-5 and Nightmare.

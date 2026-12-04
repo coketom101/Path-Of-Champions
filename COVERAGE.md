@@ -25,12 +25,13 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## Constellations, relics, items, powers
 - Done: constellations (stars, bonus stars, upgrades, costs, variants, switching); relics (rarities, exclusives, inventory, slots, loadouts); adventure powers (rarities, weights, pools).
 - Partial: regional/celestial scopes (kinds only); content volume (14 relics, 11 adventure powers).
-- Missing: several relic builds per champion; card item system; power prerequisites, exclusions, stacking rules.
+- Done (0.13): card item system (18 original items for followers, champions, spells, equipment and landmarks; up to 3 per card; stats, keywords, cost, countdown, extra effects, spell doubling, extra abilities; kept through level-ups; starting items from champion levels and stars; item stops, item rewards and shop items; enemy items).
+- Missing: several relic builds per champion; power prerequisites, exclusions, stacking rules; item removal and item upgrades.
 
 ## Adventures and encounters
 - Done: branching map with 10 stop types and editor; adventure settings; encounters (deck, Nexus, mana, hand, board, powers, AI style) with editor and playtest.
 - Partial: content (1 adventure, difficulty 1); boss phases/objectives (only via powers).
-- Missing: card upgrade, removal, item, support champion, treasure, secret boss stops; map art, music, region/unlock requirements; random adventures; enemy card items.
+- Missing: card upgrade, removal, support champion, treasure, secret boss stops; map art, music, region/unlock requirements; random adventures. (Item stops and enemy card items added in 0.13.)
 
 ## Enemy AI
 - Partial: effect-reading AI with 5 styles (one step ahead; weak with spells and sacrifice; no level-up or alt-win planning); hidden info by convention only.
@@ -39,7 +40,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## Studio, sandbox, modes, packs
 - Done: card/power/relic/deck/battle editors with rule builder etc.; constellation and map editors; sandbox lab, tools, replay, state view, profile; normal and custom adventures; pack manager.
 - Partial: champion editor (basic fields); sandbox relic-combination switch and run-deck editing.
-- Missing: reward editor; card item editor; custom art import; weekly, Nightmare, monthly, endless, boss rush, randomised, daily seeded, draft, double champion, constellation challenge modes; art/music/sound in packs; file browser.
+- Done (0.13): card item editor (Items tab). Missing: reward editor; custom art import; weekly, Nightmare, monthly, endless, boss rush, randomised, daily seeded, draft, double champion, constellation challenge modes; art/music/sound in packs; file browser.
 
 ## Interface, saves, testing, release
 - Done: all main screens; saves (profiles, progression, mid-run, backups, migration); tests and seeded simulator; this coverage report.

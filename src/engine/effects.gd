@@ -96,7 +96,7 @@ static func condition(c, cond, ctx):
 		"event_is_other":
 			return ctx.get("event_unit", -1) != ctx.get("source", -2)
 		"event_card_is":
-			return _event_card(c, ctx) == cond["card"]
+			return c.db.base_of(_event_card(c, ctx)) == cond["card"]
 		"event_card_type":
 			var id = _event_card(c, ctx)
 			return id != "" and c.card(id)["type"] == cond["card_type"]
@@ -110,7 +110,7 @@ static func condition(c, cond, ctx):
 			return s != null and c.is_champion(s)
 		"champion_on_board":
 			for u in c.players[p]["board"]:
-				if c.is_champion(u) and (not cond.has("card") or u["card"] == cond["card"] or c.card(u["card"]).get("base", "") == cond["card"]):
+				if c.is_champion(u) and (not cond.has("card") or c.db.base_of(u["card"]) == cond["card"] or c.card(u["card"]).get("base", "") == cond["card"]):
 					return true
 			return false
 		"compare":

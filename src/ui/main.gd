@@ -22,7 +22,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.12.1"
+const VERSION = "0.13.0"
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
 const CARD_WIDTH = 140
@@ -801,11 +801,11 @@ func _tools_drawer(cols):
 	for side in [0, 1]:
 		UITheme.chip(_add_button(sides, "Bottom side" if side == ME else "Top side", func(): tool_side = side; _refresh()), tool_side == side)
 	if tool_card == "" or not db.cards.has(tool_card):
-		tool_card = db.cards.keys()[0]
+		tool_card = db.content_card_ids()[0]
 	var pick = OptionButton.new()
 	pick.fit_to_longest_item = false
 	pick.add_theme_font_override("font", ThemeDB.fallback_font)
-	var ids = db.cards.keys()
+	var ids = db.content_card_ids()
 	ids.sort_custom(func(a, b): return db.cards[a]["name"] < db.cards[b]["name"])
 	for i in range(ids.size()):
 		pick.add_item("%s  (%d)" % [db.cards[ids[i]]["name"], db.cards[ids[i]]["cost"]])
@@ -894,6 +894,8 @@ func _card_info(id):
 		"keywords": _kw_names(data.get("keywords", [])), "text": data.get("text", "")}
 	if data.has("art"):
 		out["art"] = data["art"]
+	if data.has("items"):
+		out["items"] = _item_marks(data["items"])
 	if data["type"] in ["unit", "equipment"]:
 		out["power"] = data["power"]
 		out["health"] = data["health"]
@@ -903,6 +905,14 @@ func _card_info(id):
 		out["subtitle"] = CardView.subtype_line(data)
 	if data.has("countdown"):
 		out["countdown"] = data["countdown"]
+	return out
+
+# Item gems on a card: [{name, rarity}].
+func _item_marks(list):
+	var out = []
+	for iid in list:
+		var it = db.items.get(iid, {})
+		out.append({"name": it.get("name", iid), "rarity": it.get("rarity", "common")})
 	return out
 
 func _kw_names(list):
@@ -925,7 +935,7 @@ func _unit_info(u):
 	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
 		"damaged": u["damage"] > 0, "keywords": _kw_names(game.keywords_of(u)), "status": status, "text": data.get("text", ""),
-		"art": data.get("art", {})}
+		"art": data.get("art", {}), "items": _item_marks(data.get("items", []))}
 
 func _log_text():
 	var lines = []
@@ -1398,6 +1408,23 @@ func screenshot_setup(scenario):
 				studio.on_duplicate()
 				studio.graph_node = "d1"
 			studio.show()
+		"studio_items":
+			packs_root = "user://shot_packs"
+			reload_content()
+			show_studio()
+			studio.select_kind("items")
+			studio.selected = "base:item_ember_heart"
+			studio.on_duplicate()
+			studio.show()
+		"cards_items":
+			_clear_screen()
+			var flow3 = HFlowContainer.new()
+			flow3.add_theme_constant_override("h_separation", 18)
+			screen_root.add_child(flow3)
+			var a = db.with_item(db.with_item("base:recruit", "base:item_whetstone"), "base:item_swift_greaves")
+			var b2 = db.with_item(db.with_item("base:veyra", "base:item_champions_crest"), "base:item_heros_mantle")
+			for id in [a, b2, db.with_item("base:bolt", "base:item_echo_rune"), db.with_item("base:pyre", "base:item_quick_gears")]:
+				_card_widget(flow3, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
 		"studio", "studio_rules":
 			packs_root = "user://shot_packs"
 			reload_content()
@@ -1447,7 +1474,7 @@ func screenshot_setup(scenario):
 			for n in ["s1", "s2", "s3", "b_blessing"]:
 				progression.unlock_node("base:const_veyra", n)
 			menus.show_constellation("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat":
+		"map", "reward", "shop", "event", "adventure_combat", "item_reward":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
@@ -1463,6 +1490,10 @@ func screenshot_setup(scenario):
 			if scenario == "event":
 				run.choose_reward(0)
 				run.enter("b2")
+			elif scenario == "item_reward":
+				run.choose_reward(0)
+				run.state["node"] = "e2"
+				run._grant({"choose": "item"})
 			elif scenario == "shop":
 				run.choose_reward(0)
 				run.state["position"] = "c1"

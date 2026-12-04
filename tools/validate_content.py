@@ -11,7 +11,7 @@ UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy
                "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy"}
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
-NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event"}
+NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item"}
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
@@ -141,7 +141,7 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         errors.extend(f"{eco['id']}: unknown currency {k}" for k in eco.get("per_battle_win", {}) if k not in CURRENCIES)
     return errors
 
-LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "powers", "cards", "relics"}
+LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "powers", "cards", "relics", "items"}
 
 def check_level_reward(e, where, cards, power_ids, relic_ids):
     errs = []
@@ -199,8 +199,8 @@ def validate_reward(r, where, cards, power_ids, pools):
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
     errs += [f"{where}: unknown card {c}" for c in r.get("cards", []) if c not in cards]
     errs += [f"{where}: unknown power {p}" for p in r.get("powers", []) if p not in power_ids]
-    if r.get("choose", "") not in ("", "card", "power", "relic"):
-        errs.append(f"{where}: choose must be card, power or relic")
+    if r.get("choose", "") not in ("", "card", "power", "relic", "item"):
+        errs.append(f"{where}: choose must be card, power, relic or item")
     if r.get("pool") and r["pool"] not in pools:
         errs.append(f"{where}: unknown pool {r['pool']}")
     return errs
@@ -216,6 +216,8 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset()):
     errs += [f"{aid}: unknown champion {d}" for d in adv["champions"] if d not in champ_ids and d not in deck_ids]
     pools = adv["pools"]
     for name, ids in pools.items():
+        if name == "items":
+            continue   # checked by validate_item_refs
         for i in ids:
             if i not in cards and i not in power_ids:
                 errs.append(f"{aid}: pool {name} has unknown id {i}")
@@ -271,10 +273,79 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset()):
     errs += [f"{aid}: node {n} cannot be reached" for n in nodes if n not in seen]
     return errs
 
+ITEM_SLOTS = {"unit", "champion", "spell", "equipment", "landmark"}
+
+def validate_items(items, cards, champ_ids):
+    """Card items: schema, card references inside their effects, and fields that fit the slots they go on."""
+    errs = []
+    seen = set()
+    schema = {"$ref": "#/$defs/item", "$defs": SCHEMA["$defs"]}
+    for it in items:
+        where = it.get("id", "?")
+        errs += [f"{where}: {e.message}" for e in Draft202012Validator(schema).iter_errors(it)]
+        if where in seen:
+            errs.append(f"duplicate item {where}")
+        seen.add(where)
+        if "@" in where:
+            errs.append(f"{where}: ids cannot contain @")
+        def walk(effects):
+            for e in effects:
+                walk(e.get("effects", []))
+                for option in e.get("options", []):
+                    walk(option)
+                if "card" in e and e["card"] not in cards:
+                    errs.append(f"{where}: unknown card {e['card']}")
+        walk(it.get("effects", []))
+        for a in it.get("abilities", []):
+            walk(a["effects"])
+        slots = set(it.get("applies_to", []))
+        if (it.get("effects") or it.get("cast_again")) and slots - {"spell"}:
+            errs.append(f"{where}: spell effects only fit items that go on spells only")
+        if it.get("abilities") and "spell" in slots:
+            errs.append(f"{where}: abilities do not fit spells")
+        if "countdown" in it and slots != {"landmark"}:
+            errs.append(f"{where}: countdown changes fit landmark items only")
+        if it.get("champion") and it["champion"] not in champ_ids:
+            errs.append(f"{where}: unknown champion {it['champion']}")
+    return errs
+
+def validate_item_refs(item_ids, items_by_id, cards, champions, constellations, adventures, encounters):
+    """Every {card, item} pair and item pool must name known content, and the item must fit the card."""
+    errs = []
+    slot = lambda c: "champion" if c.get("type") == "unit" and c.get("champion") else c.get("type")
+    def pairs(lst, where):
+        for p in lst:
+            if p.get("card") not in cards:
+                errs.append(f"{where}: unknown card {p.get('card')}")
+            elif p.get("item") not in item_ids:
+                errs.append(f"{where}: unknown item {p.get('item')}")
+            elif slot(cards[p["card"]]) not in items_by_id[p["item"]]["applies_to"]:
+                errs.append(f"{where}: {p['item']} cannot go on {p['card']}")
+    for ch in champions:
+        for e in ch.get("level_rewards", []):
+            pairs(e.get("reward", {}).get("items", []), ch["id"])
+    for con in constellations:
+        for n in con.get("nodes", []):
+            pairs(n.get("effect", {}).get("items", []), f"{con['id']}/{n['id']}")
+    for enc in encounters:
+        for side in ("player", "enemy"):
+            pairs(enc[side].get("items", []), f"{enc['id']} {side}")
+    for adv in adventures:
+        errs += [f"{adv['id']}: item pool has unknown item {i}" for i in adv.get("pools", {}).get("items", []) if i not in item_ids]
+        for n in adv["nodes"]:
+            pairs(n.get("enemy", {}).get("items", []), f"{adv['id']}/{n['id']}")
+    return errs
+
 def validate_pack(pack):
     opt = lambda k: load(pack, k)[k] if (pack / f"{k}.json").exists() else []
-    return validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
-                    opt("adventures"), opt("relics"), opt("champions"), opt("progression"), opt("constellations"), opt("economy"))
+    errors = validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
+                      opt("adventures"), opt("relics"), opt("champions"), opt("progression"), opt("constellations"), opt("economy"))
+    cards = {c["id"]: c for c in load(pack, "cards")["cards"]}
+    items = opt("items")
+    errors += validate_items(items, cards, {c["id"] for c in opt("champions")})
+    by_id = {i["id"]: i for i in items}
+    return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
+                                       load(pack, "encounters")["encounters"])
 
 if __name__ == "__main__":
     found = validate_pack(pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "content/base")

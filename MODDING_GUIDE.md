@@ -28,6 +28,13 @@ Champion with its own resource and several forms (0.12): raise a custom counter 
 ```
 Subtypes tag cards for conditions: `"subtypes":["soldier"]` plus a condition `{"type":"event_card_subtype","subtype":"soldier"}` on an ally_dies ability.
 
+Card item (0.13), in items.json:
+```json
+{"id":"base:item_spark_gem","name":"Spark Gem","rarity":"rare","text":"When summoned, deal 1 to the enemy Nexus.",
+ "applies_to":["unit"],"abilities":[{"trigger":"on_summon","effects":[{"op":"damage","target":"enemy_nexus","amount":1}]}]}
+```
+Give it at a champion level: `{"level":13,"reward":{"items":[{"card":"base:veyra","item":"base:item_spark_gem"}]}}`.
+
 ## In-game studio (0.8)
 Main menu > Studio. Everything you make goes into your own pack at `user://packs/custom` (Windows: `%APPDATA%/Godot/app_userdata/Path of Champions - Offline Edition/packs/custom`). Ids start with `custom:`.
 - Tabs: Cards, Powers, Relics, Decks, Battles, Champions. Search, cost/type/rarity chips, the dashed + tile (new), Duplicate (also copies base content into your pack), Delete.

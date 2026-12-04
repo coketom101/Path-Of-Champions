@@ -123,6 +123,14 @@ func _glyph(c, s, col):
 			draw_colored_polygon(pts, Color(col, 0.3))
 			draw_polyline(pts, col, lw, true)
 			draw_line(c + Vector2(-s * 0.75, -s * 0.2), c + Vector2(s * 0.75, -s * 0.2), col, 1.2, true)
+		"item":   # a gem
+			var pts = PackedVector2Array([c + Vector2(-s * 0.55, -s * 0.45), c + Vector2(s * 0.55, -s * 0.45), c + Vector2(s * 0.85, -s * 0.05),
+				c + Vector2(0, s * 0.85), c + Vector2(-s * 0.85, -s * 0.05), c + Vector2(-s * 0.55, -s * 0.45)])
+			draw_colored_polygon(pts, Color(col, 0.3))
+			draw_polyline(pts, col, lw, true)
+			draw_line(c + Vector2(-s * 0.85, -s * 0.05), c + Vector2(s * 0.85, -s * 0.05), col, 1.2, true)
+			draw_line(c + Vector2(-s * 0.2, -s * 0.05), c + Vector2(0, s * 0.85), Color(col, 0.7), 1.0, true)
+			draw_line(c + Vector2(s * 0.2, -s * 0.05), c + Vector2(0, s * 0.85), Color(col, 0.7), 1.0, true)
 		"gold":
 			draw_circle(c, s * 0.85, Color(col, 0.25))
 			draw_arc(c, s * 0.85, 0, TAU, 24, col, lw, true)

@@ -7,12 +7,12 @@ const Vocab = preload("res://src/content/vocabulary.gd")
 const Describe = preload("res://src/content/describe.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
-const KIND_LABELS = {"cards": "Cards", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
+const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
 	"constellations": "Stars", "adventures": "Maps"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
-	"power": "power", "relic": "relic", "gold": "gold", "event": "event"}
+	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item"}
 const CURRENCY_LABELS = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const MAX_UI_DEPTH = 3
@@ -51,17 +51,20 @@ func show():
 	page.add_child(tabs)
 	for k in StudioModel.KINDS:
 		UITheme.tab(_btn(tabs, KIND_LABELS[k], select_kind.bind(k)), k == kind).custom_minimum_size = Vector2(0, 38)
-	var spacer = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tabs.add_child(spacer)
+	# Export/import sit on their own row so the tabs never push the page wider than the window.
+	var io = HBoxContainer.new()
+	io.alignment = BoxContainer.ALIGNMENT_END
+	io.add_theme_constant_override("separation", 6)
+	page.add_child(io)
+	UITheme.caption(ui._add_label(io, "PACK FILE", 11))
 	var path = LineEdit.new()
 	path.text = io_path
-	path.custom_minimum_size.x = 260
+	path.custom_minimum_size.x = 300
 	path.tooltip_text = "File used by Export and Import"
 	path.text_changed.connect(func(t): io_path = t)
-	tabs.add_child(path)
-	_bar(tabs, "Export", on_export).tooltip_text = "Write your whole pack to the file on the left"
-	_bar(tabs, "Import", on_import).tooltip_text = "Add entries from a pack file (they are validated first)"
+	io.add_child(path)
+	_bar(io, "Export", on_export).tooltip_text = "Write your whole pack to the file on the left"
+	_bar(io, "Import", on_import).tooltip_text = "Add entries from a pack file (they are validated first)"
 	var line = ColorRect.new()
 	line.color = Color(UITheme.GOLD, 0.25)
 	line.custom_minimum_size.y = 1
@@ -211,6 +214,8 @@ func _editor_panel(cols):
 	match kind:
 		"cards":
 			_card_form(form)
+		"items":
+			_item_form(form)
 		"powers", "relics":
 			_power_form(form)
 		"decks":
@@ -235,7 +240,7 @@ func _preview_panel(cols):
 	if selected == "":
 		return
 	var e = model.get_entry(kind, selected)
-	if kind == "cards" or kind in ["powers", "relics"]:
+	if kind == "cards" or kind in ["powers", "relics", "items"]:
 		var holder = CenterContainer.new()
 		v.add_child(holder)
 		var info = _preview_info(e)
@@ -301,7 +306,7 @@ func _preview_info(e):
 		elif e.has("subtypes"):
 			info["subtitle"] = CardView.subtype_line(e)
 	else:
-		info["subtitle"] = str(e.get("rarity", "common")).capitalize() + (" relic" if kind == "relics" else " power")
+		info["subtitle"] = str(e.get("rarity", "common")).capitalize() + {"relics": " relic", "items": " item"}.get(kind, " power")
 	return info
 
 # ---------- actions ----------
@@ -499,7 +504,7 @@ func _bool(form, label, d, key):
 
 func _card_ids(unit_only = false):
 	var out = []
-	for id in db().cards:
+	for id in db().content_card_ids():
 		if not unit_only or db().cards[id]["type"] == "unit":
 			out.append(id)
 	for id in model.pack["cards"]:
@@ -701,6 +706,80 @@ func _power_form(form):
 	if kind == "relics":
 		_enum(form, "Only for champion", [""] + _ids_of("champions"), d, "champion", "(any champion)")
 	_abilities_editor(form, d)
+
+# Card items: what they go on, what they change and what they add.
+func _item_form(form):
+	var d = working
+	_section(form, "CARD ITEM")
+	_text(form, "Id", d, "id")
+	_text(form, "Name", d, "name")
+	_enum(form, "Rarity", Vocab.RARITIES, d, "rarity")
+	_text(form, "Text", d, "text")
+	_btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_section(form, "GOES ON")
+	var slots = d.get("applies_to", [])
+	d["applies_to"] = slots
+	var flow = HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	form.add_child(flow)
+	for slot in Vocab.ITEM_SLOTS:
+		var b = Button.new()
+		b.toggle_mode = true
+		b.text = {"unit": "Followers", "champion": "Champions", "spell": "Spells", "equipment": "Equipment", "landmark": "Landmarks"}[slot]
+		b.button_pressed = slots.has(slot)
+		UITheme.chip(b, b.button_pressed)
+		b.toggled.connect(func(on):
+			if on and not slots.has(slot):
+				slots.append(slot)
+			elif not on and slots.size() > 1:
+				slots.erase(slot)
+			commit())
+		flow.add_child(b)
+	_enum(form, "Only for champion", [""] + _ids_of("champions"), d, "champion", "(any)")
+	_section(form, "CHANGES")
+	_int_signed(form, "Power", d, "power")
+	_int_signed(form, "Health", d, "health")
+	_int_signed(form, "Mana cost", d, "cost")
+	if slots == ["landmark"]:
+		_int_signed(form, "Countdown", d, "countdown")
+	else:
+		d.erase("countdown")
+	if slots.has("spell"):
+		for key in ["keywords", "abilities"]:
+			d.erase(key)
+	else:
+		_keywords(form, d)
+		if d.get("keywords", []).is_empty():
+			d.erase("keywords")
+	if slots == ["spell"]:
+		_bool(form, "Spell happens twice", d, "cast_again")
+		_section(form, "EXTRA SPELL EFFECTS")
+		if d.get("effects", []).is_empty():
+			d.erase("effects")
+			_btn(form, "Add an extra effect", func(): d["effects"] = [{"op": "draw", "amount": 1}]; commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		else:
+			_effects_editor(form, d, "effects", 0)
+	else:
+		d.erase("effects")
+		d.erase("cast_again")
+		if not slots.has("spell"):
+			_abilities_editor(form, d)
+
+# A -9..9 number that is left out of the data when it is 0.
+func _int_signed(form, label, d, key):
+	var row = _row(form, label)
+	var spin = SpinBox.new()
+	spin.min_value = -9
+	spin.max_value = 9
+	spin.value = int(d.get(key, 0))
+	spin.value_changed.connect(func(v):
+		if int(v) == 0:
+			d.erase(key)
+		else:
+			d[key] = int(v)
+		commit())
+	row.add_child(spin)
+	return spin
 
 func _deck_form(form):
 	var d = working

@@ -6,14 +6,15 @@ const MapView = preload("res://src/ui/map_view.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const NODE_SIZE = Vector2(130, 92)
+const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
-	"power": "power", "relic": "relic", "gold": "gold", "event": "event"}
+	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item"}
 const COLUMN_GAP = 136
 const ROW_GAP = 130
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
-	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event"}
+	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item"}
 const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion", "shop": "equipment",
-	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark"}
+	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark", "item": "equipment"}
 
 var ui
 var detail_label
@@ -114,7 +115,13 @@ func deck_summary():
 	ids.sort_custom(func(a, b): return [db().cards[a]["cost"], db().cards[a]["name"]] < [db().cards[b]["cost"], db().cards[b]["name"]])
 	var out = []
 	for id in ids:
-		out.append("%dx %s (%d)" % [counts[id], db().cards[id]["name"], db().cards[id]["cost"]])
+		var line = "%dx %s (%d)" % [counts[id], db().cards[id]["name"], db().cards[id]["cost"]]
+		var names = []
+		for iid in db().cards[id].get("items", []):
+			names.append(db().items.get(iid, {}).get("name", iid))
+		if not names.is_empty():
+			line += " + " + ", ".join(PackedStringArray(names))
+		out.append(line)
 	return out
 
 func _detail(text):
@@ -202,6 +209,7 @@ func show_reward():
 	var main = parts[0]
 	var is_card = offer["kind"] == "card"
 	var prompts = {"card": "Choose a card to add to your deck.", "power": "Choose a power for the rest of this adventure.",
+		"item": "Choose an item. It stays on that card for the rest of this adventure.",
 		"relic": "Choose a relic. It goes to your inventory when the adventure ends."}
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -214,6 +222,9 @@ func show_reward():
 	main.add_child(row)
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
+		if offer["kind"] == "item":
+			_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286))
+			continue
 		var info = ui._card_info(id) if is_card else power_info(id)
 		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
 		var b = ui._card_widget(row, info, "playable", Vector2(204, 286), false, _on_reward.bind(i), detail)
@@ -225,6 +236,26 @@ func show_reward():
 	main.add_child(skip_row)
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
 	ui.render_count += 1
+
+# An item offer: the card as it would look with the item, with the item's name and text above it.
+func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable"):
+	var it = db().items[item_id]
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	parent.add_child(col)
+	var title = ui._add_label(col, it["name"].to_upper(), 14)
+	UITheme.heading(title, 14, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 2, 800)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var sub = ui._add_label(col, it["text"], 12, UITheme.DIM)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.custom_minimum_size.x = card_size.x
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var preview = db().with_item(card_id, item_id)
+	var shown = preview if preview != "" else card_id
+	var detail = "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown)]
+	var b = ui._card_widget(col, ui._card_info(shown), mark, card_size, false, on_press, detail)
+	_hover(b, detail)
+	return b
 
 func power_info(id):
 	var p = db().ability_source(id)
@@ -245,7 +276,7 @@ func show_shop():
 	var offer = run().state["offer"]
 	var parts = _layout("Shop")
 	var main = parts[0]
-	ui._add_label(main, "Buy cards and powers with gold. You may also remove one card from your deck.", 16, ui.PROMPT_COLOR)
+	ui._add_label(main, "Buy cards, powers and items with gold. You may also remove one card from your deck.", 16, ui.PROMPT_COLOR)
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 22)
@@ -255,12 +286,21 @@ func show_shop():
 		var why = run().why_cannot_buy(i)
 		var price = "SOLD" if item["sold"] else "%d gold" % item["price"]
 		var is_card = item["kind"] == "card"
-		var info = ui._card_info(item["id"]) if is_card else power_info(item["id"])
-		var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
 		var col = VBoxContainer.new()
 		row.add_child(col)
-		var b = ui._card_widget(col, info, "playable" if why == "" else "none", Vector2(150, 210), false, _on_buy.bind(i), detail)
-		_hover(b, detail)
+		var b
+		if item["kind"] == "item":
+			b = _item_offer(col, item["id"], item["card"], _on_buy.bind(i), Vector2(150, 210), "playable" if why == "" else "none")
+		else:
+			# Same header height as an item offer, so every card in the row lines up.
+			var head = ui._add_label(col, ("CARD" if is_card else "POWER"), 14)
+			UITheme.heading(head, 14, UITheme.FAINT, 2, 800)
+			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			ui._add_label(col, " ", 12)
+			var info = ui._card_info(item["id"]) if is_card else power_info(item["id"])
+			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
+			b = ui._card_widget(col, info, "playable" if why == "" else "none", Vector2(150, 210), false, _on_buy.bind(i), detail)
+			_hover(b, detail)
 		var tag = ui._add_label(col, price.to_upper(), 15)
 		UITheme.heading(tag, 15, UITheme.GOLD_BRIGHT if why == "" else UITheme.FAINT, 2, 800)
 		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
