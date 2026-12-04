@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "base:champ_rosalind",
+      "name": "Rosalind Vey",
+      "card": "base:rosalind",
+      "region": "Chorale Hollow",
+      "description": "Rosalind plays one song: in a major key for the living and in a minor key for the dead. She has played it at a thousand weddings and a thousand wakes, and she still has not decided which is the real version.",
+      "starter_deck": "base:starter_rosalind",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_tuning_fork",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:duet_busker",
+        "base:major_lift"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:duet_busker"
+            ]
+          },
+          "text": "Add a Duet Busker to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_tuning_fork"
+            ]
+          },
+          "text": "Unlock the Tuning Fork relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:rosalind",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:major_lift",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Major Lifts start with Insight Rune (also draw 1)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_hesper",
+      "name": "Hesper Vane",
+      "card": "base:hesper",
+      "region": "Gale Point",
+      "description": "The lighthouse at Gale Point burns on caught lightning, not oil. In every storm Hesper climbs the tower with a copper rod and fills the great lamp, bolt by bolt. Ships see the light from a hundred miles away. Only Hesper knows how much is still stored up there.",
+      "starter_deck": "base:starter_hesper",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_glass_lamp_heart",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:storm_kite",
+        "base:catch_the_bolt"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:storm_kite"
+            ]
+          },
+          "text": "Add a Storm Kite to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_glass_lamp_heart"
+            ]
+          },
+          "text": "Unlock the Glass Lamp-Heart relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:hesper",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:open_the_lamp",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Open the Lamp cards start with Thrift Rune (cost 1 less)"
+        }
+      ]
+    }
+  ]
+}

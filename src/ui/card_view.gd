@@ -108,7 +108,24 @@ static func details(game, p, card_id, kills = 0):
 		lines.append("Level up progress: %d / %d %s" % [progress["value"], progress["needed"], counter_text(progress["counter"])])
 		if game.db.cards.get(card_id, {}).get("level_up", {}).is_empty():
 			lines.append("Becomes:\n" + face(game.db, progress["into"]))
+	var tallies = counter_lines(game, p, card_id, progress)
+	if tallies != "":
+		lines.append(tallies)
 	return join_lines(lines, "\n\n")
+
+# Custom counters the card's own rules use (Charge, Harmony and so on), with your current totals.
+static func counter_lines(game, p, card_id, progress = null):
+	var data = game.db.cards.get(game.db.base_of(card_id), {})
+	var used = []
+	var found = RegEx.create_from_string("\"counter\":\\s*\"([a-z0-9_]+)\"").search_all(JSON.stringify(data.get("abilities", [])))
+	for m in found:
+		var name = m.get_string(1)
+		if not used.has(name) and (progress == null or progress["counter"] != name) and not name.begins_with("chord") and not name.begins_with("gf_") and name != "key_change":
+			used.append(name)
+	var parts = []
+	for name in used:
+		parts.append("%s %d" % [counter_text(name).capitalize(), game.players[p]["counters"].get(name, 0)])
+	return "" if parts.is_empty() else "Your counters: " + ", ".join(parts)
 
 # Card description without a game in progress (rewards, shop, deck lists).
 static func card_info(db, card_id):

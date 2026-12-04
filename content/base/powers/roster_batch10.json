@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:star_rosalind_1",
+      "name": "Overture I",
+      "rarity": "legendary",
+      "text": "Game Start: Add 1 Harmony.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "harmony",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_rosalind"
+    },
+    {
+      "id": "base:star_rosalind_3",
+      "name": "Overture III",
+      "rarity": "legendary",
+      "text": "Game Start: Add 2 Harmony. Round Start: If Rosalind is in Dirge or Requiem, gain 1 spell mana; in Anthem or Crescendo, grant your weakest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "harmony",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_dirge"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_dirge_2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "base:rosalind_2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_rosalind"
+    },
+    {
+      "id": "base:star_rosalind_6",
+      "name": "Grand Finale",
+      "rarity": "legendary",
+      "text": "Round End: If you played both a unit and a spell this round, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gf_u",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "gf_u"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "gf_s",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "gf_s"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gf_u",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gf_s",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "gf_u"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "gf_s"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_rosalind"
+    },
+    {
+      "id": "base:star_hesper_1",
+      "name": "Stored Storm I",
+      "rarity": "legendary",
+      "text": "Game Start: Add 2 Charge.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_hesper"
+    },
+    {
+      "id": "base:star_hesper_3",
+      "name": "Stored Storm III",
+      "rarity": "legendary",
+      "text": "Game Start: Add 3 Charge and create an Open the Lamp in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 3
+            },
+            {
+              "op": "create",
+              "card": "base:open_the_lamp"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_hesper"
+    },
+    {
+      "id": "base:star_hesper_6",
+      "name": "Crackling Air",
+      "rarity": "legendary",
+      "text": "Round Start: If you have 8 or more Charge, deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "charge"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_hesper"
+    }
+  ]
+}
