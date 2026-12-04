@@ -1,0 +1,1147 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:power_hearthfire",
+      "name": "Hearthfire",
+      "rarity": "common",
+      "archetype": "universal",
+      "text": "Game Start: Heal your Nexus 3.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_sharpened_spears",
+      "name": "Sharpened Spears",
+      "rarity": "common",
+      "archetype": "aggro",
+      "text": "Game Start: Grant the units in your hand +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_padded_gambeson",
+      "name": "Padded Gambeson",
+      "rarity": "common",
+      "archetype": "defence",
+      "text": "Game Start: Grant the units in your hand +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 0,
+              "health": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_loose_sparks",
+      "name": "Loose Sparks",
+      "rarity": "common",
+      "archetype": "spells",
+      "text": "Game Start: Create 2 Sparks in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_first_blood",
+      "name": "First Blood",
+      "rarity": "common",
+      "archetype": "aggro",
+      "text": "The first time an ally strikes the enemy Nexus each round, deal 1 more to it.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_watchful_eye",
+      "name": "Watchful Eye",
+      "rarity": "common",
+      "archetype": "defence",
+      "text": "When an ally blocks, grant it +0|+2 this round. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_spare_whetstone",
+      "name": "Spare Whetstone",
+      "rarity": "common",
+      "archetype": "equipment",
+      "text": "When you equip an ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_cold_snap",
+      "name": "Cold Snap",
+      "rarity": "common",
+      "archetype": "frostbite",
+      "text": "Round Start from round 4: Frostbite the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_scarred_resolve",
+      "name": "Scarred Resolve",
+      "rarity": "common",
+      "archetype": "self_damage",
+      "text": "When an ally survives damage, grant it +1|+0. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_winding_key",
+      "name": "Winding Key",
+      "rarity": "common",
+      "archetype": "countdown",
+      "text": "Game Start: Create a Ticking Shard in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ticking_shard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_call_to_arms",
+      "name": "Call to Arms",
+      "rarity": "common",
+      "archetype": "swarm",
+      "text": "Round Start from round 3: Summon an Ashen Recruit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:recruit"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_grave_whispers",
+      "name": "Grave Whispers",
+      "rarity": "common",
+      "archetype": "revive",
+      "text": "When an ally dies, heal your Nexus 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_leaking_satchel",
+      "name": "Leaking Satchel",
+      "rarity": "common",
+      "archetype": "deck_burn",
+      "text": "Round End: The enemy discards the top card of their deck.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_light_pockets",
+      "name": "Light Pockets",
+      "rarity": "common",
+      "archetype": "discard",
+      "text": "When you discard a card, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_map_of_the_road",
+      "name": "Map of the Road",
+      "rarity": "common",
+      "archetype": "draw",
+      "text": "Game Start: Foresee 3.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_rallying_horn",
+      "name": "Rallying Horn",
+      "rarity": "common",
+      "archetype": "champion",
+      "text": "When your champion levels up, heal your Nexus 3.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_twin_fangs",
+      "name": "Twin Fangs",
+      "rarity": "rare",
+      "archetype": "aggro",
+      "text": "When an ally attacks, grant it +1|+0 this round. Twice per round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_living_bulwark",
+      "name": "Living Bulwark",
+      "rarity": "rare",
+      "archetype": "defence",
+      "text": "Round Start: Grant your weakest ally +0|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_arcane_reserve",
+      "name": "Arcane Reserve",
+      "rarity": "rare",
+      "archetype": "spells",
+      "text": "Round Start: Gain 1 spell mana. The first spell you cast each round deals 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_smiths_tithe",
+      "name": "Smith's Tithe",
+      "rarity": "rare",
+      "archetype": "equipment",
+      "text": "When you equip an ally, Forge it by 1 and draw 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "event_unit",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_hoarfrost_veil",
+      "name": "Hoarfrost Veil",
+      "rarity": "rare",
+      "archetype": "frostbite",
+      "text": "When you Frostbite an enemy, grant your weakest ally +1|+1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_bloodletter",
+      "name": "Bloodletter",
+      "rarity": "rare",
+      "archetype": "self_damage",
+      "text": "When an ally survives damage, deal 1 to a random enemy. Twice per round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_gearwound_heart",
+      "name": "Gearwound Heart",
+      "rarity": "rare",
+      "archetype": "countdown",
+      "text": "Round Start: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_muster_drums",
+      "name": "Muster Drums",
+      "rarity": "rare",
+      "archetype": "swarm",
+      "text": "When you summon an ally, grant it +1|+0. Twice per round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_second_wind",
+      "name": "Second Wind",
+      "rarity": "rare",
+      "archetype": "revive",
+      "text": "Once per battle, when your Nexus first falls to half health, revive your 2 most recently dead allies.",
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_ink_drinker",
+      "name": "Ink Drinker",
+      "rarity": "rare",
+      "archetype": "deck_burn",
+      "text": "When an enemy dies, the enemy discards the top card of their deck. Twice per round.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_rummage_sale",
+      "name": "Rummage Sale",
+      "rarity": "rare",
+      "archetype": "discard",
+      "text": "Round Start: Discard your cheapest card, then draw 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_lantern_of_plenty",
+      "name": "Lantern of Plenty",
+      "rarity": "rare",
+      "archetype": "draw",
+      "text": "Round Start from round 3: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_heralds_banner",
+      "name": "Herald's Banner",
+      "rarity": "rare",
+      "archetype": "champion",
+      "text": "When your champion levels up, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_deep_pockets",
+      "name": "Deep Pockets",
+      "rarity": "rare",
+      "archetype": "mana",
+      "text": "Game Start: Reduce the cost of the costliest card in your hand by 2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_storm_of_blades",
+      "name": "Storm of Blades",
+      "rarity": "epic",
+      "archetype": "aggro",
+      "text": "When an ally strikes the enemy Nexus, grant all other allies +1|+0 this round. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_unbreaking_oath",
+      "name": "Unbreaking Oath",
+      "rarity": "epic",
+      "archetype": "defence",
+      "text": "Game Start: Grant the units in your hand +0|+2. Your champions have Tough.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 0,
+              "health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_echoing_verse",
+      "name": "Echoing Verse",
+      "rarity": "epic",
+      "archetype": "spells",
+      "text": "When you cast a spell, create a copy of it in hand that costs 1 less. Once per round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_to_hand",
+              "count": 1,
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_masterwork_kit",
+      "name": "Masterwork Kit",
+      "rarity": "epic",
+      "archetype": "equipment",
+      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_white_silence",
+      "name": "White Silence",
+      "rarity": "epic",
+      "archetype": "frostbite",
+      "text": "Round Start: Frostbite the strongest enemy. When you Frostbite an enemy, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_covenant_of_scars",
+      "name": "Covenant of Scars",
+      "rarity": "epic",
+      "archetype": "self_damage",
+      "text": "Round Start: Deal 1 to all allies, then grant them +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_allies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_hastened_hours",
+      "name": "Hastened Hours",
+      "rarity": "epic",
+      "archetype": "countdown",
+      "text": "When an allied countdown ends, draw 1 and refill 1 mana.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_endless_column",
+      "name": "Endless Column",
+      "rarity": "epic",
+      "archetype": "swarm",
+      "text": "Round Start: Summon a Legion Soldier. Your Legion Soldiers have Challenger.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:legion_soldier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_restless_dead",
+      "name": "Restless Dead",
+      "rarity": "epic",
+      "archetype": "revive",
+      "text": "Round Start from round 3: Revive your most recently dead ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_unwritten_end",
+      "name": "Unwritten End",
+      "rarity": "epic",
+      "archetype": "deck_burn",
+      "text": "Round Start: The enemy discards the top 2 cards of their deck.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 2,
+              "side": "enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_cartographers_luck",
+      "name": "Cartographer's Luck",
+      "rarity": "epic",
+      "archetype": "draw",
+      "text": "Game Start: Draw 2. Round Start: Foresee 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_overflowing_well",
+      "name": "Overflowing Well",
+      "rarity": "epic",
+      "archetype": "mana",
+      "text": "Round Start: Refill 1 mana. Game Start: Gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_crown_of_conquest",
+      "name": "Crown of Conquest",
+      "rarity": "legendary",
+      "archetype": "aggro",
+      "text": "The first time an ally attacks, grant all allies +1|+1 this round and Rally. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "rally"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_everwinter",
+      "name": "Everwinter",
+      "rarity": "legendary",
+      "archetype": "frostbite",
+      "text": "Round Start from round 2: Frostbite all enemies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_phoenix_ember",
+      "name": "Phoenix Ember",
+      "rarity": "legendary",
+      "archetype": "revive",
+      "text": "When an allied champion dies, revive it. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:power_library_of_ages",
+      "name": "Library of Ages",
+      "rarity": "legendary",
+      "archetype": "spells",
+      "text": "Round Start: Create a Spark or a Cinder Bolt in hand at random. Game Start: Reduce the cost of the spells in your hand by 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "base:spark"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "base:bolt"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_spells",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_titans_stride",
+      "name": "Titan's Stride",
+      "rarity": "legendary",
+      "archetype": "champion",
+      "text": "Your champions enter with +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:power_star_well",
+      "name": "Star Well",
+      "rarity": "legendary",
+      "archetype": "mana",
+      "text": "Game Start: Gain 1 mana gem and draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

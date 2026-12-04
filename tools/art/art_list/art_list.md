@@ -1,6 +1,6 @@
 # Art list
 
-625 pictures: 340 cards, 81 relics, 161 powers, 36 items, 7 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+673 pictures: 340 cards, 81 relics, 209 powers, 36 items, 7 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -857,6 +857,8 @@
   fantasy object illustration of an emblem of a mystical power called anvil song iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Apex Design** (power) - `art/powers/base--star_specimen_v_6.png`
   fantasy object illustration of an emblem of a mystical power called apex design, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Arcane Reserve** (power) - `art/powers/base--power_arcane_reserve.png`
+  fantasy object illustration of an emblem of a mystical power called arcane reserve, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ashen Margins I** (power) - `art/powers/base--star_vesna_1.png`
   fantasy object illustration of an emblem of a mystical power called ashen margins i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ashen Margins III** (power) - `art/powers/base--star_vesna_3.png`
@@ -871,12 +873,18 @@
   fantasy object illustration of an emblem of a mystical power called blood sport i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Blood Sport III** (power) - `art/powers/base--star_kael_3.png`
   fantasy object illustration of an emblem of a mystical power called blood sport iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bloodletter** (power) - `art/powers/base--power_bloodletter.png`
+  fantasy object illustration of an emblem of a mystical power called bloodletter, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bloodlust I** (power) - `art/powers/base--star_grask_1.png`
   fantasy object illustration of an emblem of a mystical power called bloodlust i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bloodlust III** (power) - `art/powers/base--star_grask_3.png`
   fantasy object illustration of an emblem of a mystical power called bloodlust iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bottomless** (power) - `art/powers/base--star_gorm_6.png`
   fantasy object illustration of an emblem of a mystical power called bottomless, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Call to Arms** (power) - `art/powers/base--power_call_to_arms.png`
+  fantasy object illustration of an emblem of a mystical power called call to arms, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cartographer's Luck** (power) - `art/powers/base--power_cartographers_luck.png`
+  fantasy object illustration of an emblem of a mystical power called cartographer's luck, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Champion of the Pit** (power) - `art/powers/base--star_kael_6.png`
   fantasy object illustration of an emblem of a mystical power called champion of the pit, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Chorus** (power) - `art/powers/base--star_lio_6.png`
@@ -889,18 +897,26 @@
   fantasy object illustration of an emblem of a mystical power called clear facets iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Clockwork Heart** (power) - `art/powers/base--star_tamsin_6.png`
   fantasy object illustration of an emblem of a mystical power called clockwork heart, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cold Snap** (power) - `art/powers/base--power_cold_snap.png`
+  fantasy object illustration of an emblem of a mystical power called cold snap, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Conscription I** (power) - `art/powers/base--star_sorvane_1.png`
   fantasy object illustration of an emblem of a mystical power called conscription i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Conscription III** (power) - `art/powers/base--star_sorvane_3.png`
   fantasy object illustration of an emblem of a mystical power called conscription iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Covenant of Scars** (power) - `art/powers/base--power_covenant_of_scars.png`
+  fantasy object illustration of an emblem of a mystical power called covenant of scars, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crackling Air** (power) - `art/powers/base--star_hesper_6.png`
   fantasy object illustration of an emblem of a mystical power called crackling air, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crimson Covenant** (power) - `art/powers/base--star_veyra_6.png`
   fantasy object illustration of an emblem of a mystical power called crimson covenant, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Crown of Conquest** (power) - `art/powers/base--power_crown_of_conquest.png`
+  fantasy object illustration of an emblem of a mystical power called crown of conquest, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crown of Hollows** (power) - `art/powers/base--boss_hollow_king.png`
   fantasy object illustration of an emblem of a mystical power called crown of hollows, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Daylong** (power) - `art/powers/base--star_ilse_6.png`
   fantasy object illustration of an emblem of a mystical power called daylong, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Deep Pockets** (power) - `art/powers/base--power_deep_pockets.png`
+  fantasy object illustration of an emblem of a mystical power called deep pockets, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Deep Roots** (power) - `art/powers/base--power_deep_roots.png`
   fantasy object illustration of an emblem of a mystical power called deep roots, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Drilled Ranks I** (power) - `art/powers/base--star_tova_1.png`
@@ -915,14 +931,20 @@
   fantasy object illustration of an emblem of a mystical power called ebb and flow i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ebb and Flow III** (power) - `art/powers/base--star_anselm_3.png`
   fantasy object illustration of an emblem of a mystical power called ebb and flow iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Echoing Verse** (power) - `art/powers/base--power_echoing_verse.png`
+  fantasy object illustration of an emblem of a mystical power called echoing verse, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ember Pouch** (power) - `art/powers/base--power_ember.png`
   fantasy object illustration of an emblem of a mystical power called ember pouch, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Endless Column** (power) - `art/powers/base--power_endless_column.png`
+  fantasy object illustration of an emblem of a mystical power called endless column, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Endless Rage** (power) - `art/powers/base--star_grask_6.png`
   fantasy object illustration of an emblem of a mystical power called endless rage, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Endless Reflection** (power) - `art/powers/base--star_caius_6.png`
   fantasy object illustration of an emblem of a mystical power called endless reflection, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Endless Winter** (power) - `art/powers/base--star_ysolde_6.png`
   fantasy object illustration of an emblem of a mystical power called endless winter, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Everwinter** (power) - `art/powers/base--power_everwinter.png`
+  fantasy object illustration of an emblem of a mystical power called everwinter, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Everyone Comes Home** (power) - `art/powers/base--star_brisa_6.png`
   fantasy object illustration of an emblem of a mystical power called everyone comes home, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Far Sight I** (power) - `art/powers/base--star_mirela_1.png`
@@ -933,16 +955,28 @@
   fantasy object illustration of an emblem of a mystical power called finders keepers i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Finders Keepers III** (power) - `art/powers/base--star_skarn_3.png`
   fantasy object illustration of an emblem of a mystical power called finders keepers iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **First Blood** (power) - `art/powers/base--power_first_blood.png`
+  fantasy object illustration of an emblem of a mystical power called first blood, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Foreman's Shift** (power) - `art/powers/base--boss_brass_foreman.png`
   fantasy object illustration of an emblem of a mystical power called foreman's shift, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gatekeeper's Toll** (power) - `art/powers/base--boss_gatekeeper.png`
   fantasy object illustration of an emblem of a mystical power called gatekeeper's toll, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Gearwound Heart** (power) - `art/powers/base--power_gearwound_heart.png`
+  fantasy object illustration of an emblem of a mystical power called gearwound heart, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Grand Finale** (power) - `art/powers/base--star_rosalind_6.png`
   fantasy object illustration of an emblem of a mystical power called grand finale, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Grave Whispers** (power) - `art/powers/base--power_grave_whispers.png`
+  fantasy object illustration of an emblem of a mystical power called grave whispers, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hastened Hours** (power) - `art/powers/base--power_hastened_hours.png`
+  fantasy object illustration of an emblem of a mystical power called hastened hours, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hearthfire** (power) - `art/powers/base--power_hearthfire.png`
+  fantasy object illustration of an emblem of a mystical power called hearthfire, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hedge Kin I** (power) - `art/powers/base--star_tibbet_1.png`
   fantasy object illustration of an emblem of a mystical power called hedge kin i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hedge Kin III** (power) - `art/powers/base--star_tibbet_3.png`
   fantasy object illustration of an emblem of a mystical power called hedge kin iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Herald's Banner** (power) - `art/powers/base--power_heralds_banner.png`
+  fantasy object illustration of an emblem of a mystical power called herald's banner, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **High Tide** (power) - `art/powers/base--star_nerra_6.png`
   fantasy object illustration of an emblem of a mystical power called high tide, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **High Water** (power) - `art/powers/base--star_anselm_6.png`
@@ -951,10 +985,14 @@
   fantasy object illustration of an emblem of a mystical power called hoarfrost i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hoarfrost III** (power) - `art/powers/base--star_ysolde_3.png`
   fantasy object illustration of an emblem of a mystical power called hoarfrost iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hoarfrost Veil** (power) - `art/powers/base--power_hoarfrost_veil.png`
+  fantasy object illustration of an emblem of a mystical power called hoarfrost veil, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hold the Line I** (power) - `art/powers/base--star_rhoswen_1.png`
   fantasy object illustration of an emblem of a mystical power called hold the line i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hold the Line III** (power) - `art/powers/base--star_rhoswen_3.png`
   fantasy object illustration of an emblem of a mystical power called hold the line iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ink Drinker** (power) - `art/powers/base--power_ink_drinker.png`
+  fantasy object illustration of an emblem of a mystical power called ink drinker, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Inner Calm I** (power) - `art/powers/base--star_kaito_1.png`
   fantasy object illustration of an emblem of a mystical power called inner calm i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Inner Calm III** (power) - `art/powers/base--star_kaito_3.png`
@@ -975,6 +1013,16 @@
   fantasy object illustration of an emblem of a mystical power called laid foundations i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Laid Foundations III** (power) - `art/powers/base--star_hollis_3.png`
   fantasy object illustration of an emblem of a mystical power called laid foundations iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lantern of Plenty** (power) - `art/powers/base--power_lantern_of_plenty.png`
+  fantasy object illustration of an emblem of a mystical power called lantern of plenty, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Leaking Satchel** (power) - `art/powers/base--power_leaking_satchel.png`
+  fantasy object illustration of an emblem of a mystical power called leaking satchel, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Library of Ages** (power) - `art/powers/base--power_library_of_ages.png`
+  fantasy object illustration of an emblem of a mystical power called library of ages, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Light Pockets** (power) - `art/powers/base--power_light_pockets.png`
+  fantasy object illustration of an emblem of a mystical power called light pockets, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Living Bulwark** (power) - `art/powers/base--power_living_bulwark.png`
+  fantasy object illustration of an emblem of a mystical power called living bulwark, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lone Vigil I** (power) - `art/powers/base--star_garrow_1.png`
   fantasy object illustration of an emblem of a mystical power called lone vigil i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lone Vigil III** (power) - `art/powers/base--star_garrow_3.png`
@@ -983,12 +1031,18 @@
   fantasy object illustration of an emblem of a mystical power called long night i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Long Night III** (power) - `art/powers/base--star_mordaunt_3.png`
   fantasy object illustration of an emblem of a mystical power called long night iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Loose Sparks** (power) - `art/powers/base--power_loose_sparks.png`
+  fantasy object illustration of an emblem of a mystical power called loose sparks, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mana Well** (power) - `art/powers/base--power_mana_well.png`
   fantasy object illustration of an emblem of a mystical power called mana well, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Map of the Road** (power) - `art/powers/base--power_map_of_the_road.png`
+  fantasy object illustration of an emblem of a mystical power called map of the road, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Master Forge** (power) - `art/powers/base--star_orla_6.png`
   fantasy object illustration of an emblem of a mystical power called master forge, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Masterwork** (power) - `art/powers/base--star_hessa_6.png`
   fantasy object illustration of an emblem of a mystical power called masterwork, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Masterwork Kit** (power) - `art/powers/base--power_masterwork_kit.png`
+  fantasy object illustration of an emblem of a mystical power called masterwork kit, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Matron's Chill** (power) - `art/powers/base--boss_rime_matron.png`
   fantasy object illustration of an emblem of a mystical power called matron's chill, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mended I** (power) - `art/powers/base--star_maren_1.png`
@@ -999,6 +1053,8 @@
   fantasy object illustration of an emblem of a mystical power called morning bell i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Morning Bell III** (power) - `art/powers/base--star_ilse_3.png`
   fantasy object illustration of an emblem of a mystical power called morning bell iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Muster Drums** (power) - `art/powers/base--power_muster_drums.png`
+  fantasy object illustration of an emblem of a mystical power called muster drums, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Night Weaving I** (power) - `art/powers/base--star_liesl_1.png`
   fantasy object illustration of an emblem of a mystical power called night weaving i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Night Weaving III** (power) - `art/powers/base--star_liesl_3.png`
@@ -1019,16 +1075,24 @@
   fantasy object illustration of an emblem of a mystical power called old debts i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Old Debts III** (power) - `art/powers/base--star_aldous_3.png`
   fantasy object illustration of an emblem of a mystical power called old debts iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Overflowing Well** (power) - `art/powers/base--power_overflowing_well.png`
+  fantasy object illustration of an emblem of a mystical power called overflowing well, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Overture I** (power) - `art/powers/base--star_rosalind_1.png`
   fantasy object illustration of an emblem of a mystical power called overture i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Overture III** (power) - `art/powers/base--star_rosalind_3.png`
   fantasy object illustration of an emblem of a mystical power called overture iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Pack Leader** (power) - `art/powers/base--star_oren_6.png`
   fantasy object illustration of an emblem of a mystical power called pack leader, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Padded Gambeson** (power) - `art/powers/base--power_padded_gambeson.png`
+  fantasy object illustration of an emblem of a mystical power called padded gambeson, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Paid in Full** (power) - `art/powers/base--star_aldous_6.png`
   fantasy object illustration of an emblem of a mystical power called paid in full, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Phoenix Ember** (power) - `art/powers/base--power_phoenix_ember.png`
+  fantasy object illustration of an emblem of a mystical power called phoenix ember, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quick Study** (power) - `art/powers/base--power_quick_study.png`
   fantasy object illustration of an emblem of a mystical power called quick study, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rallying Horn** (power) - `art/powers/base--power_rallying_horn.png`
+  fantasy object illustration of an emblem of a mystical power called rallying horn, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Red Harvest** (power) - `art/powers/base--power_red_harvest.png`
   fantasy object illustration of an emblem of a mystical power called red harvest, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Red Oath I** (power) - `art/powers/base--star_veyra_1.png`
@@ -1039,6 +1103,8 @@
   fantasy object illustration of an emblem of a mystical power called resonance i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Resonance III** (power) - `art/powers/base--star_lio_3.png`
   fantasy object illustration of an emblem of a mystical power called resonance iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Restless Dead** (power) - `art/powers/base--power_restless_dead.png`
+  fantasy object illustration of an emblem of a mystical power called restless dead, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Restless Dead I** (power) - `art/powers/base--star_corvin_1.png`
   fantasy object illustration of an emblem of a mystical power called restless dead i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Restless Dead III** (power) - `art/powers/base--star_corvin_3.png`
@@ -1051,16 +1117,28 @@
   fantasy object illustration of an emblem of a mystical power called rooted i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rooted III** (power) - `art/powers/base--star_kettu_3.png`
   fantasy object illustration of an emblem of a mystical power called rooted iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rummage Sale** (power) - `art/powers/base--power_rummage_sale.png`
+  fantasy object illustration of an emblem of a mystical power called rummage sale, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Scarred Resolve** (power) - `art/powers/base--power_scarred_resolve.png`
+  fantasy object illustration of an emblem of a mystical power called scarred resolve, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Scrap Storm** (power) - `art/powers/base--star_skarn_6.png`
   fantasy object illustration of an emblem of a mystical power called scrap storm, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Second Helping I** (power) - `art/powers/base--star_gorm_1.png`
   fantasy object illustration of an emblem of a mystical power called second helping i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Second Helping III** (power) - `art/powers/base--star_gorm_3.png`
   fantasy object illustration of an emblem of a mystical power called second helping iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Second Wind** (power) - `art/powers/base--power_second_wind.png`
+  fantasy object illustration of an emblem of a mystical power called second wind, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sharpened Spears** (power) - `art/powers/base--power_sharpened_spears.png`
+  fantasy object illustration of an emblem of a mystical power called sharpened spears, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shelter I** (power) - `art/powers/base--star_brisa_1.png`
   fantasy object illustration of an emblem of a mystical power called shelter i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shelter III** (power) - `art/powers/base--star_brisa_3.png`
   fantasy object illustration of an emblem of a mystical power called shelter iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Smith's Tithe** (power) - `art/powers/base--power_smiths_tithe.png`
+  fantasy object illustration of an emblem of a mystical power called smith's tithe, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Spare Whetstone** (power) - `art/powers/base--power_spare_whetstone.png`
+  fantasy object illustration of an emblem of a mystical power called spare whetstone, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Spreading Rot I** (power) - `art/powers/base--star_velzhar_1.png`
   fantasy object illustration of an emblem of a mystical power called spreading rot i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Spreading Rot III** (power) - `art/powers/base--star_velzhar_3.png`
@@ -1071,6 +1149,8 @@
   fantasy object illustration of an emblem of a mystical power called squirrelled away i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Squirrelled Away III** (power) - `art/powers/base--star_corra_3.png`
   fantasy object illustration of an emblem of a mystical power called squirrelled away iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Star Well** (power) - `art/powers/base--power_star_well.png`
+  fantasy object illustration of an emblem of a mystical power called star well, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Steady Hands I** (power) - `art/powers/base--star_hessa_1.png`
   fantasy object illustration of an emblem of a mystical power called steady hands i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Steady Hands III** (power) - `art/powers/base--star_hessa_3.png`
@@ -1079,6 +1159,8 @@
   fantasy object illustration of an emblem of a mystical power called stored storm i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Stored Storm III** (power) - `art/powers/base--star_hesper_3.png`
   fantasy object illustration of an emblem of a mystical power called stored storm iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Storm of Blades** (power) - `art/powers/base--power_storm_of_blades.png`
+  fantasy object illustration of an emblem of a mystical power called storm of blades, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tempered Steel** (power) - `art/powers/base--power_tempered_steel.png`
   fantasy object illustration of an emblem of a mystical power called tempered steel, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **The Final Page** (power) - `art/powers/base--star_idris_6.png`
@@ -1093,16 +1175,24 @@
   fantasy object illustration of an emblem of a mystical power called the whole warren, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Thick Hide** (power) - `art/powers/base--power_thick_hide.png`
   fantasy object illustration of an emblem of a mystical power called thick hide, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Titan's Stride** (power) - `art/powers/base--power_titans_stride.png`
+  fantasy object illustration of an emblem of a mystical power called titan's stride, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Toll of the Fen** (power) - `art/powers/base--star_corvin_6.png`
   fantasy object illustration of an emblem of a mystical power called toll of the fen, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Twin Fangs** (power) - `art/powers/base--power_twin_fangs.png`
+  fantasy object illustration of an emblem of a mystical power called twin fangs, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tyrant's Mantle** (power) - `art/powers/base--boss_ash_tyrant.png`
   fantasy object illustration of an emblem of a mystical power called tyrant's mantle, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Unbreaking Oath** (power) - `art/powers/base--power_unbreaking_oath.png`
+  fantasy object illustration of an emblem of a mystical power called unbreaking oath, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Unbroken** (power) - `art/powers/base--star_rhoswen_6.png`
   fantasy object illustration of an emblem of a mystical power called unbroken, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Undertow I** (power) - `art/powers/base--star_nerra_1.png`
   fantasy object illustration of an emblem of a mystical power called undertow i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Undertow III** (power) - `art/powers/base--star_nerra_3.png`
   fantasy object illustration of an emblem of a mystical power called undertow iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Unwritten End** (power) - `art/powers/base--power_unwritten_end.png`
+  fantasy object illustration of an emblem of a mystical power called unwritten end, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Unwritten I** (power) - `art/powers/base--star_idris_1.png`
   fantasy object illustration of an emblem of a mystical power called unwritten i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Unwritten III** (power) - `art/powers/base--star_idris_3.png`
@@ -1117,6 +1207,10 @@
   fantasy object illustration of an emblem of a mystical power called war banner, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Warden's Call** (power) - `art/powers/base--power_wardens_call.png`
   fantasy object illustration of an emblem of a mystical power called warden's call, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Watchful Eye** (power) - `art/powers/base--power_watchful_eye.png`
+  fantasy object illustration of an emblem of a mystical power called watchful eye, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **White Silence** (power) - `art/powers/base--power_white_silence.png`
+  fantasy object illustration of an emblem of a mystical power called white silence, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wild Heart I** (power) - `art/powers/base--star_oren_1.png`
   fantasy object illustration of an emblem of a mystical power called wild heart i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wild Heart III** (power) - `art/powers/base--star_oren_3.png`
@@ -1125,6 +1219,8 @@
   fantasy object illustration of an emblem of a mystical power called wind-up i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Wind-Up III** (power) - `art/powers/base--star_tamsin_3.png`
   fantasy object illustration of an emblem of a mystical power called wind-up iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Winding Key** (power) - `art/powers/base--power_winding_key.png`
+  fantasy object illustration of an emblem of a mystical power called winding key, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Written in the Stars** (power) - `art/powers/base--star_mirela_6.png`
   fantasy object illustration of an emblem of a mystical power called written in the stars, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 
