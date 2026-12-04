@@ -696,19 +696,17 @@ Thomas asked for every 6-star power to feel game-changing and build-defining. Al
 - Windows zip: build_windows.sh now copies every art/<kind> folder (keyword icons were missing). Android without the SDK: tools/android/make_mini_sdk.sh (see ANDROID.md).
 - Card art cache (performance): CardWidget.card_texture(path, width, budget) keeps a 352 px copy for cards up to 170 px wide and the full picture for big previews, drops the least recently used past art_cache_limit, and spends at most art_budget_usec (6 ms) per frame decoding on screen. tools/screenshot.gd and anim_frames.gd set the budget to 0. Tests: tests/suites/art_cache.gd.
 
-## Expansion 1 champions, batches 1 and 2 (2026-12-04, branch claude/project-thread-xzfp7w)
-Six champions in the bundled Expansion 1 pack (content/packs/expansion1, ids `expansion1:`), from docs/designs/champion_designs_pipeline2.md, built by tools/expansion1_batch1.py and tools/expansion1_batch2.py (fragment files expansion1_batch1.json / expansion1_batch2.json; the JSON is the source of truth after tuning). The base game stays at 40 champions.
-
 ## Expansion 1 champions, batches 1 to 3 (2026-12-04, branch claude/project-thread-xzfp7w)
 Nine champions in the bundled Expansion 1 pack (content/packs/expansion1, ids `expansion1:`), batches 1-2 from docs/designs/champion_designs_pipeline2.md, built by tools/expansion1_batch1.py to tools/expansion1_batch3.py (fragment files expansion1_batch<n>.json; the JSON is the source of truth after tuning). The base game stays at 40 champions.
 - Wynn Ashgrave: push Fortune to exactly 21 at Round End for a Jackpot (token power The Table); over 21 Busts; 4 Jackpots with levelled Wynn win.
 - Corwen and Ilka Brightwater (champion entry `twins`): two champion cards in one deck; Ilka levels from Guard (blocks while Corwen is out), Corwen from Hunt (Nexus strikes while Ilka is out).
 - Orrin Sevenfold: the Door (token power) marks seven sigils twice each; 7 marks level him, all 14 with levelled Orrin on board win.
-- Severine Marrow: Pacts give a strong effect and a Debt (token power) that hurts each round until repaid; 3 repaid Debts (Oaths) level her.
-- Nim: learns the keywords of enemies that die while it is out, kept for the whole adventure (adventure-scope counters); three forms at 3 and 6 lessons.
+- Severine Marrow: Pacts give a strong effect and a Debt (token power) that hurts each round until repaid; 2 repaid Debts (Oaths) level her.
+- Nim: learns the keywords of any other unit that dies while it is out, kept for the whole adventure (adventure-scope counters); three forms at 3 and 6 lessons.
 - Sola Brindlethorn: Graft. New engine op `graft {target, into}`, targets `strongest_other_ally` / `weakest_other_ally`, trigger `ally_grafted`, counter `grafts` (EFFECT_ENGINE.md). Also `choose_random` `only_valid`.
 - AI: scores a graft by the keywords it moves and a full board.
 - Regions: each takes one of the nine broad regions, with its own land as `homeland`: Wynn Crimson Reach, the twins Iron Dominion, Orrin Starweald, Severine Hollowfen, Nim Cinderholt, Sola Thornwild.
 - Batch 3 (tools/expansion1_batch3.py), new designs for archetypes the roster lacked: Dagny Hornblow (Crimson Reach; Rally, a second attack each round once levelled; Horn-Bearer's Last Breath Rallies), Quenna Halloway (Saltspire; marks enemies Vulnerable, a marked enemy's death pays a Bounty in adventure gold), Juniper Quickwick (Gearhaven; rewards the 3rd and later cards each round). Engine: op `gain_gold` (paid by AdventureRun.finish_combat on a win), counters `attacks`, `attacks_round`, `gold_gained`.
 - Sims (The Ashen Road, level 10, 60 runs; roster median about 17): Wynn 12, twins 22, Orrin 14, Severine 17, Nim 16, Sola 21, Dagny 23, Quenna 19, Juniper 15.
-- Tests: "expansion 1 batch 1" and "expansion 1 batch 2" blocks in run_tests.gd.
+- Tests: tests/suites/expansion1_champions.gd (13 tests).
+- Re-check after the smarter enemy AI (PR 36), 40 runs each: Wynn 2, Juniper 3, Dagny 4, Nim 4, Quenna 11, twins 14, Sola 16, Orrin 19, Severine 22. The spread widened; retune against a fresh roster median under the new AI (see KNOWN_ISSUES.md).

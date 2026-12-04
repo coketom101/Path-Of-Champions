@@ -125,5 +125,6 @@
 
 ## Expansion 1 champions (2026-12-04)
 - The AI plays Severine's Pacts as pure upside (it does not weigh the Debt) and does not plan repayments.
-- Nim only learns from enemies that die while it is on the board; sandbox has no button to set adventure counters yet, so late-run Nim is tested by tests only.
+- Nim only learns from units that die while it is on the board; sandbox has no button to set adventure counters yet, so late-run Nim is tested by tests only.
 - Grafting moves the donor's temporary (this round) stats permanently.
+- Balance under the smarter enemy AI (PR 36) is not retuned: Wynn, Juniper, Dagny and Nim won 2-4 of 40 Ashen Road runs and Severine 22 of 40. Measure the base roster median under the new AI first, then retune these.
