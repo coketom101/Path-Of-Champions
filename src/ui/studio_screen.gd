@@ -8,7 +8,7 @@ const Describe = preload("res://src/content/describe.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
-	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards"}
+	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -230,6 +230,8 @@ func _editor_panel(cols):
 			_adventure_form(form)
 		"economy":
 			_economy_form(form)
+		"quests":
+			_quest_form(form)
 
 func _preview_panel(cols):
 	var panel = PanelContainer.new()
@@ -1486,6 +1488,27 @@ func _event_editor(form, n):
 		_int_opt(form, "Costs Nexus health", cost, "nexus", 0, 99)
 		_reward_editor(form, o, "reward", "Option %d reward" % (i + 1))
 	_btn(form, "Add option", func(): opts.append({"label": "Walk away", "reward": {}}); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+# ---------- quests, challenges and achievements ----------
+func _quest_form(form):
+	var d = working
+	_section(form, "QUEST")
+	_text(form, "Id", d, "id")
+	_text(form, "Name", d, "name")
+	_text(form, "Text", d, "text")
+	_enum(form, "Kind", Vocab.QUEST_PERIODS, d, "period")
+	_enum(form, "Counts", Vocab.GOAL_STATS, d, "stat")
+	_int(form, "Target", d, "target", 1, 100000)
+	_enum(form, "Only with champion", [""] + _ids_of("champions"), d, "champion", "(any)")
+	_enum(form, "Only in adventure", [""] + _ids_of("adventures"), d, "adventure", "(any)")
+	for key in ["champion", "adventure"]:
+		if d.get(key, "") == "":
+			d.erase(key)
+	_section(form, "REWARD")
+	var rw = d.get("reward", {})
+	d["reward"] = rw
+	_int_opt(form, "Legend XP", rw, "legend_xp", 0, 100000)
+	_bundle_editor(form, d, "reward", true)
 
 # ---------- reward profiles (economy) ----------
 # What adventures pay out after they end: currencies per battle won, per outcome, per adventure, and relics on a win.

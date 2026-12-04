@@ -492,5 +492,13 @@ func show_end():
 		ui._add_label(main, line, 16, ui.PROMPT_COLOR)
 	for rid in run().state.get("relics_found", []):
 		ui._add_label(main, "Relic added to your inventory: %s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], 15)
+	if int(result.get("legend_xp", 0)) > 0:
+		var legend_line = "Legend XP +%d." % int(result["legend_xp"])
+		if not result.get("legend_levels", []).is_empty():
+			legend_line += "  Legend level %d!" % int(result["legend_levels"][-1])
+		ui._add_label(main, legend_line, 15, ui.PROMPT_COLOR)
+	for qid in result.get("quests_done", []):
+		if db().quests.has(qid):
+			ui._add_label(main, "Quest complete: %s (claim it on the Quests screen)" % db().quests[qid]["name"], 15, UITheme.GOLD_BRIGHT)
 	UITheme.primary(ui._add_button(main, "Back to main menu", ui.end_run)).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	ui.render_count += 1

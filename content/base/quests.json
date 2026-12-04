@@ -1,0 +1,717 @@
+{
+  "schema_version": 1,
+  "quests": [
+    {
+      "id": "base:q_d_battles3",
+      "name": "Skirmisher",
+      "text": "Win 3 battles in adventures.",
+      "period": "daily",
+      "stat": "battles_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_battles6",
+      "name": "Long Day",
+      "text": "Win 6 battles in adventures.",
+      "period": "daily",
+      "stat": "battles_won",
+      "target": 6,
+      "reward": {
+        "legend_xp": 90,
+        "gemstones": 30
+      }
+    },
+    {
+      "id": "base:q_d_elite",
+      "name": "Elite Hunter",
+      "text": "Win an elite battle.",
+      "period": "daily",
+      "stat": "elites_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_boss",
+      "name": "Boss Slayer",
+      "text": "Defeat a boss.",
+      "period": "daily",
+      "stat": "bosses_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 80,
+        "wild_fragments": 4
+      }
+    },
+    {
+      "id": "base:q_d_play",
+      "name": "Set Out",
+      "text": "Play an adventure to its end, win or lose.",
+      "period": "daily",
+      "stat": "adventures_played",
+      "target": 1,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_gold",
+      "name": "Coin Purse",
+      "text": "Earn 60 gold in adventures.",
+      "period": "daily",
+      "stat": "gold_earned",
+      "target": 60,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_cards",
+      "name": "Deck Builder",
+      "text": "Add 3 cards to your deck in adventures.",
+      "period": "daily",
+      "stat": "cards_added",
+      "target": 3,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_powers",
+      "name": "Gifted",
+      "text": "Gain 2 powers in adventures.",
+      "period": "daily",
+      "stat": "powers_gained",
+      "target": 2,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_d_support",
+      "name": "Company",
+      "text": "Recruit a support champion.",
+      "period": "daily",
+      "stat": "supports_recruited",
+      "target": 1,
+      "reward": {
+        "legend_xp": 60,
+        "wild_fragments": 3
+      }
+    },
+    {
+      "id": "base:q_d_item",
+      "name": "Tinkerer",
+      "text": "Put an item on a card in an adventure.",
+      "period": "daily",
+      "stat": "items_added",
+      "target": 1,
+      "reward": {
+        "legend_xp": 60,
+        "gemstones": 20
+      }
+    },
+    {
+      "id": "base:q_w_adv3",
+      "name": "Road Warden",
+      "text": "Win 3 adventures.",
+      "period": "weekly",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_battles15",
+      "name": "Veteran",
+      "text": "Win 15 battles in adventures.",
+      "period": "weekly",
+      "stat": "battles_won",
+      "target": 15,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_bosses4",
+      "name": "Crownbreaker",
+      "text": "Defeat 4 bosses.",
+      "period": "weekly",
+      "stat": "bosses_won",
+      "target": 4,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_gold300",
+      "name": "Treasurer",
+      "text": "Earn 300 gold in adventures.",
+      "period": "weekly",
+      "stat": "gold_earned",
+      "target": 300,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_supports3",
+      "name": "Gathering",
+      "text": "Recruit 3 support champions.",
+      "period": "weekly",
+      "stat": "supports_recruited",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_elites4",
+      "name": "Proven",
+      "text": "Win 4 elite battles.",
+      "period": "weekly",
+      "stat": "elites_won",
+      "target": 4,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_w_relics2",
+      "name": "Relic Seeker",
+      "text": "Find 2 relics in adventures.",
+      "period": "weekly",
+      "stat": "relics_found",
+      "target": 2,
+      "reward": {
+        "legend_xp": 200,
+        "star_crystals": 2,
+        "gemstones": 40
+      }
+    },
+    {
+      "id": "base:q_m_nightmare",
+      "name": "Monthly Challenge: Into the Nightmare",
+      "text": "Win a Nightmare adventure.",
+      "period": "monthly",
+      "stat": "nightmares_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1,
+        "star_crystals": 4
+      }
+    },
+    {
+      "id": "base:q_m_adv10",
+      "name": "Monthly Challenge: Pathfinder",
+      "text": "Win 10 adventures.",
+      "period": "monthly",
+      "stat": "adventures_won",
+      "target": 10,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1,
+        "star_crystals": 4
+      }
+    },
+    {
+      "id": "base:q_m_battles50",
+      "name": "Monthly Challenge: Warlord",
+      "text": "Win 50 battles in adventures.",
+      "period": "monthly",
+      "stat": "battles_won",
+      "target": 50,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1,
+        "star_crystals": 4
+      }
+    },
+    {
+      "id": "base:q_m_bosses12",
+      "name": "Monthly Challenge: Kingslayer",
+      "text": "Defeat 12 bosses.",
+      "period": "monthly",
+      "stat": "bosses_won",
+      "target": 12,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 1,
+        "star_crystals": 4
+      }
+    },
+    {
+      "id": "base:q_a_first",
+      "name": "First Steps",
+      "text": "Win your first adventure.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 100,
+        "wild_fragments": 10
+      },
+      "order": 1
+    },
+    {
+      "id": "base:q_a_ten",
+      "name": "Seasoned Traveller",
+      "text": "Win 10 adventures.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 10,
+      "reward": {
+        "legend_xp": 300,
+        "nova_crystals": 1
+      },
+      "order": 2
+    },
+    {
+      "id": "base:q_a_fifty",
+      "name": "Legend of the Road",
+      "text": "Win 50 adventures.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 50,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 3
+      },
+      "order": 3
+    },
+    {
+      "id": "base:q_a_b100",
+      "name": "Battle-hardened",
+      "text": "Win 100 battles.",
+      "period": "achievement",
+      "stat": "battles_won",
+      "target": 100,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 5
+      },
+      "order": 4
+    },
+    {
+      "id": "base:q_a_b500",
+      "name": "Unbroken",
+      "text": "Win 500 battles.",
+      "period": "achievement",
+      "stat": "battles_won",
+      "target": 500,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 2
+      },
+      "order": 5
+    },
+    {
+      "id": "base:q_a_boss25",
+      "name": "Boss Hunter",
+      "text": "Defeat 25 bosses.",
+      "period": "achievement",
+      "stat": "bosses_won",
+      "target": 25,
+      "reward": {
+        "legend_xp": 400,
+        "star_crystals": 5
+      },
+      "order": 6
+    },
+    {
+      "id": "base:q_a_nm1",
+      "name": "Nightmare Walker",
+      "text": "Win a Nightmare adventure.",
+      "period": "achievement",
+      "stat": "nightmares_won",
+      "target": 1,
+      "reward": {
+        "legend_xp": 500,
+        "nova_crystals": 2
+      },
+      "order": 7
+    },
+    {
+      "id": "base:q_a_nm5",
+      "name": "Master of Nightmares",
+      "text": "Win 5 Nightmare adventures.",
+      "period": "achievement",
+      "stat": "nightmares_won",
+      "target": 5,
+      "reward": {
+        "legend_xp": 1500,
+        "nova_crystals": 4
+      },
+      "order": 8
+    },
+    {
+      "id": "base:q_a_relics10",
+      "name": "Collector",
+      "text": "Find 10 relics.",
+      "period": "achievement",
+      "stat": "relics_found",
+      "target": 10,
+      "reward": {
+        "legend_xp": 300,
+        "gemstones": 200
+      },
+      "order": 9
+    },
+    {
+      "id": "base:q_a_support10",
+      "name": "Friends on the Road",
+      "text": "Recruit 10 support champions.",
+      "period": "achievement",
+      "stat": "supports_recruited",
+      "target": 10,
+      "reward": {
+        "legend_xp": 300,
+        "wild_fragments": 20
+      },
+      "order": 10
+    },
+    {
+      "id": "base:q_a_levels25",
+      "name": "Growing Strong",
+      "text": "Gain 25 champion levels.",
+      "period": "achievement",
+      "stat": "champion_levels",
+      "target": 25,
+      "reward": {
+        "legend_xp": 300,
+        "star_crystals": 3
+      },
+      "order": 11
+    },
+    {
+      "id": "base:q_a_levels100",
+      "name": "Hall of Champions",
+      "text": "Gain 100 champion levels.",
+      "period": "achievement",
+      "stat": "champion_levels",
+      "target": 100,
+      "reward": {
+        "legend_xp": 1000,
+        "nova_crystals": 2
+      },
+      "order": 12
+    },
+    {
+      "id": "base:q_a_gold2000",
+      "name": "Golden Path",
+      "text": "Earn 2000 gold in adventures.",
+      "period": "achievement",
+      "stat": "gold_earned",
+      "target": 2000,
+      "reward": {
+        "legend_xp": 300,
+        "gemstones": 200
+      },
+      "order": 13
+    },
+    {
+      "id": "base:q_champ_veyra",
+      "name": "Veyra's Path",
+      "text": "Win 3 adventures with Veyra.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 14,
+      "champion": "base:champ_veyra"
+    },
+    {
+      "id": "base:q_champ_orla",
+      "name": "Orla's Path",
+      "text": "Win 3 adventures with Orla.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 15,
+      "champion": "base:champ_orla"
+    },
+    {
+      "id": "base:q_champ_kael",
+      "name": "Kael's Path",
+      "text": "Win 3 adventures with Kael.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 16,
+      "champion": "base:champ_kael"
+    },
+    {
+      "id": "base:q_champ_ysolde",
+      "name": "Ysolde's Path",
+      "text": "Win 3 adventures with Ysolde.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 17,
+      "champion": "base:champ_ysolde"
+    },
+    {
+      "id": "base:q_champ_tamsin",
+      "name": "Tamsin's Path",
+      "text": "Win 3 adventures with Tamsin.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 18,
+      "champion": "base:champ_tamsin"
+    },
+    {
+      "id": "base:q_champ_corvin",
+      "name": "Corvin's Path",
+      "text": "Win 3 adventures with Corvin.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 19,
+      "champion": "base:champ_corvin"
+    },
+    {
+      "id": "base:q_champ_nerra",
+      "name": "Nerra's Path",
+      "text": "Win 3 adventures with Nerra.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 20,
+      "champion": "base:champ_nerra"
+    },
+    {
+      "id": "base:q_champ_kaito",
+      "name": "Kaito's Path",
+      "text": "Win 3 adventures with Kaito.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 21,
+      "champion": "base:champ_kaito"
+    },
+    {
+      "id": "base:q_champ_varek",
+      "name": "Varek's Path",
+      "text": "Win 3 adventures with Varek.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 22,
+      "champion": "base:champ_varek"
+    },
+    {
+      "id": "base:q_champ_gorm",
+      "name": "Gorm's Path",
+      "text": "Win 3 adventures with Gorm.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 23,
+      "champion": "base:champ_gorm"
+    },
+    {
+      "id": "base:q_champ_sorvane",
+      "name": "Sorvane's Path",
+      "text": "Win 3 adventures with Sorvane.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 24,
+      "champion": "base:champ_sorvane"
+    },
+    {
+      "id": "base:q_champ_specimen_v",
+      "name": "Specimen V's Path",
+      "text": "Win 3 adventures with Specimen V.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 25,
+      "champion": "base:champ_specimen_v"
+    },
+    {
+      "id": "base:q_champ_grask",
+      "name": "Grask's Path",
+      "text": "Win 3 adventures with Grask.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 26,
+      "champion": "base:champ_grask"
+    },
+    {
+      "id": "base:q_champ_velzhar",
+      "name": "Vel'Zhar's Path",
+      "text": "Win 3 adventures with Vel'Zhar.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 27,
+      "champion": "base:champ_velzhar"
+    },
+    {
+      "id": "base:q_champ_hessa",
+      "name": "Hessa Brightanvil's Path",
+      "text": "Win 3 adventures with Hessa Brightanvil.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 28,
+      "champion": "base:champ_hessa"
+    },
+    {
+      "id": "base:q_champ_mirela",
+      "name": "Mirela of's Path",
+      "text": "Win 3 adventures with Mirela of.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 29,
+      "champion": "base:champ_mirela"
+    },
+    {
+      "id": "base:q_champ_lio",
+      "name": "Lio's Path",
+      "text": "Win 3 adventures with Lio.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 30,
+      "champion": "base:champ_lio"
+    },
+    {
+      "id": "base:q_champ_rhoswen",
+      "name": "Rhoswen of's Path",
+      "text": "Win 3 adventures with Rhoswen of.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 31,
+      "champion": "base:champ_rhoswen"
+    },
+    {
+      "id": "base:q_champ_tova",
+      "name": "Tova Reedmarsh's Path",
+      "text": "Win 3 adventures with Tova Reedmarsh.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 32,
+      "champion": "base:champ_tova"
+    },
+    {
+      "id": "base:q_champ_skarn",
+      "name": "Skarn's Path",
+      "text": "Win 3 adventures with Skarn.",
+      "period": "achievement",
+      "stat": "adventures_won",
+      "target": 3,
+      "reward": {
+        "legend_xp": 200,
+        "fragments": 15
+      },
+      "order": 33,
+      "champion": "base:champ_skarn"
+    }
+  ]
+}

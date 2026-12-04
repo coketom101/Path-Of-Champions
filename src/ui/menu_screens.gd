@@ -89,11 +89,11 @@ func _menu_item(parent, text, caption, callback, tip = ""):
 	b.caption = caption
 	b.text = "    " + text
 	b.tooltip_text = tip
-	b.custom_minimum_size = Vector2(460, 50)
+	b.custom_minimum_size = Vector2(460, 42)
 	var f = UITheme.display(700, 4)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", 28)
+	b.add_theme_font_size_override("font_size", 26)
 	b.add_theme_color_override("font_color", UITheme.TEXT)
 	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
 	b.pressed.connect(callback)
@@ -136,7 +136,7 @@ func show_menu():
 		w.tooltip_text = "Open %s" % db().champions[shown[i][0]]["name"]
 	# Title block
 	var left = VBoxContainer.new()
-	left.position = Vector2(56, 40)
+	left.position = Vector2(56, 28)
 	left.add_theme_constant_override("separation", 0)
 	page.add_child(left)
 	var t1 = ui._add_label(left, "PATH OF", 40)
@@ -150,7 +150,7 @@ func show_menu():
 	var sub = ui._add_label(left, "OFFLINE EDITION  -  CARD ADVENTURES", 15)
 	UITheme.heading(sub, 15, Color("#9aa3c8"), 6, 600)
 	var spacer = Control.new()
-	spacer.custom_minimum_size.y = 34
+	spacer.custom_minimum_size.y = 18
 	left.add_child(spacer)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 4)
@@ -173,6 +173,9 @@ func show_menu():
 	else:
 		_menu_item(col, "ADVENTURE", "", show_adventures, "Choose an adventure and a champion")
 	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
+	var ready = ui.goals.claimable_count() if ui.goals != null else 0
+	_menu_item(col, "QUESTS", "Legend %d%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else ""],
+		show_quests, "Legend level, daily, weekly and monthly quests, and achievements")
 	_menu_item(col, "BATTLES", "", show_battles, "Quick fights with fixed decks")
 	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
 	_menu_item(col, "SANDBOX", "Sandbox profile is on" if ui.PROFILE == "sandbox" else "", ui.show_sandbox,
@@ -189,12 +192,12 @@ func show_menu():
 	# Footer
 	var adv = ui.profile["adventures"]
 	var stats = ui._add_label(page, "Adventures won %d   -   Battles won %d   -   Relics %d" % [adv["won"], ui.profile["wins"], _relic_count()], 12, UITheme.FAINT)
-	stats.position = Vector2(56, 740)
+	stats.position = Vector2(56, 762)
 	stats.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var mark = ui._add_label(page, "OFFLINE EDITION  %s" % ui.VERSION, 12)
 	UITheme.heading(mark, 12, UITheme.FAINT, 5, 600)
 	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
-	mark.position = Vector2(1000, 740)
+	mark.position = Vector2(1000, 762)
 	ui.render_count += 1
 
 func _relic_count():
@@ -597,6 +600,148 @@ func _on_relic_picked(index, champ_id, slot, pick):
 		prog().equip_relic(champ_id, slot, rid)
 		ui.saves.save(ui.PROFILE, ui.profile)
 	show_champions(champ_id)
+
+# ---------- quests, challenges and achievements ----------
+const PERIOD_TITLES = {"daily": "DAILY QUESTS", "weekly": "WEEKLY QUESTS", "monthly": "MONTHLY CHALLENGES"}
+var quest_filter = "open"   # achievements shown: "open" or "all"
+
+func show_quests():
+	ui.screen = "quests"
+	var g = ui.goals
+	if g.refresh(ui.local_now()):
+		ui.saves.save(ui.PROFILE, ui.profile)
+	var page = _header("Quests")
+	# Legend level
+	var legend_box = _panel(page)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 18)
+	legend_box.add_child(row)
+	var lvl = g.legend_level()
+	UITheme.heading(ui._add_label(row, "LEGEND %d" % lvl, 24), 24, UITheme.GOLD_BRIGHT, 3, 800)
+	var col = VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	var pr = g.legend_progress()
+	var bar = ProgressBar.new()
+	bar.custom_minimum_size = Vector2(300, 12)
+	bar.show_percentage = false
+	bar.max_value = max(1, pr[1])
+	bar.value = pr[0] if pr[1] > 0 else 1
+	col.add_child(bar)
+	var next = g.legend_rewards_at(lvl + 1)
+	var line = "Max level" if pr[1] == 0 else "%d / %d XP to level %d" % [pr[0], pr[1], lvl + 1]
+	if not next.is_empty():
+		line += "   -   next reward: " + str(next[0].get("text", ""))
+	ui._add_label(col, line, 12, UITheme.DIM)
+	ui._add_label(legend_box, "Legend XP comes from every adventure you finish and from quests.", 12, UITheme.FAINT)
+	# Rotating quests
+	var cols = HBoxContainer.new()
+	cols.add_theme_constant_override("separation", 14)
+	page.add_child(cols)
+	for period in ["daily", "weekly", "monthly"]:
+		var box = _panel(cols, Vector2(0, 0))
+		box.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var head = HBoxContainer.new()
+		box.add_child(head)
+		var t = ui._add_label(head, PERIOD_TITLES[period], 14)
+		UITheme.caption(t)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ui._add_label(head, "new in " + _duration(g.seconds_left(period, ui.local_now())), 11, UITheme.FAINT)
+		if g.active(period).is_empty():
+			ui._add_label(box, "No quests available.", 13, UITheme.DIM)
+		for id in g.active(period):
+			_quest_row(box, id)
+	# Achievements
+	var ach_head = HBoxContainer.new()
+	ach_head.add_theme_constant_override("separation", 12)
+	page.add_child(ach_head)
+	var done = g.achievements().filter(func(id): return g.is_claimed(id)).size()
+	var at = ui._add_label(ach_head, "ACHIEVEMENTS  %d / %d" % [done, g.achievements().size()], 14)
+	UITheme.caption(at)
+	for f in [["open", "Not claimed"], ["all", "All"]]:
+		UITheme.tab(ui._add_button(ach_head, f[1], _on_quest_filter.bind(f[0])), quest_filter == f[0])
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	var grid = GridContainer.new()
+	grid.columns = 3
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 10)
+	scroll.add_child(grid)
+	var list = g.achievements()
+	if quest_filter == "open":
+		list = list.filter(func(id): return not g.is_claimed(id))
+	# Ready to claim first, then the closest to done.
+	list.sort_custom(func(a, b): return [not g.can_claim(a), -float(g.progress(a)) / db().quests[a]["target"]] < [not g.can_claim(b), -float(g.progress(b)) / db().quests[b]["target"]])
+	for id in list:
+		var cell = _panel(grid, Vector2(390, 0))
+		_quest_row(cell, id)
+	ui.render_count += 1
+
+func _quest_row(box, id):
+	var g = ui.goals
+	var q = db().quests[id]
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	var col = VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 2)
+	row.add_child(col)
+	var name = ui._add_label(col, q["name"], 14)
+	UITheme.heading(name, 14, UITheme.GOLD if not g.is_claimed(id) else UITheme.FAINT, 1, 700)
+	ui._add_label(col, q["text"], 12, UITheme.TEXT if not g.is_claimed(id) else UITheme.FAINT)
+	var bar = ProgressBar.new()
+	bar.custom_minimum_size = Vector2(160, 8)
+	bar.show_percentage = false
+	bar.max_value = int(q["target"])
+	bar.value = g.progress(id)
+	col.add_child(bar)
+	ui._add_label(col, "%d / %d   -   %s" % [g.progress(id), int(q["target"]), _reward_text(q.get("reward", {}), q.get("champion", ""))], 11, UITheme.DIM)
+	if g.is_claimed(id):
+		ui._add_label(row, "CLAIMED", 11, UITheme.FAINT)
+	else:
+		var b = ui._add_button(row, "Claim", _on_claim.bind(id))
+		b.disabled = not g.can_claim(id)
+		if g.can_claim(id):
+			UITheme.primary(b)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+const REWARD_NAMES = {"legend_xp": "Legend XP", "fragments": "fragments", "wild_fragments": "wild fragments", "star_crystals": "star crystals",
+	"nova_crystals": "Nova crystals", "gemstones": "gemstones", "stardust": "stardust"}
+
+func _reward_text(r, champ):
+	var parts = []
+	for k in r:
+		if k == "relics":
+			for rid in r[k]:
+				parts.append(db().relics.get(rid, {}).get("name", rid))
+		else:
+			var label = REWARD_NAMES.get(k, k)
+			if k == "fragments" and champ != "":
+				label = db().champions.get(champ, {}).get("name", "").split(",")[0] + " fragments"
+			parts.append("%d %s" % [int(r[k]), label])
+	return ", ".join(PackedStringArray(parts))
+
+static func _duration(seconds):
+	var s = max(0, int(seconds))
+	if s >= 86400:
+		return "%dd %dh" % [s / 86400, (s % 86400) / 3600]
+	return "%dh %dm" % [s / 3600, (s % 3600) / 60]
+
+func _on_quest_filter(f):
+	quest_filter = f
+	show_quests()
+
+func _on_claim(id):
+	var levels = ui.goals.claim(id)
+	ui.message = "Claimed %s." % db().quests[id]["name"]
+	if not levels.is_empty():
+		ui.message += "  Legend level %d!" % int(levels[-1])
+	ui.saves.save(ui.PROFILE, ui.profile)
+	show_quests()
 
 # ---------- single battles ----------
 func show_battles():

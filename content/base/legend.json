@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "legend": [
+    {
+      "id": "base:legend",
+      "name": "Legend levels (placeholder values)",
+      "max_level": 50,
+      "xp_to_next": [
+        300,
+        340,
+        380,
+        420,
+        460,
+        500,
+        540,
+        580,
+        620,
+        660,
+        700,
+        740,
+        780,
+        820,
+        860,
+        900,
+        940,
+        980,
+        1020,
+        1060,
+        1100,
+        1140,
+        1180,
+        1220,
+        1260,
+        1300,
+        1340,
+        1380,
+        1420,
+        1460,
+        1500,
+        1540,
+        1580,
+        1620,
+        1660,
+        1700,
+        1740,
+        1780,
+        1820,
+        1860,
+        1900,
+        1940,
+        1980,
+        2020,
+        2060,
+        2100,
+        2140,
+        2180,
+        2220
+      ],
+      "xp": {
+        "adventure_won": 150,
+        "adventure_lost": 40,
+        "per_battle_win": 10
+      },
+      "rotation": {
+        "daily": 3,
+        "weekly": 3,
+        "monthly": 2
+      },
+      "rewards": [
+        {
+          "level": 2,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 3,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 4,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "star_crystals": 3
+          },
+          "text": "3 star crystals"
+        },
+        {
+          "level": 6,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 8,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 10,
+          "reward": {
+            "nova_crystals": 1
+          },
+          "text": "1 Nova crystal"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 12,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 14,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 15,
+          "reward": {
+            "star_crystals": 3
+          },
+          "text": "3 star crystals"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 17,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 19,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "nova_crystals": 1
+          },
+          "text": "1 Nova crystal"
+        },
+        {
+          "level": 21,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 22,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 23,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 25,
+          "reward": {
+            "star_crystals": 3
+          },
+          "text": "3 star crystals"
+        },
+        {
+          "level": 26,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 27,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 28,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 29,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 30,
+          "reward": {
+            "nova_crystals": 1
+          },
+          "text": "1 Nova crystal"
+        },
+        {
+          "level": 31,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 32,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 33,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 34,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 35,
+          "reward": {
+            "star_crystals": 3
+          },
+          "text": "3 star crystals"
+        },
+        {
+          "level": 36,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 37,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 38,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 39,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 40,
+          "reward": {
+            "nova_crystals": 1
+          },
+          "text": "1 Nova crystal"
+        },
+        {
+          "level": 41,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 42,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 43,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 44,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 45,
+          "reward": {
+            "star_crystals": 3
+          },
+          "text": "3 star crystals"
+        },
+        {
+          "level": 46,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 47,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 48,
+          "reward": {
+            "wild_fragments": 5
+          },
+          "text": "5 wild fragments"
+        },
+        {
+          "level": 49,
+          "reward": {
+            "gemstones": 40
+          },
+          "text": "40 gemstones"
+        },
+        {
+          "level": 50,
+          "reward": {
+            "nova_crystals": 1
+          },
+          "text": "1 Nova crystal"
+        }
+      ]
+    }
+  ]
+}

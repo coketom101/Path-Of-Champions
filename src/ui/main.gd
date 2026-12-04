@@ -8,6 +8,7 @@ const CardView = preload("res://src/ui/card_view.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
 const Progression = preload("res://src/progression/progression.gd")
+const Goals = preload("res://src/progression/goals.gd")
 const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
@@ -22,7 +23,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.18.0"
+const VERSION = "0.19.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -55,6 +56,7 @@ var run = null          # AdventureRun while an adventure is active
 var adventure_ui
 var battle_name = ""
 var progression
+var goals          # legend level, quests, challenges and achievements
 var menus
 var studio = null
 var background
@@ -93,6 +95,8 @@ func _ready():
 		profile = saves.new_profile(PROFILE)
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
+	goals = Goals.new(db, profile, progression)
+	goals.refresh(local_now())
 	apply_settings()
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
@@ -118,6 +122,8 @@ func reload_content() -> Variant:
 	base_db = base
 	if progression != null:
 		progression.db = db
+	if goals != null:
+		goals.db = db
 	if studio != null:
 		studio.model.db = base_db
 	return content_problems
@@ -258,6 +264,10 @@ func _apply_run_result():
 	if run.state.get("applied", false):
 		return
 	run.state["result"] = progression.apply_run(run.state)
+	var g = goals.record_run(run.state, run.state["result"].get("levels", []).size(), local_now())
+	run.state["result"]["quests_done"] = g["quests_done"]
+	run.state["result"]["legend_levels"] = g["legend_levels"]
+	run.state["result"]["legend_xp"] = g["legend_xp"]
 	run.state["applied"] = true
 	saves.save(PROFILE, profile)
 	save_run()
@@ -327,6 +337,14 @@ func use_profile(name):
 	progression = Progression.new(db, profile)
 	apply_settings()
 	run = null
+
+# The clock quests rotate by: Unix seconds shifted to the computer's time zone, so days start at local midnight.
+# Tests set `clock_override`.
+var clock_override = -1
+func local_now():
+	if clock_override >= 0:
+		return clock_override
+	return int(Time.get_unix_time_from_system()) + int(Time.get_time_zone_from_system().get("bias", 0)) * 60
 
 func save_profile():
 	saves.save(PROFILE, profile)
@@ -1626,6 +1644,17 @@ func screenshot_setup(scenario):
 				run.choose_reward(-1)
 				run.enter("b3")
 			show_run()
+		"quests":
+			profile["goals"] = {}
+			goals = Goals.new(db, profile, progression)
+			clock_override = 1796342400
+			goals.refresh(local_now())
+			var fake = {"status": "won", "adventure": "base:adv_ashen_road", "champion_id": "base:champ_veyra", "completed": ["a1", "c2", "f1"],
+				"stats": {"wins": 5, "gold_earned": 90, "cards_added": 3, "items_added": 1, "powers_gained": 2}, "supports": ["base:champ_orla"], "relics_found": []}
+			for i in range(3):
+				goals.record_run(fake, 3, local_now())
+			goals.claim(goals.active("daily")[0]) if goals.can_claim(goals.active("daily")[0]) else null
+			menus.show_quests()
 		"relic_builds":
 			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots"]:
 				progression.grant_relic(rid)

@@ -350,6 +350,44 @@ def validate_item_refs(item_ids, items_by_id, cards, champions, constellations, 
             pairs(n.get("enemy", {}).get("items", []), f"{adv['id']}/{n['id']}")
     return errs
 
+QUEST_PERIODS = {"daily", "weekly", "monthly", "achievement"}
+GOAL_STATS = {"adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
+              "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels"}
+
+def validate_quests(quests, champ_ids, adv_ids, relic_ids):
+    errs, seen = [], set()
+    for q in quests:
+        qid = q.get("id", "?")
+        if qid in seen:
+            errs.append(f"{qid}: duplicate id")
+        seen.add(qid)
+        if q.get("period") not in QUEST_PERIODS:
+            errs.append(f"{qid}: unknown period {q.get('period')}")
+        if q.get("stat") not in GOAL_STATS:
+            errs.append(f"{qid}: unknown stat {q.get('stat')}")
+        if not isinstance(q.get("target"), int) or not 1 <= q["target"] <= 100000:
+            errs.append(f"{qid}: target must be 1 to 100000")
+        if q.get("champion") and q["champion"] not in champ_ids:
+            errs.append(f"{qid}: unknown champion {q['champion']}")
+        if q.get("adventure") and q["adventure"] not in adv_ids:
+            errs.append(f"{qid}: unknown adventure {q['adventure']}")
+        for k, v in q.get("reward", {}).items():
+            if k == "relics":
+                errs += [f"{qid}: unknown relic {r}" for r in v if r not in relic_ids]
+            elif k != "legend_xp" and k not in CURRENCIES:
+                errs.append(f"{qid}: unknown reward {k}")
+    return errs
+
+def validate_legend(legend):
+    errs = []
+    for l in legend:
+        steps = l.get("xp_to_next", [])
+        if len(steps) < int(l.get("max_level", 50)) - 1 or any(int(x) <= 0 for x in steps):
+            errs.append(f"{l.get('id')}: xp_to_next needs a positive value for every level")
+        for e in l.get("rewards", []):
+            errs += [f"{l.get('id')} level {e.get('level')}: unknown currency {k}" for k in e.get("reward", {}) if k not in CURRENCIES]
+    return errs
+
 def validate_pack(pack):
     opt = lambda k: load(pack, k)[k] if (pack / f"{k}.json").exists() else []
     errors = validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
@@ -358,6 +396,9 @@ def validate_pack(pack):
     items = opt("items")
     errors += validate_items(items, cards, {c["id"] for c in opt("champions")})
     by_id = {i["id"]: i for i in items}
+    errors += validate_quests(opt("quests"), {c["id"] for c in opt("champions")}, {a["id"] for a in opt("adventures")},
+                              {r["id"] for r in opt("relics")})
+    errors += validate_legend(opt("legend"))
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])
 

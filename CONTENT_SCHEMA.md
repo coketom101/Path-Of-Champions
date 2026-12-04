@@ -67,6 +67,13 @@ The validator rejects unknown ids, broken links, unreachable nodes and routes th
 - economy: id, name, multiplier, per_battle_win {currency: n}, default_rewards {win, loss}, adventure_rewards {adventure id: {win, loss}}, wild_fragment_substitute. A win or loss bundle may also list relics: ["relic id"] (0.14; relics are granted on a win). Packs can carry economy profiles and the studio Rewards tab edits them.
 - powers: star powers use kind "star_power" and champion.
 
+## quests.json, legend.json (0.19)
+Quest: id, name, text, period (daily, weekly, monthly or achievement), stat, target, optional champion and adventure (only runs with that champion or in that adventure count), reward {legend_xp, any currency, relics [ids]}, optional order (achievement sort).
+Stats (counted when an adventure ends): adventures_played, adventures_won, nightmares_won, battles_won, elites_won, bosses_won, gold_earned, cards_added, items_added, powers_gained, supports_recruited, relics_found, champion_levels.
+Champion quests pay "fragments" as that champion's fragments; without a champion they become wild fragments. A champion or adventure quest only rotates in once it is unlocked.
+legend.json (base only): {id: "base:legend", max_level, xp_to_next [per level], xp {adventure_won, adventure_lost, per_battle_win}, rotation {daily, weekly, monthly: quests shown}, rewards [{level, reward {currencies, relics}, text}]}.
+Profiles keep `goals`: {legend_xp, lifetime {stat or stat@champion or stat@adventure: total}, periods {daily/weekly/monthly: {key, quests, progress, claimed}}, achievements [claimed ids]}.
+
 ## Run saves
 `user://profiles/<profile>_run.json` holds one active run: deck, Nexus, gold, powers, map position, pending offer, RNG state and, during a battle, its seed and action history. Profile saves are version 2 (adds `adventures` {started, won, lost, completed}); version 1 profiles are upgraded on load.
 

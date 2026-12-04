@@ -45,6 +45,12 @@ Boss phase and adventure settings (0.17): a boss power with
 `"mutators":{"enemy_nexus":4,"enemy_powers":["base:nightmare_vigor"],"enemy_items":[{"card":"base:recruit","item":"base:item_whetstone"}]}`.
 An enemy can start with `"gems":4,"spell_mana":1,"hand":[...],"board":[...]`.
 
+A quest (0.19), in quests.json (packs can add their own; the studio has a Quests tab):
+```json
+{"id":"custom:q_three_bosses","name":"Crown Collector","text":"Defeat 3 bosses with Veyra.","period":"weekly","stat":"bosses_won","target":3,
+ "champion":"base:champ_veyra","reward":{"legend_xp":200,"fragments":20}}
+```
+
 Card item (0.13), in items.json:
 ```json
 {"id":"base:item_spark_gem","name":"Spark Gem","rarity":"rare","text":"When summoned, deal 1 to the enemy Nexus.",

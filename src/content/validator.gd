@@ -60,6 +60,8 @@ func validate(kind, entry, extra = {}) -> Array:
 			_item(entry, extra)
 		"economy":
 			_economy(entry, extra)
+		"quests":
+			_quest(entry, extra)
 		"powers", "relics":
 			_power(entry, extra)
 		"decks":
@@ -196,6 +198,32 @@ func _economy(e, extra):
 			_outcomes(per[adv], str(adv), extra)
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards"]:
+			_err("unknown field " + str(key))
+
+func _quest(q, extra):
+	if typeof(q.get("text")) != TYPE_STRING:
+		_err("needs text")
+	if not Vocab.QUEST_PERIODS.has(q.get("period", "")):
+		_err("period must be one of %s" % [Vocab.QUEST_PERIODS])
+	if not Vocab.GOAL_STATS.has(q.get("stat", "")):
+		_err("unknown stat " + str(q.get("stat")))
+	if not _int_range(q.get("target", 0), 1, 100000):
+		_err("target must be 1 to 100000")
+	if q.get("champion", "") != "" and not _has(null, q["champion"], extra, "champions"):
+		_err("unknown champion " + str(q["champion"]))
+	if q.get("adventure", "") != "" and not _has(null, q["adventure"], extra, "adventures"):
+		_err("unknown adventure " + str(q["adventure"]))
+	var rw = q.get("reward", {})
+	if typeof(rw) != TYPE_DICTIONARY:
+		_err("reward must be an object")
+	else:
+		if rw.has("legend_xp") and not _int_range(rw["legend_xp"], 0, 100000):
+			_err("legend_xp must be 0 to 100000")
+		var rest = rw.duplicate()
+		rest.erase("legend_xp")
+		_bundle(rest, "reward", extra, true)
+	for key in q:
+		if not key in ["id", "name", "text", "period", "stat", "target", "champion", "adventure", "reward", "order"]:
 			_err("unknown field " + str(key))
 
 func _outcomes(t, w, extra):

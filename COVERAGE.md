@@ -22,7 +22,8 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 - Done: full champion kit for all 7; levels 1-50 with editable rewards and template; XP, fragments, unlock rules.
 - Partial: roster (20 original champions, 20 factions; 0.12 added 7 from Thomas's concepts, 0.16 added 6 built on the 0.15 rules words); art (procedural, each champion has its own emblem and colour, no image import).
 - Done (0.18): support champions (stop type, support cards per champion), revive tokens, rerolls, saved relic builds.
-- Missing: champion achievements and history; legend levels; quests, daily/weekly/monthly challenges, achievements; accelerated profile.
+- Done (0.19): legend levels 1-50 with rewards; daily, weekly and monthly quests that rotate locally by date; 33 achievements including one per champion; quest editor in the studio; quests in packs.
+- Missing: accelerated progression profile; quests that count in-battle events (cards played, spells cast).
 
 ## Constellations, relics, items, powers
 - Done: constellations (stars, bonus stars, upgrades, costs, variants, switching); relics (rarities, exclusives, inventory, slots, loadouts); adventure powers (rarities, weights, pools).

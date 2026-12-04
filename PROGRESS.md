@@ -149,3 +149,12 @@ Next (gap audit order): support champions, revive tokens, rerolls, saved relic b
 - Simulator: `level=N` and `stars` options play with level bonuses and every star; it uses revives.
 - Tests: 127 GDScript tests (1607 checks), 21 Python tests.
 Next (gap audit order): legend levels, quests, daily/weekly/monthly challenges and achievements.
+
+## Version 0.19 (2026-12-04)
+- Legend levels 1-50 (legend.json, placeholder values): XP from every finished adventure (win, loss, battles won) and from quests; each level pays currencies.
+- Quests: daily (3), weekly (3) and monthly challenges (2) picked from pools by date, so the same day shows the same quests; they reset at local midnight, on Monday and on the 1st. Progress comes from finished adventures (battles, elites, bosses, gold, cards, items, powers, support champions, relics, champion levels, adventure and Nightmare wins). Claim rewards on the new Quests screen.
+- Achievements: 33 (13 general, one per champion: win 3 adventures with them). Champion quests pay that champion's fragments.
+- New content kind `quests` (validated, works in packs) and a Quests tab in the studio.
+- The end-of-adventure screen shows legend XP and quests completed. Main menu: new Quests entry, tighter spacing.
+- Tests: 131 GDScript tests (1721 checks), 21 Python tests.
+Next (gap audit order): modes (random maps, daily seeded, weekly, boss rush, endless, draft, double champion).
