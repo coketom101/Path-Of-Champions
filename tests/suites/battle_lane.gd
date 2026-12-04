@@ -26,7 +26,7 @@ func test_battle_lane_layout():
 	check(pairs.size() == 1 and pairs[0]["a"] == a["uid"] and pairs[0]["b"] == -1 and pairs[0]["side"] == 0, "the planned attacker is in the lane")
 	check(ui.unit_widgets[a["uid"]].size == ui.lane_card_size(1) and ui.lane_card_size(1) == ui.LANE_CARD, "it is a big lane card")
 	check(ui.unit_widgets[stay["uid"]].size == ui.BENCH_CARD and ui.unit_widgets[foe["uid"]].size == ui.BENCH_CARD, "the rest wait on the bench")
-	check(not ui.unit_widgets[a["uid"]].compact, "lane cards show their full face")
+	check(ui.unit_widgets[a["uid"]].compact, "lane cards use the full-art face")
 	# a challenge pulls the enemy into the lane opposite
 	ui.attack_group = {a["uid"]: foe["uid"]}
 	ui._refresh()

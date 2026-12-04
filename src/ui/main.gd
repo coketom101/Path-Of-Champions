@@ -2370,7 +2370,7 @@ func _fill_battle_lane(row, side, pairs):
 		var uid = p["a"] if p["side"] == side else p["b"]
 		var u = game.find_unit(uid) if uid != -1 else null
 		if u != null and u["owner"] == side:
-			_unit_slot(lane, u, side, size, false)
+			_unit_slot(lane, u, side, size, true)   # full-art face: the art fills the card, stats and keywords on top
 		else:
 			lane.add_child(_open_slot(size, "" if p.has("done") else ("UNBLOCKED" if not game.attacks.is_empty() else "OPEN")))
 
