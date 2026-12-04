@@ -7,7 +7,8 @@ extends RefCounted
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const Goals = preload("res://src/progression/goals.gd")
 const Rng = preload("res://src/engine/rng.gd")
-const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial"]
+const World = preload("res://src/adventure/world.gd")
+const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world"]
 
 var db
 var profile
@@ -60,6 +61,8 @@ func why_locked(mode_id, now):
 	var won = int(profile.get("adventures", {}).get("won", 0))
 	if won < need:
 		return "Win %d adventure%s to unlock (%d so far)." % [need, "" if need == 1 else "s", won]
+	if m.get("kind", "") == "world" and World.chapter_adventure(db, World.make(mode_id, m), 0) == null:
+		return "Its chapters are not loaded."
 	var limit = int(m.get("attempts", 0))
 	if limit > 0:
 		var r = record(mode_id)
@@ -93,6 +96,10 @@ func build(mode_id, now, random_seed):
 	var adv = null
 	if kind == "nightmare_week":
 		adv = _nightmare_copy(rng, opts)
+	# World adventures: the first chapter's adventure; the run carries the world block (src/adventure/world.gd).
+	if kind == "world":
+		opts["world"] = World.make(mode_id, m)
+		adv = World.chapter_adventure(db, opts["world"], 0)
 	if adv == null:
 		adv = MapGenerator.new(db).generate(seed_value, opts)
 	var player = _pick(rng, m.get("player_power_pool", []), int(m.get("player_powers", 0)))
@@ -234,6 +241,7 @@ func finish(run_state):
 		return {}
 	var r = record(mode_id)
 	var won = run_state.get("status", "") == "won"
+	# World runs count chapters reached as floors.
 	var result = {"won": won, "battles": int(run_state.get("stats", {}).get("wins", 0)), "floor": int(run_state.get("floor", 1)),
 		"champion": run_state.get("champion_id", ""), "second": run_state.get("second_champion", "")}
 	if won:

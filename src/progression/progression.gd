@@ -1,12 +1,15 @@
 extends RefCounted
 # Champion levels, XP, unlocks, level rewards and relic loadouts. Works on the profile Dictionary;
 # all numbers come from content (progression.json, champions.json), never from code.
+const RelicRanks = preload("res://src/progression/relic_ranks.gd")
+const World = preload("res://src/adventure/world.gd")
 var db
 var profile
 
 func _init(card_db, profile_data):
 	db = card_db
 	profile = profile_data
+	sync_relic_rules()
 
 # ---------- champion records ----------
 func record(champ_id):
@@ -66,6 +69,7 @@ func xp_progress(champ_id):
 # Adds XP, applies any one-time rewards for new levels, and returns the levels reached.
 func add_xp(champ_id, amount):
 	var before = level(champ_id)
+	_overflow_xp(champ_id, max(0, int(amount)))
 	record(champ_id)["xp"] += max(0, int(amount))
 	var after = level(champ_id)
 	var reached = []
@@ -294,12 +298,163 @@ func why_adventure_locked(adv_id):
 	return ""
 
 # ---------- relics ----------
+# A relic you already own is not kept twice: the copy turns into currencies (economy "duplicates").
+# Returns what the copy turned into ({} for a new relic).
 func grant_relic(relic_id):
 	var inv = profile["relics"]
+	if int(inv.get(relic_id, 0)) >= 1 and db.relics.has(relic_id):
+		return _convert_duplicate(relic_id)
 	inv[relic_id] = int(inv.get(relic_id, 0)) + 1
+	return {}
 
 func owned(relic_id):
-	return int(profile["relics"].get(relic_id, 0))
+	return int(profile["relics"].get(RelicRanks.base_of(relic_id), 0))
+
+# ---------- duplicates and overflow (economy "duplicates") ----------
+# {"relic": {rarity: {currency: amount}}, "fragment_overflow": "wild_fragments" (or "" to keep fragments),
+#  "max_level_xp": {"per": xp, "wild_fragments": n}}: every `per` XP a max-level champion earns pays n.
+const DEFAULT_DUPLICATES = {
+	"relic": {"common": {"wild_fragments": 3, "gemstones": 10}, "rare": {"wild_fragments": 6, "gemstones": 20},
+		"epic": {"wild_fragments": 10, "gemstones": 35}, "legendary": {"wild_fragments": 20, "gemstones": 60}},
+	"fragment_overflow": "wild_fragments",
+	"max_level_xp": {"per": 200, "wild_fragments": 1},
+}
+
+func duplicate_rules():
+	var out = DEFAULT_DUPLICATES.duplicate(true)
+	var own = economy().get("duplicates", {})
+	if typeof(own) == TYPE_DICTIONARY:
+		for k in own:
+			out[k] = own[k]
+	return out
+
+# What a duplicate of this relic turns into.
+func duplicate_value(relic_id):
+	var rarity = db.relics.get(relic_id, {}).get("rarity", "common")
+	var table = duplicate_rules().get("relic", {})
+	return table.get(rarity, table.get("common", {})).duplicate()
+
+func _convert_duplicate(relic_id):
+	var gains = duplicate_value(relic_id)
+	for name in gains:
+		add_currency(name, int(gains[name]))
+	var log = profile.get("duplicates", {})
+	log[relic_id] = int(log.get(relic_id, 0)) + 1
+	profile["duplicates"] = log
+	return gains
+
+# Old saves kept extra copies of relics; each extra copy is converted once. Returns the total gained.
+func convert_old_duplicates():
+	var total = {}
+	for id in profile.get("relics", {}).keys():
+		var extra = int(profile["relics"][id]) - 1
+		if extra <= 0 or not db.relics.has(id):
+			continue
+		profile["relics"][id] = 1
+		for i in range(extra):
+			var g = _convert_duplicate(id)
+			for name in g:
+				total[name] = int(total.get(name, 0)) + int(g[name])
+	return total
+
+# True while some star of the champion's constellations that costs champion fragments is still locked.
+func needs_fragments(champ_id):
+	for const_id in constellations_for(champ_id):
+		for n in db.constellations[const_id]["nodes"]:
+			if n.get("cost", {}).has("fragments") and not profile["constellations"].get(const_id, []).has(n["id"]):
+				return true
+	return false
+
+# Adds a reward currency for a champion: "fragments" go to that champion, or to wild fragments once every
+# fragment star is bought (economy "fragment_overflow"). Returns {"key", "amount"} as paid.
+func gain(champ_id, name, amount):
+	var key = currency_key(champ_id, name) if champ_id != "" else ("wild_fragments" if name == "fragments" else name)
+	var to = str(duplicate_rules().get("fragment_overflow", "wild_fragments"))
+	if name == "fragments" and champ_id != "" and to != "" and db.champions.has(champ_id) and not needs_fragments(champ_id):
+		key = to
+	add_currency(key, amount)
+	return {"key": key, "amount": int(amount)}
+
+# XP past the last level pays wild fragments (economy "max_level_xp"); the remainder is kept for next time.
+func _overflow_xp(champ_id, amount):
+	if amount <= 0 or not db.champions.has(champ_id):
+		return 0
+	var r = record(champ_id)
+	var cap = total_xp_for_level(champ_id, max_level(champ_id))
+	var over = max(0, int(r["xp"]) + amount - max(cap, int(r["xp"])))
+	var rule = duplicate_rules().get("max_level_xp", {})
+	var per = int(rule.get("per", 0))
+	if over <= 0 or per <= 0:
+		return 0
+	var pool = int(r.get("overflow_xp", 0)) + over
+	var paid = pool / per
+	r["overflow_xp"] = pool % per
+	var each = int(rule.get("wild_fragments", 1))
+	if paid > 0 and each > 0:
+		add_currency("wild_fragments", paid * each)
+	return paid * each
+
+# ---------- relic ranks (relic upgrades, economy "relic_upgrades") ----------
+func relic_rules():
+	return RelicRanks.rules_from(economy())
+
+# Puts the active economy's rank rules on the content db; upgraded relics built with other rules are rebuilt.
+func sync_relic_rules():
+	var rules = relic_rules()
+	if JSON.stringify(rules) == JSON.stringify(db.relic_rank_rules):
+		return
+	db.relic_rank_rules = rules
+	for id in db.relics.keys():
+		if str(id).contains(RelicRanks.SEP):
+			db.relics.erase(id)
+
+func relic_rank(relic_id):
+	var ranks = profile.get("relic_ranks", {})
+	return clamp(int(ranks.get(RelicRanks.base_of(relic_id), 1)), 1, max_relic_rank())
+
+func max_relic_rank():
+	return max(1, int(relic_rules().get("max_rank", 3)))
+
+# The cost of raising the relic one rank ({} at max rank).
+func relic_upgrade_cost(relic_id):
+	var rank = relic_rank(relic_id)
+	if rank >= max_relic_rank():
+		return {}
+	var rarity = db.relics.get(relic_id, {}).get("rarity", "common")
+	var costs = relic_rules().get("costs", {})
+	var list = costs.get(rarity, costs.get("common", []))
+	if list.is_empty():
+		return {}
+	return list[clamp(rank - 1, 0, list.size() - 1)].duplicate()
+
+func why_cannot_upgrade_relic(relic_id):
+	if not db.relics.has(relic_id) or str(relic_id).contains(RelicRanks.SEP):
+		return "Unknown relic."
+	if owned(relic_id) <= 0 and not profile.get("sandbox", false):
+		return "You don't own that relic."
+	if relic_rank(relic_id) >= max_relic_rank():
+		return "Already at the highest rank."
+	var cost = relic_upgrade_cost(relic_id)
+	for name in cost:
+		if currency(name) < int(cost[name]):
+			return "Not enough %s (%d / %d)." % [str(name).replace("_", " "), currency(name), int(cost[name])]
+	return ""
+
+func upgrade_relic(relic_id):
+	if why_cannot_upgrade_relic(relic_id) != "":
+		return false
+	var cost = relic_upgrade_cost(relic_id)
+	for name in cost:
+		add_currency(name, -int(cost[name]))
+	var ranks = profile.get("relic_ranks", {})
+	ranks[relic_id] = relic_rank(relic_id) + 1
+	profile["relic_ranks"] = ranks
+	return true
+
+# The relic as it plays at your rank (the ranked id, built on demand).
+func ranked_relic(relic_id):
+	var id = RelicRanks.ranked_id(relic_id, relic_rank(relic_id))
+	return id if db.ability_source(id) != null else relic_id
 
 func loadout(champ_id):
 	var slots = start_bonuses(champ_id)["relic_slots"]
@@ -401,11 +556,12 @@ func delete_relic_build(champ_id, index):
 	profile["relic_builds"][champ_id] = builds
 	return true
 
+# The equipped relics at their ranks (upgraded relics are "<id>+<rank>").
 func equipped_relics(champ_id):
 	var out = []
 	for id in loadout(champ_id):
 		if id != "" and why_cannot_equip(champ_id, 0, "") == "" and db.relics.has(id):
-			out.append(id)
+			out.append(ranked_relic(id))
 	return out
 
 # ---------- adventure results ----------
@@ -419,32 +575,42 @@ func apply_run(run_state):
 		adv["completed"][run_state["adventure"]] = int(adv["completed"].get(run_state["adventure"], 0)) + 1
 	else:
 		adv["lost"] += 1
+	var result = {"xp": int(run_state.get("xp", 0)), "levels": [], "currencies": {}, "converted": {}}
 	for relic_id in run_state.get("relics_found", []):
-		grant_relic(relic_id)
-	var result = {"xp": int(run_state.get("xp", 0)), "levels": [], "currencies": {}}
+		_note_conversion(result, grant_relic(relic_id))
 	var eco = economy()
 	if not eco.is_empty():
 		var table = eco.get("adventure_rewards", {}).get(run_state["adventure"], eco.get("default_rewards", {}))
 		var gains = table.get("win" if won else "loss", {}).duplicate()
+		# World adventures pay their chapter bank, plus the world's own win reward (src/adventure/world.gd).
+		if typeof(run_state.get("world")) == TYPE_DICTIONARY:
+			gains = World.payout(run_state["world"], won)
 		var wins = int(run_state.get("stats", {}).get("wins", 0))
 		for name in eco.get("per_battle_win", {}):
 			gains[name] = int(gains.get(name, 0)) + wins * int(eco["per_battle_win"][name])
 		for relic_id in gains.get("relics", []):
 			if db.relics.has(relic_id):
-				grant_relic(relic_id)
+				_note_conversion(result, grant_relic(relic_id))
 				result["relics"] = result.get("relics", []) + [relic_id]
 		gains.erase("relics")
 		for name in gains:
 			var amount = int(gains[name]) * int(eco.get("multiplier", 1))
 			if amount <= 0:
 				continue
-			var key = currency_key(champ, name) if champ != "" else ("wild_fragments" if name == "fragments" else name)
-			add_currency(key, amount)
-			result["currencies"][name] = amount
+			var paid = gain(champ, name, amount)
+			var shown = "wild_fragments" if name == "fragments" and paid["key"] == "wild_fragments" else name
+			result["currencies"][shown] = int(result["currencies"].get(shown, 0)) + amount
 	if champ != "" and db.champions.has(champ):
+		var wild_before = currency("wild_fragments")
 		result["levels"] = add_xp(champ, result["xp"])
+		if currency("wild_fragments") > wild_before:
+			result["converted"]["wild_fragments"] = int(result["converted"].get("wild_fragments", 0)) + currency("wild_fragments") - wild_before
 		var hist = record(champ)["adventures"]
 		var h = hist.get(run_state["adventure"], {"won": 0, "lost": 0})
 		h["won" if won else "lost"] = int(h.get("won" if won else "lost", 0)) + 1
 		hist[run_state["adventure"]] = h
 	return result
+
+func _note_conversion(result, gains):
+	for name in gains:
+		result["converted"][name] = int(result["converted"].get(name, 0)) + int(gains[name])

@@ -1,5 +1,6 @@
 extends RefCounted
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 var cards = {}
 var decks = {}
 var powers = {}
@@ -17,6 +18,7 @@ var legend = {}
 var modes = {}
 var music = {}         # music tracks (src/content/music_library.gd plays them)
 var power_levels = {}   # Power Fantasy levels (src/engine/power_fantasy.gd)
+var relic_rank_rules = {}   # relic upgrade rules of the active economy ({} = RelicRanks.DEFAULT_RULES); main sets it
 var errors = []
 var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
 var music_files = {} # music id -> .ogg file of a pack track (file resolved against its pack folder)
@@ -85,6 +87,9 @@ func ability_source(id) -> Variant:
 	if powers.has(id):
 		return powers[id]
 	if relics.has(id):
+		return relics[id]
+	# Upgraded relics ("<relic id>+<rank>", src/progression/relic_ranks.gd) are built on first use.
+	if str(id).contains(RelicRanks.SEP) and RelicRanks.materialize(self, id):
 		return relics[id]
 	return null
 

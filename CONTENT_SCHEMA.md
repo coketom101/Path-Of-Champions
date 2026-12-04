@@ -147,3 +147,10 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 
 ## Power Fantasy levels (power_levels.json)
 `{"id", "name", "order", "description", "player": {...}, "enemy": {...}}`. Side keys (all optional): `unit_stats`, `champion_stats`, `effects`, `power_effects`, `nexus`, `level_up_needed` (numbers 0.1-10, default 1) and `level_up` (`{"power", "health", "keywords", "heal"}`). A battle config takes `"power_fantasy": "<level id>"`; a side's own `"power": {...}` block overrides keys of its side. See src/engine/power_fantasy.gd.
+
+## Progression systems (2026-12-04)
+- economy.json `relic_upgrades`: {"max_rank": 1-5, "scale": [1.0, 1.5, 2.0] (one per rank), "fallback": [{}, {"max_nexus", "gold"}, ...], "costs": {rarity: [{currency: n} for rank 2, for rank 3, ...]}}. Upgraded relic ids are `<relic id>+<rank>` (never content).
+- economy.json `duplicates`: {"relic": {rarity: {currency: n}}, "fragment_overflow": "wild_fragments" or "", "max_level_xp": {"per": xp, "wild_fragments": n}}.
+- economy.json `vault`: {"name", "points": {run stat: embers}, "tiers": [{"points" (rising), "rewards": {currency: n}, "relic_choice": {"count": 1-5, "min_rarity"}}]}.
+- reward `versions` (1-3, default 2) for `choose: "upgrade"`: upgraded versions offered per card. Shop config `upgrades` (default 1), `upgrade_pool`, `versions`; adventure prices `upgrade_<rarity>`.
+- modes.json kind `world`: "chapters" (2-8 adventure ids), "checkpoints" (0-10), "chapter_heal", "chapter_rewards" ({currency: n} or one per chapter), "rewards": {"win": {currency: n, "relics": [ids]}}. Run state `world` keeps the chapter, bank (`earned`) and checkpoint; run status `chapter` waits between chapters.

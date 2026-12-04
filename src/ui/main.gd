@@ -10,6 +10,7 @@ const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
 const Progression = preload("res://src/progression/progression.gd")
 const Goals = preload("res://src/progression/goals.gd")
+const Vault = preload("res://src/progression/vault.gd")
 const Modes = preload("res://src/adventure/modes.gd")
 const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
@@ -151,6 +152,7 @@ func _ready():
 		profile = saves.new_profile(PROFILE)
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
+	progression.convert_old_duplicates()   # old saves kept extra relic copies
 	goals = Goals.new(db, profile, progression)
 	goals.refresh(local_now())
 	modes = Modes.new(db, profile)
@@ -356,6 +358,8 @@ func show_run():
 			adventure_ui.show_event()
 		"defeated":
 			adventure_ui.show_defeated()
+		"chapter":
+			adventure_ui.show_chapter()
 		"draft":
 			adventure_ui.show_draft()
 		"won", "lost":
@@ -411,6 +415,7 @@ func _apply_run_result():
 	run.state["result"]["quests_done"] = g["quests_done"]
 	run.state["result"]["legend_levels"] = g["legend_levels"]
 	run.state["result"]["legend_xp"] = g["legend_xp"]
+	run.state["result"]["vault"] = vault().record(goals.run_stats(run.state, run.state["result"].get("levels", []).size()), local_now())
 	if run.state.has("mode_id"):
 		run.state["result"]["mode"] = modes.finish(run.state)
 	run.state["applied"] = true
@@ -499,6 +504,7 @@ func use_profile(name):
 		profile["sandbox"] = true
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
+	progression.convert_old_duplicates()
 	history = MatchHistory.new(saves, PROFILE)
 	apply_settings()
 	run = null
@@ -514,10 +520,16 @@ func local_now():
 func save_profile():
 	saves.save(PROFILE, profile)
 
+# The Weekly Cache (src/progression/vault.gd); it keeps its state on the profile, so a fresh one is cheap.
+func vault():
+	return Vault.new(db, profile, progression, goals)
+
 # Applies profile settings (settings_model.gd): sound, text sizes, colours, motion, animation speed, the window
 # and touch layout. Called at start and after every change on the Settings screen.
 func apply_settings():
 	var settings = SettingsModel.migrate(profile.get("settings", {}))
+	if progression != null:
+		progression.sync_relic_rules()   # the economy setting picks the relic upgrade rules
 	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
 	var vol = SettingsModel.volumes(settings)
 	if sound != null:
