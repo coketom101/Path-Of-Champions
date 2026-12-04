@@ -6197,7 +6197,9 @@ func test_kettu_ramps_into_giants():
 	end_round(gm)
 	check(kettu["card"] == "base:kettu", "7 gems: no level-up")
 	end_round(gm)
-	check(gm.players[0]["gems"] == 8 and kettu["card"] == "base:kettu_2", "8 gems at Round Start: Kettu levels")
+	check(kettu["card"] == "base:kettu", "8 gems: no level-up")
+	end_round(gm)
+	check(gm.players[0]["gems"] == 9 and kettu["card"] == "base:kettu_2", "9 gems at Round Start: Kettu levels")
 	gm.players[0]["hand"] = ["base:colossus", "base:spark"]
 	end_round(gm)
 	var costs = gm.players[0]["hand"].map(func(id): return gm.card(id)["cost"])
