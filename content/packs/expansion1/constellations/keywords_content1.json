@@ -107,7 +107,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Nothing Is Safe",
+          "name": "6 Stars: Grand Larceny",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -315,7 +315,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Ten Thousand Edges",
+          "name": "6 Stars: Storm of Edges",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -523,7 +523,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Heart of the Forge",
+          "name": "6 Stars: Wildfire",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -731,7 +731,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Both Directions",
+          "name": "6 Stars: The Long Season",
           "kind": "star",
           "star": 6,
           "x": 5,

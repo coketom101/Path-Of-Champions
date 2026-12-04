@@ -280,7 +280,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "Round Start: Grant all allies +0|+1, then deal 1 to them. When an ally survives damage, drain 1 from the enemy Nexus. Three times each round.",
+      "text": "Round Start: Grant all allies +0|+1 this round, then deal 1 to them. When an ally survives damage, drain 1 from the enemy Nexus. Twice each round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -290,7 +290,7 @@
               "target": "all_allies",
               "power": 0,
               "health": 1,
-              "duration": "permanent"
+              "duration": "round"
             },
             {
               "op": "damage",
@@ -309,7 +309,7 @@
             }
           ],
           "restriction": {
-            "per_round": 3
+            "per_round": 2
           }
         }
       ]
@@ -499,7 +499,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "When an ally kills a unit, grant your champions +1|+0. When your allies have killed 10 units in a battle, the crowd crowns you: you win.",
+      "text": "When an ally kills a unit, grant your champions +1|+0. When your allies have killed 8 units in a battle, the crowd crowns you: you win.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -518,7 +518,7 @@
                 {
                   "type": "counter_at_least",
                   "counter": "ally_kills",
-                  "value": 10
+                  "value": 8
                 }
               ]
             }
@@ -642,22 +642,58 @@
       "id": "base:star_tamsin_6",
       "name": "The Thirteenth Hour",
       "rarity": "legendary",
-      "text": "Ticking Shards you create cost 0. When you cast your 13th spell in a battle, the clock strikes: deal 13 to the enemy Nexus.",
+      "text": "Each card you play adds 1 Hour, and each spell you cast adds 1 more. At 13 Hours, the clock strikes: deal 13 to the enemy Nexus (once per battle).",
       "abilities": [
         {
-          "trigger": "card_created",
+          "trigger": "card_played",
           "effects": [
             {
-              "op": "reduce_cost",
-              "cards": "hand",
-              "card": "base:ticking_shard",
+              "op": "add_counter",
+              "counter": "hours",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hours",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 13
+            },
+            {
+              "op": "add_counter",
+              "counter": "hour_struck",
               "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "event_card_is",
-              "card": "base:ticking_shard"
+              "type": "compare",
+              "left": {
+                "counter": "hours"
+              },
+              "op": ">=",
+              "right": 13
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hour_struck"
+              },
+              "op": "<",
+              "right": 1
             }
           ]
         },
@@ -668,21 +704,31 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 13
+            },
+            {
+              "op": "add_counter",
+              "counter": "hour_struck",
+              "amount": 1
             }
           ],
           "conditions": [
             {
               "type": "compare",
               "left": {
-                "counter": "spells_cast"
+                "counter": "hours"
               },
               "op": ">=",
               "right": 13
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "hour_struck"
+              },
+              "op": "<",
+              "right": 1
             }
-          ],
-          "restriction": {
-            "per_game": 1
-          }
+          ]
         }
       ],
       "kind": "star_power",
@@ -731,8 +777,23 @@
       "id": "base:star_corvin_6",
       "name": "Both Shores",
       "rarity": "legendary",
-      "text": "Once Corvin levels up, he keeps the gift of the path he didn't take. Lord of the Fen: when an enemy dies, summon a Bone Wisp (twice each round). The Ferryman: Round End: revive your most recently dead ally.",
+      "text": "Game Start: Count 1 allied and 1 enemy death toward Corvin's level-up. Once Corvin levels up, he keeps the gift of the path he didn't take. Lord of the Fen: when an enemy dies, summon a Bone Wisp (twice each round). The Ferryman: Round End: revive your most recently dead ally.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "allies_died",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "enemies_died",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -1003,7 +1064,7 @@
       "id": "base:star_varek_6",
       "name": "Duel to the Last",
       "rarity": "legendary",
-      "text": "When an ally kills a unit, add 1 Pride. With 10 or more Pride, your champions have Double Attack.",
+      "text": "When an ally kills a unit, add 1 Pride. With 8 or more Pride, your champions have Double Attack.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -1022,7 +1083,7 @@
                 {
                   "type": "counter_at_least",
                   "counter": "pride",
-                  "value": 10
+                  "value": 8
                 }
               ]
             }
@@ -1042,7 +1103,7 @@
             {
               "type": "counter_at_least",
               "counter": "pride",
-              "value": 10
+              "value": 8
             }
           ]
         },
@@ -1063,7 +1124,7 @@
             {
               "type": "counter_at_least",
               "counter": "pride",
-              "value": 10
+              "value": 8
             }
           ]
         }
@@ -1414,7 +1475,7 @@
       "id": "base:star_grask_6",
       "name": "Blood Frenzy",
       "rarity": "legendary",
-      "text": "Round Start: Grant all allies +2|+1 this round, then deal 1 to them. When an ally survives damage, add 1 Rage. Three times each round.",
+      "text": "Round Start: Grant all allies +1|+1 this round, then deal 1 to them. When an ally survives damage, add 1 Rage. Three times each round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1422,7 +1483,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
+              "power": 1,
               "health": 1,
               "duration": "round"
             },
@@ -1506,8 +1567,9 @@
           "effects": [
             {
               "op": "damage",
-              "target": "corrupted_enemies",
-              "amount": 1
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "corrupted"
             }
           ]
         },
@@ -1579,7 +1641,7 @@
       "id": "base:star_hessa_6",
       "name": "Every Blade Remembers",
       "rarity": "legendary",
-      "text": "Round Start: Forge all your allies 1.",
+      "text": "Round Start: Forge all your allies 1 and grant them +0|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1588,6 +1650,13 @@
               "op": "forge",
               "target": "all_allies",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -1731,7 +1800,7 @@
       "id": "base:star_lio_6",
       "name": "Echoing Verse",
       "rarity": "legendary",
-      "text": "The first spell you cast each round is cast again.",
+      "text": "The first two spells you cast each round are cast again.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1741,7 +1810,7 @@
             }
           ],
           "restriction": {
-            "per_round": 1
+            "per_round": 2
           }
         }
       ],
@@ -1799,7 +1868,7 @@
       "id": "base:star_rhoswen_6",
       "name": "The Dawn Comes",
       "rarity": "legendary",
-      "text": "When your allies have blocked 15 times in a battle, the night is over: you win.",
+      "text": "When your allies have blocked 12 times in a battle, the night is over: you win.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1813,7 +1882,7 @@
             {
               "type": "counter_at_least",
               "counter": "blocks",
-              "value": 15
+              "value": 12
             }
           ]
         }
@@ -2457,7 +2526,7 @@
       "id": "base:star_idris_6",
       "name": "Every Page Burns",
       "rarity": "legendary",
-      "text": "When your opponent draws a card, they discard the top card of their deck too (it counts as a page unwritten).",
+      "text": "When your opponent draws a card, they discard the top card of their deck too (it counts as a page unwritten). Round End: If their deck is empty, you win.",
       "abilities": [
         {
           "trigger": "enemy_draws",
@@ -2471,6 +2540,25 @@
               "op": "add_counter",
               "counter": "pages_unwritten",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the last page"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 0
             }
           ]
         }

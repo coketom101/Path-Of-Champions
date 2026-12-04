@@ -524,13 +524,14 @@
         "base:oren": 2,
         "base:mask_carver": 3,
         "base:spirit_call": 3,
-        "base:thornwild_elk": 3,
+        "base:thornwild_elk": 1,
         "base:wild_stampede": 2,
-        "base:steppe_hound": 3,
         "base:hedgerow_archer": 3,
         "base:greatantler_stag": 2,
         "base:thornback_boar": 2,
-        "base:overgrowth": 2
+        "base:overgrowth": 2,
+        "base:herbwife": 3,
+        "base:bramble_snare": 2
       }
     },
     {
@@ -584,9 +585,10 @@
         "base:ember_pilgrim": 3,
         "base:flicker_moth": 3,
         "base:bone_wisp": 3,
-        "base:fen_revenant": 2,
+        "base:fen_revenant": 1,
         "base:lantern_warden": 2,
-        "base:kindle_the_vault": 2
+        "base:kindle_the_vault": 2,
+        "base:spark_whelp": 1
       }
     }
   ]

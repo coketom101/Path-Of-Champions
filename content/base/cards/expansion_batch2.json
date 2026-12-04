@@ -140,9 +140,9 @@
       "id": "base:hollis",
       "name": "Hollis Cairnwright",
       "type": "unit",
-      "cost": 3,
+      "cost": 2,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "keywords": [],
       "abilities": [
         {
@@ -178,11 +178,11 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Waymarker Stone in hand. When you play a landmark, grant me +1|+1 and add 1 Cornerstone. Level up: 3 Cornerstones.",
+      "text": "When summoned: Create a Waymarker Stone in hand. When you play a landmark, grant me +1|+1 and add 1 Cornerstone. Level up: 2 Cornerstones.",
       "champion": true,
       "level_up": {
         "counter": "cornerstones",
-        "at_least": 3,
+        "at_least": 2,
         "into": "base:hollis_2"
       },
       "art": {
@@ -195,8 +195,8 @@
       "name": "Hollis, Keeper of Cairns",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "tough"
       ],

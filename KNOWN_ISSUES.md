@@ -105,3 +105,9 @@
 - Battle stats count battles against the AI only (adventures, Play local vs AI, tournaments). Hot-seat, replays, the tutorial and the sandbox don't count.
 - Profile-stat achievements (levels, stars, unlocks) are not listed on the end-of-run screen when a run finishes them; they show as ready on the menu and the Quests screen.
 - The schedule has no editor screen; change legend.json "schedule".
+## Six-star rework (2026-12-04)
+- Balance at 6 stars comes from bot sims only. Grask, Veyra, Tansy and Kaito gain the most from their new powers on Nightmare Ashen Road; Rhoswen, Varek, Tova, Corvin, Hollis, Idris and Mordaunt gain little there because the champions themselves rarely survive Nightmare. Re-check with `godot --headless --path . -s tools/simulate_adventure.gd -- 30 base:adv_nightmare_ashen_road level=30 stars=5` and `stars=6`.
+- The bot does not play towards the new win conditions (Corra holding a full hand, Hollis's 6 landmarks, Rhoswen's 12 blocks, Dain's 6 Rivals); it reaches them by accident, so a person will hit them more often.
+- reduce_cost on newest_hand_card from a you_steal trigger: when two steals happen in one effect list (levelled Tansy at Round Start), both triggers resolve afterwards and both reductions land on the newest card. Same before the rework.
+- Sefa (32/60) and Oren (32/60) are still above the roster median on Ashen Road level 10 after tuning, but no longer the outliers they were (50 and 48).
+- The studio's rule builder lists the new targets, but the `with_keyword` filter (used by Vel'Zhar, Oriel and Hallam) is not editable there.

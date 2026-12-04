@@ -170,14 +170,13 @@
       "id": "base:star_ilse_6",
       "name": "Second Light",
       "rarity": "legendary",
-      "text": "When you play your first card each round (not a champion), create a copy of it in hand that costs 1 less.",
+      "text": "When you play your first card each round (not a champion), create a copy of it in hand.",
       "abilities": [
         {
           "trigger": "card_played",
           "effects": [
             {
-              "op": "copy_to_hand",
-              "amount": 1
+              "op": "copy_to_hand"
             }
           ],
           "conditions": [

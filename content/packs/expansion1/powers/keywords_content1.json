@@ -43,17 +43,23 @@
     },
     {
       "id": "expansion1:star_tansy_6",
-      "name": "Nothing Is Safe",
+      "name": "Grand Larceny",
       "rarity": "legendary",
-      "text": "Round Start: Filch 1 from the enemy hand. When you steal a card, reduce its cost by 1.",
+      "text": "Cards you steal cost 2 less. Round Start: If Tansy has levelled up, Filch 1 from the top of the enemy deck.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "steal_card",
-              "from": "hand",
+              "from": "deck",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board",
+              "card": "expansion1:tansy_2"
             }
           ]
         },
@@ -63,7 +69,7 @@
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -131,22 +137,37 @@
     },
     {
       "id": "expansion1:star_seren_6",
-      "name": "Ten Thousand Edges",
+      "name": "Storm of Edges",
       "rarity": "legendary",
-      "text": "The first time you attack each round, Volley 2 with +1|+0.",
+      "text": "When an ally attacks, Volley 1 (three times each round). When a Spectral Blade strikes the enemy Nexus, deal 1 more to it.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
             {
               "op": "volley",
-              "count": 2,
-              "power": 1
+              "count": 1
             }
           ],
           "restriction": {
-            "per_round": 1
+            "per_round": 3
           }
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:volley_blade"
+            }
+          ]
         }
       ],
       "kind": "star_power",
@@ -196,9 +217,9 @@
     },
     {
       "id": "expansion1:star_brannoc_6",
-      "name": "Heart of the Forge",
+      "name": "Wildfire",
       "rarity": "legendary",
-      "text": "Round Start: Grant all allies 1 Ember and your strongest ally 1 Sunder.",
+      "text": "Round Start: Grant all allies 1 Ember. The first time each round an ally strikes the enemy Nexus, grant all allies 1 Sunder.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -208,14 +229,22 @@
               "target": "all_allies",
               "keyword": "ember",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
             {
               "op": "add_stacks",
-              "target": "strongest_ally",
+              "target": "all_allies",
               "keyword": "sunder",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -272,22 +301,36 @@
     },
     {
       "id": "expansion1:star_oriel_6",
-      "name": "Both Directions",
+      "name": "The Long Season",
       "rarity": "legendary",
-      "text": "Round Start: Grant all allies 1 Bloom and give all enemies 1 Wither.",
+      "text": "Round Start: Each ally with Bloom gains 1 more Bloom and each enemy with Wither gains 1 more Wither. Then grant your weakest ally 1 Bloom and give the strongest enemy 1 Wither.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "add_stacks",
+              "op": "grant_keyword",
               "target": "all_allies",
+              "keyword": "bloom",
+              "duration": "permanent",
+              "with_keyword": "bloom"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "wither",
+              "duration": "permanent",
+              "with_keyword": "wither"
+            },
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
               "keyword": "bloom",
               "amount": 1
             },
             {
               "op": "add_stacks",
-              "target": "all_enemies",
+              "target": "strongest_enemy",
               "keyword": "wither",
               "amount": 1
             }

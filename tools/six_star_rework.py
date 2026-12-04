@@ -76,9 +76,9 @@ def reset(counter_name):
 DESIGNS = {
     # Self-damage engine: the whole board bleeds every round, and every survivor feeds the drain.
     "veyra": ("Blood Tide",
-              "Round Start: Grant all allies +0|+1, then deal 1 to them. When an ally survives damage, drain 1 from the enemy Nexus. Three times each round.",
-              [ab("round_start", [buff("all_allies", 0, 1), dmg("all_allies", 1)]),
-               ab("ally_survives_damage", [{"op": "drain", "target": "enemy_nexus", "amount": 1}], per_round=3)]),
+              "Round Start: Grant all allies +0|+1 this round, then deal 1 to them. When an ally survives damage, drain 1 from the enemy Nexus. Twice each round.",
+              [ab("round_start", [buff("all_allies", 0, 1, "round"), dmg("all_allies", 1)]),
+               ab("ally_survives_damage", [{"op": "drain", "target": "enemy_nexus", "amount": 1}], per_round=2)]),
     # Every unit becomes a weapon carrier, with a free blade each round.
     "orla": ("Living Arsenal",
              "When you equip an ally, grant it Overwhelm and Tough. Round Start: Create an Iron Edge in hand, and Iron Edges in your hand cost 0.",
@@ -87,10 +87,10 @@ DESIGNS = {
                                  {"op": "reduce_cost", "cards": "hand", "card": "base:iron_edge", "amount": 1}])]),
     # New win condition: ten kills and the crowd crowns you.
     "kael": ("Crowd's Verdict",
-             "When an ally kills a unit, grant your champions +1|+0. When your allies have killed 10 units in a battle, the crowd crowns you: you win.",
+             "When an ally kills a unit, grant your champions +1|+0. When your allies have killed 8 units in a battle, the crowd crowns you: you win.",
              [ab("ally_kills", [buff("ally_champions", 1, 0),
                                 {"op": "win_game", "reason": "the crowd's verdict",
-                                 "conditions": [{"type": "counter_at_least", "counter": "ally_kills", "value": 10}]}])]),
+                                 "conditions": [{"type": "counter_at_least", "counter": "ally_kills", "value": 8}]}])]),
     # Frostbite becomes removal: frozen enemies shatter at Round End.
     "ysolde": ("Shattering Cold",
                "Round End: Deal 3 to each Frostbitten enemy. When an allied countdown ends, Frostbite the strongest enemy.",
@@ -98,14 +98,18 @@ DESIGNS = {
                 ab("ally_countdown_completes", [{"op": "frostbite", "target": "strongest_enemy"}])]),
     # New win-like finisher: the thirteenth spell of a battle strikes for 13.
     "tamsin": ("The Thirteenth Hour",
-               "Ticking Shards you create cost 0. When you cast your 13th spell in a battle, the clock strikes: deal 13 to the enemy Nexus.",
-               [ab("card_created", [{"op": "reduce_cost", "cards": "hand", "card": "base:ticking_shard", "amount": 1}],
-                   [{"type": "event_card_is", "card": "base:ticking_shard"}]),
-                ab("spell_cast", [dmg("enemy_nexus", 13)], [cmp(counter("spells_cast"), ">=", 13)], per_game=1)]),
+               "Each card you play adds 1 Hour, and each spell you cast adds 1 more. At 13 Hours, the clock strikes: deal 13 to the enemy Nexus (once per battle).",
+               [ab("card_played", [add("hours", 1)]),
+                ab("spell_cast", [add("hours", 1)]),
+                ab("card_played", [dmg("enemy_nexus", 13), add("hour_struck", 1)],
+                   [cmp(counter("hours"), ">=", 13), cmp(counter("hour_struck"), "<", 1)]),
+                ab("spell_cast", [dmg("enemy_nexus", 13), add("hour_struck", 1)],
+                   [cmp(counter("hours"), ">=", 13), cmp(counter("hour_struck"), "<", 1)])]),
     # Changes the level-up: whichever path Corvin takes, he also gets the other path's gift.
     "corvin": ("Both Shores",
-               "Once Corvin levels up, he keeps the gift of the path he didn't take. Lord of the Fen: when an enemy dies, summon a Bone Wisp (twice each round). The Ferryman: Round End: revive your most recently dead ally.",
-               [ab("enemy_dies", [{"op": "summon", "card": "base:bone_wisp"}],
+               "Game Start: Count 1 allied and 1 enemy death toward Corvin's level-up. Once Corvin levels up, he keeps the gift of the path he didn't take. Lord of the Fen: when an enemy dies, summon a Bone Wisp (twice each round). The Ferryman: Round End: revive your most recently dead ally.",
+               [ab("game_start", [add("allies_died", 1), add("enemies_died", 1)]),
+                ab("enemy_dies", [{"op": "summon", "card": "base:bone_wisp"}],
                    [{"type": "took_path", "path": "fen_lord"}], per_round=2),
                 ab("round_end", [{"op": "revive", "count": 1}],
                    [{"type": "took_path", "path": "ferryman"}, cmp(count("dead_allies"), ">=", 1)])]),
@@ -123,14 +127,14 @@ DESIGNS = {
                   [{"type": "counter_at_least", "counter": "ascension", "value": 12}])]),
     # Every kill feeds Pride, and enough Pride gives your champions Double Attack.
     "varek": ("Duel to the Last",
-              "When an ally kills a unit, add 1 Pride. With 10 or more Pride, your champions have Double Attack.",
+              "When an ally kills a unit, add 1 Pride. With 8 or more Pride, your champions have Double Attack.",
               [ab("ally_kills", [add("pride", 1),
                                  kw("ally_champions", "double_attack",
-                                    ) | {"conditions": [{"type": "counter_at_least", "counter": "pride", "value": 10}]}]),
+                                    ) | {"conditions": [{"type": "counter_at_least", "counter": "pride", "value": 8}]}]),
                ab("round_start", [kw("ally_champions", "double_attack")],
-                  [{"type": "counter_at_least", "counter": "pride", "value": 10}]),
+                  [{"type": "counter_at_least", "counter": "pride", "value": 8}]),
                ab("ally_summoned", [kw("event_unit", "double_attack")],
-                  [{"type": "event_unit_is_champion"}, {"type": "counter_at_least", "counter": "pride", "value": 10}])]),
+                  [{"type": "event_unit_is_champion"}, {"type": "counter_at_least", "counter": "pride", "value": 8}])]),
     # Removal every round once Gorm has levelled: he eats the weakest enemy.
     "gorm": ("Devour",
              "Round End: If Gorm has levelled up, he devours the weakest enemy (kill it) and you heal your Nexus 2.",
@@ -151,19 +155,19 @@ DESIGNS = {
                    [ab("enemy_dies", [add("assimilated", 1), buff("ally_champions", 1, 1)], per_round=2)]),
     # The whole board frenzies each round, and every survivor feeds Grask's Rage.
     "grask": ("Blood Frenzy",
-              "Round Start: Grant all allies +2|+1 this round, then deal 1 to them. When an ally survives damage, add 1 Rage. Three times each round.",
-              [ab("round_start", [buff("all_allies", 2, 1, "round"), dmg("all_allies", 1)]),
+              "Round Start: Grant all allies +1|+1 this round, then deal 1 to them. When an ally survives damage, add 1 Rage. Three times each round.",
+              [ab("round_start", [buff("all_allies", 1, 1, "round"), dmg("all_allies", 1)]),
                ab("ally_survives_damage", [add("rage", 1)], per_round=3)]),
     # Corruption becomes a plague: it bites twice and spreads when a host dies.
     "velzhar": ("Rift Bloom",
                 "Round Start: Corrupted enemies take 1 more damage. When a Corrupted enemy dies, Corrupt a random enemy.",
-                [ab("round_start", [dmg("corrupted_enemies", 1)]),
+                [ab("round_start", [dict(dmg("all_enemies", 1), with_keyword="corrupted")]),
                  ab("enemy_dies", [kw("random_enemy", "corrupted")],
                     [{"type": "event_unit_has_keyword", "keyword": "corrupted"}])]),
     # The forge never cools: the whole board is Forged every round.
     "hessa": ("Every Blade Remembers",
-              "Round Start: Forge all your allies 1.",
-              [ab("round_start", [{"op": "forge", "target": "all_allies", "amount": 1}])]),
+              "Round Start: Forge all your allies 1 and grant them +0|+1.",
+              [ab("round_start", [{"op": "forge", "target": "all_allies", "amount": 1}, buff("all_allies", 0, 1)])]),
     # A countdown win-burst: the ninth Foresee of a battle aligns the stars.
     "mirela": ("The Ninth Star",
                "The ninth time you Foresee in a battle, the stars align: deal 9 to the enemy Nexus and grant all allies +2|+2.",
@@ -171,13 +175,13 @@ DESIGNS = {
                    [cmp(counter("foresees"), ">=", 9)], per_game=1)]),
     # Spell duplication every round, not just once a battle.
     "lio": ("Echoing Verse",
-            "The first spell you cast each round is cast again.",
-            [ab("spell_cast", [{"op": "copy_spell"}], per_round=1)]),
+            "The first two spells you cast each round are cast again.",
+            [ab("spell_cast", [{"op": "copy_spell"}], per_round=2)]),
     # New win condition for the wall: outlast the night.
     "rhoswen": ("The Dawn Comes",
-                "When your allies have blocked 15 times in a battle, the night is over: you win.",
+                "When your allies have blocked 12 times in a battle, the night is over: you win.",
                 [ab("ally_blocks", [{"op": "win_game", "reason": "the dawn comes"}],
-                    [{"type": "counter_at_least", "counter": "blocks", "value": 15}])]),
+                    [{"type": "counter_at_least", "counter": "blocks", "value": 12}])]),
     # Wide attacks snowball: each attacker lifts the whole charge.
     "tova": ("Shoulder to Shoulder",
              "When an ally attacks, grant all attacking allies +1|+0 this round. Three times each round.",
@@ -200,8 +204,9 @@ DESIGNS = {
                ab("spell_cast", [kw("all_allies", "barrier", "round")], [{"type": "event_unit_is_ally"}], per_round=1)]),
     # Doubles the mill: every enemy draw burns a page too (and counts toward Idris's level-up).
     "idris": ("Every Page Burns",
-              "When your opponent draws a card, they discard the top card of their deck too (it counts as a page unwritten).",
-              [ab("enemy_draws", [{"op": "mill", "side": "enemy", "amount": 1}, add("pages_unwritten", 1)])]),
+              "When your opponent draws a card, they discard the top card of their deck too (it counts as a page unwritten). Round End: If their deck is empty, you win.",
+              [ab("enemy_draws", [{"op": "mill", "side": "enemy", "amount": 1}, add("pages_unwritten", 1)]),
+               ab("round_end", [{"op": "win_game", "reason": "the last page"}], [cmp(count("enemy_deck"), "<=", 0)])]),
     # A once-a-battle mass revival for decks that spend their allies.
     "sefa": ("The Long Night Ends",
              "Once per battle, Round End: If 8 or more allies have died this battle, revive your 6 most recently dead allies.",
@@ -210,13 +215,13 @@ DESIGNS = {
                  per_game=1)]),
     # New win condition: build the city.
     "hollis": ("The City Rises",
-               "When you play a landmark, create a Waymarker Stone in hand (once each round). When you have played 8 landmarks in a battle, the city is built: you win.",
+               "When you play a landmark, create a Waymarker Stone in hand (once each round). When you have played 6 landmarks in a battle, the city is built: you win.",
                [ab("card_played", [add("city_stones", 1)], [{"type": "event_card_type", "card_type": "landmark"}]),
                 ab("card_played", [{"op": "create", "card": "base:waymarker_stone"}],
                    [{"type": "event_card_type", "card_type": "landmark"}], per_round=1),
                 ab("card_played", [{"op": "win_game", "reason": "the city is built"}],
                    [{"type": "event_card_type", "card_type": "landmark"},
-                    {"type": "counter_at_least", "counter": "city_stones", "value": 8}])]),
+                    {"type": "counter_at_least", "counter": "city_stones", "value": 6}])]),
     # Discards become removal: the costlier the card you burn, the bigger the fire.
     "vesna": ("Bonfire of Pages",
               "When you discard a card, deal damage equal to its cost (at least 1) to the strongest enemy.",
@@ -251,8 +256,8 @@ DESIGNS = {
                    [{"type": "not", "condition": {"type": "event_unit_is_champion"}}, on_board("base:garrow", "base:garrow_2")])]),
     # The first card of each round comes back for a second play.
     "ilse": ("Second Light",
-             "When you play your first card each round (not a champion), create a copy of it in hand that costs 1 less.",
-             [ab("card_played", [{"op": "copy_to_hand", "amount": 1}],
+             "When you play your first card each round (not a champion), create a copy of it in hand.",
+             [ab("card_played", [{"op": "copy_to_hand"}],
                  [cmp(counter("cards_played_round"), "==", 1), {"type": "not", "condition": {"type": "event_unit_is_champion"}}])]),
     # Ramp twice as fast, then units get cheap at the top.
     "kettu": ("Mountain Wakes",
@@ -266,10 +271,10 @@ DESIGNS = {
                    [{"type": "counter_at_least", "counter": "toll", "value": 4}])]),
     # Every ally is a nightmare, and enough Dread locks the strongest enemy down.
     "mordaunt": ("Dread Dominion",
-                 "When you summon an ally, grant it Fearsome. Round Start: With 5 or more Dread, Stun the strongest enemy.",
+                 "When you summon an ally, grant it Fearsome. Round Start: With 3 or more Dread, Stun the strongest enemy.",
                  [ab("ally_summoned", [kw("event_unit", "fearsome")]),
                   ab("round_start", [{"op": "stun", "target": "strongest_enemy"}],
-                     [{"type": "counter_at_least", "counter": "dread", "value": 5}])]),
+                     [{"type": "counter_at_least", "counter": "dread", "value": 3}])]),
     # New win condition: hold a full hand.
     "corra": ("A Dragon's Hoard",
               "Round Start: Draw 1. Round End: If you have 10 cards in hand, the hoard is complete: you win.",
@@ -301,6 +306,136 @@ DESIGNS = {
 }
 
 
+# Expansion 1 pack champions (content/packs/expansion1): same rules, ids expansion1:star_<champ>_6.
+X = "expansion1"
+EXPANSION_DESIGNS = {
+    # A steady stream of cheap stolen cards: the enemy deck pays for your hand.
+    "tansy": ("Grand Larceny",
+              "Cards you steal cost 2 less. Round Start: If Tansy has levelled up, Filch 1 from the top of the enemy deck.",
+              [ab("round_start", [{"op": "steal_card", "from": "deck", "amount": 1}], [on_board("expansion1:tansy_2")]),
+               ab("you_steal", [{"op": "reduce_cost", "cards": "newest_hand_card", "amount": 2}],
+                  [{"type": "not", "condition": {"type": "event_unit_is_ally"}}])]),
+    # Every attacker calls a blade, and blades that reach the Nexus cut deeper.
+    "seren": ("Storm of Edges",
+              "When an ally attacks, Volley 1 (three times each round). When a Spectral Blade strikes the enemy Nexus, deal 1 more to it.",
+              [ab("ally_attacks", [{"op": "volley", "count": 1}], per_round=3),
+               ab("ally_strikes_nexus", [dmg("enemy_nexus", 1)], [{"type": "event_card_is", "card": "base:volley_blade"}])]),
+    # Every hit on the Nexus arms the whole board with Sunder.
+    "brannoc": ("Wildfire",
+                "Round Start: Grant all allies 1 Ember. The first time each round an ally strikes the enemy Nexus, grant all allies 1 Sunder.",
+                [ab("round_start", [{"op": "add_stacks", "target": "all_allies", "keyword": "ember", "amount": 1}]),
+                 ab("ally_strikes_nexus", [{"op": "add_stacks", "target": "all_allies", "keyword": "sunder", "amount": 1}], per_round=1)]),
+    # Bloom and Wither compound every round.
+    "oriel": ("The Long Season",
+              "Round Start: Each ally with Bloom gains 1 more Bloom and each enemy with Wither gains 1 more Wither. Then grant your weakest ally 1 Bloom and give the strongest enemy 1 Wither.",
+              [ab("round_start", [dict(kw("all_allies", "bloom"), with_keyword="bloom"),
+                                  dict(kw("all_enemies", "wither"), with_keyword="wither"),
+                                  {"op": "add_stacks", "target": "weakest_ally", "keyword": "bloom", "amount": 1},
+                                  {"op": "add_stacks", "target": "strongest_enemy", "keyword": "wither", "amount": 1}])]),
+    # New win condition: beat six Rivals.
+    "dain": ("Blood Feud",
+             "Round Start: Grant your strongest ally Rivalry. Round End: If your allies have defeated 6 Rivals this battle, you win.",
+             [ab("round_start", [kw("strongest_ally", "rivalry")]),
+              ab("round_end", [{"op": "win_game", "reason": "a blood feud settled"}],
+                 [{"type": "counter_at_least", "counter": "rivals_defeated", "value": 6}])]),
+    # The hive never empties: every Broodling hatches another when it dies.
+    "vessa": ("Endless Hive",
+              "When you summon a Broodling, give it Brood 1 and +1|+0 (so each Broodling hatches another when it dies).",
+              [ab("ally_summoned", [{"op": "add_stacks", "target": "event_unit", "keyword": "brood", "amount": 1},
+                                    buff("event_unit", 1, 0)],
+                  [{"type": "event_card_is", "card": "base:broodling"}])]),
+    # The whole order rides with its champion.
+    "hallam": ("Oath Eternal",
+               "Round Start: Grant all allies Oathbound. When your champion attacks, grant your allies with Legacy +1|+1.",
+               [ab("round_start", [kw("all_allies", "oathbound")]),
+                ab("ally_attacks", [dict(buff("all_allies", 1, 1), with_keyword="legacy")],
+                   [{"type": "event_unit_is_champion"}], per_round=1)]),
+    # The line refills itself from the deck.
+    "ebba": ("The Line Holds",
+             "When an ally dies, recruit a unit that costs the same or less from your deck. Twice each round.",
+             [ab("ally_dies", [{"op": "recruit", "count": 1, "max_cost": {"event_cost": True}}], per_round=2)]),
+}
+
+
+# Balance tuning done with the rework (the regional-cards thread flagged these six as outliers on Ashen Road,
+# level 10, 60 runs: Sefa 51 and Oren 42 too high; Varek 5, Tamsin 6, Hollis 6, Mirela 7 too low).
+# card id -> {field: value}; "level_at" sets level_up.at_least. Ability edits are functions of the card.
+def _sefa_2(c):
+    c["abilities"] = [c["abilities"][0]]
+    c["abilities"][0]["effects"] = [{"op": "revive", "count": 1}, add("rekindled", 1)]
+    c["abilities"].append(ab("ally_summoned", [buff("event_unit", 0, 1)]))
+    c["text"] = "Round End: Revive your most recently dead ally. When an ally is summoned, grant it +0|+1."
+
+
+TUNING = {
+    "base:sefa": {"power": 2, "health": 3, "level_at": 3, "text": "Round End: If an ally has died, revive the most recent one and add 1 Rekindled. Level up: 3 Rekindled."},
+    "base:sefa_2": {"fn": _sefa_2},
+    "base:second_dawn": {"cost": 3},
+    "base:oren_stag": {"power": 3},
+    "base:oren_bear": {"health": 5},
+    "base:oren_2_stag": {"power": 5, "health": 4},
+    "base:oren_2_bear": {"power": 4, "health": 7},
+    "base:oren": {"level_at": 6, "text": "When summoned and at Round Start: I put on a random mask until Round End (Stag, Serpent or Bear). Level up: 6 masks worn."},
+    "base:varek": {"cost": 3, "health": 5, "level_at": 4, "text": "When I attack, add 1 Pride. When I kill a unit, add 2 Pride. Level up: 4 Pride."},
+    "base:varek_2": {"health": 6},
+    "base:tamsin": {"power": 3, "health": 5, "level_at": 4, "text": "When you cast a spell, deal 1 to the enemy Nexus. Level up: cast 4 spells."},
+    "base:hollis": {"cost": 2, "health": 5, "level_at": 2, "text": "When summoned: Create a Waymarker Stone in hand. When you play a landmark, grant me +1|+1 and add 1 Cornerstone. Level up: 2 Cornerstones."},
+    "base:hollis_2": {"power": 5, "health": 6},
+    "base:mirela": {"health": 4, "level_at": 3, "text": "When summoned: Foresee 3. Round Start: Foresee 2. Level up: you have Foreseen 3 times."},
+    "base:mirela_2": {"power": 5, "health": 5},
+}
+
+
+# Starter deck swaps: deck id -> [(card out, card in), ...] (one copy each).
+DECK_SWAPS = {
+    "base:starter_oren": [("base:steppe_hound", "base:herbwife")] * 3 + [("base:thornwild_elk", "base:bramble_snare")] * 2,
+    "base:starter_sefa": [("base:fen_revenant", "base:spark_whelp")],
+}
+
+
+def apply_deck_swaps():
+    path = os.path.join(BASE, "decks.json")
+    data = json.load(open(path, encoding="utf-8"))
+    for d in data["decks"]:
+        cards = d["cards"]   # {card id: copies}
+        for out, into in DECK_SWAPS.get(d["id"], []):
+            if cards.get(out, 0) > 0:
+                cards[out] -= 1
+                if cards[out] == 0:
+                    del cards[out]
+                cards[into] = cards.get(into, 0) + 1
+    write(path, data)
+
+
+def card_files():
+    return [os.path.join(BASE, "cards.json")] + sorted(glob.glob(os.path.join(BASE, "cards", "*.json")))
+
+
+def apply_tuning():
+    seen = set()
+    for path in card_files():
+        data = json.load(open(path, encoding="utf-8"))
+        changed = False
+        for c in data.get("cards", []):
+            t = TUNING.get(c["id"])
+            if not t:
+                continue
+            for k, v in t.items():
+                if k == "fn":
+                    v(c)
+                elif k == "level_at":
+                    c["level_up"]["at_least"] = v
+                else:
+                    c[k] = v
+            seen.add(c["id"])
+            changed = True
+        if changed:
+            write(path, data)
+    missing = set(TUNING) - seen
+    if missing:
+        raise SystemExit("tuned cards not found: %s" % sorted(missing))
+
+
 def power_files():
     return [os.path.join(BASE, "powers.json")] + sorted(glob.glob(os.path.join(BASE, "powers", "*.json")))
 
@@ -316,36 +451,45 @@ def write(path, data):
 
 
 def apply():
+    _apply(DESIGNS, "base", power_files(), const_files())
+    xdir = os.path.join(ROOT, "content", "packs", X)
+    _apply(EXPANSION_DESIGNS, X, sorted(glob.glob(os.path.join(xdir, "powers", "*.json"))),
+           sorted(glob.glob(os.path.join(xdir, "constellations", "*.json"))))
+
+
+def _apply(designs, pack, powers, consts):
     done = set()
-    for path in power_files():
+    for path in powers:
         data = json.load(open(path, encoding="utf-8"))
         changed = False
         for p in data.get("powers", []):
-            for key, (name, text, abilities) in DESIGNS.items():
-                if p["id"] == "base:star_%s_6" % key:
+            for key, (name, text, abilities) in designs.items():
+                if p["id"] == "%s:star_%s_6" % (pack, key):
                     p["name"], p["text"], p["abilities"] = name, text, abilities
                     done.add(key)
                     changed = True
         if changed:
             write(path, data)
-    missing = set(DESIGNS) - done
+    missing = set(designs) - done
     if missing:
         raise SystemExit("6-star powers not found: %s" % sorted(missing))
-    for path in const_files():
+    for path in consts:
         data = json.load(open(path, encoding="utf-8"))
         changed = False
         for c in data.get("constellations", []):
             key = c["champion"].split("champ_", 1)[-1]
-            if key not in DESIGNS:
+            if key not in designs:
                 continue
             for n in c["nodes"]:
-                if n.get("star") == 6 and "base:star_%s_6" % key in n.get("effect", {}).get("powers", []):
-                    n["name"] = "6 Stars: " + DESIGNS[key][0]
+                if n.get("star") == 6 and "%s:star_%s_6" % (pack, key) in n.get("effect", {}).get("powers", []):
+                    n["name"] = "6 Stars: " + designs[key][0]
                     changed = True
         if changed:
             write(path, data)
-    print("Reworked %d six-star powers." % len(done))
+    print("Reworked %d six-star powers in %s." % (len(done), pack))
 
 
 if __name__ == "__main__":
     apply()
+    apply_tuning()
+    apply_deck_swaps()

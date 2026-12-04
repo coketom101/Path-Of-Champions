@@ -59,7 +59,7 @@
       "id": "base:star_hollis_6",
       "name": "The City Rises",
       "rarity": "legendary",
-      "text": "When you play a landmark, create a Waymarker Stone in hand (once each round). When you have played 8 landmarks in a battle, the city is built: you win.",
+      "text": "When you play a landmark, create a Waymarker Stone in hand (once each round). When you have played 6 landmarks in a battle, the city is built: you win.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -111,7 +111,7 @@
             {
               "type": "counter_at_least",
               "counter": "city_stones",
-              "value": 8
+              "value": 6
             }
           ]
         }

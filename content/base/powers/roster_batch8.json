@@ -152,7 +152,7 @@
       "id": "base:star_mordaunt_6",
       "name": "Dread Dominion",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it Fearsome. Round Start: With 5 or more Dread, Stun the strongest enemy.",
+      "text": "When you summon an ally, grant it Fearsome. Round Start: With 3 or more Dread, Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -177,7 +177,7 @@
             {
               "type": "counter_at_least",
               "counter": "dread",
-              "value": 5
+              "value": 3
             }
           ]
         }

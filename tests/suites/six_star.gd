@@ -61,7 +61,6 @@ func test_six_star_new_targets_and_event_cost():
 	var ctx = {"player": 0, "source": -1}
 	check(Effects.targets(g, "frostbitten_enemies", ctx) == [a["uid"]], "frostbitten_enemies")
 	check(Effects.targets(g, "stunned_enemies", ctx) == [b["uid"]], "stunned_enemies")
-	check(Effects.targets(g, "corrupted_enemies", ctx) == [c["uid"]], "corrupted_enemies")
 	check(Effects.targets(g, "attacking_allies", ctx).is_empty(), "no attack: no attacking allies")
 	check(Effects.value(g, {"event_cost": true}, {"player": 0, "event_card": "base:colossus"}) == 7, "event_cost reads the card cost")
 	check(Effects.value(g, {"event_cost": true}, {"player": 0}) == 0, "event_cost without an event card is 0")
@@ -72,17 +71,17 @@ func test_six_star_veyra_grask_hessa_round_start():
 	var r = put(g, 0, "base:recruit")
 	var nexus = g.players[1]["nexus"]
 	end_round(g)
-	check(g.find_unit(r["uid"]) != null and r["damage"] == 1 and g.health_of(r) == 1, "Blood Tide: +0|+1 then 1 damage, the ally survives")
+	check(g.find_unit(r["uid"]) != null and g.health_of(r) == 1, "Blood Tide: +0|+1 this round then 1 damage, the ally survives")
 	check(g.players[1]["nexus"] == nexus - 1, "Blood Tide: the survivor drains 1")
 	var g2 = make_game(["base:star_grask_6"])
 	var r2 = put(g2, 0, "base:recruit")
 	end_round(g2)
-	check(g2.find_unit(r2["uid"]) != null and g2.power_of(r2) == 4, "Blood Frenzy: +2|+1 this round, survives the 1 damage")
+	check(g2.find_unit(r2["uid"]) != null and g2.power_of(r2) == 3, "Blood Frenzy: +1|+1 this round, survives the 1 damage")
 	check(int(g2.players[0]["counters"].get("rage", 0)) == 1, "Blood Frenzy: a survivor adds Rage")
 	var g3 = make_game(["base:star_hessa_6"])
 	var r3 = put(g3, 0, "base:recruit")
 	end_round(g3)
-	check(g3.power_of(r3) == 3, "Every Blade Remembers: Round Start Forges every ally")
+	check(g3.power_of(r3) == 3 and g3.health_of(r3) == 2, "Every Blade Remembers: Round Start Forges every ally and grants +0|+1")
 	completed = true
 
 func test_six_star_orla_kael_varek():
@@ -97,19 +96,19 @@ func test_six_star_orla_kael_varek():
 	# Crowd's Verdict: the 10th kill wins.
 	var k = make_game(["base:star_kael_6"])
 	var kael = put(k, 0, "base:kael")
-	k.players[0]["counters"]["ally_kills"] = 9
+	k.players[0]["counters"]["ally_kills"] = 7
 	fight(k, put(k, 0, "base:brute"), put(k, 1, "base:recruit"))
-	check(k.phase == "over" and k.winner == 0, "Crowd's Verdict: ten kills win the battle")
+	check(k.phase == "over" and k.winner == 0, "Crowd's Verdict: eight kills win the battle")
 	check(k.power_of(kael) == 4, "Crowd's Verdict: kills grant your champions +1|+0")
 	# Duel to the Last: Pride from kills, Double Attack at 10.
 	var v = make_game(["base:star_varek_6"])
 	var varek = put(v, 0, "base:varek")
-	v.players[0]["counters"]["pride"] = 6
+	v.players[0]["counters"]["pride"] = 5
 	fight(v, put(v, 0, "base:brute"), put(v, 1, "base:recruit"))
-	check(int(v.players[0]["counters"]["pride"]) == 7 and not v.has_kw(varek, "double_attack"), "a kill adds 1 Pride")
-	v.players[0]["counters"]["pride"] = 10
+	check(int(v.players[0]["counters"]["pride"]) == 6 and not v.has_kw(varek, "double_attack"), "a kill adds 1 Pride")
+	v.players[0]["counters"]["pride"] = 8
 	end_round(v)
-	check(v.find_unit(varek["uid"]) != null and v.has_kw(v.find_unit(varek["uid"]), "double_attack"), "10 Pride: champions have Double Attack")
+	check(v.find_unit(varek["uid"]) != null and v.has_kw(v.find_unit(varek["uid"]), "double_attack"), "8 Pride: champions have Double Attack")
 	completed = true
 
 func test_six_star_ysolde_gorm_velzhar_removal():
@@ -143,15 +142,13 @@ func test_six_star_ysolde_gorm_velzhar_removal():
 
 func test_six_star_tamsin_mirela_caius_burn():
 	var g = make_game(["base:star_tamsin_6"])
-	run_effect(g, {"op": "create", "card": "base:ticking_shard"})
-	check(g.card(g.players[0]["hand"][0])["cost"] == 0, "The Thirteenth Hour: Ticking Shards cost 0")
 	var foe = put(g, 1, "base:colossus")
-	g.players[0]["counters"]["spells_cast"] = 11
+	g.players[0]["counters"]["hours"] = 9
 	var nexus = g.players[1]["nexus"]
 	cast(g, "base:spark", foe["uid"])
-	check(g.players[1]["nexus"] == nexus, "the 12th spell does nothing")
+	check(int(g.players[0]["counters"]["hours"]) == 11 and g.players[1]["nexus"] == nexus, "a spell adds 2 Hours; 11 does nothing")
 	cast(g, "base:spark", foe["uid"])
-	check(g.players[1]["nexus"] == nexus - 13, "the 13th spell deals 13 to the enemy Nexus")
+	check(g.players[1]["nexus"] == nexus - 13, "The Thirteenth Hour: 13 Hours deal 13 to the enemy Nexus")
 	cast(g, "base:spark", foe["uid"])
 	check(g.players[1]["nexus"] == nexus - 13, "only once a battle")
 	var m = make_game(["base:star_mirela_6"])
@@ -179,9 +176,9 @@ func test_six_star_nerra_mordaunt_oswin_aurelian_summons():
 	run_effect(m, {"op": "summon", "card": "base:recruit"})
 	check(m.has_kw(m.players[0]["board"][0], "fearsome"), "Dread Dominion: allies get Fearsome")
 	var strong = put(m, 1, "base:colossus")
-	m.players[0]["counters"]["dread"] = 5
+	m.players[0]["counters"]["dread"] = 3
 	fire(m, 0, "round_start")
-	check(strong["stunned"], "Dread Dominion: 5 Dread stuns the strongest enemy at Round Start")
+	check(strong["stunned"], "Dread Dominion: 3 Dread stuns the strongest enemy at Round Start")
 	var o = make_game(["base:star_oswin_6"])
 	run_effect(o, {"op": "summon", "card": "base:recruit"})
 	check(o.has_kw(o.players[0]["board"][0], "deep"), "Abyssal Chorus: allies get Deep")
@@ -225,18 +222,18 @@ func test_six_star_corvin_sorvane_specimen_sefa_deaths():
 func test_six_star_rhoswen_hollis_corra_win_conditions():
 	var g = make_game(["base:star_rhoswen_6"])
 	var r = put(g, 0, "base:recruit")
-	g.players[0]["counters"]["blocks"] = 14
+	g.players[0]["counters"]["blocks"] = 11
 	g._count(0, "blocks", 1)
 	g._broadcast(0, "ally_blocks", {"event_unit": r["uid"]})
 	g._resolve_events()
-	check(g.phase == "over" and g.winner == 0, "The Dawn Comes: 15 blocks win")
+	check(g.phase == "over" and g.winner == 0, "The Dawn Comes: 12 blocks win")
 	var h = make_game(["base:star_hollis_6"])
-	h.players[0]["counters"]["city_stones"] = 6
+	h.players[0]["counters"]["city_stones"] = 4
 	cast(h, "base:waymarker_stone")
-	check(h.phase != "over", "7 landmarks: not yet")
+	check(h.phase != "over", "5 landmarks: not yet")
 	check(h.players[0]["hand"].any(func(id): return CardDB.base_of(id) == "base:waymarker_stone"), "The City Rises: a landmark makes a Waymarker Stone")
 	cast(h, "base:waymarker_stone")
-	check(h.phase == "over" and h.winner == 0, "The City Rises: the 8th landmark wins")
+	check(h.phase == "over" and h.winner == 0, "The City Rises: the 6th landmark wins")
 	var c = make_game(["base:star_corra_6"])
 	for i in range(9):
 		c.players[0]["hand"].append("base:recruit")
@@ -255,7 +252,10 @@ func test_six_star_lio_tova_rosalind_play():
 	cast(g, "base:spark", foe["uid"])
 	check(foe["damage"] == 2, "Echoing Verse: the first spell of the round is cast again")
 	cast(g, "base:spark", foe["uid"])
-	check(foe["damage"] == 3, "only the first spell each round")
+	check(foe["damage"] == 4, "so is the second")
+	var foe2 = put(g, 1, "base:brute")
+	cast(g, "base:spark", foe2["uid"])
+	check(foe2["damage"] == 1, "not the third")
 	var t = make_game(["base:star_tova_6"])
 	var list = []
 	for i in range(3):
@@ -333,7 +333,7 @@ func test_six_star_garrow_ilse_liesl_cards():
 	var i = make_game(["base:star_ilse_6"])
 	cast(i, "base:brute")
 	var copies = i.players[0]["hand"].filter(func(id): return CardDB.base_of(id) == "base:brute")
-	check(copies.size() == 1 and i.card(copies[0])["cost"] == 3, "Second Light: the first card makes a cheaper copy")
+	check(copies.size() == 1 and i.card(copies[0])["cost"] == 4, "Second Light: the first card makes a copy")
 	i.players[0]["hand"] = []
 	cast(i, "base:recruit")
 	check(i.players[0]["hand"].is_empty(), "only the first card each round")
@@ -369,12 +369,18 @@ func test_six_star_kaito_hesper_kettu_tibbet_idris_round_rules():
 	put(t, 0, "base:recruit")
 	end_round(t)
 	check(t.players[0]["board"].size() == 4, "Hedge Tide: Thistlings fill the board up to 4")
+	var c = make_game(["base:star_corvin_6"])
+	check(int(c.players[0]["counters"].get("allies_died", 0)) == 1 and int(c.players[0]["counters"].get("enemies_died", 0)) == 1, "Both Shores: a head start on both paths")
 	var d = make_game(["base:star_idris_6"])
 	var deck = d.players[1]["deck"].size()
 	var pages = int(d.players[0]["counters"].get("pages_unwritten", 0))
 	end_round(d)
 	check(d.players[1]["deck"].size() == deck - 2, "Every Page Burns: each enemy draw burns a page too")
 	check(int(d.players[0]["counters"].get("pages_unwritten", 0)) == pages + 1, "the burnt page counts for Idris")
+	d.players[1]["deck"] = []
+	d.players[1]["hand"] = []
+	d._end_round()
+	check(d.phase == "over" and d.winner == 0, "Every Page Burns: an empty enemy deck at Round End wins")
 	completed = true
 
 func test_six_star_aldous_eternus_malachar_scaling():
@@ -397,3 +403,71 @@ func test_six_star_aldous_eternus_malachar_scaling():
 	end_round(m)
 	check(m.players[1]["nexus"] == mn - 3, "Reckoning: 1 for each card the opponent played this round")
 	completed = true
+
+func test_six_star_expansion1():
+	var d = bundled_db()
+	var g = _bundled(d, ["expansion1:star_tansy_6"])
+	g.summon(0, "expansion1:tansy_2")
+	g.events.clear()
+	g.players[1]["deck"].push_front("base:colossus")
+	g.players[1]["deck"].push_front("base:colossus")   # the enemy draws one at Round Start, Tansy filches the next
+	end_round(g)
+	var stolen = g.players[0]["hand"].filter(func(id): return CardDB.base_of(id) == "base:colossus")
+	var total = 0
+	for id in stolen:
+		total += g.card(id)["cost"]
+	# Both steal triggers resolve after both steals, so the reductions land on the newest card (see KNOWN_ISSUES).
+	check(stolen.size() == 2 and total == 14 - 6, "Grand Larceny: levelled Tansy filches from the deck too, and each steal takes 2 off (%d)" % total)
+	var s = _bundled(d, ["expansion1:star_seren_6"])
+	var list = []
+	for i in range(2):
+		list.append({"attacker": put(s, 0, "base:recruit")["uid"]})
+	s.players[0]["attack_token"] = true
+	s.apply({"type": "attack", "player": 0, "attackers": list})
+	check(s.players[0]["board"].filter(func(u): return u["card"] == "base:volley_blade").size() == 2, "Storm of Edges: one blade per attacker")
+	var o = _bundled(d, ["expansion1:star_oriel_6"])
+	var ally = put(o, 0, "base:recruit")
+	var foe = put(o, 1, "base:colossus")
+	end_round(o)
+	end_round(o)
+	check(o.stacks_of(ally, "bloom") == 3 and o.stacks_of(foe, "wither") == 3, "The Long Season: stacks compound (%d, %d)" % [o.stacks_of(ally, "bloom"), o.stacks_of(foe, "wither")])
+	var v = _bundled(d, ["expansion1:star_vessa_6"])
+	run_effect(v, {"op": "summon", "card": "base:broodling"})
+	var b = v.players[0]["board"][0]
+	check(v.stacks_of(b, "brood") == 1 and v.power_of(b) == 2, "Endless Hive: Broodlings get Brood 1 and +1|+0")
+	run_effect(v, {"op": "kill", "target": "chosen"}, {"target": b["uid"]})
+	check(v.players[0]["board"].size() == 1 and v.players[0]["board"][0]["card"] == "base:broodling", "a dying Broodling hatches another")
+	var dn = _bundled(d, ["expansion1:star_dain_6"])
+	dn.players[0]["counters"]["rivals_defeated"] = 6
+	end_round(dn)
+	check(dn.phase == "over" and dn.winner == 0, "Blood Feud: 6 Rivals defeated win")
+	var h = _bundled(d, ["expansion1:star_hallam_6"])
+	var hr = put(h, 0, "base:recruit")
+	end_round(h)
+	check(h.has_kw(hr, "oathbound"), "Oath Eternal: allies get Oathbound")
+	var e = _bundled(d, ["expansion1:star_ebba_6"])
+	e.players[0]["deck"] = ["base:colossus", "base:recruit"]
+	var dead = put(e, 0, "base:brute")
+	run_effect(e, {"op": "kill", "target": "chosen"}, {"target": dead["uid"]})
+	check(e.players[0]["board"].size() == 1 and e.players[0]["board"][0]["card"] == "base:recruit", "The Line Holds: a 4-cost death recruits a cheaper unit")
+	var br = _bundled(d, ["expansion1:star_brannoc_6"])
+	var bu = put(br, 0, "base:recruit")
+	br._broadcast(0, "ally_strikes_nexus", {"event_unit": bu["uid"]})
+	br._broadcast(0, "ally_strikes_nexus", {"event_unit": bu["uid"]})
+	br._resolve_events()
+	check(br.stacks_of(bu, "sunder") == 1, "Wildfire: the first Nexus strike each round arms all allies with Sunder")
+	completed = true
+
+func _bundled(d, powers):
+	var gm = Combat.new(d, 7)
+	var filler = []
+	for i in range(30):
+		filler.append("base:recruit")
+	gm.setup({"player": {"cards": filler, "powers": powers}, "enemy": {"cards": filler}})
+	gm.apply({"type": "mulligan", "player": 0, "indices": []})
+	gm.apply({"type": "mulligan", "player": 1, "indices": []})
+	for pl in gm.players:
+		pl["hand"] = []
+		pl["gems"] = 10
+		pl["mana"] = 10
+	return gm

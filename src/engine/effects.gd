@@ -227,8 +227,6 @@ static func targets(c, spec, ctx):
 			return c.board_ids(1 - p).filter(func(uid): return c.find_unit(uid).get("frozen", false))
 		"stunned_enemies":
 			return c.board_ids(1 - p).filter(func(uid): return c.find_unit(uid).get("stunned", false))
-		"corrupted_enemies":
-			return c.board_ids(1 - p).filter(func(uid): return c.has_kw(c.find_unit(uid), "corrupted"))
 		"attacking_allies":
 			var ids = []
 			for a in c.attacks:

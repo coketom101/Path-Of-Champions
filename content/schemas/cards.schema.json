@@ -449,7 +449,6 @@
             "weakest_enemy",
             "frostbitten_enemies",
             "stunned_enemies",
-            "corrupted_enemies",
             "attacking_allies"
           ]
         },

@@ -1991,15 +1991,15 @@ func test_roster_tamsin_spells():
 	var t = put(g, 0, "base:tamsin")
 	var sprite = put(g, 0, "base:gear_sprite")
 	var nexus = g.players[1]["nexus"]
-	for i in range(4):
+	for i in range(3):
 		give(g, "base:overclock")
 		play_on(g, sprite["uid"])
-	check(g.players[1]["nexus"] == nexus - 4, "each spell deals 1 to the enemy Nexus")
-	check(sprite["power"] >= 5, "Gear Sprite grows with every spell")
+	check(g.players[1]["nexus"] == nexus - 3, "each spell deals 1 to the enemy Nexus")
+	check(sprite["power"] >= 4, "Gear Sprite grows with every spell")
 	check(t["card"] == "base:tamsin", "not levelled yet")
 	give(g, "base:overclock")
 	play_on(g, sprite["uid"])
-	check(t["card"] == "base:tamsin_2", "levelled after five spells")
+	check(t["card"] == "base:tamsin_2", "levelled after four spells")
 	var hand = g.players[0]["hand"].size()
 	give(g, "base:overclock")
 	play_on(g, sprite["uid"])
@@ -6935,7 +6935,7 @@ func test_level_paths_star_power_hook():
 	var g = make_game(["base:star_corvin_6"])
 	put(g, 0, "base:corvin")
 	run_effect(g, {"op": "kill", "target": "chosen"}, {"target": put(g, 1, "base:recruit")["uid"]})
-	check(g.players[0]["counters"].get("enemies_died", 0) == 1, "the enemy died")
+	check(g.players[0]["counters"].get("enemies_died", 0) == 2, "the enemy died (Both Shores counts 1 at Game Start)")
 	check(not g.players[0]["board"].any(func(u): return u["card"] == "base:bone_wisp"), "no path yet: nothing extra")
 	g.players[0]["counters"]["enemies_died"] = 4
 	g._settle()
