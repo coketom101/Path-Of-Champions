@@ -26,6 +26,13 @@ Champion with its own resource and several forms (0.12): raise a custom counter 
  "abilities":[{"trigger":"on_survive_damage","effects":[{"op":"add_counter","counter":"grit","amount":1}]}],
  "level_up":{"counter":"grit","at_least":3,"into":"base:brawler_2"}}
 ```
+Champion with branching level-ups: replace level_up with level_paths. The first path to finish wins; paths that finish together (or share a counter) let the player pick. `requires_power` ties a path to a star power, so a constellation can unlock it. In the Studio, choose "Branching paths" under LEVEL UP.
+```json
+"level_paths":[
+ {"id":"brawler","name":"Brawler","counter":"grit","at_least":3,"into":"base:brawler_2"},
+ {"id":"ringmaster","name":"Ringmaster","counter":"grit","at_least":3,"into":"base:brawler_3b","requires_power":"base:star_brawler_3"}]
+```
+React to the choice elsewhere with the condition `{"type":"took_path","path":"ringmaster"}`.
 Subtypes tag cards for conditions: `"subtypes":["soldier"]` plus a condition `{"type":"event_card_subtype","subtype":"soldier"}` on an ally_dies ability.
 
 Choices, hand changes and the 0.15 keywords:

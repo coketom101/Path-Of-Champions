@@ -6757,6 +6757,7 @@ func test_oswin_rings_the_deep():
 	play_on(g2, foe["uid"])
 	g2.apply({"type": "pass", "player": 1})
 	check(foe["damage"] == 6, "15 cards left: 4 damage")
+	completed = true
 
 # ---------- branching level-ups (level_paths) ----------
 const CardView = preload("res://src/ui/card_view.gd")
