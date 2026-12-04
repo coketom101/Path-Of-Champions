@@ -47,6 +47,7 @@ var stat_pop = 0.0:    # 0..1 swell of the health badge as a hit lands (battle_f
 		stat_pop = v
 		queue_redraw()
 var lift_home = null   # hand cards: where the card rests; hovering raises it, straight and in front
+var lift_by = 16.0      # hand cards: how far hovering raises it
 var lift_rot = 0.0
 var held = false       # being dragged: hover does not move it
 var _lift_tween = null
@@ -250,14 +251,14 @@ func _hover(on):
 		stop_lift()
 		z_index = 20 if on else 0
 		if not motion:
-			position = lift_home + (Vector2(0, -16) if on else Vector2.ZERO)
+			position = lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO)
 			rotation_degrees = 0.0 if on else lift_rot
 			scale = Vector2(1.16, 1.16) if on else Vector2.ONE
 			return
 		var lt = create_tween().set_parallel(true)
 		_lift_tween = lt
 		lt.tween_property(self, "scale", Vector2(1.16, 1.16) if on else Vector2.ONE, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		lt.tween_property(self, "position", lift_home + (Vector2(0, -16) if on else Vector2.ZERO), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		lt.tween_property(self, "position", lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		lt.tween_property(self, "rotation_degrees", 0.0 if on else lift_rot, 0.11)
 		return
 	z_index = 5 if on else 0
