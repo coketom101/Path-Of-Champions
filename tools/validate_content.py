@@ -399,11 +399,35 @@ def validate_item_refs(item_ids, items_by_id, cards, champions, constellations, 
 
 QUEST_PERIODS = {"daily", "weekly", "monthly", "achievement"}
 GOAL_STATS = {"adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
-              "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels"}
+              "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won",
+              "cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won",
+              "tournaments_won", "champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
+STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
+QUEST_PICKS = {"champion", "region", "adventure"}
+WEEKDAYS = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
+QUEST_FIELDS = {"id", "name", "text", "period", "stat", "target", "champion", "adventure", "region", "mode", "each_champion", "pick",
+                "weight", "weekdays", "reward", "order"}
 
-def validate_quests(quests, champ_ids, adv_ids, relic_ids):
+def validate_quests(quests, champ_ids, adv_ids, relic_ids, mode_ids=None):
     errs, seen = [], set()
     for q in quests:
+        qid = q.get("id", "?")
+        period = q.get("period")
+        errs += [f"{qid}: unknown field {k}" for k in q if k not in QUEST_FIELDS]
+        if q.get("stat") in STATE_GOAL_STATS and period != "achievement":
+            errs.append(f"{qid}: {q['stat']} can only be counted by an achievement")
+        if mode_ids is not None and q.get("mode") and q["mode"] not in mode_ids:
+            errs.append(f"{qid}: unknown mode {q['mode']}")
+        if (q.get("region") or q.get("mode")) and (q.get("champion") or q.get("adventure")):
+            errs.append(f"{qid}: region and mode can't be combined with a champion or adventure")
+        if q.get("each_champion") and (period != "achievement" or q.get("champion")):
+            errs.append(f"{qid}: each_champion is for achievements without a champion")
+        if "pick" in q and (q["pick"] not in QUEST_PICKS or period == "achievement" or q.get(q["pick"])):
+            errs.append(f"{qid}: bad pick {q['pick']}")
+        if "weight" in q and not (isinstance(q["weight"], int) and 1 <= q["weight"] <= 100):
+            errs.append(f"{qid}: weight must be 1 to 100")
+        if "weekdays" in q and (period != "daily" or not q["weekdays"] or any(d not in WEEKDAYS for d in q["weekdays"])):
+            errs.append(f"{qid}: weekdays must be a daily quest's list of mon..sun")
         qid = q.get("id", "?")
         if qid in seen:
             errs.append(f"{qid}: duplicate id")
@@ -433,6 +457,18 @@ def validate_legend(legend):
             errs.append(f"{l.get('id')}: xp_to_next needs a positive value for every level")
         for e in l.get("rewards", []):
             errs += [f"{l.get('id')} level {e.get('level')}: unknown currency {k}" for k in e.get("reward", {}) if k not in CURRENCIES]
+        sched = l.get("schedule", {})
+        if not isinstance(sched.get("reset_hour", 0), int) or not 0 <= sched.get("reset_hour", 0) <= 23:
+            errs.append(f"{l.get('id')}: schedule reset_hour must be 0 to 23")
+        if sched.get("week_start", "mon") not in WEEKDAYS:
+            errs.append(f"{l.get('id')}: schedule week_start must be mon..sun")
+        for k in ("daily", "weekly", "monthly"):
+            if not isinstance(sched.get(k, 1), int) or not 0 <= sched.get(k, 1) <= 10:
+                errs.append(f"{l.get('id')}: schedule {k} must be 0 to 10 quests")
+        errs += [f"{l.get('id')}: schedule rerolls for {k} must be 0 to 10" for k, v in sched.get("rerolls", {}).items()
+                 if k not in ("daily", "weekly", "monthly") or not isinstance(v, int) or not 0 <= v <= 10]
+        errs += [f"{l.get('id')}: unknown schedule field {k}" for k in sched
+                 if k not in ("reset_hour", "week_start", "daily", "weekly", "monthly", "rerolls")]
     return errs
 
 POWER_NUMBERS = ("unit_stats", "champion_stats", "effects", "power_effects", "nexus", "level_up_needed")
@@ -528,7 +564,7 @@ def validate_pack(pack):
     errors += validate_items(items, cards, {c["id"] for c in opt("champions")})
     by_id = {i["id"]: i for i in items}
     errors += validate_quests(opt("quests"), {c["id"] for c in opt("champions")}, {a["id"] for a in opt("adventures")},
-                              {r["id"] for r in opt("relics")})
+                              {r["id"] for r in opt("relics")}, {m["id"] for m in opt("modes")} if opt("modes") else None)
     errors += validate_legend(opt("legend"))
     music_folder = ROOT / "assets/music" if pack.resolve() == (ROOT / "content/base").resolve() else pack
     errors += validate_music(opt("music"), music_folder, opt("adventures"), load(pack, "encounters")["encounters"])

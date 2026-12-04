@@ -575,8 +575,8 @@
     },
     {
       "id": "base:q_champ_sorvane",
-      "name": "Sorvane's Path",
-      "text": "Win 3 adventures with Sorvane.",
+      "name": "Empress Sorvane's Path",
+      "text": "Win 3 adventures with Empress Sorvane.",
       "period": "achievement",
       "stat": "adventures_won",
       "target": 3,
@@ -645,8 +645,8 @@
     },
     {
       "id": "base:q_champ_mirela",
-      "name": "Mirela of's Path",
-      "text": "Win 3 adventures with Mirela of.",
+      "name": "Mirela's Path",
+      "text": "Win 3 adventures with Mirela.",
       "period": "achievement",
       "stat": "adventures_won",
       "target": 3,
@@ -673,8 +673,8 @@
     },
     {
       "id": "base:q_champ_rhoswen",
-      "name": "Rhoswen of's Path",
-      "text": "Win 3 adventures with Rhoswen of.",
+      "name": "Rhoswen's Path",
+      "text": "Win 3 adventures with Rhoswen.",
       "period": "achievement",
       "stat": "adventures_won",
       "target": 3,
@@ -687,8 +687,8 @@
     },
     {
       "id": "base:q_champ_tova",
-      "name": "Tova Reedmarsh's Path",
-      "text": "Win 3 adventures with Tova Reedmarsh.",
+      "name": "Captain Tova Reedmarsh's Path",
+      "text": "Win 3 adventures with Captain Tova Reedmarsh.",
       "period": "achievement",
       "stat": "adventures_won",
       "target": 3,

@@ -1638,14 +1638,56 @@ func _quest_form(form):
 	_int(form, "Target", d, "target", 1, 100000)
 	_enum(form, "Only with champion", [""] + _ids_of("champions"), d, "champion", "(any)")
 	_enum(form, "Only in adventure", [""] + _ids_of("adventures"), d, "adventure", "(any)")
-	for key in ["champion", "adventure"]:
+	_enum(form, "Only with region", [""] + _quest_regions(), d, "region", "(any)")
+	_enum(form, "Only in mode", [""] + _sorted_keys(db().modes), d, "mode", "(any)")
+	for key in ["champion", "adventure", "region", "mode"]:
 		if d.get(key, "") == "":
 			d.erase(key)
+	_section(form, "SCHEDULE AND TEMPLATES")
+	ui._add_label(form, "Names and text can use {champion}, {region}, {adventure} and {mode}.", 12, UITheme.FAINT)
+	if d.get("period", "") == "achievement":
+		_bool(form, "One for every champion", d, "each_champion")
+	else:
+		_enum(form, "Pick each period", [""] + Vocab.QUEST_PICKS, d, "pick", "(nothing)")
+		_int_opt(form, "Weight (how often it comes up)", d, "weight", 1, 100)
+	if d.get("period", "") == "daily":
+		var row = _row(form, "Only on")
+		var days = d.get("weekdays", [])
+		for day in Vocab.WEEKDAYS:
+			var box = CheckBox.new()
+			box.text = day.capitalize()
+			box.button_pressed = days.has(day)
+			box.toggled.connect(func(on):
+				var now = d.get("weekdays", []).duplicate()
+				if on and not now.has(day):
+					now.append(day)
+				elif not on:
+					now.erase(day)
+				if now.is_empty():
+					d.erase("weekdays")
+				else:
+					d["weekdays"] = Vocab.WEEKDAYS.filter(func(x): return now.has(x))
+				commit())
+			row.add_child(box)
 	_section(form, "REWARD")
 	var rw = d.get("reward", {})
 	d["reward"] = rw
 	_int_opt(form, "Legend XP", rw, "legend_xp", 0, 100000)
 	_bundle_editor(form, d, "reward", true)
+
+func _quest_regions():
+	var out = []
+	for c in db().champions:
+		var r = str(db().champions[c].get("region", ""))
+		if r != "" and not out.has(r):
+			out.append(r)
+	out.sort()
+	return out
+
+func _sorted_keys(d):
+	var out = d.keys()
+	out.sort()
+	return out
 
 # ---------- reward profiles (economy) ----------
 # What adventures pay out after they end: currencies per battle won, per outcome, per adventure, and relics on a win.
