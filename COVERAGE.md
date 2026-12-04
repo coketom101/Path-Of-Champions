@@ -58,4 +58,5 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## astralab.win baseline (0.24)
 - Done: Cards library with astralab-style filters and grouping; Undo and Redo; Auto pass; enlarged hover card with keyword boxes; card frames per type; Play local (vs bot with level and style, hotseat, deck search, random deck, seed); vs splash; generated sound effects and music with volume settings; card rarity, region and flavour fields.
 - Done (0.25): tutorial (six guided lessons), Simulation screen (matchup and all decks, results and card stats), Deckbuilder (your decks, limits, mana curve, deck codes).
-- Missing: effects level and playback speed settings, card-size "board frames" view, online play and tournaments (out of scope: the game is offline).
+- Done (0.26): match history with filters and replays; battle Speed, Skip, FX (effects level) and Sound buttons.
+- Missing: battle animations (attacks, plays, hits, deaths), offline tournaments, sandbox "goes first" and unshuffled decks, card-size "board frames" view. Online play is out of scope (the game is offline).

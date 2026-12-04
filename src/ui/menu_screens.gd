@@ -6,6 +6,7 @@ const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const SimScreen = preload("res://src/ui/sim_screen.gd")
+const HistoryScreen = preload("res://src/ui/history_screen.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -184,7 +185,7 @@ func show_menu():
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
 	_menu_item(col, "QUESTS", "Legend %d%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else ""],
 		show_quests, "Legend level, daily, weekly and monthly quests, and achievements")
-	_menu_item(col, "BATTLES", "", show_battles, "Play local: any two decks, vs the bot or hotseat. Simulation: bots play many games for win rates. Set battles: fixed fights")
+	_menu_item(col, "BATTLES", "", show_battles, "Play local: any two decks, vs the bot or hotseat. Simulation: bots play many games for win rates. History: your past battles, to watch again. Set battles: fixed fights")
 	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
 	_menu_item(col, "SANDBOX", "Sandbox profile is on" if ui.PROFILE == "sandbox" else "", ui.show_sandbox,
 		"Battle lab with every testing tool, and a separate profile with everything unlocked")
@@ -857,18 +858,25 @@ func _on_claim(id):
 var battles_tab = "local"
 var local = null
 var sim_screen = null
+var history_screen = null
 
 func show_battles():
 	ui.screen = "battles"
 	var page = _header("Battles")
 	var tabs = HBoxContainer.new()
 	page.add_child(tabs)
-	for t in [["local", "Play local"], ["sim", "Simulation"], ["set", "Set battles"]]:
+	for t in [["local", "Play local"], ["sim", "Simulation"], ["history", "History"], ["set", "Set battles"]]:
 		UITheme.tab(ui._add_button(tabs, t[1], func(): battles_tab = t[0]; show_battles()), battles_tab == t[0]).custom_minimum_size = Vector2(0, 36)
 	if battles_tab == "local":
 		if local == null:
 			local = LocalScreen.new(ui)
 		local.show(page)
+		ui.render_count += 1
+		return
+	if battles_tab == "history":
+		if history_screen == null:
+			history_screen = HistoryScreen.new(ui)
+		history_screen.show(page)
 		ui.render_count += 1
 		return
 	if battles_tab == "sim":
@@ -1131,6 +1139,12 @@ func show_settings():
 	for key in PACES:
 		var pb = ui._add_button(pace_row, PACES[key], set_setting.bind("enemy_pace", key))
 		UITheme.chip(pb, settings.get("enemy_pace", "normal") == key)
+	var fx_row = HBoxContainer.new()
+	fx_row.add_theme_constant_override("separation", 6)
+	v.add_child(fx_row)
+	ui._add_label(fx_row, "Battle effects", 14).custom_minimum_size.x = 220
+	for key in [["full", "Full"], ["reduced", "Reduced"], ["off", "Off"]]:
+		UITheme.chip(ui._add_button(fx_row, key[1], set_setting.bind("effects", key[0])), settings.get("effects", "full") == key[0])
 	for opt in [["auto_pass", "Auto pass", "Pass for me when I can't play a card or attack (blocking is always mine to choose)."],
 			["undo_in_runs", "Undo in adventures", "Allow Undo and Redo in adventure battles too. Free battles always have them."]]:
 		var row = HBoxContainer.new()
@@ -1142,6 +1156,13 @@ func show_settings():
 		row.add_child(cb)
 		ui._add_label(row, opt[2], 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITheme.caption(ui._add_label(v, "SOUND", 13))
+	var mute_row = HBoxContainer.new()
+	v.add_child(mute_row)
+	ui._add_label(mute_row, "Sound on", 14).custom_minimum_size.x = 220
+	var mute = CheckBox.new()
+	mute.button_pressed = not settings.get("muted", false)
+	mute.toggled.connect(func(on): set_setting("muted", not on))
+	mute_row.add_child(mute)
 	for opt in [["sfx_volume", "Effects volume", 70], ["music_volume", "Music volume", 40]]:
 		var row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)

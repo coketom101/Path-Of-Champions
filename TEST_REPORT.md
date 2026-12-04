@@ -1,4 +1,11 @@
 # Test report (2026-12-04)
+## Version 0.26 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 2560 checks, 0 failures, 166 tests. New checks:
+- Match history: a Play local battle played to the end is recorded once, with kind, seed, winner, rounds, decks, champions and every action. Watch plays it back: one step at a time, your clicks do nothing, Skip ends it the same way, and the replay is not recorded. Hotseat games say which player won; set battles are recorded. Filters by deck, kind and result, totals, decks seen; the history is saved, and a battle loaded from the save plays back the same; only the newest 50 are kept. The History tab lists, filters, watches and clears (asking first).
+- Playback controls: Speed cycles fast, instant, slow, normal; FX cycles reduced, off, full and off shows no floating numbers; Sound off mutes effects and music; nothing to skip on your own move; unknown settings fall back.
+
+Python: 21 passed. Screens checked: History tab with results, a replay in progress with the new battle bar.
+
 ## Version 0.25 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2520 checks, 0 failures, 164 tests. New checks:
 - Tutorial: every lesson is played to the end by a bot pressing Continue, and each finishes; steps wait for the right move (a pass only counts when it is yours, a unit only when played), Continue only works on Continue steps, and progress is saved.

@@ -244,7 +244,7 @@ func build_config(seed_used):
 		chosen.append(decks[side] if decks[side] != RANDOM and ui.db.decks.has(decks[side]) else pool[rng.randi_range(0, pool.size() - 1)])
 	var names = [ui.db.decks[chosen[0]].get("name", chosen[0]), ui.db.decks[chosen[1]].get("name", chosen[1])]
 	var cfg = {"name": "%s vs %s" % names, "player": {"deck": chosen[0]},
-		"enemy": {"deck": chosen[1], "personality": style, "ai_level": level}, "hotseat": mode == "hotseat"}
+		"enemy": {"deck": chosen[1], "personality": style, "ai_level": level}, "hotseat": mode == "hotseat", "source": "local"}
 	return cfg
 
 func start():

@@ -85,6 +85,10 @@ Generated adventures are normal adventures (they pass the validator) with `gener
 
 Decks, powers, encounters, keywords and manifests have no formal schema yet. `text` is not generated from effects.
 
+## 0.26
+- Match history (save data, not content): `<profile>_matches.json` = {"save_version": 1, "matches": [{time, kind (adventure, local, hotseat, set, sandbox, custom), name, sides: [{name, deck, deck_name, champions}], you (0, or -1 in hotseat), winner, rounds, seed, config, actions}]}, newest first, at most 50.
+- Settings: `effects` (full, reduced, off), `muted` (bool); `enemy_pace` also sets the replay speed.
+
 ## 0.25
 - tutorials.json (base content): {"lessons": [{id, name, description, battle: an encounter config (plus `auto_keep`: skip both mulligans), steps: [{text, wait}]}]}. `wait` is one of continue, play_unit, play_spell, attack, block, pass, round, nexus_damage, kill, level_up, win; a step may set `skip_at_round`.
 - Deck codes: "POCDECK1." + base64 of JSON {"name", "cards": {card id: copies}}. Imported codes are untrusted: unknown cards are dropped and copies capped at 3.

@@ -74,7 +74,7 @@ func test_all_scripts_compile():
 			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd",
 			"res://src/progression/goals.gd", "res://src/adventure/map_generator.gd", "res://src/adventure/modes.gd",
 			"res://tools/simulate_adventure.gd", "res://tools/screenshot.gd", "res://src/packs/astralab_import.gd", "res://tools/import_astralab.gd",
-			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd", "res://src/tutorial/tutorial.gd", "res://src/sim/batch_sim.gd", "res://src/ui/sim_screen.gd", "res://src/content/deck_rules.gd", "res://src/ui/deckbuilder_screen.gd"]:
+			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd", "res://src/tutorial/tutorial.gd", "res://src/sim/batch_sim.gd", "res://src/ui/sim_screen.gd", "res://src/content/deck_rules.gd", "res://src/ui/deckbuilder_screen.gd", "res://src/progression/match_history.gd", "res://src/ui/history_screen.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -4312,6 +4312,132 @@ func test_deckbuilder_screen():
 	for x in d.my_deck_ids():
 		d.model().delete("decks", x)
 	d.model().save_pack()
+	completed = true
+
+const MatchHistory = preload("res://src/progression/match_history.gd")
+
+func _finish_battle(ui, bot):
+	var steps = 0
+	while ui.game.phase != "over" and steps < 3000:
+		steps += 1
+		var p = ui.game.priority if ui.game.phase != "mulligan" else (0 if not ui.game.players[0]["mulligan_done"] else 1)
+		var before = ui.game.history.size()
+		ui._do(bot.choose(ui.game, p))
+		if ui.game.history.size() == before:
+			break
+	return ui.game.phase == "over"
+
+func test_match_history_and_replays():
+	var ui = make_studio_ui("history")
+	ui.history.clear()
+	ui.menus.show_battles()
+	var lc = ui.menus.local
+	lc.set_mode("bot")
+	lc.pick_deck(0, "base:starter_oren")
+	lc.pick_deck(1, "base:starter_brisa")
+	lc.random_seed = false
+	lc.seed_value = 31
+	lc.start()
+	var bot = AIPlayer.new("aggressive", "normal")
+	check(_finish_battle(ui, bot), "a Play local battle is played to the end")
+	check(ui.history.matches.size() == 1, "the finished battle is recorded once")
+	var m = ui.history.matches[0]
+	check(m["kind"] == "local" and m["seed"] == 31 and m["winner"] == ui.game.winner and m["rounds"] == ui.game.round_num, "kind, seed, winner and rounds")
+	check(m["sides"][0]["deck"] == "base:starter_oren" and m["sides"][1]["deck"] == "base:starter_brisa" and m["sides"][0]["champions"].has("base:oren"), "decks and champions")
+	check(m["actions"] == ui.game.history and m["you"] == 0, "every action is kept")
+	ui._advance()
+	check(ui.history.matches.size() == 1, "refreshing a finished battle does not record it again")
+	var winner = ui.game.winner
+	var rounds = ui.game.round_num
+	# Watch it again.
+	check(ui.watch_match(m) and ui.watching and ui.replay_queue.size() == m["actions"].size(), "Watch starts a playback of every action")
+	check(ui._primary()[0] == "WATCHING" and ui.can_skip(), "the battle can't be played while watching, Skip is on")
+	var steps = ui.game.history.size()
+	ui._do({"type": "pass", "player": 0})
+	check(ui.game.history.size() == steps, "your clicks do nothing during a replay")
+	ui.replay_step()
+	check(ui.game.history.size() == steps + 1, "one step at a time")
+	ui.skip()
+	check(ui.game.phase == "over" and ui.game.winner == winner and ui.game.round_num == rounds, "the replay ends the same way")
+	check(ui._primary()[0] == "HISTORY" and ui.history.matches.size() == 1, "a replay isn't recorded; the ring goes back to the history")
+	# Hotseat and a set battle.
+	ui.menus.show_battles()
+	lc.set_mode("hotseat")
+	lc.seed_value = 32
+	lc.start()
+	_finish_battle(ui, bot)
+	var hs = ui.history.matches[0]
+	check(hs["kind"] == "hotseat" and hs["you"] == -1 and MatchHistory.result_of(hs) in ["p1", "p2", "draw"], "hotseat games say which player won")
+	ui.start_game("base:enc_hours", 5)
+	_finish_battle(ui, bot)
+	check(ui.history.matches[0]["kind"] == "set" and ui.history.matches.size() == 3, "set battles are recorded")
+	# Filters and totals.
+	var h = ui.history
+	check(h.filtered("base:starter_brisa").size() == 2 and h.filtered("", "", "hotseat").size() == 1, "filter by deck and kind")
+	var st = MatchHistory.stats(h.matches)
+	check(st["games"] == 3 and st["win"] + st["loss"] + st["draw"] <= 3 and h.filtered("", "win").size() == st["win"], "totals and the result filter")
+	check(h.decks_seen().any(func(d): return d[0] == "base:starter_oren"), "decks seen for the deck filter")
+	# Saved per profile, newest first, at most 50.
+	var again = MatchHistory.new(ui.saves, ui.PROFILE)
+	check(again.matches.size() == 3 and again.matches[0]["kind"] == "set" and again.matches[2]["actions"].size() == m["actions"].size(), "the history is saved")
+	ui.watch_match(again.matches[2])
+	ui.skip()
+	check(ui.game.phase == "over" and ui.game.winner == winner and ui.game.round_num == rounds, "a battle loaded from the save plays back the same")
+	for i in range(55):
+		again.add({"winner": 0, "kind": "custom", "sides": [], "time": i})
+	check(again.matches.size() == 50 and again.matches[0]["time"] == 54, "only the newest 50 are kept")
+	# The screen.
+	ui.menus.battles_tab = "history"
+	ui.menus.show_battles()
+	var hsc = ui.menus.history_screen
+	check(hsc.shown.size() == 3, "the History tab lists the battles")
+	hsc.set_result("loss")
+	check(hsc.shown.all(func(x): return MatchHistory.result_of(x) == "loss"), "the result filter")
+	hsc.set_result("")
+	hsc.watch(hsc.shown[1])
+	check(ui.watching and ui.screen == "combat", "Watch from the list")
+	ui.show_history()
+	hsc.clear()
+	check(ui.history.matches.size() == 3 and hsc.confirm_clear, "Clear asks first")
+	hsc.clear()
+	check(ui.history.matches.is_empty() and hsc.shown.is_empty(), "then clears")
+	check(HistoryScreen.result_text({"winner": 0, "you": 0}) == "VICTORY" and HistoryScreen.result_text({"winner": 1, "you": -1}) == "P2 WON", "result labels")
+	completed = true
+
+const HistoryScreen = preload("res://src/ui/history_screen.gd")
+
+func test_playback_controls():
+	var ui = make_studio_ui("playback")
+	ui.profile["settings"]["enemy_pace"] = "normal"
+	ui.profile["settings"]["effects"] = "full"
+	ui.profile["settings"]["muted"] = false
+	ui.start_game("base:enc_hours", 7)
+	check(ui.playback_speed() == "normal" and is_equal_approx(ui.playback_delay(), 0.6), "normal speed")
+	var seen = []
+	for i in range(4):
+		ui.cycle_speed()
+		seen.append(ui.playback_speed())
+	check(seen == ["fast", "instant", "slow", "normal"], "Speed cycles fast, instant, slow, normal")
+	ui.cycle_effects()
+	check(ui.effects_level() == "reduced" and ui.profile["settings"]["effects"] == "reduced", "effects: reduced")
+	ui.cycle_effects()
+	check(ui.effects_level() == "off", "effects: off")
+	var holder = Control.new()
+	ui._float_number(holder, "-3", Color.RED)
+	check(holder.get_child_count() == 0, "no floating numbers with effects off")
+	holder.free()
+	ui.cycle_effects()
+	check(ui.effects_level() == "full", "back to full")
+	ui.toggle_sound()
+	check(not ui.sound_on() and ui.sound.sfx_volume == 0 and ui.sound.music_volume == 0, "Sound off mutes effects and music")
+	ui.toggle_sound()
+	check(ui.sound_on() and ui.sound.sfx_volume > 0, "and back on")
+	ui._on_confirm_mulligan()
+	check(not ui.can_skip() or ui.game.priority != ui.ME, "nothing to skip on your move")
+	ui.profile["settings"]["effects"] = "bogus"
+	check(ui.effects_level() == "full", "unknown values fall back")
+	ui.profile["settings"]["effects"] = "full"
+	ui.save_profile()
 	completed = true
 
 const Sound = preload("res://src/ui/sound.gd")

@@ -32,6 +32,7 @@
 - Settings: no key binding settings yet.
 - Sound (0.24): effects and music are made in code and simple by design; there is one music loop. Sounds were checked for range and timing in tests, not listened to on a Windows PC yet.
 - Undo (0.24) rebuilds the battle from the start, so it reveals nothing hidden but does let you see a card you drew and take the move back. In adventures it is off unless "Undo in adventures" is on.
+- Match history (0.26): replays rebuild a battle from its config and seed, so a battle whose cards changed since (studio edits, a pack update or a disabled pack) may stop partway with "an action no longer applies". Replays show side 1 at the bottom, labelled "You", even for hotseat games.
 - Simulation (0.25): bots on Hard look ahead with copies of the battle, so Hard games run slower. A game that reaches 3000 decisions counts as a draw (a stall). Nexus damage counts what each side dealt, not healing.
 - Deckbuilder (0.25): the 40-card, 3-copy and 6-champion limits apply to cards you add; a copied deck keeps whatever it had. Decks that use cards from a pack need that pack enabled and loaded before your own pack (packs load in name order by default, and "custom" comes after the bundled packs). Saving a deck also saves any unsaved studio edits.
 - Cards library (0.24): base cards have no rarity set, so they show as Common; regions come from the champion that owns each card. Only the first 400 matching cards are drawn at once.

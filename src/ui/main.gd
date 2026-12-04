@@ -22,12 +22,13 @@ const PacksScreen = preload("res://src/ui/packs_screen.gd")
 const CardsScreen = preload("res://src/ui/cards_screen.gd")
 const Sound = preload("res://src/ui/sound.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
+const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.25.0"
+const VERSION = "0.26.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -76,6 +77,9 @@ var log_seen = 0         # battle log lines already turned into sounds
 var over_sounded = false
 var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
 var intro = {}           # {names, decks}: a "vs" splash shown once when a local battle starts
+var history = null       # MatchHistory of the current profile
+var watching = false     # true while a battle from the match history is being played back
+var skip_pending = false # Skip: the paced enemy moves run at once until it is your move
 var show_tools = false
 var show_state = false
 var replay_queue = []
@@ -112,6 +116,7 @@ func _ready():
 	goals = Goals.new(db, profile, progression)
 	goals.refresh(local_now())
 	modes = Modes.new(db, profile)
+	history = MatchHistory.new(saves, PROFILE)
 	apply_settings()
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
@@ -291,6 +296,8 @@ func show_run():
 # Rebuilds the battle from its seed and replays saved actions, so a battle can be resumed.
 func start_run_battle():
 	_reset_animation_memory()
+	watching = false
+	skip_pending = false
 	redo_stack = []
 	tutorial = null
 	var cfg = run.encounter_config()
@@ -362,6 +369,8 @@ func start_config(enc, seed_value = -1):
 	FOE = 1
 	ai_enabled = not enc.get("hotseat", false)
 	replay_queue = []
+	watching = false
+	skip_pending = false
 	redo_stack = []
 	encounter_id = ""
 	battle_config = enc
@@ -411,6 +420,7 @@ func use_profile(name):
 		profile["sandbox"] = true
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
+	history = MatchHistory.new(saves, PROFILE)
 	apply_settings()
 	run = null
 
@@ -430,7 +440,10 @@ func apply_settings():
 	var settings = profile.get("settings", {})
 	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
 	if sound != null:
-		sound.set_volumes(settings.get("sfx_volume", 70), settings.get("music_volume", 40))
+		if settings.get("muted", false):
+			sound.set_volumes(0, 0)
+		else:
+			sound.set_volumes(settings.get("sfx_volume", 70), settings.get("music_volume", 40))
 	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
 		var want = DisplayServer.WINDOW_MODE_FULLSCREEN if settings.get("fullscreen", false) else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want and (want == DisplayServer.WINDOW_MODE_FULLSCREEN or DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN):
@@ -488,10 +501,11 @@ func replay_step():
 		message = "Replay stopped: an action no longer applies."
 	elif replay_queue.is_empty():
 		message = "Replay finished."
-		ai_enabled = not battle_config.get("hotseat", false)
+		if not watching:
+			ai_enabled = not battle_config.get("hotseat", false)
 	_refresh()
 	if not replay_queue.is_empty() and is_inside_tree():
-		get_tree().create_timer(step_delay).timeout.connect(replay_step)
+		get_tree().create_timer(max(0.05, playback_delay()) if watching else step_delay).timeout.connect(replay_step)
 
 func state_text():
 	var lines = ["Round %d   phase %s   priority P%d   seed %d" % [game.round_num, game.phase, game.priority, seed_used]]
@@ -547,7 +561,7 @@ var ai_busy = false
 var ai_token = 0
 
 func _paced():
-	return is_inside_tree() and ai_enabled and ENEMY_PACES.get(profile.get("settings", {}).get("enemy_pace", "normal"), 0.6) > 0.0
+	return is_inside_tree() and ai_enabled and not skip_pending and ENEMY_PACES.get(profile.get("settings", {}).get("enemy_pace", "normal"), 0.6) > 0.0
 
 func _ai_step(token):
 	ai_busy = false
@@ -569,8 +583,10 @@ func _advance():
 		if _ai_must_act():
 			if paced:
 				if not ai_busy:
+					# a fresh token, so a timer left over from before a Skip does nothing
+					ai_token += 1
 					ai_busy = true
-					get_tree().create_timer(ENEMY_PACES.get(profile["settings"].get("enemy_pace", "normal"), 0.6)).timeout.connect(_ai_step.bind(ai_token))
+					get_tree().create_timer(playback_delay()).timeout.connect(_ai_step.bind(ai_token))
 				break
 			var action = ai.choose(game, FOE)
 			if not _apply_with_sound(action):
@@ -582,6 +598,7 @@ func _advance():
 				break
 			continue
 		break
+	skip_pending = false
 	if game.phase == "over" and not recorded:
 		recorded = true
 		if not game.sandbox and ai_enabled and tutorial == null:
@@ -590,12 +607,158 @@ func _advance():
 			elif game.winner == 1:
 				profile["losses"] += 1
 			saves.save(PROFILE, profile)
+		if not watching and tutorial == null:
+			_record_match()
 	if not ai_enabled and game.phase != "over":
 		_hotseat_swap()
 	if run != null:
 		run.record_combat(game.history)
 		save_run()
 	_refresh()
+
+# ---------- playback: speed, skip, effects, sound ----------
+const SPEEDS = ["slow", "normal", "fast", "instant"]
+const EFFECTS = ["full", "reduced", "off"]
+
+func playback_speed():
+	var v = str(profile.get("settings", {}).get("enemy_pace", "normal"))
+	return v if SPEEDS.has(v) else "normal"
+
+# Seconds between enemy moves and between replay steps.
+func playback_delay():
+	return ENEMY_PACES.get(playback_speed(), 0.6)
+
+# How much animation battles show: "full", "reduced" (no bounces or splash) or "off".
+func effects_level():
+	var v = str(profile.get("settings", {}).get("effects", "full"))
+	return v if EFFECTS.has(v) else "full"
+
+func sound_on():
+	return not profile.get("settings", {}).get("muted", false)
+
+func _set_setting(key, value):
+	profile["settings"][key] = value
+	saves.save(PROFILE, profile)
+	apply_settings()
+
+func cycle_speed():
+	_set_setting("enemy_pace", SPEEDS[(SPEEDS.find(playback_speed()) + 1) % SPEEDS.size()])
+	_refresh()
+
+func cycle_effects():
+	_set_setting("effects", EFFECTS[(EFFECTS.find(effects_level()) + 1) % EFFECTS.size()])
+	_refresh()
+
+func toggle_sound():
+	_set_setting("muted", sound_on())
+	_refresh()
+
+# Skip: plays the waiting enemy moves (or the rest of a replay) at once.
+func can_skip():
+	if game == null or screen != "combat":
+		return false
+	if watching:
+		return not replay_queue.is_empty()
+	return ai_busy or (_ai_must_act() and game.phase != "over")
+
+func skip():
+	if not can_skip():
+		return
+	if watching:
+		while not replay_queue.is_empty():
+			if not game.apply(replay_queue.pop_front()):
+				replay_queue = []
+				message = "Replay stopped: an action no longer applies."
+				break
+		if message == "":
+			message = "Replay finished."
+		_refresh()
+		return
+	ai_busy = false
+	ai_token += 1
+	skip_pending = true
+	_advance()
+
+func _playback_buttons(bar):
+	var sp = _bar_button(bar, "Speed: " + playback_speed(), cycle_speed)
+	sp.custom_minimum_size = Vector2(116, 30)
+	sp.tooltip_text = "How fast enemy moves and replays play: slow, normal, fast or instant"
+	var sk = _bar_button(bar, "Skip", skip)
+	sk.custom_minimum_size = Vector2(58, 30)
+	sk.disabled = not can_skip()
+	sk.tooltip_text = "Play the enemy's moves (or the rest of a replay) at once"
+	var fx = _bar_button(bar, "FX: " + effects_level(), cycle_effects)
+	fx.custom_minimum_size = Vector2(96, 30)
+	fx.tooltip_text = "Animations: full, reduced or off"
+	var so = _bar_button(bar, "Sound" if sound_on() else "Muted", toggle_sound)
+	so.custom_minimum_size = Vector2(72, 30)
+	so.tooltip_text = "Sound effects and music on or off"
+
+# ---------- match history ----------
+func show_history():
+	menus.battles_tab = "history"
+	menus.show_battles()
+
+# What kind of battle this is, for the history.
+func _match_kind():
+	if run != null:
+		return "adventure"
+	if game.sandbox:
+		return "sandbox"
+	if not ai_enabled:
+		return "hotseat"
+	if encounter_id != "":
+		return "set"
+	return str(battle_config.get("source", "custom"))
+
+func _side_entry(cfg, side_name, fallback):
+	var deck_id = str(cfg.get("deck", ""))
+	var cards = cfg.get("cards", []) if typeof(cfg.get("cards")) == TYPE_ARRAY else (db.deck_list(deck_id) if db.decks.has(deck_id) else [])
+	var champs = []
+	for c in cards:
+		var base = CardDB.base_of(c)
+		if db.cards.get(base, {}).get("champion", false) and not champs.has(base) and champs.size() < 2:
+			champs.append(base)
+	var deck_name = str(db.decks[deck_id].get("name", deck_id)) if db.decks.has(deck_id) else ""
+	return {"name": side_name if side_name != "" else (deck_name if deck_name != "" else fallback), "deck": deck_id, "deck_name": deck_name, "champions": champs}
+
+func _record_match():
+	if history == null:
+		return
+	var cfg = run.encounter_config() if run != null else battle_config
+	var kind = _match_kind()
+	var names = ["", ""]
+	if run != null and db.champions.has(run.state.get("champion", "")):
+		names[0] = str(db.champions[run.state["champion"]].get("name", ""))
+		names[1] = battle_name
+	var entry = {"time": int(Time.get_unix_time_from_system()), "kind": kind, "name": battle_name,
+		"sides": [_side_entry(cfg.get("player", {}), names[0], "Player 1"), _side_entry(cfg.get("enemy", {}), names[1], "Player 2")],
+		"you": -1 if kind == "hotseat" else 0, "winner": game.winner, "rounds": game.round_num, "seed": seed_used,
+		"config": cfg.duplicate(true), "actions": game.history.duplicate(true)}
+	entry["config"].erase("tutorial")
+	entry["config"].erase("auto_keep")
+	history.add(entry)
+
+# Plays a recorded battle back from its seed, one action at a time at the playback speed.
+func watch_match(m):
+	var cfg = m.get("config", {}).duplicate(true)
+	if typeof(cfg.get("player")) != TYPE_DICTIONARY or typeof(cfg.get("enemy")) != TYPE_DICTIONARY:
+		message = "That battle can't be played back."
+		show_history()
+		return false
+	cfg["hotseat"] = true
+	cfg["name"] = "Replay: " + str(m.get("name", "Battle"))
+	start_config(cfg, int(m.get("seed", 1)))
+	watching = true
+	recorded = true
+	ME = 0
+	FOE = 1
+	replay_queue = m.get("actions", []).duplicate(true)
+	message = ""
+	_refresh()
+	if is_inside_tree() and not replay_queue.is_empty():
+		get_tree().create_timer(max(0.05, playback_delay())).timeout.connect(replay_step)
+	return true
 
 # ---------- undo, redo and auto pass ----------
 var redo_stack = []    # your undone moves, newest last
@@ -741,6 +904,8 @@ func _sounds_from_changes():
 		sound.play("victory" if game.winner == ME else "defeat")
 
 func _do(action):
+	if watching:
+		return
 	redo_stack = []
 	if _apply_with_sound(action):
 		message = ""
@@ -849,7 +1014,7 @@ func _refresh():
 	_sounds_from_changes()
 	_remember_state()
 	if not intro.is_empty():
-		if is_inside_tree():
+		if is_inside_tree() and effects_level() == "full":
 			_show_intro(intro)
 		intro = {}
 	render_count += 1
@@ -871,9 +1036,9 @@ func _top_bar(box):
 	bar.add_theme_constant_override("separation", 8)
 	box.add_child(bar)
 	_bar_button(bar, "Save & quit" if run != null else "Menu", show_menu)
-	if run == null and game.phase != "over":
+	if run == null and game.phase != "over" and not watching:
 		_bar_button(bar, "Restart", start_config.bind(battle_config))
-	if run == null or profile.get("settings", {}).get("undo_in_runs", false):
+	if not watching and (run == null or profile.get("settings", {}).get("undo_in_runs", false)):
 		var ub = _bar_button(bar, "Undo", undo)
 		ub.disabled = not undo_allowed()
 		ub.tooltip_text = "Take back your last move"
@@ -882,6 +1047,7 @@ func _top_bar(box):
 		rb.tooltip_text = "Play the move you took back again"
 	var log_btn = _bar_button(bar, "Hide log" if show_log else "Log", _on_toggle_log)
 	log_btn.tooltip_text = "Show the battle log"
+	_playback_buttons(bar)
 	if game.sandbox:
 		UITheme.primary(_bar_button(bar, "Close tools" if show_tools else "Tools", _on_toggle_tools))
 		_bar_button(bar, "Hide state" if show_state else "State", _on_toggle_state).tooltip_text = "Inspect the game state and the effect queue"
@@ -890,6 +1056,7 @@ func _top_bar(box):
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var seed_label = _add_label(bar, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
 	seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	seed_label.custom_minimum_size.x = 130
@@ -1113,11 +1280,12 @@ func _build_overlays():
 		banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		banner.pivot_offset = banner.size / 2
-		banner.scale = Vector2(0.8, 0.8)
-		banner.modulate.a = 0.0
-		var t = banner.create_tween().set_parallel(true)
-		t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		t.tween_property(banner, "modulate:a", 1.0, 0.3)
+		if effects_level() != "off":
+			banner.scale = Vector2(0.8, 0.8) if effects_level() == "full" else Vector2.ONE
+			banner.modulate.a = 0.0
+			var t = banner.create_tween().set_parallel(true)
+			t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			t.tween_property(banner, "modulate:a", 1.0, 0.3)
 
 # Foresee and Conjure ask the player to pick a card; the battle waits until they do.
 func _my_choice():
@@ -1482,6 +1650,8 @@ func _hide_inspect():
 		inspect_panel.visible = false
 
 func _float_number(parent, text, color):
+	if effects_level() == "off":
+		return
 	var f = HudWidgets.floating(text, color)
 	f.position = Vector2(parent.custom_minimum_size.x / 2 - 14, 0)
 	parent.add_child(f)
@@ -1587,6 +1757,8 @@ func _defending():
 func _prompt():
 	if message != "":
 		return message
+	if watching and not replay_queue.is_empty():
+		return "Watching a replay: step %d of %d. Skip jumps to the end." % [game.history.size(), game.history.size() + replay_queue.size()]
 	if game.phase == "over":
 		if game.winner == 2:
 			return "DRAW"
@@ -1620,6 +1792,10 @@ func _pass_text():
 
 # The main action shown on the round ring: [caption, callback or null, highlighted].
 func _primary():
+	if watching:
+		if game.phase == "over" or replay_queue.is_empty():
+			return ["HISTORY", show_history, true]
+		return ["WATCHING", null, false]
 	if game.phase == "over":
 		if run != null:
 			return ["CONTINUE" if game.winner == ME else "RESULTS", _on_battle_done, true]
@@ -1640,6 +1816,9 @@ func _primary():
 
 # Secondary actions under the ring.
 func _build_controls(box):
+	if watching:
+		_bar_button(box, "Main menu", show_menu)
+		return
 	if game.phase == "over":
 		if run == null:
 			if studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
@@ -1671,7 +1850,7 @@ func _fill_board(row, side):
 			_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
 		if last_health.has(u["uid"]) and last_health[u["uid"]] > game.health_of(u):
 			_float_number(w, "-%d" % (last_health[u["uid"]] - game.health_of(u)), Color(1.0, 0.4, 0.4))
-		if not seen_units.has(u["uid"]):
+		if not seen_units.has(u["uid"]) and effects_level() == "full":
 			w.scale = Vector2(0.5, 0.5)
 			w.modulate.a = 0.0
 			var t = w.create_tween().set_parallel(true)
@@ -2093,6 +2272,34 @@ func screenshot_setup(scenario):
 			sc.sim.run_all()
 			sc.results_tab = "cards" if scenario == "simulation_cards" else "results"
 			menus.show_battles()
+		"history", "replay":
+			ai_token += 1
+			if history.matches.size() < 4:
+				var pace = playback_speed()
+				profile["settings"]["enemy_pace"] = "instant"
+				var bot = AIPlayer.new("aggressive", "normal")
+				var games = [["base:starter_oren", "base:starter_brisa", false], ["base:starter_veyra", "base:starter_kael", false],
+					["base:starter_hessa", "base:starter_oren", true], ["base:starter_brisa", "base:starter_corvin", false]]
+				for i in range(games.size()):
+					start_config({"name": "%s vs %s" % [db.decks[games[i][0]]["name"], db.decks[games[i][1]]["name"]], "player": {"deck": games[i][0]},
+						"enemy": {"deck": games[i][1], "personality": "midrange", "ai_level": "normal"}, "hotseat": games[i][2], "source": "local"}, 40 + i)
+					var guard = 0
+					while game.phase != "over" and guard < 3000:
+						guard += 1
+						var p = game.priority if game.phase != "mulligan" else (0 if not game.players[0]["mulligan_done"] else 1)
+						if ai_enabled and p == FOE:
+							break
+						_do(bot.choose(game, p))
+				profile["settings"]["enemy_pace"] = pace
+				save_profile()
+			if scenario == "history":
+				show_history()
+			else:
+				watch_match(history.matches[1])
+				ai_token += 1
+				for i in range(int(replay_queue.size() * 0.6)):
+					game.apply(replay_queue.pop_front())
+				_refresh()
 		"deckbuilder", "deckbuilder_edit":
 			show_cards()
 			cards_ui.set_tab("decks")

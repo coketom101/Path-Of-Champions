@@ -256,3 +256,19 @@ Three more features from the astralab.win baseline, made in this game's own styl
 - First balance read from the Simulation screen: Ashmask's starter deck on Hard wins 76% against every deck on Normal, but 0% against the three Astralab pack decks.
 - Tests: 164 GDScript tests (2520 checks), 21 Python tests.
 Next: balance options for the Astralab packs and star powers for the imported champions, animations, effects level and playback speed settings, and the Windows build.
+
+## Version 0.26 (2026-12-04): match history and playback controls
+Thomas asked to keep going until the game matches astralab.win. astralab.win has no Path of Champions mode (its code has no adventures, relics or constellations), so this means bringing its features and polish into this game. Gaps found after 0.25: match history with replays, battle playback controls, animations, tournaments, and sandbox extras. This version does the first two.
+- Match history (Battles > History; src/progression/match_history.gd + src/ui/history_screen.gd):
+  - Every finished battle is recorded: adventure battles, Play local, hotseat, set battles, sandbox and studio playtests (tutorial lessons are not).
+  - Each entry keeps both sides (names, decks, champions), the result, rounds, the seed, the battle config and every action. Kept per profile in `<profile>_matches.json`, newest first, up to 50.
+  - Filters by deck, kind of game and result, with totals (games, won, lost, win rate) and Clear (asks first).
+  - Watch plays a battle back from its seed at the playback speed. Your clicks do nothing while watching, and Skip jumps to the end. A replay is not recorded again.
+- Battle bar (all battles):
+  - Speed: slow, normal, fast or instant, for enemy moves and replays. This is the same setting as Enemy turns in Settings.
+  - Skip: plays the waiting enemy moves (or the rest of a replay) at once.
+  - FX: full, reduced (no bounces or vs splash) or off (no floating numbers or banner animation). Also in Settings as Battle effects.
+  - Sound: mutes effects and music. Also in Settings as Sound on.
+- Long battle titles end with "..." instead of being cut on both sides.
+- Tests: 166 GDScript tests (2560 checks), 21 Python tests.
+Next: animations (attacks, plays, hits, deaths), then tournaments and sandbox extras, then an original archetype expansion (new champions and cards for frostbite control, self-damage, spells, equipment, countdowns, swarm, revive, deck-burn and discard, designed fresh, never one-for-one ports of LoR cards).
