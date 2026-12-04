@@ -67,6 +67,16 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
                 errors.append(f"{c['id']}: on_countdown needs a countdown")
         if "level_up" in c and c["level_up"]["into"] not in cards:
             errors.append(f"{c['id']}: missing level-up card")
+        if "level_paths" in c:
+            if "level_up" in c:
+                errors.append(f"{c['id']}: use level_up or level_paths, not both")
+            seen = set()
+            for path in c["level_paths"]:
+                if path["id"] in seen:
+                    errors.append(f"{c['id']}: level path {path['id']} is listed twice")
+                seen.add(path["id"])
+                if path["into"] not in cards:
+                    errors.append(f"{c['id']}: missing level-up card {path['into']} (path {path['id']})")
     power_ids = set()
     for p in powers:
         power_ids.add(p["id"])
@@ -147,6 +157,11 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         errors.extend(validate_adventure(adv, cards, deck_ids, power_ids | relic_ids, champ_ids, {a["id"] for a in adventures}))
     for con in constellations:
         errors.extend(validate_constellation(con, cards, power_ids, relic_ids, champ_ids))
+    for c in cards.values():
+        for path in c.get("level_paths", []):
+            need = path.get("requires_power", "")
+            if need and need not in power_ids and need not in relic_ids:
+                errors.append(f"{c['id']}: level path {path['id']} requires unknown power {need}")
     for eco in economy:
         tables = [("default", eco.get("default_rewards", {}))] + list(eco.get("adventure_rewards", {}).items())
         for adv_id, table in tables:

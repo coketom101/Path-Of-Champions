@@ -1,0 +1,745 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:star_touched_acolyte",
+   "name": "Star-Touched Acolyte",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "fated",
+    "attune"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Foresee 2.",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:ascetic_pilgrim",
+   "name": "Ascetic Pilgrim",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "legacy",
+    "fated"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Grant me +0|+1.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:mirror_sprite",
+   "name": "Mirror Sprite",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "spellshield",
+    "fated"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_is_other"
+       }
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell on me, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "mirror",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:dawnbell_disciple",
+   "name": "Dawnbell Disciple",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "fated",
+    "oathbound"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "self",
+       "keyword": "double_attack",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "First Light: Grant me Double Attack.",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:celestial_cartographer",
+   "name": "Celestial Cartographer",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "barrier"
+   ],
+   "abilities": [
+    {
+     "trigger": "foreseen",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When you Foresee, draw 1. Once each round.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "eye",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:constellation_seer",
+   "name": "Constellation Seer",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "attune"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 3
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Foresee 3, then draw 1.",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "eye",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:mirror_twin",
+   "name": "Mirror Twin",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "elusive",
+    "fated"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:guiding_star"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Guiding Star in hand.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "mirror",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:mirrorblade_monk",
+   "name": "Mirrorblade Monk",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "double_attack",
+    "fated"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "self",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_is_other"
+       }
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell on me, grant me Barrier this round.",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "blade",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:astral_guardian",
+   "name": "Astral Guardian",
+   "type": "unit",
+   "cost": 5,
+   "power": 4,
+   "health": 6,
+   "keywords": [
+    "spellshield",
+    "barrier"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your weakest ally Barrier.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:starfall_herald",
+   "name": "Starfall Herald",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 6,
+   "keywords": [
+    "spirit"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": {
+        "min": [
+         5,
+         {
+          "counter": "spells_cast"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal damage to the strongest enemy equal to the spells you have cast this battle, at most 5.",
+   "rarity": "epic",
+   "region": "Starweald",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:last_astrologer",
+   "name": "The Last Astrologer",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 5,
+   "keywords": [
+    "attune",
+    "barrier"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 4
+      },
+      {
+       "op": "draw",
+       "amount": 2
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "hand_spells",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Foresee 4, then draw 2. Reduce the cost of the spells in your hand by 1.",
+   "rarity": "legendary",
+   "region": "Starweald",
+   "art": {
+    "motif": "eye",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:guiding_star",
+   "name": "Guiding Star",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Grant an ally +1|+1 this round, then Foresee 2.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 1,
+     "duration": "round"
+    },
+    {
+     "op": "foresee",
+     "amount": 2
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:read_the_heavens",
+   "name": "Read the Heavens",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Foresee 4, then draw 1.",
+   "effects": [
+    {
+     "op": "foresee",
+     "amount": 4
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "eye",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:starlance",
+   "name": "Starlance",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Deal 2 to an enemy. If you have Foreseen 3 or more times this battle, deal 4 instead.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "foresees"
+       },
+       "op": "<",
+       "right": 3
+      }
+     ]
+    },
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 4,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "foresees"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:mirror_image",
+   "name": "Mirror Image",
+   "type": "spell",
+   "cost": 3,
+   "speed": "burst",
+   "text": "Create a copy of an ally in hand.",
+   "effects": [
+    {
+     "op": "create_copy",
+     "target": "chosen"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "mirror",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:starlit_veil",
+   "name": "Starlit Veil",
+   "type": "spell",
+   "cost": 5,
+   "speed": "fast",
+   "text": "Grant your allies Barrier this round.",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "barrier",
+     "duration": "round"
+    }
+   ],
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:meteor_shower",
+   "name": "Meteor Shower",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "text": "Deal 1 to all enemies three times.",
+   "effects": [
+    {
+     "op": "repeat",
+     "times": 3,
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "rarity": "epic",
+   "region": "Starweald",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:mirror_pool",
+   "name": "The Mirror Pool",
+   "type": "landmark",
+   "cost": 2,
+   "text": "When you cast a spell, grant a random ally +1|+1. Once each round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "random_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "mirror",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:starforged_circlet",
+   "name": "Starforged Circlet",
+   "type": "equipment",
+   "cost": 3,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "fated",
+    "double_attack"
+   ],
+   "abilities": [],
+   "text": "",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:night_owl",
+   "name": "Night Owl",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "scout",
+    "pickpocket"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, Foresee 2.",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:cloudstep_monk",
+   "name": "Cloudstep Monk",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "double_attack",
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "First Light: Grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "blade",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:heavenly_judgment",
+   "name": "Heavenly Judgment",
+   "type": "spell",
+   "cost": 4,
+   "speed": "fast",
+   "text": "Grant an enemy Vulnerable this round, then deal 3 to it.",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "vulnerable",
+     "duration": "round"
+    },
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 3
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "rare",
+   "region": "Starweald",
+   "art": {
+    "motif": "sun",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:moonwell_statue",
+   "name": "Moonwell Statue",
+   "type": "unit",
+   "cost": 1,
+   "power": 0,
+   "health": 3,
+   "keywords": [
+    "immobile",
+    "attune"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, heal your Nexus 1.",
+   "rarity": "common",
+   "region": "Starweald",
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  }
+ ]
+}

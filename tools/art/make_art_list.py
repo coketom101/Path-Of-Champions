@@ -31,6 +31,19 @@ SHOWN = {"cards": "card art (cropped to the card's art window, top part matters 
 # Ascended forms whose first pictures hid the face (the OpenAI run, 2026-12-04).
 FACE_CLEAR = {"base:champ_grask"}
 
+# Branching level-up forms (level_paths): each path's form gets its own look instead of the champion's usual one.
+FORM_LOOKS = {
+    "base:kael_warlord": "a battle-scarred bald pit warlord with tribal paint in a heavy bronze-studded leather harness, a tattered "
+                         "orange war banner on his back, one curved knife raised to command a line of fighters behind him, sand arena "
+                         "under torchlight",
+    "base:corvin_ferryman": "a gaunt hooded ferryman in a tattered green coat poling a long black boat across a still teal river of mist, "
+                            "a lantern on the prow, small pale wisps following in the boat's wake, one single scene",
+    "base:rhoswen_dawn": "a weathered woman warden in gold-trimmed plate and a hooded cloak standing alone on a rebuilt stone wall at "
+                         "sunrise, holding high a lantern that blazes like a small sun, warm golden light over the battlements, one single scene",
+    "base:rhoswen_saint": "a serene woman saint in pale blue robes over chainmail, a lantern floating above her open hands, translucent "
+                          "shields of blue light around kneeling allies on a rainy stone wall, soft rain glowing",
+}
+
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
     "base:thistling": "full-body character illustration of a small round moor creature covered in thistle burrs and soft down, "
@@ -378,12 +391,15 @@ def champion_forms(cards, champions):
     """card id -> (champion id, form number) for every champion card and the forms it levels into."""
     forms = {}
     for ch in champions:
-        cid, n, guard = ch.get("card", ""), 0, 0
-        while cid and cid in cards and cid not in forms and guard < 10:
+        todo = [(ch.get("card", ""), 0)]
+        while todo:
+            cid, n = todo.pop(0)
+            if not cid or cid not in cards or cid in forms or n >= 10:
+                continue
             forms[cid] = (ch["id"], n)
-            cid = cards[cid].get("level_up", {}).get("into", "")
-            n += 1
-            guard += 1
+            # level_up and every branching level path (level_paths) lead to further forms
+            nxt = [cards[cid].get("level_up", {}).get("into", "")] + [p.get("into", "") for p in cards[cid].get("level_paths", [])]
+            todo.extend((x, n + 1) for x in nxt if x)
     return forms
 
 
@@ -399,6 +415,9 @@ def card_prompt(card, forms):
             base, up = CHAMPION_LOOKS[champ]
             lead = "heroic character portrait of " if not (n > 0 and champ in FACE_CLEAR) else "heroic character portrait, face clearly visible and well lit, of "
             subject = lead + base + ("" if n == 0 else ", ascended form: " + up + (", even mightier" if n > 1 else ""))
+            if card["id"] in FORM_LOOKS:
+                # A branch form is its own complete look (one scene, no before/after of the base form).
+                subject = lead + FORM_LOOKS[card["id"]]
             return join(subject, cues, motif, palette, STYLE), "champion"
         subject = "heroic character portrait of a fantasy champion called the %s" % card["name"].split(",")[-1].strip()
         return join(subject, cues, motif, palette, STYLE), "champion"

@@ -1,0 +1,694 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:gull_thief",
+   "name": "Gull Thief",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "elusive",
+    "pickpocket"
+   ],
+   "abilities": [],
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "claw",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:pearl_diver",
+   "name": "Pearl Diver",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "deep"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "deck"
+         },
+         "op": "<=",
+         "right": 15
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: If your deck has 15 or fewer cards, draw 1.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:bilge_rat",
+   "name": "Bilge Rat",
+   "type": "unit",
+   "cost": 1,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "cant_block",
+    "pickpocket"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "toss",
+       "amount": 1,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "deck"
+         },
+         "op": ">",
+         "right": 8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, Toss 1.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "claw",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:brine_swimmer",
+   "name": "Brine Swimmer",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, draw 1.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:abyssal_diver",
+   "name": "Abyssal Diver",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 2,
+   "keywords": [
+    "deep"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "toss",
+       "amount": 2,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "deck"
+         },
+         "op": ">",
+         "right": 8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Toss 2 (not below 8 cards in your deck).",
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:harbor_bruiser",
+   "name": "Harbor Bruiser",
+   "type": "unit",
+   "cost": 2,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "lurk",
+    "cant_block"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally strikes the enemy Nexus, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "anvil",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:riptide_smuggler",
+   "name": "Riptide Smuggler",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 3,
+   "keywords": [
+    "elusive",
+    "pickpocket"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, reduce the cost of the costliest card in your hand by 1.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:wavebreaker_corsair",
+   "name": "Wavebreaker Corsair",
+   "type": "unit",
+   "cost": 4,
+   "power": 4,
+   "health": 4,
+   "keywords": [
+    "lurk",
+    "pickpocket"
+   ],
+   "abilities": [],
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "blade",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:tidal_wrangler",
+   "name": "Tidal Wrangler",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 3,
+   "keywords": [],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "recall",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Recall the weakest enemy.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:barnacle_brute",
+   "name": "Barnacle Brute",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "keywords": [
+    "tough",
+    "deep"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_block",
+     "effects": [
+      {
+       "op": "toss",
+       "amount": 2,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "deck"
+         },
+         "op": ">",
+         "right": 8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When I block: Toss 2 (not below 8 cards in your deck).",
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:storm_corsair_captain",
+   "name": "Storm-Corsair Captain",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 5,
+   "keywords": [
+    "quick_attack",
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ],
+   "text": "When an ally strikes the enemy Nexus, grant it +1|+1. Twice each round.",
+   "rarity": "epic",
+   "region": "Saltspire",
+   "art": {
+    "motif": "crown",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:trench_leviathan",
+   "name": "Trench Leviathan",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "deep",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "toss",
+       "amount": 4,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "deck"
+         },
+         "op": ">",
+         "right": 8
+        }
+       ]
+      },
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 3,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "deck"
+         },
+         "op": "<=",
+         "right": 15
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Toss 4 (not below 8 cards in your deck). Then if your deck has 15 or fewer cards, deal 3 to all enemies.",
+   "rarity": "legendary",
+   "region": "Saltspire",
+   "art": {
+    "motif": "maw",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:salvage_the_wreck",
+   "name": "Salvage the Wreck",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Toss 2. Draw 1. If your deck has 15 or fewer cards, draw 2 instead.",
+   "effects": [
+    {
+     "op": "toss",
+     "amount": 2,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": ">",
+       "right": 8
+      }
+     ]
+    },
+    {
+     "op": "draw",
+     "amount": 1,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": ">",
+       "right": 15
+      }
+     ]
+    },
+    {
+     "op": "draw",
+     "amount": 2,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": "<=",
+       "right": 15
+      }
+     ]
+    }
+   ],
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:harbor_fog",
+   "name": "Harbor Fog",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "text": "Grant your allies Elusive this round.",
+   "effects": [
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "elusive",
+     "duration": "round"
+    }
+   ],
+   "rarity": "rare",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:wash_overboard",
+   "name": "Wash Overboard",
+   "type": "spell",
+   "cost": 4,
+   "speed": "fast",
+   "text": "Recall an enemy. Draw 1.",
+   "effects": [
+    {
+     "op": "recall",
+     "target": "chosen"
+    },
+    {
+     "op": "draw",
+     "amount": 1
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:raid_the_hold",
+   "name": "Raid the Hold",
+   "type": "spell",
+   "cost": 3,
+   "speed": "slow",
+   "text": "Steal the top 2 cards of the enemy deck into your hand.",
+   "effects": [
+    {
+     "op": "steal_card",
+     "from": "deck",
+     "amount": 2
+    }
+   ],
+   "rarity": "epic",
+   "region": "Saltspire",
+   "art": {
+    "motif": "crown",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:tidal_surge",
+   "name": "Tidal Surge",
+   "type": "spell",
+   "cost": 5,
+   "speed": "slow",
+   "text": "Deal 2 to all enemies. If your deck has 15 or fewer cards, deal 3 instead.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": ">",
+       "right": 15
+      }
+     ]
+    },
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 3,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": "<=",
+       "right": 15
+      }
+     ]
+    }
+   ],
+   "rarity": "rare",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:smugglers_cove",
+   "name": "Smugglers' Cove",
+   "type": "landmark",
+   "cost": 2,
+   "text": "When an ally strikes the enemy Nexus, draw 1. Once each round.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "rarity": "rare",
+   "region": "Saltspire",
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:grappling_hook",
+   "name": "Grappling Hook",
+   "type": "equipment",
+   "cost": 2,
+   "power": 1,
+   "health": 0,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [],
+   "text": "",
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "claw",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:deckhand_cutthroat",
+   "name": "Deckhand Cutthroat",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "impact",
+    "scout"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus, grant my other allies +1|+0 this round.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "art": {
+    "motif": "blade",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:masked_privateer",
+   "name": "Masked Privateer",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "elusive",
+    "pickpocket"
+   ],
+   "abilities": [
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you steal a card, reduce its cost by 1.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "art": {
+    "motif": "crown",
+    "hue": 190
+   }
+  }
+ ]
+}

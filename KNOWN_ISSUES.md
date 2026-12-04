@@ -78,3 +78,8 @@
 - The bot does not plan Rosalind's stance swaps or value Hold the Note; it just plays the current stance.
 - The bot casts Open the Lamp as soon as it scores well, usually before the lamp is big; a human can wait for a bigger release.
 
+
+## Branching level-ups (2026-12-04)
+- The AI picks a path by the form's stats and ability count (Hard: one look-ahead); it does not plan which path to steer towards before a level-up.
+- The flip shows the old form's Power from before the move; buffs gained in the same move appear with the new face.
+- Only Kael, Corvin and Rhoswen branch so far; other champions keep a single level-up.

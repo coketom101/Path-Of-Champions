@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: records the battle animations as numbered PNG frames.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up]
 # Sets up the "fx_combat" scenario, then plays a combat, a spell and a summon (main.fx_demo_step), capturing
 # frames in slowed time. frames.txt lists each frame's game-time in ms, for building a GIF at true speed.
 const SLOW = 0.25
@@ -13,6 +13,7 @@ var t0 = 0
 var effects = "full"
 var triggers = {12: 1, 70: 2, 120: 3}
 var last = 170
+var scenario = "fx_combat"
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -20,6 +21,11 @@ func _initialize():
 		out = args[0]
 	if args.size() > 1:
 		effects = args[1]
+	if args.size() > 2 and args[2] == "level_up":
+		# branching level-ups: Corvin flips to the Ferryman, then Kael's path choice and his flip
+		scenario = "fx_level_up"
+		triggers = {12: 4, 90: 5, 110: 6}
+		last = 200
 	DirAccess.make_dir_recursive_absolute(out)
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://shot_profiles"
@@ -30,7 +36,7 @@ func _process(_delta):
 	frames += 1
 	if frames == 2:
 		ui.profile["settings"]["effects"] = effects
-		ui.screenshot_setup("fx_combat")
+		ui.screenshot_setup(scenario)
 		Engine.time_scale = SLOW
 		t0 = Time.get_ticks_msec()
 	if triggers.has(frames):

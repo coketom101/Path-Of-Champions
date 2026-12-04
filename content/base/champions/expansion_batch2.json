@@ -5,7 +5,7 @@
       "id": "base:champ_hollis",
       "name": "Hollis Cairnwright",
       "card": "base:hollis",
-      "region": "Cairnmoor",
+      "region": "Thornwild",
       "description": "A mason who never finished an apprenticeship and never stopped building. Wherever Hollis sets a stone, the moor remembers the road.",
       "starter_deck": "base:starter_hollis",
       "progression": "base:default_levels",
@@ -46,13 +46,14 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
-      ]
+      ],
+      "homeland": "Cairnmoor"
     },
     {
       "id": "base:champ_vesna",
       "name": "Vesna Charwick",
       "card": "base:vesna",
-      "region": "Smoulderdeep",
+      "region": "Cinderholt",
       "description": "A scholar of the deep kilns who learned more from what burned than from what survived. Every page Vesna lets go becomes a spark.",
       "starter_deck": "base:starter_vesna",
       "progression": "base:default_levels",
@@ -93,13 +94,14 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
-      ]
+      ],
+      "homeland": "Smoulderdeep"
     },
     {
       "id": "base:champ_caius",
       "name": "Caius Prismhand",
       "card": "base:caius",
-      "region": "Prismhold",
+      "region": "Starweald",
       "description": "A glass-cutter from a city of mirrored towers, who found that a spell spoken through a perfect lens never quite ends.",
       "starter_deck": "base:starter_caius",
       "progression": "base:default_levels",
@@ -140,13 +142,14 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
-      ]
+      ],
+      "homeland": "Prismhold"
     },
     {
       "id": "base:champ_tibbet",
       "name": "Tibbet Moorwhistle",
       "card": "base:tibbet",
-      "region": "Burrowmere",
+      "region": "Thornwild",
       "description": "A reed-piper from the hedge-burrows of the moor. When Tibbet whistles, the Thistlings come out of every hole at once.",
       "starter_deck": "base:starter_tibbet",
       "progression": "base:default_levels",
@@ -187,7 +190,8 @@
           },
           "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
         }
-      ]
+      ],
+      "homeland": "Burrowmere"
     }
   ]
 }

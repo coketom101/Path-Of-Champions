@@ -128,6 +128,7 @@ const CONDITIONS = {
 	"compare": {"params": {"left": "value", "op": "compare", "right": "value"}, "required": ["left", "right"], "text": "{left} {op} {right}"},
 	"counter_at_least": {"params": {"counter": "counter", "value": "value", "scope": "scope"}, "required": ["counter", "value"], "text": "counter {counter} is at least {value}"},
 	"round_at_least": {"params": {"value": "int"}, "required": ["value"], "text": "it is round {value} or later"},
+	"took_path": {"params": {"path": "string"}, "required": ["path"], "text": "your champion took the {path} path"},
 	"chance": {"params": {"percent": "percent"}, "required": ["percent"], "text": "{percent}% chance"},
 	"not": {"params": {"condition": "condition"}, "required": ["condition"], "text": "NOT ({condition})"},
 	"any": {"params": {"conditions": "conditions"}, "required": ["conditions"], "text": "any of ({conditions})"},

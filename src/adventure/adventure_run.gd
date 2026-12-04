@@ -4,6 +4,7 @@ extends RefCounted
 # stored in the run, so the same seed and the same choices give the same adventure.
 const Rng = preload("res://src/engine/rng.gd")
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
+const CardLibrary = preload("res://src/content/card_library.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"]
@@ -12,6 +13,7 @@ const ITEM_PRICES = {"common": 25, "rare": 40, "epic": 60, "legendary": 80}
 var db
 var state = {}
 var rng
+var _library = null   # CardLibrary for card regions, built on first use
 
 func _init(card_db, saved = null):
 	db = card_db
@@ -531,6 +533,46 @@ func _roll_choices(kind, count, pool_name, exclude = []):
 	else:
 		rng.shuffle(candidates)
 		out = candidates.slice(0, count)
+		if kind == "card":
+			out = _favour_regions(candidates, count)
+	return out
+
+# ---------- regions ----------
+# The regions of the run's champions (the main champion and its supports), as the card library names them.
+func run_regions():
+	var out = []
+	var ids = [state.get("champion_id", "")]
+	ids.append_array(state.get("supports", []))
+	for cid in ids:
+		if db.champions.has(cid):
+			var r = CardLibrary.clean_region(db.champions[cid].get("region", ""))
+			if r != "" and not out.has(r):
+				out.append(r)
+	return out
+
+func region_of(card_id):
+	if _library == null:
+		_library = CardLibrary.new(db)
+	return _library.region_of(card_id)
+
+# Card offers favour the run's regions: up to `regional_offers` cards of each offer (adventure setting, default 2)
+# come from the champions' regions, the rest from anywhere in the pool. `shuffled` is already in random order.
+func _favour_regions(shuffled, count):
+	var wanted = int(adventure().get("regional_offers", 2))
+	var regions = run_regions()
+	if wanted <= 0 or regions.is_empty():
+		return shuffled.slice(0, count)
+	var out = []
+	for id in shuffled:
+		if out.size() >= min(wanted, count):
+			break
+		if regions.has(region_of(id)):
+			out.append(id)
+	for id in shuffled:
+		if out.size() >= count:
+			break
+		if not out.has(id):
+			out.append(id)
 	return out
 
 # index -1 skips the reward.

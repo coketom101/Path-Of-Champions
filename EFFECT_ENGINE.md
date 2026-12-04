@@ -18,7 +18,7 @@ Content is never executed as code: values are small JSON expressions with a fixe
 damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword {keyword}, event_is_other (event unit is not the ability's source),
 event_card_is {card}, event_card_type {card_type}, event_card_subtype {subtype} (0.12), event_unit_survives, source_is_champion, champion_on_board {card?},
 event_unit_is_ally (0.23), compare {left, op, right} (values), counter_at_least {counter, value, scope?}, round_at_least {value}, chance {percent},
-not {condition}, any {conditions}.
+not {condition}, any {conditions}, took_path {path} (a champion on your side levelled up along that path this battle).
 
 ## Targets
 chosen, self, event_unit, all_allies, other_allies, all_enemies, all_units, all_equipped_allies, random_ally, random_enemy,
@@ -52,6 +52,15 @@ Foresee and Conjure ask a player to choose. The engine stores the choice in `cho
 
 ## Level-up chains (0.12)
 A levelled form may have its own level_up. After every action the engine levels each champion as many forms as its counters allow (at most 6 steps, so a chain that loops back cannot spin). Kaito, Specimen V, Grask and Vel'Zhar use 3-4 forms.
+
+## Branching level-ups (level_paths)
+A champion card may have `level_paths` instead of `level_up`: a list of paths, each `{id, name?, text?, counter, at_least, into, requires_power?, conditions?}`.
+- The first path whose counter is reached wins (Corvin: 4 allies die -> Lord of the Fen, 4 enemies die -> the Ferryman).
+- When several paths finish together, the owner chooses: a choice of kind "path" (options are the forms, plus `uid` and `paths` ids), answered with the usual "choose" action. Paths that share a counter and number always ask, so that is how "pick a form at level-up" is written (Kael).
+- `requires_power`: the path is open only while the side has that power, so a constellation star (or a relic) can unlock a path (Rhoswen's Lantern Saint needs her 3-star power). `conditions`: effect-engine conditions checked with the champion as source and event unit.
+- A path's form can level up again, with level_up or its own level_paths (Rhoswen -> the Unfallen -> Dawnwarden or Lantern Saint).
+- The path taken is kept on the unit (`paths`) and the side (`players[p].paths`); the condition `took_path {path}` lets star powers, relics and cards react to it (Corvin's 6-star power). The champion_levels_up event and the level_up fx entry carry `path` (fx also `from` and `path_name`, for the card flip).
+- AI: AIPlayer.path_score rates each form from its card data and personality; Hard also plays each pick on a copy and keeps the best position. Items on the champion carry over to every path's form. Sandbox level-up takes an optional `path`.
 
 ## Built-in statuses
 Corrupted (keyword, 0.12): at Round Start, after the draw, each Corrupted unit takes 1 damage. Usually granted to enemies with grant_keyword; the AI values it on enemies and never puts it on its own units.

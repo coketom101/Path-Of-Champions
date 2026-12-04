@@ -1,0 +1,884 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:veincut_initiate",
+   "name": "Vein-Cut Initiate",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 3,
+   "keywords": [
+    "brash"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to me. When I survive damage, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:pit_cur",
+   "name": "Pit Cur",
+   "type": "unit",
+   "cost": 1,
+   "power": 1,
+   "health": 1,
+   "keywords": [
+    "fury",
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, heal your Nexus 1.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "claw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:scabmail_knight",
+   "name": "Scabmail Knight",
+   "type": "unit",
+   "cost": 2,
+   "power": 1,
+   "health": 4,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, grant me +1|+0.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:bloodsworn_duelist",
+   "name": "Bloodsworn Duelist",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 2,
+   "keywords": [
+    "challenger",
+    "fury"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to me.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:blood_pledge_squire",
+   "name": "Blood-Pledge Squire",
+   "type": "unit",
+   "cost": 2,
+   "power": 2,
+   "health": 1,
+   "keywords": [
+    "deathless"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When I survive damage, draw 1. Once each round.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "banner",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:gloomsworn_reaver",
+   "name": "Gloomsworn Reaver",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "gloom",
+    "lurk"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "toll",
+       "amount": {
+        "min": [
+         2,
+         {
+          "sub": [
+           {
+            "nexus": "own"
+           },
+           1
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": {
+        "min": [
+         2,
+         {
+          "sub": [
+           {
+            "nexus": "own"
+           },
+           1
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Pay 2 from your Nexus.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "skull",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:lash_matron",
+   "name": "Lash Matron",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "brash"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "other_allies",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to my other allies, then grant them +1|+0.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "claw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:marrow_drinker",
+   "name": "Marrow-Drinker",
+   "type": "unit",
+   "cost": 3,
+   "power": 2,
+   "health": 4,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ],
+   "text": "When an ally survives damage, grant me +1|+0. Twice each round.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "maw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:sandpit_veteran",
+   "name": "Sandpit Veteran",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 4,
+   "keywords": [
+    "fury",
+    "rivalry"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "self",
+       "amount": 20
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, heal me fully.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:crimson_hemomancer",
+   "name": "Crimson Hemomancer",
+   "type": "unit",
+   "cost": 4,
+   "power": 3,
+   "health": 5,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "other_allies",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to my other allies, then grant them +1|+1.",
+   "rarity": "epic",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "spiral",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:last_stand_berserker",
+   "name": "Last-Stand Berserker",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 4,
+   "keywords": [
+    "deathless",
+    "gloom",
+    "brash"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "horns",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:red_tide_warlord",
+   "name": "Red-Tide Warlord",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 5,
+   "keywords": [
+    "overwhelm",
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "other_allies",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 1 to all other units, then grant my other allies +1|+1.",
+   "rarity": "epic",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "crown",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:scarlet_paragon",
+   "name": "The Scarlet Paragon",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "double_attack",
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally survives damage, grant me +1|+1.",
+   "rarity": "legendary",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "crown",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:open_vein",
+   "name": "Open Vein",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "text": "Deal 1 to an ally, then grant it +1|+0 and Quick Attack this round.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 1
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "quick_attack",
+     "duration": "round"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:red_oath",
+   "name": "Red Oath",
+   "type": "spell",
+   "cost": 2,
+   "speed": "burst",
+   "text": "Grant an ally +1|+0 and Fury. If your Nexus has 10 or less, also grant it Double Attack this round.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 1,
+     "health": 0,
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "fury",
+     "duration": "permanent"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "chosen",
+     "keyword": "double_attack",
+     "duration": "round",
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": "<=",
+       "right": 10
+      }
+     ]
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "banner",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:bleed_them_dry",
+   "name": "Bleed Them Dry",
+   "type": "spell",
+   "cost": 3,
+   "speed": "fast",
+   "text": "Drain 2 from an enemy. If your Nexus has 10 or less, drain 4 instead.",
+   "effects": [
+    {
+     "op": "drain",
+     "target": "chosen",
+     "amount": 2,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": ">",
+       "right": 10
+      }
+     ]
+    },
+    {
+     "op": "drain",
+     "target": "chosen",
+     "amount": 4,
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": "<=",
+       "right": 10
+      }
+     ]
+    }
+   ],
+   "target": "enemy_unit",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "maw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:blood_price",
+   "name": "Blood Price",
+   "type": "spell",
+   "cost": 3,
+   "speed": "burst",
+   "text": "Pay 3 from your Nexus. Grant an ally +2|+2.",
+   "effects": [
+    {
+     "op": "add_counter",
+     "counter": "toll",
+     "amount": {
+      "min": [
+       3,
+       {
+        "sub": [
+         {
+          "nexus": "own"
+         },
+         1
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "damage",
+     "target": "own_nexus",
+     "amount": {
+      "min": [
+       3,
+       {
+        "sub": [
+         {
+          "nexus": "own"
+         },
+         1
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "buff",
+     "target": "chosen",
+     "power": 2,
+     "health": 2,
+     "duration": "permanent"
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "spiral",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:crimson_frenzy",
+   "name": "Crimson Frenzy",
+   "type": "spell",
+   "cost": 4,
+   "speed": "slow",
+   "text": "Deal 1 to all your allies, then grant them +2|+0 and Lifesteal this round.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_allies",
+     "amount": 1
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 0,
+     "duration": "round"
+    },
+    {
+     "op": "grant_keyword",
+     "target": "all_allies",
+     "keyword": "lifesteal",
+     "duration": "round"
+    }
+   ],
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "flame",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:bleeding_ring",
+   "name": "The Bleeding Ring",
+   "type": "landmark",
+   "cost": 3,
+   "text": "Round Start: Grant your strongest ally +1|+2, then deal 1 to it.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_ally",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "rarity": "epic",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "spiral",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:thorned_gauntlet",
+   "name": "Thorned Gauntlet",
+   "type": "equipment",
+   "cost": 2,
+   "power": 2,
+   "health": 0,
+   "keywords": [
+    "fury"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_equip",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When equipped: Deal 1 to the wearer.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "claw",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:bloodmad_thrall",
+   "name": "Blood-Mad Thrall",
+   "type": "unit",
+   "cost": 2,
+   "power": 4,
+   "health": 2,
+   "keywords": [
+    "cant_block",
+    "fury"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 1 to me.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "horns",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:grudgeholder",
+   "name": "Grudgeholder",
+   "type": "unit",
+   "cost": 3,
+   "power": 3,
+   "health": 3,
+   "keywords": [
+    "rivalry",
+    "brash"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_rival_defeated",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When my Rival dies, draw 1.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "eye",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:gorebull",
+   "name": "Gorebull",
+   "type": "unit",
+   "cost": 5,
+   "power": 5,
+   "health": 5,
+   "keywords": [
+    "brash",
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to me.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "horns",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:wound_for_wound",
+   "name": "Wound for Wound",
+   "type": "spell",
+   "cost": 2,
+   "speed": "fast",
+   "text": "Deal 2 to an ally, then deal 3 to the strongest enemy.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "chosen",
+     "amount": 2
+    },
+    {
+     "op": "damage",
+     "target": "strongest_enemy",
+     "amount": 3
+    }
+   ],
+   "target": "ally_unit",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  }
+ ]
+}
