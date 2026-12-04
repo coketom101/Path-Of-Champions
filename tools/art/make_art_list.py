@@ -236,7 +236,7 @@ CHAMPION_LOOKS = {
                                "seated on a huge hive of amber wax and roots, a living cloud of insects and hatchlings swirling around her like a cloak"),
     "expansion1:champ_hallam": ("a very old knight with a long white beard and kind eyes, in dented antique plate armour with an oak-leaf tabard, "
                                 "leaning on a two-handed sword under an ancient oak tree, young squires gathered around him",
-                                "riding at the head of a long column of knights carrying oak-leaf banners, sunlight breaking through the old oak forest"),
+                                "now riding a grey warhorse at the head of a column of knights with oak-leaf banners, sunlight through the oak forest, one single scene"),
     "expansion1:champ_ebba": ("a broad-shouldered woman marshal in her fifties with a grey braid and a weathered face, in a long blue-grey military greatcoat "
                               "with brass buttons, holding a baton and a brass horn on the walls of a stone keep",
                               "on a stone rampart with her baton raised, rows upon rows of soldiers marching out of the gate below, horns sounding"),
