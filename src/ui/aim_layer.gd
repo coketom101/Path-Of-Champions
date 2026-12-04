@@ -36,7 +36,7 @@ func _process(delta):
 	_phase = fmod(_phase + delta * 1.6, 1.0)
 	if host != null:
 		host.check_restored_hover()
-	if dragging or not _arrow_source().is_empty():
+	if dragging or not _arrow_source().is_empty() or (host != null and (not host.preview.is_empty() or (host.game != null and not host.game.stack.is_empty()))):
 		queue_redraw()
 
 # ---------- drag ----------
@@ -140,6 +140,8 @@ func _target_at(pos):
 	return -1
 
 func _draw():
+	_draw_stack()
+	_draw_preview()
 	var mouse = get_global_mouse_position()
 	if dragging and not drag_targeted and host != null:
 		var zone = host.drop_zone()
@@ -176,6 +178,94 @@ func _draw():
 		else:
 			col = COL_BAD
 	_arrow(a - global_position, b - global_position, col)
+
+# ---------- spell telegraphs: an arrow from each waiting spell to its target ----------
+const COL_ENEMY_SPELL = Color(0.82, 0.5, 1.0)
+
+func _draw_stack():
+	if host == null or host.game == null or host.game.stack.is_empty():
+		return
+	var font = ThemeDB.fallback_font
+	var top = host.board_rows[1]
+	var bottom_y = host.hand_top()
+	var i = 0
+	for item in host.game.stack:
+		var tw = host.target_widgets.get(item.get("target", -1))
+		if not is_instance_valid(tw) or not is_instance_valid(top):
+			i += 1
+			continue
+		var enemy = item["player"] != 0
+		var x = top.get_global_rect().get_center().x + (i - (host.game.stack.size() - 1) / 2.0) * 60.0
+		var from = Vector2(x, top.get_global_rect().position.y - 18) if enemy else Vector2(x, bottom_y)
+		var to = tw.get_global_rect().get_center()
+		var col = COL_ENEMY_SPELL if enemy else COL_AIM
+		_arrow(from - global_position, to - global_position, col)
+		var name = host.db.cards[item["card"]]["name"] if host.db.cards.has(item["card"]) else ""
+		if name != "":
+			var mid = (from + to) / 2.0 - global_position + Vector2(18, 0)
+			_pill(mid, name, col, font)
+		i += 1
+
+# ---------- combat outcome preview (combat_preview.gd) ----------
+const COL_DIE = Color(1.0, 0.3, 0.28)
+const COL_HURT = Color(1.0, 0.62, 0.35)
+
+func _draw_preview():
+	if host == null or host.preview.is_empty() or dragging:
+		return
+	var pv = host.preview
+	var font = ThemeDB.fallback_font
+	for uid in pv["units"]:
+		var w = host.target_widgets.get(uid)
+		if not is_instance_valid(w):
+			continue
+		var r = w.get_global_rect()
+		var c = Vector2(r.get_center().x, r.position.y + r.size.y * 0.36) - global_position
+		var o = pv["units"][uid]
+		if o["dies"]:
+			_skull(c, 20.0)
+		else:
+			_pill(c, "-%d" % o["dmg"], COL_HURT, font)
+	for side in range(2):
+		var loss = int(pv["nexus"][side])
+		if loss <= 0 or side >= host.nexus_widgets.size() or not is_instance_valid(host.nexus_widgets[side]):
+			continue
+		var orb = host.nexus_widgets[side].get_global_rect()
+		var text = "-%d" % loss
+		if pv["mode"] == "attack" and side == 1:
+			text += " if unblocked"
+		if pv.get("lethal", false) and side == 1:
+			text = "LETHAL" + (" if unblocked" if pv["mode"] == "attack" else "")
+		var y = orb.end.y + 12 if side == 1 else orb.position.y - 12
+		_pill(Vector2(orb.position.x + 44, y) - global_position, text, COL_DIE, font, true)
+
+func _pill(c, text, col, font, left = false):
+	var fs = 15
+	var tw = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var r = Rect2(c - Vector2(tw / 2 + 9, 11), Vector2(tw + 18, 22))
+	if left:
+		r.position.x = c.x - 34
+	var box = StyleBoxFlat.new()
+	box.bg_color = Color(0.08, 0.02, 0.03, 0.9)
+	box.border_color = col
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(11)
+	box.anti_aliasing = true
+	draw_style_box(box, r)
+	draw_string(font, Vector2(r.position.x + 9, r.position.y + 16), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lightened(0.3))
+
+# A small drawn skull: this unit dies in the fight as it stands.
+func _skull(c, s):
+	draw_circle(c, s * 1.15, Color(0.08, 0.02, 0.03, 0.88))
+	draw_arc(c, s * 1.15, 0, TAU, 32, COL_DIE, 2.0, true)
+	var bone = Color(0.96, 0.92, 0.86)
+	draw_circle(c + Vector2(0, -s * 0.18), s * 0.62, bone)
+	draw_rect(Rect2(c + Vector2(-s * 0.36, s * 0.12), Vector2(s * 0.72, s * 0.42)), bone)
+	draw_circle(c + Vector2(-s * 0.25, -s * 0.18), s * 0.18, Color(0.1, 0.02, 0.02))
+	draw_circle(c + Vector2(s * 0.25, -s * 0.18), s * 0.18, Color(0.1, 0.02, 0.02))
+	for k in range(3):
+		var x = -s * 0.24 + k * s * 0.24
+		draw_line(c + Vector2(x, s * 0.2), c + Vector2(x, s * 0.52), Color(0.1, 0.02, 0.02), 1.5)
 
 func _arrow(a, b, col):
 	var dist = a.distance_to(b)
