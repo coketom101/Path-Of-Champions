@@ -89,6 +89,115 @@
             "fragments": 10,
             "gemstones": 30
           }
+        },
+        "base:adv_thornwild_ramble": {
+          "win": {
+            "fragments": 20,
+            "gemstones": 30,
+            "stardust": 50,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 3,
+            "gemstones": 6
+          }
+        },
+        "base:adv_saltspire_shallows": {
+          "win": {
+            "fragments": 22,
+            "gemstones": 36,
+            "stardust": 60
+          },
+          "loss": {
+            "fragments": 3,
+            "gemstones": 7
+          }
+        },
+        "base:adv_hollowfen_vigil": {
+          "win": {
+            "fragments": 25,
+            "gemstones": 45,
+            "stardust": 75,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 3,
+            "gemstones": 9
+          }
+        },
+        "base:adv_starweald_observatory": {
+          "win": {
+            "fragments": 30,
+            "gemstones": 60,
+            "stardust": 100,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 4,
+            "gemstones": 12
+          }
+        },
+        "base:adv_iron_march": {
+          "win": {
+            "fragments": 35,
+            "gemstones": 75,
+            "stardust": 125,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 5,
+            "gemstones": 15
+          }
+        },
+        "base:adv_deep_forge": {
+          "win": {
+            "fragments": 40,
+            "gemstones": 90,
+            "stardust": 150,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 6,
+            "gemstones": 18
+          }
+        },
+        "base:adv_blood_pits": {
+          "win": {
+            "fragments": 45,
+            "gemstones": 105,
+            "stardust": 175,
+            "star_crystals": 2
+          },
+          "loss": {
+            "fragments": 7,
+            "gemstones": 21
+          }
+        },
+        "base:adv_nightmare_hollowfen": {
+          "win": {
+            "fragments": 48,
+            "gemstones": 110,
+            "stardust": 190,
+            "star_crystals": 2,
+            "nova_crystals": 1
+          },
+          "loss": {
+            "fragments": 8,
+            "gemstones": 22
+          }
+        },
+        "base:adv_nightmare_gauntlet": {
+          "win": {
+            "fragments": 55,
+            "gemstones": 135,
+            "stardust": 225,
+            "star_crystals": 2,
+            "nova_crystals": 1
+          },
+          "loss": {
+            "fragments": 9,
+            "gemstones": 27
+          }
         }
       },
       "default_rewards": {
@@ -356,6 +465,115 @@
           "loss": {
             "fragments": 10,
             "gemstones": 30
+          }
+        },
+        "base:adv_thornwild_ramble": {
+          "win": {
+            "fragments": 20,
+            "gemstones": 30,
+            "stardust": 50,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 3,
+            "gemstones": 6
+          }
+        },
+        "base:adv_saltspire_shallows": {
+          "win": {
+            "fragments": 22,
+            "gemstones": 36,
+            "stardust": 60
+          },
+          "loss": {
+            "fragments": 3,
+            "gemstones": 7
+          }
+        },
+        "base:adv_hollowfen_vigil": {
+          "win": {
+            "fragments": 25,
+            "gemstones": 45,
+            "stardust": 75,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 3,
+            "gemstones": 9
+          }
+        },
+        "base:adv_starweald_observatory": {
+          "win": {
+            "fragments": 30,
+            "gemstones": 60,
+            "stardust": 100,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 4,
+            "gemstones": 12
+          }
+        },
+        "base:adv_iron_march": {
+          "win": {
+            "fragments": 35,
+            "gemstones": 75,
+            "stardust": 125,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 5,
+            "gemstones": 15
+          }
+        },
+        "base:adv_deep_forge": {
+          "win": {
+            "fragments": 40,
+            "gemstones": 90,
+            "stardust": 150,
+            "star_crystals": 1
+          },
+          "loss": {
+            "fragments": 6,
+            "gemstones": 18
+          }
+        },
+        "base:adv_blood_pits": {
+          "win": {
+            "fragments": 45,
+            "gemstones": 105,
+            "stardust": 175,
+            "star_crystals": 2
+          },
+          "loss": {
+            "fragments": 7,
+            "gemstones": 21
+          }
+        },
+        "base:adv_nightmare_hollowfen": {
+          "win": {
+            "fragments": 48,
+            "gemstones": 110,
+            "stardust": 190,
+            "star_crystals": 2,
+            "nova_crystals": 1
+          },
+          "loss": {
+            "fragments": 8,
+            "gemstones": 22
+          }
+        },
+        "base:adv_nightmare_gauntlet": {
+          "win": {
+            "fragments": 55,
+            "gemstones": 135,
+            "stardust": 225,
+            "star_crystals": 2,
+            "nova_crystals": 1
+          },
+          "loss": {
+            "fragments": 9,
+            "gemstones": 27
           }
         }
       },

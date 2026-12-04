@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:fx_mustered_ranks",
+      "name": "Mustered Ranks",
+      "rarity": "common",
+      "text": "Enemy effect. Round Start on round 3: the enemy summons a Shieldwall Recruit.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:shieldwall_recruit"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "encounter",
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_spell_ward",
+      "name": "Spell Ward",
+      "rarity": "common",
+      "text": "Enemy effect. The first ally the enemy summons this battle gets SpellShield.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "encounter",
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_bloodied_banner",
+      "name": "Bloodied Banner",
+      "rarity": "common",
+      "text": "Enemy effect. The first time an enemy ally dies each round, its strongest ally gets +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "encounter",
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_quick_reflexes",
+      "name": "Quick Reflexes",
+      "rarity": "common",
+      "text": "Enemy effect. The first time an enemy ally blocks each round, it gets Quick Attack this round.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "encounter",
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_starlit_insight",
+      "name": "Starlit Insight",
+      "rarity": "common",
+      "text": "Enemy effect. Round Start on round 5: the enemy draws 1 and gains 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 5
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "encounter",
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_deep_roots",
+      "name": "Deep Roots",
+      "rarity": "common",
+      "text": "Enemy effect. The first two allies the enemy summons this battle get Regeneration.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_game": 2
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "encounter",
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_war_chant",
+      "name": "War Chant",
+      "rarity": "common",
+      "text": "Enemy effect. The first time the enemy casts a spell each round, its weakest ally gets +1|+0.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "encounter",
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_plunderers",
+      "name": "Plunderers",
+      "rarity": "common",
+      "text": "Enemy effect. The first time each round an enemy ally strikes your Nexus, the enemy draws 1.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "encounter",
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_frost_ward",
+      "name": "Frost Ward",
+      "rarity": "rare",
+      "text": "Enemy effect. The first time the enemy Nexus falls to half health, Frostbite your strongest unit.",
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_vengeful_spirits",
+      "name": "Vengeful Spirits",
+      "rarity": "rare",
+      "text": "Enemy effect. From round 4, the first time an enemy ally dies each round, deal 1 to your Nexus.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 4
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    },
+    {
+      "id": "base:fx_iron_tide",
+      "name": "Iron Tide",
+      "rarity": "rare",
+      "text": "Enemy effect. Round Start on round 6: grant all enemy allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 6
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "weight": 0,
+      "node_effect": {
+        "nodes": [
+          "elite",
+          "boss"
+        ],
+        "weight": 2
+      }
+    }
+  ]
+}
