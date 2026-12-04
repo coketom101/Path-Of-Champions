@@ -55,3 +55,23 @@ func test_run_panel_and_shop_counter():
 	var prices = counter.find_children("Price", "", true, false) if counter != null else []
 	check(prices.size() == ui.run.state["offer"]["items"].size(), "every ware has a price chip")
 	completed = true
+
+func test_map_reward_and_scene_panels():
+	SaveSystem.new("user://test_adv_profiles").delete_run("default")
+	var ui = runner.make_adventure_ui()
+	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 315)
+	ui.show_run()
+	var map_panel = ui.screen_root.find_child("MapPanel", true, false)
+	check(map_panel != null, "the map sits on its glass panel")
+	check(map_panel != null and map_panel.find_children("*", "ScrollContainer", true, false).size() == 1, "the map still scrolls inside it")
+	# the opening power reward: choices on the reward panel, Skip stays a plain Skip button
+	ui.run.enter(ui.run.available_nodes()[0])
+	ui.show_run()
+	if ui.run.state["status"] == "reward":
+		var panel = ui.screen_root.find_child("RewardPanel", true, false)
+		check(panel != null, "rewards sit on a glass panel")
+		var skip = ui.screen_root.find_children("*", "Button", true, false).filter(func(b): return b.text == "Skip")
+		check(skip.size() == 1 and not skip[0].has_meta("back"), "Skip is its own button, not the back gesture")
+	else:
+		check(false, "the first stop should be the opening power reward, got %s" % ui.run.state["status"])
+	completed = true

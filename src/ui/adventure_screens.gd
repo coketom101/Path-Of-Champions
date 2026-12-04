@@ -233,9 +233,20 @@ func show_map():
 			var hint = ui._add_label(main, "A secret stop is hidden on this road. To find it: %s." % run().secret_hint(n), 13, Color(0.78, 0.6, 1.0))
 			hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			break
+	# the map sits on a glass panel under a section title, like the run panel beside it
+	var panel = PanelContainer.new()
+	panel.name = "MapPanel"
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
+	var inner = VBoxContainer.new()
+	inner.add_theme_constant_override("separation", 6)
+	panel.add_child(inner)
+	var stops = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
+	inner.add_child(UITheme.SectionTitle.new("The road", "%d of %d stops" % [run().state["completed"].size(), stops.size()]))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main.add_child(scroll)
+	inner.add_child(scroll)
 	var view = MapView.new()
 	scroll.add_child(view)
 	var nodes = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
@@ -349,10 +360,22 @@ func show_reward():
 		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
 	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
 		prompts["champion"] = "Choose a support champion. Their card and signature cards join your deck, armed with items."
+	# the choices sit on a glass panel under a section title, with the prompt over them
+	var panel = PanelContainer.new()
+	panel.name = "RewardPanel"
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
+	main = box
+	var kinds = {"card": "Card reward", "power": "Power reward", "item": "Item reward", "upgrade": "Upgrade", "relic": "Relic",
+		"champion": "Support champion"}
+	box.add_child(UITheme.SectionTitle.new(kinds.get(offer["kind"], "Reward"), "%d to choose from" % offer["options"].size()))
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var gap = Control.new()
-	gap.custom_minimum_size.y = 30
+	gap.custom_minimum_size.y = 14
 	main.add_child(gap)
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -389,6 +412,8 @@ func show_reward():
 	rb.custom_minimum_size.x = 180
 	rb.disabled = run().why_cannot_reroll() != ""
 	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
+	if not rb.disabled:
+		UITheme.primary(rb)
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
 	ui.render_count += 1
 
@@ -772,16 +797,25 @@ func show_removal():
 	var left = int(offer.get("left", 0))
 	var head = ui._add_label(main, "Remove up to %d more card%s from your deck. Click a card to remove it." % [left, "" if left == 1 else "s"], 16, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var panel = PanelContainer.new()
+	panel.name = "RemovalPanel"
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
+	var inner = VBoxContainer.new()
+	inner.add_theme_constant_override("separation", 6)
+	panel.add_child(inner)
+	var deck = run().state["deck"]
+	inner.add_child(UITheme.SectionTitle.new("Your deck", "%d cards" % deck.size()))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	main.add_child(scroll)
+	inner.add_child(scroll)
 	var flow = HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	flow.add_theme_constant_override("h_separation", 12)
 	flow.add_theme_constant_override("v_separation", 12)
 	scroll.add_child(flow)
-	var deck = run().state["deck"]
 	var shown = {}
 	for i in range(deck.size()):
 		if shown.has(deck[i]):
@@ -812,9 +846,13 @@ func _on_purge(i):
 
 # A painted scene with a title and text; returns the column to put choices in.
 func _scene(main, title, text, kind):
+	var panel = PanelContainer.new()
+	panel.name = "ScenePanel"
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 24)
-	main.add_child(row)
+	panel.add_child(row)
 	var art = ui.CardWidget.new()
 	art.custom_minimum_size = Vector2(360, 300)
 	art.size = art.custom_minimum_size
