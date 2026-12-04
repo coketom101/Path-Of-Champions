@@ -27,7 +27,25 @@ static func snapshot(game):
 			units[u["uid"]] = {"side": p, "card": u["card"], "health": game.health_of(u), "slot": i}
 			i += 1
 	return {"units": units, "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
-		"round": game.round_num, "token": [game.players[0]["attack_token"], game.players[1]["attack_token"]]}
+		"round": game.round_num, "token": [game.players[0]["attack_token"], game.players[1]["attack_token"]],
+		"hand": game.players[0]["hand"].duplicate(), "hand_n": [game.players[0]["hand"].size(), game.players[1]["hand"].size()],
+		"mana": [[game.players[0]["mana"], game.players[0]["gems"], game.players[0]["spell_mana"]],
+			[game.players[1]["mana"], game.players[1]["gems"], game.players[1]["spell_mana"]]]}
+
+# Which of your hand cards are new since the last render (drawn or created): indexes into the new hand.
+# Cards only ever join at the end, so the new ones are the ones left over after matching the old hand in order.
+static func new_hand_cards(before_hand, after_hand):
+	var left = {}
+	for id in before_hand:
+		left[id] = left.get(id, 0) + 1
+	var out = []
+	for i in range(after_hand.size()):
+		var id = after_hand[i]
+		if left.get(id, 0) > 0:
+			left[id] -= 1
+		else:
+			out.append(i)
+	return out
 
 # How hard the screen shakes for this much Nexus damage, in pixels.
 static func quake_for(amount):
@@ -120,6 +138,17 @@ static func plan(before, after, events, level):
 				"quake": quake_for(-d) if full else 0.0, "stop": full and -d >= NEXUS_STOP_MIN})
 		elif d > 0:
 			out.append({"anim": "nexus_heal", "at": after_cast, "side": p, "amount": d, "from": before["nexus"][p], "to": after["nexus"][p]})
+	# cards arriving in your hand fly in from your deck, one after another; the enemy's hand count ticks up
+	if before.has("hand") and after.has("hand"):
+		var k = 0
+		for i in new_hand_cards(before["hand"], after["hand"]):
+			out.append({"anim": "draw", "at": 0.1 + k * 0.12, "index": i, "side": 0, "fly": full})
+			k += 1
+	# mana: spent gems fade out, refilled and new gems light up
+	if before.has("mana") and after.has("mana"):
+		for p in range(2):
+			if before["mana"][p] != after["mana"][p]:
+				out.append({"anim": "mana", "at": after_cast, "side": p, "from": before["mana"][p], "to": after["mana"][p]})
 	# champion level-ups: a golden flourish once the blows that caused them have landed
 	for e in events:
 		if e.get("t") == "level_up" and after["units"].has(e["uid"]):
@@ -166,9 +195,19 @@ static func duration(steps):
 # ---------- running a plan on widgets (only inside the scene tree) ----------
 # Health and Nexus numbers keep their old values until each hit lands, so nothing is spoiled in advance.
 # Called on the new widgets straight away, before the first frame is drawn; play() lands the new values.
-static func hold(steps, widgets, orbs):
+static func hold(steps, widgets, orbs, more = {}):
 	var held = {}
 	for s in steps:
+		if s["anim"] == "draw":
+			var hand = more.get("hand", [])
+			if s["index"] < hand.size() and is_instance_valid(hand[s["index"]]):
+				hand[s["index"]].modulate.a = 0.0   # shown when it flies in
+			continue
+		if s["anim"] == "mana":
+			var mw = more.get("mana", [null, null])[s["side"]]
+			if is_instance_valid(mw):
+				mw.hold_mana(s["from"])
+			continue
 		var hk = ("n%d" % s["side"]) if s["anim"].begins_with("nexus") else str(s.get("uid", ""))
 		if s["anim"] in ["hit", "heal", "nexus_hit", "nexus_heal"]:
 			if held.has(hk):
@@ -189,7 +228,8 @@ static func hold(steps, widgets, orbs):
 # widgets: uid -> CardWidget now on the board; old_rects: uid -> global Rect2 from the previous render;
 # orbs: [your Nexus orb, enemy Nexus orb]; make_card: Callable(card_id, size) -> a CardWidget for ghosts.
 # origin: {"card", "rect"} for a card you have just played from your hand: it flies from there to the board.
-static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vector2.ZERO, origin = {}):
+# more: {"hand": hand widgets, "deck": [your deck pile rect, enemy deck pile rect], "mana": [mana widgets]}.
+static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vector2.ZERO, origin = {}, more = {}):
 	# first put every survivor back where it was drawn before, so nothing jumps while the dead fade out
 	var settle_at = 0.0
 	for s in steps:
@@ -278,6 +318,16 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						_quake(layer.get_parent(), 6.0, at)
 			"round":
 				_round_banner(layer, s["round"], s["side"], at, s.get("slide", false), center)
+			"draw":
+				var hand = more.get("hand", [])
+				var decks = more.get("deck", [])
+				if s["index"] < hand.size() and is_instance_valid(hand[s["index"]]):
+					var from = decks[0] if decks.size() > 0 else Rect2()
+					_draw_in(hand[s["index"]], from, at, s.get("fly", false))
+			"mana":
+				var mw = more.get("mana", [null, null])[s["side"]]
+				if is_instance_valid(mw):
+					mw.play_mana(s["from"], s["to"], at)
 			"cast":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))
@@ -456,6 +506,29 @@ class Burst extends Control:
 			draw_line(c + d * r * 0.9, c + d * r * (1.15 + 0.25 * grow), Color(color.lightened(0.3), 0.9), 2.0, true)
 
 # ---------- the meatier moments: play arcs, impacts, level-ups, round banners ----------
+
+# A card arriving in your hand slides out of your deck pile, turns and settles into its place in the fan.
+static func _draw_in(w, from_rect, at, fly):
+	var home = w.lift_home if "lift_home" in w and w.lift_home != null else w.position
+	var rot = w.lift_rot if "lift_rot" in w else w.rotation_degrees
+	var t = w.create_tween()
+	t.tween_interval(at)
+	if not fly or from_rect.size.x <= 0:
+		t.tween_callback(func(): w.modulate.a = 1.0)
+		w.modulate.a = 0.0
+		t.tween_property(w, "modulate:a", 1.0, 0.2)
+		return
+	# property tweens read their start when their step begins, so the start values are given with from()
+	var start = w.position + (from_rect.get_center() - w.size / 2 - w.global_position)
+	w.pivot_offset = w.size / 2
+	t.tween_callback(func():
+		w.z_index = 8
+		w.modulate.a = 1.0)
+	t.set_parallel(true)
+	t.tween_property(w, "position", home, 0.34).from(start).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(w, "scale", Vector2.ONE, 0.34).from(Vector2(0.35, 0.35)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(w, "rotation_degrees", rot, 0.34).from(-25.0)
+	t.chain().tween_callback(func(): w.z_index = 0)
 
 # A card played from your hand arcs from where it left the hand to its slot on the board, then lands with a thud.
 static func _arrive_from(layer, w, from_rect, at):

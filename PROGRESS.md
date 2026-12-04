@@ -448,3 +448,7 @@ Thomas asked for an art list and a free AI art tool.
 - Bot sims, The Ashen Road, level 10, 60 runs each: Maren 30, Anselm 23, Oswin 33 (roster median about 17).
 - Art: 33 pictures (cards medium, relics and star powers low); spend logged in /mnt/project-files/art/spend_log.csv.
 
+## Draw and mana animations (2026-12-04)
+- Draws: BattleFx.snapshot keeps your hand; new_hand_cards(before, after) finds the cards that joined it (drawn or created). Each one is hidden by hold() and then slides out of your deck pile, small and tilted, turning into its place in the fan (0.12 s apart). Reduced effects fade them in.
+- Mana: snapshot keeps [mana, gems, spell mana] per side; a "mana" step blends the row from the old values to the new ones: spent gems fade with a glow, refilled and new gems light up, spell mana the same (HudWidgets.hold_mana/play_mana, mana_t).
+- Lesson for tweens: a property tween that shares a parallel step with a callback reads its start value before the callback runs, so start values are given with from().

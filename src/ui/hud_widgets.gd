@@ -11,6 +11,11 @@ var tint = Color(0.4, 0.7, 1.0)
 var label = ""
 var enemy = false
 var vertical = false
+var mana_from = []     # mana row: [mana, gems, spell mana] before the change being animated
+var mana_t = 1.0:      # 0..1 progress of that change
+	set(v):
+		mana_t = v
+		queue_redraw()
 var pop = 0.0:         # Nexus: 0..1 swell of the number as a hit lands
 	set(v):
 		pop = v
@@ -49,6 +54,18 @@ static func token(has_token, is_enemy):
 	w.tooltip_text = ("Has the attack token: can attack this round" if has_token else "No attack token this round")
 	return w
 
+# Mana row animation (battle_fx.gd): show the old values now, then blend to the current ones.
+func hold_mana(from):
+	mana_from = from.duplicate()
+	mana_t = 0.0
+
+func play_mana(from, _to, at):
+	mana_from = from.duplicate()
+	mana_t = 0.0
+	var t = create_tween()
+	t.tween_interval(at)
+	t.tween_property(self, "mana_t", 1.0, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
 static func floating(text, color, font_size = 28):
 	var w = new()
 	w.kind = "float"
@@ -85,23 +102,35 @@ func _draw():
 			draw_string_outline(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
 			draw_string(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lerp(Color(1, 0.35, 0.3), pop))
 		"mana":
+			# while a change is animated (mana_t < 1), each gem blends from how it was to how it is now
+			var was = mana_from if mana_from.size() == 3 and mana_t < 1.0 else [value, max_value, extra]
+			var t = mana_t if mana_from.size() == 3 else 1.0
+			var glow = sin(t * PI)
 			for i in range(10):
 				var center = Vector2(8 + i * 14.5, 11)
 				var poly = PackedVector2Array([center + Vector2(0, -8), center + Vector2(5.5, 0), center + Vector2(0, 8), center + Vector2(-5.5, 0)])
-				if i < value:
-					draw_colored_polygon(poly, Color("#4aa8ff"))
-					draw_colored_polygon(PackedVector2Array([center + Vector2(0, -8), center + Vector2(5.5, 0), center + Vector2(0, 0), center + Vector2(-5.5, 0)]), Color("#a8dcff"))
-				elif i < max_value:
-					draw_colored_polygon(poly, Color("#122452"))
+				var slot = lerp(1.0 if i < was[1] else 0.0, 1.0 if i < max_value else 0.0, t)
+				var lit = lerp(1.0 if i < was[0] else 0.0, 1.0 if i < value else 0.0, t)
+				if slot > 0.0:
+					draw_colored_polygon(poly, Color(Color("#122452"), slot))
+				if lit > 0.0:
+					draw_colored_polygon(poly, Color(Color("#4aa8ff"), lit))
+					draw_colored_polygon(PackedVector2Array([center + Vector2(0, -8), center + Vector2(5.5, 0), center + Vector2(0, 0), center + Vector2(-5.5, 0)]), Color(Color("#a8dcff"), lit))
+				if glow > 0.01 and (i < value) != (i < was[0] or false) and i < max(value, was[0]):
+					var gc = Color("#bfe6ff") if i < value else Color("#ffffff")
+					draw_circle(center, 7.0 + 5.0 * glow, Color(gc, 0.35 * glow))
 				poly.append(poly[0])
-				draw_polyline(poly, Color(0.6, 0.8, 1.0, 0.85 if i < max_value else 0.2), 1.1, true)
+				draw_polyline(poly, Color(0.6, 0.8, 1.0, 0.2 + 0.65 * slot), 1.1, true)
 			for i in range(3):
 				var center = Vector2(10 * 14.5 + 22 + i * 15, 11)
-				var on = i < extra
-				draw_circle(center, 6.5, Color("#b46cff") if on else Color("#1e1236"))
-				if on:
-					draw_circle(center + Vector2(-1.5, -2), 2.5, Color(1, 0.9, 1, 0.6))
-				draw_arc(center, 6.5, 0, TAU, 18, Color(0.85, 0.65, 1.0, 0.85 if on else 0.35), 1.1, true)
+				var on = lerp(1.0 if i < was[2] else 0.0, 1.0 if i < extra else 0.0, t)
+				draw_circle(center, 6.5, Color("#1e1236"))
+				if on > 0.0:
+					draw_circle(center, 6.5, Color(Color("#b46cff"), on))
+					draw_circle(center + Vector2(-1.5, -2), 2.5, Color(1, 0.9, 1, 0.6 * on))
+				if glow > 0.01 and (i < extra) != (i < was[2]):
+					draw_circle(center, 7.0 + 5.0 * glow, Color(0.85, 0.65, 1.0, 0.35 * glow))
+				draw_arc(center, 6.5, 0, TAU, 18, Color(0.85, 0.65, 1.0, 0.35 + 0.5 * on), 1.1, true)
 		"token":
 			var c = size / 2
 			var on = value > 0
