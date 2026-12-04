@@ -1,0 +1,837 @@
+{
+  "schema_version": 1,
+  "constellations": [
+    {
+      "id": "base:const_aldous",
+      "name": "Toll-Keeper Path",
+      "champion": "base:champ_aldous",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Old Debts I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "base:star_aldous_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Old Debts III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "base:star_aldous_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Blood Thorn",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "base:aldous",
+                "item": "base:item_blood_thorn"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "base:ledger_of_years"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Paid in Full",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "base:star_aldous_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_kindling"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:const_mordaunt",
+      "name": "Dread Shepherd Path",
+      "champion": "base:champ_mordaunt",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Long Night I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "base:star_mordaunt_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Long Night III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "base:star_mordaunt_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Duelist's Ribbon",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "base:mordaunt",
+                "item": "base:item_duelists_ribbon"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "base:herd_the_nightmares"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Nothing Sleeps",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "base:star_mordaunt_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_kindling"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:const_corra",
+      "name": "Hoard-Keeper Path",
+      "champion": "base:champ_corra",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Squirrelled Away I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "base:star_corra_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Squirrelled Away III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "base:star_corra_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Hero's Mantle",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "base:corra",
+                "item": "base:item_heros_mantle"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "base:heap_of_heirlooms"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Nothing Is Wasted",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "base:star_corra_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_quick_study"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:const_liesl",
+      "name": "Dreamloom Path",
+      "champion": "base:champ_liesl",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Night Weaving I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "base:star_liesl_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Night Weaving III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "base:star_liesl_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Gale Boots",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "base:liesl",
+                "item": "base:item_gale_boots"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "base:dream_weft"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Waking Dream",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "base:star_liesl_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_ember"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    }
+  ]
+}

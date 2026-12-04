@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "base:champ_aldous",
+      "name": "Aldous Graymourn",
+      "card": "base:aldous",
+      "region": "Duskmarrow",
+      "description": "Travellers crossing the ash river pay Aldous in years rather than coins. For a century he has quietly paid every traveller's toll himself, which is why he is grey to the bone. He knows exactly how much he has left.",
+      "starter_deck": "base:starter_aldous",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_bridge_keepers_ledger",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:greyward_pilgrim",
+        "base:last_coin"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:duskmarrow_collector"
+            ]
+          },
+          "text": "Add a Duskmarrow Collector to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_bridge_keepers_ledger"
+            ]
+          },
+          "text": "Unlock the Bridge-Keeper's Ledger relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:aldous",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:greyward_pilgrim",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Greyward Pilgrims start with Whetstone (+1|+0)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_mordaunt",
+      "name": "Mordaunt Vale",
+      "card": "base:mordaunt",
+      "region": "Bleakfold",
+      "description": "Some shepherds herd sheep. Mordaunt herds nightmares, walking them across the moor every night so they do not wander into the towns. The towns are grateful, and none of them will let him in.",
+      "starter_deck": "base:starter_mordaunt",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_shepherds_bell",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:moor_hound",
+        "base:fog_lullaby"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:fog_lullaby"
+            ]
+          },
+          "text": "Add a Fog Lullaby to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_shepherds_bell"
+            ]
+          },
+          "text": "Unlock the Shepherd's Bell relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:mordaunt",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:fog_lamb",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Fog Lambs start with Whetstone (+1|+0)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_corra",
+      "name": "Corra Tallowmere",
+      "card": "base:corra",
+      "region": "Magpie Row",
+      "description": "Corra runs a pawnshop that never sells anything. Every keepsake on her shelves is a favour owed, and she can name who still owes her for each one.",
+      "starter_deck": "base:starter_corra",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_pawnbrokers_scale",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "support_cards": [
+        "base:keepsake_peddler",
+        "base:pawn_ticket"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:rainy_day_fund"
+            ]
+          },
+          "text": "Add a Rainy-Day Fund to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_pawnbrokers_scale"
+            ]
+          },
+          "text": "Unlock the Pawnbroker's Scale relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:corra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:keepsake_peddler",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Keepsake Peddlers start with Padded Vest (+0|+2)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_liesl",
+      "name": "Liesl Vantorre",
+      "card": "base:liesl",
+      "region": "Loomhaven",
+      "description": "Liesl's loom weaves things that were not there the day before. By morning her tapestries have usually walked off the frame, and the town has stopped asking where the new neighbours came from.",
+      "starter_deck": "base:starter_liesl",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_silver_shuttle",
+      "unlock": {},
+      "support_cards": [
+        "base:pattern_apprentice",
+        "base:loose_thread"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:pattern_apprentice"
+            ]
+          },
+          "text": "Add a Pattern Apprentice to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_silver_shuttle"
+            ]
+          },
+          "text": "Unlock the Silver Shuttle relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:liesl",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:dream_weft",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Dream Wefts start with Insight Rune (also draw 1)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:star_aldous_1",
+      "name": "Old Debts I",
+      "rarity": "legendary",
+      "text": "Game Start: Add 2 Toll.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_aldous"
+    },
+    {
+      "id": "base:star_aldous_3",
+      "name": "Old Debts III",
+      "rarity": "legendary",
+      "text": "Game Start: Add 3 Toll. Round Start: If your Nexus has 10 or less, draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_aldous"
+    },
+    {
+      "id": "base:star_aldous_6",
+      "name": "Paid in Full",
+      "rarity": "legendary",
+      "text": "The first time your Nexus drops to half: Heal it 6 and grant all allies +2|+2.",
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_aldous"
+    },
+    {
+      "id": "base:star_mordaunt_1",
+      "name": "Long Night I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Fog Lullaby in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:fog_lullaby"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_mordaunt"
+    },
+    {
+      "id": "base:star_mordaunt_3",
+      "name": "Long Night III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Fog Lullaby in hand. Round Start: Grant your weakest ally Fearsome.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:fog_lullaby"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "fearsome",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_mordaunt"
+    },
+    {
+      "id": "base:star_mordaunt_6",
+      "name": "Nothing Sleeps",
+      "rarity": "legendary",
+      "text": "When an ally with Fearsome strikes the enemy Nexus, draw 1. Twice each round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "fearsome"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_mordaunt"
+    },
+    {
+      "id": "base:star_corra_1",
+      "name": "Squirrelled Away I",
+      "rarity": "legendary",
+      "text": "Game Start: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_corra"
+    },
+    {
+      "id": "base:star_corra_3",
+      "name": "Squirrelled Away III",
+      "rarity": "legendary",
+      "text": "Game Start: Draw 1. Round End: If you have 5 or more cards in hand, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_corra"
+    },
+    {
+      "id": "base:star_corra_6",
+      "name": "Nothing Is Wasted",
+      "rarity": "legendary",
+      "text": "Round Start: If you have 8 or more cards in hand, reduce the cost of the costliest card in your hand by 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_corra"
+    },
+    {
+      "id": "base:star_liesl_1",
+      "name": "Night Weaving I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Loose Thread in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:loose_thread"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_liesl"
+    },
+    {
+      "id": "base:star_liesl_3",
+      "name": "Night Weaving III",
+      "rarity": "legendary",
+      "text": "Game Start: Conjure a spell that costs 2 or less. The first time you create a card each round, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 2
+            }
+          ]
+        },
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_liesl"
+    },
+    {
+      "id": "base:star_liesl_6",
+      "name": "Waking Dream",
+      "rarity": "legendary",
+      "text": "Round End: Create a random one of Loose Thread, Dream Weft or Tapestry Golem in hand.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "base:loose_thread"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "base:dream_weft"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "base:tapestry_golem"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "base:champ_liesl"
+    }
+  ]
+}

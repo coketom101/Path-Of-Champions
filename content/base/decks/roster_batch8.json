@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "base:starter_aldous",
+      "name": "Toll-Keeper (starter)",
+      "champion": "base:aldous",
+      "format": "starter",
+      "cards": {
+        "base:aldous": 2,
+        "base:ferry_fare": 3,
+        "base:greyward_pilgrim": 3,
+        "base:duskmarrow_collector": 2,
+        "base:ledger_of_years": 2,
+        "base:last_coin": 3,
+        "base:mourning_knight": 3,
+        "base:leech": 2,
+        "base:tavern_brawler": 2,
+        "base:steppe_hound": 2,
+        "base:brute": 2
+      }
+    },
+    {
+      "id": "base:starter_mordaunt",
+      "name": "Dread Shepherd (starter)",
+      "champion": "base:mordaunt",
+      "format": "starter",
+      "cards": {
+        "base:mordaunt": 2,
+        "base:fog_lamb": 3,
+        "base:moor_hound": 3,
+        "base:shepherds_crook": 2,
+        "base:fog_lullaby": 3,
+        "base:herd_the_nightmares": 2,
+        "base:horror": 3,
+        "base:troll": 3,
+        "base:chill": 2,
+        "base:duelist": 2,
+        "base:shieldbearer": 2
+      }
+    },
+    {
+      "id": "base:starter_corra",
+      "name": "Hoard-Keeper (starter)",
+      "champion": "base:corra",
+      "format": "starter",
+      "cards": {
+        "base:corra": 2,
+        "base:pawn_ticket": 3,
+        "base:keepsake_peddler": 3,
+        "base:heap_of_heirlooms": 2,
+        "base:rainy_day_fund": 3,
+        "base:interest_due": 2,
+        "base:scribe": 3,
+        "base:magpie_fence": 3,
+        "base:shieldbearer": 3,
+        "base:troll": 3,
+        "base:oathstone_golem": 2
+      }
+    },
+    {
+      "id": "base:starter_liesl",
+      "name": "Dreamloom (starter)",
+      "champion": "base:liesl",
+      "format": "starter",
+      "cards": {
+        "base:liesl": 2,
+        "base:loose_thread": 3,
+        "base:pattern_apprentice": 3,
+        "base:dream_weft": 3,
+        "base:tapestry_golem": 2,
+        "base:fray_the_edges": 2,
+        "base:echo_novice": 3,
+        "base:tinker_apprentice": 3,
+        "base:wild_conjuring": 2,
+        "base:spark": 2,
+        "base:shieldbearer": 2
+      }
+    }
+  ]
+}
