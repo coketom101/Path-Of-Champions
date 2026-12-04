@@ -791,7 +791,7 @@
           ]
         }
       ],
-      "text": "Deep. Round Start: Toss 2 (not below 8 cards in your deck). When I attack: Grant your other allies +2|+0 this round. Level up: you have Tossed 22 cards.",
+      "text": "Deep. Round Start: Toss 2 (not below 8 cards in your deck). When I attack: Grant your other allies +2|+0 this round. Level up: you have Tossed 18 cards.",
       "champion": true,
       "token": true,
       "art": {
@@ -800,7 +800,7 @@
       },
       "level_up": {
         "counter": "cards_tossed",
-        "at_least": 22,
+        "at_least": 18,
         "into": "base:oswin_3"
       }
     }

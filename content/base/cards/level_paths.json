@@ -88,7 +88,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp. Twice per round. Level up: 9 enemies die.",
+      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp. Twice per round. Level up: 10 enemies die.",
       "flavor": "Every soul pays the toll. Some of them row.",
       "art": {
         "motif": "skull",
@@ -96,7 +96,7 @@
       },
       "level_up": {
         "counter": "enemies_died",
-        "at_least": 9,
+        "at_least": 10,
         "into": "base:corvin_ferryman_3"
       }
     },

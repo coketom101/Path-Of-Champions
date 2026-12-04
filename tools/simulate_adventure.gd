@@ -64,6 +64,9 @@ func _initialize():
 	for deck in champs:
 		floors = 0
 		var won = 0
+		var battles = 0
+		var first_battles = 0
+		var second_battles = 0
 		var ends = {}
 		var nexus_total = 0
 		for seed_value in range(1, runs + 1):
@@ -125,6 +128,19 @@ func _initialize():
 							if g.winner != 0 and verbose:
 								print("  lost %s round %d: nexus %d decked %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"]])
 							run.finish_combat(g.winner, g.base_nexus(0))
+						# "forms": how often your champions level up once and twice (a levelled form levelling again)
+						battles += 1
+						var firsts = 0
+						var seconds = 0
+						for f in g.fx:
+							if f.get("t", "") == "level_up" and f.get("p", -1) == 0:
+								var to = db.base_of(str(f["card"]))
+								if to.ends_with("_3") or to.ends_with("_l3") or to.ends_with("_4"):
+									seconds += 1
+								else:
+									firsts += 1
+						first_battles += 1 if firsts + seconds > 0 else 0
+						second_battles += 1 if seconds > 0 else 0
 					"reward":
 						run.choose_reward(0)
 					"defeated":
@@ -148,5 +164,7 @@ func _initialize():
 			else:
 				var at = run.state["node"]
 				ends[at] = ends.get(at, 0) + 1
+		if args.has("forms"):
+			print("  %s level-ups: first in %d of %d battles, second in %d" % [deck, first_battles, battles, second_battles])
 		print("%s%s%s: won %d/%d, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	quit()

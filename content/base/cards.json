@@ -245,14 +245,14 @@
       ],
       "champion": true,
       "token": true,
-      "text": "Round Start: Deal 1 to me. Level up: allies survived damage 8 times.",
+      "text": "Round Start: Deal 1 to me. Level up: allies survived damage 10 times.",
       "art": {
         "motif": "flame",
         "hue": 0
       },
       "level_up": {
         "counter": "allies_survived_damage",
-        "at_least": 8,
+        "at_least": 10,
         "into": "base:veyra_3"
       }
     },
@@ -1305,7 +1305,7 @@
           ]
         }
       ],
-      "text": "Round Start: Frostbite the strongest enemy and advance your landmarks 1. Level up: 5 allied countdowns end.",
+      "text": "Round Start: Frostbite the strongest enemy and advance your landmarks 1. Level up: 4 allied countdowns end.",
       "champion": true,
       "token": true,
       "art": {
@@ -1314,7 +1314,7 @@
       },
       "level_up": {
         "counter": "countdowns_completed",
-        "at_least": 5,
+        "at_least": 4,
         "into": "base:ysolde_3"
       }
     },
@@ -1463,7 +1463,7 @@
           }
         }
       ],
-      "text": "When you cast a spell, deal 1 to the enemy Nexus and create a Ticking Shard in hand. Once per round for the Shard. Level up: cast 10 spells.",
+      "text": "When you cast a spell, deal 1 to the enemy Nexus and create a Ticking Shard in hand. Once per round for the Shard. Level up: cast 8 spells.",
       "champion": true,
       "token": true,
       "art": {
@@ -1472,7 +1472,7 @@
       },
       "level_up": {
         "counter": "spells_cast",
-        "at_least": 10,
+        "at_least": 8,
         "into": "base:tamsin_3"
       }
     },
@@ -1642,7 +1642,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0. Round End: Revive your most recently dead ally. Level up: 9 allies die.",
+      "text": "When an ally dies, grant me +1|+0. Round End: Revive your most recently dead ally. Level up: 10 allies die.",
       "champion": true,
       "token": true,
       "art": {
@@ -1651,7 +1651,7 @@
       },
       "level_up": {
         "counter": "allies_died",
-        "at_least": 9,
+        "at_least": 10,
         "into": "base:corvin_3"
       }
     },
@@ -1799,7 +1799,7 @@
           }
         }
       ],
-      "text": "When I strike the enemy Nexus, Rally. Once per round. Level up: allies strike the enemy Nexus 8 times.",
+      "text": "When I strike the enemy Nexus, Rally. Once per round. Level up: allies strike the enemy Nexus 6 times.",
       "champion": true,
       "token": true,
       "art": {
@@ -1808,7 +1808,7 @@
       },
       "level_up": {
         "counter": "nexus_strikes",
-        "at_least": 8,
+        "at_least": 6,
         "into": "base:nerra_3"
       }
     },
@@ -3884,7 +3884,7 @@
           ]
         }
       ],
-      "text": "Round Start: Forge your equipped allies 1. When you equip an ally, Forge it 1. Level up: you have Forged 12 times.",
+      "text": "Round Start: Forge your equipped allies 1. When you equip an ally, Forge it 1. Level up: you have Forged 15 times.",
       "champion": true,
       "token": true,
       "art": {
@@ -3893,7 +3893,7 @@
       },
       "level_up": {
         "counter": "forges",
-        "at_least": 12,
+        "at_least": 15,
         "into": "base:hessa_3"
       }
     },
@@ -4041,7 +4041,7 @@
           }
         }
       ],
-      "text": "Round Start: Foresee 2, then Conjure a spell that costs 3 or less. When you Foresee, draw 1 (once per round). Level up: you have Foreseen 8 times.",
+      "text": "Round Start: Foresee 2, then Conjure a spell that costs 3 or less. When you Foresee, draw 1 (once per round). Level up: you have Foreseen 10 times.",
       "champion": true,
       "token": true,
       "art": {
@@ -4050,7 +4050,7 @@
       },
       "level_up": {
         "counter": "foresees",
-        "at_least": 8,
+        "at_least": 10,
         "into": "base:mirela_3"
       }
     },
@@ -4511,7 +4511,7 @@
           ]
         }
       ],
-      "text": "Support: Grant it +2|+1 and Overwhelm this round and add 1 Command. When I attack, grant other allies +1|+0 this round. Level up: 9 Command.",
+      "text": "Support: Grant it +2|+1 and Overwhelm this round and add 1 Command. When I attack, grant other allies +1|+0 this round. Level up: 7 Command.",
       "champion": true,
       "token": true,
       "art": {
@@ -4520,7 +4520,7 @@
       },
       "level_up": {
         "counter": "command",
-        "at_least": 9,
+        "at_least": 7,
         "into": "base:tova_3"
       }
     },
@@ -4656,7 +4656,7 @@
           ]
         }
       ],
-      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus. Level up: you have discarded 10 cards.",
+      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus. Level up: you have discarded 8 cards.",
       "champion": true,
       "token": true,
       "art": {
@@ -4665,7 +4665,7 @@
       },
       "level_up": {
         "counter": "cards_discarded",
-        "at_least": 10,
+        "at_least": 8,
         "into": "base:skarn_3"
       }
     },
@@ -4844,7 +4844,7 @@
           ]
         }
       ],
-      "text": "When I attack, deal 2 to all enemies. Round End: I take off the mask. Level up: 11 masks worn.",
+      "text": "When I attack, deal 2 to all enemies. Round End: I take off the mask. Level up: 10 masks worn.",
       "champion": true,
       "token": true,
       "art": {
@@ -4853,7 +4853,7 @@
       },
       "level_up": {
         "counter": "masks_worn",
-        "at_least": 11,
+        "at_least": 10,
         "into": "base:oren_3"
       }
     },
@@ -4894,7 +4894,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus, draw 1 and heal your Nexus 3. Round End: I take off the mask. Level up: 11 masks worn.",
+      "text": "When I strike the enemy Nexus, draw 1 and heal your Nexus 3. Round End: I take off the mask. Level up: 10 masks worn.",
       "champion": true,
       "token": true,
       "art": {
@@ -4903,7 +4903,7 @@
       },
       "level_up": {
         "counter": "masks_worn",
-        "at_least": 11,
+        "at_least": 10,
         "into": "base:oren_3"
       }
     },
@@ -4943,7 +4943,7 @@
           ]
         }
       ],
-      "text": "When I block, grant me +3|+0 this round. Round End: I take off the mask. Level up: 11 masks worn.",
+      "text": "When I block, grant me +3|+0 this round. Round End: I take off the mask. Level up: 10 masks worn.",
       "champion": true,
       "token": true,
       "art": {
@@ -4952,7 +4952,7 @@
       },
       "level_up": {
         "counter": "masks_worn",
-        "at_least": 11,
+        "at_least": 10,
         "into": "base:oren_3"
       }
     },
@@ -5241,7 +5241,7 @@
           ]
         }
       ],
-      "text": "When summoned and at Round Start: I put on a random great mask until Round End and grant my other allies +1|+0 this round. Level up: 11 masks worn.",
+      "text": "When summoned and at Round Start: I put on a random great mask until Round End and grant my other allies +1|+0 this round. Level up: 10 masks worn.",
       "champion": true,
       "token": true,
       "art": {
@@ -5250,7 +5250,7 @@
       },
       "level_up": {
         "counter": "masks_worn",
-        "at_least": 11,
+        "at_least": 10,
         "into": "base:oren_3"
       }
     },
@@ -5510,7 +5510,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell on an ally, grant it +1|+1 and Barrier this round and add 1 Bond. Round Start: Heal all allies 2 and your Nexus 2. Level up: 10 Bond.",
+      "text": "When you cast a spell on an ally, grant it +1|+1 and Barrier this round and add 1 Bond. Round Start: Heal all allies 2 and your Nexus 2. Level up: 8 Bond.",
       "champion": true,
       "token": true,
       "art": {
@@ -5519,7 +5519,7 @@
       },
       "level_up": {
         "counter": "bond",
-        "at_least": 10,
+        "at_least": 8,
         "into": "base:brisa_3"
       }
     },

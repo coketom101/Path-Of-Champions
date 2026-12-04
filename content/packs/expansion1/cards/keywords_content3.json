@@ -63,7 +63,7 @@
           ]
         }
       ],
-      "text": "Challenger. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+0. Level up: 5 Rivals have been defeated.",
+      "text": "Challenger. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+0. Level up: 6 Rivals have been defeated.",
       "champion": true,
       "token": true,
       "art": {
@@ -72,7 +72,7 @@
       },
       "level_up": {
         "counter": "rivals_defeated",
-        "at_least": 5,
+        "at_least": 6,
         "into": "expansion1:dain_3"
       }
     },
@@ -264,7 +264,7 @@
           ]
         }
       ],
-      "text": "Tough. Legacy. When I attack, grant your allies with Oathbound +2|+1 and your allies with Legacy +0|+1. Level up: I've attacked 5 times.",
+      "text": "Tough. Legacy. When I attack, grant your allies with Oathbound +2|+1 and your allies with Legacy +0|+1. Level up: I've attacked 4 times.",
       "champion": true,
       "token": true,
       "art": {
@@ -273,7 +273,7 @@
       },
       "level_up": {
         "counter": "oaths",
-        "at_least": 5,
+        "at_least": 4,
         "into": "expansion1:hallam_3"
       }
     },
@@ -351,7 +351,7 @@
           ]
         }
       ],
-      "text": "Round Start: Recruit a unit that costs 2 or less. When I attack, grant your other allies +1|+0 this round. Level up: you've recruited 11 units.",
+      "text": "Round Start: Recruit a unit that costs 2 or less. When I attack, grant your other allies +1|+0 this round. Level up: you've recruited 9 units.",
       "champion": true,
       "token": true,
       "art": {
@@ -360,7 +360,7 @@
       },
       "level_up": {
         "counter": "recruited",
-        "at_least": 11,
+        "at_least": 9,
         "into": "expansion1:ebba_3"
       }
     }

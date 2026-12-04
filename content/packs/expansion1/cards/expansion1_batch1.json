@@ -1290,7 +1290,7 @@
           ]
         }
       ],
-      "text": "Round Start: If 12 or more marks are set, grant me Barrier this round. Round End: If all 14 marks are set, you win. Level up: 11 marks.",
+      "text": "Round Start: If 12 or more marks are set, grant me Barrier this round. Round End: If all 14 marks are set, you win. Level up: 12 marks.",
       "champion": true,
       "token": true,
       "art": {
@@ -1299,7 +1299,7 @@
       },
       "level_up": {
         "counter": "marks",
-        "at_least": 11,
+        "at_least": 12,
         "into": "expansion1:orrin_3"
       }
     }

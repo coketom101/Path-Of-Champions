@@ -1241,7 +1241,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 2 Charge. When you cast a spell, add 1 Charge. Round End: With 10 or more Charge, spend it all (a release): deal that much to the strongest enemy and half (up to 5) to the enemy Nexus. With 15 or more, hit all enemies instead. Level up: release the Lamp twice.",
+      "text": "Round Start: Add 2 Charge. When you cast a spell, add 1 Charge. Round End: With 10 or more Charge, spend it all (a release): deal that much to the strongest enemy and half (up to 5) to the enemy Nexus. With 15 or more, hit all enemies instead. Level up: release the Lamp once.",
       "champion": true,
       "token": true,
       "art": {
@@ -1250,7 +1250,7 @@
       },
       "level_up": {
         "counter": "releases",
-        "at_least": 2,
+        "at_least": 1,
         "into": "base:hesper_3"
       }
     }

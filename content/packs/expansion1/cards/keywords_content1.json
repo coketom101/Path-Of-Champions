@@ -92,7 +92,7 @@
           ]
         }
       ],
-      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 1 and grant me +1|+0. Round Start: Filch 1 from the enemy hand. Level up: you've stolen 11 cards.",
+      "text": "Elusive. Pickpocket. When you steal a card, reduce its cost by 1 and grant me +1|+0. Round Start: Filch 1 from the enemy hand. Level up: you've stolen 9 cards.",
       "champion": true,
       "token": true,
       "art": {
@@ -101,7 +101,7 @@
       },
       "level_up": {
         "counter": "cards_stolen",
-        "at_least": 11,
+        "at_least": 9,
         "into": "expansion1:tansy_3"
       }
     },
@@ -158,7 +158,7 @@
           ]
         }
       ],
-      "text": "Quick Attack. When I attack, Volley 3. The blades have +1|+0. Level up: 15 Spectral Blades have been called.",
+      "text": "Quick Attack. When I attack, Volley 3. The blades have +1|+0. Level up: 12 Spectral Blades have been called.",
       "champion": true,
       "token": true,
       "art": {
@@ -167,7 +167,7 @@
       },
       "level_up": {
         "counter": "volley_units",
-        "at_least": 15,
+        "at_least": 12,
         "into": "expansion1:seren_3"
       }
     },

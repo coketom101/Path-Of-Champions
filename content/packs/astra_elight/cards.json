@@ -122,13 +122,13 @@
         "astra_elight:judgement_keyword"
       ],
       "level_up": {
-        "at_least": 22,
+        "at_least": 17,
         "counter": "cards_drawn",
         "into": "astra_elight:elight_aurelian_l3"
       },
       "name": "Aurelian – Divine Retribution",
       "power": 5,
-      "text": "Round Start: Heal all allies and your Nexus 1 and create a Divine Blessing in hand. Attack: Deal 1 to all enemy units. Level up: You've drawn 22+ cards.",
+      "text": "Round Start: Heal all allies and your Nexus 1 and create a Divine Blessing in hand. Attack: Deal 1 to all enemy units. Level up: You've drawn 17+ cards.",
       "token": true,
       "type": "unit"
     },

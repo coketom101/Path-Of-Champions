@@ -326,7 +326,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it. Level up: you have paid 16 Toll.",
+      "text": "Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it. Level up: you have paid 13 Toll.",
       "champion": true,
       "token": true,
       "art": {
@@ -335,7 +335,7 @@
       },
       "level_up": {
         "counter": "toll",
-        "at_least": 16,
+        "at_least": 13,
         "into": "base:aldous_3"
       }
     },
@@ -576,7 +576,7 @@
           ]
         }
       ],
-      "text": "When I attack: Stun the strongest enemy. When an ally with Fearsome strikes the enemy Nexus, deal 1 more to it and add 1 Dread. Level up: 8 Dread.",
+      "text": "When I attack: Stun the strongest enemy. When an ally with Fearsome strikes the enemy Nexus, deal 1 more to it and add 1 Dread. Level up: 7 Dread.",
       "champion": true,
       "token": true,
       "art": {
@@ -585,7 +585,7 @@
       },
       "level_up": {
         "counter": "dread",
-        "at_least": 8,
+        "at_least": 7,
         "into": "base:mordaunt_3"
       }
     },
@@ -949,7 +949,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+0 this round for each card in your hand (up to +6). When I strike the enemy Nexus, draw 1. Round End: If you have 5 or more cards in hand, add 1 Hoard; otherwise draw 1. Level up: 6 Hoard.",
+      "text": "Round Start: Grant me +1|+0 this round for each card in your hand (up to +6). When I strike the enemy Nexus, draw 1. Round End: If you have 5 or more cards in hand, add 1 Hoard; otherwise draw 1. Level up: 8 Hoard.",
       "champion": true,
       "token": true,
       "art": {
@@ -958,7 +958,7 @@
       },
       "level_up": {
         "counter": "hoard",
-        "at_least": 6,
+        "at_least": 8,
         "into": "base:corra_3"
       }
     },
