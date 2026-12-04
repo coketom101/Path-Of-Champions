@@ -698,6 +698,9 @@ Thomas asked for every 6-star power to feel game-changing and build-defining. Al
 
 ## Expansion 1 champions, batches 1 and 2 (2026-12-04, branch claude/project-thread-xzfp7w)
 Six champions in the bundled Expansion 1 pack (content/packs/expansion1, ids `expansion1:`), from docs/designs/champion_designs_pipeline2.md, built by tools/expansion1_batch1.py and tools/expansion1_batch2.py (fragment files expansion1_batch1.json / expansion1_batch2.json; the JSON is the source of truth after tuning). The base game stays at 40 champions.
+
+## Expansion 1 champions, batches 1 to 3 (2026-12-04, branch claude/project-thread-xzfp7w)
+Nine champions in the bundled Expansion 1 pack (content/packs/expansion1, ids `expansion1:`), batches 1-2 from docs/designs/champion_designs_pipeline2.md, built by tools/expansion1_batch1.py to tools/expansion1_batch3.py (fragment files expansion1_batch<n>.json; the JSON is the source of truth after tuning). The base game stays at 40 champions.
 - Wynn Ashgrave: push Fortune to exactly 21 at Round End for a Jackpot (token power The Table); over 21 Busts; 4 Jackpots with levelled Wynn win.
 - Corwen and Ilka Brightwater (champion entry `twins`): two champion cards in one deck; Ilka levels from Guard (blocks while Corwen is out), Corwen from Hunt (Nexus strikes while Ilka is out).
 - Orrin Sevenfold: the Door (token power) marks seven sigils twice each; 7 marks level him, all 14 with levelled Orrin on board win.

@@ -146,6 +146,13 @@ CARD_LOOKS = {
     "expansion1:rootstock_guard": "full-body character illustration of a stout guard whose armour is living bark, roots twisting around a round wooden shield",
     "expansion1:orchard_hound": "full-body character illustration of a lean hound with mossy fur and apple-blossom petals caught in its coat, bounding between fruit trees",
     "expansion1:hundred_branch_tree": "full-body character illustration of a giant walking tree with many different grafted branches, each bearing a different fruit",
+    "expansion1:horn_bearer": "full-body character illustration of a young steppe rider blowing a curved bone war horn, a tattered red pennant on his back",
+    "expansion1:steppe_outrider": "full-body character illustration of a light cavalry scout on a shaggy pony galloping across open grassland, a short spear lowered",
+    "expansion1:second_wave_lancer": "full-body character illustration of an armoured lancer on a heavy warhorse charging through dust behind a first line of riders",
+    "expansion1:tracker_hound": "full-body character illustration of a lean brindled tracking hound with its nose to the cobbles of a foggy harbour street",
+    "expansion1:bounty_collector": "full-body character illustration of a broad bounty hunter in a long salt-stained coat with manacles and a sheaf of wanted posters",
+    "expansion1:wind_up_sparrow": "full-body character illustration of a small clockwork sparrow of brass and copper with a wind-up key in its back, mid-flight",
+    "expansion1:gearwork_tinkerer": "full-body character illustration of a goggled young tinkerer with a tool belt and a satchel of spare cogs, sparks from a tiny device",
     "base:barrowback_titan": "full-body character illustration of a colossal horned beast of earth and rock with grassy burial mounds on its back, "
                              "striding across a wide steppe as the ground cracks",
 }
@@ -197,6 +204,9 @@ OBJECT_LOOKS = {
     "expansion1:debt_blood": "a cracked wax seal of deep red, a thin trickle of red light seeping from the crack",
     "expansion1:debt_hunger": "a cracked wax seal of amber, an empty bowl reflected in its surface",
     "expansion1:debt_stone": "a cracked wax seal of grey stone, small pebbles crumbling from its edge",
+    "expansion1:relic_cracked_war_horn": "a curved bone war horn with a long crack mended in bronze, a faded red tassel hanging from it",
+    "expansion1:relic_brass_bounty_ledger": "a slim brass-bound ledger of names with some crossed out in red ink, a few gold coins beside it",
+    "expansion1:relic_pocket_mainspring": "a tightly coiled steel mainspring in a small open brass case, faint golden light glinting on the coils",
     "base:relic_moss_grown_bell": "an old iron bell overgrown with green moss and tiny ferns, hanging from a knotted rope",
     "base:relic_cornerstone_chisel": "a worn steel stonemason's chisel with an amber rune carved into its handle, resting on a block of granite",
     "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
@@ -336,6 +346,15 @@ CHAMPION_LOOKS = {
     "expansion1:champ_sola": ("a sturdy young woman orchard-knight with short chestnut hair, green-lacquered armour with bark-like plates, a pruning hook "
                               "at her belt and twine wound around her forearm, binding two different branches together on a huge tree inside a walled orchard",
                               "the tree behind her heavy with six different kinds of glowing fruit, roots and branches curling protectively around her armour"),
+    "expansion1:champ_dagny": ("a weathered woman cavalry captain in her forties with wind-burned cheeks and a long copper braid, lamellar armour and a fur "
+                               "mantle, raising a curved bone war horn to her lips on horseback at the head of a column of riders on an open steppe",
+                               "two waves of riders thundering behind her under a stormy sky, the horn's call shown as rings of golden light across the grass"),
+    "expansion1:champ_quenna": ("a lean woman bounty hunter in her thirties with cropped black hair, a scar across one eyebrow, a long salt-stained "
+                                "greatcoat and a crossbow on her back, reading a wanted poster under a harbour lamp on a foggy night",
+                                "a wall of wanted posters behind her, every face crossed out in red, a heavy purse of coins at her belt and the fog parting around her"),
+    "expansion1:champ_juniper": ("a small young woman tinkerer with wild sandy hair, brass goggles pushed up, screws held between her teeth and a tool "
+                                 "in each hand, building a clockwork contraption on a cluttered workbench full of springs and gears",
+                                 "a whirl of clockwork birds and gears spinning around her as she works faster than the eye can follow, sparks like stars"),
     "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
                          "hermit figures, walking slowly across a wide windswept steppe at dawn",
                          "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),
