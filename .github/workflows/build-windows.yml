@@ -1,13 +1,25 @@
 name: Build Windows
 
 # Builds the Windows game folder (PathOfChampions.exe + .pck + art/) and uploads it as a zip artifact.
-# Runs on demand (Actions > Build Windows > Run workflow) and on version tags (v0.31, v1.0.0, ...).
+# Runs on demand (Actions > Build Windows > Run workflow), on version tags (v0.31, v1.0.0, ...) and on pull requests
+# that change the build itself.
 # A second job starts the built .exe on a real Windows runner (headless) and runs its --smoke-test.
 
 on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+  pull_request:
+    paths:
+      - export_presets.cfg
+      - project.godot
+      - src/build/**
+      - tools/windows/**
+      - .github/workflows/build-windows.yml
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   GODOT_VERSION: 4.7.2
