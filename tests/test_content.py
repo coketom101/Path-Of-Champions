@@ -238,3 +238,12 @@ def test_encounter_first_attacker_is_checked():
     for ok in (0, 1, "random"):
         d[3][0]["first"] = ok
         assert not any("first must be" in e for e in validate(*d))
+
+def test_fragments_merge(tmp_path):
+    from validate_content import load, content_files
+    (tmp_path / "cards").mkdir()
+    (tmp_path / "cards.json").write_text(json.dumps({"schema_version": 1, "cards": [{"id": "t:a"}]}))
+    (tmp_path / "cards" / "b.json").write_text(json.dumps({"schema_version": 1, "cards": [{"id": "t:c"}]}))
+    (tmp_path / "cards" / "a.json").write_text(json.dumps({"schema_version": 1, "cards": [{"id": "t:b"}]}))
+    assert [f.name for f in content_files(tmp_path, "cards")] == ["cards.json", "a.json", "b.json"]
+    assert [c["id"] for c in load(tmp_path, "cards")["cards"]] == ["t:a", "t:b", "t:c"]

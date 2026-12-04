@@ -1,0 +1,62 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  content:
+    name: Content validator and Python tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema pytest
+      - run: python tools/validate_content.py
+      - run: python -m pytest -q tests
+
+  godot:
+    name: Godot headless test suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -sSLf -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import || true
+      - name: Run tests
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . -s tests/run_tests.gd 2>&1 | tee test_output.txt
+      - name: Check for script errors
+        run: |
+          grep -E "checks, [0-9]+ failures" test_output.txt
+          if grep -q "SCRIPT ERROR" test_output.txt; then echo "::error::Script errors found"; grep -A3 "SCRIPT ERROR" test_output.txt | head -40; exit 1; fi
+      - name: Upload test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test_output
+          path: test_output.txt

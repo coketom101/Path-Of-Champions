@@ -4,5 +4,3 @@ __pycache__/
 *.tmp
 test_output.txt
 
-# Generated card art ships in release zips but stays out of git history (originals: /mnt/project-files/art/generated/)
-art/*/*.jpg

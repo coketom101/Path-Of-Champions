@@ -15,8 +15,19 @@ NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
+def content_files(pack, kind):
+    """<kind>.json, then every <kind>/*.json fragment in name order (the game loads them the same way)."""
+    main = pack / f"{kind}.json"
+    return ([main] if main.exists() else []) + (sorted((pack / kind).glob("*.json")) if (pack / kind).is_dir() else [])
+
 def load(pack, kind):
-    return json.loads((pack / f"{kind}.json").read_text(encoding="utf-8"))
+    files = content_files(pack, kind)
+    if not files:
+        raise FileNotFoundError(pack / f"{kind}.json")
+    doc = json.loads(files[0].read_text(encoding="utf-8"))
+    for f in files[1:]:
+        doc[kind] = doc.get(kind, []) + json.loads(f.read_text(encoding="utf-8"))[kind]
+    return doc
 
 def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), champions=(), progression=(), constellations=(), economy=()):
     errors = [f"cards {list(e.path)}: {e.message}" for e in Draft202012Validator(SCHEMA).iter_errors(cards_doc)]
@@ -407,7 +418,7 @@ def validate_modes(modes, power_ids):
     return errs
 
 def validate_pack(pack):
-    opt = lambda k: load(pack, k)[k] if (pack / f"{k}.json").exists() else []
+    opt = lambda k: load(pack, k)[k] if content_files(pack, k) else []
     errors = validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
                       opt("adventures"), opt("relics"), opt("champions"), opt("progression"), opt("constellations"), opt("economy"))
     cards = {c["id"]: c for c in load(pack, "cards")["cards"]}

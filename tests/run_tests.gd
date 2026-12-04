@@ -5122,3 +5122,28 @@ func test_item_batch1_in_battle():
 	check(hand.size() == 3 and hand.count("base:recruit") == 2 and hand.has("base:bolt") and int(g.players[0]["counters"].get("cards_discarded", 0)) == 1,
 		"Scrapper's Glove: discarded Recruit, drew 2: " + str(hand))
 	completed = true
+
+# Content can be split into <kind>/*.json fragment files next to <kind>.json (fewer merge conflicts).
+func test_content_fragments_load():
+	var dir = "user://test_fragments"
+	DirAccess.make_dir_recursive_absolute(dir + "/cards")
+	var unit = func(id): return {"id": id, "name": id, "type": "unit", "cost": 1, "power": 1, "health": 1, "keywords": [], "abilities": []}
+	var write = func(path, data):
+		var f = FileAccess.open(path, FileAccess.WRITE)
+		f.store_string(JSON.stringify(data))
+		f.close()
+	write.call(dir + "/cards.json", {"schema_version": 1, "cards": [unit.call("t:a")]})
+	write.call(dir + "/cards/b_more.json", {"schema_version": 1, "cards": [unit.call("t:c")]})
+	write.call(dir + "/cards/a_extra.json", {"schema_version": 1, "cards": [unit.call("t:b")]})
+	check(CardDB.content_files(dir, "cards") == [dir + "/cards.json", dir + "/cards/a_extra.json", dir + "/cards/b_more.json"], "main file first, then fragments by name")
+	var d = CardDB.new()
+	check(d.load_pack(dir), "fragments load: " + str(d.errors))
+	check(d.cards.has("t:a") and d.cards.has("t:b") and d.cards.has("t:c"), "cards from every file")
+	write.call(dir + "/cards/c_dupe.json", {"schema_version": 1, "cards": [unit.call("t:a")]})
+	var d2 = CardDB.new()
+	check(not d2.load_pack(dir) and "Duplicate id: t:a" in d2.errors, "a fragment cannot reuse an id")
+	for n in DirAccess.get_files_at(dir + "/cards"):
+		DirAccess.remove_absolute(dir + "/cards/" + n)
+	DirAccess.remove_absolute(dir + "/cards")
+	DirAccess.remove_absolute(dir + "/cards.json")
+	completed = true

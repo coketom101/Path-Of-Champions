@@ -18,23 +18,40 @@ var modes = {}
 var errors = []
 var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
 
+# Each kind loads from <kind>.json, then from every <kind>/*.json fragment in name order
+# (same file format). Fragments let parallel branches add content without editing the same file.
+static func content_files(dir_path, kind) -> Array:
+	var out = []
+	var main_file = "%s/%s.json" % [dir_path, kind]
+	if FileAccess.file_exists(main_file):
+		out.append(main_file)
+	var sub = "%s/%s" % [dir_path, kind]
+	if DirAccess.dir_exists_absolute(sub):
+		var names = Array(DirAccess.get_files_at(sub))
+		names.sort()
+		for n in names:
+			if n.ends_with(".json"):
+				out.append("%s/%s" % [sub, n])
+	return out
+
 func load_pack(dir_path):
 	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes"]:
-		var path = "%s/%s.json" % [dir_path, kind]
-		if not FileAccess.file_exists(path):
-			continue
-		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
-		if typeof(data) != TYPE_DICTIONARY or not data.has(kind):
-			errors.append("Invalid content file: " + path)
-			continue
-		var table = get(kind)
-		for entry in data[kind]:
-			var e = _ints(entry)
-			if table.has(e["id"]):
-				errors.append("Duplicate id: " + e["id"])
-				continue
-			table[e["id"]] = e
+		for path in content_files(dir_path, kind):
+			_load_file(path, kind)
 	return errors.is_empty()
+
+func _load_file(path, kind):
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(data) != TYPE_DICTIONARY or not data.has(kind):
+		errors.append("Invalid content file: " + path)
+		return
+	var table = get(kind)
+	for entry in data[kind]:
+		var e = _ints(entry)
+		if table.has(e["id"]):
+			errors.append("Duplicate id: " + e["id"])
+			continue
+		table[e["id"]] = e
 
 # Godot parses every JSON number as float.
 func _ints(v) -> Variant:

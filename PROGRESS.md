@@ -318,3 +318,10 @@ Thomas asked for an art list and a free AI art tool.
 - The art list has 416 rows; the 67 new ones (31 relics, all 36 items) each have a hand-written object description. They were painted at low quality to save cost ($1.70 in all), shrunk to 512 and ship in art/relics and art/items (kept out of git like the other pictures).
 - Verified: 2847 checks, 0 failures, 179 tests; Python 24 passed.
 
+## Moved to GitHub (2026-12-04)
+- Code is now at github.com/coketom101/path-of-champions (main = 0.30 history). Work happens on branches merged through pull requests; see "Working in parallel" in CLAUDE.md.
+- The 416 display-size pictures under art/ are now committed (56 MB, plain git, no LFS) so every branch and CI run has them.
+- Content fragments: each kind also loads from `content/<pack>/<kind>/*.json` after `<kind>.json`, so batches can live in their own files (CardDB.content_files, validate_content.content_files).
+- GitHub Actions (.github/workflows/tests.yml): content validator, Python tests and the Godot 4.7.2 headless suite on every PR and on main.
+- Verified: 2852 checks, 0 failures, 180 tests; Python 25 passed.
+
