@@ -100,15 +100,31 @@ func test_six_star_orla_kael_varek():
 	fight(k, put(k, 0, "base:brute"), put(k, 1, "base:recruit"))
 	check(k.phase == "over" and k.winner == 0, "Crowd's Verdict: eight kills win the battle")
 	check(k.power_of(kael) == 4, "Crowd's Verdict: kills grant your champions +1|+0")
-	# Duel to the Last: Pride from kills, Double Attack at 10.
+	# Duel to the Last: kills grow the killer, heal and add Pride; Double Attack at 4 Pride.
 	var v = make_game(["base:star_varek_6"])
 	var varek = put(v, 0, "base:varek")
-	v.players[0]["counters"]["pride"] = 5
-	fight(v, put(v, 0, "base:brute"), put(v, 1, "base:recruit"))
-	check(int(v.players[0]["counters"]["pride"]) == 6 and not v.has_kw(varek, "double_attack"), "a kill adds 1 Pride")
-	v.players[0]["counters"]["pride"] = 8
-	end_round(v)
-	check(v.find_unit(varek["uid"]) != null and v.has_kw(v.find_unit(varek["uid"]), "double_attack"), "8 Pride: champions have Double Attack")
+	v.players[0]["counters"]["pride"] = 2
+	v.players[0]["nexus"] -= 5
+	var vnexus = v.players[0]["nexus"]
+	var brute = put(v, 0, "base:brute")
+	var bpow = v.power_of(brute)
+	fight(v, brute, put(v, 1, "base:recruit"))
+	check(int(v.players[0]["counters"]["pride"]) == 3 and not v.has_kw(varek, "double_attack"), "a kill adds 1 Pride")
+	check(v.power_of(brute) == bpow + 2, "Duel to the Last: the killer gets +2|+2")
+	check(v.players[0]["nexus"] == vnexus + 1, "Duel to the Last: a kill heals your Nexus 1")
+	var v3 = make_game(["base:star_varek_6"])
+	var varek3 = put(v3, 0, "base:varek")
+	v3.players[0]["counters"]["pride"] = 3
+	fight(v3, put(v3, 0, "base:brute"), put(v3, 1, "base:recruit"))
+	check(v3.has_kw(varek3, "double_attack"), "4 Pride: champions have Double Attack at once")
+	var v2 = make_game(["base:star_varek_6"])
+	var big = put(v2, 0, "base:colossus")
+	put(v2, 0, "base:recruit")
+	end_round(v2)
+	check(v2.has_kw(big, "challenger") and v2.has_kw(big, "quick_attack") and not v2.has_kw(big, "double_attack"), "Round Start: the strongest ally duels (Challenger, Quick Attack)")
+	v2.players[0]["counters"]["pride"] = 4
+	end_round(v2)
+	check(v2.has_kw(big, "double_attack"), "with 4 Pride the strongest ally also gets Double Attack")
 	completed = true
 
 func test_six_star_ysolde_gorm_velzhar_removal():
@@ -175,10 +191,13 @@ func test_six_star_nerra_mordaunt_oswin_aurelian_summons():
 	var m = make_game(["base:star_mordaunt_6"])
 	run_effect(m, {"op": "summon", "card": "base:recruit"})
 	check(m.has_kw(m.players[0]["board"][0], "fearsome"), "Dread Dominion: allies get Fearsome")
-	var strong = put(m, 1, "base:colossus")
+	check(m.power_of(m.players[0]["board"][0]) == m.card("base:recruit")["power"] + 1, "Dread Dominion: and +1|+0")
+	var strong = put(m, 1, "base:brute")
+	fire(m, 0, "round_start")
+	check(strong["stunned"] and strong["damage"] == 0, "Dread Dominion: Round Start stuns the strongest enemy")
 	m.players[0]["counters"]["dread"] = 3
 	fire(m, 0, "round_start")
-	check(strong["stunned"], "Dread Dominion: 3 Dread stuns the strongest enemy at Round Start")
+	check(strong["damage"] == 2, "with 3 Dread it also takes 2")
 	var o = make_game(["base:star_oswin_6"])
 	run_effect(o, {"op": "summon", "card": "base:recruit"})
 	check(o.has_kw(o.players[0]["board"][0], "deep"), "Abyssal Chorus: allies get Deep")
@@ -222,18 +241,30 @@ func test_six_star_corvin_sorvane_specimen_sefa_deaths():
 func test_six_star_rhoswen_hollis_corra_win_conditions():
 	var g = make_game(["base:star_rhoswen_6"])
 	var r = put(g, 0, "base:recruit")
-	g.players[0]["counters"]["blocks"] = 11
+	var rpow = g.power_of(r)
+	g.players[0]["nexus"] -= 3
+	var rnexus = g.players[0]["nexus"]
+	g.players[0]["counters"]["blocks"] = 8
 	g._count(0, "blocks", 1)
 	g._broadcast(0, "ally_blocks", {"event_unit": r["uid"]})
 	g._resolve_events()
-	check(g.phase == "over" and g.winner == 0, "The Dawn Comes: 12 blocks win")
+	check(g.phase != "over", "9 blocks: not yet")
+	check(g.power_of(r) == rpow + 1 and g.players[0]["nexus"] == rnexus + 1, "The Dawn Comes: a blocker gets +1|+1 and heals your Nexus 1")
+	g._count(0, "blocks", 1)
+	g._broadcast(0, "ally_blocks", {"event_unit": r["uid"]})
+	g._resolve_events()
+	check(g.phase == "over" and g.winner == 0, "The Dawn Comes: 10 blocks win")
 	var h = make_game(["base:star_hollis_6"])
-	h.players[0]["counters"]["city_stones"] = 4
+	h.players[0]["hand"] = []
+	end_round(h)
+	check(h.players[0]["hand"].any(func(id): return CardDB.base_of(id) == "base:waymarker_stone"), "The City Rises: Round Start makes a Waymarker Stone")
+	var ally = put(h, 0, "base:recruit")
+	h.players[0]["counters"]["city_stones"] = 3
 	cast(h, "base:waymarker_stone")
-	check(h.phase != "over", "5 landmarks: not yet")
-	check(h.players[0]["hand"].any(func(id): return CardDB.base_of(id) == "base:waymarker_stone"), "The City Rises: a landmark makes a Waymarker Stone")
+	check(h.phase != "over", "4 landmarks: not yet")
+	check(h.health_of(ally) == h.card("base:recruit")["health"] + 1, "The City Rises: a landmark grants allies +0|+1")
 	cast(h, "base:waymarker_stone")
-	check(h.phase == "over" and h.winner == 0, "The City Rises: the 6th landmark wins")
+	check(h.phase == "over" and h.winner == 0, "The City Rises: the 5th landmark wins")
 	var c = make_game(["base:star_corra_6"])
 	for i in range(9):
 		c.players[0]["hand"].append("base:recruit")
@@ -266,6 +297,12 @@ func test_six_star_lio_tova_rosalind_play():
 	for a in list:
 		powers.append(t.power_of(t.find_unit(a["attacker"])))
 	check(powers == [5, 5, 5], "Shoulder to Shoulder: each attacker lifts every attacker (%s)" % str(powers))
+	check(t.players[0]["attack_token"], "Shoulder to Shoulder: attacking with 3 allies Rallies")
+	var t2 = make_game(["base:star_tova_6"])
+	var one = put(t2, 0, "base:recruit")
+	t2.players[0]["attack_token"] = true
+	t2.apply({"type": "attack", "player": 0, "attackers": [{"attacker": one["uid"]}]})
+	check(not t2.players[0]["attack_token"], "no Rally with fewer than 3 allies")
 	var ro = make_game(["base:star_rosalind_6"])
 	put(ro, 0, "base:rosalind")
 	var weak = put(ro, 1, "base:recruit")
@@ -370,13 +407,17 @@ func test_six_star_kaito_hesper_kettu_tibbet_idris_round_rules():
 	end_round(t)
 	check(t.players[0]["board"].size() == 4, "Hedge Tide: Thistlings fill the board up to 4")
 	var c = make_game(["base:star_corvin_6"])
-	check(int(c.players[0]["counters"].get("allies_died", 0)) == 1 and int(c.players[0]["counters"].get("enemies_died", 0)) == 1, "Both Shores: a head start on both paths")
+	check(int(c.players[0]["counters"].get("allies_died", 0)) == 2 and int(c.players[0]["counters"].get("enemies_died", 0)) == 2, "Both Shores: a head start on both paths")
+	var cn = c.players[1]["nexus"]
+	run_effect(c, {"op": "kill", "target": "chosen"}, {"target": put(c, 0, "base:recruit")["uid"]})
+	run_effect(c, {"op": "kill", "target": "chosen"}, {"target": put(c, 0, "base:recruit")["uid"]})
+	check(c.players[1]["nexus"] == cn - 1, "Both Shores: the first ally death each round drains 1")
 	var d = make_game(["base:star_idris_6"])
 	var deck = d.players[1]["deck"].size()
 	var pages = int(d.players[0]["counters"].get("pages_unwritten", 0))
 	end_round(d)
-	check(d.players[1]["deck"].size() == deck - 2, "Every Page Burns: each enemy draw burns a page too")
-	check(int(d.players[0]["counters"].get("pages_unwritten", 0)) == pages + 1, "the burnt page counts for Idris")
+	check(d.players[1]["deck"].size() == deck - 3, "Every Page Burns: Round Start burns a page and each enemy draw burns one too")
+	check(int(d.players[0]["counters"].get("pages_unwritten", 0)) == pages + 2, "the burnt pages count for Idris")
 	d.players[1]["deck"] = []
 	d.players[1]["hand"] = []
 	d._end_round()

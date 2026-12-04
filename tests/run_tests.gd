@@ -6935,7 +6935,7 @@ func test_level_paths_star_power_hook():
 	var g = make_game(["base:star_corvin_6"])
 	put(g, 0, "base:corvin")
 	run_effect(g, {"op": "kill", "target": "chosen"}, {"target": put(g, 1, "base:recruit")["uid"]})
-	check(g.players[0]["counters"].get("enemies_died", 0) == 2, "the enemy died (Both Shores counts 1 at Game Start)")
+	check(g.players[0]["counters"].get("enemies_died", 0) == 3, "the enemy died (Both Shores counts 2 at Game Start)")
 	check(not g.players[0]["board"].any(func(u): return u["card"] == "base:bone_wisp"), "no path yet: nothing extra")
 	g.players[0]["counters"]["enemies_died"] = 4
 	g._settle()
