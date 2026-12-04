@@ -206,6 +206,44 @@ func _card(c, extra):
 		if not _is_int(lu.get("at_least")) or int(lu.get("at_least", 0)) < 1:
 			_err("level-up needs at_least 1 or more")
 		_card_ref(lu.get("into", ""), extra, true)
+	if c.has("level_paths"):
+		_level_paths(c, extra)
+
+# Branching level-ups: each path is a level_up rule with an id, plus an optional power or conditions that open it.
+func _level_paths(c, extra):
+	var list = c["level_paths"]
+	if c.has("level_up"):
+		_err("use level_up or level_paths, not both")
+	if typeof(list) != TYPE_ARRAY or list.is_empty() or list.size() > 6:
+		_err("level_paths must be a list of 1 to 6 paths")
+		return
+	var seen = {}
+	for path in list:
+		if typeof(path) != TYPE_DICTIONARY:
+			_err("each level path must be an object")
+			continue
+		var pid = str(path.get("id", ""))
+		if not _counter_name(pid):
+			_err("level path id must be a lowercase word (a-z, 0-9, _)")
+		elif seen.has(pid):
+			_err("level path %s is listed twice" % pid)
+		seen[pid] = true
+		var counter = str(path.get("counter", ""))
+		if not Vocab.LEVEL_COUNTERS.has(counter) and not _counter_name(counter):
+			_err("level path %s: counter must be a built-in counter or a custom counter name" % pid)
+		if not _is_int(path.get("at_least")) or int(path.get("at_least", 0)) < 1:
+			_err("level path %s needs at_least 1 or more" % pid)
+		_card_ref(path.get("into", ""), extra, true)
+		if str(path.get("requires_power", "")) != "" and not _is_power(path["requires_power"], extra):
+			_err("level path %s requires unknown power %s" % [pid, path["requires_power"]])
+		if path.has("conditions"):
+			if typeof(path["conditions"]) != TYPE_ARRAY:
+				_err("level path %s: conditions must be a list" % pid)
+			else:
+				_conditions(path["conditions"], extra, 1)
+		for k in path:
+			if not ["id", "name", "text", "counter", "at_least", "into", "requires_power", "conditions"].has(k):
+				_err("level path %s does not use %s" % [pid, k])
 
 # A list of {card, item} pairs (level rewards, stars, enemy decks): both must exist and the item must fit the card.
 func _card_items(list, w, extra):

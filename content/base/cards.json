@@ -263,16 +263,29 @@
       ],
       "abilities": [],
       "champion": true,
-      "text": "Level up: I get 2 kills.",
-      "level_up": {
-        "counter": "self_kills",
-        "at_least": 2,
-        "into": "base:kael_2"
-      },
+      "text": "Level up: I get 2 kills. Then choose: Apex Hunter or Pit Warlord.",
       "art": {
         "motif": "blade",
         "hue": 350
-      }
+      },
+      "level_paths": [
+        {
+          "id": "apex",
+          "name": "Apex Hunter",
+          "counter": "self_kills",
+          "at_least": 2,
+          "into": "base:kael_2",
+          "text": "Challenger and Fury: grows with every kill."
+        },
+        {
+          "id": "warlord",
+          "name": "Pit Warlord",
+          "counter": "self_kills",
+          "at_least": 2,
+          "into": "base:kael_warlord",
+          "text": "Tough leader who strengthens the whole board."
+        }
+      ]
     },
     {
       "id": "base:kael_2",
@@ -1547,17 +1560,30 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0. Level up: 4 allies have died.",
+      "text": "When an ally dies, grant me +1|+0. Level up: 4 allies die (Lord of the Fen) or 4 enemies die (the Ferryman), whichever comes first.",
       "champion": true,
-      "level_up": {
-        "counter": "allies_died",
-        "at_least": 4,
-        "into": "base:corvin_2"
-      },
       "art": {
         "motif": "skull",
         "hue": 130
-      }
+      },
+      "level_paths": [
+        {
+          "id": "fen_lord",
+          "name": "Lord of the Fen",
+          "counter": "allies_died",
+          "at_least": 4,
+          "into": "base:corvin_2",
+          "text": "Revives your fallen each Round End."
+        },
+        {
+          "id": "ferryman",
+          "name": "The Ferryman",
+          "counter": "enemies_died",
+          "at_least": 4,
+          "into": "base:corvin_ferryman",
+          "text": "Turns enemy deaths into Bone Wisps."
+        }
+      ]
     },
     {
       "id": "base:corvin_2",
@@ -4220,13 +4246,32 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me Deathless. When an ally blocks, grant it +1|+1 this round.",
+      "text": "Round Start: Grant me Deathless. When an ally blocks, grant it +1|+1 this round. Level up: your allies have blocked 7 times (Dawnwarden), or with 3 stars, allies survived damage 5 times (Lantern Saint).",
       "champion": true,
       "token": true,
       "art": {
         "motif": "lantern",
         "hue": 210
-      }
+      },
+      "level_paths": [
+        {
+          "id": "dawnwarden",
+          "name": "Dawnwarden",
+          "counter": "blocks",
+          "at_least": 7,
+          "into": "base:rhoswen_dawn",
+          "text": "Blockers grow and the line heals each Round End."
+        },
+        {
+          "id": "lantern_saint",
+          "name": "Lantern Saint",
+          "counter": "allies_survived_damage",
+          "at_least": 5,
+          "into": "base:rhoswen_saint",
+          "requires_power": "base:star_rhoswen_3",
+          "text": "Needs Rhoswen's 3-star power. Shields the weakest ally and heals the Nexus."
+        }
+      ]
     },
     {
       "id": "base:drill_sergeant",

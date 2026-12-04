@@ -21,6 +21,13 @@ const COUNTER_TEXT = {"self_kills": "kills by this unit", "ally_kills": "kills b
 static func counter_text(counter):
 	return COUNTER_TEXT.get(counter, str(counter).replace("_", " "))
 
+# A level path's display name ("name", else its id).
+static func path_name(path):
+	var n = str(path.get("name", ""))
+	if n == "":
+		n = str(path.get("path", path.get("id", ""))).replace("_", " ").capitalize()
+	return n
+
 # "soldier, construct" -> "Soldier · Construct" (shown along the card's bottom edge).
 static func subtype_line(data):
 	var words = []
@@ -104,7 +111,13 @@ static func landmark_face(game, l, markers):
 static func details(game, p, card_id, kills = 0):
 	var lines = [card_info(game.db, card_id)]
 	var progress = game.level_progress(p, card_id, kills)
-	if progress != null:
+	if progress != null and progress.has("paths"):
+		# Branching level-up: progress on every open path (the forms themselves are listed by card_info).
+		var parts = []
+		for one in progress["paths"]:
+			parts.append("%s: %d / %d %s" % [path_name(one), one["value"], one["needed"], counter_text(one["counter"])])
+		lines.append("Level up paths:\n" + join_lines(parts))
+	elif progress != null:
 		lines.append("Level up progress: %d / %d %s" % [progress["value"], progress["needed"], counter_text(progress["counter"])])
 		if game.db.cards.get(card_id, {}).get("level_up", {}).is_empty():
 			lines.append("Becomes:\n" + face(game.db, progress["into"]))
@@ -142,6 +155,12 @@ static func card_info(db, card_id):
 			lines.append("Takes a board slot. Cannot attack, block or be damaged.")
 	if data.has("countdown"):
 		lines.append("Countdown %d: drops by 1 each Round Start. At 0 the effect happens and the landmark is destroyed." % data["countdown"])
+	for path in data.get("level_paths", []):
+		var gate = ""
+		if str(path.get("requires_power", "")) != "" and db.powers.has(path["requires_power"]):
+			gate = " (needs %s)" % db.powers[path["requires_power"]].get("name", path["requires_power"])
+		lines.append("%s path%s: levels up after %d %s, becoming:\n%s" % [path_name(path), gate, path["at_least"], counter_text(path["counter"]),
+			face(db, path["into"]) if db.cards.has(path["into"]) else path["into"]])
 	var rule = data.get("level_up", {})
 	if not rule.is_empty():
 		lines.append("Levels up after %d %s, becoming:\n%s" % [rule["at_least"], counter_text(rule["counter"]), face(db, rule["into"])])

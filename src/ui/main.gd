@@ -1464,10 +1464,13 @@ func _choice_panel(overlay):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
-	var title = _add_label(v, "FORESEE" if ch["kind"] == "top" else "CONJURE", 24)
+	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH"}
+	var hints = {"top": "Choose the card to put on top of your deck.", "create": "Choose a card to create in your hand.",
+		"path": "Your champion is ready to level up. Choose the form it becomes."}
+	var title = _add_label(v, titles.get(ch["kind"], "CHOOSE"), 24)
 	UITheme.heading(title, 24)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var hint = _add_label(v, "Choose the card to put on top of your deck." if ch["kind"] == "top" else "Choose a card to create in your hand.", 14, UITheme.DIM)
+	var hint = _add_label(v, hints.get(ch["kind"], "Choose one."), 14, UITheme.DIM)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
@@ -1475,14 +1478,32 @@ func _choice_panel(overlay):
 	v.add_child(row)
 	var card_size = Vector2(150, 210)
 	for i in range(ch["options"].size()):
+		var col = VBoxContainer.new()
+		col.add_theme_constant_override("separation", 6)
+		row.add_child(col)
 		var holder = Control.new()
 		holder.custom_minimum_size = card_size
-		row.add_child(holder)
+		col.add_child(holder)
 		var id = ch["options"][i]
 		_card_widget(holder, _card_info(id), "playable", card_size, false, _on_choose.bind(i), CardView.details(game, ME, id))
+		if ch["kind"] == "path":
+			var label = _add_label(col, _path_label(ch, i), 14, UITheme.GOLD)
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.custom_minimum_size.x = card_size.x
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var w = 60 + ch["options"].size() * (card_size.x + 16)
 	panel.position = Vector2((1280 - w) / 2.0, 170)
 	panel.custom_minimum_size = Vector2(w, 0)
+
+# The name of a level-up path offered in a choice (from the champion card's level_paths).
+func _path_label(ch, i):
+	var pid = ch["paths"][i]
+	var u = game.find_unit(ch.get("uid", -1))
+	if u != null:
+		for path in game.card(u["card"]).get("level_paths", []):
+			if str(path["id"]) == pid:
+				return CardView.path_name(path)
+	return CardView.path_name({"id": pid})
 
 func _on_choose(i):
 	_do({"type": "choose", "player": ME, "index": i})
@@ -2469,6 +2490,20 @@ func fx_demo_step(n):
 			game.players[ME]["mana"] = 10
 			game.priority = ME
 			_do({"type": "play", "player": ME, "index": 0})
+		4, 5:
+			# "fx_level_up": Corvin's path finishes on its own (4: flip); Kael's two paths ask for a choice (5)
+			if n == 4:
+				game.players[ME]["counters"]["enemies_died"] = 4
+			else:
+				for u in game.players[ME]["board"]:
+					if u["card"] == "base:kael":
+						u["kills"] = 2
+			game.players[ME]["hand"] = ["base:moth"]
+			game.players[ME]["mana"] = 10
+			game.priority = ME
+			_do({"type": "play", "player": ME, "index": 0})
+		6:
+			_do({"type": "choose", "player": ME, "index": 1})
 	profile["settings"]["enemy_pace"] = pace
 
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
@@ -2519,6 +2554,25 @@ func screenshot_setup(scenario):
 			game.players[ME]["attack_token"] = true
 			game.apply({"type": "attack", "player": ME, "attackers": [{"attacker": mine[0]}, {"attacker": mine[1]}, {"attacker": mine[2]}]})
 			game.apply({"type": "block", "player": FOE, "blocks": {mine[0]: theirs[0], mine[1]: theirs[1]}})
+			_refresh()
+		"fx_level_up", "level_paths":
+			# Branching level-ups: Corvin and Kael on the board (fx_demo_step 4-6 level them up)
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			for p in range(2):
+				game.players[p]["board"] = []
+				game.players[p]["hand"] = game.players[p]["hand"].slice(0, 3)
+			for id in ["base:corvin", "base:kael", "base:brute"]:
+				game.summon(ME, id)
+			for id in ["base:recruit", "base:troll"]:
+				game.summon(FOE, id)
+			game.events.clear()
+			game.phase = "main"
+			game.priority = ME
+			if scenario == "level_paths":
+				# the path choice panel, for a screenshot
+				game.players[ME]["board"][1]["kills"] = 2
+				game._settle()
 			_refresh()
 		"combat":
 			start_game("base:enc_hours", 21)

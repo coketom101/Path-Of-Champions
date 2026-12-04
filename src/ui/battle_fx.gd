@@ -24,7 +24,7 @@ static func snapshot(game):
 	for p in range(2):
 		var i = 0
 		for u in game.players[p]["board"]:
-			units[u["uid"]] = {"side": p, "card": u["card"], "health": game.health_of(u), "slot": i}
+			units[u["uid"]] = {"side": p, "card": u["card"], "health": game.health_of(u), "power": game.power_of(u), "slot": i}
 			i += 1
 	return {"units": units, "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
 		"round": game.round_num, "token": [game.players[0]["attack_token"], game.players[1]["attack_token"]],
@@ -149,10 +149,27 @@ static func plan(before, after, events, level):
 		for p in range(2):
 			if before["mana"][p] != after["mana"][p]:
 				out.append({"anim": "mana", "at": after_cast, "side": p, "from": before["mana"][p], "to": after["mana"][p]})
-	# champion level-ups: a golden flourish once the blows that caused them have landed
+	# champion level-ups: once the blows that caused them have landed, the card flips over to its new form
+	# (from: the face it showed before; a chain of forms in one move flips once, from the first to the last)
+	var flipped = {}
 	for e in events:
 		if e.get("t") == "level_up" and after["units"].has(e["uid"]):
-			out.append({"anim": "level_up", "at": max(struck if n > 0 else 0.0, after_cast) + 0.1, "uid": e["uid"], "big": full})
+			var uid = e["uid"]
+			if flipped.has(uid):
+				flipped[uid]["card"] = e.get("card", "")
+				flipped[uid]["path_name"] = e.get("path_name", flipped[uid]["path_name"]) if str(e.get("path_name", "")) != "" else flipped[uid]["path_name"]
+				continue
+			var was = before["units"].get(uid, after["units"][uid])
+			var step = {"anim": "level_up", "at": max(struck if n > 0 else 0.0, after_cast) + 0.1, "uid": uid, "big": full,
+				"from": e.get("from", was.get("card", "")), "card": e.get("card", after["units"][uid]["card"]),
+				"path_name": str(e.get("path_name", "")),
+				"from_power": int(was.get("power", after["units"][uid].get("power", 0))), "from_health": int(was.get("health", 0)),
+				"to_health": int(after["units"][uid]["health"])}
+			flipped[uid] = step
+			out.append(step)
+	# the new form's extra Health shows when the card turns over, not as a heal before it
+	if not flipped.is_empty():
+		out = out.filter(func(st): return not (st["anim"] == "heal" and flipped.has(st.get("uid", -1))))
 	return out
 
 # Strike by strike: one hit per strike that lands, each taking the number from where the last one left it,
@@ -189,7 +206,7 @@ const NUMBER_FONT = {"normal": 28, "big": 40, "huge": 56}
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + (1.0 if s["anim"] in ["cast", "level_up"] else (ROUND_BANNER if s["anim"] == "round" else 0.5)))
+		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else 0.5))))
 	return end
 
 # ---------- running a plan on widgets (only inside the scene tree) ----------
@@ -245,6 +262,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var t = w.create_tween()
 				t.tween_interval(settle_at)
 				t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# a champion about to level up shows its old face until the flip
+	for s in steps:
+		if s["anim"] == "level_up" and is_instance_valid(widgets.get(s["uid"])):
+			_old_face(widgets[s["uid"]], s, make_card)
 	var origin_used = false
 	for s in steps:
 		var a = s["anim"]
@@ -313,9 +334,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 			"level_up":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
-					_level_flourish(layer, w, at, s.get("big", true))
+					if w.has_meta("new_face"):
+						_level_flip(layer, w, s, at)
+					else:
+						_level_flourish(layer, w, at, s.get("big", true))
 					if s.get("big", true):
-						_quake(layer.get_parent(), 6.0, at)
+						_quake(layer.get_parent(), 6.0, at + (FLIP_HALF if w.has_meta("new_face") else 0.0))
 			"round":
 				_round_banner(layer, s["round"], s["side"], at, s.get("slide", false), center)
 			"draw":
@@ -370,6 +394,106 @@ static func _land_nexus(orb, value, at):
 		orb.queue_redraw())
 	t.tween_property(orb, "pop", 1.0, 0.05)
 	t.tween_property(orb, "pop", 0.0, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+# ---------- level-up card flip ----------
+const FLIP_LIFT = 0.16      # the card rises before it turns
+const FLIP_HALF = 0.17      # each half of the turn (old face to edge, edge to new face)
+const FLIP_SCALE = 1.16
+
+# The face a levelling champion shows until it flips: the old card's name, art and text with its old numbers.
+# The new face is kept in the widget's "new_face" meta for _level_flip. Needs a CardWidget (info + name_label).
+static func _old_face(w, s, make_card):
+	if not ("info" in w) or not make_card.is_valid() or str(s.get("from", "")) == "" or s.get("from") == s.get("card"):
+		return
+	var old_card = make_card.call(s["from"], w.size)
+	if old_card == null:
+		return
+	var new_info = w.info
+	var old_info = new_info.duplicate()
+	for k in ["id", "name", "art", "art_file", "keywords", "keyword_ids", "text", "kind", "subtitle", "items"]:
+		if old_card.info.has(k):
+			old_info[k] = old_card.info[k]
+		else:
+			old_info.erase(k)
+	if old_info.has("power"):
+		old_info["power"] = s.get("from_power", old_info["power"])
+	if old_info.has("health"):
+		old_info["health"] = s.get("from_health", old_info["health"])
+	old_card.free()
+	w.set_meta("new_face", new_info)
+	_show_face(w, old_info)
+
+static func _show_face(w, face):
+	w.info = face
+	if "name_label" in w and w.name_label != null:
+		w.name_label.text = str(face.get("name", ""))
+	if "text_label" in w and w.text_label != null and face.has("text"):
+		w.text_label.text = str(face["text"])
+	w.queue_redraw()
+
+# The card rises, turns edge-on, comes back showing the new form in a golden burst, and settles.
+# big (full effects): the lift, light rays and a second burst; reduced effects: just the turn.
+static func _level_flip(layer, w, s, at):
+	var big = s.get("big", true)
+	var new_face = w.get_meta("new_face")
+	w.remove_meta("new_face")
+	new_face["health"] = s.get("to_health", new_face.get("health", 0)) if new_face.has("health") else 0
+	if not new_face.has("health"):
+		new_face.erase("health")
+	w.pivot_offset = w.size / 2
+	var lift = FLIP_LIFT if big else 0.0
+	var top = FLIP_SCALE if big else 1.0
+	var t = w.create_tween()
+	t.tween_interval(at)
+	if big:
+		t.tween_property(w, "scale", Vector2(top, top), lift).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(w, "scale", Vector2(0.0, top * 1.04), FLIP_HALF).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_callback(func(): _show_face(w, new_face))
+	t.tween_property(w, "scale", Vector2(top, top), FLIP_HALF).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	if big:
+		t.tween_interval(0.12)
+		t.tween_property(w, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	var reveal = at + lift + FLIP_HALF
+	_flash(w, Color(2.2, 1.8, 0.7), reveal)
+	_number(w, "LEVEL UP", Color(1.0, 0.86, 0.35), reveal, 30)
+	if str(s.get("path_name", "")) != "":
+		_number(w, str(s["path_name"]).to_upper(), Color(1.0, 0.95, 0.75), reveal + 0.22, 18)
+	if big:
+		_rays(layer, _center_of(w), w.size.y * 1.5, at, lift + 2.0 * FLIP_HALF + 0.35, w.get_parent())
+		_burst(layer, _center_of(w), Color(1.0, 0.85, 0.35), reveal, 2.4)
+		_burst(layer, _center_of(w), Color(1.0, 0.95, 0.7), reveal + 0.18, 3.2)
+
+# Slowly turning golden light rays behind a levelling card.
+static func _rays(layer, at_pos, reach, at, length, w_parent = null):
+	var r = Rays.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.size = Vector2(reach, reach) * 1.2
+	r.pivot_offset = r.size / 2
+	r.modulate.a = 0.0
+	# behind the card: first child of the card's slot when there is one, else on the effects layer
+	var holder = layer if w_parent == null else w_parent
+	holder.add_child(r)
+	if holder != layer:
+		holder.move_child(r, 0)
+	r.global_position = at_pos - r.size / 2
+	var t = r.create_tween()
+	t.tween_interval(at)
+	t.set_parallel(true)
+	t.tween_property(r, "modulate:a", 1.0, 0.2)
+	t.tween_property(r, "rotation", 0.9, length + 0.4)
+	t.chain().tween_property(r, "modulate:a", 0.0, 0.4).set_delay(max(0.0, length - 0.2))
+	t.chain().tween_callback(r.queue_free)
+
+class Rays extends Control:
+	func _draw():
+		var c = size / 2
+		var r = size.x / 2
+		draw_circle(c, r * 0.45, Color(1.0, 0.85, 0.4, 0.12))
+		for i in range(12):
+			var a = TAU * i / 12.0
+			var a2 = a + 0.11
+			var pts = PackedVector2Array([c, c + Vector2(cos(a), sin(a)) * r, c + Vector2(cos(a2), sin(a2)) * r])
+			draw_colored_polygon(pts, Color(1.0, 0.86, 0.4, 0.16 if i % 2 == 0 else 0.09))
 
 # A champion levelling up: golden flash, a swelling pop, two bursts and a "LEVEL UP" banner.
 static func _level_flourish(layer, w, at, big):

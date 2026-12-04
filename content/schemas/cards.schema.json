@@ -97,7 +97,8 @@
             "any",
             "event_unit_is_ally",
             "source_is_attacking",
-            "event_unit_has_stacks"
+            "event_unit_has_stacks",
+            "took_path"
           ]
         },
         "keyword": {
@@ -159,6 +160,10 @@
         "subtype": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]{0,29}$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$"
         }
       },
       "allOf": [
@@ -317,6 +322,20 @@
           "then": {
             "required": [
               "keyword"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "took_path"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path"
             ]
           }
         }
@@ -940,6 +959,61 @@
             }
           }
         },
+        "level_paths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "counter",
+              "at_least",
+              "into"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "description": "Path id, unique on this card; the took_path condition names it"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 60,
+                "description": "Shown on the level-up choice and in card text"
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "counter": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,39}$",
+                "description": "Built-in: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks; or any custom counter raised with add_counter"
+              },
+              "at_least": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "into": {
+                "$ref": "#/$defs/id"
+              },
+              "requires_power": {
+                "$ref": "#/$defs/id",
+                "description": "Path is open only while the side has this power (a star power from a constellation, a relic power, ...)"
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/condition"
+                },
+                "description": "Path is open only while these conditions hold (checked with the champion as the event unit)"
+              }
+            }
+          },
+          "description": "Branching level-up: the champion becomes the form of the first path whose counter is reached; if several finish together (or share a counter), the owner chooses. Use instead of level_up."
+        },
         "countdown": {
           "type": "integer",
           "minimum": 1
@@ -1141,6 +1215,11 @@
                   "required": [
                     "level_up"
                   ]
+                },
+                {
+                  "required": [
+                    "level_paths"
+                  ]
                 }
               ]
             }
@@ -1195,6 +1274,11 @@
                 {
                   "required": [
                     "level_up"
+                  ]
+                },
+                {
+                  "required": [
+                    "level_paths"
                   ]
                 }
               ]

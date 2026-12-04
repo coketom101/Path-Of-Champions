@@ -153,6 +153,9 @@ static func condition(c, cond, ctx):
 			return value(c, {"counter": cond["counter"], "scope": cond.get("scope", "game")}, ctx) >= value(c, cond["value"], ctx)
 		"round_at_least":
 			return c.round_num >= int(cond["value"])
+		"took_path":
+			# Branching level-ups: a champion on this side levelled up along that path this battle.
+			return c.players[p].get("paths", []).has(str(cond.get("path", "")))
 		"chance":
 			return c.rng.next_int(100) < int(cond["percent"])
 		"not":
