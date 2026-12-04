@@ -1251,6 +1251,11 @@
             "legendary"
           ]
         },
+        "archetype": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional. The playstyle it is built for (frostbite, self_damage, spells, equipment, landmarks, swarm, revive, deck_burn, discard, elusive, universal). Shown in pickers and used to filter."
+        },
         "text": {
           "type": "string"
         },

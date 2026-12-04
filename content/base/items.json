@@ -262,6 +262,360 @@
       ],
       "text": "+1|+0.",
       "power": 1
+    },
+    {
+      "id": "base:item_spark_rune",
+      "name": "Spark Rune",
+      "rarity": "common",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also deal 1 to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "base:item_rime_rune",
+      "name": "Rime Rune",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "frostbite",
+      "text": "Also Frostbite the strongest enemy.",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "strongest_enemy"
+        }
+      ]
+    },
+    {
+      "id": "base:item_tidal_rune",
+      "name": "Tidal Rune",
+      "rarity": "legendary",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also draw 2 and gain 1 spell mana.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "gain_spell_mana",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "base:item_riveted_plate",
+      "name": "Riveted Plate",
+      "rarity": "common",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "+0|+1.",
+      "health": 1
+    },
+    {
+      "id": "base:item_masterwork",
+      "name": "Masterwork",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "+1|+1.",
+      "power": 1,
+      "health": 1
+    },
+    {
+      "id": "base:item_mossy_footing",
+      "name": "Mossy Footing",
+      "rarity": "common",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "When played, grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_surveyors_stake",
+      "name": "Surveyor's Stake",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "When played, draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_hasty_boots",
+      "name": "Hasty Boots",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned, grant me +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_blood_bandage",
+      "name": "Blood Bandage",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "self_damage",
+      "text": "When I survive damage, grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_ink_stain",
+      "name": "Ink Stain",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "deck_burn",
+      "text": "When summoned, the enemy discards the top card of their deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_scrappers_glove",
+      "name": "Scrapper's Glove",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "discard",
+      "text": "When summoned, discard your cheapest card to draw 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "discard",
+                  "amount": 1,
+                  "pick": "cheapest"
+                },
+                {
+                  "op": "draw",
+                  "amount": 2
+                }
+              ],
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "hand"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_duelists_ribbon",
+      "name": "Duelist's Ribbon",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "universal",
+      "text": "Challenger.",
+      "keywords": [
+        "challenger"
+      ]
+    },
+    {
+      "id": "base:item_ram_plating",
+      "name": "Ram Plating",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "universal",
+      "text": "Overwhelm.",
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "base:item_rallying_banner",
+      "name": "Rallying Banner",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned, grant your other allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_cinder_soul",
+      "name": "Cinder Soul",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "revive",
+      "text": "Last Breath: Deal 2 to the enemy Nexus.",
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_gale_boots",
+      "name": "Gale Boots",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "elusive",
+      "text": "Elusive.",
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "base:item_spellward_charm",
+      "name": "Spellward Charm",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "universal",
+      "text": "SpellShield.",
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "base:item_giants_pulse",
+      "name": "Giant's Pulse",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "universal",
+      "text": "+2|+2 and Regeneration.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ]
     }
   ]
 }

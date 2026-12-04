@@ -16,7 +16,7 @@ Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipp
 Effect params added in 0.15: cards (hand pick: hand, hand_units, hand_spells, hand_champions, random_hand_card, newest_hand_card, costliest_hand_card), item (item id), pick (cheapest, costliest, random), max_cost (value), subtype (text), card_type (unit, spell, equipment, landmark). Card ids may not contain "@" or "~" (those mark derived cards).
 
 ## items.json (0.13)
-id, name, rarity, text, applies_to (any of unit = followers, champion, spell, equipment, landmark). Optional: champion (only that champion's card), power, health, cost, countdown (-9 to 9; countdown only for landmark-only items), keywords (units and equipment), abilities (not on spell items), effects and cast_again (spell-only items).
+id, name, rarity, text, applies_to (any of unit = followers, champion, spell, equipment, landmark). Optional: champion (only that champion's card), power, health, cost, countdown (-9 to 9; countdown only for landmark-only items), keywords (units and equipment), abilities (not on spell items), effects and cast_again (spell-only items), archetype (0.30: a free-text playstyle tag such as frostbite, self_damage, spells, equipment, landmarks, swarm, revive, deck_burn, discard, elusive, universal). Pictures: art/items/<id>.jpg (shown as an icon on item offers).
 Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items, constellation node effect.items, encounter player/enemy items, adventure enemy items (every copy of that card gets the item). Adventures: stop type "item", reward choose "item", pools.items (default: all items), shop config items (default 1) and item_pool; prices item_common/rare/epic/legendary.
 
 ## Other files
@@ -55,7 +55,7 @@ Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion c
 The validator rejects unknown ids, broken links, unreachable nodes and routes that loop.
 
 ## relics.json, champions.json, progression.json (0.4)
-- relic: id, name, rarity (common/rare/epic/legendary), text, abilities (same as powers). Optional: champion (only that champion may equip), stackable.
+- relic: id, name, rarity (common/rare/epic/legendary), text, abilities (same as powers). Optional: champion (only that champion may equip), stackable, archetype (0.30, same tags as items).
 - champion: id, name, card (champion card), region, description, starter_deck, progression (template id), signature_relic, unlock {adventures_won, champion_level {champ: level}}, level_rewards [{level, reward, text}].
 - progression template: id, name, max_level, base_relic_slots, xp_to_next [XP from level n to n+1, one per level], rewards [{level, reward, text}].
 - Level reward keys: max_nexus, start_gold, heal_bonus, relic_slots (max 3 total), powers, cards (added to the starting deck), relics (granted once when the level is reached).

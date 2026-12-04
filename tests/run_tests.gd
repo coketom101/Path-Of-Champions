@@ -4478,6 +4478,15 @@ func test_drop_in_art_folder():
 	check(info["art_file"] == second + "/relics/base--relic_whetstone.jpg", "relic faces get their picture")
 	check(ui._card_info("base:veyra").get("art_file", "") == root + "/cards/base--veyra.png", "card widgets get the picture")
 	check(ui._card_info("base:kael").get("art_file", "") == "", "other cards keep the drawn art")
+	# card items have their own pictures (0.30): shown as an icon above the item's offer
+	var holder = VBoxContainer.new()
+	check(ui.adventure_ui.item_icon(holder, "base:item_gale_boots", 72) == null, "no item picture: no icon")
+	img.save_jpg(root + "/items/base--item_gale_boots.jpg")
+	ArtFolder.reset()
+	var icon = ui.adventure_ui.item_icon(holder, "base:item_gale_boots", 72)
+	check(icon != null and icon.texture != null and holder.get_child_count() == 1, "item picture shown as an icon")
+	check(ArtFolder.count()["items"] == 1, "Settings counts item pictures")
+	holder.free()
 	ui.menus.show_settings()
 	ui.menus.reload_art()
 	check(ui.message == "Art reloaded.", "Reload art")
@@ -4950,4 +4959,166 @@ func test_sefa_revives_the_fallen():
 	g2.priority = 0
 	g2.apply({"type": "play", "player": 0, "index": 0})
 	check(g2.players[0]["board"][1]["power"] == 4 and g2.players[0]["board"][1]["health"] == 4, "after a death: 4|4")
+	completed = true
+
+# ---------- relics and items batch 1 (0.30) ----------
+const BATCH1_RELICS = ["rime_pin", "glacier_shard", "winters_hold", "scar_salve", "bramble_clasp", "martyrs_brand", "chalk_circle",
+	"inkwell_of_sparks", "crown_of_echoes", "leather_strap", "bellows", "starforged_anvil", "masons_level", "cracked_sundial",
+	"ashen_hourglass", "rally_whistle", "warren_lantern", "drowned_bell", "grave_lily", "mourning_veil", "emberheart_reliquary",
+	"motheaten_page", "silent_quill", "unbound_index", "tinkers_pouch", "scrap_sack", "tinderbox", "feather_charm",
+	"mist_cloak_clasp", "skyroad_map", "stoneroot_heart"]
+const BATCH1_ITEMS = ["spark_rune", "rime_rune", "tidal_rune", "riveted_plate", "masterwork", "mossy_footing", "surveyors_stake",
+	"hasty_boots", "blood_bandage", "ink_stain", "scrappers_glove", "duelists_ribbon", "ram_plating", "rallying_banner",
+	"cinder_soul", "gale_boots", "spellward_charm", "giants_pulse"]
+
+func test_relic_item_batch1_content():
+	check(db.relics.size() >= 62 and db.items.size() >= 36, "relics and items doubled: %d, %d" % [db.relics.size(), db.items.size()])
+	var rarities = {}
+	var archetypes = {}
+	for k in BATCH1_RELICS:
+		var r = db.relics.get("base:relic_" + k, {})
+		check(not r.is_empty() and not r.has("champion") and r.get("archetype", "") != "", "universal relic with an archetype: " + k)
+		rarities[r.get("rarity", "")] = int(rarities.get(r.get("rarity", ""), 0)) + 1
+		archetypes[r.get("archetype", "")] = true
+	check(rarities == {"common": 10, "rare": 10, "epic": 8, "legendary": 3}, "relic rarity spread: " + str(rarities))
+	check(archetypes.size() == 11, "ten archetypes plus universal: " + str(archetypes.keys()))
+	var slots = {"unit": "base:recruit", "champion": "base:veyra", "spell": "base:bolt", "equipment": "base:iron_edge", "landmark": "base:pyre"}
+	var item_rarities = {}
+	for k in BATCH1_ITEMS:
+		var id = "base:item_" + k
+		var it = db.items.get(id, {})
+		check(not it.is_empty() and it.get("archetype", "") != "", "item with an archetype: " + k)
+		item_rarities[it.get("rarity", "")] = int(item_rarities.get(it.get("rarity", ""), 0)) + 1
+		for slot in it.get("applies_to", []):
+			check(db.with_item(slots[slot], id) != "", "%s goes on a %s" % [k, slot])
+	check(item_rarities.size() == 4, "items in all four rarities: " + str(item_rarities))
+	for a in db.adventures.values():
+		check(a["pools"]["relics"].has("base:relic_stoneroot_heart") and a["pools"]["relics"].has("base:relic_rime_pin"), "new relics offered in " + a["id"])
+	completed = true
+
+func test_relic_batch1_in_battle():
+	# Rime Pin: Frostbiting an enemy also deals 1 to it, once per round.
+	var g = make_game(["base:relic_rime_pin"])
+	var t = put(g, 1, "base:troll")
+	g.frostbit_enemy(0, t["uid"])
+	g.frostbit_enemy(0, t["uid"])
+	g._settle()
+	check(g.health_of(t) == 4, "Rime Pin dealt 1 once: %d" % g.health_of(t))
+	# Bramble Clasp: allies surviving damage hit the enemy Nexus, twice per round.
+	g = make_game(["base:relic_bramble_clasp"])
+	var a = put(g, 0, "base:troll")
+	var nx = g.players[1]["nexus"]
+	for i in range(3):
+		g.damage_unit(a, 1, true)
+		g._settle()
+	check(g.players[1]["nexus"] == nx - 2, "Bramble Clasp: 2 of 3 counted: %d" % (nx - g.players[1]["nexus"]))
+	# Crown of Echoes: the first spell each round is cast again (a 3-damage bolt kills a 5-health unit).
+	g = make_game(["base:relic_crown_of_echoes"])
+	var e = put(g, 1, "base:troll")
+	give(g, "base:bolt")
+	g.priority = 0
+	play_on(g, e["uid"])
+	g.apply({"type": "pass", "player": 1})
+	check(g.find_unit(e["uid"]) == null, "Crown of Echoes copied the bolt")
+	# Drowned Bell and Warren Lantern at Round Start.
+	g = make_game(["base:relic_drowned_bell", "base:relic_warren_lantern"])
+	for i in range(3):
+		put(g, 0, "base:recruit")
+	end_round(g)
+	var board = g.players[0]["board"]
+	check(board.size() == 4 and board.any(func(u): return db.base_of(u["card"]) == "base:wisp"), "Drowned Bell summoned a Wisp")
+	check(g.power_of(board[0]) == db.cards["base:recruit"]["power"] + 1, "Warren Lantern: 4 allies get +1|+0")
+	# Tinderbox: discards burn the enemy Nexus, twice per round.
+	g = make_game(["base:relic_tinderbox"])
+	g.players[0]["hand"] = ["base:recruit", "base:recruit", "base:recruit"]
+	nx = g.players[1]["nexus"]
+	g.discard(0, 3)
+	g._settle()
+	check(g.players[1]["nexus"] == nx - 2, "Tinderbox dealt 2")
+	# Skyroad Map only counts Elusive allies.
+	g = make_game(["base:relic_skyroad_map"])
+	var plain = put(g, 0, "base:recruit")
+	nx = g.players[1]["nexus"]
+	g._broadcast(0, "ally_strikes_nexus", {"event_unit": plain["uid"]})
+	g._settle()
+	check(g.players[1]["nexus"] == nx, "no bonus for a non-Elusive ally")
+	plain["keywords"].append("elusive")
+	g._broadcast(0, "ally_strikes_nexus", {"event_unit": plain["uid"]})
+	g._settle()
+	check(g.players[1]["nexus"] == nx - 2, "Skyroad Map: 2 more for an Elusive ally")
+	completed = true
+
+func test_relic_batch1_deck_burn_and_revive():
+	var plain = make_game()
+	var g = make_game(["base:relic_motheaten_page"])
+	check(g.players[1]["deck"].size() == plain.players[1]["deck"].size() - 2, "Moth-eaten Page milled 2 at Game Start")
+	# Unbound Index only bites when the enemy deck is low.
+	g = make_game(["base:relic_unbound_index"])
+	end_round(g)
+	var full = g.players[1]["deck"].size()
+	plain = make_game()
+	end_round(plain)
+	check(full == plain.players[1]["deck"].size(), "Unbound Index waits while the deck is big")
+	g = make_game(["base:relic_unbound_index"])
+	g.players[1]["deck"] = g.players[1]["deck"].slice(0, 8)
+	end_round(g)
+	check(g.players[1]["deck"].size() == 8 - 2 - 1, "Unbound Index milled 2, then the enemy drew 1: %d" % g.players[1]["deck"].size())
+	# Emberheart Reliquary: from round 5, revive the 2 most recent dead allies, once per battle.
+	g = make_game(["base:relic_emberheart_reliquary"])
+	for i in range(2):
+		var u = put(g, 0, "base:recruit")
+		g.damage_unit(u, 5, true)
+		g._settle()
+	check(g.players[0]["board"].is_empty(), "both allies died")
+	for r in range(3):
+		end_round(g)
+	check(g.players[0]["board"].is_empty(), "nothing before round 5 (round %d)" % g.round_num)
+	end_round(g)
+	check(g.round_num == 5 and g.players[0]["board"].size() == 2, "revived 2 in round 5: %d" % g.players[0]["board"].size())
+	for u in g.players[0]["board"].duplicate():
+		g.damage_unit(u, 5, true)
+	g._settle()
+	end_round(g)
+	check(g.players[0]["board"].is_empty(), "only once per battle")
+	completed = true
+
+func test_item_batch1_in_battle():
+	var g = make_game()
+	var big = put(g, 0, db.with_item("base:recruit", "base:item_giants_pulse"))
+	check(g.power_of(big) == 4 and g.health_of(big) == 3 and g.has_kw(big, "regeneration"), "Giant's Pulse: +2|+2 and Regeneration")
+	# Ink Stain mills the enemy when summoned.
+	var deck = g.players[1]["deck"].size()
+	give(g, db.with_item("base:recruit", "base:item_ink_stain"))
+	g.priority = 0
+	play_on(g)
+	g._settle()
+	check(g.players[1]["deck"].size() == deck - 1, "Ink Stain milled 1")
+	# Rallying Banner: the champion grants the other allies +1|+1.
+	g = make_game()
+	var r = put(g, 0, "base:recruit")
+	give(g, db.with_item("base:veyra", "base:item_rallying_banner"))
+	g.priority = 0
+	play_on(g)
+	g._settle()
+	check(g.power_of(r) == 3 and g.health_of(r) == 2, "Rallying Banner buffed the other ally")
+	# Spark Rune: the spell also hits the enemy Nexus.
+	g = make_game()
+	var e = put(g, 1, "base:troll")
+	var nx = g.players[1]["nexus"]
+	give(g, db.with_item("base:bolt", "base:item_spark_rune"))
+	g.priority = 0
+	play_on(g, e["uid"])
+	g.apply({"type": "pass", "player": 1})
+	check(g.players[1]["nexus"] == nx - 1 and g.health_of(e) == 2, "Spark Rune: bolt plus 1 to the Nexus")
+	# Scrapper's Glove: discard the cheapest card to draw 2.
+	g = make_game()
+	g.players[0]["hand"] = [db.with_item("base:troll", "base:item_scrappers_glove"), "base:recruit", "base:bolt"]
+	g.players[0]["mana"] = 10
+	g.priority = 0
+	g.apply({"type": "play", "player": 0, "index": 0})
+	g._settle()
+	var hand = g.players[0]["hand"]
+	# the deck is all Recruits, so: Recruit discarded (the cheapest), Bolt kept, 2 Recruits drawn
+	check(hand.size() == 3 and hand.count("base:recruit") == 2 and hand.has("base:bolt") and int(g.players[0]["counters"].get("cards_discarded", 0)) == 1,
+		"Scrapper's Glove: discarded Recruit, drew 2: " + str(hand))
 	completed = true

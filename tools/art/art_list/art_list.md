@@ -1,6 +1,6 @@
 # Art list
 
-349 pictures: 216 cards, 31 relics, 95 powers, 7 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+416 pictures: 216 cards, 62 relics, 95 powers, 36 items, 7 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -442,66 +442,128 @@
 
 - **Anvil Heart** (relic) - `art/relics/base--relic_anvil_heart.png`
   fantasy object illustration of a magical relic called anvil heart, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ashen Hourglass** (relic) - `art/relics/base--relic_ashen_hourglass.png`
+  fantasy object illustration of a magical relic: an hourglass filled with falling grey ash and glowing embers, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Astrolabe Pendant** (relic) - `art/relics/base--relic_astrolabe_pendant.png`
   fantasy object illustration of a magical relic called astrolabe pendant, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bellows** (relic) - `art/relics/base--relic_bellows.png`
+  fantasy object illustration of a magical relic: an old leather blacksmith's bellows blowing a gust of glowing sparks, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Bramble Clasp** (relic) - `art/relics/base--relic_bramble_clasp.png`
+  fantasy object illustration of a magical relic: a bronze cloak clasp wrapped in thorny bramble, a drop of blood on one thorn, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Carved Antler** (relic) - `art/relics/base--relic_carved_antler.png`
   fantasy object illustration of a magical relic called carved antler, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Chain of Fury** (relic) - `art/relics/base--relic_chain_of_fury.png`
   fantasy object illustration of a magical relic called chain of fury, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Chalk Circle** (relic) - `art/relics/base--relic_chalk_circle.png`
+  fantasy object illustration of a magical relic: a stick of white chalk resting on a glowing chalk-drawn magic circle on slate, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Cracked Hourglass** (relic) - `art/relics/base--relic_hourglass.png`
   fantasy object illustration of a magical relic called cracked hourglass, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cracked Sundial** (relic) - `art/relics/base--relic_cracked_sundial.png`
+  fantasy object illustration of a magical relic: a weathered stone sundial split by a crack, light leaking through the crack, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Crimson Vial** (relic) - `art/relics/base--relic_crimson_vial.png`
   fantasy object illustration of a magical relic called crimson vial, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Crown of Echoes** (relic) - `art/relics/base--relic_crown_of_echoes.png`
+  fantasy object illustration of a magical relic: a delicate circlet of pale gold with ghostly duplicate outlines echoing around it, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Drowned Bell** (relic) - `art/relics/base--relic_drowned_bell.png`
+  fantasy object illustration of a magical relic: a barnacle-covered bronze bell dripping seawater, a faint ghostly wisp rising from it, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ember Coal** (relic) - `art/relics/base--relic_ember_coal.png`
   fantasy object illustration of a magical relic called ember coal, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ember Gauntlet** (relic) - `art/relics/base--relic_ember_gauntlet.png`
   fantasy object illustration of a magical relic called ember gauntlet, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ember Tongs** (relic) - `art/relics/base--relic_ember_tongs.png`
   fantasy object illustration of a magical relic called ember tongs, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Emberheart Reliquary** (relic) - `art/relics/base--relic_emberheart_reliquary.png`
+  fantasy object illustration of a magical relic: an ornate golden reliquary box with a burning heart-shaped ember visible through its glass, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ever-lit Wick** (relic) - `art/relics/base--relic_ever_lit_wick.png`
   fantasy object illustration of a magical relic called ever-lit wick, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Feather Charm** (relic) - `art/relics/base--relic_feather_charm.png`
+  fantasy object illustration of a magical relic: a charm of three pale grey feathers tied with blue thread, drifting as if weightless, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ferryman's Coin** (relic) - `art/relics/base--relic_ferrymans_coin.png`
   fantasy object illustration of a magical relic called ferryman's coin, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Forge Spark** (relic) - `art/relics/base--relic_forge_spark.png`
   fantasy object illustration of a magical relic called forge spark, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Glacier Shard** (relic) - `art/relics/base--relic_glacier_shard.png`
+  fantasy object illustration of a magical relic: a jagged pale blue shard of glacier ice bound in iron wire, cold mist rising from it, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glutton's Tusk** (relic) - `art/relics/base--relic_gluttons_tusk.png`
   fantasy object illustration of a magical relic called glutton's tusk, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Grave Lily** (relic) - `art/relics/base--relic_grave_lily.png`
+  fantasy object illustration of a magical relic: a single white lily growing from cracked grave soil, softly glowing, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Heart of Rime** (relic) - `art/relics/base--relic_heart_of_rime.png`
   fantasy object illustration of a magical relic called heart of rime, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hearthstone Charm** (relic) - `art/relics/base--relic_hearthstone_charm.png`
   fantasy object illustration of a magical relic: a small smooth hearth stone amulet glowing with warm embers on a leather cord, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Inkwell of Sparks** (relic) - `art/relics/base--relic_inkwell_of_sparks.png`
+  fantasy object illustration of a magical relic: a brass inkwell with crackling blue sparks leaping out of the ink, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Leather Strap** (relic) - `art/relics/base--relic_leather_strap.png`
+  fantasy object illustration of a magical relic: a worn leather strap with an iron buckle, coiled on a workbench, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lotus Band** (relic) - `art/relics/base--relic_lotus_band.png`
   fantasy object illustration of a magical relic called lotus band, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mainspring** (relic) - `art/relics/base--relic_mainspring.png`
   fantasy object illustration of a magical relic called mainspring, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Martyr's Brand** (relic) - `art/relics/base--relic_martyrs_brand.png`
+  fantasy object illustration of a magical relic: a branding iron with a glowing ember-red sigil at its tip, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mason's Level** (relic) - `art/relics/base--relic_masons_level.png`
+  fantasy object illustration of a magical relic: a mason's wooden spirit level with a glowing bubble, set on a carved stone block, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mist Cloak Clasp** (relic) - `art/relics/base--relic_mist_cloak_clasp.png`
+  fantasy object illustration of a magical relic: a silver cloak clasp shaped like a crescent, with soft grey mist pouring from it, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Moth-eaten Page** (relic) - `art/relics/base--relic_motheaten_page.png`
+  fantasy object illustration of a magical relic: a single old parchment page eaten through with moth holes, fading letters crumbling, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mourning Veil** (relic) - `art/relics/base--relic_mourning_veil.png`
+  fantasy object illustration of a magical relic: a sheer black lace veil drifting in the air, silver threads shimmering, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Old Tome** (relic) - `art/relics/base--relic_old_tome.png`
   fantasy object illustration of a magical relic called old tome, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rally Whistle** (relic) - `art/relics/base--relic_rally_whistle.png`
+  fantasy object illustration of a magical relic: a carved bone whistle on a braided cord, little sound waves of light around it, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rift Shard** (relic) - `art/relics/base--relic_rift_shard.png`
   fantasy object illustration of a magical relic called rift shard, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rime Pin** (relic) - `art/relics/base--relic_rime_pin.png`
+  fantasy object illustration of a magical relic: a silver brooch pin crusted with frost, a tiny ice crystal at its head, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rusted Hook** (relic) - `art/relics/base--relic_rusted_hook.png`
   fantasy object illustration of a magical relic called rusted hook, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Scar Salve** (relic) - `art/relics/base--relic_scar_salve.png`
+  fantasy object illustration of a magical relic: a small clay jar of red-brown healing salve with a wooden spatula, bandage strips beside it, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Scrap Sack** (relic) - `art/relics/base--relic_scrap_sack.png`
+  fantasy object illustration of a magical relic: a patched burlap sack overflowing with bent metal scraps and broken parts, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Signal Horn** (relic) - `art/relics/base--relic_signal_horn.png`
   fantasy object illustration of a magical relic called signal horn, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Silent Quill** (relic) - `art/relics/base--relic_silent_quill.png`
+  fantasy object illustration of a magical relic: a black feather quill with no ink, its tip trailing grey dust instead, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Skyroad Map** (relic) - `art/relics/base--relic_skyroad_map.png`
+  fantasy object illustration of a magical relic: a rolled parchment map showing glowing paths through the clouds, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Star Shard** (relic) - `art/relics/base--relic_star_shard.png`
   fantasy object illustration of a magical relic called star shard, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Starforged Anvil** (relic) - `art/relics/base--relic_starforged_anvil.png`
+  fantasy object illustration of a magical relic: a small anvil made of dark metal flecked with starlight, a hammer resting on it, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Stoneroot Heart** (relic) - `art/relics/base--relic_stoneroot_heart.png`
+  fantasy object illustration of a magical relic: a heart-shaped stone wrapped in living roots, a green-gold glow pulsing inside, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sturdy Boots** (relic) - `art/relics/base--relic_sturdy_boots.png`
   fantasy object illustration of a magical relic called sturdy boots, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tidebell** (relic) - `art/relics/base--relic_tidebell.png`
   fantasy object illustration of a magical relic called tidebell, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tinderbox** (relic) - `art/relics/base--relic_tinderbox.png`
+  fantasy object illustration of a magical relic: an open tin tinderbox with flint, steel and a curl of flame, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tinker's Pouch** (relic) - `art/relics/base--relic_tinkers_pouch.png`
+  fantasy object illustration of a magical relic: a leather pouch spilling small gears, springs and copper scraps, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Torn Folio** (relic) - `art/relics/base--relic_torn_folio.png`
   fantasy object illustration of a magical relic called torn folio, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Twin Quill** (relic) - `art/relics/base--relic_twin_quill.png`
   fantasy object illustration of a magical relic called twin quill, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tyrant's Seal** (relic) - `art/relics/base--relic_tyrants_seal.png`
   fantasy object illustration of a magical relic called tyrant's seal, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Unbound Index** (relic) - `art/relics/base--relic_unbound_index.png`
+  fantasy object illustration of a magical relic: a thick book whose spine has burst, loose pages flying out and dissolving into dust, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Vat Core** (relic) - `art/relics/base--relic_vat_core.png`
   fantasy object illustration of a magical relic called vat core, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **War Horn** (relic) - `art/relics/base--relic_war_horn.png`
   fantasy object illustration of a magical relic called war horn, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Warren Lantern** (relic) - `art/relics/base--relic_warren_lantern.png`
+  fantasy object illustration of a magical relic: a squat lantern with many little round windows, each glowing warm orange, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Watch Lantern** (relic) - `art/relics/base--relic_watch_lantern.png`
   fantasy object illustration of a magical relic called watch lantern, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Whetstone** (relic) - `art/relics/base--relic_whetstone.png`
   fantasy object illustration of a magical relic called whetstone, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Winter's Hold** (relic) - `art/relics/base--relic_winters_hold.png`
+  fantasy object illustration of a magical relic: a heavy iron gauntlet clenched around a ball of swirling snow and blue light, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 
 ## Powers (generate at 1024x1024)
 
@@ -689,6 +751,81 @@
   fantasy object illustration of an emblem of a mystical power called wind-up iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Written in the Stars** (power) - `art/powers/base--star_mirela_6.png`
   fantasy object illustration of an emblem of a mystical power called written in the stars, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+
+## Items (generate at 1024x1024)
+
+- **Blood Bandage** (item) - `art/items/base--item_blood_bandage.png`
+  fantasy object illustration of an enchanted trinket: a rolled linen bandage stained deep red, faintly glowing, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Blood Thorn** (item) - `art/items/base--item_blood_thorn.png`
+  fantasy object illustration of an enchanted trinket called blood thorn, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Champion's Crest** (item) - `art/items/base--item_champions_crest.png`
+  fantasy object illustration of an enchanted trinket called champion's crest, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cinder Soul** (item) - `art/items/base--item_cinder_soul.png`
+  fantasy object illustration of an enchanted trinket: a small orb of glowing cinders cupped in a charred stone setting, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cornerstone** (item) - `art/items/base--item_cornerstone.png`
+  fantasy object illustration of an enchanted trinket called cornerstone, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Duelist's Ribbon** (item) - `art/items/base--item_duelists_ribbon.png`
+  fantasy object illustration of an enchanted trinket: a long red ribbon tied around a sword hilt, fluttering, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Echo Rune** (item) - `art/items/base--item_echo_rune.png`
+  fantasy object illustration of an enchanted trinket called echo rune, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ember Heart** (item) - `art/items/base--item_ember_heart.png`
+  fantasy object illustration of an enchanted trinket called ember heart, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Gale Boots** (item) - `art/items/base--item_gale_boots.png`
+  fantasy object illustration of an enchanted trinket: a pair of pale boots wrapped in swirling wind ribbons, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Giant's Pulse** (item) - `art/items/base--item_giants_pulse.png`
+  fantasy object illustration of an enchanted trinket: a large glowing heart-shaped garnet, pulsing with red light, set in rough stone, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hasty Boots** (item) - `art/items/base--item_hasty_boots.png`
+  fantasy object illustration of an enchanted trinket: a pair of light leather boots with small swept-back wing shapes on the heels, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hero's Mantle** (item) - `art/items/base--item_heros_mantle.png`
+  fantasy object illustration of an enchanted trinket called hero's mantle, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ink Stain** (item) - `art/items/base--item_ink_stain.png`
+  fantasy object illustration of an enchanted trinket: a splash of black ink on parchment spreading like a living shadow, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Insight Rune** (item) - `art/items/base--item_insight_rune.png`
+  fantasy object illustration of an enchanted trinket called insight rune, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lantern Wisp** (item) - `art/items/base--item_lantern_wisp.png`
+  fantasy object illustration of an enchanted trinket called lantern wisp, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Last Gift** (item) - `art/items/base--item_last_gift.png`
+  fantasy object illustration of an enchanted trinket called last gift, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lean Build** (item) - `art/items/base--item_lean_build.png`
+  fantasy object illustration of an enchanted trinket called lean build, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Masterwork** (item) - `art/items/base--item_masterwork.png`
+  fantasy object illustration of an enchanted trinket: a finely engraved steel blade guard with gold inlay, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mending Rune** (item) - `art/items/base--item_mending_rune.png`
+  fantasy object illustration of an enchanted trinket called mending rune, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mossy Footing** (item) - `art/items/base--item_mossy_footing.png`
+  fantasy object illustration of an enchanted trinket: a mossy flagstone with tiny ferns growing from its cracks, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Padded Vest** (item) - `art/items/base--item_padded_vest.png`
+  fantasy object illustration of an enchanted trinket called padded vest, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Quickened Gears** (item) - `art/items/base--item_quick_gears.png`
+  fantasy object illustration of an enchanted trinket called quickened gears, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rallying Banner** (item) - `art/items/base--item_rallying_banner.png`
+  fantasy object illustration of an enchanted trinket: a small war banner on a short pole, golden cloth snapping in the wind, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ram Plating** (item) - `art/items/base--item_ram_plating.png`
+  fantasy object illustration of an enchanted trinket: a curved iron shoulder plate shaped like a ram's horned head, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rime Rune** (item) - `art/items/base--item_rime_rune.png`
+  fantasy object illustration of an enchanted trinket: a small flat rune stone coated in frost, carved with a snowflake sign, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Riveted Plate** (item) - `art/items/base--item_riveted_plate.png`
+  fantasy object illustration of an enchanted trinket: a square steel plate studded with round rivets, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Scrapper's Glove** (item) - `art/items/base--item_scrappers_glove.png`
+  fantasy object illustration of an enchanted trinket: a heavy work glove patched with metal plates, holding a bent gear, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Spark Rune** (item) - `art/items/base--item_spark_rune.png`
+  fantasy object illustration of an enchanted trinket: a small flat rune stone carved with a crackling spark sign, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Spellward Charm** (item) - `art/items/base--item_spellward_charm.png`
+  fantasy object illustration of an enchanted trinket: a round silver amulet with a shimmering bubble of light around it, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Surveyor's Stake** (item) - `art/items/base--item_surveyors_stake.png`
+  fantasy object illustration of an enchanted trinket: a wooden surveyor's stake with a red ribbon, planted in earth, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Swift Greaves** (item) - `art/items/base--item_swift_greaves.png`
+  fantasy object illustration of an enchanted trinket called swift greaves, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tempered** (item) - `art/items/base--item_tempered.png`
+  fantasy object illustration of an enchanted trinket called tempered, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Thrift Rune** (item) - `art/items/base--item_thrift_rune.png`
+  fantasy object illustration of an enchanted trinket called thrift rune, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Tidal Rune** (item) - `art/items/base--item_tidal_rune.png`
+  fantasy object illustration of an enchanted trinket: a small flat rune stone of sea-green glass with a swirling wave inside, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Ward Charm** (item) - `art/items/base--item_ward_charm.png`
+  fantasy object illustration of an enchanted trinket called ward charm, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Whetstone** (item) - `art/items/base--item_whetstone.png`
+  fantasy object illustration of an enchanted trinket called whetstone, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 
 ## Adventures (generate at 1152x896)
 

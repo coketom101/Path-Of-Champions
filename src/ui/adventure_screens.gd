@@ -333,6 +333,7 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
 	parent.add_child(col)
+	item_icon(col, item_id, 72)
 	var title = ui._add_label(col, it["name"].to_upper(), 14)
 	UITheme.heading(title, 14, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 2, 800)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -346,6 +347,21 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 	var b = ui._card_widget(col, ui._card_info(shown), mark, card_size, false, on_press, detail)
 	_hover(b, detail)
 	return b
+
+# The item's picture (art/items/<id>), centred, when there is one. Returns the TextureRect or null.
+func item_icon(parent, item_id, side) -> Variant:
+	var tex = ui.CardWidget.texture(ArtFolder.find("items", item_id))
+	if tex == null:
+		return null
+	var icon = TextureRect.new()
+	icon.name = "ItemIcon"
+	icon.texture = tex
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(side, side)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	parent.add_child(icon)
+	return icon
 
 func power_info(id):
 	var p = db().ability_source(id)

@@ -27,8 +27,8 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 
 ## Constellations, relics, items, powers
 - Done: constellations (stars, bonus stars, upgrades, costs, variants, switching); relics (rarities, exclusives, inventory, slots, loadouts); adventure powers (rarities, weights, pools).
-- Partial: regional/celestial scopes (kinds only); content volume (14 relics, 11 adventure powers).
-- Done (0.13): card item system (18 original items for followers, champions, spells, equipment and landmarks; up to 3 per card; stats, keywords, cost, countdown, extra effects, spell doubling, extra abilities; kept through level-ups; starting items from champion levels and stars; item stops, item rewards and shop items; enemy items).
+- Partial: regional/celestial scopes (kinds only); content volume (11 adventure powers). Relics: 62 (0.30 added 31 universal relics built around ten archetypes plus universal, 10 common, 10 rare, 8 epic, 3 legendary).
+- Done (0.13): card item system (36 original items since 0.30, which added 18 archetype items in all four rarities, with their own pictures; for followers, champions, spells, equipment and landmarks; up to 3 per card; stats, keywords, cost, countdown, extra effects, spell doubling, extra abilities; kept through level-ups; starting items from champion levels and stars; item stops, item rewards and shop items; enemy items).
 - Missing: several relic builds per champion; power prerequisites, exclusions, stacking rules; item removal and item upgrades.
 
 ## Adventures and encounters

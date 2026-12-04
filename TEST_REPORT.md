@@ -1,4 +1,7 @@
 # Test report (2026-12-04)
+## Version 0.30 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 2847 checks, 0 failures, 179 tests. New: the 31 relics and 18 items exist with archetypes and the planned rarity spread, every item fits each slot it names, and every adventure offers the new relics. In battle: Rime Pin deals 1 to a Frostbitten enemy once per round; Bramble Clasp counts 2 of 3 survived hits; Crown of Echoes casts the first spell again (a 3-damage bolt kills a 5-health unit); Drowned Bell summons a Wisp and Warren Lantern buffs 4 allies; Tinderbox burns 2 of 3 discards; Skyroad Map only counts Elusive allies; Moth-eaten Page mills 2; Unbound Index waits until the enemy deck is 10 or fewer; Emberheart Reliquary revives 2 in round 5, once. Items: Giant's Pulse, Ink Stain, Rallying Banner, Spark Rune, Scrapper's Glove. Item pictures: found in art/items, shown as an offer icon, counted in Settings. Python: 24 passed.
+
 ## Version 0.29.1 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2736 checks, 0 failures, 175 tests with the 349 pictures in art/; Python 24 passed. Screens checked: a battle, the card library, Idris's roster page and the adventure list all show the new pictures.
 

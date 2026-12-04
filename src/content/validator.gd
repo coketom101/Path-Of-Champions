@@ -314,7 +314,7 @@ func _item(it, extra):
 	if it.has("champion") and not _has(null, it["champion"], extra, "champions"):
 		_err("unknown champion " + str(it["champion"]))
 	for key in it:
-		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again"]:
+		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype"]:
 			_err("unknown field " + str(key))
 
 func _power(p, extra):

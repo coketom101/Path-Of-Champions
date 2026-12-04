@@ -7,6 +7,7 @@ const Vocab = preload("res://src/content/vocabulary.gd")
 const Describe = preload("res://src/content/describe.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
 const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
 	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
@@ -311,6 +312,8 @@ func _preview_info(e):
 			info["subtitle"] = CardView.subtype_line(e)
 	else:
 		info["subtitle"] = str(e.get("rarity", "common")).capitalize() + {"relics": " relic", "items": " item"}.get(kind, " power")
+		if kind in ArtFolder.KINDS:
+			info["art_file"] = ArtFolder.find(kind, e.get("id", ""))
 	return info
 
 # ---------- actions ----------

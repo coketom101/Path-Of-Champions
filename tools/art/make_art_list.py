@@ -21,9 +21,9 @@ NEGATIVE = ("text, letters, words, numbers, watermark, signature, logo, card fra
             "blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head")
 
 # Generate at a size the image models handle well; the game crops to fit, so any size works.
-SIZES = {"cards": "896x1152", "relics": "1024x1024", "powers": "1024x1024", "adventures": "1152x896"}
+SIZES = {"cards": "896x1152", "relics": "1024x1024", "powers": "1024x1024", "items": "1024x1024", "adventures": "1152x896"}
 SHOWN = {"cards": "card art (cropped to the card's art window, top part matters most)",
-         "relics": "relic face (round window)", "powers": "power face (round window)",
+         "relics": "relic face (round window)", "powers": "power face (round window)", "items": "item icon (small square)",
          "adventures": "adventure tile and banner"}
 
 # Hand-written looks for the base champions: who they are, what they wear, the light around them.
@@ -33,6 +33,55 @@ FACE_CLEAR = {"base:champ_grask"}
 
 # Relics and powers whose name alone reads badly as a picture prompt (or names something else).
 OBJECT_LOOKS = {
+    "base:relic_rime_pin": "a silver brooch pin crusted with frost, a tiny ice crystal at its head",
+    "base:relic_glacier_shard": "a jagged pale blue shard of glacier ice bound in iron wire, cold mist rising from it",
+    "base:relic_winters_hold": "a heavy iron gauntlet clenched around a ball of swirling snow and blue light",
+    "base:relic_scar_salve": "a small clay jar of red-brown healing salve with a wooden spatula, bandage strips beside it",
+    "base:relic_bramble_clasp": "a bronze cloak clasp wrapped in thorny bramble, a drop of blood on one thorn",
+    "base:relic_martyrs_brand": "a branding iron with a glowing ember-red sigil at its tip",
+    "base:relic_chalk_circle": "a stick of white chalk resting on a glowing chalk-drawn magic circle on slate",
+    "base:relic_inkwell_of_sparks": "a brass inkwell with crackling blue sparks leaping out of the ink",
+    "base:relic_crown_of_echoes": "a delicate circlet of pale gold with ghostly duplicate outlines echoing around it",
+    "base:relic_leather_strap": "a worn leather strap with an iron buckle, coiled on a workbench",
+    "base:relic_bellows": "an old leather blacksmith's bellows blowing a gust of glowing sparks",
+    "base:relic_starforged_anvil": "a small anvil made of dark metal flecked with starlight, a hammer resting on it",
+    "base:relic_masons_level": "a mason's wooden spirit level with a glowing bubble, set on a carved stone block",
+    "base:relic_cracked_sundial": "a weathered stone sundial split by a crack, light leaking through the crack",
+    "base:relic_ashen_hourglass": "an hourglass filled with falling grey ash and glowing embers",
+    "base:relic_rally_whistle": "a carved bone whistle on a braided cord, little sound waves of light around it",
+    "base:relic_warren_lantern": "a squat lantern with many little round windows, each glowing warm orange",
+    "base:relic_drowned_bell": "a barnacle-covered bronze bell dripping seawater, a faint ghostly wisp rising from it",
+    "base:relic_grave_lily": "a single white lily growing from cracked grave soil, softly glowing",
+    "base:relic_mourning_veil": "a sheer black lace veil drifting in the air, silver threads shimmering",
+    "base:relic_emberheart_reliquary": "an ornate golden reliquary box with a burning heart-shaped ember visible through its glass",
+    "base:relic_motheaten_page": "a single old parchment page eaten through with moth holes, fading letters crumbling",
+    "base:relic_silent_quill": "a black feather quill with no ink, its tip trailing grey dust instead",
+    "base:relic_unbound_index": "a thick book whose spine has burst, loose pages flying out and dissolving into dust",
+    "base:relic_tinkers_pouch": "a leather pouch spilling small gears, springs and copper scraps",
+    "base:relic_scrap_sack": "a patched burlap sack overflowing with bent metal scraps and broken parts",
+    "base:relic_tinderbox": "an open tin tinderbox with flint, steel and a curl of flame",
+    "base:relic_feather_charm": "a charm of three pale grey feathers tied with blue thread, drifting as if weightless",
+    "base:relic_mist_cloak_clasp": "a silver cloak clasp shaped like a crescent, with soft grey mist pouring from it",
+    "base:relic_skyroad_map": "a rolled parchment map showing glowing paths through the clouds",
+    "base:relic_stoneroot_heart": "a heart-shaped stone wrapped in living roots, a green-gold glow pulsing inside",
+    "base:item_spark_rune": "a small flat rune stone carved with a crackling spark sign",
+    "base:item_rime_rune": "a small flat rune stone coated in frost, carved with a snowflake sign",
+    "base:item_tidal_rune": "a small flat rune stone of sea-green glass with a swirling wave inside",
+    "base:item_riveted_plate": "a square steel plate studded with round rivets",
+    "base:item_masterwork": "a finely engraved steel blade guard with gold inlay",
+    "base:item_mossy_footing": "a mossy flagstone with tiny ferns growing from its cracks",
+    "base:item_surveyors_stake": "a wooden surveyor's stake with a red ribbon, planted in earth",
+    "base:item_hasty_boots": "a pair of light leather boots with small swept-back wing shapes on the heels",
+    "base:item_blood_bandage": "a rolled linen bandage stained deep red, faintly glowing",
+    "base:item_ink_stain": "a splash of black ink on parchment spreading like a living shadow",
+    "base:item_scrappers_glove": "a heavy work glove patched with metal plates, holding a bent gear",
+    "base:item_duelists_ribbon": "a long red ribbon tied around a sword hilt, fluttering",
+    "base:item_ram_plating": "a curved iron shoulder plate shaped like a ram's horned head",
+    "base:item_rallying_banner": "a small war banner on a short pole, golden cloth snapping in the wind",
+    "base:item_cinder_soul": "a small orb of glowing cinders cupped in a charred stone setting",
+    "base:item_gale_boots": "a pair of pale boots wrapped in swirling wind ribbons",
+    "base:item_spellward_charm": "a round silver amulet with a shimmering bubble of light around it",
+    "base:item_giants_pulse": "a large glowing heart-shaped garnet, pulsing with red light, set in rough stone",
     "base:relic_hearthstone_charm": "a small smooth hearth stone amulet glowing with warm embers on a leather cord",
 }
 
@@ -247,7 +296,7 @@ def rows_for(pack_dir, prefix_note):
         prompt, what = card_prompt(c, forms)
         rows.append({"category": "cards", "what": what, "id": cid, "name": c["name"], "file": file_for("cards", cid),
                      "size": SIZES["cards"], "shown_as": SHOWN["cards"], "prompt": prompt, "negative": NEGATIVE, "pack": prefix_note})
-    for kind, label in (("relics", "a magical relic"), ("powers", "an emblem of a mystical power")):
+    for kind, label in (("relics", "a magical relic"), ("powers", "an emblem of a mystical power"), ("items", "an enchanted trinket")):
         for r in sorted(load(pack_dir, kind), key=lambda x: x["name"].lower()):
             if isinstance(r.get("art"), dict) and r["art"].get("image"):
                 continue

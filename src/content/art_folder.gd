@@ -1,12 +1,12 @@
 extends RefCounted
-# Drop-in art. A picture named after a card, relic, power or adventure id, put in an "art" folder, replaces the
+# Drop-in art. A picture named after a card, relic, power, card item or adventure id, put in an "art" folder, replaces the
 # code-drawn art; anything without a picture keeps the code art. File names: <kind>/<id with ":" as "--">.<ext>,
 # for example art/cards/base--veyra.png or art/relics/base--relic_whetstone.jpg (tools/art/make_art_list.py
 # lists every name). Folders are checked in this order, first match wins:
 #   1. "art" beside the game's .exe (exported builds)   2. res://art (the project folder; it has a .gdignore,
 #   so Godot doesn't import the pictures)   3. user://art (the game's save-data folder).
 const EXTS = ["png", "jpg", "jpeg", "webp"]
-const KINDS = ["cards", "relics", "powers", "adventures"]
+const KINDS = ["cards", "relics", "powers", "items", "adventures"]
 
 static var _found = {}          # "kind|id" -> path ("" when there is none)
 static var roots_override = []  # tests point this at their own folders
