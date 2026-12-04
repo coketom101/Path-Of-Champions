@@ -98,9 +98,14 @@ func _build_sidebar(side):
 	UITheme.caption(ui._add_label(side, "POWERS AND RELICS", 13))
 	if s["powers"].is_empty() and s.get("relics", []).is_empty():
 		ui._add_label(side, "(none yet)", 13, ui.DIM_COLOR)
+	var shown = {}
 	for id in s["powers"] + s.get("relics", []):
+		if shown.has(id):
+			continue
+		shown[id] = true
 		var p = db().ability_source(id)
-		var l = ui._add_label(side, "%s  -  %s" % [p["name"], p["text"]], 12)
+		var copies = s["powers"].count(id)
+		var l = ui._add_label(side, "%s%s  -  %s" % [p["name"], "" if copies < 2 else " x%d" % copies, p["text"]], 12)
 		l.add_theme_color_override("font_color", {"rare": Color("#8fc0ff"), "epic": Color("#d0a0ff"), "legendary": UITheme.GOLD_BRIGHT}.get(p.get("rarity", "common"), UITheme.TEXT))
 	UITheme.caption(ui._add_label(side, "DECK", 13))
 	var scroll = ScrollContainer.new()
@@ -368,7 +373,7 @@ func item_icon(parent, item_id, side) -> Variant:
 func power_info(id):
 	var p = db().ability_source(id)
 	return {"id": id, "name": p["name"], "kind": "champion" if p.get("rarity", "") in ["epic", "legendary"] else "spell",
-		"type": "power", "text": p["text"], "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else " power"),
+		"type": "power", "text": p["text"], "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else (" %s power" % db().champions[p["champion"]]["name"].get_slice(",", 0) if p.has("champion") and db().champions.has(p["champion"]) and p.get("kind", "") != "star_power" else " power")),
 		"art_file": ArtFolder.find("relics" if db().relics.has(id) else "powers", id)}
 
 func power_face(id):

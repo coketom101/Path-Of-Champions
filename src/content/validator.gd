@@ -382,12 +382,53 @@ func _item(it, extra):
 func _power(p, extra):
 	if not Vocab.RARITIES.has(p.get("rarity", "common")):
 		_err("unknown rarity")
-	if typeof(p.get("abilities")) != TYPE_ARRAY or p["abilities"].is_empty():
+	# A power with only adventure bonuses (on_gain / after_win) may have no abilities.
+	var bonus_only = p.has("on_gain") or p.has("after_win")
+	if typeof(p.get("abilities", [])) != TYPE_ARRAY or (p.get("abilities", []).is_empty() and not bonus_only):
 		_err("needs at least one ability")
 		return
-	_abilities(p["abilities"], extra)
+	_abilities(p.get("abilities", []), extra)
 	if p.has("champion") and not _has(null, p["champion"], extra, "champions"):
 		_err("unknown champion " + str(p["champion"]))
+	_power_rules(p, extra)
+
+# Adventure power rules (src/adventure/adventure_run.gd "power rules").
+const POWER_BONUS_KEYS = ["gold", "heal", "max_nexus", "rerolls", "revives"]
+func _power_rules(p, extra):
+	for c in _ids_list(p.get("champions", []), "champions"):
+		if not _has(null, c, extra, "champions"):
+			_err("unknown champion " + str(c))
+	for x in _ids_list(p.get("excludes", []), "excludes"):
+		if not _has(null, x, extra, "powers"):
+			_err("excludes unknown power " + str(x))
+	if typeof(p.get("requires", [])) != TYPE_ARRAY:
+		_err("requires must be a list")
+	else:
+		for r in p.get("requires", []):
+			if typeof(r) != TYPE_DICTIONARY or r.is_empty():
+				_err("each requirement is an object")
+				continue
+			for k in r:
+				if not k in ["power", "any_power", "deck", "at_least", "powers_at_least"]:
+					_err("unknown requirement " + str(k))
+			if r.has("power") and not _has(null, r["power"], extra, "powers"):
+				_err("requires unknown power " + str(r["power"]))
+			for x in _ids_list(r.get("any_power", []), "any_power"):
+				if not _has(null, x, extra, "powers"):
+					_err("requires unknown power " + str(x))
+	for key in ["weight", "stack"]:
+		if p.has(key) and not (typeof(p[key]) in [TYPE_INT, TYPE_FLOAT] and float(p[key]) >= 0):
+			_err(key + " must be a number of 0 or more")
+	if p.has("synergy") and (typeof(p["synergy"]) != TYPE_DICTIONARY or typeof(p["synergy"].get("deck")) != TYPE_STRING):
+		_err("synergy needs {deck, at_least, times}")
+	for key in ["on_gain", "after_win"]:
+		if p.has(key):
+			if typeof(p[key]) != TYPE_DICTIONARY:
+				_err(key + " must be an object")
+				continue
+			for k in p[key]:
+				if not k in POWER_BONUS_KEYS or not _is_int(p[key][k]):
+					_err("%s: %s is not one of %s with a whole number" % [key, k, ", ".join(PackedStringArray(POWER_BONUS_KEYS))])
 
 func _deck(d, extra):
 	var cards = d.get("cards", {})

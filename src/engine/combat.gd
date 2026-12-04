@@ -1468,17 +1468,22 @@ func _broadcast(p, trigger, info):
 	_fire_powers(p, trigger, info)
 
 func _fire_powers(p, trigger, info):
+	var copies = {}
 	for power_id in players[p]["powers"]:
 		var source = db.ability_source(power_id)
 		if source == null:
 			fail("Unknown power or relic: " + str(power_id))
 			continue
-		var abilities = source["abilities"]
+		# A stacked power (two copies of the same id) fires once per copy, each with its own use limits.
+		var n = int(copies.get(power_id, 0))
+		copies[power_id] = n + 1
+		var tag = power_id if n == 0 else "%s#%d" % [power_id, n + 1]
+		var abilities = source.get("abilities", [])
 		for i in range(abilities.size()):
 			if abilities[i]["trigger"] == trigger:
 				var ctx = {"player": p, "source": -1, "power": power_id}
 				ctx.merge(info, true)
-				events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [power_id, i], "adv_key": "%s:%d" % [power_id, i]})
+				events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [tag, i], "adv_key": "%s:%d" % [tag, i]})
 
 func _resolve_events():
 	if _resolving:

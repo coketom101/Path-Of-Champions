@@ -24,6 +24,15 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 ## Other files
 - decks.json: id, name, cards {id: copies}. Optional: champion (must be in the deck), format. `format: "starter"` marks an adventure starting deck (10-40 cards); other decks must have exactly 30.
 - powers.json: id, name, rarity, text, abilities.
+  - Adventure power rules (powers batch 1, all optional; src/adventure/adventure_run.gd "power rules"):
+    - `universal: true`: joins every adventure's power pool by itself (an adventure can set `"universal_powers": false` to keep only its own list).
+    - `champion` (or `champions`: [ids]): only offered when one of them is your champion, the double-mode second champion or a support champion. Star powers keep `kind: "star_power"` and are never universal.
+    - `requires`: list, all must hold: `{"power": id}`, `{"any_power": [ids]}`, `{"deck": tag, "at_least": n}` (deck cards whose type, keyword, stacks, subtype or ability text names the tag, e.g. "spell", "elusive", "frostbite", "landmark"), `{"powers_at_least": n}`.
+    - `excludes`: [power ids] that block this one (checked both ways).
+    - `weight`: multiplies the adventure's rarity weight (default 1; 0 = never offered at random). `synergy`: `{"deck": tag, "at_least": n, "times": x}` multiplies the weight when the deck fits.
+    - `stack`: how many copies you may hold (default 1). Each copy fires on its own with its own use limits.
+    - `on_gain` / `after_win`: `{gold, heal, max_nexus, rerolls, revives}` applied when taken / after each battle you win (per copy). A power with one of these may have no abilities.
+    - `archetype`: a tag for reports and filters (same tags as relics and items).
 - encounters.json: id, name, description, seed, player/enemy {deck, nexus, powers, personality}. The UI picks a new seed and ignores `seed`.
 - keywords.json: id, name, text; optional abilities (every unit with the keyword runs them), stacking (a count per unit), harmful (Cleanse removes it), ai_value (AI worth per keyword or stack), stat_per_stack {power, health}.
 - pack.json: manifest (not read by the game yet).
