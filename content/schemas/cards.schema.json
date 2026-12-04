@@ -575,6 +575,9 @@
         },
         "without": {
           "$ref": "#/$defs/keyword"
+        },
+        "with_keyword": {
+          "$ref": "#/$defs/keyword"
         }
       },
       "allOf": [

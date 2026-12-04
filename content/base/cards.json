@@ -162,7 +162,9 @@
       "cost": 3,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "omen"
+      ],
       "abilities": [
         {
           "trigger": "on_play",
@@ -174,7 +176,7 @@
           ]
         }
       ],
-      "text": "Play: Draw 1."
+      "text": "Omen. Play: Draw 1."
     },
     {
       "id": "base:colossus",
@@ -1480,7 +1482,9 @@
       "cost": 3,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "grudge"
+      ],
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1495,7 +1499,7 @@
           }
         }
       ],
-      "text": "When an ally dies, draw 1. Once per round."
+      "text": "Grudge. When an ally dies, draw 1. Once per round."
     },
     {
       "id": "base:soul_harvest",
@@ -1524,7 +1528,9 @@
       "cost": 5,
       "power": 4,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "mantle"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1536,7 +1542,7 @@
           ]
         }
       ],
-      "text": "When summoned, revive your most recently dead ally."
+      "text": "Mantle. When summoned, revive your most recently dead ally."
     },
     {
       "id": "base:corvin",
@@ -1783,7 +1789,9 @@
       "cost": 2,
       "power": 2,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "echo_of_legend"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -1796,7 +1804,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 1 Ascension."
+      "text": "Echo of Legend. Round Start: Add 1 Ascension."
     },
     {
       "id": "base:mountain_herb",
@@ -2291,7 +2299,9 @@
       "cost": 3,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "brood"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2303,7 +2313,10 @@
           ]
         }
       ],
-      "text": "When summoned, summon a Morsel."
+      "text": "Brood 1. When summoned, summon a Morsel.",
+      "stacks": {
+        "brood": 1
+      }
     },
     {
       "id": "base:feast",
@@ -2464,7 +2477,9 @@
       "cost": 2,
       "power": 2,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "warcry"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2476,7 +2491,7 @@
           ]
         }
       ],
-      "text": "When summoned, summon a Legion Soldier.",
+      "text": "Warcry. When summoned, summon a Legion Soldier.",
       "subtypes": [
         "soldier"
       ]
@@ -2628,11 +2643,14 @@
       "cost": 1,
       "power": 1,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "spellbound"
+      ],
       "abilities": [],
       "subtypes": [
         "construct"
-      ]
+      ],
+      "text": "Spellbound."
     },
     {
       "id": "base:vat_automaton",
@@ -3564,7 +3582,9 @@
       "cost": 2,
       "power": 1,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "thorns"
+      ],
       "abilities": [
         {
           "trigger": "on_block",
@@ -3576,7 +3596,10 @@
           ]
         }
       ],
-      "text": "When I block: Frostbite the attacker."
+      "text": "Thorns 1. When I block: Frostbite the attacker.",
+      "stacks": {
+        "thorns": 1
+      }
     },
     {
       "id": "base:echo_scribe",
@@ -3690,7 +3713,9 @@
       "cost": 1,
       "power": 1,
       "health": 1,
-      "keywords": [],
+      "keywords": [
+        "momentum"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3703,7 +3728,7 @@
           ]
         }
       ],
-      "text": "When summoned: Forge me 1."
+      "text": "Momentum. When summoned: Forge me 1."
     },
     {
       "id": "base:quench",
@@ -3823,7 +3848,9 @@
       "cost": 2,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "omen"
+      ],
       "abilities": [
         {
           "trigger": "foreseen",
@@ -3838,7 +3865,7 @@
           ]
         }
       ],
-      "text": "When you Foresee, grant me +1|+0."
+      "text": "Omen. When you Foresee, grant me +1|+0."
     },
     {
       "id": "base:glimpse",
@@ -4120,7 +4147,9 @@
       "cost": 3,
       "power": 2,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "undertow"
+      ],
       "abilities": [
         {
           "trigger": "on_block",
@@ -4135,7 +4164,7 @@
           ]
         }
       ],
-      "text": "When I block: Grant me +2|+0 this round."
+      "text": "Undertow. When I block: Grant me +2|+0 this round."
     },
     {
       "id": "base:night_watch",
@@ -4457,7 +4486,9 @@
       "cost": 4,
       "power": 4,
       "health": 5,
-      "keywords": [],
+      "keywords": [
+        "thorns"
+      ],
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -4472,7 +4503,10 @@
           ]
         }
       ],
-      "text": "When you discard a card, grant me +1|+0."
+      "text": "Thorns 1. When you discard a card, grant me +1|+0.",
+      "stacks": {
+        "thorns": 1
+      }
     },
     {
       "id": "base:skarn",
@@ -5119,7 +5153,9 @@
       "cost": 2,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "thorns"
+      ],
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -5140,10 +5176,13 @@
           ]
         }
       ],
-      "text": "When you cast a spell on me, heal your Nexus 2.",
+      "text": "Thorns 1. When you cast a spell on me, heal your Nexus 2.",
       "art": {
         "motif": "sun",
         "hue": 45
+      },
+      "stacks": {
+        "thorns": 1
       }
     },
     {
@@ -5704,7 +5743,9 @@
       "cost": 2,
       "power": 2,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "martyr"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -5726,7 +5767,7 @@
           ]
         }
       ],
-      "text": "When summoned: If an ally has died this battle, grant me +2|+2.",
+      "text": "Martyr. When summoned: If an ally has died this battle, grant me +2|+2.",
       "art": {
         "motif": "lantern",
         "hue": 40

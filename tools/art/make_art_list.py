@@ -46,6 +46,16 @@ FORM_LOOKS = {
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
+    "base:heralds_summons": "a mounted herald raising a long brass trumpet before a castle gate at dawn, banners streaming, a hero's silhouette appearing in the light",
+    "base:fading_double": "a dancer in silver mid-spin, a translucent pale copy of her peeling away from her body, moonlit courtyard",
+    "base:briar_coat": "a warrior's cloak woven of living thorny briars wrapping around his shoulders, small red berries, dark forest",
+    "base:bookwyrm": "full-body character illustration of a long scaled dragon coiled around towering shelves of old books in a candlelit library, spectacles on its snout",
+    "base:pocket_sage": "full-body character illustration of a tiny old scholar with bulging coat pockets stuffed with scrolls and cards, perched on a stack of books",
+    "base:saga_singer": "full-body character illustration of a young bard with a small harp singing beside a campfire, ghostly heroes rising in the smoke",
+    "base:last_standard": "full-body character illustration of a battered knight holding a torn banner upright on a battlefield at dusk, fallen comrades around",
+    "base:starlit_witness": "full-body character illustration of a robed young pilgrim gazing up at a falling star, starlight gathering in her open hands",
+    "base:dawn_choir": "a choir of white-robed singers on a mountain temple terrace at sunrise, golden light pouring around them",
+    "base:hope_torchbearer": "full-body character illustration of a young villager raising a burning torch high in a dark street, faces turning toward the light",
     "base:volley_blade": "a single floating sword made of pale blue light, translucent and glowing, slashing through the night air, motion trail",
     "base:broodling": "full-body character illustration of a small green-shelled hatchling creature with too many legs, just cracked out of a leathery egg in a damp burrow",
     "base:light_fingers": "close-up of a gloved hand lifting a card from the top of a stack on a candlelit tavern table, the other player looking away",
@@ -114,6 +124,8 @@ CARD_LOOKS = {
 
 # Relics and powers whose name alone reads badly as a picture prompt (or names something else).
 OBJECT_LOOKS = {
+    "base:relic_grief_token": "a small black ribbon knotted around a dented silver coin, resting on a stone",
+    "base:relic_saga_medallion": "a bronze medallion engraved with a crowned hero, glowing faintly gold at the rim, on a velvet cloth",
     "expansion1:relic_gallows_lockpick": "a set of slim silver lockpicks on a leather roll, one shaped like a tiny gallows, a gold coin beside them",
     "expansion1:relic_mirrorsteel_sheath": "an ornate sword sheath of polished mirror-bright steel, reflections of floating blades in its surface",
     "expansion1:relic_coalheart_locket": "a heavy iron locket with a glowing coal visible through its cracked lid, warm orange light",

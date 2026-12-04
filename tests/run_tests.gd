@@ -7412,3 +7412,150 @@ func test_keyword_icons_for_every_keyword():
 	box.free()
 	ui.free()
 	completed = true
+
+# ---------- keywords content 2 (cards and relics for the batch 2 keywords) ----------
+func test_kwc2_cards_use_their_keywords():
+	check(db.cards.has("base:thornback_brute") and db.cards.has("base:heralds_summons"), "content 2 cards are in base")
+	var gm = make_game()
+	var brute = put(gm, 0, "base:thornback_brute")
+	var hog = put(gm, 0, "base:bramble_hog")
+	check(gm.stacks_of(brute, "thorns") == 2 and gm.stacks_of(hog, "thorns") == 1, "Thorns 2 and Thorns 1 from the card")
+	# Briar Coat adds 2 Thorns to the chosen ally
+	gm.players[0]["hand"] = ["base:briar_coat"]
+	gm.players[0]["mana"] = 5
+	gm.priority = 0
+	play_on(gm, hog["uid"])
+	check(gm.stacks_of(hog, "thorns") == 3, "Briar Coat: Thorns 1 + 2")
+	# Herald's Summons draws the champion first, then one more card
+	var g2 = make_game()
+	var champ_card = db.champions[db.champions.keys()[0]]["card"]
+	g2.players[0]["deck"] = ["base:recruit", "base:recruit", champ_card, "base:recruit"]
+	g2.players[0]["hand"] = ["base:heralds_summons"]
+	g2.players[0]["mana"] = 5
+	g2.priority = 0
+	play_on(g2)
+	g2._resolve_events()
+	if not g2.stack.is_empty():
+		g2.apply({"type": "pass", "player": 1})
+	check(g2.players[0]["hand"].size() == 2 and g2.players[0]["hand"].has(champ_card), "Herald's Summons: the champion and one more card")
+	# Rally Captain: Inspire buffs champions for good, the others this round
+	var g3 = make_game()
+	var hero = put(g3, 0, champ_card)
+	var friend = put(g3, 0, "base:recruit")
+	var p0 = g3.power_of(hero)
+	var f0 = g3.power_of(friend)
+	g3.summon(0, "base:rally_captain")
+	g3._resolve_events()
+	check(g3.power_of(hero) == p0 + 2 and g3.power_of(friend) == f0 + 1, "Rally Captain: Inspire +1|+1 and +1|+0 this round")
+	# Bookwyrm draws when summoned
+	var g4 = make_game()
+	var before = g4.players[0]["hand"].size()
+	g4.summon(0, "base:bookwyrm")
+	g4._resolve_events()
+	check(g4.players[0]["hand"].size() == before + 1, "Bookwyrm draws 1")
+	for id in ["base:road_crier", "base:briar_coat", "base:glyph_knight"]:
+		check(db.adventures[ADV]["pools"]["cards"].has(id), id + " in the card pool")
+	for id in ["base:relic_heralds_horn", "base:relic_briar_bracer", "base:relic_grief_token"]:
+		check(db.relics.has(id) and db.adventures[ADV]["pools"]["relics"].has(id), id + " in the relic pool")
+	completed = true
+
+func test_kwc2_relics():
+	# Briar Bracer: only the first ally each round gets Thorns 1
+	var gm = make_game([])
+	gm.players[0]["powers"].append("base:relic_briar_bracer")
+	var a = gm.summon(0, "base:recruit")
+	gm._resolve_events()
+	var b = gm.summon(0, "base:recruit")
+	gm._resolve_events()
+	check(gm.stacks_of(a, "thorns") == 1 and gm.stacks_of(b, "thorns") == 0, "Briar Bracer: once per round")
+	completed = true
+
+# ---------- keywords content 3 (Dain, Vessa, Hallam, Ebba; with_keyword targets) ----------
+func test_kwc3_expansion_champions():
+	var d = bundled_db()
+	for key in ["dain", "vessa", "hallam", "ebba"]:
+		var cid = "expansion1:champ_" + key
+		check(d.champions.has(cid), "champion " + cid)
+		check(d.adventure_champions(d.adventures[ADV]).has(cid), key + " can take base adventures")
+		var deck = d.deck_list(d.champions[cid]["starter_deck"])
+		check(deck.size() == 25 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
+		check(d.relics.has(d.champions[cid]["signature_relic"]), key + " signature relic")
+		var gm = Combat.new(d, 21)
+		gm.setup({"player": {"deck": "expansion1:starter_" + key}, "enemy": {"deck": "base:starter_oren"}})
+		var bots = [AIPlayer.new("aggressive", "normal"), AIPlayer.new("midrange", "normal")]
+		var steps = 0
+		while gm.phase != "over" and steps < 3000 and gm.error == "":
+			var p = gm.choices[0]["player"] if not gm.choices.is_empty() else (gm.priority if gm.phase != "mulligan" else (0 if not gm.players[0]["mulligan_done"] else 1))
+			if not gm.apply(bots[p].choose(gm, p)):
+				break
+			gm._settle()
+			steps += 1
+		check(gm.error == "" and gm.phase == "over", key + " bot game ends cleanly (%s, %d steps)" % [gm.error, steps])
+	completed = true
+
+func test_kwc3_level_ups_and_filters():
+	var d = bundled_db()
+	var filler = []
+	for i in range(30):
+		filler.append("base:recruit")
+	# with_keyword: only the targets with that keyword are buffed
+	var gm = Combat.new(d, 5)
+	gm.setup({"player": {"cards": filler}, "enemy": {"cards": filler}})
+	var page = gm.summon(0, "base:oathsworn_page")
+	var plain = gm.summon(0, "base:recruit")
+	gm.events.clear()
+	Effects.run(gm, {"op": "buff", "target": "all_allies", "power": 1, "health": 1, "duration": "permanent", "with_keyword": "legacy"}, {"player": 0, "source": -1})
+	check(gm.power_of(page) == 2 and gm.power_of(plain) == 2, "with_keyword: Legacy page +1, plain Recruit unchanged")
+	check(Describe.effect(d, {"op": "buff", "target": "all_allies", "power": 1, "health": 1, "with_keyword": "legacy"}).contains("all allies with Legacy"), "described with the keyword")
+	# Granting Rivalry marks a Rival straight away
+	var foe = gm.summon(1, "base:troll")
+	gm.events.clear()
+	Effects.run(gm, {"op": "grant_keyword", "target": "chosen", "keyword": "rivalry"}, {"player": 0, "source": -1, "target": plain["uid"]})
+	check(gm.rival_of(plain) == foe, "granted Rivalry marks the strongest enemy")
+	# Hallam: attacks buff Oathbound allies and count Oaths; 3 Oaths level him
+	var hallam = gm.summon(0, "expansion1:hallam")
+	gm.events.clear()
+	var before = gm.power_of(page)
+	gm._queue_unit(hallam, "on_attack", {})
+	gm._resolve_events()
+	check(gm.power_of(page) == before + 1 and gm.players[0]["counters"].get("oaths", 0) == 1, "Hallam: Oathbound +1|+1, 1 Oath")
+	gm.players[0]["counters"]["oaths"] = 3
+	gm._settle()
+	check(hallam["card"] == "expansion1:hallam_2", "Hallam levels after 3 Oaths")
+	# Vessa: Broodlings count; 5 level her; levelled, a dying Broodling hits the enemy Nexus
+	var g2 = Combat.new(d, 5)
+	g2.setup({"player": {"cards": filler}, "enemy": {"cards": filler}})
+	var vessa = g2.summon(0, "expansion1:vessa")
+	for i in range(5):
+		g2.summon(0, "base:broodling")
+	g2._settle()
+	check(g2.players[0]["counters"].get("broodlings", 0) == 5 and vessa["card"] == "expansion1:vessa_2", "Vessa levels after 5 Broodlings")
+	var nexus = g2.players[1]["nexus"]
+	for u in g2.players[0]["board"]:
+		if u["card"] == "base:broodling":
+			u["doomed"] = true
+			break
+	g2._check_deaths()
+	g2._settle()
+	check(g2.players[1]["nexus"] == nexus - 1, "a dying Broodling deals 1 to the enemy Nexus")
+	# Ebba: 4 recruits level her
+	var g3 = Combat.new(d, 5)
+	g3.setup({"player": {"cards": filler}, "enemy": {"cards": filler}})
+	var ebba = g3.summon(0, "expansion1:ebba")
+	g3._settle()
+	check(g3.players[0]["counters"].get("recruited", 0) == 1, "Muster recruits a Recruit from the deck")
+	g3.players[0]["counters"]["recruited"] = 4
+	g3._settle()
+	check(ebba["card"] == "expansion1:ebba_2", "Ebba levels after 4 recruits")
+	# Dain: 2 Rivals defeated
+	var g4 = Combat.new(d, 5)
+	g4.setup({"player": {"cards": filler}, "enemy": {"cards": filler}})
+	var dain = g4.summon(0, "expansion1:dain")
+	g4.players[0]["counters"]["rivals_defeated"] = 2
+	g4._settle()
+	check(dain["card"] == "expansion1:dain_2", "Dain levels after 2 Rivals")
+	for id in ["base:call_out", "base:hatching_swarm", "base:banner_of_oaths", "base:muster_horn"]:
+		check(db.adventures[ADV]["pools"]["cards"].has(id), id + " in the card pool")
+	for id in ["base:relic_duelists_tally", "base:relic_recruiting_drum"]:
+		check(db.adventures[ADV]["pools"]["relics"].has(id), id + " in the relic pool")
+	completed = true

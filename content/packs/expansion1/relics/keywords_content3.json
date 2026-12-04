@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_feud_ledger",
+      "name": "Feud Ledger",
+      "rarity": "epic",
+      "text": "Dain only. When you summon an ally with Rivalry, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "rivalry"
+            }
+          ]
+        }
+      ],
+      "archetype": "rivalry",
+      "champion": "expansion1:champ_dain"
+    },
+    {
+      "id": "expansion1:relic_amber_clutch",
+      "name": "Amber Clutch",
+      "rarity": "epic",
+      "text": "Vessa only. The first time an ally dies each round, summon a Broodling.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:broodling"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "archetype": "brood",
+      "champion": "expansion1:champ_vessa"
+    },
+    {
+      "id": "expansion1:relic_oakheart_signet",
+      "name": "Oakheart Signet",
+      "rarity": "epic",
+      "text": "Hallam only. When you summon an ally with Oathbound, grant it Legacy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "legacy",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "oathbound"
+            }
+          ]
+        }
+      ],
+      "archetype": "oathbound",
+      "champion": "expansion1:champ_hallam"
+    },
+    {
+      "id": "expansion1:relic_marshals_baton",
+      "name": "Marshal's Baton",
+      "rarity": "epic",
+      "text": "Ebba only. Round Start: If you have no allies, recruit a unit that costs 2 or less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "archetype": "muster",
+      "champion": "expansion1:champ_ebba"
+    }
+  ]
+}

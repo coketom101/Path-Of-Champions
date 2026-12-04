@@ -514,3 +514,9 @@ Thomas asked for an art list and a free AI art tool.
 - ArtFolder kind "keywords" and ArtFolder.keyword_icon(id) (plain ids are base). The hover keyword boxes show the icon beside the name; Settings counts keyword icons. Card faces still list keywords as text (left for the battle board rework).
 - New keywords need a GLYPHS entry and an icon: run keyword_icons.py, generate_art.py --backend openai --quality low on that CSV, then shrink_art.py --only keywords.
 - Verified: test_keyword_icons_for_every_keyword and test_keyword_icon_list_covers_every_keyword.
+
+## Keywords content 2 and keyword spread 1 (2026-12-04, branch claude/project-thread-mx4zlp)
+- tools/keywords_content2.py: 35 base cards for the batch 2 keywords (two or more units per keyword, plus Herald's Summons, Fading Double and Briar Coat) and 6 universal relics (Herald's Horn, Saga Medallion, Briar Bracer, Grief Token, Omen Candle, Scavenger's Sack). Fragment files content/base/<kind>/keywords_content2.json; all in every adventure's card and relic pools.
+- tools/keyword_spread1.py: 17 keyword-less base units got a keyword that fits what they already do (for example Greyhollow Sentinel Undertow, Gluttonous Grub Brood 1, Fen Revenant Mantle, Veil Squire Oathbound). Stats unchanged.
+- Coverage (tools/keyword_audit.py): 117 of 188 collectible base units carry a keyword (62%, target 60-70%); a Python test keeps it at 60% or more.
+- Verified: test_kwc2_cards_use_their_keywords, test_kwc2_relics, test_keyword_audit_runs.
