@@ -422,6 +422,7 @@ Thomas asked for an art list and a free AI art tool.
 - Tokens: base:volley_blade (Spectral Blade), base:broodling in content/base/cards/keywords_batch1.json.
 - Next: supporting cards, relics and champions for each new keyword, spreading unused keywords onto cards, keyword icons, then keyword batch 2.
 - Verified: 3293 checks, 0 failures, 209 tests (block "keywords batch 1": 5 tests); Python 33 passed; validator OK.
+
 ## Roster batch 8 (2026-12-04): Aldous, Mordaunt, Corra, Liesl
 - Four more champions from docs/designs/champion_designs_pipeline1.md, original names, text and looks, no engine changes. Source tools/roster_batch8.py (fragment files content/base/<kind>/roster_batch8.json); all four join every adventure.
   - Aldous Graymourn of Duskmarrow (pay with your own Nexus): Toll cards take health from your Nexus (never below 1) and count it as Toll; Ledger of Years hits for the Toll paid, Duskmarrow Collector and Last Coin get Lifesteal once your Nexus is at 10 or less. Levels at 8 Toll into a 6|5 Gloom Lifesteal that gives allies Gloom and drains with them.
@@ -430,3 +431,14 @@ Thomas asked for an art list and a free AI art tool.
   - Liesl Vantorre of Loomhaven (created cards): Augment champion who Conjures; Loose Threads, Pattern Apprentice and Tapestry Golem make cards, Fray the Edges counts them. Levels at 7 cards created; levelled she makes created cards cheaper and Conjures a unit each Round Start.
 - Tuning from the design (the JSON wins): Mordaunt 4|5 and levels at 3 Dread, cheaper Fog Lullaby, sturdier Fog Lamb and Moor Hound (he won 1 of 60 at first); Corra's threshold is 5 cards, her buff is +1|+1, she draws when short, Magpie Fence replaces a draw spell (0 of 60 at first); Liesl levels at 7 and Tapestry Golem makes one Thread.
 - Bot sims, The Ashen Road, level 10, 60 runs each: Aldous 23, Mordaunt 32, Corra 21, Liesl 36 (roster median about 17).
+
+## Roster batch 9 (2026-12-04): Maren, Anselm, Oswin
+- The last three champions of docs/designs/champion_designs_pipeline1.md, original names, text and looks. Source tools/roster_batch9.py (fragment files content/base/<kind>/roster_batch9.json); all three join every adventure. Base roster cap is 40 (Thomas, via the coordinator): after batch 10 (Rosalind, Hesper) new champions go into content packs.
+  - Maren Quillwater of Wellmoor (healing): every heal adds Mended (only real heals count); heals all allies 1 at Round End. Levels at 6 Mended into Maren, the Water Answers: heals also deal 1 to the enemy Nexus (twice each round), Round End heals 2.
+  - Anselm Rook of Ebbmarch (recall and replay): Turning Tide recalls an ally 1 cheaper and adds a Return; Tide-Pilot, Dockside Recruiter and Salt Cache have When summoned effects worth replaying. Levels at 3 Returns; levelled, every ally you summon gets +1|+1.
+  - Oswin Drownbell of Brinechapel (self-Toss and Deep): Tosses your own deck, never below 8 cards; Sunken Toll and Low Tide Prayer get stronger at 15 cards or fewer. Levels after 12 Tossed.
+- AI: recalling your own unit now scores well when the unit has a When summoned or Play effect and you have the mana to replay it (AIPlayer._worth_replaying); otherwise it is still avoided.
+- Tuning from the design (the JSON wins): Maren 2|3, levels at 6, levelled ping twice a round and no Lifesteal, Tidewell Rite costs 5 (she won 46 of 60 at first); Anselm 3|3 and levels at 3 Returns (13 of 60 at first).
+- Bot sims, The Ashen Road, level 10, 60 runs each: Maren 30, Anselm 23, Oswin 33 (roster median about 17).
+- Art: 33 pictures (cards medium, relics and star powers low); spend logged in /mnt/project-files/art/spend_log.csv.
+

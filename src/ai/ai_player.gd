@@ -294,6 +294,12 @@ func _amount(c, p, e, target, key = "amount"):
 	# Power Fantasy scales damage and healing sizes (public information)
 	return c.effect_amount(p, n) if key == "amount" and Effects.SCALED_OPS.has(e.get("op", "")) else n
 
+# Recalling your own unit pays off when it has a When summoned or Play effect to use again and you can afford to replay it.
+func _worth_replaying(c, p, u):
+	var card = c.card(u["card"])
+	var replay = card.get("abilities", []).any(func(a): return a.get("trigger", "") in ["on_summon", "on_play"])
+	return replay and c.players[p]["mana"] >= card.get("cost", 0)
+
 func _score_effect(c, p, e, target, depth = 0):
 	var u = c.find_unit(target)
 	var mine = u != null and c.board_ids(p).has(target)
@@ -317,7 +323,7 @@ func _score_effect(c, p, e, target, depth = 0):
 			if u == null:
 				return -1.0
 			if mine:
-				return -2.0
+				return 1.5 if e["op"] == "recall" and _worth_replaying(c, p, u) else -2.0
 			return _value(c, u) * (0.6 if e["op"] == "recall" else 0.3 * c.card(u["card"]).get("abilities", []).size() + 0.5)
 		"obliterate":
 			return -5.0 if (u == null or mine) else _value(c, u)

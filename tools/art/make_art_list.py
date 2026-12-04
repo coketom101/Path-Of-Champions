@@ -70,6 +70,14 @@ CARD_LOOKS = {
     "base:magpie_fence": "full-body character illustration of a sly thin man in a patched velvet coat lined with stolen silver spoons, a magpie on his shoulder",
     "base:pattern_apprentice": "full-body character illustration of a young weaver girl holding glowing silver threads that float around her like ribbons",
     "base:tapestry_golem": "full-body character illustration of a tall figure stepping out of a woven tapestry, its body made of embroidered cloth and loose threads",
+    "base:spring_warden": "full-body character illustration of a stout bath-house guard in a steam-damp linen tunic holding a round copper shield, hot springs behind",
+    "base:bathhouse_orderly": "full-body character illustration of a cheerful young orderly carrying towels and a steaming copper kettle through a lantern-lit bath-house",
+    "base:dockside_recruiter": "full-body character illustration of a loud dockhand with a rolled list and a brass bell, waving sailors aboard on a busy pier",
+    "base:tide_pilot": "full-body character illustration of a sea pilot woman in an oilskin coat holding a long harpoon, standing on a ship's prow in spray",
+    "base:salt_cache": "a small wooden crate of glittering sea salt on a wet pier, a faint blue glow rising from it",
+    "base:tidecell_novice": "full-body character illustration of a young barefoot monk in a soaked brown habit holding a small hand bell, ankle-deep in sea water",
+    "base:drowned_choir": "full-body character illustration of three pale drowned choristers singing under green water, seaweed drifting from their robes",
+    "base:barnacled_abbot": "full-body character illustration of a huge old abbot crusted with barnacles and coral, rising from the sea floor holding a crozier",
     "base:barrowback_titan": "full-body character illustration of a colossal horned beast of earth and rock with grassy burial mounds on its back, "
                              "striding across a wide steppe as the ground cracks",
 }
@@ -82,6 +90,9 @@ OBJECT_LOOKS = {
     "base:relic_shepherds_bell": "a small dented sheep bell on a leather strap, wisps of pale fog spilling out of it",
     "base:relic_pawnbrokers_scale": "a small brass balance scale with mismatched keepsakes on each pan, a ring and a pocket watch",
     "base:relic_silver_shuttle": "a silver weaving shuttle trailing a glowing thread that curls into the shape of a tiny bird",
+    "base:relic_copper_lancet": "a small copper surgeon's lancet in an open leather case, wisps of steam curling around it",
+    "base:relic_harbour_logbook": "a salt-stained harbour logbook with a brass compass pressed into its cover, a rope bookmark",
+    "base:relic_cracked_abbey_bell": "a cracked bronze abbey bell lying on the sea floor, small fish swimming through the crack, green light",
     "base:relic_moss_grown_bell": "an old iron bell overgrown with green moss and tiny ferns, hanging from a knotted rope",
     "base:relic_cornerstone_chisel": "a worn steel stonemason's chisel with an amber rune carved into its handle, resting on a block of granite",
     "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
@@ -162,6 +173,15 @@ CHAMPION_LOOKS = {
     "base:champ_liesl": ("a young woman weaver with braided auburn hair and a thread-covered apron, sitting at a great loom whose cloth glows with "
                          "starlit patterns",
                          "the weaver with silver threads streaming from her hands as woven animals and people step out of a glowing tapestry"),
+    "base:champ_maren": ("a lean middle-aged woman physician with steam-curled black hair tied in a linen wrap, rolled sleeves, a copper lancet and a "
+                         "leather ledger on her belt, standing waist-deep in a steaming stone bath-house pool lit by lanterns",
+                         "the steam rising around her in luminous spirals shaped like waves, the pool glowing teal, her ledger open and every page lit"),
+    "base:champ_anselm": ("a weathered harbourmaster man in his fifties with a close-cropped grey beard, a long navy oilskin coat and a brass spyglass, "
+                          "standing on a wet pier at low tide with beached boats stretching far out on the mudflats",
+                          "the tide rushing back in a great silver wave behind him, ships lifting off the mud, his coat snapping in the wind"),
+    "base:champ_oswin": ("an old monk with a long white beard tangled with seaweed, a barnacle-crusted brown habit, gripping a thick bell rope in a "
+                         "flooded stone bell tower, green underwater light and drifting bubbles all around",
+                         "a huge bronze bell swinging in the deep water above him, rings of pale green light spreading through the sea, shadowy ships overhead"),
     "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
                          "hermit figures, walking slowly across a wide windswept steppe at dawn",
                          "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),
