@@ -1033,6 +1033,7 @@ func music_request() -> Dictionary:
 func _clear_screen():
 	set_mood("screen")
 	_queue_music()
+	screen_root.modulate.a = 1.0
 	for child in screen_root.get_children():
 		child.hide()
 		child.queue_free()
@@ -1105,6 +1106,7 @@ var hand_widgets = []   # hand index -> CardWidget
 var hand_holder = null
 var target_widgets = {} # uid -> widget for every unit and landmark (arrow snapping, drops)
 var play_origin = {}    # {"card", "rect"} of the card you just played, so it flies from your hand
+var restored_hover = null  # a hand card lifted by _restore_hover after a rebuild
 
 func _refresh():
 	if screen != "combat":
@@ -1119,7 +1121,19 @@ func _refresh():
 	nexus_widgets = [null, null]
 	hand_widgets = []
 	target_widgets = {}
+	# The old screen stays on top until the new one has been laid out and its animations have taken hold,
+	# so nothing jumps for a frame (dead units vanishing, survivors in their new slots).
+	var stale = null
+	if is_inside_tree() and effects_level() != "off" and not fx_before.is_empty() and is_same(fx_game, game):
+		stale = Control.new()
+		stale.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stale.z_index = 30
+		add_child(stale)
+		for child in screen_root.get_children():
+			child.reparent(stale)
 	_clear_screen()
+	if stale != null:
+		screen_root.modulate.a = 0.0   # the new screen shows when the old one goes
 	set_mood("battle")
 	var layout = VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 4)
@@ -1149,7 +1163,7 @@ func _refresh():
 	if tutorial != null:
 		_tutorial_panel()
 	_sounds_from_changes()
-	_plan_fx(old_rects)
+	_plan_fx(old_rects, stale)
 	_remember_state()
 	if not intro.is_empty():
 		if is_inside_tree() and effects_level() == "full":
@@ -1797,7 +1811,7 @@ func _float_number(parent, text, color):
 	parent.add_child(f)
 
 # Animations for what changed since the last render (see battle_fx.gd).
-func _plan_fx(old_rects):
+func _plan_fx(old_rects, stale = null):
 	if not is_same(fx_game, game):
 		fx_game = game   # a new or rebuilt battle (undo, replay, restart): nothing to animate yet
 		fx_seen = game.fx.size()
@@ -1806,25 +1820,62 @@ func _plan_fx(old_rects):
 	fx_seen = game.fx.size()
 	last_fx_plan = BattleFx.plan(fx_before, BattleFx.snapshot(game), events, effects_level())
 	if last_fx_plan.is_empty() or not is_inside_tree():
+		if stale != null:
+			stale.queue_free()
+		screen_root.modulate.a = 1.0
+		if is_inside_tree():
+			_restore_hover.call_deferred()
 		return
 	BattleFx.hold(last_fx_plan, unit_widgets, nexus_widgets)
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.z_index = 15
 	screen_root.add_child(layer)
-	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate(), play_origin)
+	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate(), play_origin, stale)
 	play_origin = {}
 
-func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}):
+func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null):
 	if not is_instance_valid(layer):
+		if is_instance_valid(stale):
+			stale.queue_free()
+		screen_root.modulate.a = 1.0
 		return
 	await get_tree().process_frame   # let the new screen lay out first
+	if is_instance_valid(stale):
+		stale.queue_free()
+	screen_root.modulate.a = 1.0
+	_restore_hover()
 	if is_instance_valid(layer):
 		# spells show in the middle of the table, between the two rows of units
 		var center = Vector2.ZERO
 		if is_instance_valid(board_rows[0]) and is_instance_valid(board_rows[1]):
 			center = (board_rows[0].get_global_rect().get_center() + board_rows[1].get_global_rect().get_center()) / 2.0
 		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center, origin)
+
+# The screen is rebuilt after each move, so the hand card under the pointer is lifted again straight away
+# instead of waiting for the pointer to move.
+func _restore_hover():
+	if not is_inside_tree() or screen != "combat" or (is_instance_valid(aim) and aim.dragging):
+		return
+	var mp = get_global_mouse_position()
+	for i in range(hand_widgets.size() - 1, -1, -1):
+		var w = hand_widgets[i]
+		if is_instance_valid(w) and w.get_global_rect().has_point(mp):
+			w._hover(true)
+			restored_hover = w
+			return
+
+# Drops a lift made by _restore_hover once the pointer leaves the card (Godot never saw it enter).
+func check_restored_hover():
+	if restored_hover == null:
+		return
+	if not is_instance_valid(restored_hover):
+		restored_hover = null
+		return
+	if not restored_hover.get_global_rect().has_point(get_global_mouse_position()):
+		if not restored_hover.held:
+			restored_hover._hover(false)
+		restored_hover = null
 
 func _fx_card(card_id, card_size) -> Variant:
 	if game == null or not db.cards.has(card_id):

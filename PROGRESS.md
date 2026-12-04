@@ -407,3 +407,10 @@ Thomas asked for an art list and a free AI art tool.
 - Bot sims, The Ashen Road, level 10, 60 runs each: Garrow 17, Ilse 25, Kettu 28 (whole roster today 0-52, median about 17).
 - Art: CHAMPION_LOOKS, CARD_LOOKS and OBJECT_LOOKS entries added and the 35 pictures generated (OpenAI, cards medium, relics and star powers low), shrunk to display size in art/; originals in /mnt/project-files/art/generated/. Spend is logged in /mnt/project-files/art/spend_log.csv.
 - tools/art/generate_art.py: with --out pointing somewhere other than art/, pictures the game's art folder already has are now skipped too (--include-game-art makes them anyway). An empty scratch folder had made it redraw 47 existing champion cards.
+
+
+## Live board (2026-12-04): strike by strike, no jumps between moves
+- Strike by strike: each strike in Combat.fx now records what it left behind ("hp" for a unit, "nx" for a Nexus; UI-only, not cloned or saved). BattleFx.plan makes one hit per strike that lands, each starting where the last one left the number, so two attackers tick the Nexus down twice instead of once; anything else (Overwhelm spill, Last Breath, healing) lands once the fighting is over. Strikes are 0.28 s apart (was 0.2) so each one reads. Big single strikes still freeze and shake.
+- No jumps: with effects on, the old battle screen stays on top (reparented to a holder) while the new one is laid out hidden; the swap happens in the same frame the animations take hold, so dead units no longer vanish and survivors no longer jump for a frame.
+- Hover kept: after a move, the hand card under the pointer is lifted again straight away (main._restore_hover; dropped when the pointer leaves).
+- Verified: tests below; frame captures checked for the combat, drag and play arc.
