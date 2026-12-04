@@ -258,7 +258,7 @@
           ]
         }
       ],
-      "text": "When you play a landmark, grant all allies +1|+1 and add 1 Cornerstone. Round End: Deal 1 to the enemy Nexus for each landmark you have. Level up: 4 Cornerstones.",
+      "text": "When you play a landmark, grant all allies +1|+1 and add 1 Cornerstone. Round End: Deal 1 to the enemy Nexus for each landmark you have. Level up: 5 Cornerstones.",
       "champion": true,
       "token": true,
       "art": {
@@ -267,7 +267,7 @@
       },
       "level_up": {
         "counter": "cornerstones",
-        "at_least": 4,
+        "at_least": 5,
         "into": "base:hollis_3"
       }
     },

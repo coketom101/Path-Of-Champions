@@ -116,7 +116,7 @@ func test_items_follow_into_the_final_form():
 	check(d.materialize(l2) and d.cards[l2]["level_up"]["into"] == "base:veyra_3@base:item_champions_crest", "second level-up keeps it too")
 	var gm = game(d)
 	var u = runner.put(gm, 0, id)
-	gm.players[0]["counters"]["allies_survived_damage"] = 8
+	gm.players[0]["counters"]["allies_survived_damage"] = d.cards["base:veyra_2"]["level_up"]["at_least"]
 	gm._settle()
 	check(u["card"] == "base:veyra_3@base:item_champions_crest", "both level-ups happen at once with the item: " + u["card"])
 	check(gm.has_kw(u, "tough") and gm.has_kw(u, "regeneration"), "item keyword and final form keyword")

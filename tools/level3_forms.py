@@ -267,7 +267,7 @@ DESIGNS = [
                     ab("ally_summoned", [perm("event_unit", 1, 1)])],
          look="in a vast vault lit by a thousand floating lanterns, each one holding a small sleeping flame shaped like a person"),
     dict(frm=[B + "hollis_2"], id=B + "hollis_3", name="Hollis, Builder of Roads", power=7, health=8, keywords=["tough"],
-         level=("cornerstones", 4, "4 Cornerstones"),
+         level=("cornerstones", 5, "5 Cornerstones"),
          l2_text="When you play a landmark, grant all allies +1|+1 and add 1 Cornerstone. Round End: Deal 1 to the enemy Nexus for each landmark you have.",
          l2_abilities=[ab("card_played", [counter("cornerstones")], [is_type("landmark")])],
          text="When you play a landmark, grant all allies +1|+1 and draw 1. Round End: Deal 2 to the enemy Nexus for each landmark you have.",

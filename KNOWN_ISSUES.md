@@ -163,3 +163,7 @@
 
 ## Quenna on Nightmare Crown (2026-12-04)
 - In bot runs Quenna still loses most Nightmare Crown runs at The Feast Lord (g1): at round 5 she often has a much bigger board and the boss is untouched, so the bot seems not to attack there. Not investigated further; may be an AI attack decision with Challenger/Vulnerable rather than a card problem.
+
+## Second level-ups (2026-12-04)
+- Eternus has no level-up by design (playing him wins), so he has no final form.
+- With all six stars some final forms arrive in most Nightmare battles (star head starts count toward the same counters, for example Grask, Oriel, Brannoc, Hesper); in short Nightmare battles others rarely arrive (Sola, Tibbet, the twins, Tova). Watch these if second level-ups feel too common or too rare.
