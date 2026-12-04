@@ -1,28 +1,16 @@
-"""Keyword spread 1: gives existing keyword-less base units a keyword that fits what they already do, so more of the
-collection carries keywords (Thomas's target: 60-70% of collectible units). Stats stay the same unless noted.
+"""Keyword spread 1: gives a few existing keyword-less units the keyword their champion's deck wants (Brood for Vessa,
+Oathbound for Hallam and Seren, Ember for Brannoc). The regional cards already brought coverage past Thomas's 60-70%
+target, so the wider spread was dropped. Stats stay the same.
 Run once; it skips cards that already have the keyword. The JSON wins after tuning."""
 import glob
 import json
 
 # id: (keyword, stacks or 0, why)
 SPREAD = {
-    "base:lab_drone": ("spellbound", 0, "a tinkerer's drone that sparks when spells fly"),
-    "base:scribe": ("omen", 0, "reads ahead before it writes"),
-    "base:watchful_sentry": ("thorns", 1, "a blocker that punishes attackers"),
-    "base:greyhollow_sentinel": ("undertow", 0, "a blocker that sends small attackers home"),
-    "base:lantern_keeper": ("grudge", 0, "already cares when allies die"),
-    "base:ember_pilgrim": ("martyr", 0, "a pilgrim who gives their life for the hero"),
-    "base:rubble_golem": ("thorns", 1, "a heap of jagged stone"),
-    "base:dominion_recruiter": ("warcry", 0, "a drill shout when the champion charges"),
-    "base:fen_revenant": ("mantle", 0, "a revenant that takes up the fallen's power"),
-    "base:sky_monk": ("echo_of_legend", 0, "a monk who rises with the champion"),
-    "base:apprentice_smith": ("momentum", 0, "a young smith who swings harder every time"),
-    "base:omen_reader": ("omen", 0, "pays off its own Foresee"),
     "base:gluttonous_grub": ("brood", 1, "a grub that bursts into hatchlings"),
     "base:echo_duelist": ("oathbound", 0, "Seren's duelist follows the champion in"),
     "base:veil_squire": ("oathbound", 0, "a squire sworn to the champion"),
     "base:bellows_hand": ("ember", 1, "keeps a little fire for itself"),
-    "base:hearth_guard": ("thorns", 1, "a guard in a spiked hearth-iron coat"),
 }
 
 

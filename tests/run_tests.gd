@@ -7544,11 +7544,12 @@ func test_kwc3_level_ups_and_filters():
 	var g3 = Combat.new(d, 5)
 	g3.setup({"player": {"cards": filler}, "enemy": {"cards": filler}})
 	var ebba = g3.summon(0, "expansion1:ebba")
+	g3.summon(0, "base:drill_yard_sergeant")
 	g3._settle()
-	check(g3.players[0]["counters"].get("recruited", 0) == 1, "Muster recruits a Recruit from the deck")
-	g3.players[0]["counters"]["recruited"] = 4
+	check(g3.players[0]["counters"].get("recruited", 0) == 1 and g3.players[0]["board"].size() == 3, "Muster recruits a Recruit from the deck")
+	g3.players[0]["counters"]["recruited"] = 5
 	g3._settle()
-	check(ebba["card"] == "expansion1:ebba_2", "Ebba levels after 4 recruits")
+	check(ebba["card"] == "expansion1:ebba_2", "Ebba levels after 5 recruits")
 	# Dain: 2 Rivals defeated
 	var g4 = Combat.new(d, 5)
 	g4.setup({"player": {"cards": filler}, "enemy": {"cards": filler}})
