@@ -301,6 +301,12 @@ func node_details(n):
 		var nexus = int(foe.get("nexus", 20)) + int(run().adventure().get("mutators", {}).get("enemy_nexus", 0))
 		var grown = run().enemy_nexus_bonus(nexus)
 		lines.append("Enemy: %s, Nexus %d%s" % [deck_name, nexus + grown, (" (+%d for your strength)" % grown) if grown > 0 else ""])
+		var growth = run().enemy_power_growth()
+		if growth > 0.0:
+			var mult = run().enemy_power_mult(growth)
+			var gems = run().enemy_extra_gems(growth)
+			lines.append("Enemy grows with your powers: stats +%d%%, effects +%d%%%s" % [int(round((mult["unit_stats"] - 1.0) * 100)),
+				int(round((mult["effects"] - 1.0) * 100)), (", +%d starting mana" % gems) if gems > 0 and not foe.has("gems") else ""])
 		var fx = run().node_effect(n)
 		if fx != "":
 			lines.append("Enemy effect: %s - %s" % [db().ability_source(fx)["name"], db().ability_source(fx)["text"].trim_prefix("Enemy effect. ")])

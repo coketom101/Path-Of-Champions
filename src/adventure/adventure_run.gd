@@ -455,6 +455,13 @@ func encounter_config():
 	for key in ["gems", "spell_mana", "hand", "board", "ai_weights"]:
 		if foe.has(key):
 			enemy[key] = foe[key].duplicate() if typeof(foe[key]) == TYPE_ARRAY else foe[key]
+	# Enemy stats, effects and starting gems that grow with the powers you hold (off unless the adventure sets it).
+	var growth = enemy_power_growth()
+	if growth > 0.0:
+		enemy["power_mult"] = enemy_power_mult(growth)
+		var extra_gems = enemy_extra_gems(growth)
+		if extra_gems > 0 and not foe.has("gems"):
+			enemy["gems"] = 1 + extra_gems
 	var player_powers = state["powers"] + state.get("relics", [])
 	for pw in mut.get("player_powers", []):
 		if not player_powers.has(pw):
@@ -462,7 +469,7 @@ func encounter_config():
 	# Power Fantasy: the level frozen into this battle when it started (main.start_run_battle), else the run's.
 	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
 	return {"name": n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
-		"node_effect": effect, "enemy_nexus_bonus": grown,
+		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers,
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
@@ -526,6 +533,12 @@ func is_midboss(n):
 # battles stay real fights while your deck feels powerful. Percent of the enemy's Nexus, per thing you hold,
 # capped at "max". An adventure can change any of these with "enemy_scaling" ({"max": 0} turns it off).
 const ENEMY_SCALING = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
+# enemy_scaling "stats_from_powers" (off unless an adventure sets it; Nightmares do): with x = clamp((powers held -
+# start) / per, 0, max), enemy unit and champion stats are multiplied by 1 + stats * x, enemy effect numbers by
+# 1 + effects * x, and the enemy starts with round(gems * min(x, 1)) extra mana gems unless the foe sets its own.
+# It multiplies the Power Fantasy enemy numbers (Combat setup side "power_mult"), so Story stays easier than Normal.
+# Tuned by the star powers thread (2026-12-04): start 3.5 keeps max-star Nightmare runs around 14 of 20 wins.
+const STATS_FROM_POWERS = {"start": 3.5, "per": 4.0, "max": 1.1, "stats": 0.9, "effects": 0.45, "gems": 2}
 
 func enemy_scaling():
 	var out = ENEMY_SCALING.duplicate()
@@ -534,7 +547,31 @@ func enemy_scaling():
 		for k in own:
 			if out.has(k):
 				out[k] = own[k]
+		var sfp = own.get("stats_from_powers", null)
+		if typeof(sfp) == TYPE_DICTIONARY:
+			var full = STATS_FROM_POWERS.duplicate()
+			for k in sfp:
+				if full.has(k):
+					full[k] = float(sfp[k])
+			out["stats_from_powers"] = full
 	return out
+
+# x in the stats_from_powers rule (0 when the adventure does not use it).
+func enemy_power_growth() -> float:
+	var sfp = enemy_scaling().get("stats_from_powers", null)
+	if sfp == null or float(sfp["per"]) <= 0.0:
+		return 0.0
+	var held = float(state.get("powers", []).size())
+	return clamp((held - float(sfp["start"])) / float(sfp["per"]), 0.0, max(0.0, float(sfp["max"])))
+
+func enemy_power_mult(growth) -> Dictionary:
+	var sfp = enemy_scaling().get("stats_from_powers", STATS_FROM_POWERS)
+	var stats = 1.0 + float(sfp["stats"]) * growth
+	return {"unit_stats": stats, "champion_stats": stats, "effects": 1.0 + float(sfp["effects"]) * growth}
+
+func enemy_extra_gems(growth) -> int:
+	var sfp = enemy_scaling().get("stats_from_powers", STATS_FROM_POWERS)
+	return int(round(float(sfp["gems"]) * min(growth, 1.0)))
 
 func run_items():
 	var n = 0

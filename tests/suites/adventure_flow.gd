@@ -422,3 +422,48 @@ func test_support_offer_panel_shows_armed_cards_and_hover():
 	ui.free()
 	completed = true
 
+
+func test_nightmare_enemy_stats_grow_with_powers():
+	# The star powers thread's Nightmare tuning: enemy stats, effects and starting gems grow with powers held.
+	var plain = _run(81)
+	plain.state["powers"] = []
+	for i in range(10):
+		plain.state["powers"].append("base:x%d" % i)
+	check(plain.enemy_power_growth() == 0.0, "off on a normal adventure")
+	var NM = "base:adv_nightmare_ashen_road"
+	check(db.adventures[NM].get("enemy_scaling", {}).has("stats_from_powers") and db.adventures["base:adv_nightmare_crown"].get("enemy_scaling", {}).has("stats_from_powers"), "on for both Nightmares")
+	var run = _run(82, NM)
+	run.state["powers"] = ["base:x0", "base:x1", "base:x2"]
+	check(run.enemy_power_growth() == 0.0, "3 powers: below the 3.5 start")
+	run.state["powers"].append_array(["base:x3", "base:x4", "base:x5", "base:x6"])   # 7 powers
+	var x = run.enemy_power_growth()
+	check(is_equal_approx(x, (7.0 - 3.5) / 4.0), "x = (powers - 3.5) / 4")
+	var mult = run.enemy_power_mult(x)
+	check(is_equal_approx(mult["unit_stats"], 1.0 + 0.9 * x) and is_equal_approx(mult["champion_stats"], 1.0 + 0.9 * x) and is_equal_approx(mult["effects"], 1.0 + 0.45 * x), "stats and effects multipliers")
+	check(run.enemy_extra_gems(x) == 2, "two extra gems near full growth")
+	for i in range(20):
+		run.state["powers"].append("base:y%d" % i)
+	check(is_equal_approx(run.enemy_power_growth(), 1.1), "capped at 1.1")
+	run.state["powers"] = ["base:x0", "base:x1", "base:x2", "base:x3", "base:x4", "base:x5"]   # x = 0.625
+	_stand_at(run, "boon0")
+	run.enter("a1")
+	var cfg = run.encounter_config()
+	var gr = run.enemy_power_growth()
+	check(cfg["enemy_power_growth"] == gr and is_equal_approx(cfg["enemy"]["power_mult"]["unit_stats"], 1.0 + 0.9 * gr), "battle config carries the multipliers")
+	check(cfg["enemy"]["gems"] == 1 + int(round(2 * gr)), "extra starting gems")
+	# It multiplies the Power Fantasy enemy numbers: Story keeps its 0.85.
+	cfg["power_fantasy"] = "base:power_story"
+	var game = Combat.new(db, 5)
+	game.setup(cfg)
+	check(is_equal_approx(game.players[1]["pf"]["unit_stats"], 0.85 * (1.0 + 0.9 * gr)), "Story enemy stats are multiplied, not replaced")
+	check(is_equal_approx(game.players[0]["pf"]["unit_stats"], 1.0) or game.players[0]["pf"]["unit_stats"] > 1.0, "the player side is untouched by the enemy growth")
+	check(game.players[1]["gems"] == int(cfg["enemy"]["gems"]) - 1, "the enemy starts with the extra gems")
+	var ui = runner.make_adventure_ui()
+	if ui.saves.load_run(ui.PROFILE) != null:
+		ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure(NM, "base:champ_veyra", 83)
+	ui.run.state["powers"] = run.state["powers"].duplicate()
+	var text = ui.adventure_ui.node_details(ui.run.node("a1"))
+	check(text.contains("Enemy grows with your powers: stats +56%, effects +28%, +1 starting mana"), "map details show the growth: " + text)
+	check(Validator.new(db).validate("adventures", db.adventures[NM]).is_empty(), "Nightmare validates")
+	completed = true

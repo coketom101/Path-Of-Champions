@@ -6423,6 +6423,16 @@
       "art": {
         "motif": "skull",
         "hue": 350
+      },
+      "enemy_scaling": {
+        "stats_from_powers": {
+          "start": 3.5,
+          "per": 4,
+          "max": 1.1,
+          "stats": 0.9,
+          "effects": 0.45,
+          "gems": 2
+        }
       }
     },
     {
@@ -7558,6 +7568,16 @@
       "art": {
         "motif": "skull",
         "hue": 330
+      },
+      "enemy_scaling": {
+        "stats_from_powers": {
+          "start": 3.5,
+          "per": 4,
+          "max": 1.1,
+          "stats": 0.9,
+          "effects": 0.45,
+          "gems": 2
+        }
       }
     }
   ]
