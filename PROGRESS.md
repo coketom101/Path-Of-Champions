@@ -306,3 +306,8 @@ Thomas asked for an art list and a free AI art tool.
 - The art list now has 349 rows (22 new) with hand-written original looks for both.
 - tests/run_tests.gd accepts TEST_FILTER to re-run only some tests.
 - Verified: 2736 checks, 0 failures, 175 tests; Python 24 passed; bot sims above; roster screens checked.
+
+## Version 0.29.1 (2026-12-04): card art
+- All 349 entries of the art list now have a painted picture (made with OpenAI's image API in a separate thread; Thomas approved the style): 216 cards and champion forms, 31 relics, 95 powers and 7 adventures, in art/. They replace the code-drawn art everywhere the game shows them. Pictures were shrunk to display size (91 MB to 50 MB); the originals are kept in the project files.
+- make_art_list.py now carries the three prompt fixes from that run (a clearer face for Grask's ascended form, Tamsin's "clockwork contraptions", and a described hearth-stone amulet for Hearthstone Charm instead of its name).
+- Verified: 2736 checks, 0 failures; Python 24 passed; screens checked.

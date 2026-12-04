@@ -28,6 +28,14 @@ SHOWN = {"cards": "card art (cropped to the card's art window, top part matters 
 
 # Hand-written looks for the base champions: who they are, what they wear, the light around them.
 # Original characters; keep them clearly their own (no resemblance to any existing franchise character).
+# Ascended forms whose first pictures hid the face (the OpenAI run, 2026-12-04).
+FACE_CLEAR = {"base:champ_grask"}
+
+# Relics and powers whose name alone reads badly as a picture prompt (or names something else).
+OBJECT_LOOKS = {
+    "base:relic_hearthstone_charm": "a small smooth hearth stone amulet glowing with warm embers on a leather cord",
+}
+
 CHAMPION_LOOKS = {
     "base:champ_idris": ("a tall, thin archivist woman in her sixties with silver hair pinned up with ink-stained quills, a long grey coat "
                          "with deep pockets full of loose pages, standing between endless dim bookshelves while torn pages drift around her",
@@ -48,7 +56,7 @@ CHAMPION_LOOKS = {
                           "ice obelisks rising from a frozen lake behind her",
                           "her mouth exhaling a blizzard, eyes glowing ice blue, the frozen lake cracking around her"),
     "base:champ_tamsin": ("a young tinkerer woman with goggles pushed up in curly hair, brass mechanical gauntlet, a satchel of "
-                          "ticking clockwork bombs, in a workshop full of gears and teal steam",
+                          "whirring clockwork contraptions, in a workshop full of gears and teal steam",
                           "standing atop a giant clockwork engine, gears orbiting her like planets"),
     "base:champ_corvin": ("a gaunt gravedigger in a tattered green coat with a lantern and a spade, crows on his shoulders, "
                           "misty swamp graveyard with leaning headstones",
@@ -73,7 +81,7 @@ CHAMPION_LOOKS = {
                               "the construct refined, sleek armour plates of polished amber, glowing yellow veins"),
     "base:champ_grask": ("a scarred grey-bearded steppe warrior in heavy furs and a ram-horned iron helmet, a huge two-handed axe, "
                          "wind-swept grassland under a red dusk",
-                         "the warrior unchained, broken shackles on his wrists, red steam rising from his wounds"),
+                         "the warrior unchained, broken shackles on his wrists, thin red steam rising from his wounds, clear readable silhouette"),
     "base:champ_velzhar": ("a tall robed figure whose hood hides everything but one great violet eye, tendrils of shadow at the hem, "
                            "a tear in reality glowing purple behind it",
                            "the figure grown vast, many smaller eyes opening along the rift around it"),
@@ -207,7 +215,8 @@ def card_prompt(card, forms):
         champ, n = forms[card["id"]]
         if champ in CHAMPION_LOOKS:
             base, up = CHAMPION_LOOKS[champ]
-            subject = "heroic character portrait of " + base + ("" if n == 0 else ", ascended form: " + up + (", even mightier" if n > 1 else ""))
+            lead = "heroic character portrait of " if not (n > 0 and champ in FACE_CLEAR) else "heroic character portrait, face clearly visible and well lit, of "
+            subject = lead + base + ("" if n == 0 else ", ascended form: " + up + (", even mightier" if n > 1 else ""))
             return join(subject, cues, motif, palette, STYLE), "champion"
         subject = "heroic character portrait of a fantasy champion called the %s" % card["name"].split(",")[-1].strip()
         return join(subject, cues, motif, palette, STYLE), "champion"
@@ -242,7 +251,8 @@ def rows_for(pack_dir, prefix_note):
         for r in sorted(load(pack_dir, kind), key=lambda x: x["name"].lower()):
             if isinstance(r.get("art"), dict) and r["art"].get("image"):
                 continue
-            subject = join("fantasy object illustration of %s called %s, centered on a dark background" % (label, r["name"].lower()),
+            what = ("%s: %s" % (label, OBJECT_LOOKS[r["id"]])) if r["id"] in OBJECT_LOOKS else ("%s called %s" % (label, r["name"].lower()))
+            subject = join("fantasy object illustration of %s, centered on a dark background" % what,
                            {"common": "", "rare": "faint blue glow", "epic": "intense purple glow",
                                            "legendary": "blazing golden glow"}.get(r.get("rarity", ""), ""))
             rows.append({"category": kind, "what": kind[:-1], "id": r["id"], "name": r["name"], "file": file_for(kind, r["id"]),

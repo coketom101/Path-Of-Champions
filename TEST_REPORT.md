@@ -1,4 +1,7 @@
 # Test report (2026-12-04)
+## Version 0.29.1 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 2736 checks, 0 failures, 175 tests with the 349 pictures in art/; Python 24 passed. Screens checked: a battle, the card library, Idris's roster page and the adventure list all show the new pictures.
+
 ## Version 0.29 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2736 checks, 0 failures, 175 tests. New: Idris (When summoned the enemy loses its top card and 1 page is counted; Blot Out adds 2; she levels up at 10 pages; levelled, Round End with an empty enemy deck wins "for the last page"; Lost Chapter draws 2 only at 10 or fewer enemy cards) and Sefa (Pyre Offering kills an ally and draws 2, the Kindling Acolyte's Last Breath heals 2; Round End revives the most recent dead ally and counts 1 Rekindled; nothing dead, nothing happens; she levels up at 2 Rekindled; Ember Pilgrim is 2|2, or 4|4 once an ally has died). Python: 24 passed (content valid, the art list covers the new cards). Bot sims, 20 games each against Veyra, Brisa, Hessa and Oren starters: Idris 16-4, 20-0, 4-16, 3-17 (54%); Sefa 19-1, 11-9, 14-6, 5-15 (61%). The first versions won 68 and 23 of 80 and were retuned.
 
