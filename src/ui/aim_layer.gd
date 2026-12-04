@@ -34,6 +34,8 @@ func _init():
 
 func _process(delta):
 	_phase = fmod(_phase + delta * 1.6, 1.0)
+	if host != null:
+		host.check_restored_hover()
 	if dragging or not _arrow_source().is_empty():
 		queue_redraw()
 

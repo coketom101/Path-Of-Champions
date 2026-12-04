@@ -685,7 +685,7 @@ func _strike_attacker(a, defender):
 		if strike_power(att) <= 0:
 			return
 		var dealt = damage_nexus(defender, strike_power(att))
-		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt})
+		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"]})
 		_lifesteal(att, dealt)
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1)
@@ -700,7 +700,7 @@ func _strike(source, target, amount = -1):
 	if strike_power(source) <= 0:
 		return
 	var dealt = damage_unit(target, amount, false)
-	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt})
+	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target)})
 	_lifesteal(source, dealt)
 	_queue_unit(source, "on_strike", {})
 	if health_of(target) <= 0:

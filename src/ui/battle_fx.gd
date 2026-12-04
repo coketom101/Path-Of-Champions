@@ -5,7 +5,7 @@ extends RefCounted
 # plan() is plain data and tested headless. The "effects" setting picks how much runs:
 #   full: everything (lunges, fly-ins, shakes, the cast card); reduced: flashes and fades only; off: nothing.
 
-const STRIKE_GAP = 0.2      # seconds between one strike and the next in a combat
+const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
 const LUNGE_OUT = 0.22      # and back
 const CAST_GAP = 0.45
@@ -58,6 +58,7 @@ static func plan(before, after, events, level):
 	# strikes in combat: the attacker lunges at its target, the target flashes when hit
 	var n = 0
 	var prev = {}
+	var landed = {}        # uid or "nexus0"/"nexus1" -> [{at, to}] for each strike, in order (strike by strike)
 	for e in events:
 		if e.get("t") != "strike":
 			continue
@@ -70,6 +71,10 @@ static func plan(before, after, events, level):
 		var key = ("nexus%d" % e["nexus"]) if e.has("nexus") else e["dst"]
 		if not impact.has(key):
 			impact[key] = at + (LUNGE_IN if full else 0.0)
+		if e.has("hp") or e.has("nx"):
+			if not landed.has(key):
+				landed[key] = []
+			landed[key].append({"at": at + (LUNGE_IN if full else 0.0), "to": int(e.get("hp", e.get("nx", 0)))})
 		if full:
 			var step = {"anim": "lunge", "at": at, "uid": e["src"]}
 			if e.has("nexus"):
@@ -84,7 +89,9 @@ static func plan(before, after, events, level):
 		var now = after["units"][uid]
 		if before["units"].has(uid):
 			var was = before["units"][uid]["health"]
-			if now["health"] < was:
+			if landed.has(uid):
+				_strike_steps(out, "hit", "heal", "uid", uid, was, now["health"], landed[uid], struck, full)
+			elif now["health"] < was:
 				var dmg = was - now["health"]
 				out.append({"anim": "hit", "at": impact.get(uid, after_cast), "uid": uid, "amount": dmg, "shake": full,
 					"size": hit_size(dmg), "from": was, "to": now["health"], "stop": full and dmg >= HIT_STOP_MIN})
@@ -105,7 +112,9 @@ static func plan(before, after, events, level):
 	out.append({"anim": "settle", "at": settle})
 	for p in range(2):
 		var d = after["nexus"][p] - before["nexus"][p]
-		if d < 0:
+		if landed.has("nexus%d" % p):
+			_strike_steps(out, "nexus_hit", "nexus_heal", "side", p, before["nexus"][p], after["nexus"][p], landed["nexus%d" % p], struck, full)
+		elif d < 0:
 			out.append({"anim": "nexus_hit", "at": impact.get("nexus%d" % p, after_cast), "side": p, "amount": -d, "shake": full,
 				"size": hit_size(-d), "from": before["nexus"][p], "to": after["nexus"][p],
 				"quake": quake_for(-d) if full else 0.0, "stop": full and -d >= NEXUS_STOP_MIN})
@@ -116,6 +125,30 @@ static func plan(before, after, events, level):
 		if e.get("t") == "level_up" and after["units"].has(e["uid"]):
 			out.append({"anim": "level_up", "at": max(struck if n > 0 else 0.0, after_cast) + 0.1, "uid": e["uid"], "big": full})
 	return out
+
+# Strike by strike: one hit per strike that lands, each taking the number from where the last one left it,
+# then whatever else changed it (Overwhelm spill, Last Breath, healing) lands once the fighting is over.
+static func _strike_steps(out, hurt, heal, key, id, was, final, hits, struck, full):
+	var cur = was
+	for h in hits:
+		if h["to"] < cur:
+			_change_step(out, hurt, key, id, cur, h["to"], h["at"], full)
+			cur = h["to"]
+	if final < cur:
+		_change_step(out, hurt, key, id, cur, final, struck, full)
+	elif final > cur:
+		var st = {"anim": heal, "at": struck, key: id, "amount": final - cur, "from": cur, "to": final}
+		out.append(st)
+
+static func _change_step(out, anim, key, id, from, to, at, full):
+	var amount = from - to
+	var st = {"anim": anim, "at": at, key: id, "amount": amount, "shake": full, "size": hit_size(amount), "from": from, "to": to}
+	if anim == "nexus_hit":
+		st["quake"] = quake_for(amount) if full else 0.0
+		st["stop"] = full and amount >= NEXUS_STOP_MIN
+	else:
+		st["stop"] = full and amount >= HIT_STOP_MIN
+	out.append(st)
 
 # "normal", "big" or "huge": how a damage number of this size is drawn.
 static func hit_size(amount):
@@ -134,7 +167,13 @@ static func duration(steps):
 # Health and Nexus numbers keep their old values until each hit lands, so nothing is spoiled in advance.
 # Called on the new widgets straight away, before the first frame is drawn; play() lands the new values.
 static func hold(steps, widgets, orbs):
+	var held = {}
 	for s in steps:
+		var hk = ("n%d" % s["side"]) if s["anim"].begins_with("nexus") else str(s.get("uid", ""))
+		if s["anim"] in ["hit", "heal", "nexus_hit", "nexus_heal"]:
+			if held.has(hk):
+				continue
+			held[hk] = true
 		if s["anim"] == "summon" and is_instance_valid(widgets.get(s["uid"])):
 			widgets[s["uid"]].modulate.a = 0.0   # shown by play() when it arrives
 		elif s["anim"] in ["hit", "heal"] and s.has("from"):

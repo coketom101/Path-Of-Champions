@@ -5961,6 +5961,42 @@ func test_feel_drag_to_play_and_aim():
 	check(ui.play_origin.get("card") == "base:recruit" and ui.play_origin.has("rect"), "its hand position is kept for the play arc")
 	completed = true
 
+# ---------- live board: strike by strike ----------
+func test_strike_by_strike_plans():
+	# two unblocked attackers: the Nexus number ticks down once per strike, not all at once
+	var gm = make_game()
+	var a = put(gm, 0, "base:recruit")
+	var b = put(gm, 0, "base:recruit")
+	var before = BattleFx.snapshot(gm)
+	var start = gm.fx.size()
+	check(gm.apply({"type": "attack", "player": 0, "attackers": [{"attacker": a["uid"]}, {"attacker": b["uid"]}]}), "two attack")
+	gm.apply({"type": "block", "player": 1, "blocks": {}})
+	gm.apply({"type": "pass", "player": 0})
+	var events = gm.fx.slice(start)
+	check(events.filter(func(e): return e.get("t") == "strike" and e.has("nx")).size() == 2, "each Nexus strike records the Nexus after it")
+	var hits = BattleFx.plan(before, BattleFx.snapshot(gm), events, "full").filter(func(s): return s["anim"] == "nexus_hit")
+	check(hits.size() == 2, "one Nexus hit per strike")
+	check(hits[0]["from"] == 20 and hits[0]["to"] == 18 and hits[1]["from"] == 18 and hits[1]["to"] == 16, "each hit starts where the last one left off")
+	check(hits[1]["at"] > hits[0]["at"], "the second lands after the first")
+	# a blocked fight: the blocker's strike back records the attacker's health after it
+	gm = make_game()
+	a = put(gm, 0, "base:recruit")
+	a["health"] = 5
+	var blk = put(gm, 1, "base:recruit")
+	before = BattleFx.snapshot(gm)
+	start = gm.fx.size()
+	fight(gm, a, blk)
+	var back = gm.fx.slice(start).filter(func(e): return e.get("t") == "strike" and e.get("dst") == a["uid"])
+	check(back.size() == 1 and back[0]["hp"] == gm.health_of(a), "a strike records its target's health after it")
+	var ah = _fx_find(BattleFx.plan(before, BattleFx.snapshot(gm), gm.fx.slice(start), "full"), "hit", "uid", a["uid"])
+	check(ah != null and ah["from"] == 5 and ah["to"] == gm.health_of(a), "the attacker's hit lands its new health")
+	# hold() keeps the first value when one widget is hit twice
+	var orb = HudWidgetsT.nexus(16, 20, true)
+	BattleFx.hold(hits, {}, [null, orb])
+	check(orb.value == 20, "held at the value before the first strike")
+	orb.free()
+	completed = true
+
 # ---------- windows build ----------
 const SmokeTest = preload("res://src/build/smoke_test.gd")
 
