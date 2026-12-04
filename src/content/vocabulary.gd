@@ -193,3 +193,7 @@ static func default_param(kind) -> Variant:
 		"conditions":
 			return [{"type": "event_unit_is_champion"}]
 	return ""
+
+# Music slots (content/base/music.json, src/content/music_library.gd): where a track can play.
+# victory and defeat are stingers that play once; the rest loop.
+const MUSIC_SLOTS = ["menu", "map", "battle", "boss", "final_boss", "victory", "defeat", "shop", "healer"]

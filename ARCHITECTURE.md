@@ -27,7 +27,8 @@ SaveSystem (user://profiles)
 | Sandbox lab and profile | src/ui/sandbox_screen.gd (+ Combat sandbox actions) |
 | Card library (rules / screen) (0.24) | src/content/card_library.gd, src/ui/cards_screen.gd |
 | Play local setup (0.24) | src/ui/local_screen.gd |
-| Sound effects and music, generated in code (0.24) | src/ui/sound.gd |
+| Sound effects, generated in code (0.24) | src/ui/sound.gd |
+| Music: track choice (no UI, tested) and crossfading player | src/content/music_library.gd, src/ui/music_player.gd, content/base/music.json, assets/music |
 | Tournaments: round robin and brackets (rules / screen) (0.28) | src/sim/tournament.gd, src/ui/tournament_screen.gd |
 | Battle animations: plans from what changed between renders (0.27) | src/ui/battle_fx.gd (Combat.fx records plays, casts, strikes) |
 | Drop-in art folder; art list and batch generator (0.26.1) | src/content/art_folder.gd, tools/art/ |

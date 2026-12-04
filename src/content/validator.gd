@@ -30,6 +30,22 @@ static func valid_image_path(path):
 			return false
 	return true
 
+# Music files: a relative path to an .ogg, at most one folder deep ("music/theme.ogg" in a pack,
+# "core/menu_main.ogg" in the base game), lowercase letters, digits, _ and -; nothing outside the folder.
+static func valid_music_path(path):
+	if typeof(path) != TYPE_STRING or path.length() > 80 or path.get_extension() != "ogg":
+		return false
+	var parts = path.get_basename().split("/")
+	if parts.size() > 2:
+		return false
+	for part in parts:
+		if part == "":
+			return false
+		for ch in part:
+			if not ((ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") or ch == "_" or ch == "-"):
+				return false
+	return true
+
 static func valid_id(id):
 	if typeof(id) != TYPE_STRING:
 		return false
@@ -87,6 +103,8 @@ func validate(kind, entry, extra = {}) -> Array:
 			_constellation(entry, extra)
 		"adventures":
 			_adventure(entry, extra)
+		"music":
+			_music(entry)
 		"keywords":
 			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
 			if typeof(entry.get("text")) != TYPE_STRING:
@@ -376,10 +394,53 @@ func _encounter(e, extra):
 					var t = db.cards.get(cid, extra.get("cards", {}).get(cid, {})).get("type", "")
 					if not t in ["unit", "landmark"]:
 						_err("%s can only start on the board as a unit or landmark" % cid)
+	if e.has("music"):
+		_music_ref(e["music"], "music", extra)
 	if not Vocab.AI_LEVELS.has(e.get("enemy", {}).get("ai_level", "normal")):
 		_err("ai_level must be easy, normal or hard")
 	if not Vocab.PERSONALITIES.has(e.get("enemy", {}).get("personality", "midrange")):
 		_err("unknown AI personality")
+
+func _music(m):
+	if not valid_music_path(m.get("file")):
+		_err("file must be a relative path to an .ogg file, like music/theme.ogg")
+	for key in ["author", "license"]:
+		if typeof(m.get(key, "")) != TYPE_STRING or m.get(key, "") == "":
+			_err("needs %s (who made it and under which licence)" % key)
+	for slot in _ids_list(m.get("slots", []), "slots"):
+		if not Vocab.MUSIC_SLOTS.has(slot):
+			_err("unknown music slot %s (one of %s)" % [slot, Vocab.MUSIC_SLOTS])
+	_ids_list(m.get("regions", []), "regions")
+	_ids_list(m.get("adventures", []), "adventures")
+	if m.has("loop") and typeof(m["loop"]) != TYPE_BOOL:
+		_err("loop must be true or false")
+	if m.has("loop_offset") and (not typeof(m["loop_offset"]) in [TYPE_INT, TYPE_FLOAT] or float(m["loop_offset"]) < 0.0 or float(m["loop_offset"]) > 3600.0):
+		_err("loop_offset must be 0 to 3600 seconds")
+	if m.has("volume_db") and (not typeof(m["volume_db"]) in [TYPE_INT, TYPE_FLOAT] or abs(float(m["volume_db"])) > 24.0):
+		_err("volume_db must be -24 to 24")
+	for key in m:
+		if not key in ["id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "loop", "loop_offset", "volume_db", "notes"]:
+			_err("unknown field " + str(key))
+
+# An encounter, map node or adventure slot picks music by track id or by slot name ("boss" uses the boss pool).
+func _music_ref(v, w, extra):
+	if typeof(v) != TYPE_STRING or not (Vocab.MUSIC_SLOTS.has(v) or _has(null, v, extra, "music")):
+		_err("%s: unknown music %s (a track id or one of %s)" % [w, str(v), Vocab.MUSIC_SLOTS])
+
+func _adventure_music(am, extra):
+	if typeof(am) != TYPE_DICTIONARY:
+		_err("music must be an object of slot: track")
+		return
+	for slot in am:
+		if slot == "region":
+			if typeof(am[slot]) != TYPE_STRING:
+				_err("music region must be text")
+		elif not Vocab.MUSIC_SLOTS.has(slot):
+			_err("unknown music slot " + str(slot))
+		else:
+			var list = am[slot] if typeof(am[slot]) == TYPE_ARRAY else [am[slot]]
+			for id in list:
+				_music_ref(id, "music " + slot, extra)
 
 func _champion(c, extra):
 	_card_ref(c.get("card", ""), extra, true)
@@ -503,6 +564,11 @@ func _adventure(a, extra):
 		for other in _ids_list(req.get("completed", []), "unlock completed"):
 			if not _has(null, other, extra, "adventures") and other != a.get("id", ""):
 				_err("unlock needs unknown adventure " + str(other))
+	if a.has("music"):
+		_adventure_music(a["music"], extra)
+	for n in a.get("nodes", []) if typeof(a.get("nodes")) == TYPE_ARRAY else []:
+		if typeof(n) == TYPE_DICTIONARY and n.has("music"):
+			_music_ref(n["music"], "node %s music" % str(n.get("id", "?")), extra)
 	var mut = a.get("mutators", {})
 	if typeof(mut) != TYPE_DICTIONARY:
 		_err("mutators must be an object")

@@ -95,3 +95,6 @@ Rules:
 
 ## Drop-in art (0.26.1)
 Any card, relic, power or adventure can get a picture without editing content: save it as `art/<kind>/<id with ":" as "--">.png` (or .jpg, .jpeg, .webp), where kind is cards, relics, powers or adventures. For example, `art/cards/base--veyra.png` or `art/relics/custom--my_relic.jpg`. The game looks in an `art` folder next to the exported .exe, then the project's `art/`, then `user://art`. A drop-in picture wins over a pack's `art.image`. Settings > Art > Reload art picks up new files. `tools/art/make_art_list.py` lists every name with a prompt for each, `tools/art/generate_art.py` makes them with ComfyUI on your own PC, and `tools/art/HOW_TO.md` explains the steps.
+
+## Music in packs (2026-12-04)
+Put .ogg files in your pack folder (for example `music/swamp_theme.ogg`) and list them in the pack's `music.json` with their composer and licence (see CONTENT_SCHEMA.md). Give a track `slots` to add it to a pool ("battle", "boss"...), or `regions` to make it the map music of adventures in that region. Your adventures can name tracks for any slot with `"music": {"map": "mypack:swamp_theme", "boss": "mypack:swamp_boss"}`, and a single battle can set `"music"` on its map node or encounter. Every loaded track appears on the Credits screen. Only use music you are allowed to share.

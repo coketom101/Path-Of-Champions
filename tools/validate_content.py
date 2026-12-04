@@ -417,6 +417,45 @@ def validate_modes(modes, power_ids):
             errs += [f"{mid}: unknown power {p}" for p in m.get(key, []) if p not in power_ids]
     return errs
 
+MUSIC_SLOTS = {"menu", "map", "battle", "boss", "final_boss", "victory", "defeat", "shop", "healer"}
+MUSIC_FIELDS = {"id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "loop", "loop_offset", "volume_db", "notes"}
+MUSIC_LICENSES = {"CC0", "CC-BY 3.0", "CC-BY 4.0", "CC-BY-SA 3.0", "CC-BY-SA 4.0", "OGA-BY 3.0", "Own work"}
+
+def validate_music(music, folder, adventures=(), encounters=()):
+    """Music tracks (files under `folder`), and the music that adventures, map nodes and encounters pick."""
+    errs, ids = [], set()
+    for m in music:
+        mid = m.get("id", "?")
+        if mid in ids:
+            errs.append(f"duplicate music {mid}")
+        ids.add(mid)
+        errs += [f"{mid}: unknown field {k}" for k in m if k not in MUSIC_FIELDS]
+        for k in ("name", "author", "license", "file"):
+            if not isinstance(m.get(k), str) or not m[k]:
+                errs.append(f"{mid}: needs {k}")
+        f = m.get("file", "")
+        if isinstance(f, str) and (not f.endswith(".ogg") or ".." in f or f.startswith("/") or not (folder / f).is_file()):
+            errs.append(f"{mid}: file {f} must be an .ogg in {folder}")
+        if m.get("license") not in MUSIC_LICENSES:
+            errs.append(f"{mid}: licence {m.get('license')} is not one of {sorted(MUSIC_LICENSES)}")
+        if m.get("license", "CC0") != "CC0" and not m.get("source_url"):
+            errs.append(f"{mid}: a licence that needs credit needs source_url")
+        errs += [f"{mid}: unknown slot {s}" for s in m.get("slots", []) if s not in MUSIC_SLOTS]
+        if not isinstance(m.get("loop", True), bool) or not 0 <= float(m.get("loop_offset", 0)) <= 3600:
+            errs.append(f"{mid}: loop must be true/false and loop_offset 0-3600 seconds")
+    ok = lambda v: isinstance(v, str) and (v in ids or v in MUSIC_SLOTS)
+    for a in adventures:
+        am = a.get("music", {})
+        for slot, v in am.items():
+            if slot == "region":
+                continue
+            if slot not in MUSIC_SLOTS:
+                errs.append(f"{a['id']}: unknown music slot {slot}")
+            errs += [f"{a['id']}: unknown music {x}" for x in (v if isinstance(v, list) else [v]) if not ok(x)]
+        errs += [f"{a['id']} node {n.get('id')}: unknown music {n['music']}" for n in a.get("nodes", []) if "music" in n and not ok(n["music"])]
+    errs += [f"{e['id']}: unknown music {e['music']}" for e in encounters if "music" in e and not ok(e["music"])]
+    return errs
+
 def validate_pack(pack):
     opt = lambda k: load(pack, k)[k] if content_files(pack, k) else []
     errors = validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
@@ -428,6 +467,8 @@ def validate_pack(pack):
     errors += validate_quests(opt("quests"), {c["id"] for c in opt("champions")}, {a["id"] for a in opt("adventures")},
                               {r["id"] for r in opt("relics")})
     errors += validate_legend(opt("legend"))
+    music_folder = ROOT / "assets/music" if pack.resolve() == (ROOT / "content/base").resolve() else pack
+    errors += validate_music(opt("music"), music_folder, opt("adventures"), load(pack, "encounters")["encounters"])
     errors += validate_modes(opt("modes"), {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")})
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])

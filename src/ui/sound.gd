@@ -1,7 +1,8 @@
 extends Node
-# Sound effects and music, all made in code from simple waves and noise (no audio files, so nothing to license).
-# Effects are short clips built once and cached. Music is an ambient pad, a slow four-chord loop of soft
-# detuned tones; it is rendered a little each frame (so the game never stalls) and then loops.
+# Sound effects, made in code from simple waves and noise (no audio files, so nothing to license).
+# Effects are short clips built once and cached. The real music is in src/ui/music_player.gd; the ambient pad
+# here (a slow four-chord loop of soft detuned tones, rendered a little each frame) only plays when no music
+# tracks are loaded (pad_enabled).
 # Volumes are 0-100 from the profile settings "sfx_volume" and "music_volume".
 
 const RATE = 22050
@@ -12,6 +13,7 @@ const CHORD_SECONDS = 4.0
 
 var sfx_volume = 70
 var music_volume = 40
+var pad_enabled = false     # main.gd turns the generated pad on only when there are no music tracks
 var enabled = false         # set in _ready: only in the running game (not headless, not outside the scene tree)
 var played = []             # names of effects asked for, newest last (tests read it)
 var _cache = {}
@@ -31,9 +33,9 @@ func set_volumes(sfx, music):
 	music_volume = clamp(int(music), 0, 100)
 	if _music != null:
 		_music.volume_db = _db(music_volume) - 6.0
-		if music_volume == 0:
+		if music_volume == 0 or not pad_enabled:
 			_music.stop()
-	if music_volume > 0:
+	if music_volume > 0 and pad_enabled:
 		start_music()
 
 static func _db(v):
@@ -59,7 +61,7 @@ var _music_data = PackedFloat32Array()
 var _music_done = 0
 
 func start_music():
-	if not enabled or music_volume <= 0:
+	if not enabled or music_volume <= 0 or not pad_enabled:
 		return
 	if _music == null:
 		_music = AudioStreamPlayer.new()

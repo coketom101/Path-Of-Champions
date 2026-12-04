@@ -104,3 +104,8 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - keywords.json in packs: {id, name, text, abilities?}.
 - Powers may carry `token: true` (made by cards, not offered as rewards unless a pool names them).
 - Effects: see EFFECT_ENGINE.md (draw side/card, reduce_cost card/deck, gain_power, lose_power; triggers card_played, enemy_plays, enemy_draws, enemy_overdraws; condition event_unit_is_ally).
+
+## music.json (music branch, 2026-12-04)
+- `{"schema_version": 1, "music": [track...]}`; base tracks are in assets/music, pack tracks in the pack folder.
+- Track: `id`, `name` (title), `author`, `license` (CC0, CC-BY 3.0/4.0, CC-BY-SA 3.0/4.0, OGA-BY 3.0 or Own work), `source_url`, `file` (relative .ogg path, at most one folder deep), optional `slots` (menu, map, battle, boss, final_boss, victory, defeat, shop, healer), `regions` (adventure region names, any case), `adventures` (adventure ids), `loop` (default true; stingers false), `loop_offset` (seconds), `volume_db` (-24 to 24), `notes`.
+- Adventure `music`: `{"<slot>": "<track id>" or [ids], "region": "<region tag>"}`. Map node or encounter `music`: a track id or a slot name (for example "boss").
