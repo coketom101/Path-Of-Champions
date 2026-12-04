@@ -21,7 +21,7 @@ SKIP_TOP = {".git", ".godot", "build", "tests", "tools", ".github", "__pycache__
 PICTURE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 KEEP_IMPORT = '[remap]\n\nimporter="keep"\n'
 # Widest picture each art kind needs on a phone (cards are drawn at most about 300 px wide on a 1280x800 canvas).
-MOBILE_WIDTH = {"cards": 448, "relics": 320, "powers": 320, "items": 320, "adventures": 960}
+MOBILE_WIDTH = {"cards": 448, "relics": 320, "powers": 320, "items": 320, "adventures": 960, "backgrounds": 1280}
 WEBP_QUALITY = 74
 PACK_IMAGE_LIMIT = 640
 
