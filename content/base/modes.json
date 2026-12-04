@@ -134,14 +134,14 @@
       "seed": "month",
       "attempts": 3,
       "description": "A long, hard map that changes on the 1st of each month. Enemies play on Hard with two curses picked for the month, and you get one legendary blessing. Three attempts a month.",
-      "difficulty": 4,
+      "difficulty": 5,
       "columns": 10,
       "unlock": {
         "adventures_won": 3
       },
       "mutators": {
         "ai_level": "hard",
-        "enemy_nexus": 2
+        "enemy_nexus": 4
       },
       "player_power_pool": [
         "base:power_star_well",
@@ -307,7 +307,7 @@
       "id": "base:mode_starfall",
       "name": "Starfall Trial",
       "kind": "trial",
-      "description": "Constellation challenge: every champion plays at level 30 with all six stars and every bonus star of the constellation you chose for them, including your own variants. Enemies play on Hard.",
+      "description": "Constellation challenge: every champion plays at level 30 with all six stars and every bonus star of the constellation you chose for them, including your own variants. Enemies play on Hard, with more Nexus, and their units enter stronger.",
       "difficulty": 5,
       "columns": 9,
       "level": 30,
@@ -315,7 +315,10 @@
       "bonus_nodes": true,
       "mutators": {
         "ai_level": "hard",
-        "enemy_nexus": 3
+        "enemy_nexus": 5,
+        "enemy_powers": [
+          "base:nightmare_vigor"
+        ]
       },
       "unlock": {
         "adventures_won": 2
