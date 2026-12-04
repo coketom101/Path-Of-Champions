@@ -20,7 +20,7 @@
 - Champion progression numbers are placeholders, not official Path of Champions values.
 - Card art is procedural (painted sky, ridges and a type sigil per card) unless a pack card names an image file (0.23); base cards have no image files.
 - Animations (0.27) come from comparing two renders, so moves the enemy makes at Speed: instant animate together. Quick Attack strikes are shown at the same moment as the blocker's strike back. Spells that resolve show their card; a spell that fizzles shows nothing. Played landmarks and equipment have no animation of their own.
-- Not yet in the effect engine: choosing several targets. (Cost modifiers, Foresee/Conjure and spell copies were added in 0.15.)
+- Multi-target spells: "Cast a copy of that spell" copies only the first pick, so chosen2/chosen3 effects do nothing on the copy. (Choosing several targets arrived with Capture and champion spells; cost modifiers, Foresee/Conjure and spell copies were added in 0.15.)
 - The AI scores effect data heuristically; it does not plan around alternative victory conditions.
 - Packs: overrides replace whole fields (no partial merges inside effect lists). (A Browse button was added in 0.23.)
 - Sandbox: replay rebuilds the battle from its seed and actions; the tools cannot yet undo a single step. Hotseat hides nothing between the two players.

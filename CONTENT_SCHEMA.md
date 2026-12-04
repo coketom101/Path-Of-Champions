@@ -8,7 +8,7 @@ All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowerc
 | type | required | optional |
 |---|---|---|
 | unit | power, health (1+) | keywords, stacks {stacking keyword: count}, abilities, champion, level_up {counter, at_least, into} or level_paths [{id, name?, text?, counter, at_least, into, requires_power?, conditions?}] (branching level-ups, see EFFECT_ENGINE.md) |
-| spell | speed, effects | target |
+| spell | speed, effects | target, targets (2-3 target kinds, picked in order; effects use chosen, chosen2, chosen3, all_chosen), champion_spell_of (a champion card id) |
 | equipment | power, health (0+) | keywords, abilities |
 | landmark | - | abilities, countdown (1+) |
 
@@ -47,10 +47,12 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 | nodes | list of nodes (below) |
 
 Node: id, type, name, x (column), y (row), next [node ids; empty = final node], description.
-Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion choice; reward {choose: "champion", count, copies, pool}), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}).
+Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion choice; reward {choose: "champion", count, copies, pool}), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}), upgrade, removal (`removals`), treasure (see below).
 - enemy: deck or cards, nexus, powers, personality, items [{card, item}]; 0.17: gems, spell_mana, hand [card ids], board [card ids]; 0.22: ai_level (easy, normal, hard; overrides the player's Enemy AI setting).
 - 0.28 battle setup (encounters and the sandbox): `first` on the encounter: 0 (you attack first, the default), 1 (the enemy does) or "random" (decided by the seed). `no_shuffle: true` on a side keeps that deck in list order, top card first.
-- reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card", "power", "relic", "item" or "champion"), count, pool, copies (champion cards added by a support champion, 1-3, default 2).
+- reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card", "power", "relic", "item", "champion" or "upgrade"), count, pool, copies (champion cards added by a support champion, 1-3, default 2), min_rarity (common, rare, epic or legendary: power and relic choices only offer that rarity or better).
+- Map stops (2026-12-04): `upgrade` (choose one of `count` (3) deck cards, each with an upgrade item that fits it; upgrade items are items with `"archetype": "upgrade"`, or the adventure pool `upgrades`; they never appear as ordinary item rewards), `removal` (remove up to `removals` (1-5, default 1) cards for free; never the champion, and the deck keeps at least 10), `treasure` (its `reward`, or by default 30 gold and a choice of rare or better powers).
+- Secret stops: any node may have `secret` {elites (elite battles won), gold (gold held), powers (powers held), nexus (Nexus health), visited [node ids completed]}. It is hidden on the map and cannot be entered until every condition holds; the map shows a hint while one is hidden. Frostmere's secret boss (s1) appears after both elite battles.
 - pools: a pool named `champions` limits support champion offers (default: every champion except yours and any already in the deck).
 - start: revives and rerolls can also be set here (added to the champion's level bonuses).
 - event option: label, cost {gold, nexus}, reward.

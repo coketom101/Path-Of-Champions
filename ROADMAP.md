@@ -17,7 +17,7 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 
 ## Next milestones (from the 0.11 gap audit, COVERAGE.md)
 1. Card items: item system, starting-deck items, item stops, card item editor (done in 0.13); reward editor and settings (done in 0.14).
-2. Missing rules words (done in 0.15 except choosing several targets and deck cost changes).
+2. Missing rules words (done in 0.15; several targets, Capture and champion spells done since, deck cost changes for named cards in 0.23).
 3. Roster batches 2 and 3 (done in 0.12 and 0.16); more relics and adventure powers next.
 4. Adventures 2-5 up to Nightmare, boss phases (done in 0.17: 7 adventures, 2 Nightmare); missing stop types next.
 5. Support champions, revive tokens, rerolls, saved relic builds (done in 0.18).

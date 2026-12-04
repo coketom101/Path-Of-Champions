@@ -739,6 +739,8 @@ func test_adventure_full_run_is_deterministic():
 					run.leave()
 				"healer":
 					run.use_healer()
+				"removal":
+					run.leave()
 				"event":
 					run.pick_event(run.event_options().size() - 1)
 		check(run.is_over(), "run reaches an end")
@@ -838,6 +840,8 @@ func test_ui_plays_a_whole_adventure_and_resumes():
 			ui.adventure_ui._on_leave()
 		elif s == "healer":
 			ui.adventure_ui._on_heal()
+		elif s == "removal":
+			ui.adventure_ui._on_leave()
 		elif s == "event":
 			ui.adventure_ui._on_pick(2)
 	check(ui.run.is_over(), "adventure finished through the UI")
@@ -2918,7 +2922,7 @@ func test_new_adventures_play_through():
 					run.finish_combat(g.winner, g.players[0]["nexus"])
 				"reward":
 					run.choose_reward(0)
-				"shop", "healer":
+				"shop", "healer", "removal":
 					if run.state["status"] == "healer":
 						run.use_healer()
 					else:
@@ -3310,7 +3314,7 @@ func _walk(run, steps = 80, win = true):
 				run.finish_combat(0 if win else 1, max(1, run.state["nexus"] - 2))
 			"reward":
 				run.choose_reward(0)
-			"shop", "healer":
+			"shop", "healer", "removal":
 				if run.state["status"] == "healer":
 					run.use_healer()
 				else:

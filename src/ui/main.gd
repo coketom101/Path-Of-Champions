@@ -59,6 +59,7 @@ var screen = "menu"
 var encounter_id = ""
 var seed_used = 0
 var selected_hand = -1
+var picked_targets = []   # targets already chosen for selected_hand when it picks more than one
 var selected_unit = -1
 var mulligan_pick = []
 var attack_group = {}   # attacker uid -> challenged uid or -1
@@ -324,6 +325,8 @@ func show_run():
 			adventure_ui.show_shop()
 		"healer":
 			adventure_ui.show_healer()
+		"removal":
+			adventure_ui.show_removal()
 		"event":
 			adventure_ui.show_event()
 		"defeated":
@@ -654,6 +657,7 @@ func state_text():
 
 func _reset_selection():
 	selected_hand = -1
+	picked_targets = []
 	selected_unit = -1
 	mulligan_pick = []
 	attack_group = {}
@@ -1067,6 +1071,7 @@ func _do(action):
 	else:
 		message = "That action is not legal right now."
 		selected_hand = -1
+		picked_targets = []
 	_advance()
 
 # A sound effect from a screen (adventure stops, rewards, the shop).
@@ -1238,6 +1243,7 @@ func _refresh():
 		for child in screen_root.get_children():
 			child.reparent(stale)
 	preview = {} if watching else CombatPreview.predict(game, ME, attack_group, blocks)
+	_keep_fight_lane()
 	_clear_screen()
 	if stale != null:
 		screen_root.modulate.a = 0.0   # the new screen shows when the old one goes
@@ -2181,7 +2187,11 @@ func _prompt():
 	if game.priority != ME:
 		return "Waiting for the enemy."
 	if selected_hand != -1:
-		return "Choose a target (blue border) for %s." % game.card(game.players[ME]["hand"][selected_hand])["name"]
+		var chosen = game.card(game.players[ME]["hand"][selected_hand])
+		var picks = game.target_specs(chosen).size()
+		if picks > 1:
+			return "Choose target %d of %d (blue border) for %s." % [picked_targets.size() + 1, picks, chosen["name"]]
+		return "Choose a target (blue border) for %s." % chosen["name"]
 	if _defending():
 		return "Enemy attack! Click your unit, then the attacker it should block."
 	if not game.stack.is_empty():
@@ -2256,30 +2266,193 @@ func _on_clear_and_pass():
 func _fill_board(row, side):
 	board_rows[side] = row
 	var pl = game.players[side]
+	var pairs = combat_pairs()
+	if not pairs.is_empty():
+		_fill_battle_lane(row, side, pairs)
+		return
 	if pl["board"].is_empty() and pl["landmarks"].is_empty():
 		var empty = _add_label(row, "ENEMY BOARD" if side == FOE else "YOUR BOARD", 13)
 		UITheme.heading(empty, 13, Color(UITheme.FAINT, 0.6), 6, 600)
 	for u in pl["board"]:
-		# Each unit sits in a fixed slot, so animations can move the card without the row re-laying it out.
-		var slot = Control.new()
-		slot.custom_minimum_size = Vector2(112, 152)
-		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(slot)
-		var w = _card_widget(slot, _unit_info(u), _unit_mark(u, side), Vector2(112, 152), true,
-			_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
-		unit_widgets[u["uid"]] = w
-		target_widgets[u["uid"]] = w
-		# damage and healing numbers rise when the hit lands (battle_fx.gd)
-		if _in_combat(u["uid"]) or attack_group.has(u["uid"]):
-			w.position.y += -14 if side == ME else 14
+		_unit_slot(row, u, side, Vector2(112, 152), true)
 	for l in pl["landmarks"]:
-		var info = _card_info(l["card"])
-		info["countdown"] = l["countdown"]
-		info.erase("cost")
-		if _is_target(l["uid"]):
-			info["status"] = ["(valid target)"]
-		target_widgets[l["uid"]] = _card_widget(row, info, "target" if _is_target(l["uid"]) else "none", Vector2(112, 152), true,
-			_on_landmark.bind(l["uid"]), CardView.details(game, side, l["card"]))
+		_landmark_card(row, l, side, Vector2(112, 152))
+
+# Each unit sits in a fixed slot, so animations can move the card without the row re-laying it out.
+func _unit_slot(parent, u, side, card_size, compact):
+	var slot = Control.new()
+	slot.custom_minimum_size = card_size
+	slot.size = card_size
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(slot)
+	var w = _card_widget(slot, _unit_info(u), _unit_mark(u, side), card_size, compact,
+		_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
+	unit_widgets[u["uid"]] = w
+	target_widgets[u["uid"]] = w
+	return slot
+
+func _landmark_card(parent, l, side, card_size):
+	var info = _card_info(l["card"])
+	info["countdown"] = l["countdown"]
+	info.erase("cost")
+	if _is_target(l["uid"]):
+		info["status"] = ["(valid target)"]
+	target_widgets[l["uid"]] = _card_widget(parent, info, "target" if _is_target(l["uid"]) else "none", card_size, true,
+		_on_landmark.bind(l["uid"]), CardView.details(game, side, l["card"]))
+
+# ---------- battle lane ----------
+# While a fight is declared (or you are lining up an attack) the units in it leave the bench and face each other as
+# big cards in the lane: each attacker above or below its blocker (or an open slot), every pair in one column.
+const LANE_CARD = Vector2(140, 192)
+const BENCH_W = 290
+const BENCH_CARD = Vector2(92, 126)
+const LANE_GAP = 14
+
+# [{"a": attacker uid, "b": blocker uid or -1, "side": attacking side}] in lane order, or [] when there is no fight.
+func combat_pairs():
+	if game != null and not fight_lane.is_empty() and fight_lane_step == game.history.size() and game.attacks.is_empty():
+		return fight_lane
+	return _live_pairs()
+
+# A fight that has just been resolved stays in the lane while its blows play out (fight_lane, set in _refresh),
+# then the survivors go back to the bench.
+var fight_lane = []
+var fight_lane_step = -1
+var _last_fight = []
+
+func _live_pairs():
+	var out = []
+	if game == null or game.phase in ["mulligan", "over"]:
+		return out
+	if not game.attacks.is_empty():
+		for a in game.attacks:
+			var b = a["blocker"]
+			if b == -1 and blocks.has(a["attacker"]):
+				b = blocks[a["attacker"]]
+			out.append({"a": a["attacker"], "b": b, "side": game.attacking_player})
+	elif game.phase == "main" and not attack_group.is_empty():
+		for uid in attack_group:
+			out.append({"a": uid, "b": attack_group[uid], "side": ME})
+	return out
+
+# When the declared fight has just been resolved, keep its pairs on screen for this step (dead units leave an
+# empty place) and send the survivors back once the animation is over.
+func _keep_fight_lane():
+	var declared = [] if game.attacks.is_empty() else _live_pairs()
+	if declared.is_empty() and not _last_fight.is_empty() and is_inside_tree() and effects_level() != "off" \
+			and is_same(fx_game, game) and fight_lane_step != game.history.size():
+		fight_lane = []
+		for p in _last_fight:
+			fight_lane.append({"a": p["a"], "b": p["b"], "side": p["side"], "done": true})
+		fight_lane_step = game.history.size()
+		_end_fight_lane.call_deferred(game, fight_lane_step)
+	_last_fight = declared
+
+func _end_fight_lane(for_game, step):
+	if not is_inside_tree():
+		return
+	await get_tree().create_timer(BattleFx.duration(last_fx_plan) + 0.2).timeout
+	if is_same(game, for_game) and fight_lane_step == step:
+		fight_lane = []
+		fight_lane_step = -1
+		if screen == "combat" and game.history.size() == step:
+			_refresh()
+
+# Width of one lane card for n pairs, so they always fit beside the bench.
+func lane_card_size(n):
+	var room = _table_w() - bench_width(combat_pairs()) - 40
+	var w = min(LANE_CARD.x, (room - LANE_GAP * max(0, n - 1)) / float(max(1, n)))
+	return Vector2(w, round(w * LANE_CARD.y / LANE_CARD.x))
+
+func _fill_battle_lane(row, side, pairs):
+	var pl = game.players[side]
+	var size = lane_card_size(pairs.size())
+	var zone = row.get_parent()
+	if zone is Control:
+		zone.custom_minimum_size.y = LANE_CARD.y + 16
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	row.add_theme_constant_override("separation", 0)
+	# the bench: units not in the fight, small and overlapping when there are many
+	var in_lane = {}
+	for p in pairs:
+		var uid = p["a"] if p["side"] == side else p["b"]
+		if uid != -1:
+			in_lane[uid] = true
+	var bench_w = bench_width(pairs)
+	var bench = Control.new()
+	bench.custom_minimum_size = Vector2(bench_w, LANE_CARD.y)
+	bench.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(bench)
+	var benched = pl["board"].filter(func(u): return not in_lane.has(u["uid"]))
+	var n = benched.size() + pl["landmarks"].size()
+	var step = 0.0 if n <= 1 else min(BENCH_CARD.x + 6, (bench_w - 16 - BENCH_CARD.x) / float(n - 1))
+	var y = (LANE_CARD.y - BENCH_CARD.y) / 2.0
+	var i = 0
+	for u in benched:
+		var slot = _unit_slot(bench, u, side, BENCH_CARD, true)
+		slot.position = Vector2(8 + step * i, y)
+		i += 1
+	for l in pl["landmarks"]:
+		var holder = Control.new()
+		holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.position = Vector2(8 + step * i, y)
+		bench.add_child(holder)
+		_landmark_card(holder, l, side, BENCH_CARD)
+		i += 1
+	if n == 0:
+		var empty = _add_label(bench, "BENCH", 11)
+		UITheme.heading(empty, 11, Color(UITheme.FAINT, 0.45), 5, 600)
+		empty.position = Vector2(16, LANE_CARD.y / 2.0 - 8)
+	var divider = ColorRect.new()
+	divider.color = Color(UITheme.GOLD, 0.18)
+	divider.custom_minimum_size = Vector2(1, LANE_CARD.y - 24)
+	divider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(divider)
+	# the lane: one column per pair, lined up with the other side's lane
+	var lane = HBoxContainer.new()
+	lane.alignment = BoxContainer.ALIGNMENT_CENTER
+	lane.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lane.add_theme_constant_override("separation", LANE_GAP)
+	row.add_child(lane)
+	for p in pairs:
+		var uid = p["a"] if p["side"] == side else p["b"]
+		var u = game.find_unit(uid) if uid != -1 else null
+		if u != null and u["owner"] == side:
+			_unit_slot(lane, u, side, size, true)   # full-art face: the art fills the card, stats and keywords on top
+		else:
+			lane.add_child(_open_slot(size, "" if p.has("done") else ("UNBLOCKED" if not game.attacks.is_empty() else "OPEN")))
+
+# The bench is as wide as the fuller side needs (both sides use the same width so the lanes line up), at most BENCH_W.
+func bench_width(pairs):
+	var most = 0
+	for side in range(2):
+		var in_lane = 0
+		for p in pairs:
+			var uid = p["a"] if p["side"] == side else p["b"]
+			if uid != -1 and game.find_unit(uid) != null and game.find_unit(uid)["owner"] == side:
+				in_lane += 1
+		most = max(most, game.players[side]["board"].size() - in_lane + game.players[side]["landmarks"].size())
+	return clamp(16 + BENCH_CARD.x + (BENCH_CARD.x + 6) * max(0, most - 1), 110, BENCH_W)
+
+# An empty place across from an attacker: nobody blocks it (yet).
+func _open_slot(size, text):
+	var slot = PanelContainer.new()
+	slot.custom_minimum_size = size
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box = StyleBoxFlat.new()
+	box.bg_color = Color(0.02, 0.03, 0.10, 0.35)
+	box.border_color = Color(UITheme.GOLD, 0.22)
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(10)
+	slot.add_theme_stylebox_override("panel", box)
+	var label = Label.new()
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UITheme.heading(label, 11, Color(UITheme.FAINT, 0.55), 3, 600)
+	slot.add_child(label)
+	return slot
 
 func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	var w = CardWidget.new()
@@ -2339,7 +2512,7 @@ func _is_target(uid):
 	if selected_hand == -1:
 		return false
 	var data = game.card(game.players[ME]["hand"][selected_hand])
-	return game.target_options(ME, data).has(uid)
+	return game.target_options(ME, data, picked_targets.size()).has(uid) and not picked_targets.has(uid)
 
 func _in_combat(uid):
 	for a in game.attacks:
@@ -2366,6 +2539,8 @@ func _unit_markers(u):
 			out.append("blocked by " + _unit_name(blocks[key]))
 	if _is_target(uid):
 		out.append("(valid target)")
+	if picked_targets.has(uid):
+		out.append("TARGET %d" % (picked_targets.find(uid) + 1))
 	for other in game.players[1 - u["owner"]]["board"]:
 		if game.rival_of(other) == u:
 			out.append("RIVAL of " + _unit_name(other["uid"]))
@@ -2374,6 +2549,8 @@ func _unit_markers(u):
 func _unit_mark(u, side):
 	var uid = u["uid"]
 	if selected_hand != -1:
+		if picked_targets.has(uid):
+			return "selected"
 		return "target" if _is_target(uid) else "none"
 	if selected_unit == uid:
 		return "selected"
@@ -2432,7 +2609,13 @@ func _on_hand_input(event, i, w):
 		elif aim.dragging:
 			w.accept_event()   # a drop is not also a click
 			var act = aim.release(event.global_position)
-			if not act.is_empty():
+			if not act.is_empty() and act.has("target") and game.target_specs(game.card(game.players[ME]["hand"][i])).size() > 1:
+				# a card with more picks: the drop makes the first one, the rest are clicked
+				selected_hand = i
+				selected_unit = -1
+				picked_targets = []
+				_pick_target(act["target"])
+			elif not act.is_empty():
 				_do(act)
 		else:
 			aim.pressing = false
@@ -2466,14 +2649,24 @@ var _play_preview_game = null
 func play_preview(index, target = -1):
 	if game == null or watching or index < 0:
 		return {}
-	var key = "%d:%d:%d" % [game.history.size(), index, target]
+	var key = "%d:%d:%d:%s" % [game.history.size(), index, target, str(picked_targets)]
 	if key != _play_preview_key or not is_same(_play_preview_game, game):
 		_play_preview_key = key
 		_play_preview_game = game
 		var act = {"type": "play", "player": ME, "index": index}
 		if target != -1:
 			act["target"] = target
-		_play_preview = CombatPreview.predict_play(game, ME, act)
+		_play_preview = {}
+		var picks = game.target_specs(game.card(game.players[ME]["hand"][index])).size() if index < game.players[ME]["hand"].size() else 0
+		if picks > 1:
+			# a multi-target card shows its outcome once the last pick is aimed at
+			var all = (picked_targets if index == selected_hand else []) + [target]
+			if target != -1 and all.size() == picks:
+				act["target"] = all[0]
+				act["targets"] = all
+				_play_preview = CombatPreview.predict_play(game, ME, act)
+		else:
+			_play_preview = CombatPreview.predict_play(game, ME, act)
 	return _play_preview
 
 # Where the targeting arrow starts and which targets it snaps to: {} for no arrow.
@@ -2511,10 +2704,12 @@ func _on_hand(i):
 			mulligan_pick.append(i)
 	elif selected_hand == i:
 		selected_hand = -1
+		picked_targets = []
 	elif game.can_play(ME, i):
 		if game.needs_target(game.card(game.players[ME]["hand"][i])):
 			selected_hand = i
 			selected_unit = -1
+			picked_targets = []
 		else:
 			_do({"type": "play", "player": ME, "index": i})
 			return
@@ -2544,7 +2739,16 @@ func _on_landmark(uid):
 
 func _pick_target(uid):
 	if _is_target(uid):
-		_do({"type": "play", "player": ME, "index": selected_hand, "target": uid})
+		var picks = game.target_specs(game.card(game.players[ME]["hand"][selected_hand])).size()
+		if picks <= 1:
+			_do({"type": "play", "player": ME, "index": selected_hand, "target": uid})
+			return
+		picked_targets.append(uid)
+		if picked_targets.size() >= picks:
+			var all = picked_targets.duplicate()
+			_do({"type": "play", "player": ME, "index": selected_hand, "target": all[0], "targets": all})
+		else:
+			_refresh()
 	else:
 		message = "That is not a valid target."
 		_refresh()
@@ -2601,6 +2805,7 @@ func _on_select_all():
 
 func _on_clear():
 	selected_hand = -1
+	picked_targets = []
 	selected_unit = -1
 	attack_group = {}
 	blocks = {}

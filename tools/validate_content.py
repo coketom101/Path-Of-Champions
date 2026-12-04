@@ -11,7 +11,9 @@ UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy
                "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy"}
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
-NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"}
+NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
+              "upgrade", "removal", "treasure"}
+SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited"}
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
@@ -50,17 +52,25 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
                 errors.append(f"{where}: bad card reference {e['card']}")
             target = e.get("target")
             on_landmark = e["op"] in LANDMARK_OPS
-            if target == "chosen":
-                if card_target is None:
-                    errors.append(f"{where}: 'chosen' used without a card target")
-                elif on_landmark == card_target.endswith("_unit"):
-                    errors.append(f"{where}: {e['op']} cannot use a {card_target} target")
+            picks = card_target if isinstance(card_target, list) else ([] if card_target is None else [card_target])
+            pick_at = {"chosen": [0], "chosen2": [1], "chosen3": [2], "all_chosen": list(range(max(2, len(picks))))}
+            for key in ("target", "holder"):
+                spec = e.get(key)
+                if spec in pick_at and any(i >= len(picks) for i in pick_at[spec]):
+                    errors.append(f"{where}: '{spec}' used without enough card targets")
+            if target in pick_at:
+                for i in pick_at[target]:
+                    if i < len(picks) and on_landmark == picks[i].endswith("_unit"):
+                        errors.append(f"{where}: {e['op']} cannot use a {picks[i]} target")
             elif on_landmark and target in UNIT_GROUPS:
                 errors.append(f"{where}: {e['op']} cannot target {target}")
             elif not on_landmark and target in LANDMARK_GROUPS:
                 errors.append(f"{where}: {e['op']} cannot target {target}")
     for c in cards.values():
-        refs(c.get("effects", []), c["id"], c.get("target"))
+        refs(c.get("effects", []), c["id"], c.get("targets") or c.get("target"))
+        champ = c.get("champion_spell_of")
+        if champ is not None and not cards.get(champ, {}).get("champion"):
+            errors.append(f"{c['id']}: champion_spell_of must name a champion card")
         for a in c.get("abilities", []):
             refs(a["effects"], c["id"], None)
             if a["trigger"] == "on_countdown" and "countdown" not in c:
@@ -233,12 +243,14 @@ def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
 
 def validate_reward(r, where, cards, power_ids, pools):
     errs = []
-    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies"}
+    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity"}
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
     errs += [f"{where}: unknown card {c}" for c in r.get("cards", []) if c not in cards]
     errs += [f"{where}: unknown power {p}" for p in r.get("powers", []) if p not in power_ids]
-    if r.get("choose", "") not in ("", "card", "power", "relic", "item", "champion"):
-        errs.append(f"{where}: choose must be card, power, relic, item or champion")
+    if r.get("choose", "") not in ("", "card", "power", "relic", "item", "champion", "upgrade"):
+        errs.append(f"{where}: choose must be card, power, relic, item, champion or upgrade")
+    if r.get("min_rarity", "common") not in ("common", "rare", "epic", "legendary"):
+        errs.append(f"{where}: min_rarity must be common, rare, epic or legendary")
     if "copies" in r and r["copies"] not in (1, 2, 3):
         errs.append(f"{where}: copies must be 1 to 3")
     if r.get("pool") and r["pool"] not in pools:
@@ -292,6 +304,13 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
             errs += [f"{where}: unknown card {c}" for c in foe.get("hand", []) + foe.get("board", []) if c not in cards]
         if "reward" in n:
             errs += validate_reward(n["reward"], where, cards, power_ids, pools)
+        if "secret" in n:
+            sc = n["secret"]
+            if not isinstance(sc, dict) or not sc:
+                errs.append(f"{where}: secret must be an object of conditions")
+            else:
+                errs += [f"{where}: unknown secret condition {k}" for k in sc if k not in SECRET_KEYS]
+                errs += [f"{where}: secret needs unknown node {x}" for x in sc.get("visited", []) if x not in nodes]
         if n["type"] == "event":
             opts = n.get("event", {}).get("options", [])
             if not opts:

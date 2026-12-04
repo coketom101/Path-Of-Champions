@@ -11,6 +11,7 @@ const MAX_SPELL_MANA = 3
 const SPELL_MANA_TYPES = ["spell", "equipment"]
 const DEEP_THRESHOLD = 15
 const MAX_FORMS = 6
+const MAX_TARGET_COMBOS = 36  # legal_actions lists at most this many multi-target plays per card
 
 var db
 var rng
@@ -391,10 +392,40 @@ func target_spec(c):
 	return c.get("target", "")
 
 func needs_target(c):
-	return target_spec(c) != ""
+	return not target_specs(c).is_empty()
 
-func target_options(p, c):
-	match target_spec(c):
+# Multi-target cards list one target kind per pick in "targets" (2 or 3, chosen in order, all different);
+# their effects name them "chosen" (first), "chosen2", "chosen3" or "all_chosen".
+func target_specs(c):
+	var many = c.get("targets", [])
+	if typeof(many) == TYPE_ARRAY and not many.is_empty():
+		return many
+	var one = target_spec(c)
+	return [] if one == "" else [one]
+
+func target_options(p, c, slot = 0):
+	var specs = target_specs(c)
+	if slot < 0 or slot >= specs.size():
+		return []
+	return _options_for(p, specs[slot])
+
+# Whether every pick of a multi-target card can get its own different target.
+func _targets_fillable(p, c):
+	var specs = target_specs(c)
+	var used = {}
+	for i in range(specs.size()):
+		var found = false
+		for t in target_options(p, c, i):
+			if not used.has(t):
+				used[t] = true
+				found = true
+				break
+		if not found:
+			return false
+	return true
+
+func _options_for(p, spec):
+	match spec:
 		"any_unit":
 			return board_ids(p) + board_ids(1 - p)
 		"ally_unit":
@@ -436,9 +467,21 @@ func why_not_playable(p, hand_index):
 		return "Your board is full."
 	if c["type"] == "equipment" and _hand_count(p, db.strip_mods(id)) <= players[p]["equip_locked"].get(db.strip_mods(id), 0):
 		return "That equipment was already played this round."
-	if needs_target(c) and target_options(p, c).is_empty():
+	if needs_target(c) and (target_options(p, c).is_empty() or not _targets_fillable(p, c)):
 		return "There is no valid target for %s." % c["name"]
 	return ""
+
+# Every way to fill a multi-target card's picks with different targets, in order.
+func _target_combos(p, c):
+	var combos = [[]]
+	for slot in range(target_specs(c).size()):
+		var next = []
+		for done in combos:
+			for t in target_options(p, c, slot):
+				if not done.has(t):
+					next.append(done + [t])
+		combos = next
+	return combos
 
 func _hand_count(p, clean_id):
 	return players[p]["hand"].filter(func(x): return db.strip_mods(x) == clean_id).size()
@@ -488,7 +531,10 @@ func legal_actions(p):
 		if not can_play(p, i):
 			continue
 		var c = card(players[p]["hand"][i])
-		if needs_target(c):
+		if target_specs(c).size() > 1:
+			for pick in _target_combos(p, c).slice(0, MAX_TARGET_COMBOS):
+				out.append({"type": "play", "player": p, "index": i, "target": pick[0], "targets": pick})
+		elif needs_target(c):
 			for t in target_options(p, c):
 				out.append({"type": "play", "player": p, "index": i, "target": t})
 		else:
@@ -513,7 +559,7 @@ func apply(action):
 		"mulligan":
 			ok = _mulligan(p, action.get("indices", []))
 		"play":
-			ok = _play(p, action.get("index", -1), action.get("target", -1))
+			ok = _play(p, action.get("index", -1), action.get("target", -1), action.get("targets", []))
 		"attack":
 			ok = _attack(p, action.get("attackers", []))
 		"block":
@@ -567,11 +613,21 @@ func _pay(p, c):
 		cost -= from_bank
 	pl["mana"] -= cost
 
-func _play(p, index, target):
+func _play(p, index, target, targets = []):
 	if not can_play(p, index):
 		return false
 	var id = players[p]["hand"][index]
 	var c = card(id)
+	var specs = target_specs(c)
+	if specs.size() > 1:
+		if typeof(targets) != TYPE_ARRAY or targets.size() != specs.size():
+			return false
+		for i in range(specs.size()):
+			if not target_options(p, c, i).has(targets[i]) or targets.find(targets[i]) != i:
+				return false
+		target = targets[0]
+	else:
+		targets = []
 	if needs_target(c) and not target_options(p, c).has(target):
 		return false
 	_pay(p, c)
@@ -600,12 +656,14 @@ func _play(p, index, target):
 		_resolve_events()
 		priority = 1 - p
 	elif c["speed"] in ["burst", "focus"]:
-		_cast({"player": p, "card": id, "target": target})
+		_champion_spell(p, c)
+		_cast({"player": p, "card": id, "target": target, "targets": targets})
 		_note_play(p, id)
 		_resolve_events()
 		_check_winner()
 	else:
-		stack.append({"player": p, "card": id, "target": target})
+		_champion_spell(p, c)
+		stack.append({"player": p, "card": id, "target": target, "targets": targets})
 		_note_play(p, id)
 		_resolve_events()
 		priority = 1 - p
@@ -624,31 +682,82 @@ func _note_play(p, id, uid = -1):
 func _cast(item):
 	var c = card(item["card"])
 	var t = item["target"]
-	if needs_target(c):
-		if target_spec(c).ends_with("_unit"):
-			var u = find_unit(t)
-			if u == null:
-				_log(c["name"] + " fizzles")
-				return
-			if board_ids(1 - item["player"]).has(t) and has_kw(u, "spellshield"):
-				_remove_kw(u, "spellshield")
-				_log("SpellShield blocks " + c["name"])
-				return
-			# Fated: the first time each round an ally targets it, it gets +1|+1.
-			if board_ids(item["player"]).has(t) and has_kw(u, "fated") and u.get("fated_round", 0) != round_num:
-				u["fated_round"] = round_num
-				u["power"] += 1
-				u["health"] += 1
-		elif find_landmark(t) == null:
+	var many = item.get("targets", [])
+	if many.size() > 1:
+		# each pick is checked on its own: a lost or shielded target drops out, the spell fizzles only when none is left
+		var specs = target_specs(c)
+		var kept = []
+		for i in range(many.size()):
+			kept.append(_check_target(item, c, specs[min(i, specs.size() - 1)], many[i]))
+		if kept.all(func(x): return x == -1):
 			_log(c["name"] + " fizzles")
 			return
+		many = kept
+		t = many[0]
+	elif needs_target(c):
+		t = _check_target(item, c, target_spec(c), t)
+		if t == -1:
+			return
 	var ctx = {"player": item["player"], "source": -1, "target": t}
+	if many.size() > 1:
+		ctx["targets"] = many
 	fx.append({"t": "cast", "p": item["player"], "card": item["card"], "target": t})
 	Effects.run_list(self, c["effects"], ctx)
 	_count(item["player"], "spells_cast", 1)
 	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT else -1, "event_target": t})
 	_resolve_events()
 	_check_winner()
+
+# Champion spells (card field champion_spell_of) call their champion: when played, a copy of the champion
+# in your deck moves to the top; if there is none in your deck, hand or board, one is shuffled into the deck.
+func _champion_spell(p, c):
+	var champ = str(c.get("champion_spell_of", ""))
+	if champ == "" or not db.cards.has(champ):
+		return
+	var family = {champ: true}
+	var todo = [champ]
+	while not todo.is_empty() and family.size() <= MAX_FORMS * 3:
+		for form in db.level_forms(card(todo.pop_back())):
+			if form != "" and db.cards.has(form) and not family.has(form):
+				family[form] = true
+				todo.append(form)
+	var pl = players[p]
+	for i in range(pl["deck"].size()):
+		if family.has(db.base_of(pl["deck"][i])):
+			pl["deck"].push_front(pl["deck"].pop_at(i))
+			_log("P%d: %s calls %s to the top of the deck" % [p, c["name"], card(champ)["name"]])
+			fx.append({"t": "champion_call", "p": p, "card": champ, "how": "top"})
+			return
+	for id in pl["hand"]:
+		if family.has(db.base_of(id)):
+			return
+	for u in pl["board"]:
+		if family.has(db.base_of(u["card"])):
+			return
+	pl["deck"].insert(rng.next_int(pl["deck"].size() + 1), champ)
+	_log("P%d: %s shuffles %s into the deck" % [p, c["name"], card(champ)["name"]])
+	fx.append({"t": "champion_call", "p": p, "card": champ, "how": "shuffle"})
+
+# One target of a spell as it resolves: the target, or -1 when it is gone or SpellShield stops the spell.
+func _check_target(item, c, spec, t):
+	if spec.ends_with("_unit"):
+		var u = find_unit(t)
+		if u == null:
+			_log(c["name"] + " fizzles")
+			return -1
+		if board_ids(1 - item["player"]).has(t) and has_kw(u, "spellshield"):
+			_remove_kw(u, "spellshield")
+			_log("SpellShield blocks " + c["name"])
+			return -1
+		# Fated: the first time each round an ally targets it, it gets +1|+1.
+		if board_ids(item["player"]).has(t) and has_kw(u, "fated") and u.get("fated_round", 0) != round_num:
+			u["fated_round"] = round_num
+			u["power"] += 1
+			u["health"] += 1
+	elif find_landmark(t) == null:
+		_log(c["name"] + " fizzles")
+		return -1
+	return t
 
 func _attack(p, list):
 	if not can_attack(p) or list.is_empty() or list.size() > MAX_BOARD:
@@ -936,12 +1045,14 @@ func recall(u):
 		_return_equipment(p, u["equip"], u["equip_round"])
 	add_to_hand(p, u["card"])
 	_log("%s is recalled" % card(u["card"])["name"])
+	release_captured(u)
 
 # Removes a unit with no Last Breath or death triggers.
 func obliterate(u):
 	players[u["owner"]]["board"].erase(u)
 	remove_from_combat(u["uid"])
 	_log("%s is obliterated" % card(u["card"])["name"])
+	release_captured(u)
 
 # Becomes a different card: new base stats and keywords, buffs and damage kept.
 func transform(u, into):
@@ -1235,6 +1346,35 @@ func steal_unit(p, u):
 	_log("P%d: seized %s" % [p, card(u["card"])["name"]])
 	_broadcast(p, "you_steal", {"event_unit": u["uid"], "event_card": u["card"]})
 
+# Capture: the holder takes another unit off the board and keeps it inside itself (u["captured"]).
+# The captured unit comes back to its owner's board when the holder dies, is recalled or obliterated.
+func capture(holder, u):
+	if holder == null or u == null or holder == u:
+		return
+	players[u["owner"]]["board"].erase(u)
+	remove_from_combat(u["uid"])
+	# anything the captured unit held comes back with it later, not now
+	if not holder.has("captured"):
+		holder["captured"] = []
+	holder["captured"].append(u)
+	_count(holder["owner"], "units_captured", 1)
+	fx.append({"t": "capture", "uid": u["uid"], "by": holder["uid"]})
+	_log("%s captures %s" % [card(holder["card"])["name"], card(u["card"])["name"]])
+	_broadcast(holder["owner"], "you_capture", {"event_unit": holder["uid"], "event_card": u["card"]})
+
+# Frees what a unit leaving the board had captured: each goes back to its owner's board (lost when that board is full).
+func release_captured(holder):
+	for u in holder.get("captured", []):
+		if has_room(u["owner"]):
+			u["frozen"] = false
+			u["stunned"] = false
+			players[u["owner"]]["board"].append(u)
+			fx.append({"t": "release", "uid": u["uid"]})
+			_log("%s is freed" % card(u["card"])["name"])
+		else:
+			_log("%s is lost (no room)" % card(u["card"])["name"])
+	holder["captured"] = []
+
 # Filch: takes a card from the enemy's hand (at random) or the top of their deck into your hand.
 func steal_card(p, from):
 	var foe = players[1 - p]
@@ -1450,6 +1590,7 @@ func _check_deaths():
 				_log("%s dies" % card(u["card"])["name"])
 				if u["equip"] != "":
 					_return_equipment(p, u["equip"], u["equip_round"])
+				release_captured(u)
 				# Rivalry: a unit whose Rival dies grows and marks a new Rival.
 				for e in players[1 - p]["board"]:
 					if e.get("rival", -1) == u["uid"] and has_kw(e, "rivalry"):
