@@ -11,10 +11,10 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 ## Phase 5 Progression
 [x] levels 1-50 (editable table) [x] constellations (variants, bonus stars) [x] currencies [ ] quests/challenges/achievements [ ] legend levels [x] unlocks (rule-based) [x] adventure records on profile [x] mid-run saving
 ## Phase 6 Studio
-[x] studio model (undo/redo, duplicate, search, filter, validation, save, import/export) [x] card editor [x] power/relic editor [x] deck editor [x] battle (encounter) editor [~] champion editor (basic fields) [x] visual rule builder (trigger, conditions, effects, limits, nested effects, expressions) [x] playtest [ ] constellation editor [ ] adventure map editor [ ] reward editor [ ] card item editor
+[x] studio model (undo/redo, duplicate, search, filter, validation, save, import/export) [x] card editor [x] power/relic editor [x] deck editor [x] battle (encounter) editor [~] champion editor (basic fields) [x] visual rule builder (trigger, conditions, effects, limits, nested effects, expressions) [x] playtest [x] constellation editor (0.10, drag and drop) [x] adventure map editor (0.10, drag and drop, playtest from any stop) [ ] reward editor [ ] card item editor
 ## Phase 7-9
 [~] presentation pass (0.8: new menu, battle board, map, champion and studio screens) [x] pack manager (0.9: several packs, enable/disable, order, dependencies, overrides and conflicts, import/update/duplicate/export, version backups and restore) [x] sandbox (0.9: battle lab, hotseat, tools, replay, state inspector, sandbox profile) [ ] content, balancing, advanced AI, Windows export
 
 ## Next milestone
-1. Studio: constellation and adventure map editors (drag and drop), reward and card item editors.
+1. Studio: reward and card item editors; random map generation.
 2. Card items, more champions/adventures, attack animations, Windows export.

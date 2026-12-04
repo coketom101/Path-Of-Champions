@@ -22,5 +22,6 @@
 - No attack/strike movement animations yet; damage numbers and summon fade-ins only.
 - Not yet in the effect engine: cost modifiers, Predict/Invoke/Manifest, spell copying, choosing several targets.
 - The AI scores effect data heuristically; it does not plan around alternative victory conditions.
-- Packs: the pack file path is typed in a text field (no file browser yet). Overrides replace whole fields (no partial merges inside effect lists). Constellations and adventures can come only from base content for now (pack kinds: cards, powers, relics, decks, encounters, champions).
+- Packs: the pack file path is typed in a text field (no file browser yet). Overrides replace whole fields (no partial merges inside effect lists).
 - Sandbox: replay rebuilds the battle from its seed and actions; the tools cannot yet undo a single step. Hotseat hides nothing between the two players.
+- Graph editors: nodes snap to a grid (constellations x 0-40, y 0-20; maps x 0-60, y 0-20). Map playtests use the adventure's first champion. Economy reward tables (economy.json) are still edited as JSON.

@@ -1,4 +1,7 @@
-# Test report (2026-12-03)
+# Test report (2026-12-04)
+## Version 0.10 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 935 checks, 0 failures, 87 tests (new: in-game validation of constellations and adventures incl. loops, unreachable stops, unknown content; constellation editor with real mouse click, drag, right-click link, add, rename, delete, undo, save and champion variant; adventure map editor with branches, loops, unreachable stops, events, every stop type, renaming a start stop, playtest from a chosen stop in the sandbox profile; base adventure duplicated and drawn). Python: 21 passed. Screens checked by screenshot: studio constellation editor, studio map editor.
+
 ## Version 0.9 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 880 checks, 0 failures, 84 tests (new: sandbox starting state and tools, replay, hotseat, sandbox profile kept separate, pack load order and dependencies, prefix enforcement, override conflicts and validation, circular/missing dependencies, import/update/duplicate/delete, version backups, restore and pruning, unsafe pack ids refused, disabled pack keeps saves and relic loadouts, Packs screen actions). Python: 21 passed. Screens checked by screenshot: sandbox lab, sandbox battle with tools, packs, menu.
 

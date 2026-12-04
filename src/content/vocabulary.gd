@@ -86,6 +86,12 @@ const CONDITIONS = {
 	"any": {"params": {"conditions": "conditions"}, "required": ["conditions"], "text": "any of ({conditions})"},
 }
 
+const CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"]
+const STAR_NODE_KINDS = ["star", "bonus", "regional", "custom"]
+const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "powers", "cards", "relics"]
+const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event"]
+const COMBAT_NODE_TYPES = ["encounter", "elite", "boss"]
+const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool"]
 const RESTRICTIONS = {"per_round": "times per round", "per_game": "times per battle", "per_adventure": "times per adventure"}
 
 # Default values the editor fills in when a new op or condition is picked.

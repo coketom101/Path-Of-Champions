@@ -27,12 +27,14 @@ Main menu > Studio. Everything you make goes into your own pack at `user://packs
 - Save pack validates and reloads the game's content. Playtest: a card gets a test battle (6 copies in a basic deck); a battle starts as configured.
 - Export writes one JSON file (`{"format":"poc-pack", "content":{...}}`); Import adds entries from such a file after validating each one. Only `custom:` ids are accepted, base content cannot be overwritten, and nothing in a pack is ever run as code.
 
-Not yet available: constellation and adventure map editors.
+Stars tab (constellations) and Maps tab (adventures) use a drag-and-drop canvas: drag to move, double-click an empty spot to add, right-click a node (or switch Linking on) to link it to the selected node, Delete node removes it and its links. Constellation links are prerequisites; map links are routes. The editors check for prerequisite loops, routes that loop, stops that cannot be reached, unknown content and bad costs. "Playtest from here" saves and starts the adventure at the selected stop in the sandbox profile.
+
+Not yet available: reward table and card item editors.
 
 ## Content packs (0.9)
 Main menu > Packs. Each pack is a folder `user://packs/<pack id>/`:
 - `pack.json`: `{"schema_version":1, "id":"frost_tales", "name":"Frost Tales", "version":"1.2.0", "description":"...", "dependencies":["base","other_pack"]}`. The id is lowercase letters, digits and `_`, and cannot be `base`.
-- `cards.json`, `powers.json`, `relics.json`, `decks.json`, `encounters.json`, `champions.json`: `{"schema_version":1, "<kind>":[...]}`. Every entry id must start with `<pack id>:` (for example `frost_tales:wolf`), so packs never clash by accident.
+- `cards.json`, `powers.json`, `relics.json`, `decks.json`, `encounters.json`, `champions.json`, `constellations.json`, `adventures.json`: `{"schema_version":1, "<kind>":[...]}`. Every entry id must start with `<pack id>:` (for example `frost_tales:wolf`), so packs never clash by accident.
 - `overrides.json` (optional, balance changes to content the pack does not own): `{"cards":[{"id":"base:recruit","power":3}], "relics":[...]}`. Each patch replaces the listed fields; the patched entry is validated and rejected if invalid.
 
 Rules:

@@ -65,7 +65,7 @@ func ability_source(id) -> Variant:
 # Loads a player-made or imported pack. Its content is untrusted: each entry is validated against
 # the already-loaded content plus the pack itself, and only valid entries are added. Returns errors.
 # Order matters: an entry is checked only after the kinds it can refer to.
-const USER_KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions"]
+const USER_KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]
 
 # `prefix`: when set, every id in the pack must start with it (a pack only adds content in its own namespace).
 func load_user_pack(dir_path, prefix = "") -> Array:

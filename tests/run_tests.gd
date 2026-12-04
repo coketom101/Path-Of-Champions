@@ -71,7 +71,7 @@ func test_all_scripts_compile():
 			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd",
 			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd",
 			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd",
-			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd"]:
+			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -1116,11 +1116,39 @@ func test_vocabulary_matches_schema():
 func test_in_game_validator_accepts_base_content():
 	var v = Validator.new(db)
 	var bad = []
-	for kind in ["cards", "powers", "relics", "decks", "encounters", "champions"]:
+	for kind in ["cards", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]:
 		var table = db.get(kind)
 		for id in table:
 			bad.append_array(v.validate(kind, table[id]))
 	check(bad.is_empty(), "base content passes: " + str(bad.slice(0, 5)))
+	completed = true
+
+func test_validator_constellations_and_adventures():
+	var v = Validator.new(db)
+	var con = db.constellations["base:const_veyra"].duplicate(true)
+	con["id"] = "custom:const_x"
+	check(v.validate("constellations", con).is_empty(), "copied constellation passes")
+	con["nodes"][0]["requires"] = ["s6"]
+	check(v.validate("constellations", con).any(func(e): return e.contains("loop")), "prerequisite loop found")
+	con["nodes"][0]["requires"] = ["nope"]
+	con["nodes"][1]["cost"] = {"gold_bars": 3}
+	con["nodes"][2]["effect"] = {"powers": ["base:nothing"], "fly": 1}
+	con["nodes"][3]["kind"] = "planet"
+	var errs = v.validate("constellations", con)
+	for word in ["unknown node nope", "unknown currency gold_bars", "unknown power base:nothing", "unknown effect fly", "kind must be"]:
+		check(errs.any(func(e): return e.contains(word)), "constellation error: " + word)
+	var adv = db.adventures["base:adv_ashen_road"].duplicate(true)
+	adv["id"] = "custom:adv_x"
+	check(v.validate("adventures", adv).is_empty(), "copied adventure passes: " + str(v.validate("adventures", adv)))
+	adv["nodes"][-1]["next"] = [adv["nodes"][0]["id"]]
+	check(v.validate("adventures", adv).any(func(e): return e.contains("loops")), "route loop found")
+	adv["nodes"][-1]["next"] = []
+	adv["nodes"].append({"id": "zz", "type": "gold", "x": 9, "y": 1, "next": []})
+	adv["nodes"][0]["enemy"] = {"deck": "base:none"}
+	adv["nodes"][0]["reward"] = {"choose": "hat"}
+	errs = v.validate("adventures", adv)
+	for word in ["zz cannot be reached", "known deck", "choose must be"]:
+		check(errs.any(func(e): return e.contains(word)), "adventure error: " + word)
 	completed = true
 
 func test_in_game_validator_rejects_bad_content():
@@ -1698,4 +1726,137 @@ func test_packs_screen():
 	ui.show_menu()
 	rm_tree(root)
 	rm_tree(root + "_x")
+	completed = true
+
+# ---------- graph editors ----------
+func click(canvas, pos, button = MOUSE_BUTTON_LEFT, double = false):
+	var e = InputEventMouseButton.new()
+	e.button_index = button
+	e.position = pos
+	e.pressed = true
+	e.double_click = double
+	canvas._gui_input(e)
+	var r = InputEventMouseButton.new()
+	r.button_index = button
+	r.position = pos
+	r.pressed = false
+	canvas._gui_input(r)
+
+func test_studio_constellation_editor():
+	var ui = make_studio_ui("const")
+	ui.show_studio()
+	var s = ui.studio
+	s.select_kind("constellations")
+	s.on_new()
+	var cid = s.selected
+	var con = func(): return s.model.get_entry("constellations", cid)
+	check(cid.begins_with("custom:") and con.call()["nodes"].size() == 6, "new constellation has six stars")
+	check(s.model.validate_entry("constellations", con.call()).is_empty(), "template is valid")
+	check(s.canvas != null and s.canvas.buttons.size() == 6, "node canvas drawn")
+	click(s.canvas, s.canvas.center_of("s3"))
+	check(s.graph_node == "s3", "clicking a star selects it")
+	# Drag with the mouse: press on the star, move, release over another cell.
+	var press = InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = s.canvas.center_of("s3")
+	s.canvas._gui_input(press)
+	var target = s.canvas.cell_pos(2, 3) + Vector2(60, 28)
+	var move = InputEventMouseMotion.new()
+	move.position = target
+	s.canvas._gui_input(move)
+	var up = InputEventMouseButton.new()
+	up.button_index = MOUSE_BUTTON_LEFT
+	up.pressed = false
+	up.position = target
+	s.canvas._gui_input(up)
+	var n3 = s._node(con.call(), "s3")
+	check(n3["x"] == 2 and n3["y"] == 3, "dragging moves the star: %s,%s" % [n3["x"], n3["y"]])
+	check(not s.canvas.drag_to("s3", 0, 1), "cannot drop onto another star")
+	s.add_graph_node(-999, -999)
+	var added = s.graph_node
+	check(s._node(con.call(), added)["requires"] == ["s3"], "new star needs the selected star")
+	s.toggle_link("s1", added)
+	check(s._node(con.call(), added)["requires"].has("s1"), "linking adds a prerequisite")
+	s.graph_node = "s1"
+	s.show()
+	click(s.canvas, s.canvas.center_of(added), MOUSE_BUTTON_RIGHT)
+	check(not s._node(con.call(), added)["requires"].has("s1"), "right-click link toggles it off again")
+	s.toggle_link("s6", "s1")
+	check(s.model.validate_entry("constellations", con.call()).any(func(e): return e.contains("loop")), "loop reported")
+	s.on_undo()
+	check(s.model.validate_entry("constellations", con.call()).is_empty(), "undo removes the loop")
+	check(s.rename_graph_node(added, "blessing") and s._node(con.call(), "blessing") != null, "star renamed")
+	s._node(s.working, "blessing")["cost"] = {"stardust": 5}
+	s._node(s.working, "s3")["replaces"] = "s1"
+	s.commit()
+	check(s._node(con.call(), "blessing")["cost"]["stardust"] == 5, "cost edited")
+	s.delete_graph_node("s2")
+	check(s._node(con.call(), "s2") == null and not s._node(con.call(), "s3")["requires"].has("s2"), "delete removes the star and its links")
+	var before = s.canvas.custom_minimum_size
+	s.canvas.empty_cell.emit(7, 0)
+	check(s._node(con.call(), s.graph_node)["x"] == 7, "double-click spot adds a star there")
+	check(s.canvas.custom_minimum_size.x > before.x, "canvas grows with the graph")
+	s.working["champion"] = "base:champ_veyra"
+	s.commit()
+	s.on_save()
+	check(ui.db.constellations.has(cid), "saved constellation loads: " + str(ui.content_problems))
+	check(ui.progression.constellations_for("base:champ_veyra").has(cid), "champion can switch to the new constellation")
+	ui.menus.show_constellation("base:champ_veyra")
+	completed = true
+
+func test_studio_adventure_map_editor():
+	var ui = make_studio_ui("adv")
+	ui.use_profile("default")
+	ui.show_studio()
+	var s = ui.studio
+	s.select_kind("adventures")
+	s.on_new()
+	var aid = s.selected
+	var adv = func(): return s.model.get_entry("adventures", aid)
+	check(s.model.validate_entry("adventures", adv.call()).is_empty(), "template is valid: " + str(s.model.validate_entry("adventures", adv.call())))
+	s.graph_node = "s1"
+	s.add_graph_node(-999, -999)
+	var shop = s.graph_node
+	check(s._node(adv.call(), "s1")["next"].has(shop), "new stop follows the selected one")
+	s._node(s.working, shop)["type"] = "shop"
+	s.commit()
+	s.toggle_link(shop, "s3")
+	check(s.model.validate_entry("adventures", adv.call()).is_empty(), "branch to the boss is valid")
+	s.toggle_link("s3", "s1")
+	check(s.model.validate_entry("adventures", adv.call()).any(func(e): return e.contains("loops")), "route loop reported")
+	s.on_undo()
+	s.toggle_link("s1", shop)
+	check(s.model.validate_entry("adventures", adv.call()).any(func(e): return e.contains("cannot be reached")), "unreachable stop reported")
+	s.toggle_link("s1", shop)
+	s._node(s.working, "s2")["type"] = "event"
+	s.commit()
+	s.graph_node = "s2"
+	s.show()
+	check(s.model.validate_entry("adventures", adv.call()).any(func(e): return e.contains("needs options")), "event without options reported")
+	s.working = s.model.get_entry("adventures", aid).duplicate(true)
+	s._node(s.working, "s2")["event"] = {"text": "A quiet camp.", "options": [{"label": "Rest", "reward": {"heal": 5}}]}
+	s.commit()
+	check(s.model.validate_entry("adventures", adv.call()).is_empty(), "event with an option is valid")
+	for t in Vocab.MAP_NODE_TYPES:
+		s._node(s.working, "s2")["type"] = t
+		s.commit()
+	s._node(s.working, "s2")["type"] = "healer"
+	s.commit()
+	check(s.rename_graph_node("s1", "gate") and s.working["start"]["nodes"] == ["gate"], "renaming a start stop keeps it the start")
+	s.graph_node = "s3"
+	s.on_playtest()
+	check(ui.PROFILE == "sandbox" and ui.run != null and ui.run.state["adventure"] == aid, "playtest runs in the sandbox profile")
+	check(ui.run.available_nodes().has("s3") and ui.screen == "adventure", "playtest starts at the chosen stop")
+	ui.run.enter("s3")
+	check(ui.run.state["status"] == "combat", "the chosen stop can be played")
+	ui.abandon_run()
+	ui.use_profile("default")
+	var copy = ui.db.adventures["base:adv_ashen_road"]
+	s.select_kind("adventures")
+	s.selected = "base:adv_ashen_road"
+	s.on_duplicate()
+	check(s.model.validate_entry("adventures", s.model.get_entry("adventures", s.selected)).is_empty() and copy != null, "base adventure copied and editable")
+	s.show()
+	check(s.canvas.buttons.size() == copy["nodes"].size(), "every stop drawn")
 	completed = true

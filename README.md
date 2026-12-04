@@ -2,7 +2,7 @@
 
 Fan-made, offline roguelike card game. All current cards are original placeholders; no Riot assets or card data are included.
 
-**Version 0.9 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 to 0.9 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.9 has not yet been played on Windows.
+**Version 0.10 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 to 0.10 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.10 has not yet been played on Windows.
 
 Font: Cinzel (c) The Cinzel Project Authors, SIL Open Font License 1.1 (assets/fonts/Cinzel-OFL.txt). All other visuals are drawn in code.
 
@@ -14,7 +14,7 @@ Font: Cinzel (c) The Cinzel Project Authors, SIL Open Font License 1.1 (assets/f
 - Engine and screen: `run_tests.bat "C:\path\to\Godot_vX_console.exe"` (output saved to `test_output.txt`)
 - Content: `python -m pytest tests` and `python tools/validate_content.py` (needs `pip install pytest jsonschema`)
 - Adventure balance: `godot --headless --path . -s tools/simulate_adventure.gd -- 100` (AI plays whole runs; add `-v` for loss details)
-- Screenshots (dev): `godot --path . -s tools/screenshot.gd -- map out.png` (scenarios: menu, cards, battle, victory, combat, champions, constellation, adventures, map, reward, shop, event, adventure_combat, studio, studio_rules, sandbox, sandbox_battle, packs)
+- Screenshots (dev): `godot --path . -s tools/screenshot.gd -- map out.png` (scenarios: menu, cards, battle, victory, combat, champions, constellation, adventures, map, reward, shop, event, adventure_combat, studio, studio_rules, studio_stars, studio_map, sandbox, sandbox_battle, packs)
 
 ## Playing
 - Champions & relics: see levels and rewards, equip relics, and open the constellation to spend fragments, crystals and gemstones on stars.
@@ -22,6 +22,7 @@ Font: Cinzel (c) The Cinzel Project Authors, SIL Open Font License 1.1 (assets/f
 - Studio: make your own cards, powers, relics, decks, battles and champions with forms and a visual rule builder (trigger, conditions, effects, limits). Base content is read-only; Duplicate makes an editable copy. Save pack writes user://packs/custom and loads it into the game; entries with problems are listed and left out. Playtest starts a battle with the selected card or battle. Export and Import move packs as one JSON file (imports are validated, never executed).
 - Sandbox: a battle lab (pick any decks, starting hands, boards, mana, spell mana, Nexus health, powers and relics, AI style and seed, or play both sides yourself) and a separate sandbox profile with every champion, relic and star unlocked and unlimited currencies. In a sandbox battle the Tools drawer spawns cards, sets mana and Nexus health, levels champions, ends the round, clears boards, resets, replays the battle step by step and shows the full game state and pending effect queue. Nothing in the sandbox changes your normal progress.
 - Packs: install pack files, enable or disable packs, change load order, update (the old version is backed up), duplicate, export, back up, restore an earlier version and delete (a backup is kept). The side panel shows the load order and every problem or conflict. A saved adventure that needs a disabled pack is kept and continues once the pack is enabled again.
+- Studio, Stars and Maps tabs: drag-and-drop editors for constellations and adventure maps. Drag a node to move it, double-click an empty spot (or press Add) to add one, and right-click another node (or turn Linking on and click it) to link it to the selected node. Constellations: prerequisites, unlock costs in any currency, effects (Nexus, gold, healing, relic slots, powers, cards, relics), star upgrades that replace an earlier star, and several variants per champion. Maps: battles, elites, bosses, shops, healers, events with options, card/power/relic/gold rewards, start stops, reward pools, and "Playtest from here", which starts the adventure at the chosen stop in the sandbox profile.
 - Battles: pick a battle in the menu. "The Keeper of Hours" uses equipment and landmarks.
 - Green border: you can use it now. Blue: valid target. Gold: selected. Orange: attacking, blocking or marked.
 - Equipment or targeted spell: click the card, then a blue target.

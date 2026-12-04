@@ -6,7 +6,7 @@ extends RefCounted
 # Rules: entries in pack X must have ids starting with "X:" (so packs never clash by accident). A pack changes
 # content it does not own only through overrides.json; when two packs patch the same field, the later pack in
 # the load order wins and the conflict is reported. Everything is validated; nothing is executed.
-const KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions"]
+const KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]
 const CONFIG = "packs.json"
 const BACKUPS = "_backups"
 const MAX_BACKUPS = 10

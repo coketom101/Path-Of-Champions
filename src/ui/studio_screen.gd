@@ -7,7 +7,14 @@ const Vocab = preload("res://src/content/vocabulary.gd")
 const Describe = preload("res://src/content/describe.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
-const KIND_LABELS = {"cards": "Cards", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions"}
+const KIND_LABELS = {"cards": "Cards", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
+	"constellations": "Stars", "adventures": "Maps"}
+const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
+const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
+const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
+	"power": "power", "relic": "relic", "gold": "gold", "event": "event"}
+const CURRENCY_LABELS = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
+	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const MAX_UI_DEPTH = 3
 
 var ui
@@ -20,6 +27,9 @@ var cost_filter = -1
 var filter = ""
 var note = ""
 var io_path = "user://exports/my_content.json"
+var graph_node = ""     # selected star or stop in the graph editors
+var link_mode = false
+var canvas = null       # the graph editor on screen (tests drive it)
 
 func _init(main_ui):
 	ui = main_ui
@@ -209,6 +219,10 @@ func _editor_panel(cols):
 			_encounter_form(form)
 		"champions":
 			_champion_form(form)
+		"constellations":
+			_constellation_form(form)
+		"adventures":
+			_adventure_form(form)
 
 func _preview_panel(cols):
 	var panel = PanelContainer.new()
@@ -233,6 +247,25 @@ func _preview_panel(cols):
 	var generated = Describe.entry_text(db(), e)
 	if generated != "":
 		ui._add_label(v, "Rules (generated):\n" + generated, 12)
+	if kind == "constellations":
+		var totals = {}
+		for n in e.get("nodes", []):
+			for k in n.get("cost", {}):
+				totals[k] = int(totals.get(k, 0)) + int(n["cost"][k])
+		var parts = []
+		for k in totals:
+			parts.append("%d %s" % [totals[k], CURRENCY_LABELS.get(k, k).to_lower()])
+		ui._add_label(v, "%d nodes\nFull cost: %s" % [e.get("nodes", []).size(), ", ".join(PackedStringArray(parts)) if not parts.is_empty() else "free"], 13)
+		var champ = db().champions.get(e.get("champion", ""), model.pack["champions"].get(e.get("champion", ""), {}))
+		ui._add_label(v, "Champion: " + str(champ.get("name", e.get("champion", "?"))), 13, UITheme.DIM)
+	if kind == "adventures":
+		var counts = {}
+		for n in e.get("nodes", []):
+			counts[n.get("type", "?")] = int(counts.get(n.get("type", "?"), 0)) + 1
+		var parts = []
+		for t in counts:
+			parts.append("%d %s" % [counts[t], t])
+		ui._add_label(v, "%d stops: %s\nDifficulty %d" % [e.get("nodes", []).size(), ", ".join(PackedStringArray(parts)), int(e.get("difficulty", 1))], 13)
 	if kind == "decks":
 		var total = 0
 		for id in e.get("cards", {}):
@@ -271,6 +304,8 @@ func _preview_info(e):
 func select_kind(k):
 	kind = k
 	selected = ""
+	graph_node = ""
+	link_mode = false
 	filter = ""
 	cost_filter = -1
 	note = ""
@@ -278,11 +313,13 @@ func select_kind(k):
 
 func select_entry(id):
 	selected = id
+	graph_node = ""
 	working = model.get_entry(kind, id).duplicate(true)
 	note = ""
 	show()
 
 func on_new():
+	graph_node = ""
 	selected = model.create(kind)
 	working = model.get_entry(kind, selected).duplicate(true)
 	note = "Created %s." % selected
@@ -330,7 +367,7 @@ func on_back():
 	ui.show_menu()
 
 func _can_playtest():
-	return selected != "" and kind in ["encounters", "cards"] and model.validate_entry(kind, model.get_entry(kind, selected)).is_empty()
+	return selected != "" and kind in ["encounters", "cards", "adventures"] and model.validate_entry(kind, model.get_entry(kind, selected)).is_empty()
 
 # Encounters start as they are; a card gets a quick test battle with 6 copies in a basic deck.
 func on_playtest():
@@ -341,6 +378,9 @@ func on_playtest():
 	if kind == "encounters":
 		if ui.db.encounters.has(selected):
 			ui.start_game(selected)
+		return
+	if kind == "adventures":
+		playtest_adventure(selected, graph_node)
 		return
 	var cards = []
 	for i in range(6):
@@ -675,13 +715,13 @@ func _board_ids():
 	return out
 
 # A list of ids with an "add" picker. `repeats` allows the same id more than once (starting hands).
-func _id_list(form, label, d, key, options, repeats = false):
+func _id_list(form, label, d, key, options, repeats = false, name_kind = ""):
 	var list = d.get(key, [])
 	d[key] = list
 	var row = _row(form, label)
 	var names = []
 	for id in list:
-		var c = model.get_entry("cards", id)
+		var c = model.get_entry(name_kind if name_kind != "" else "cards", id)
 		var src = c if c != null else db().ability_source(id)
 		names.append(src["name"] if src != null else id)
 	ui._add_label(row, ", ".join(PackedStringArray(names)) if not names.is_empty() else "(none)", 13).size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -919,3 +959,386 @@ func _value_editor(row, d, name, required):
 		_btn(row, "Expression", func(): d[name] = {"count": "allies"}; commit())
 		if not required and v != null:
 			_btn(row, "Clear", func(): d.erase(name); commit())
+
+# ---------- graph editors (constellations and adventure maps) ----------
+# Draws the drag-and-drop canvas with its toolbar. `link_key` is "requires" (constellations: an arrow from a
+# prerequisite to the star that needs it) or "next" (maps: an arrow along the route).
+func _graph(form, d, link_key, glyphs, type_key, add_label):
+	var nodes = d.get("nodes", [])
+	d["nodes"] = nodes
+	if _node(d, graph_node) == null:
+		graph_node = ""
+	var bar = HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 6)
+	form.add_child(bar)
+	_btn(bar, add_label, func(): add_graph_node(-999, -999)).tooltip_text = "Adds a node next to the selected one and links them"
+	UITheme.chip(_btn(bar, "Linking: on" if link_mode else "Linking: off", func(): link_mode = not link_mode; show()), link_mode).tooltip_text = \
+		"When on, clicking another node adds or removes a link from the selected node (right-click always does)"
+	var del = _btn(bar, "Delete node", func(): delete_graph_node(graph_node))
+	del.disabled = graph_node == ""
+	var hint = ui._add_label(form, "Drag to move. Double-click an empty spot to add. Right-click a node to link it to the selected one.", 12, UITheme.DIM)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var items = []
+	var edges = []
+	var starts = d.get("start", {}).get("nodes", []) if link_key == "next" else []
+	for n in nodes:
+		var caption = str(n.get("name", n["id"]))
+		var sub = ""
+		if link_key == "requires":
+			caption = caption.split(": ")[-1]
+			var cost = []
+			for k in n.get("cost", {}):
+				cost.append("%d %s" % [int(n["cost"][k]), CURRENCY_LABELS.get(k, k).split(" ")[-1].to_lower()])
+			sub = ", ".join(PackedStringArray(cost))
+		else:
+			sub = str(n.get(type_key, ""))
+		items.append({"id": n["id"], "x": int(n.get("x", 0)), "y": int(n.get("y", 0)), "glyph": glyphs.get(n.get(type_key, ""), "battle"),
+			"caption": caption, "sub": sub, "start": starts.has(n["id"])})
+		for other in n.get(link_key, []):
+			edges.append([other, n["id"]] if link_key == "requires" else [n["id"], other])
+	var scroll = ScrollContainer.new()
+	form.add_child(scroll)
+	canvas = GraphCanvas.new()
+	canvas.setup(items, edges, graph_node, link_mode)
+	var h = canvas.custom_minimum_size.y + 18
+	scroll.custom_minimum_size = Vector2(0, min(h, 500))
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if h <= 500 else ScrollContainer.SCROLL_MODE_AUTO
+	scroll.add_child(canvas)
+	canvas.node_selected.connect(func(id): graph_node = id; show())
+	canvas.node_moved.connect(func(id, x, y):
+		var n = _node(d, id)
+		n["x"] = x
+		n["y"] = y
+		graph_node = id
+		commit())
+	canvas.link_toggled.connect(func(a, b): toggle_link(a, b))
+	canvas.empty_cell.connect(func(x, y): add_graph_node(x, y))
+
+func _node(d, id) -> Variant:
+	for n in d.get("nodes", []):
+		if n["id"] == id:
+			return n
+	return null
+
+func _graph_key():
+	return "requires" if kind == "constellations" else "next"
+
+# Links a -> b (a route from a to b, or a as a prerequisite of b); a second call removes the link.
+func toggle_link(a, b):
+	var key = _graph_key()
+	var owner = _node(working, b if key == "requires" else a)
+	var other = a if key == "requires" else b
+	if owner == null or _node(working, other) == null or a == b:
+		return
+	var list = owner.get(key, [])
+	if list.has(other):
+		list.erase(other)
+		note = "Link removed."
+	else:
+		list.append(other)
+		note = "Linked %s to %s." % [a, b]
+	owner[key] = list
+	commit()
+
+func _free_node_id(prefix):
+	var n = 1
+	while _node(working, "%s%d" % [prefix, n]) != null:
+		n += 1
+	return "%s%d" % [prefix, n]
+
+# Adds a node at a grid cell (or next to the selected node) and links it after the selected node.
+func add_graph_node(x, y):
+	var key = _graph_key()
+	var sel = _node(working, graph_node)
+	if x == -999:
+		var base = sel if sel != null else {"x": -1, "y": 1}
+		x = int(base.get("x", 0)) + 1
+		y = int(base.get("y", 0))
+		while _cell_taken(x, y):
+			y += 1
+	var id = _free_node_id("n" if key == "requires" else "s")
+	var n
+	if key == "requires":
+		n = {"id": id, "name": "Bonus Star", "kind": "bonus", "x": x, "y": y, "requires": [], "cost": {"gemstones": 40}, "effect": {"max_nexus": 1}}
+	else:
+		n = {"id": id, "type": "gold", "name": "Treasure", "x": max(0, x), "y": max(0, y), "next": [], "reward": {"gold": 20}}
+	if sel != null:
+		if key == "requires":
+			n["requires"] = [sel["id"]]
+		else:
+			sel["next"].append(id)
+	working["nodes"].append(n)
+	graph_node = id
+	commit()
+
+func _cell_taken(x, y):
+	for n in working.get("nodes", []):
+		if int(n.get("x", 0)) == x and int(n.get("y", 0)) == y:
+			return true
+	return false
+
+func delete_graph_node(id):
+	if _node(working, id) == null:
+		return
+	working["nodes"] = working["nodes"].filter(func(n): return n["id"] != id)
+	for n in working["nodes"]:
+		for key in ["requires", "next"]:
+			if n.has(key):
+				n[key].erase(id)
+		if n.get("replaces", "") == id:
+			n.erase("replaces")
+	if working.has("start"):
+		working["start"]["nodes"].erase(id)
+	graph_node = ""
+	note = "Deleted %s." % id
+	commit()
+
+# Renames a node and every reference to it.
+func rename_graph_node(old_id, new_id):
+	new_id = new_id.strip_edges()
+	if new_id == "" or new_id == old_id or _node(working, new_id) != null:
+		return false
+	for n in working["nodes"]:
+		if n["id"] == old_id:
+			n["id"] = new_id
+		for key in ["requires", "next"]:
+			if n.has(key) and n[key].has(old_id):
+				n[key][n[key].find(old_id)] = new_id
+		if n.get("replaces", "") == old_id:
+			n["replaces"] = new_id
+	if working.has("start") and working["start"]["nodes"].has(old_id):
+		working["start"]["nodes"][working["start"]["nodes"].find(old_id)] = new_id
+	graph_node = new_id
+	commit()
+	return true
+
+func _node_id_field(form, n):
+	var row = _row(form, "Node id")
+	var edit = LineEdit.new()
+	edit.text = n["id"]
+	edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var old = n["id"]
+	edit.text_submitted.connect(func(t): rename_graph_node(old, t))
+	edit.focus_exited.connect(func(): rename_graph_node(old, edit.text))
+	row.add_child(edit)
+
+# A number that is left out of the data when it is 0.
+func _int_opt(form, label, d, key, lo, hi):
+	var row = _row(form, label)
+	var spin = SpinBox.new()
+	spin.min_value = lo
+	spin.max_value = hi
+	spin.value = int(d.get(key, 0))
+	spin.value_changed.connect(func(v):
+		if int(v) == 0:
+			d.erase(key)
+		else:
+			d[key] = int(v)
+		commit())
+	row.add_child(spin)
+	return spin
+
+func _links_label(form, label, ids, hint):
+	var row = _row(form, label)
+	ui._add_label(row, (", ".join(PackedStringArray(ids)) if not ids.is_empty() else "(none)") + "   " + hint, 12, UITheme.DIM)
+
+# ---------- constellation editor ----------
+func _constellation_form(form):
+	var d = working
+	_section(form, "CONSTELLATION  " + str(d.get("name", "")).to_upper())
+	_graph(form, d, "requires", STAR_GLYPHS, "kind", "Add star")
+	var n = _node(d, graph_node)
+	if n == null:
+		ui._add_label(form, "Select a star to edit it.", 13, UITheme.DIM)
+	else:
+		_star_form(form, d, n)
+	_section(form, "SETTINGS")
+	_text(form, "Id", d, "id")
+	_text(form, "Name", d, "name")
+	var champs = _ids_of("champions")
+	var row = _row(form, "Champion")
+	_labeled_option(row, champs, _names("champions", champs), d.get("champion", ""), func(v): d["champion"] = v; commit())
+	_bool(form, "Default for this champion", d, "default")
+	ui._add_label(form, "Players can switch between a champion's constellations outside an adventure.", 12, UITheme.DIM)
+
+func _star_form(form, d, n):
+	_section(form, "STAR  " + n["id"])
+	_node_id_field(form, n)
+	_text(form, "Name", n, "name")
+	_enum(form, "Kind", Vocab.STAR_NODE_KINDS, n, "kind")
+	if n.get("kind", "") == "star":
+		_int(form, "Star number", n, "star", 1, 6)
+	else:
+		n.erase("star")
+	_links_label(form, "Needs", n.get("requires", []), "(link from another star)")
+	var others = [""]
+	for o in d["nodes"]:
+		if o["id"] != n["id"]:
+			others.append(o["id"])
+	_enum(form, "Upgrades (replaces)", others, n, "replaces", "(nothing)")
+	ui._add_label(form, "A star that replaces another turns the old one's effect off, for example a 3-star power upgrading the 1-star power.", 12, UITheme.DIM)
+	_section(form, "UNLOCK COST")
+	var cost = n.get("cost", {})
+	n["cost"] = cost
+	for c in Vocab.CURRENCIES:
+		_int_opt(form, CURRENCY_LABELS[c], cost, c, 0, 99999)
+	_section(form, "EFFECT WHEN UNLOCKED")
+	var eff = n.get("effect", {})
+	n["effect"] = eff
+	_int_opt(form, "Max Nexus health", eff, "max_nexus", -50, 50)
+	_int_opt(form, "Starting gold", eff, "start_gold", -100, 100)
+	_int_opt(form, "Healing bonus", eff, "heal_bonus", -50, 50)
+	_int_opt(form, "Relic slots", eff, "relic_slots", 0, 3)
+	_id_list(form, "Powers", eff, "powers", _ids_of("powers"))
+	_id_list(form, "Cards in deck", eff, "cards", _card_ids(), true)
+	_id_list(form, "Relics", eff, "relics", _ids_of("relics"))
+	for key in ["powers", "cards", "relics"]:
+		if eff.get(key, null) is Array and eff[key].is_empty():
+			eff.erase(key)
+
+func _names(table_kind, ids):
+	var out = {}
+	for id in ids:
+		var e = model.get_entry(table_kind, id)
+		out[id] = e.get("name", id) if e != null else id
+	return out
+
+# ---------- adventure map editor ----------
+func _adventure_form(form):
+	var d = working
+	var start = d.get("start", {"nexus": 20, "gold": 0, "nodes": []})
+	d["start"] = start
+	_section(form, "MAP  " + str(d.get("name", "")).to_upper())
+	_graph(form, d, "next", MAP_GLYPHS, "type", "Add stop")
+	var n = _node(d, graph_node)
+	if n == null:
+		ui._add_label(form, "Select a stop to edit it. Glowing stops are where the adventure starts.", 13, UITheme.DIM)
+	else:
+		_stop_form(form, d, n)
+	_section(form, "SETTINGS")
+	_text(form, "Id", d, "id")
+	_text(form, "Name", d, "name")
+	_text(form, "Description", d, "description")
+	_int(form, "Difficulty (stars)", d, "difficulty", 0, 10)
+	_id_list(form, "Champions", d, "champions", _ids_of("champions"), false, "champions")
+	_int(form, "Starting Nexus", start, "nexus", 1, 200)
+	_int(form, "Starting gold", start, "gold", 0, 999)
+	_int(form, "Healer amount", d, "healer_amount", 0, 99)
+	var xp = d.get("xp", {})
+	d["xp"] = xp
+	_int(form, "XP per battle won", xp, "per_win", 0, 9999)
+	_int(form, "XP for finishing", xp, "completion", 0, 99999)
+	_section(form, "REWARD POOLS")
+	var pools = d.get("pools", {})
+	d["pools"] = pools
+	var cards = _card_ids().filter(func(id): return not model.get_entry("cards", id).get("token", false))
+	_id_list(form, "Cards", pools, "cards", cards)
+	_id_list(form, "Powers", pools, "powers", _ids_of("powers"))
+	_id_list(form, "Relics", pools, "relics", _ids_of("relics"))
+
+func _stop_form(form, d, n):
+	_section(form, "STOP  " + n["id"])
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	form.add_child(head)
+	var starts = d["start"].get("nodes", [])
+	d["start"]["nodes"] = starts
+	var is_start = starts.has(n["id"])
+	_btn(head, "Remove from start" if is_start else "Make a start stop", func():
+		if starts.has(n["id"]):
+			starts.erase(n["id"])
+		else:
+			starts.append(n["id"])
+		commit())
+	var play = UITheme.primary(_btn(head, "Playtest from here", func(): on_playtest()))
+	play.disabled = not _can_playtest()
+	play.tooltip_text = "Saves, then starts this adventure in the sandbox profile at this stop"
+	_node_id_field(form, n)
+	_text(form, "Name", n, "name")
+	_enum(form, "Type", Vocab.MAP_NODE_TYPES, n, "type")
+	_text(form, "Description", n, "description")
+	_links_label(form, "Leads to", n.get("next", []), "(link to another stop; no links = the adventure ends here)")
+	var t = n.get("type", "")
+	if Vocab.COMBAT_NODE_TYPES.has(t):
+		var foe = n.get("enemy", {"deck": "base:deck_kael", "nexus": 10, "personality": "midrange"})
+		n["enemy"] = foe
+		var decks = _ids_of("decks")
+		var row = _row(form, "Enemy deck")
+		_labeled_option(row, decks, _names("decks", decks), foe.get("deck", ""), func(v): foe["deck"] = v; foe.erase("cards"); commit())
+		_int(form, "Enemy Nexus", foe, "nexus", 1, 200)
+		_enum(form, "AI style", Vocab.PERSONALITIES, foe, "personality")
+		_id_list(form, "Enemy powers", foe, "powers", _ids_of("powers") + _ids_of("relics"))
+		if foe.get("powers", []).is_empty():
+			foe.erase("powers")
+	else:
+		n.erase("enemy")
+	match t:
+		"healer":
+			_int(form, "Heal", n, "heal", 0, 200)
+		"shop":
+			var shop = n.get("shop", {"cards": 3, "powers": 1})
+			n["shop"] = shop
+			_int(form, "Cards for sale", shop, "cards", 0, 8)
+			_int(form, "Powers for sale", shop, "powers", 0, 4)
+		"event":
+			_event_editor(form, n)
+	if t in ["encounter", "elite", "boss", "gold", "card", "power", "relic"]:
+		_reward_editor(form, n, "reward", "REWARD")
+
+func _reward_editor(form, owner, key, title):
+	ui._add_label(form, title, 13, UITheme.GOLD)
+	var r = owner.get(key, {})
+	owner[key] = r
+	_int_opt(form, "Gold", r, "gold", -999, 999)
+	_int_opt(form, "Heal", r, "heal", 0, 99)
+	_int_opt(form, "Max Nexus", r, "max_nexus", 0, 20)
+	_enum(form, "Choose one", ["", "card", "power", "relic"], r, "choose", "(no choice)")
+	if r.get("choose", "") != "":
+		_int_opt(form, "Options shown (0 = 3)", r, "count", 0, 5)
+
+func _event_editor(form, n):
+	var ev = n.get("event", {"text": "", "options": []})
+	n["event"] = ev
+	_text(form, "Event text", ev, "text")
+	var opts = ev.get("options", [])
+	ev["options"] = opts
+	for i in range(opts.size()):
+		var o = opts[i]
+		var head = HBoxContainer.new()
+		form.add_child(head)
+		ui._add_label(head, "Option %d" % (i + 1), 13, UITheme.GOLD).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_btn(head, "Remove option", func(): opts.remove_at(i); commit())
+		_text(form, "Label", o, "label")
+		var cost = o.get("cost", {})
+		o["cost"] = cost
+		_int_opt(form, "Costs gold", cost, "gold", 0, 999)
+		_int_opt(form, "Costs Nexus health", cost, "nexus", 0, 99)
+		_reward_editor(form, o, "reward", "Option %d reward" % (i + 1))
+	_btn(form, "Add option", func(): opts.append({"label": "Walk away", "reward": {}}); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+# Saves, then plays the adventure in the sandbox profile (so normal progress is untouched), starting at `stop`
+# when one is selected: the run is placed just before that stop so it is the next choice on the map.
+func playtest_adventure(id, stop = ""):
+	model.save_pack()
+	ui.reload_content()
+	if not ui.db.adventures.has(id):
+		note = "Fix the problems first: this adventure is not loaded."
+		show()
+		return false
+	var adv = ui.db.adventures[id]
+	var who = adv["champions"][0]
+	if ui.PROFILE != "sandbox":
+		ui.use_profile("sandbox")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure(id, who, int(Time.get_unix_time_from_system()) & 0x7fffffff)
+	if ui.run == null:
+		return false
+	if stop != "" and not adv["start"]["nodes"].has(stop):
+		for n in adv["nodes"]:
+			if n.get("next", []).has(stop):
+				ui.run.state["position"] = n["id"]
+				ui.run.state["completed"].append(n["id"])
+				break
+		ui.save_run()
+		ui.show_run()
+	return true

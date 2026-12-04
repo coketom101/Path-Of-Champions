@@ -66,3 +66,9 @@ Next: sandbox mode and pack manager; constellation and adventure map editors.
 - Save safety: disabling a pack never edits saves; missing relics show as empty slots and stay saved; a run that needs missing content is kept and continues when the pack returns; a new adventure never overwrites a saved run.
 - Tests: 84 GDScript tests (880 checks), 21 Python tests.
 Next: constellation and adventure map editors (drag and drop), reward and card item editors; card items; more champions and adventures.
+
+## Version 0.10 (2026-12-04)
+- Studio graph editors (src/ui/graph_canvas.gd): a drag-and-drop node canvas used by the new Stars (constellations) and Maps (adventures) tabs. Constellations: prerequisites, costs, effects, kinds, star numbers, upgrades that replace earlier stars, champion and default variant. Maps: stop types, routes, start stops, enemies, rewards, healers, shops, events with options, reward pools, XP, and playtest from any stop (sandbox profile).
+- Constellations and adventures are now pack content (studio, pack manager, CardDB.load_user_pack) with in-game validation (validator.gd): loops, reachability, references, costs, positions.
+- Tests: 87 GDScript tests (935 checks), 21 Python tests.
+Next: reward and card item editors, card items, quests and challenges, more champions and adventures, attack animations, Windows export.

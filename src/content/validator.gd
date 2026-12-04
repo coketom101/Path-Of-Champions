@@ -53,6 +53,10 @@ func validate(kind, entry, extra = {}) -> Array:
 			_encounter(entry, extra)
 		"champions":
 			_champion(entry, extra)
+		"constellations":
+			_constellation(entry, extra)
+		"adventures":
+			_adventure(entry, extra)
 		"keywords":
 			if typeof(entry.get("text")) != TYPE_STRING:
 				_err("needs text")
@@ -175,6 +179,228 @@ func _champion(c, extra):
 		_err("unknown progression template")
 	if c.get("signature_relic", "") != "" and not _has(null, c["signature_relic"], extra, "relics"):
 		_err("unknown signature relic")
+
+func _is_power(id, extra):
+	return _has(null, id, extra, "powers") or _has(null, id, extra, "relics")
+
+func _int_range(v, lo, hi):
+	return _is_int(v) and int(v) >= lo and int(v) <= hi
+
+func _ids_list(v, label):
+	if typeof(v) != TYPE_ARRAY:
+		_err(label + " must be a list")
+		return []
+	return v
+
+# Constellation: nodes with ids, kind, position, prerequisites, cost and effect. Prerequisites must not loop.
+func _constellation(c, extra):
+	if not _has(null, c.get("champion", ""), extra, "champions"):
+		_err("unknown champion " + str(c.get("champion", "")))
+	var list = c.get("nodes")
+	if typeof(list) != TYPE_ARRAY or list.is_empty():
+		_err("needs at least one node")
+		return
+	if list.size() > 60:
+		_err("at most 60 nodes")
+	var nodes = {}
+	for n in list:
+		if typeof(n) != TYPE_DICTIONARY or typeof(n.get("id")) != TYPE_STRING or n["id"] == "":
+			_err("every node needs an id")
+			return
+		if nodes.has(n["id"]):
+			_err("two nodes are called " + n["id"])
+		nodes[n["id"]] = n
+	for n in list:
+		var w = "node " + n["id"]
+		if not Vocab.STAR_NODE_KINDS.has(n.get("kind", "")):
+			_err("%s: kind must be one of %s" % [w, Vocab.STAR_NODE_KINDS])
+		if n.get("kind", "") == "star" and not _int_range(n.get("star", 0), 1, 6):
+			_err("%s: a star node needs a star number from 1 to 6" % w)
+		if not _int_range(n.get("x", 0), 0, 40) or not _int_range(n.get("y", 0), 0, 20):
+			_err("%s: position out of range (x 0-40, y 0-20)" % w)
+		for r in _ids_list(n.get("requires", []), w + " requires"):
+			if not nodes.has(r):
+				_err("%s requires unknown node %s" % [w, r])
+			elif r == n["id"]:
+				_err("%s requires itself" % w)
+		if n.get("replaces", "") != "" and not nodes.has(n["replaces"]):
+			_err("%s replaces unknown node %s" % [w, n["replaces"]])
+		var cost = n.get("cost", {})
+		if typeof(cost) != TYPE_DICTIONARY:
+			_err(w + ": cost must be an object")
+		else:
+			for k in cost:
+				if not Vocab.CURRENCIES.has(k):
+					_err("%s: unknown currency %s" % [w, k])
+				elif not _int_range(cost[k], 0, 100000):
+					_err("%s: cost of %s must be 0 to 100000" % [w, k])
+		_star_effect(n.get("effect", {}), w, extra)
+	var state = {}
+	for id in nodes:
+		if _loops(id, nodes, "requires", state):
+			_err("prerequisites loop back at node " + id)
+			break
+
+func _star_effect(e, w, extra):
+	if typeof(e) != TYPE_DICTIONARY:
+		_err(w + ": effect must be an object")
+		return
+	for k in e:
+		if not Vocab.STAR_EFFECT_KEYS.has(k):
+			_err("%s: unknown effect %s" % [w, k])
+		elif k in ["powers", "cards", "relics"]:
+			for id in _ids_list(e[k], w + " " + k):
+				if k == "cards":
+					_card_ref(id, extra)
+				elif k == "relics" and not _has(null, id, extra, "relics"):
+					_err("%s: unknown relic %s" % [w, id])
+				elif k == "powers" and not _is_power(id, extra):
+					_err("%s: unknown power %s" % [w, id])
+		elif not _int_range(e[k], -100, 100):
+			_err("%s: %s must be a whole number" % [w, k])
+
+# Depth-first search for a cycle through `key` links. state: 1 = on the current path, 2 = done.
+func _loops(id, nodes, key, state):
+	if state.get(id, 0) == 1:
+		return true
+	if state.get(id, 0) == 2 or not nodes.has(id):
+		return false
+	state[id] = 1
+	for nxt in nodes[id].get(key, []):
+		if _loops(nxt, nodes, key, state):
+			return true
+	state[id] = 2
+	return false
+
+# Adventure: champions, start, nodes (type, position, routes), enemies, rewards, events and pools.
+# Every stop must be reachable from a start and routes must not loop.
+func _adventure(a, extra):
+	if not _int_range(a.get("difficulty", 1), 0, 10):
+		_err("difficulty must be 0 to 10")
+	var champs = a.get("champions", [])
+	if typeof(champs) != TYPE_ARRAY or champs.is_empty():
+		_err("needs at least one champion")
+		champs = []
+	for ch in champs:
+		if not _has(null, ch, extra, "champions") and not _has(null, ch, extra, "decks"):
+			_err("unknown champion " + str(ch))
+	var pools = a.get("pools", {})
+	if typeof(pools) != TYPE_DICTIONARY:
+		_err("pools must be an object")
+		pools = {}
+	for name in pools:
+		for id in _ids_list(pools[name], "pool " + name):
+			if _has(null, id, extra, "cards"):
+				if db.cards.get(id, extra.get("cards", {}).get(id, {})).get("token", false):
+					_err("pool %s contains token %s" % [name, id])
+			elif not _is_power(id, extra):
+				_err("pool %s has unknown id %s" % [name, id])
+	var list = a.get("nodes")
+	if typeof(list) != TYPE_ARRAY or list.is_empty():
+		_err("needs at least one stop")
+		return
+	if list.size() > 80:
+		_err("at most 80 stops")
+	var nodes = {}
+	for n in list:
+		if typeof(n) != TYPE_DICTIONARY or typeof(n.get("id")) != TYPE_STRING or n["id"] == "":
+			_err("every stop needs an id")
+			return
+		if nodes.has(n["id"]):
+			_err("two stops are called " + n["id"])
+		nodes[n["id"]] = n
+	for n in list:
+		var w = "stop " + n["id"]
+		var t = n.get("type", "")
+		if not Vocab.MAP_NODE_TYPES.has(t):
+			_err("%s: type must be one of %s" % [w, Vocab.MAP_NODE_TYPES])
+			continue
+		if not _int_range(n.get("x", 0), 0, 60) or not _int_range(n.get("y", 0), 0, 20):
+			_err(w + ": position out of range (x 0-60, y 0-20)")
+		for x in _ids_list(n.get("next", []), w + " next"):
+			if not nodes.has(x):
+				_err("%s links to unknown stop %s" % [w, x])
+		if Vocab.COMBAT_NODE_TYPES.has(t):
+			var foe = n.get("enemy", {})
+			if typeof(foe) != TYPE_DICTIONARY:
+				_err(w + ": enemy must be an object")
+				continue
+			if typeof(foe.get("cards")) == TYPE_ARRAY:
+				for cid in foe["cards"]:
+					_card_ref(cid, extra)
+			elif not _has(null, foe.get("deck", ""), extra, "decks"):
+				_err(w + ": enemy needs a known deck")
+			if not _int_range(foe.get("nexus", 20), 1, 200):
+				_err(w + ": enemy Nexus must be 1 to 200")
+			for pw in _ids_list(foe.get("powers", []), w + " powers"):
+				if not _is_power(pw, extra):
+					_err("%s: unknown power %s" % [w, pw])
+			if not Vocab.PERSONALITIES.has(foe.get("personality", "midrange")):
+				_err(w + ": unknown AI personality")
+		if n.has("reward"):
+			_reward(n["reward"], w, extra, pools)
+		if t == "healer" and not _int_range(n.get("heal", 0), 0, 200):
+			_err(w + ": heal must be 0 to 200")
+		if t == "event":
+			var opts = n.get("event", {}).get("options", []) if typeof(n.get("event")) == TYPE_DICTIONARY else []
+			if typeof(opts) != TYPE_ARRAY or opts.is_empty():
+				_err(w + ": an event needs options")
+			else:
+				for i in range(opts.size()):
+					var o = opts[i]
+					if typeof(o) != TYPE_DICTIONARY:
+						_err("%s option %d is not an object" % [w, i + 1])
+						continue
+					_reward(o.get("reward", {}), "%s option %d" % [w, i + 1], extra, pools)
+					for k in o.get("cost", {}):
+						if not k in ["gold", "nexus"] or not _int_range(o["cost"][k], 0, 999):
+							_err("%s option %d: bad cost %s" % [w, i + 1, k])
+	var start = a.get("start", {})
+	var starts = start.get("nodes", []) if typeof(start) == TYPE_DICTIONARY else []
+	if typeof(starts) != TYPE_ARRAY or starts.is_empty():
+		_err("needs a start stop")
+		return
+	for sid in starts:
+		if not nodes.has(sid):
+			_err("unknown start stop " + str(sid))
+	if not _int_range(start.get("nexus", 20), 1, 200):
+		_err("starting Nexus must be 1 to 200")
+	var state = {}
+	for sid in starts:
+		if _loops(sid, nodes, "next", state):
+			_err("a route loops back on itself")
+			break
+	var seen = {}
+	var stack = starts.duplicate()
+	while not stack.is_empty():
+		var id = stack.pop_back()
+		if seen.has(id) or not nodes.has(id):
+			continue
+		seen[id] = true
+		stack.append_array(nodes[id].get("next", []))
+	for id in nodes:
+		if not seen.has(id):
+			_err("stop %s cannot be reached from the start" % id)
+
+func _reward(r, w, extra, pools):
+	if typeof(r) != TYPE_DICTIONARY:
+		_err(w + ": reward must be an object")
+		return
+	for k in r:
+		if not Vocab.REWARD_KEYS.has(k):
+			_err("%s: unknown reward %s" % [w, k])
+	for cid in _ids_list(r.get("cards", []), w + " cards"):
+		_card_ref(cid, extra)
+	for pid in _ids_list(r.get("powers", []), w + " powers"):
+		if not _is_power(pid, extra):
+			_err("%s: unknown power %s" % [w, pid])
+	if not r.get("choose", "") in ["", "card", "power", "relic"]:
+		_err(w + ": choose must be card, power or relic")
+	if r.get("pool", "") != "" and not pools.has(r["pool"]):
+		_err("%s: unknown pool %s" % [w, r["pool"]])
+	for k in ["gold", "heal", "max_nexus", "count"]:
+		if r.has(k) and not _int_range(r[k], 0, 999):
+			_err("%s: %s must be 0 to 999" % [w, k])
 
 func _abilities(list, extra):
 	if typeof(list) != TYPE_ARRAY:

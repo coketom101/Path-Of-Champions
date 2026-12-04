@@ -22,7 +22,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.9.0"
+const VERSION = "0.10.0"
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
 const CARD_WIDTH = 140
@@ -1357,6 +1357,21 @@ func screenshot_setup(scenario):
 			for id in ["base:troll", "base:shieldbearer"]:
 				_card_widget(flow, _card_info(id), "none", Vector2(112, 150), true, func(): pass, "")
 			_card_widget(flow, {"back": true}, "none", Vector2(112, 150), true, func(): pass, "")
+		"studio_stars", "studio_map":
+			packs_root = "user://shot_packs"
+			reload_content()
+			show_studio()
+			if scenario == "studio_stars":
+				studio.select_kind("constellations")
+				studio.selected = "base:const_veyra"
+				studio.on_duplicate()
+				studio.graph_node = "s3"
+			else:
+				studio.select_kind("adventures")
+				studio.selected = "base:adv_ashen_road"
+				studio.on_duplicate()
+				studio.graph_node = "d1"
+			studio.show()
 		"studio", "studio_rules":
 			packs_root = "user://shot_packs"
 			reload_content()

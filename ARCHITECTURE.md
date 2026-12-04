@@ -23,6 +23,7 @@ SaveSystem (user://profiles)
 | Card drawing, HUD (Nexus orb, mana, damage numbers) | src/ui/card_widget.gd, src/ui/hud_widgets.gd |
 | Vocabulary, in-game validator, rules text | src/content/vocabulary.gd, validator.gd, describe.gd |
 | Content packs (mod manager) | src/packs/pack_manager.gd, src/ui/packs_screen.gd |
+| Graph editor canvas (constellations, maps) | src/ui/graph_canvas.gd |
 | Sandbox lab and profile | src/ui/sandbox_screen.gd (+ Combat sandbox actions) |
 | Validator (dev, Python) | tools/validate_content.py |
 | Simulation, screenshots | tools/simulate_adventure.gd, tools/screenshot.gd |

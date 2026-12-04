@@ -2,7 +2,7 @@ extends RefCounted
 # Content studio data model: the player's own pack ("custom"), with undo/redo, duplication, search,
 # validation, saving, and import/export. No UI here, so everything is testable headlessly.
 const Validator = preload("res://src/content/validator.gd")
-const KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions"]
+const KINDS = ["cards", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]
 const PACK_ID = "custom"
 const MAX_UNDO = 100
 
@@ -133,6 +133,26 @@ static func template(kind):
 		"champions":
 			return {"name": "New Champion", "card": "base:veyra", "region": "Custom", "description": "", "starter_deck": "base:starter_veyra",
 				"progression": "base:default_levels", "unlock": {}, "level_rewards": []}
+		"constellations":
+			var nodes = []
+			var costs = [{"fragments": 10}, {"fragments": 25}, {"fragments": 50, "star_crystals": 1}, {"fragments": 80, "star_crystals": 2},
+				{"fragments": 120, "star_crystals": 3}, {"fragments": 200, "nova_crystals": 1}]
+			for i in range(6):
+				nodes.append({"id": "s%d" % (i + 1), "name": "%d Star%s" % [i + 1, "" if i == 0 else "s"], "kind": "star", "star": i + 1,
+					"x": i, "y": 1, "requires": [] if i == 0 else ["s%d" % i], "cost": costs[i], "effect": {"max_nexus": 1}})
+			return {"name": "New Constellation", "champion": "base:champ_veyra", "default": false, "nodes": nodes}
+		"adventures":
+			return {"name": "New Adventure", "description": "", "difficulty": 1, "champions": ["base:champ_veyra", "base:champ_orla", "base:champ_kael"],
+				"start": {"nexus": 20, "gold": 0, "nodes": ["s1"]}, "healer_amount": 8, "xp": {"per_win": 40, "completion": 300},
+				"pools": {"cards": ["base:shieldbearer", "base:brute", "base:troll", "base:spark", "base:bolt", "base:ward"],
+					"powers": ["base:power_vanguard", "base:power_ember", "base:power_quick_study"],
+					"relics": ["base:relic_whetstone", "base:relic_sturdy_boots"]},
+				"nodes": [
+					{"id": "s1", "type": "encounter", "name": "First Battle", "x": 0, "y": 1, "next": ["s2"],
+						"enemy": {"deck": "base:deck_kael", "nexus": 8, "personality": "aggressive"}, "reward": {"gold": 10, "choose": "card"}},
+					{"id": "s2", "type": "healer", "name": "Spring", "x": 1, "y": 1, "next": ["s3"], "heal": 8},
+					{"id": "s3", "type": "boss", "name": "The Boss", "x": 2, "y": 1, "next": [],
+						"enemy": {"deck": "base:deck_warden", "nexus": 16, "personality": "midrange"}, "reward": {"gold": 50, "choose": "relic"}}]}
 	return {"name": "New"}
 
 func create(kind, name = ""):
