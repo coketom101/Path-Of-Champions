@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "note": "Made by tools/sfx/build_sfx.py. Each sound plays its files in turn.",
+  "sounds": {
+    "click": [
+      "click_1.ogg",
+      "click_2.ogg"
+    ],
+    "draw": [
+      "draw_1.ogg",
+      "draw_2.ogg",
+      "draw_3.ogg"
+    ],
+    "play": [
+      "play_1.ogg",
+      "play_2.ogg"
+    ],
+    "summon": [
+      "summon_1.ogg",
+      "summon_2.ogg",
+      "summon_3.ogg"
+    ],
+    "spell_burst": [
+      "spell_burst_1.ogg",
+      "spell_burst_2.ogg"
+    ],
+    "spell_fast": [
+      "spell_fast_1.ogg",
+      "spell_fast_2.ogg",
+      "spell_fast_3.ogg"
+    ],
+    "spell_slow": [
+      "spell_slow_1.ogg",
+      "spell_slow_2.ogg"
+    ],
+    "attack": [
+      "attack_1.ogg",
+      "attack_2.ogg",
+      "attack_3.ogg"
+    ],
+    "block": [
+      "block_1.ogg",
+      "block_2.ogg",
+      "block_3.ogg"
+    ],
+    "hit": [
+      "hit_1.ogg",
+      "hit_2.ogg",
+      "hit_3.ogg"
+    ],
+    "nexus": [
+      "nexus_1.ogg",
+      "nexus_2.ogg"
+    ],
+    "death": [
+      "death_1.ogg",
+      "death_2.ogg"
+    ],
+    "level_up": [
+      "level_up_1.ogg",
+      "level_up_2.ogg"
+    ],
+    "reward": [
+      "reward_1.ogg",
+      "reward_2.ogg"
+    ],
+    "buy": [
+      "buy_1.ogg",
+      "buy_2.ogg"
+    ],
+    "map_move": [
+      "map_move_1.ogg",
+      "map_move_2.ogg"
+    ],
+    "spell": [
+      "spell_fast_1.ogg",
+      "spell_fast_2.ogg",
+      "spell_fast_3.ogg"
+    ],
+    "heal": [
+      "level_up_1.ogg",
+      "level_up_2.ogg"
+    ]
+  },
+  "credits": [
+    {
+      "title": "54 Casino sound effects (cards, dice, chips)",
+      "author": "Kenney",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "used_for": [
+        "draw",
+        "summon"
+      ]
+    },
+    {
+      "title": "Interface Sounds",
+      "author": "Kenney",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/interface-sounds",
+      "used_for": [
+        "click"
+      ]
+    },
+    {
+      "title": "50 RPG sound effects",
+      "author": "Kenney",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "used_for": [
+        "buy",
+        "map move",
+        "play"
+      ]
+    },
+    {
+      "title": "80 CC0 RPG SFX",
+      "author": "rubberduck",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "used_for": [
+        "buy",
+        "death",
+        "reward",
+        "spell burst"
+      ]
+    },
+    {
+      "title": "Magic Spell SFX",
+      "author": "JaggedStone",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/magic-spell-sfx",
+      "used_for": [
+        "spell fast",
+        "spell slow"
+      ]
+    },
+    {
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "author": "StarNinjas",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "used_for": [
+        "attack"
+      ]
+    },
+    {
+      "title": "10 Impact/Shield Blocks",
+      "author": "StarNinjas",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/10-impactshield-blocks",
+      "used_for": [
+        "block"
+      ]
+    },
+    {
+      "title": "150 Combat Sound Effects (collection; these files are from Kenney's Impact Sounds and Sci-fi Sounds and lentikula's Healing Spell Impacts)",
+      "author": "untamedpixels (collection), Kenney, lentikula",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/150-combat-sound-effects",
+      "used_for": [
+        "death",
+        "hit",
+        "level up",
+        "nexus"
+      ]
+    }
+  ]
+}

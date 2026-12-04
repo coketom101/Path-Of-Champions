@@ -879,11 +879,13 @@ func _action_sound(action):
 			var i = int(action.get("index", -1))
 			if game != null and i >= 0 and i < game.players[p]["hand"].size():
 				var t = game.card(game.players[p]["hand"][i]).get("type", "unit")
-				return "spell" if t == "spell" else ("play" if t == "equipment" else "summon")
+				if t == "spell":
+					return Sound.spell_sound(game.card(game.players[p]["hand"][i]).get("speed", ""))
+				return "play" if t == "equipment" else "summon"
 		"attack":
 			return "attack"
 		"block":
-			return "attack" if not action.get("blocks", {}).is_empty() else ""
+			return "block" if not action.get("blocks", {}).is_empty() else ""
 		"mulligan":
 			return "draw"
 		"choose":
@@ -928,7 +930,9 @@ func _sounds_from_changes():
 	log_seen = game.log_lines.size()
 	if game.phase == "over" and not over_sounded:
 		over_sounded = true
-		sound.play("victory" if game.winner == ME else "defeat")
+		# with music loaded, the victory and defeat stingers are the sound of the result
+		if music_lib == null or not music_lib.has_music():
+			sound.play("victory" if game.winner == ME else "defeat")
 
 func _do(action):
 	if watching:
@@ -941,6 +945,11 @@ func _do(action):
 		message = "That action is not legal right now."
 		selected_hand = -1
 	_advance()
+
+# A sound effect from a screen (adventure stops, rewards, the shop).
+func sfx(name):
+	if sound != null:
+		sound.play(name)
 
 # ---------- music ----------
 # Screens ask for music whenever they redraw; the check runs once at the end of the frame, after the screen has

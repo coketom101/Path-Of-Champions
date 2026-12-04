@@ -200,6 +200,7 @@ func _on_node(id):
 		show_map()
 		return
 	ui.message = ""
+	ui.sfx("map_move")
 	run().enter(id)
 	ui.save_run()
 	ui.show_run()
@@ -302,6 +303,7 @@ func show_draft():
 	ui.render_count += 1
 
 func _on_draft(i):
+	ui.sfx("draw")
 	run().draft_pick(i)
 	ui.save_run()
 	ui.show_run()
@@ -374,6 +376,8 @@ func power_face(id):
 	return "%s\n%s power\n\n%s" % [p["name"], p.get("rarity", "common").capitalize(), p["text"]]
 
 func _on_reward(i):
+	if i >= 0:
+		ui.sfx("reward")
 	run().choose_reward(i)
 	ui.save_run()
 	ui.show_run()
@@ -441,6 +445,7 @@ func _on_buy(i):
 	ui.message = why
 	if why == "":
 		run().buy(i)
+		ui.sfx("buy")
 		ui.save_run()
 	show_shop()
 
@@ -449,6 +454,7 @@ func _on_remove(i):
 	ui.message = why
 	if why == "":
 		run().remove_card(i)
+		ui.sfx("buy")
 		ui.save_run()
 	show_shop()
 
@@ -491,6 +497,7 @@ func _scene(main, title, text, kind):
 	return col
 
 func _on_heal():
+	ui.sfx("heal")
 	run().use_healer()
 	ui.save_run()
 	ui.show_run()

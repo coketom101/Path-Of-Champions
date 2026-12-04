@@ -8,6 +8,8 @@ Font: Cinzel (c) The Cinzel Project Authors, SIL Open Font License 1.1 (assets/f
 
 Music: 28 CC0 tracks from OpenGameArt by Joth, RandomMind, cynicmusic, nene, Umplix, Kistol, HydroGene, yd, Thimras, Spring Spring, CodeManu, CleytonKauffman, TAD, Emma_MA and qubodup. Full list with titles and sources: assets/music/CREDITS.md, and the in-game Credits screen (main menu, bottom right).
 
+Sound effects: CC0 packs from OpenGameArt by Kenney, rubberduck, JaggedStone, StarNinjas, lentikula and untamedpixels (collection). List: assets/sfx/CREDITS.md and the Credits screen.
+
 ## Run (Windows)
 1. Download Godot 4 (standard build, 4.3 or newer; tested target 4.7.2).
 2. Open Godot, Import, choose `project.godot`, press F5.

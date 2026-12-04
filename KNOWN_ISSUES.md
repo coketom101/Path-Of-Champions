@@ -53,3 +53,4 @@
 - Music was checked by tests and in a headless run with a dummy audio driver, not listened to on a Windows PC yet. Tracks not marked as seamless loops by their authors may have a small seam where they loop.
 - Exported .pck/.zip pack bundles carry JSON only, so a pack's music files have to be copied with the pack folder (like pack images).
 - Gearhaven (The Undercity) has no regional track and uses the general map music.
+- Sound effects were picked by name, length and level, not by ear; swap any that sound wrong in tools/sfx/build_sfx.py (SOUNDS) and re-run it.

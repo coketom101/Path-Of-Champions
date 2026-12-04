@@ -290,3 +290,18 @@ def test_music_checks():
     assert any("base:music_nope" in e for e in errs) and any("base:music_gone" in e for e in errs) and any("x:enc2" in e for e in errs)
     assert not any("x:enc:" in e or "node a" in e for e in errs)
     assert validate_music(music, folder) == []
+
+# ---------- sound effects ----------
+def test_sound_effect_files_are_listed_imported_and_credited():
+    folder = ROOT / "assets/sfx"
+    doc = json.loads((folder / "sfx.json").read_text(encoding="utf-8"))
+    listed = {f for files in doc["sounds"].values() for f in files}
+    on_disk = {p.name for p in folder.glob("*.ogg")}
+    assert listed == on_disk, "every sound file is used and every used file exists"
+    assert all((folder / (f + ".import")).is_file() for f in on_disk), "sound files are imported so they export"
+    assert sum((folder / f).stat().st_size for f in on_disk) < 2 * 1024 * 1024, "sound effects stay small"
+    for name in ("click", "draw", "play", "summon", "spell_burst", "spell_fast", "spell_slow", "attack", "block", "hit",
+                 "nexus", "death", "level_up", "reward", "buy", "map_move"):
+        assert doc["sounds"].get(name), f"{name} has files"
+    assert doc["credits"] and all(c["license"] == "CC0" and c["source_url"].startswith("https://opengameart.org/content/") for c in doc["credits"])
+    assert (folder / "CREDITS.md").is_file()

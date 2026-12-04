@@ -1,12 +1,17 @@
 extends Node
-# Sound effects, made in code from simple waves and noise (no audio files, so nothing to license).
-# Effects are short clips built once and cached. The real music is in src/ui/music_player.gd; the ambient pad
+# Sound effects. Most come from free CC0 sound packs (assets/sfx, chosen and levelled by tools/sfx/build_sfx.py;
+# assets/sfx/sfx.json maps each game sound to its files and holds the credits); a sound with several files plays
+# them in turn. Any sound without files uses a clip made in code from simple waves and noise, built once and cached. The real music is in src/ui/music_player.gd; the ambient pad
 # here (a slow four-chord loop of soft detuned tones, rendered a little each frame) only plays when no music
 # tracks are loaded (pad_enabled).
 # Volumes are 0-100 from the profile settings "sfx_volume" and "music_volume".
 
 const RATE = 22050
 const NAMES = ["click", "draw", "play", "summon", "spell", "attack", "hit", "nexus", "death", "level_up", "victory", "defeat"]
+# Sounds that exist as files only; without files they borrow a generated clip.
+const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
+	"heal": "level_up", "buy": "click", "map_move": "click"}
+const SFX_DIR = "res://assets/sfx"
 # A minor - F - C - G, as frequencies of the three notes in each chord (an octave below middle C and up).
 const CHORDS = [[110.0, 130.81, 164.81], [87.31, 110.0, 130.81], [130.81, 164.81, 196.0], [98.0, 123.47, 146.83]]
 const CHORD_SECONDS = 4.0
@@ -17,6 +22,9 @@ var pad_enabled = false     # main.gd turns the generated pad on only when there
 var enabled = false         # set in _ready: only in the running game (not headless, not outside the scene tree)
 var played = []             # names of effects asked for, newest last (tests read it)
 var _cache = {}
+var _files = null           # name -> [file names] from sfx.json (loaded on first use)
+var _streams = {}           # file name -> AudioStream
+var _turn = {}              # name -> how many times it played (picks the next file)
 var _players = []
 var _next_player = 0
 var _music = null
@@ -45,15 +53,63 @@ func play(name):
 	played.append(name)
 	if played.size() > 50:
 		played.pop_front()
-	if not enabled or sfx_volume <= 0 or not NAMES.has(name) or _players.is_empty():
+	if not enabled or sfx_volume <= 0 or _players.is_empty():
 		return
-	if not _cache.has(name):
-		_cache[name] = make(name)
+	var s = stream_for(name)
+	if s == null:
+		return
 	var p = _players[_next_player]
 	_next_player = (_next_player + 1) % _players.size()
-	p.stream = _cache[name]
+	p.stream = s
 	p.volume_db = _db(sfx_volume)
 	p.play()
+
+# The game's sound effect names (generated ones plus the file-only ones).
+static func all_names() -> Array:
+	return NAMES + FALLBACK.keys()
+
+# The sound for a spell of a speed: burst (and focus) sounds quick, slow sounds big.
+static func spell_sound(speed) -> String:
+	match str(speed):
+		"burst", "focus":
+			return "spell_burst"
+		"fast":
+			return "spell_fast"
+		"slow":
+			return "spell_slow"
+	return "spell"
+
+# sfx.json: {"sounds": {name: [files]}, "credits": [...]}; {} when it is missing.
+static func manifest() -> Dictionary:
+	var path = SFX_DIR + "/sfx.json"
+	if not FileAccess.file_exists(path):
+		return {}
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return data if typeof(data) == TYPE_DICTIONARY else {}
+
+func files_for(name) -> Array:
+	if _files == null:
+		_files = manifest().get("sounds", {})
+	return _files.get(name, [])
+
+# The stream to play for a sound: its files in turn, else the generated clip (or a borrowed one); null if unknown.
+func stream_for(name) -> Variant:
+	var files = files_for(name)
+	if not files.is_empty():
+		var n = int(_turn.get(name, 0))
+		_turn[name] = n + 1
+		var f = files[n % files.size()]
+		if not _streams.has(f):
+			var path = "%s/%s" % [SFX_DIR, f]
+			_streams[f] = load(path) if ResourceLoader.exists(path) else null
+		if _streams[f] != null:
+			return _streams[f]
+	var gen = name if NAMES.has(name) else FALLBACK.get(name, "")
+	if gen == "":
+		return null
+	if not _cache.has(gen):
+		_cache[gen] = make(gen)
+	return _cache[gen]
 
 const MUSIC_RATE = 16000
 const MUSIC_CHUNK = 1000     # samples rendered per frame while the loop is being made (about 6 ms)
@@ -76,7 +132,7 @@ func _process(_delta):
 		return
 	# Effects are built one per frame at start, so the first time each plays there is no stall.
 	for name in NAMES:
-		if not _cache.has(name):
+		if not _cache.has(name) and files_for(name).is_empty():
 			_cache[name] = make(name)
 			return
 	if _music == null or _music.stream != null or music_volume <= 0:

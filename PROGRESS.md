@@ -347,3 +347,9 @@ Thomas asked for an art list and a free AI art tool.
 - Credits screen (main menu, bottom right; also Settings > Sound) lists every loaded track with composer, licence and source; assets/music/CREDITS.md has the same.
 - Both validators check music entries and every music reference.
 - Verified: 2923 checks, 0 failures, 185 tests; Python 27 passed; ran the game under xvfb with the Dummy audio driver: the menu theme plays and crossfades to battle music.
+
+## Sound effects (same branch, 2026-12-04)
+- Thomas asked for free licensed sound effects that fit the theme. 38 sounds from 8 CC0 packs on OpenGameArt (Kenney's casino cards, interface, RPG and impact sounds; rubberduck's 80 CC0 RPG SFX; JaggedStone's Magic Spell SFX; StarNinjas' swords and shield blocks; lentikula's healing spell impacts), each licence checked on its page. 0.4 MB in assets/sfx as normal imports. tools/sfx/build_sfx.py makes them mono, trims, caps length and levels them, and writes assets/sfx/sfx.json (sound -> files, and credits).
+- Sounds: click, draw (card slides), play (equipment: a blade drawn), summon (card placed), spells by speed (burst/focus quick, fast, slow big), attack (sword swings), block (shield blocks), hit, Nexus (low boom), death, level-up and heal (shimmer), reward (gem), shop buy and card removal (coins), map moves (footsteps), quest claims (reward). A sound with several files plays them in turn. Victory and defeat use the music stingers; the generated chimes remain for when no music is loaded, and any sound without files uses a generated clip.
+- Credits screen lists the sound packs; assets/sfx/CREDITS.md too.
+- Verified: 2958 checks, 0 failures, 187 tests; Python 28 passed.
