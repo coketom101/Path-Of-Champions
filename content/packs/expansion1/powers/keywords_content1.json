@@ -3,27 +3,7 @@
   "powers": [
     {
       "id": "expansion1:star_tansy_1",
-      "name": "Sticky Fingers I",
-      "rarity": "legendary",
-      "text": "Game Start: Filch 1 from the top of the enemy deck.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "steal_card",
-              "from": "deck",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_tansy"
-    },
-    {
-      "id": "expansion1:star_tansy_3",
-      "name": "Sticky Fingers III",
+      "name": "Quick Hands I",
       "rarity": "legendary",
       "text": "Game Start: Filch 2 from the top of the enemy deck.",
       "abilities": [
@@ -34,6 +14,46 @@
               "op": "steal_card",
               "from": "deck",
               "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_tansy"
+    },
+    {
+      "id": "expansion1:star_tansy_3",
+      "name": "Quick Hands III",
+      "rarity": "legendary",
+      "text": "Game Start: Filch 3 from the top of the enemy deck. Round Start: Filch 1 from the top of the enemy deck if you have 2 or fewer cards in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 2
             }
           ]
         }
@@ -87,28 +107,9 @@
     },
     {
       "id": "expansion1:star_seren_1",
-      "name": "Gleaming Draw I",
+      "name": "Called Blades I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Glinting Cut in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "base:glinting_cut"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_seren"
-    },
-    {
-      "id": "expansion1:star_seren_3",
-      "name": "Gleaming Draw III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Glinting Cut in hand. The first time you attack each round, Volley 1.",
+      "text": "Game Start: Create a Glinting Cut in hand. The first time an ally attacks each round, Volley 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -125,6 +126,38 @@
             {
               "op": "volley",
               "count": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_seren"
+    },
+    {
+      "id": "expansion1:star_seren_3",
+      "name": "Called Blades III",
+      "rarity": "legendary",
+      "text": "Game Start: Create 2 Glinting Cuts in hand. The first time an ally attacks each round, Volley 2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:glinting_cut",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 2
             }
           ],
           "restriction": {
@@ -175,10 +208,20 @@
     },
     {
       "id": "expansion1:star_brannoc_1",
-      "name": "Banked Fire I",
+      "name": "Stoked I",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally 1 Ember.",
+      "text": "Game Start: Count 2 keyword stacks toward Brannoc's level-up. Round Start: Grant your strongest ally 1 Ember.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "stacks_added",
+              "amount": 2
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -196,10 +239,20 @@
     },
     {
       "id": "expansion1:star_brannoc_3",
-      "name": "Banked Fire III",
+      "name": "Stoked III",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally 2 Ember.",
+      "text": "Game Start: Count 3 keyword stacks toward Brannoc's level-up. Round Start: Grant your strongest ally 2 Ember.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "stacks_added",
+              "amount": 3
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -254,11 +307,16 @@
       "id": "expansion1:star_oriel_1",
       "name": "Green Thumb I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Seedling Sprite in hand.",
+      "text": "Game Start: Count 2 keyword stacks toward Oriel's level-up and create a Seedling Sprite in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "stacks_added",
+              "amount": 2
+            },
             {
               "op": "create",
               "card": "base:seedling_sprite"
@@ -273,11 +331,16 @@
       "id": "expansion1:star_oriel_3",
       "name": "Green Thumb III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Seedling Sprite in hand. Round Start: Grant your weakest ally 1 Bloom.",
+      "text": "Game Start: Count 3 keyword stacks toward Oriel's level-up and create a Seedling Sprite in hand. Round Start: Grant your weakest ally 1 Bloom.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "stacks_added",
+              "amount": 3
+            },
             {
               "op": "create",
               "card": "base:seedling_sprite"

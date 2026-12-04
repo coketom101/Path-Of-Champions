@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Hoofbeats I",
+          "name": "1 Star: Horn Call I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Saddle Up",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,12 +38,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_dagny_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hoofbeats III",
+          "name": "3 Stars: Horn Call III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Swift Greaves",
+          "name": "4 Stars: Stampede",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "expansion1:dagny",
                 "item": "base:item_swift_greaves"
               }
+            ],
+            "powers": [
+              "expansion1:star_dagny_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Thunder of the Steppe",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "expansion1:sound_the_horn"
+            ],
+            "powers": [
+              "expansion1:star_dagny_5"
             ]
           }
         },
@@ -217,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Price on Their Head I",
+          "name": "1 Star: Price on Their Heads I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Posted Notice",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,12 +255,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_quenna_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Price on Their Head III",
+          "name": "3 Stars: Price on Their Heads III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Duelist's Ribbon",
+          "name": "4 Stars: Dead or Alive",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -290,12 +302,15 @@
                 "card": "expansion1:quenna",
                 "item": "base:item_duelists_ribbon"
               }
+            ],
+            "powers": [
+              "expansion1:star_quenna_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Every Name Collected",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -310,6 +325,9 @@
           "effect": {
             "cards": [
               "expansion1:wanted_poster"
+            ],
+            "powers": [
+              "expansion1:star_quenna_5"
             ]
           }
         },
@@ -425,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Wound Tight I",
+          "name": "1 Star: Tinker's Kit I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -442,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Oiled Gears",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -454,12 +472,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_juniper_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Wound Tight III",
+          "name": "3 Stars: Tinker's Kit III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -480,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Gale Boots",
+          "name": "4 Stars: Wound Tight",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -498,12 +519,15 @@
                 "card": "expansion1:juniper",
                 "item": "base:item_gale_boots"
               }
+            ],
+            "powers": [
+              "expansion1:star_juniper_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Mainspring",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -518,6 +542,9 @@
           "effect": {
             "cards": [
               "expansion1:overclock"
+            ],
+            "powers": [
+              "expansion1:star_juniper_5"
             ]
           }
         },

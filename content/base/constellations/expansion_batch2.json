@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Laid Foundations I",
+          "name": "1 Star: First Stone I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Quarry Rights",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,12 +38,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_hollis_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Laid Foundations III",
+          "name": "3 Stars: First Stone III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Raise the Walls",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -77,12 +80,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_hollis_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Keeper of Cairns",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -97,6 +103,9 @@
           "effect": {
             "cards": [
               "base:foundation_rite"
+            ],
+            "powers": [
+              "base:star_hollis_5"
             ]
           }
         },
@@ -212,7 +221,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Ashen Margins I",
+          "name": "1 Star: Kindling I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -229,7 +238,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Fanned Flames",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -241,12 +250,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_vesna_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Ashen Margins III",
+          "name": "3 Stars: Kindling III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -267,7 +279,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Ash Choir",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -280,12 +292,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_vesna_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Kindled Voice",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -300,6 +315,9 @@
           "effect": {
             "cards": [
               "base:cinder_hound"
+            ],
+            "powers": [
+              "base:star_vesna_5"
             ]
           }
         },
@@ -415,7 +433,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Clear Facets I",
+          "name": "1 Star: Facets I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -432,7 +450,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Polished Lens",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -444,12 +462,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_caius_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Clear Facets III",
+          "name": "3 Stars: Facets III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -470,7 +491,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Lens Storm",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -483,12 +504,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_caius_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Thousand Panes",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -503,6 +527,9 @@
           "effect": {
             "cards": [
               "base:glassblower"
+            ],
+            "powers": [
+              "base:star_caius_5"
             ]
           }
         },
@@ -618,7 +645,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Hedge Kin I",
+          "name": "1 Star: Burrow Call I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -635,7 +662,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Hedge Warren",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -647,12 +674,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_tibbet_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hedge Kin III",
+          "name": "3 Stars: Burrow Call III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -673,7 +703,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Burrow Lords",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -686,12 +716,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_tibbet_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Thousand Burrows",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -706,6 +739,9 @@
           "effect": {
             "cards": [
               "base:swarming_bite"
+            ],
+            "powers": [
+              "base:star_tibbet_5"
             ]
           }
         },

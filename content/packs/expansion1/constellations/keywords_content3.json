@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Old Grudges I",
+          "name": "1 Star: Old Grudge I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Hired Grudge",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,12 +38,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_dain_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Old Grudges III",
+          "name": "3 Stars: Old Grudge III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Swift Greaves",
+          "name": "4 Stars: Grudge Match",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "expansion1:dain",
                 "item": "base:item_swift_greaves"
               }
+            ],
+            "powers": [
+              "expansion1:star_dain_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Unrivalled",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "base:arena_champion"
+            ],
+            "powers": [
+              "expansion1:star_dain_5"
             ]
           }
         },
@@ -217,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Teeming I",
+          "name": "1 Star: Clutch I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Warm Nest",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,12 +255,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_vessa_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Teeming III",
+          "name": "3 Stars: Clutch III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Ward Charm",
+          "name": "4 Stars: Swarm Mind",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -290,12 +302,15 @@
                 "card": "expansion1:vessa",
                 "item": "base:item_ward_charm"
               }
+            ],
+            "powers": [
+              "expansion1:star_vessa_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Mother of Thousands",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -310,6 +325,9 @@
           "effect": {
             "cards": [
               "base:hive_tyrant"
+            ],
+            "powers": [
+              "expansion1:star_vessa_5"
             ]
           }
         },
@@ -425,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Sworn Company I",
+          "name": "1 Star: Sworn Squire I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -442,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Young Page",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -454,12 +472,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_hallam_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sworn Company III",
+          "name": "3 Stars: Sworn Squire III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -480,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Ward Charm",
+          "name": "4 Stars: Knightly Order",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -498,12 +519,15 @@
                 "card": "expansion1:hallam",
                 "item": "base:item_ward_charm"
               }
+            ],
+            "powers": [
+              "expansion1:star_hallam_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Oath Unbroken",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -518,6 +542,9 @@
           "effect": {
             "cards": [
               "base:knight_errant"
+            ],
+            "powers": [
+              "expansion1:star_hallam_5"
             ]
           }
         },
@@ -633,7 +660,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Standing Levy I",
+          "name": "1 Star: First Levy I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -650,7 +677,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Call the Reserves",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -662,12 +689,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_ebba_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Standing Levy III",
+          "name": "3 Stars: First Levy III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -688,7 +718,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Ward Charm",
+          "name": "4 Stars: Standing Army",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -706,12 +736,15 @@
                 "card": "expansion1:ebba",
                 "item": "base:item_ward_charm"
               }
+            ],
+            "powers": [
+              "expansion1:star_ebba_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Lord Marshal",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -726,6 +759,9 @@
           "effect": {
             "cards": [
               "base:garrison_commander"
+            ],
+            "powers": [
+              "expansion1:star_ebba_5"
             ]
           }
         },

@@ -3,9 +3,9 @@
   "powers": [
     {
       "id": "expansion1:star_dain_1",
-      "name": "Old Grudges I",
+      "name": "Old Grudge I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Call Out in hand.",
+      "text": "Game Start: Create a Call Out in hand and count 1 Rival defeated toward Dain's level-up.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -13,6 +13,11 @@
             {
               "op": "create",
               "card": "base:call_out"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rivals_defeated",
+              "amount": 1
             }
           ]
         }
@@ -22,9 +27,9 @@
     },
     {
       "id": "expansion1:star_dain_3",
-      "name": "Old Grudges III",
+      "name": "Old Grudge III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Call Out in hand. When you summon an ally with Rivalry, grant it +1|+0.",
+      "text": "Game Start: Create a Call Out in hand and count 1 Rival defeated toward Dain's level-up. When you summon an ally with Rivalry, grant it +2|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,6 +37,11 @@
             {
               "op": "create",
               "card": "base:call_out"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rivals_defeated",
+              "amount": 1
             }
           ]
         },
@@ -41,8 +51,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -96,10 +106,20 @@
     },
     {
       "id": "expansion1:star_vessa_1",
-      "name": "Teeming I",
+      "name": "Clutch I",
       "rarity": "legendary",
-      "text": "The first ally you summon each round gets Brood 1.",
+      "text": "Game Start: Count 1 Broodling toward Vessa's level-up. The first ally you summon each round gets Brood 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "broodlings",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -120,10 +140,24 @@
     },
     {
       "id": "expansion1:star_vessa_3",
-      "name": "Teeming III",
+      "name": "Clutch III",
       "rarity": "legendary",
-      "text": "The first ally you summon each round gets Brood 1. Game Start: Create a Lay Eggs in hand.",
+      "text": "Game Start: Count 1 Broodling toward Vessa's level-up and create a Lay Eggs in hand. The first two allies you summon each round get Brood 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "broodlings",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "base:lay_eggs"
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -135,17 +169,8 @@
             }
           ],
           "restriction": {
-            "per_round": 1
+            "per_round": 2
           }
-        },
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "base:lay_eggs"
-            }
-          ]
         }
       ],
       "kind": "star_power",
@@ -187,9 +212,9 @@
     },
     {
       "id": "expansion1:star_hallam_1",
-      "name": "Sworn Company I",
+      "name": "Sworn Squire I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Banner of Oaths in hand.",
+      "text": "Game Start: Create a Banner of Oaths in hand and add 1 Oath.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -197,6 +222,11 @@
             {
               "op": "create",
               "card": "base:banner_of_oaths"
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths",
+              "amount": 1
             }
           ]
         }
@@ -206,9 +236,9 @@
     },
     {
       "id": "expansion1:star_hallam_3",
-      "name": "Sworn Company III",
+      "name": "Sworn Squire III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Banner of Oaths in hand. Round Start: Grant your weakest ally Oathbound.",
+      "text": "Game Start: Create a Banner of Oaths in hand and add 1 Oath. Round Start: Grant your weakest ally Oathbound and +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -216,6 +246,11 @@
             {
               "op": "create",
               "card": "base:banner_of_oaths"
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths",
+              "amount": 1
             }
           ]
         },
@@ -226,6 +261,13 @@
               "op": "grant_keyword",
               "target": "weakest_ally",
               "keyword": "oathbound",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]
@@ -278,9 +320,9 @@
     },
     {
       "id": "expansion1:star_ebba_1",
-      "name": "Standing Levy I",
+      "name": "First Levy I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Raw Levy in hand.",
+      "text": "Game Start: Create a Raw Levy in hand and count 1 recruit toward Ebba's level-up.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -288,6 +330,11 @@
             {
               "op": "create",
               "card": "base:raw_levy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "recruited",
+              "amount": 1
             }
           ]
         }
@@ -297,9 +344,9 @@
     },
     {
       "id": "expansion1:star_ebba_3",
-      "name": "Standing Levy III",
+      "name": "First Levy III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Muster Horn in hand.",
+      "text": "Game Start: Create a Muster Horn in hand and count 2 recruits toward Ebba's level-up. Round Start: If you have 2 or fewer allies, recruit a unit that costs 2 or less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -307,6 +354,31 @@
             {
               "op": "create",
               "card": "base:muster_horn"
+            },
+            {
+              "op": "add_counter",
+              "counter": "recruited",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 2
             }
           ]
         }

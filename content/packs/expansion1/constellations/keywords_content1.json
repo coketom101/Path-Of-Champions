@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Sticky Fingers I",
+          "name": "1 Star: Quick Hands I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Loose Purse",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,12 +38,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_tansy_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sticky Fingers III",
+          "name": "3 Stars: Quick Hands III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Swift Greaves",
+          "name": "4 Stars: Sticky Fingers",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "expansion1:tansy",
                 "item": "base:item_swift_greaves"
               }
+            ],
+            "powers": [
+              "expansion1:star_tansy_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Queen of Thieves",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "base:grand_heist"
+            ],
+            "powers": [
+              "expansion1:star_tansy_5"
             ]
           }
         },
@@ -217,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Gleaming Draw I",
+          "name": "1 Star: Called Blades I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Edge Song",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,12 +255,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_seren_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Gleaming Draw III",
+          "name": "3 Stars: Called Blades III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Swift Greaves",
+          "name": "4 Stars: Hundred Edges",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -290,12 +302,15 @@
                 "card": "expansion1:seren",
                 "item": "base:item_swift_greaves"
               }
+            ],
+            "powers": [
+              "expansion1:star_seren_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Edge of the Veil",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -310,6 +325,9 @@
           "effect": {
             "cards": [
               "base:storm_of_edges"
+            ],
+            "powers": [
+              "expansion1:star_seren_5"
             ]
           }
         },
@@ -425,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Banked Fire I",
+          "name": "1 Star: Stoked I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -442,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Bellows",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -454,12 +472,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_brannoc_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Banked Fire III",
+          "name": "3 Stars: Stoked III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -480,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Ward Charm",
+          "name": "4 Stars: Forgeheart",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -498,12 +519,15 @@
                 "card": "expansion1:brannoc",
                 "item": "base:item_ward_charm"
               }
+            ],
+            "powers": [
+              "expansion1:star_brannoc_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Living Furnace",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -518,6 +542,9 @@
           "effect": {
             "cards": [
               "base:cinder_ram"
+            ],
+            "powers": [
+              "expansion1:star_brannoc_5"
             ]
           }
         },
@@ -650,7 +677,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Blight Breath",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -662,7 +689,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_oriel_2"
+            ]
           }
         },
         {
@@ -688,7 +718,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Padded Vest",
+          "name": "4 Stars: Overgrowth",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -706,12 +736,15 @@
                 "card": "expansion1:oriel",
                 "item": "base:item_padded_vest"
               }
+            ],
+            "powers": [
+              "expansion1:star_oriel_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Turning Season",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -726,6 +759,9 @@
           "effect": {
             "cards": [
               "base:heartwood_giant"
+            ],
+            "powers": [
+              "expansion1:star_oriel_5"
             ]
           }
         },

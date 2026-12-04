@@ -1,0 +1,4518 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:star_veyra_2",
+      "name": "Blood Price",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_veyra",
+      "text": "Game Start: Gain 1 mana gem. When an ally survives damage, heal your Nexus 1 (once each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_veyra_4",
+      "name": "Crimson Court",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_veyra",
+      "text": "Round Start: Grant your champions Lifesteal and +2|+0 this round. When an ally survives damage, deal 1 to the strongest enemy (twice each round).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "lifesteal",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_veyra_5",
+      "name": "Vow Fulfilled",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_veyra",
+      "text": "Game Start: Draw a Veyra from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:veyra"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:veyra",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_orla_2",
+      "name": "Quench Bucket",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_orla",
+      "text": "Game Start: Gain 1 mana gem. When you equip an ally, draw 1 (once each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_orla_4",
+      "name": "Tempered Line",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_orla",
+      "text": "Round Start: Forge your equipped allies 1 and grant them Tough.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "all_equipped_allies",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_equipped_allies",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_orla_5",
+      "name": "Saint of the Anvil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_orla",
+      "text": "Game Start: Draw a Orla from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:orla"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:orla",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kael_2",
+      "name": "Pit Roar",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kael",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your champions +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kael_4",
+      "name": "Fed to the Pit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kael",
+      "text": "When an ally kills a unit, draw 1 (once each round). When you summon an ally with 3 or more Power, grant it Challenger.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kael_5",
+      "name": "Pit Legend",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kael",
+      "text": "Game Start: Draw a Kael from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:kael"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:kael",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_ysolde_2",
+      "name": "Bitter Wind",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_ysolde",
+      "text": "Game Start: Gain 1 mana gem. When you Frostbite an enemy, deal 1 to it (twice each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_ysolde_4",
+      "name": "Glacier Throne",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_ysolde",
+      "text": "When an allied countdown ends, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_ysolde_5",
+      "name": "Winter Incarnate",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_ysolde",
+      "text": "Game Start: Draw a Ysolde from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:ysolde"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:ysolde",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_tamsin_2",
+      "name": "Spare Springs",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tamsin",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Also gain 2 spell mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_tamsin_4",
+      "name": "Overwound",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tamsin",
+      "text": "When you cast a spell, deal 1 to the enemy Nexus and grant your champions +1|+0 (three times each round).",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_tamsin_5",
+      "name": "Grand Clockwork",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tamsin",
+      "text": "Game Start: Draw a Tamsin from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Elusive.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:tamsin"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:tamsin",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_corvin_2",
+      "name": "Mourning Bell",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_corvin",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1 (once each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_corvin_4",
+      "name": "Grave Tide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_corvin",
+      "text": "When an ally dies, summon a Wisp (once each round). Round Start: Grant your champions +1|+1 if 3 or more allies have died this battle.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "allies_died"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_corvin_5",
+      "name": "Lord of Both Shores",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_corvin",
+      "text": "Game Start: Draw a Corvin from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:corvin"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:corvin",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_nerra_2",
+      "name": "Fair Winds",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_nerra",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your weakest ally Elusive.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_nerra_4",
+      "name": "Riptide Raiders",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_nerra",
+      "text": "When you summon an ally with 2 or less Power, grant it +1|+0 and Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_nerra_5",
+      "name": "Admiral of Storms",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_nerra",
+      "text": "Game Start: Draw a Nerra from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Lifesteal.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:nerra"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:nerra",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kaito_2",
+      "name": "Mountain Air",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kaito",
+      "text": "Game Start: Gain 1 mana gem. When you heal an ally, grant it +1|+0 (twice each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "event_unit"
+              },
+              "op": ">",
+              "right": 0
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_kaito_4",
+      "name": "Open Palm",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kaito",
+      "text": "When your champion levels up, grant it +2|+2 and heal your Nexus 3.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kaito_5",
+      "name": "Peak of the World",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kaito",
+      "text": "Game Start: Draw a Kaito from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Barrier.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:kaito"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:kaito",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_varek_2",
+      "name": "Victor's Due",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_varek",
+      "text": "Game Start: Gain 1 mana gem. When an ally kills a unit, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_varek_4",
+      "name": "Ashen Honour",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_varek",
+      "text": "When your champion attacks, grant it +2|+0 and Quick Attack this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_varek_5",
+      "name": "Unbowed Legend",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_varek",
+      "text": "Game Start: Draw a Varek from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Tough.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:varek"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:varek",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_gorm_2",
+      "name": "Second Helping",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_gorm",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1 (twice each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_gorm_4",
+      "name": "Bottomless",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_gorm",
+      "text": "When you summon a Morsel, grant your champions +1|+1 (twice each round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:morsel"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_gorm_5",
+      "name": "The Maw Opens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_gorm",
+      "text": "Game Start: Draw a Gorm the Devourer from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:gorm"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:gorm",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_sorvane_2",
+      "name": "Spoils of Rank",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_sorvane",
+      "text": "Game Start: Gain 1 mana gem. When a Legion Soldier dies, draw 1 (once each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:legion_soldier"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_sorvane_4",
+      "name": "Iron Tide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_sorvane",
+      "text": "When an ally dies, grant your champions +1|+0 (three times each round).",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_sorvane_5",
+      "name": "Empress Ascendant",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_sorvane",
+      "text": "Game Start: Draw a Empress Sorvane from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:sorvane"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:sorvane",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_specimen_v_2",
+      "name": "Spare Parts",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_specimen_v",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Lab Drone.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_specimen_v_4",
+      "name": "Overgrowth Protocol",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_specimen_v",
+      "text": "Round Start: Summon a Lab Drone. When an ally dies, grant your champions +1|+0 (twice each round).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_specimen_v_5",
+      "name": "Perfected",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_specimen_v",
+      "text": "Game Start: Draw a Specimen V from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Lifesteal.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:specimen_v"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:specimen_v",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_grask_2",
+      "name": "War Paint",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_grask",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your champions +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_grask_4",
+      "name": "Red Mist",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_grask",
+      "text": "When your champion survives damage, grant it +1|+1 and Overwhelm (twice each round).",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_grask_5",
+      "name": "Unchained Fury",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_grask",
+      "text": "Game Start: Draw a Grask the Berserker from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:grask"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:grask",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_velzhar_2",
+      "name": "Feeding Rift",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_velzhar",
+      "text": "Game Start: Gain 1 mana gem. When a Corrupted enemy dies, draw 1 (once each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "corrupted"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_velzhar_4",
+      "name": "Rift Rot",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_velzhar",
+      "text": "Round End: Deal 1 to each Corrupted enemy.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "corrupted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_velzhar_5",
+      "name": "Born of the Rift",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_velzhar",
+      "text": "Game Start: Draw a Vel'Zhar the Rift-born from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:velzhar"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:velzhar",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_hessa_2",
+      "name": "Fresh Steel",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hessa",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Hearthsteel Hammer in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:hearthsteel_hammer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_hessa_4",
+      "name": "Living Steel",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hessa",
+      "text": "When you Forge an ally, grant it +0|+1 and Tough (three times each round).",
+      "abilities": [
+        {
+          "trigger": "ally_forged",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_hessa_5",
+      "name": "Bellowmaster's Pride",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hessa",
+      "text": "Game Start: Draw a Hessa Brightanvil from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:hessa"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:hessa",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_mirela_2",
+      "name": "Guiding Star",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_mirela",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Conjure a spell that costs 3 or less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_mirela_4",
+      "name": "Written in Stars",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_mirela",
+      "text": "When you Foresee, grant all allies +1|+0 this round and deal 1 to the enemy Nexus (twice each round).",
+      "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_mirela_5",
+      "name": "Starbound Fate",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_mirela",
+      "text": "Game Start: Draw a Mirela of the Ninth Star from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:mirela"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:mirela",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_lio_2",
+      "name": "Rehearsal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_lio",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Chant of Echoes in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:chant_of_echoes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_lio_4",
+      "name": "Resonance",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_lio",
+      "text": "When you cast a spell, deal 1 to the weakest enemy (twice each round).",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_lio_5",
+      "name": "Voice of Echoes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_lio",
+      "text": "Game Start: Draw a Lio the Twice-Spoken from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:lio"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:lio",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_rhoswen_2",
+      "name": "Sentry Post",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_rhoswen",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Watchful Sentry.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:watchful_sentry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_rhoswen_4",
+      "name": "Unbroken Line",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_rhoswen",
+      "text": "When you summon an ally, grant it +0|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_rhoswen_5",
+      "name": "Lantern of the Watch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_rhoswen",
+      "text": "Game Start: Draw a Rhoswen from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:rhoswen"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:rhoswen",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_tova_2",
+      "name": "Colour Guard",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tova",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Banner Squire.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:banner_squire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_tova_4",
+      "name": "Warband",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tova",
+      "text": "Round Start: Grant all allies +1|+0 this round. The first time an ally attacks each round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_tova_5",
+      "name": "Harrow Standard",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tova",
+      "text": "Game Start: Draw a Captain Tova Reedmarsh from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:tova"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:tova",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_skarn_2",
+      "name": "Pockets Full",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_skarn",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Rummage in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:rummage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_skarn_4",
+      "name": "Scrapheap Titan",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_skarn",
+      "text": "When you discard a card, grant your champions +1|+1 (three times each round).",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_skarn_5",
+      "name": "Scrap Crown",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_skarn",
+      "text": "Game Start: Draw a Skarn the Scrap-Picker from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:skarn"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:skarn",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_oren_2",
+      "name": "Spirit Paint",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_oren",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your champions +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_oren_4",
+      "name": "Wild Kin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_oren",
+      "text": "When you summon an ally, grant it +1|+0 and one of Quick Attack, Elusive or Tough at random.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_oren_5",
+      "name": "Mask of Masks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_oren",
+      "text": "Game Start: Draw a Oren Ashmask from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:oren"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:oren",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_brisa_2",
+      "name": "Packed Lunch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_brisa",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Warm Meal in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:warm_meal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_brisa_4",
+      "name": "Hearthbond",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_brisa",
+      "text": "When you heal an ally, grant it +1|+1 (twice each round).",
+      "abilities": [
+        {
+          "trigger": "you_heal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "event_unit"
+              },
+              "op": ">",
+              "right": 0
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_brisa_5",
+      "name": "Hearthwarden's Oath",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_brisa",
+      "text": "Game Start: Draw a Brisa Hollowell from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Lifesteal.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:brisa"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:brisa",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_idris_2",
+      "name": "Marginalia",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_idris",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Also draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_idris_4",
+      "name": "Silent Archive",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_idris",
+      "text": "Round Start: If your opponent has 12 or fewer cards in their deck, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_idris_5",
+      "name": "Last Reader",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_idris",
+      "text": "Game Start: Draw a Idris Vellum from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Elusive.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:idris"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:idris",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_sefa_2",
+      "name": "Lantern Bearer",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_sefa",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Summon a Kindling Acolyte.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:kindling_acolyte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_sefa_4",
+      "name": "Ember Return",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_sefa",
+      "text": "When you summon an ally, if an ally has died this battle, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "allies_died"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_sefa_5",
+      "name": "Undimmed Flame",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_sefa",
+      "text": "Game Start: Draw a Sefa Lanternwake from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Deathless.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:sefa"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:sefa",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_hollis_2",
+      "name": "Quarry Rights",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hollis",
+      "text": "Game Start: Gain 1 mana gem. Waymarker Stones cost 1 less this battle.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:waymarker_stone",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_hollis_4",
+      "name": "Raise the Walls",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hollis",
+      "text": "Round Start: Grant all allies +1|+0 this round for each landmark you have (up to +3).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "min": [
+                  3,
+                  {
+                    "count": "landmarks"
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_hollis_5",
+      "name": "Keeper of Cairns",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hollis",
+      "text": "Game Start: Draw a Hollis Cairnwright from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:hollis"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:hollis",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_vesna_2",
+      "name": "Fanned Flames",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_vesna",
+      "text": "Game Start: Gain 1 mana gem. When you discard a card, grant your strongest ally +1|+0 (once each round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_vesna_4",
+      "name": "Ash Choir",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_vesna",
+      "text": "Round Start: Discard your cheapest card, then draw 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_vesna_5",
+      "name": "Kindled Voice",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_vesna",
+      "text": "Game Start: Draw a Vesna Charwick from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:vesna"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:vesna",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_caius_2",
+      "name": "Polished Lens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_caius",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Also gain 2 spell mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_caius_4",
+      "name": "Lens Storm",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_caius",
+      "text": "The first spell you cast each round is cast again.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "copy_spell"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_caius_5",
+      "name": "Thousand Panes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_caius",
+      "text": "Game Start: Draw a Caius Prismhand from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:caius"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:caius",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_tibbet_2",
+      "name": "Hedge Warren",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tibbet",
+      "text": "Game Start: Gain 1 mana gem. When you summon a Thistling, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:thistling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_tibbet_4",
+      "name": "Burrow Lords",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tibbet",
+      "text": "Round Start: If you have 4 or more allies, grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_tibbet_5",
+      "name": "Thousand Burrows",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_tibbet",
+      "text": "Game Start: Draw a Tibbet Moorwhistle from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Elusive.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:tibbet"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:tibbet",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_rosalind_2",
+      "name": "Warm-Up",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_rosalind",
+      "text": "Game Start: Gain 1 mana gem. When you play a unit, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_rosalind_4",
+      "name": "Encore",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_rosalind",
+      "text": "When you cast a spell, grant your strongest ally +1|+1 (once each round).",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_rosalind_5",
+      "name": "Standing Ovation",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_rosalind",
+      "text": "Game Start: Draw a Rosalind Vey from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Lifesteal.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:rosalind"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:rosalind",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_hesper_2",
+      "name": "Lamp Oil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hesper",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Add 1 Charge.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_hesper_4",
+      "name": "Lightning Rod",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hesper",
+      "text": "When you cast a spell, deal 1 to the strongest enemy (twice each round).",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_hesper_5",
+      "name": "Lamp Unbound",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_hesper",
+      "text": "Game Start: Draw a Hesper Vane from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:hesper"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:hesper",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_garrow_2",
+      "name": "Summit Path",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_garrow",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Draw a Cairn Oath from your deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:cairn_oath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_garrow_4",
+      "name": "Mountain's Patience",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_garrow",
+      "text": "Round Start: If you have exactly 1 ally, grant it Barrier this round and heal it 3.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_garrow_5",
+      "name": "The Pass Unbroken",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_garrow",
+      "text": "Game Start: Garrow Thane costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:garrow",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_ilse_2",
+      "name": "Early Riser",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_ilse",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your champions +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_ilse_4",
+      "name": "Morning Chorus",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_ilse",
+      "text": "When you play your first card each round, grant all allies +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_ilse_5",
+      "name": "Morning Bell",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_ilse",
+      "text": "Game Start: Draw a Ilse Morrowlark from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:ilse"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:ilse",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kettu_2",
+      "name": "High Pasture",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kettu",
+      "text": "Game Start: Gain 1 mana gem. Round Start: If you have 8 or more mana gems, draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kettu_4",
+      "name": "Stone Patience",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kettu",
+      "text": "When you play a unit that costs 6 or more, grant it +2|+2.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_kettu_5",
+      "name": "Mountain Awake",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_kettu",
+      "text": "Game Start: Draw a Old Kettu from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:kettu"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:kettu",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_aldous_2",
+      "name": "Grey Cloaks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_aldous",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it Gloom.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "gloom",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_aldous_4",
+      "name": "Debt Collector",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_aldous",
+      "text": "Round End: If your Nexus has 10 or less, heal it 2 and draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_aldous_5",
+      "name": "Debt Unpaid",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_aldous",
+      "text": "Game Start: Draw a Aldous Graymourn from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:aldous"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:aldous",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_mordaunt_2",
+      "name": "Lullaby Hum",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_mordaunt",
+      "text": "Game Start: Gain 1 mana gem. Fog Lullabies cost 1 less this battle.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:fog_lullaby",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_mordaunt_4",
+      "name": "Nightmare Herd",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_mordaunt",
+      "text": "When an ally with Fearsome strikes the enemy Nexus, draw 1 (once each round).",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "fearsome"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_mordaunt_5",
+      "name": "The Long Night",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_mordaunt",
+      "text": "Game Start: Draw a Mordaunt Vale from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:mordaunt"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:mordaunt",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_corra_2",
+      "name": "Pocket Change",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_corra",
+      "text": "Game Start: Gain 1 mana gem. Round Start: If you have 3 or fewer cards in hand, draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_corra_4",
+      "name": "Glittering Pile",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_corra",
+      "text": "Round Start: Grant all allies +1|+0 this round for every 3 cards in your hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "div": [
+                  {
+                    "count": "hand"
+                  },
+                  3
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_corra_5",
+      "name": "Keeper of Debts",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_corra",
+      "text": "Game Start: Draw a Corra Tallowmere from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Tough.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:corra"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:corra",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_liesl_2",
+      "name": "Spare Spool",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_liesl",
+      "text": "Game Start: Gain 1 mana gem. Game Start: Create a Loose Thread in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:loose_thread"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_liesl_4",
+      "name": "Endless Weave",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_liesl",
+      "text": "Round End: Create a Loose Thread in hand. When you create a card, grant your champions +1|+0 (twice each round).",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:loose_thread"
+            }
+          ]
+        },
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_liesl_5",
+      "name": "Weaver of Mornings",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_liesl",
+      "text": "Game Start: Draw a Liesl Vantorre from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:liesl"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:liesl",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_maren_2",
+      "name": "Spring Rain",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_maren",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_maren_4",
+      "name": "Tidal Mercy",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_maren",
+      "text": "Round End: Heal all allies 1 and grant them +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_maren_5",
+      "name": "The Water Answers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_maren",
+      "text": "Game Start: Draw a Maren Quillwater from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:maren"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:maren",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_anselm_2",
+      "name": "Harbour Pilot",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_anselm",
+      "text": "Game Start: Gain 1 mana gem. Turning Tides cost 1 less this battle.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:turning_tide",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_anselm_4",
+      "name": "Homecoming",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_anselm",
+      "text": "When you summon an ally, deal 1 to the strongest enemy (twice each round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_anselm_5",
+      "name": "High Tide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_anselm",
+      "text": "Game Start: Draw a Anselm Rook from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Elusive.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:anselm"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:anselm",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_oswin_2",
+      "name": "Ballast",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_oswin",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Deep, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "deep"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:star_oswin_4",
+      "name": "Drowned Hymn",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_oswin",
+      "text": "When an ally with Deep attacks, deal 1 to the enemy Nexus (twice each round).",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "deep"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base:star_oswin_5",
+      "name": "The Bell Below",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "base:champ_oswin",
+      "text": "Game Start: Draw a Oswin Drownbell from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:oswin"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "base:oswin",
+              "amount": 1,
+              "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

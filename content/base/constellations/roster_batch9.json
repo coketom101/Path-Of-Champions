@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Mended I",
+          "name": "1 Star: Clean Water I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Spring Rain",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,12 +38,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_maren_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Mended III",
+          "name": "3 Stars: Clean Water III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Blood Thorn",
+          "name": "4 Stars: Tidal Mercy",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "base:maren",
                 "item": "base:item_blood_thorn"
               }
+            ],
+            "powers": [
+              "base:star_maren_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Water Answers",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "base:tidewell_rite"
+            ],
+            "powers": [
+              "base:star_maren_5"
             ]
           }
         },
@@ -217,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Ebb and Flow I",
+          "name": "1 Star: Homeward I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Harbour Pilot",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,12 +255,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_anselm_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Ebb and Flow III",
+          "name": "3 Stars: Homeward III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Hero's Mantle",
+          "name": "4 Stars: Homecoming",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -290,12 +302,15 @@
                 "card": "base:anselm",
                 "item": "base:item_heros_mantle"
               }
+            ],
+            "powers": [
+              "base:star_anselm_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: High Tide",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -310,6 +325,9 @@
           "effect": {
             "cards": [
               "base:homecoming_feast"
+            ],
+            "powers": [
+              "base:star_anselm_5"
             ]
           }
         },
@@ -425,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Bell Below I",
+          "name": "1 Star: Sinking Hymn I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -442,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Ballast",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -454,12 +472,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_oswin_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Bell Below III",
+          "name": "3 Stars: Sinking Hymn III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -480,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Ram Plating",
+          "name": "4 Stars: Drowned Hymn",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -498,12 +519,15 @@
                 "card": "base:oswin",
                 "item": "base:item_ram_plating"
               }
+            ],
+            "powers": [
+              "base:star_oswin_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Bell Below",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -518,6 +542,9 @@
           "effect": {
             "cards": [
               "base:barnacled_abbot"
+            ],
+            "powers": [
+              "base:star_oswin_5"
             ]
           }
         },

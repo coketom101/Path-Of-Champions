@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Overture I",
+          "name": "1 Star: Opening Bar I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Warm-Up",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -38,12 +38,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_rosalind_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Overture III",
+          "name": "3 Stars: Opening Bar III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Spellward Charm",
+          "name": "4 Stars: Encore",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -82,12 +85,15 @@
                 "card": "base:rosalind",
                 "item": "base:item_spellward_charm"
               }
+            ],
+            "powers": [
+              "base:star_rosalind_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Standing Ovation",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -102,6 +108,9 @@
           "effect": {
             "cards": [
               "base:hold_the_note"
+            ],
+            "powers": [
+              "base:star_rosalind_5"
             ]
           }
         },
@@ -217,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Stored Storm I",
+          "name": "1 Star: Stored Spark I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -234,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Lamp Oil",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -246,12 +255,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_hesper_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Stored Storm III",
+          "name": "3 Stars: Stored Spark III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -272,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Padded Vest",
+          "name": "4 Stars: Lightning Rod",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -290,12 +302,15 @@
                 "card": "base:hesper",
                 "item": "base:item_padded_vest"
               }
+            ],
+            "powers": [
+              "base:star_hesper_4"
             ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Lamp Unbound",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -310,6 +325,9 @@
           "effect": {
             "cards": [
               "base:catch_the_bolt"
+            ],
+            "powers": [
+              "base:star_hesper_5"
             ]
           }
         },

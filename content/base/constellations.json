@@ -9,7 +9,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Red Oath",
+          "name": "1 Star: Red Oath I",
           "kind": "star",
           "x": 0,
           "y": 1,
@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Blood Price",
           "kind": "star",
           "x": 1,
           "y": 1,
@@ -37,7 +37,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_veyra_2"
+            ]
           },
           "star": 2
         },
@@ -64,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Crimson Court",
           "kind": "star",
           "x": 3,
           "y": 1,
@@ -76,13 +79,16 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_veyra_4"
+            ]
           },
           "star": 4
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Vow Fulfilled",
           "kind": "star",
           "x": 4,
           "y": 1,
@@ -96,6 +102,9 @@
           "effect": {
             "cards": [
               "base:leech"
+            ],
+            "powers": [
+              "base:star_veyra_5"
             ]
           },
           "star": 5
@@ -229,7 +238,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Blood Price",
           "kind": "star",
           "x": 1,
           "y": 1,
@@ -240,7 +249,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 3
+            "max_nexus": 3,
+            "powers": [
+              "base:star_veyra_2"
+            ]
           },
           "star": 2
         },
@@ -267,7 +279,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Crimson Court",
           "kind": "star",
           "x": 3,
           "y": 1,
@@ -279,13 +291,16 @@
             "star_crystals": 2
           },
           "effect": {
-            "heal_bonus": 3
+            "heal_bonus": 3,
+            "powers": [
+              "base:star_veyra_4"
+            ]
           },
           "star": 4
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Vow Fulfilled",
           "kind": "star",
           "x": 4,
           "y": 1,
@@ -299,6 +314,9 @@
           "effect": {
             "cards": [
               "base:shieldbearer"
+            ],
+            "powers": [
+              "base:star_veyra_5"
             ]
           },
           "star": 5
@@ -416,7 +434,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Anvil Song",
+          "name": "1 Star: Anvil Song I",
           "kind": "star",
           "x": 0,
           "y": 1,
@@ -433,7 +451,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Quench Bucket",
           "kind": "star",
           "x": 1,
           "y": 1,
@@ -444,7 +462,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_orla_2"
+            ]
           },
           "star": 2
         },
@@ -471,7 +492,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Tempered Line",
           "kind": "star",
           "x": 3,
           "y": 1,
@@ -483,13 +504,16 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_orla_4"
+            ]
           },
           "star": 4
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Saint of the Anvil",
           "kind": "star",
           "x": 4,
           "y": 1,
@@ -503,6 +527,9 @@
           "effect": {
             "cards": [
               "base:fang"
+            ],
+            "powers": [
+              "base:star_orla_5"
             ]
           },
           "star": 5
@@ -620,7 +647,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Blood Sport",
+          "name": "1 Star: Blood Sport I",
           "kind": "star",
           "x": 0,
           "y": 1,
@@ -637,7 +664,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Pit Roar",
           "kind": "star",
           "x": 1,
           "y": 1,
@@ -648,7 +675,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_kael_2"
+            ]
           },
           "star": 2
         },
@@ -675,7 +705,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Fed to the Pit",
           "kind": "star",
           "x": 3,
           "y": 1,
@@ -687,13 +717,16 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_kael_4"
+            ]
           },
           "star": 4
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Pit Legend",
           "kind": "star",
           "x": 4,
           "y": 1,
@@ -707,6 +740,9 @@
           "effect": {
             "cards": [
               "base:duelist"
+            ],
+            "powers": [
+              "base:star_kael_5"
             ]
           },
           "star": 5
@@ -841,7 +877,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Bitter Wind",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -853,7 +889,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_ysolde_2"
+            ]
           }
         },
         {
@@ -879,7 +918,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Glacier Throne",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -892,12 +931,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_ysolde_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Winter Incarnate",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -912,6 +954,9 @@
           "effect": {
             "cards": [
               "base:frost_obelisk"
+            ],
+            "powers": [
+              "base:star_ysolde_5"
             ]
           }
         },
@@ -1044,7 +1089,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Spare Springs",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1056,7 +1101,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_tamsin_2"
+            ]
           }
         },
         {
@@ -1082,7 +1130,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Overwound",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1095,12 +1143,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_tamsin_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Grand Clockwork",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1115,6 +1166,9 @@
           "effect": {
             "cards": [
               "base:static_burst"
+            ],
+            "powers": [
+              "base:star_tamsin_5"
             ]
           }
         },
@@ -1247,7 +1301,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Mourning Bell",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1259,7 +1313,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_corvin_2"
+            ]
           }
         },
         {
@@ -1285,7 +1342,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Grave Tide",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1298,12 +1355,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_corvin_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Lord of Both Shores",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1318,6 +1378,9 @@
           "effect": {
             "cards": [
               "base:fen_revenant"
+            ],
+            "powers": [
+              "base:star_corvin_5"
             ]
           }
         },
@@ -1450,7 +1513,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Fair Winds",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1462,7 +1525,10 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_nerra_2"
+            ]
           }
         },
         {
@@ -1488,7 +1554,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Riptide Raiders",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1501,12 +1567,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_nerra_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Admiral of Storms",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1521,6 +1590,9 @@
           "effect": {
             "cards": [
               "base:riptide"
+            ],
+            "powers": [
+              "base:star_nerra_5"
             ]
           }
         },
@@ -1636,7 +1708,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Inner Calm I",
+          "name": "1 Star: Inner Peace I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1653,7 +1725,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Mountain Air",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1665,12 +1737,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_kaito_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Inner Calm III",
+          "name": "3 Stars: Inner Peace III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1691,7 +1766,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Open Palm",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1704,12 +1779,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_kaito_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Peak of the World",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1724,6 +1802,9 @@
           "effect": {
             "cards": [
               "base:mountain_herb"
+            ],
+            "powers": [
+              "base:star_kaito_5"
             ]
           }
         },
@@ -1839,7 +1920,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Duelist's Resolve I",
+          "name": "1 Star: Proud Blade I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -1856,7 +1937,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Victor's Due",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -1868,12 +1949,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_varek_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Duelist's Resolve III",
+          "name": "3 Stars: Proud Blade III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1894,7 +1978,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Ashen Honour",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1907,12 +1991,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_varek_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Unbowed Legend",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -1927,6 +2014,9 @@
           "effect": {
             "cards": [
               "base:ashen_lance"
+            ],
+            "powers": [
+              "base:star_varek_5"
             ]
           }
         },
@@ -2042,7 +2132,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Second Helping I",
+          "name": "1 Star: Full Larder I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2059,7 +2149,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Second Helping",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -2071,12 +2161,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_gorm_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Second Helping III",
+          "name": "3 Stars: Full Larder III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2097,7 +2190,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Bottomless",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -2110,12 +2203,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_gorm_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: The Maw Opens",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -2130,6 +2226,9 @@
           "effect": {
             "cards": [
               "base:feast"
+            ],
+            "powers": [
+              "base:star_gorm_5"
             ]
           }
         },
@@ -2245,7 +2344,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Conscription I",
+          "name": "1 Star: Iron Ranks I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2262,7 +2361,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Spoils of Rank",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -2274,12 +2373,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_sorvane_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Conscription III",
+          "name": "3 Stars: Iron Ranks III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2300,7 +2402,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Iron Tide",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -2313,12 +2415,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_sorvane_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Empress Ascendant",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -2333,6 +2438,9 @@
           "effect": {
             "cards": [
               "base:legion_muster"
+            ],
+            "powers": [
+              "base:star_sorvane_5"
             ]
           }
         },
@@ -2448,7 +2556,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Adaptive Tissue I",
+          "name": "1 Star: Recycler I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2465,7 +2573,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Spare Parts",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -2477,12 +2585,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_specimen_v_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Adaptive Tissue III",
+          "name": "3 Stars: Recycler III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2503,7 +2614,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Overgrowth Protocol",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -2516,12 +2627,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_specimen_v_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Perfected",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -2536,6 +2650,9 @@
           "effect": {
             "cards": [
               "base:growth_vat"
+            ],
+            "powers": [
+              "base:star_specimen_v_5"
             ]
           }
         },
@@ -2651,7 +2768,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Bloodlust I",
+          "name": "1 Star: Battle Scars I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2668,7 +2785,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: War Paint",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -2680,12 +2797,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_grask_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Bloodlust III",
+          "name": "3 Stars: Battle Scars III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2706,7 +2826,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Red Mist",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -2719,12 +2839,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_grask_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Unchained Fury",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -2739,6 +2862,9 @@
           "effect": {
             "cards": [
               "base:trial_pit"
+            ],
+            "powers": [
+              "base:star_grask_5"
             ]
           }
         },
@@ -2854,7 +2980,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Spreading Rot I",
+          "name": "1 Star: Rift Whisper I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -2871,7 +2997,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Feeding Rift",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -2883,12 +3009,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_velzhar_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Spreading Rot III",
+          "name": "3 Stars: Rift Whisper III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2909,7 +3038,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Rift Rot",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -2922,12 +3051,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_velzhar_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Born of the Rift",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -2942,6 +3074,9 @@
           "effect": {
             "cards": [
               "base:rift_gate"
+            ],
+            "powers": [
+              "base:star_velzhar_5"
             ]
           }
         },
@@ -3057,7 +3192,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Steady Hands I",
+          "name": "1 Star: Bright Anvil I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3074,7 +3209,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Fresh Steel",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -3086,12 +3221,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_hessa_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Steady Hands III",
+          "name": "3 Stars: Bright Anvil III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3112,7 +3250,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Living Steel",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -3125,12 +3263,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_hessa_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Bellowmaster's Pride",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -3145,6 +3286,9 @@
           "effect": {
             "cards": [
               "base:quench"
+            ],
+            "powers": [
+              "base:star_hessa_5"
             ]
           }
         },
@@ -3260,7 +3404,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Far Sight I",
+          "name": "1 Star: Starlit Sight I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3277,7 +3421,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Guiding Star",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -3289,12 +3433,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_mirela_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Far Sight III",
+          "name": "3 Stars: Starlit Sight III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3315,7 +3462,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Written in Stars",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -3328,12 +3475,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_mirela_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Starbound Fate",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -3348,6 +3498,9 @@
           "effect": {
             "cards": [
               "base:wild_conjuring"
+            ],
+            "powers": [
+              "base:star_mirela_5"
             ]
           }
         },
@@ -3463,7 +3616,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Resonance I",
+          "name": "1 Star: Echo I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3480,7 +3633,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Rehearsal",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -3492,12 +3645,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_lio_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Resonance III",
+          "name": "3 Stars: Echo III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3518,7 +3674,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Resonance",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -3531,12 +3687,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_lio_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Voice of Echoes",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -3551,6 +3710,9 @@
           "effect": {
             "cards": [
               "base:chant_of_echoes"
+            ],
+            "powers": [
+              "base:star_lio_5"
             ]
           }
         },
@@ -3666,7 +3828,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Hold the Line I",
+          "name": "1 Star: Night Vigil I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3683,7 +3845,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Sentry Post",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -3695,12 +3857,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_rhoswen_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hold the Line III",
+          "name": "3 Stars: Night Vigil III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3721,7 +3886,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Unbroken Line",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -3734,12 +3899,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_rhoswen_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Lantern of the Watch",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -3754,6 +3922,9 @@
           "effect": {
             "cards": [
               "base:night_watch"
+            ],
+            "powers": [
+              "base:star_rhoswen_5"
             ]
           }
         },
@@ -3869,7 +4040,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Drilled Ranks I",
+          "name": "1 Star: Rally Cry I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -3886,7 +4057,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Colour Guard",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -3898,12 +4069,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_tova_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Drilled Ranks III",
+          "name": "3 Stars: Rally Cry III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -3924,7 +4098,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Warband",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -3937,12 +4111,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_tova_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Harrow Standard",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -3957,6 +4134,9 @@
           "effect": {
             "cards": [
               "base:forward_march"
+            ],
+            "powers": [
+              "base:star_tova_5"
             ]
           }
         },
@@ -4072,7 +4252,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Finders Keepers I",
+          "name": "1 Star: Pick Through I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4089,7 +4269,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Pockets Full",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -4101,12 +4281,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_skarn_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Finders Keepers III",
+          "name": "3 Stars: Pick Through III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4127,7 +4310,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Scrapheap Titan",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -4140,12 +4323,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_skarn_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Scrap Crown",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -4160,6 +4346,9 @@
           "effect": {
             "cards": [
               "base:rummage"
+            ],
+            "powers": [
+              "base:star_skarn_5"
             ]
           }
         },
@@ -4275,7 +4464,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Wild Heart I",
+          "name": "1 Star: Many Faces I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4292,7 +4481,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Spirit Paint",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -4304,12 +4493,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_oren_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Wild Heart III",
+          "name": "3 Stars: Many Faces III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4330,7 +4522,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Wild Kin",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -4343,12 +4535,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_oren_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Mask of Masks",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -4363,6 +4558,9 @@
           "effect": {
             "cards": [
               "base:wild_stampede"
+            ],
+            "powers": [
+              "base:star_oren_5"
             ]
           }
         },
@@ -4478,7 +4676,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Shelter I",
+          "name": "1 Star: Hearthlight I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4495,7 +4693,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Packed Lunch",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -4507,12 +4705,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_brisa_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Shelter III",
+          "name": "3 Stars: Hearthlight III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4533,7 +4734,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Hearthbond",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -4546,12 +4747,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_brisa_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Hearthwarden's Oath",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -4566,6 +4770,9 @@
           "effect": {
             "cards": [
               "base:unbroken_promise"
+            ],
+            "powers": [
+              "base:star_brisa_5"
             ]
           }
         },
@@ -4681,7 +4888,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Unwritten I",
+          "name": "1 Star: Torn Pages I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4698,7 +4905,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Marginalia",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -4710,12 +4917,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_idris_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Unwritten III",
+          "name": "3 Stars: Torn Pages III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4736,7 +4946,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Silent Archive",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -4749,12 +4959,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_idris_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Last Reader",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -4769,6 +4982,9 @@
           "effect": {
             "cards": [
               "base:lost_chapter"
+            ],
+            "powers": [
+              "base:star_idris_5"
             ]
           }
         },
@@ -4884,7 +5100,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: Kept Flame I",
+          "name": "1 Star: Kindled Wick I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -4901,7 +5117,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars",
+          "name": "2 Stars: Lantern Bearer",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -4913,12 +5129,15 @@
             "fragments": 25
           },
           "effect": {
-            "max_nexus": 2
+            "max_nexus": 2,
+            "powers": [
+              "base:star_sefa_2"
+            ]
           }
         },
         {
           "id": "s3",
-          "name": "3 Stars: Kept Flame III",
+          "name": "3 Stars: Kindled Wick III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -4939,7 +5158,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars",
+          "name": "4 Stars: Ember Return",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -4952,12 +5171,15 @@
             "star_crystals": 2
           },
           "effect": {
-            "start_gold": 10
+            "start_gold": 10,
+            "powers": [
+              "base:star_sefa_4"
+            ]
           }
         },
         {
           "id": "s5",
-          "name": "5 Stars",
+          "name": "5 Stars: Undimmed Flame",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -4972,6 +5194,9 @@
           "effect": {
             "cards": [
               "base:second_dawn"
+            ],
+            "powers": [
+              "base:star_sefa_5"
             ]
           }
         },

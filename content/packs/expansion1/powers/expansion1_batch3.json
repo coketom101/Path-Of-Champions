@@ -3,9 +3,9 @@
   "powers": [
     {
       "id": "expansion1:star_dagny_1",
-      "name": "Hoofbeats I",
+      "name": "Horn Call I",
       "rarity": "legendary",
-      "text": "Game Start: Summon a Horn-Bearer.",
+      "text": "Game Start: Summon a Horn-Bearer and add 1 Gallop.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -13,6 +13,11 @@
             {
               "op": "summon",
               "card": "expansion1:horn_bearer"
+            },
+            {
+              "op": "add_counter",
+              "counter": "gallops",
+              "amount": 1
             }
           ]
         }
@@ -22,9 +27,9 @@
     },
     {
       "id": "expansion1:star_dagny_3",
-      "name": "Hoofbeats III",
+      "name": "Horn Call III",
       "rarity": "legendary",
-      "text": "Game Start: Summon a Horn-Bearer and a Steppe Outrider.",
+      "text": "Game Start: Summon a Horn-Bearer and a Steppe Outrider and add 1 Gallop. When an ally attacks, grant it +1|+0 this round (twice each round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -36,8 +41,28 @@
             {
               "op": "summon",
               "card": "expansion1:steppe_outrider"
+            },
+            {
+              "op": "add_counter",
+              "counter": "gallops",
+              "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -77,10 +102,20 @@
     },
     {
       "id": "expansion1:star_quenna_1",
-      "name": "Price on Their Head I",
+      "name": "Price on Their Heads I",
       "rarity": "legendary",
-      "text": "When a marked enemy dies, gain 1 adventure gold.",
+      "text": "Game Start: Add 1 Bounty. When a marked enemy dies, gain 1 adventure gold.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bounties",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -102,10 +137,20 @@
     },
     {
       "id": "expansion1:star_quenna_3",
-      "name": "Price on Their Head III",
+      "name": "Price on Their Heads III",
       "rarity": "legendary",
-      "text": "When a marked enemy dies, gain 1 adventure gold and draw 1 (once a round).",
+      "text": "Game Start: Add 1 Bounty. When a marked enemy dies, gain 1 adventure gold and draw 1 (once each round).",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bounties",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -172,13 +217,18 @@
     },
     {
       "id": "expansion1:star_juniper_1",
-      "name": "Wound Tight I",
+      "name": "Tinker's Kit I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Spare Cog in hand.",
+      "text": "Game Start: Add 1 Flurry and create a Spare Cog in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flurries",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "expansion1:spare_cog"
@@ -191,13 +241,18 @@
     },
     {
       "id": "expansion1:star_juniper_3",
-      "name": "Wound Tight III",
+      "name": "Tinker's Kit III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Spare Cog and a Clockspring in hand.",
+      "text": "Game Start: Add 1 Flurry and create a Spare Cog and a Clockspring in hand. Round Start: Create a Spare Cog in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flurries",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "expansion1:spare_cog"
@@ -205,6 +260,15 @@
             {
               "op": "create",
               "card": "expansion1:clockspring"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:spare_cog"
             }
           ]
         }

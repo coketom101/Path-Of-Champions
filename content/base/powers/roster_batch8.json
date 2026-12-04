@@ -5,7 +5,7 @@
       "id": "base:star_aldous_1",
       "name": "Old Debts I",
       "rarity": "legendary",
-      "text": "Game Start: Add 2 Toll.",
+      "text": "Game Start: Add 3 Toll.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -13,7 +13,7 @@
             {
               "op": "add_counter",
               "counter": "toll",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -25,7 +25,7 @@
       "id": "base:star_aldous_3",
       "name": "Old Debts III",
       "rarity": "legendary",
-      "text": "Game Start: Add 3 Toll. Round Start: If your Nexus has 10 or less, draw 1.",
+      "text": "Game Start: Add 4 Toll. Round Start: If your Nexus has 12 or less, draw 1 and grant your allies +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -33,7 +33,7 @@
             {
               "op": "add_counter",
               "counter": "toll",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -43,6 +43,13 @@
             {
               "op": "draw",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
           ],
           "conditions": [
@@ -52,7 +59,7 @@
                 "nexus": "own"
               },
               "op": "<=",
-              "right": 10
+              "right": 12
             }
           ]
         }
@@ -101,13 +108,18 @@
     },
     {
       "id": "base:star_mordaunt_1",
-      "name": "Long Night I",
+      "name": "Fog Shepherd I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Fog Lullaby in hand.",
+      "text": "Game Start: Add 1 Dread and create a Fog Lullaby in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "base:fog_lullaby"
@@ -120,13 +132,18 @@
     },
     {
       "id": "base:star_mordaunt_3",
-      "name": "Long Night III",
+      "name": "Fog Shepherd III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Fog Lullaby in hand. Round Start: Grant your weakest ally Fearsome.",
+      "text": "Game Start: Add 1 Dread and create a Fog Lullaby in hand. Round Start: Grant your weakest ally Fearsome and +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dread",
+              "amount": 1
+            },
             {
               "op": "create",
               "card": "base:fog_lullaby"
@@ -140,6 +157,13 @@
               "op": "grant_keyword",
               "target": "weakest_ally",
               "keyword": "fearsome",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]
@@ -204,13 +228,18 @@
     },
     {
       "id": "base:star_corra_1",
-      "name": "Squirrelled Away I",
+      "name": "Treasure Sense I",
       "rarity": "legendary",
-      "text": "Game Start: Draw 1.",
+      "text": "Game Start: Add 1 Hoard and draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hoard",
+              "amount": 1
+            },
             {
               "op": "draw",
               "amount": 1
@@ -223,16 +252,21 @@
     },
     {
       "id": "base:star_corra_3",
-      "name": "Squirrelled Away III",
+      "name": "Treasure Sense III",
       "rarity": "legendary",
-      "text": "Game Start: Draw 1. Round End: If you have 5 or more cards in hand, heal your Nexus 2.",
+      "text": "Game Start: Add 1 Hoard and draw 2. Round End: If you have 5 or more cards in hand, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "draw",
+              "op": "add_counter",
+              "counter": "hoard",
               "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 2
             }
           ]
         },
@@ -300,13 +334,18 @@
     },
     {
       "id": "base:star_liesl_1",
-      "name": "Night Weaving I",
+      "name": "First Thread I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Loose Thread in hand.",
+      "text": "Game Start: Count 2 cards created toward Liesl's level-up and create a Loose Thread in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cards_created",
+              "amount": 2
+            },
             {
               "op": "create",
               "card": "base:loose_thread"
@@ -319,13 +358,18 @@
     },
     {
       "id": "base:star_liesl_3",
-      "name": "Night Weaving III",
+      "name": "First Thread III",
       "rarity": "legendary",
-      "text": "Game Start: Conjure a spell that costs 2 or less. The first time you create a card each round, grant your strongest ally +1|+0.",
+      "text": "Game Start: Count 2 cards created toward Liesl's level-up and Conjure a spell that costs 2 or less. The first time you create a card each round, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cards_created",
+              "amount": 2
+            },
             {
               "op": "conjure",
               "card_type": "spell",
@@ -340,7 +384,7 @@
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],

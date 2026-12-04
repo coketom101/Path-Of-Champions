@@ -114,18 +114,23 @@ JUDGEMENT, BLESSED, CONVICTION = E + ":judgement_keyword", E + ":blessed_keyword
 BLESSING = E + ":elight_divine_blessing"
 E_CHAMP = E + ":champ_elight_aurelian"
 e_stars = [
-    power(E, "star_aurelian_1", "Dawn Vow I", "Game Start: Create a Divine Blessing in hand.",
-          [ab("game_start", [create(BLESSING)])], kind="star_power", champion=E_CHAMP),
-    power(E, "star_aurelian_2", "Lantern of Mercy", "Round End: Heal all allies 1.",
-          [ab("round_end", [heal("all_allies", 1)])], kind="star_power", champion=E_CHAMP),
-    power(E, "star_aurelian_3", "Dawn Vow III", "Game Start: Create a Divine Blessing and a Mark of Judgement in hand.",
-          [ab("game_start", [create(BLESSING), create(E + ":elight_mark")])], kind="star_power", champion=E_CHAMP),
+    # Star rework (2026-12-04): every star changes how Aurelian plays (see tools/star_powers_rework.py for the pattern).
+    power(E, "star_aurelian_1", "Dawn Vow I", "Game Start: Create a Divine Blessing in hand and count 2 cards drawn toward Aurelian's level-up.",
+          [ab("game_start", [create(BLESSING), {"op": "add_counter", "counter": "cards_drawn", "amount": 2}])], kind="star_power", champion=E_CHAMP),
+    power(E, "star_aurelian_2", "Lantern of Mercy", "Game Start: Gain 1 mana gem. Round End: Heal all allies 1.",
+          [ab("game_start", [{"op": "gain_gem", "amount": 1}]), ab("round_end", [heal("all_allies", 1)])], kind="star_power", champion=E_CHAMP),
+    power(E, "star_aurelian_3", "Dawn Vow III", "Game Start: Create a Divine Blessing and a Mark of Judgement in hand and count 4 cards drawn toward Aurelian's level-up.",
+          [ab("game_start", [create(BLESSING), create(E + ":elight_mark"), {"op": "add_counter", "counter": "cards_drawn", "amount": 4}])], kind="star_power", champion=E_CHAMP),
     power(E, "star_aurelian_4", "Unbroken Faith",
-          "When an ally with Judgement attacks, deal 1 more to the enemy Nexus. Once per round.",
-          [ab("ally_attacks", [dmg("enemy_nexus", 1)], [{"type": "event_unit_has_keyword", "keyword": JUDGEMENT}], per_round=1)],
+          "When an ally with Judgement attacks, deal 1 more to the enemy Nexus (twice each round). Round Start: Grant your champions +1|+1 this round.",
+          [ab("ally_attacks", [dmg("enemy_nexus", 1)], [{"type": "event_unit_has_keyword", "keyword": JUDGEMENT}], per_round=2),
+           ab("round_start", [temp("ally_champions", 1, 1)])],
           kind="star_power", champion=E_CHAMP),
-    power(E, "star_aurelian_5", "Choir Ascendant", "Round Start: From round 4, grant all allies +0|+1.",
-          [ab("round_start", [perm("all_allies", 0, 1)], [{"type": "round_at_least", "value": 4}])], kind="star_power", champion=E_CHAMP),
+    power(E, "star_aurelian_5", "Choir Ascendant", "Game Start: Draw an Aurelian from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Lifesteal. Round Start: From round 4, grant all allies +0|+1.",
+          [ab("game_start", [{"op": "draw", "amount": 1, "card": E + ":elight_aurelian"},
+                             {"op": "reduce_cost", "cards": "hand", "card": E + ":elight_aurelian", "amount": 1, "deck": True}]),
+           ab("ally_summoned", [perm("event_unit", 2, 2), kw("event_unit", "lifesteal")], [{"type": "event_unit_is_champion"}]),
+           ab("round_start", [perm("all_allies", 0, 1)], [{"type": "round_at_least", "value": 4}])], kind="star_power", champion=E_CHAMP),
     # Six-star rework: the whole order judges, so a wide board pings the Nexus on every attack.
     power(E, "star_aurelian_6", "Every Blade Judges", "When you summon an ally, grant it Judgement.",
           [ab("ally_summoned", [kw("event_unit", JUDGEMENT)])], kind="star_power", champion=E_CHAMP),
@@ -231,16 +236,20 @@ T = "astra_torment"
 TORMENT = T + ":torment_keyword"
 T_CHAMP = T + ":champ_torment_king"
 t_stars = [
-    power(T, "star_malachar_1", "Cruel Tithe I", "Game Start: Create a Blood Toll in hand.",
-          [ab("game_start", [create(T + ":torment_toll")])], kind="star_power", champion=T_CHAMP),
-    power(T, "star_malachar_2", "Weight of Chains", "The first time your opponent draws a card each round, heal your Nexus 1.",
-          [ab("enemy_draws", [heal("own_nexus", 1)], per_round=1)], kind="star_power", champion=T_CHAMP),
-    power(T, "star_malachar_3", "Cruel Tithe III", "Game Start: Create a Blood Toll and a Painful Decision in hand.",
-          [ab("game_start", [create(T + ":torment_toll"), create(T + ":torment_decision")])], kind="star_power", champion=T_CHAMP),
+    # Star rework (2026-12-04): every star changes how Malachar plays; he is already strong, so these stay lean.
+    power(T, "star_malachar_1", "Cruel Tithe I", "Game Start: Create a Blood Toll in hand and count 2 enemy cards played toward Malachar's level-up.",
+          [ab("game_start", [create(T + ":torment_toll"), {"op": "add_counter", "counter": "enemy_cards_played", "amount": 2}])], kind="star_power", champion=T_CHAMP),
+    power(T, "star_malachar_2", "Weight of Chains", "Game Start: Gain 1 mana gem. The first time your opponent draws a card each round, heal your Nexus 1.",
+          [ab("game_start", [{"op": "gain_gem", "amount": 1}]), ab("enemy_draws", [heal("own_nexus", 1)], per_round=1)], kind="star_power", champion=T_CHAMP),
+    power(T, "star_malachar_3", "Cruel Tithe III", "Game Start: Create a Blood Toll and a Painful Decision in hand and count 3 enemy cards played toward Malachar's level-up.",
+          [ab("game_start", [create(T + ":torment_toll"), create(T + ":torment_decision"), {"op": "add_counter", "counter": "enemy_cards_played", "amount": 3}])], kind="star_power", champion=T_CHAMP),
     power(T, "star_malachar_4", "Rack and Ruin", "Round End: If your opponent played 3+ cards this round, deal 2 to their Nexus.",
           [ab("round_end", [dmg("enemy_nexus", 2)], enemy_round_cards(">=", 3))], kind="star_power", champion=T_CHAMP),
-    power(T, "star_malachar_5", "Spiteful Court", "When your champion levels up, create a Retribution in hand.",
-          [ab("champion_levels_up", [create(T + ":torment_retribution")])], kind="star_power", champion=T_CHAMP),
+    power(T, "star_malachar_5", "Spiteful Court", "Game Start: Draw a Malachar from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield. When your champion levels up, create a Retribution in hand.",
+          [ab("game_start", [{"op": "draw", "amount": 1, "card": T + ":torment_king"},
+                             {"op": "reduce_cost", "cards": "hand", "card": T + ":torment_king", "amount": 1, "deck": True}]),
+           ab("ally_summoned", [perm("event_unit", 2, 2), kw("event_unit", "spellshield")], [{"type": "event_unit_is_champion"}]),
+           ab("champion_levels_up", [create(T + ":torment_retribution")])], kind="star_power", champion=T_CHAMP),
     # Six-star rework: every card the opponent plays is a debt paid at Round End.
     power(T, "star_malachar_6", "Reckoning", "Round End: Deal 1 to the enemy Nexus for each card your opponent played this round (up to 4).",
           [ab("round_end", [dmg("enemy_nexus", {"min": [4, {"counter": "enemy_cards_played_round"}]})],
@@ -354,13 +363,16 @@ def awaken(n):
     return {"amount": n, "card": ETERNUS, "cards": "hand", "deck": True, "op": "reduce_cost"}
 
 r_stars = [
-    power(R, "star_eternus_1", "Patient Vigil I", "Game Start: Awakening 5.", [ab("game_start", [awaken(5)])], kind="star_power", champion=R_CHAMP),
-    power(R, "star_eternus_2", "Martyr's Due", "When an ally dies, Awakening 2.", [ab("ally_dies", [awaken(2)])], kind="star_power", champion=R_CHAMP),
-    power(R, "star_eternus_3", "Patient Vigil III", "Game Start: Awakening 10 and create an Ancient Prayer in hand.",
-          [ab("game_start", [awaken(10), create(R + ":rev_prayer")])], kind="star_power", champion=R_CHAMP),
-    power(R, "star_eternus_4", "Turning Ages", "Round End: Awakening 2.", [ab("round_end", [awaken(2)])], kind="star_power", champion=R_CHAMP),
-    power(R, "star_eternus_5", "Wardens of the Seal", "The first time you summon an ally each round, grant it +0|+2.",
-          [ab("ally_summoned", [perm("event_unit", 0, 2)], per_round=1)], kind="star_power", champion=R_CHAMP),
+    # Star rework (2026-12-04): every star moves the seal; Eternus wins on Play, so the Awakening stays measured.
+    power(R, "star_eternus_1", "Patient Vigil I", "Game Start: Awakening 6.", [ab("game_start", [awaken(6)])], kind="star_power", champion=R_CHAMP),
+    power(R, "star_eternus_2", "Martyr's Due", "Game Start: Gain 1 mana gem. When an ally dies, Awakening 2.",
+          [ab("game_start", [{"op": "gain_gem", "amount": 1}]), ab("ally_dies", [awaken(2)])], kind="star_power", champion=R_CHAMP),
+    power(R, "star_eternus_3", "Patient Vigil III", "Game Start: Awakening 12 and create an Ancient Prayer in hand.",
+          [ab("game_start", [awaken(12), create(R + ":rev_prayer")])], kind="star_power", champion=R_CHAMP),
+    power(R, "star_eternus_4", "Turning Ages", "Round End: Awakening 3.", [ab("round_end", [awaken(3)])], kind="star_power", champion=R_CHAMP),
+    power(R, "star_eternus_5", "Wardens of the Seal", "Game Start: Draw an Eternus from your deck. The first time you summon an ally each round, grant it +1|+2.",
+          [ab("game_start", [{"op": "draw", "amount": 1, "card": ETERNUS}]),
+           ab("ally_summoned", [perm("event_unit", 1, 2)], per_round=1)], kind="star_power", champion=R_CHAMP),
     # Six-star rework: the seal weakens faster every round (Awakening 1, 2, 3, ...).
     power(R, "star_eternus_6", "The Hour Approaches", "Round Start: Awakening equal to the round number.",
           [ab("round_start", [awaken({"round": True})])], kind="star_power", champion=R_CHAMP),
@@ -430,9 +442,9 @@ PATCHES[R] = {
 
 # Pack versions after this pass (so installed copies and the pack screen show the balanced version).
 PACK_META = {
-    E: {"version": "3", "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md)."},
-    T: {"version": "5", "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md)."},
-    R: {"version": "4", "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md)."},
+    E: {"version": "4", "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md)."},
+    T: {"version": "6", "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md)."},
+    R: {"version": "5", "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md)."},
 }
 
 

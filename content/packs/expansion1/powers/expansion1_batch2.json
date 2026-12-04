@@ -251,9 +251,9 @@
     },
     {
       "id": "expansion1:star_severine_1",
-      "name": "Fine Print I",
+      "name": "Signed in Red I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Pact of Blades in hand.",
+      "text": "Game Start: Create a Pact of Blades in hand and count 1 Oath kept toward Severine's level-up.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -261,6 +261,11 @@
             {
               "op": "create",
               "card": "expansion1:pact_of_blades"
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths_kept",
+              "amount": 1
             }
           ]
         }
@@ -270,9 +275,9 @@
     },
     {
       "id": "expansion1:star_severine_3",
-      "name": "Fine Print III",
+      "name": "Signed in Red III",
       "rarity": "legendary",
-      "text": "Game Start: Create a random Pact in hand. Round Start: If you owe 2 or more Debts, gain 1 spell mana.",
+      "text": "Game Start: Create a random Pact in hand and count 1 Oath kept toward Severine's level-up. Round Start: If you owe 1 or more Debts, gain 1 spell mana and grant your champions +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -299,6 +304,11 @@
                   }
                 ]
               ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths_kept",
+              "amount": 1
             }
           ]
         },
@@ -308,6 +318,13 @@
             {
               "op": "gain_spell_mana",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
             }
           ],
           "conditions": [
@@ -327,7 +344,7 @@
                 ]
               },
               "op": ">=",
-              "right": 2
+              "right": 1
             }
           ]
         }
@@ -396,7 +413,7 @@
       "id": "expansion1:star_nim_1",
       "name": "First Lesson I",
       "rarity": "legendary",
-      "text": "Game Start: If Nim has learned nothing this adventure, it learns Tough.",
+      "text": "Game Start: Nim learns Tough (if it doesn't know it yet).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -434,57 +451,6 @@
                 }
               ]
             }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "add": [
-                  {
-                    "counter": "learned_barrier",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_elusive",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_overwhelm",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_quick_attack",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_lifesteal",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_tough",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_regeneration",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_spellshield",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_fearsome",
-                    "scope": "adventure"
-                  },
-                  {
-                    "counter": "learned_challenger",
-                    "scope": "adventure"
-                  }
-                ]
-              },
-              "op": "<=",
-              "right": 0
-            }
           ]
         }
       ],
@@ -495,7 +461,7 @@
       "id": "expansion1:star_nim_3",
       "name": "First Lesson III",
       "rarity": "legendary",
-      "text": "Game Start: Nim learns Tough and Quick Attack (if it doesn't know them yet).",
+      "text": "Game Start: Nim learns Tough, Quick Attack and Overwhelm (if it doesn't know them yet).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -559,6 +525,39 @@
                   "type": "compare",
                   "left": {
                     "counter": "learned_quick_attack",
+                    "scope": "adventure"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "lessons",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_overwhelm",
+                    "scope": "adventure"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "learned_overwhelm",
+              "amount": 1,
+              "scope": "adventure",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "learned_overwhelm",
                     "scope": "adventure"
                   },
                   "op": "<=",
@@ -647,9 +646,9 @@
     },
     {
       "id": "expansion1:star_sola_1",
-      "name": "Clean Cut I",
+      "name": "Grafter's Kit I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Grafting Knife in hand.",
+      "text": "Game Start: Create a Grafting Knife in hand and add 1 Graft.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -657,6 +656,11 @@
             {
               "op": "create",
               "card": "expansion1:grafting_knife"
+            },
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 1
             }
           ]
         }
@@ -666,9 +670,9 @@
     },
     {
       "id": "expansion1:star_sola_3",
-      "name": "Clean Cut III",
+      "name": "Grafter's Kit III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Grafting Knife in hand and summon a Budding Sapling.",
+      "text": "Game Start: Create a Grafting Knife in hand, summon a Budding Sapling and add 1 Graft. When you Graft, draw 1 (once each round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -680,8 +684,25 @@
             {
               "op": "summon",
               "card": "expansion1:budding_sapling"
+            },
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
