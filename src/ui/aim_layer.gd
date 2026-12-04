@@ -141,7 +141,23 @@ func _target_at(pos):
 
 func _draw():
 	_draw_stack()
-	_draw_preview()
+	_draw_aim()
+	_draw_preview(current_preview())
+
+# The outcome to show now: the card you are aiming or dragging (CombatPreview.predict_play through
+# host.play_preview), else the fight you are setting up (host.preview), else nothing.
+func current_preview():
+	if host == null:
+		return {}
+	if dragging:
+		if drag_targeted:
+			return host.play_preview(drag_i, hot_uid) if hot_uid != -1 else {}
+		return host.play_preview(drag_i, -1) if over_board(get_global_mouse_position()) else {}
+	if host.selected_hand != -1:
+		return host.play_preview(host.selected_hand, hot_uid) if hot_uid != -1 else {}
+	return host.preview
+
+func _draw_aim():
 	var mouse = get_global_mouse_position()
 	if dragging and not drag_targeted and host != null:
 		var zone = host.drop_zone()
@@ -210,10 +226,13 @@ func _draw_stack():
 const COL_DIE = Color(1.0, 0.3, 0.28)
 const COL_HURT = Color(1.0, 0.62, 0.35)
 
-func _draw_preview():
-	if host == null or host.preview.is_empty() or dragging:
+const COL_HEAL = Color(0.45, 0.95, 0.55)
+const COL_BUFF = Color(0.98, 0.85, 0.42)
+const COL_STATUS = Color(0.6, 0.82, 1.0)
+
+func _draw_preview(pv):
+	if host == null or pv.is_empty():
 		return
-	var pv = host.preview
 	var font = ThemeDB.fallback_font
 	for uid in pv["units"]:
 		var w = host.target_widgets.get(uid)
@@ -221,11 +240,13 @@ func _draw_preview():
 			continue
 		var r = w.get_global_rect()
 		var c = Vector2(r.get_center().x, r.position.y + r.size.y * 0.36) - global_position
-		var o = pv["units"][uid]
-		if o["dies"]:
-			_skull(c, 20.0)
-		else:
-			_pill(c, "-%d" % o["dmg"], COL_HURT, font)
+		for mark in marks_for(pv["units"][uid]):
+			if mark[0] == "skull":
+				_skull(c, 20.0)
+				c.y += 30
+				continue
+			_pill(c, mark[1], mark[2], font)
+			c.y += 26
 	for side in range(2):
 		var loss = int(pv["nexus"][side])
 		if loss <= 0 or side >= host.nexus_widgets.size() or not is_instance_valid(host.nexus_widgets[side]):
@@ -238,6 +259,28 @@ func _draw_preview():
 			text = "LETHAL" + (" if unblocked" if pv["mode"] == "attack" else "")
 		var y = orb.end.y + 12 if side == 1 else orb.position.y - 12
 		_pill(Vector2(orb.position.x + 44, y) - global_position, text, COL_DIE, font, true)
+
+# The icons for one unit's outcome, top to bottom: ["skull"] or [kind, text, colour].
+static func marks_for(o):
+	var out = []
+	if o.get("dies", false):
+		out.append(["skull"])
+	elif o.get("gone", false):
+		out.append(["gone", "Leaves", COL_STATUS])
+	elif o.get("dmg", 0) > 0:
+		out.append(["dmg", "-%d" % o["dmg"], COL_HURT])
+	if o.get("dies", false) or o.get("gone", false):
+		return out
+	if o.get("heal", 0) > 0:
+		out.append(["heal", "+%d" % o["heal"], COL_HEAL])
+	if o.has("buff"):
+		var b = o["buff"]
+		out.append(["buff", "%s%d|%s%d" % ["+" if b[0] >= 0 else "", b[0], "+" if b[1] >= 0 else "", b[1]], COL_BUFF if b[0] + b[1] >= 0 else COL_HURT])
+	if o.get("stun", false):
+		out.append(["stun", "Stunned", COL_STATUS])
+	if o.get("frost", false):
+		out.append(["frost", "Frozen", COL_STATUS])
+	return out
 
 func _pill(c, text, col, font, left = false):
 	var fs = 15

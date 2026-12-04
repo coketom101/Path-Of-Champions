@@ -452,3 +452,8 @@ Thomas asked for an art list and a free AI art tool.
 - Draws: BattleFx.snapshot keeps your hand; new_hand_cards(before, after) finds the cards that joined it (drawn or created). Each one is hidden by hold() and then slides out of your deck pile, small and tilted, turning into its place in the fan (0.12 s apart). Reduced effects fade them in.
 - Mana: snapshot keeps [mana, gems, spell mana] per side; a "mana" step blends the row from the old values to the new ones: spent gems fade with a glow, refilled and new gems light up, spell mana the same (HudWidgets.hold_mana/play_mana, mana_t).
 - Lesson for tweens: a property tween that shares a parallel step with a callback reads its start value before the callback runs, so start values are given with from().
+
+## Spell target preview (2026-12-04)
+- While you aim a card at a target (drag or click-then-point) or drag an untargeted card over the board, the board shows what it will do before you let go: a skull on units that die, a damage pill on units that live, plus "+N" heals, "+a|+b" stat changes, "Stunned", "Frozen" and "Leaves" (recalled or obliterated), and Nexus damage or LETHAL by the orbs.
+- CombatPreview.predict_play(game, me, action) plays the card on Combat.clone() and lets the other side pass once (public moves only), then CombatPreview.compare() lists the changes. Played during a fight, it includes the fight. main.play_preview(index, target) caches it per card, target and battle step; AimLayer.current_preview() picks it over the fight preview while you aim; AimLayer.marks_for(outcome) turns an outcome into icons (tested).
+- Damage is now measured from the unit's damage counter, so Tough and stat buffs are read correctly (Cinder Bolt on a Tough unit shows -2).

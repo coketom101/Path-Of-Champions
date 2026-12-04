@@ -7,7 +7,8 @@ extends RefCounted
 #   defending (your blocks assigned): the attacks as they stand with your blocks
 #   blocks set (combat_response): the fight as it stands
 #   spells waiting (main phase, stack not empty): what they do if you let them resolve now
-# Returns {} when there is nothing to preview, else {"mode", "units": {uid: {"dmg", "dies"}}, "nexus": [loss0, loss1]}.
+# Returns {} when there is nothing to preview, else {"mode", "units": {uid: {"dmg", "dies", ...}}, "nexus": [loss0, loss1],
+# "lethal"}. predict_play() does the same for one hand card you are about to play (mode "play"); see compare().
 
 static func predict(game, me, attack_group, blocks):
 	if game == null or game.phase == "over" or game.phase == "mulligan" or game.priority != me:
@@ -40,15 +41,57 @@ static func predict(game, me, attack_group, blocks):
 			return {}
 	else:
 		return {}
+	return compare(game, sim, mode, me)
+
+# What one hand card does if you play it now (on target, when it needs one) and the other side lets it resolve.
+# action is the play action you would send: {"type": "play", "player": me, "index": i, "target": uid}.
+# During a fight (combat_response) letting the spell resolve also runs the fight, so the preview includes it.
+static func predict_play(game, me, action):
+	if game == null or game.phase == "over" or game.phase == "mulligan" or game.priority != me:
+		return {}
+	if not game.choices.is_empty() or not game.can_play(me, action.get("index", -1)):
+		return {}
+	var sim = game.clone()
+	if not sim.apply(action):
+		return {}
+	if sim.choices.is_empty() and not sim.stack.is_empty() and sim.priority != me and sim.phase != "over":
+		sim.apply({"type": "pass", "player": sim.priority})
+	return compare(game, sim, "play", me)
+
+# Before/after for every unit on the board now: {"dmg", "dies"} plus, when they happen, "gone" (left the board
+# without dying: recalled, obliterated), "heal", "buff" [power, health], "stun" and "frost".
+static func compare(game, sim, mode, me):
 	var units = {}
 	for p in range(2):
 		for u in game.players[p]["board"]:
 			var after = sim.find_unit(u["uid"])
-			var was = game.health_of(u)
+			var o = {"dmg": 0, "dies": false}
 			if after == null:
-				units[u["uid"]] = {"dmg": was, "dies": true}
-			elif sim.health_of(after) < was:
-				units[u["uid"]] = {"dmg": was - sim.health_of(after), "dies": false}
+				var dead_before = game.players[p]["dead"].count(u["card"])
+				var dead_after = sim.players[p]["dead"].count(u["card"])
+				if dead_after > dead_before:
+					o["dies"] = true
+					o["dmg"] = game.health_of(u)
+				else:
+					o["gone"] = true
+				units[u["uid"]] = o
+				continue
+			var was = game.health_of(u)
+			var now = sim.health_of(after)
+			if after["damage"] > u["damage"]:
+				o["dmg"] = after["damage"] - u["damage"]
+			if after["damage"] < u["damage"]:
+				o["heal"] = u["damage"] - after["damage"]
+			var dp = sim.power_of(after) - game.power_of(u)
+			var dh = (now + after["damage"]) - (was + u["damage"])
+			if dp != 0 or dh != 0:
+				o["buff"] = [dp, dh]
+			if after["stunned"] and not u["stunned"]:
+				o["stun"] = true
+			if after["frozen"] and not u["frozen"]:
+				o["frost"] = true
+			if o["dmg"] > 0 or o.size() > 2:
+				units[u["uid"]] = o
 	var nexus = [max(0, game.players[0]["nexus"] - sim.players[0]["nexus"]), max(0, game.players[1]["nexus"] - sim.players[1]["nexus"])]
 	return {"mode": mode, "units": units, "nexus": nexus, "lethal": sim.phase == "over" and sim.winner == me}
 
