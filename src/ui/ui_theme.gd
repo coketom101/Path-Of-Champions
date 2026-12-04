@@ -154,6 +154,18 @@ static func build():
 	t.set_stylebox("background", "ProgressBar", box(Color("#060c24"), LINE, 1, 4))
 	t.set_stylebox("fill", "ProgressBar", box(GOLD, GOLD, 0, 4))
 	t.set_color("font_color", "ProgressBar", TEXT)
+	# Check boxes: a clear box when off, a gold box with a dark tick when on (the default icons are hard to see on navy).
+	var off = check_icon(false, true)
+	var on = check_icon(true, true)
+	for cls in ["CheckBox"]:
+		t.set_icon("unchecked", cls, off)
+		t.set_icon("checked", cls, on)
+		t.set_icon("unchecked_disabled", cls, check_icon(false, false))
+		t.set_icon("checked_disabled", cls, check_icon(true, false))
+		t.set_stylebox("normal", cls, StyleBoxEmpty.new())
+		t.set_stylebox("hover", cls, StyleBoxEmpty.new())
+		t.set_stylebox("pressed", cls, StyleBoxEmpty.new())
+		t.set_stylebox("hover_pressed", cls, StyleBoxEmpty.new())
 	return t
 
 # ---------- styling helpers ----------
@@ -233,3 +245,32 @@ static func primary(b):
 	b.add_theme_stylebox_override("hover", glow_box(Color("#2a210c"), GOLD_BRIGHT, Color(GOLD, 0.35), 2, 8, 12))
 	b.add_theme_color_override("font_color", GOLD_BRIGHT)
 	return b
+
+# A 22-pixel check box icon drawn in code: a rounded outline, filled gold with a tick when checked.
+static func check_icon(checked, enabled = true) -> ImageTexture:
+	var n = 22
+	var img = Image.create(n, n, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var border = (GOLD if checked else LINE_BRIGHT.lightened(0.25)) if enabled else Color("#2a3360")
+	var fill = (GOLD if checked else Color("#060c24")) if enabled else Color("#0a1030")
+	for y in range(n):
+		for x in range(n):
+			# Rounded square: skip the corner pixels outside a radius of 4.
+			var cx = clamp(x, 4, n - 5)
+			var cy = clamp(y, 4, n - 5)
+			var d = Vector2(x - cx, y - cy).length()
+			if d > 4.5:
+				continue
+			var edge = x < 2 or y < 2 or x > n - 3 or y > n - 3 or d > 3.0
+			img.set_pixel(x, y, border if edge else fill)
+	if checked:
+		var tick = Color("#1a1206") if enabled else Color("#4f5878")
+		var pts = [Vector2(5, 11), Vector2(9, 15), Vector2(17, 6)]
+		for seg in [[pts[0], pts[1]], [pts[1], pts[2]]]:
+			for i in range(41):
+				var p = seg[0].lerp(seg[1], i / 40.0)
+				for dx in [-1, 0, 1]:
+					for dy in [-1, 0, 1]:
+						if abs(dx) + abs(dy) <= 1:
+							img.set_pixel(clamp(int(round(p.x)) + dx, 0, n - 1), clamp(int(round(p.y)) + dy, 0, n - 1), tick)
+	return ImageTexture.create_from_image(img)

@@ -6093,7 +6093,7 @@
         "completion": 1000
       },
       "nightmare": true,
-      "region": "Placeholder: Crimson Reach",
+      "region": "Crimson Reach",
       "unlock": {
         "completed": [
           "base:adv_ashen_road"

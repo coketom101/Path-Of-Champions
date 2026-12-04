@@ -1,5 +1,6 @@
 extends RefCounted
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
+const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
@@ -526,7 +527,7 @@ func _champion_detail(box, id):
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 8)
 	hero.add_child(info)
-	UITheme.caption(ui._add_label(info, c.get("region", "").to_upper(), 13))
+	UITheme.caption(ui._add_label(info, CardLibrary.clean_region(c.get("region", "")).to_upper(), 13))
 	UITheme.heading(ui._add_label(info, c["name"].to_upper(), 30), 30, UITheme.GOLD, 3, 800)
 	ui._add_label(info, c.get("description", ""), 14, UITheme.DIM)
 	var why = prog().why_locked(id)
