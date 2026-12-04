@@ -439,6 +439,17 @@ func _power(p, extra):
 	if p.has("champion") and not _has(null, p["champion"], extra, "champions"):
 		_err("unknown champion " + str(p["champion"]))
 	_power_rules(p, extra)
+	# An enemy effect for battle stops: {"nodes": [stop types], "weight": n} (AdventureRun.node_effect).
+	if p.has("node_effect"):
+		var ne = p["node_effect"]
+		if typeof(ne) != TYPE_DICTIONARY:
+			_err("node_effect must be an object")
+		else:
+			for t in _ids_list(ne.get("nodes", []), "node_effect nodes"):
+				if not Vocab.COMBAT_NODE_TYPES.has(t):
+					_err("node_effect nodes must be encounter, elite or boss")
+			if ne.has("weight") and not _int_range(ne["weight"], 0, 100):
+				_err("node_effect weight must be 0 to 100")
 
 # Adventure power rules (src/adventure/adventure_run.gd "power rules").
 const POWER_BONUS_KEYS = ["gold", "heal", "max_nexus", "rerolls", "revives"]
@@ -758,6 +769,18 @@ func _adventure(a, extra):
 	for n in a.get("nodes", []) if typeof(a.get("nodes")) == TYPE_ARRAY else []:
 		if typeof(n) == TYPE_DICTIONARY and n.has("music"):
 			_music_ref(n["music"], "node %s music" % str(n.get("id", "?")), extra)
+	for pw in _ids_list(a.get("node_effect_pool", []), "node_effect_pool"):
+		if not _is_power(pw, extra):
+			_err("node_effect_pool: unknown power " + str(pw))
+	if a.has("node_effects") and typeof(a["node_effects"]) != TYPE_BOOL:
+		_err("node_effects must be true or false")
+	var scaling = a.get("enemy_scaling", {})
+	if typeof(scaling) != TYPE_DICTIONARY:
+		_err("enemy_scaling must be an object")
+	else:
+		for k in scaling:
+			if not Vocab.ENEMY_SCALING_KEYS.has(k) or not typeof(scaling[k]) in [TYPE_INT, TYPE_FLOAT] or float(scaling[k]) < 0 or float(scaling[k]) > 200:
+				_err("enemy_scaling %s must be one of %s, 0 to 200" % [str(k), Vocab.ENEMY_SCALING_KEYS])
 	var mut = a.get("mutators", {})
 	if typeof(mut) != TYPE_DICTIONARY:
 		_err("mutators must be an object")
@@ -835,6 +858,9 @@ func _adventure(a, extra):
 			for pw in _ids_list(foe.get("powers", []), w + " powers"):
 				if not _is_power(pw, extra):
 					_err("%s: unknown power %s" % [w, pw])
+			var fx = str(foe.get("effect", "none"))
+			if fx != "none" and not _is_power(fx, extra):
+				_err("%s: unknown enemy effect %s" % [w, fx])
 			if not Vocab.PERSONALITIES.has(foe.get("personality", "midrange")):
 				_err(w + ": unknown AI personality")
 			_ai_weights(foe, w)
@@ -932,6 +958,15 @@ func _reward(r, w, extra, pools):
 		_err(w + ": copies must be 1 to 3")
 	if r.get("pool", "") != "" and not pools.has(r["pool"]):
 		_err("%s: unknown pool %s" % [w, r["pool"]])
+	if not Vocab.REWARD_TARGETS.has(r.get("target", "")):
+		_err(w + ": target must be champion")
+	if r.has("support_items") and not _int_range(r["support_items"], 0, 3):
+		_err(w + ": support_items must be 0 to 3")
+	if r.has("then"):
+		if typeof(r["then"]) != TYPE_DICTIONARY:
+			_err(w + ": then must be a reward object")
+		else:
+			_reward(r["then"], w + " then", extra, pools)
 	for k in ["gold", "heal", "max_nexus", "count"]:
 		if r.has(k) and not _int_range(r[k], 0, 999):
 			_err("%s: %s must be 0 to 999" % [w, k])

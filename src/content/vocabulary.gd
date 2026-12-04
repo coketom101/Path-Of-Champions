@@ -171,7 +171,12 @@ const QUEST_PICKS = ["champion", "region", "adventure"]
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion", "upgrade"]
 const COMBAT_NODE_TYPES = ["encounter", "elite", "boss"]
-const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity"]
+const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity",
+	"target", "support_items", "then"]
+# Reward "target": which cards an item choice may go on ("" any card, "champion" your champion cards).
+const REWARD_TARGETS = ["", "champion"]
+# Adventure "enemy_scaling" keys (AdventureRun.ENEMY_SCALING): percent of enemy Nexus per power, support, item; cap.
+const ENEMY_SCALING_KEYS = ["per_power", "per_support", "per_item", "max"]
 const RESTRICTIONS = {"per_round": "times per round", "per_game": "times per battle", "per_adventure": "times per adventure"}
 
 # Default values the editor fills in when a new op or condition is picked.

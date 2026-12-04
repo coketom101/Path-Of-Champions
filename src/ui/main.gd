@@ -114,6 +114,7 @@ var packs_root = "user://packs"   # tests point this elsewhere
 var bundled_packs_root = "res://content/packs"   # packs that ship with the game (read-only, can be disabled)
 var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
+var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 
@@ -385,6 +386,7 @@ func start_run_battle():
 	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"), ai_level(cfg["enemy"]), cfg["enemy"].get("ai_weights", {}))
 	ai_token += 1
 	battle_name = cfg["name"]
+	battle_effect = str(cfg.get("node_effect", ""))
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
 	screen = "combat"
@@ -450,6 +452,7 @@ func start_config(enc, seed_value = -1):
 	redo_stack = []
 	encounter_id = ""
 	battle_config = enc
+	battle_effect = ""
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	seed_used = seed_value
@@ -1425,10 +1428,29 @@ func _top_bar(box):
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_effect_chip(bar)
 	var seed_label = _add_label(bar, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
 	seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	seed_label.custom_minimum_size.x = 130
 	seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+# The enemy effect of this adventure stop, as a chip in the top bar; hover shows what it does.
+func _effect_chip(bar) -> Variant:
+	var src = db.ability_source(battle_effect) if battle_effect != "" else null
+	if src == null:
+		return null
+	var chip = Button.new()
+	chip.text = "ENEMY EFFECT: " + str(src["name"]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(0.82, 0.6, 1.0))
+	var text = "%s\n%s" % [src["name"], str(src["text"])]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	chip.name = "EffectChip"
+	bar.add_child(chip)
+	return chip
 
 func _build_left(box):
 	# the enemy's Nexus sits just above the centre line and yours just below it; your deck at the bottom
@@ -3636,11 +3658,13 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "item_reward":
+		"map", "reward", "shop", "event", "adventure_combat", "item_reward", "support_reward", "midboss_reward":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
 				return
+			run.enter("boon0")   # the opening power
+			run.choose_reward(0)
 			if scenario == "adventure_combat":
 				run.enter("a1")
 				show_run()
@@ -3651,7 +3675,20 @@ func screenshot_setup(scenario):
 			run.finish_combat(0, 15)
 			if scenario == "event":
 				run.choose_reward(0)
+				run.enter("ally0")
+				run.choose_reward(-1)
 				run.enter("b2")
+			elif scenario == "support_reward":
+				run.choose_reward(0)
+				run.enter("ally0")
+			elif scenario == "midboss_reward":
+				run.choose_reward(0)
+				run.enter("ally0")
+				run.choose_reward(0)
+				run.state["status"] = "map"
+				run.state["position"] = "d1"
+				run.enter("mid1")
+				run.finish_combat(0, 15)
 			elif scenario == "item_reward":
 				run.choose_reward(0)
 				run.state["node"] = "e2"

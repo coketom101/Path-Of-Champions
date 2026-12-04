@@ -608,10 +608,27 @@ func test_ui_clicks():
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const ADV = "base:adv_ashen_road"
 
-func new_run(seed_value = 99, deck = "base:starter_veyra"):
+# Adventures open with a power stop (boon0), one battle (a1) and a support champion stop (ally0).
+# new_run skips the opening power so tests start with the first battle open; opening = true keeps it.
+func new_run(seed_value = 99, deck = "base:starter_veyra", opening = false):
 	var run = AdventureRun.new(db)
 	run.start(ADV, deck, seed_value)
+	if not opening:
+		skip_stop(run, "boon0")
 	return run
+
+# Enters a reward stop and skips its choice.
+func skip_stop(run, id):
+	run.enter(id)
+	if run.state["status"] == "reward":
+		run.choose_reward(-1)
+
+# Walks the first open stops (skipping their rewards) until a battle starts.
+func to_first_battle(run):
+	var guard = 0
+	while run.state["status"] != "combat" and guard < 10 and not run.available_nodes().is_empty():
+		guard += 1
+		skip_stop(run, run.available_nodes()[0])
 
 # Plays the current battle node with the AI on both sides. Returns the finished Combat.
 func play_run_battle(run, player_bot = null) -> Variant:
@@ -652,6 +669,8 @@ func test_adventure_victory_gives_rewards_and_loss_ends_run():
 	var pick = run.state["offer"]["options"][1]
 	check(run.choose_reward(1), "reward chosen")
 	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size() + 1 and run.state["deck"].count(pick) > db.deck_list("base:starter_veyra").count(pick), "card added to deck")
+	check(run.state["status"] == "map" and run.available_nodes() == ["ally0"], "support champion stop next")
+	skip_stop(run, "ally0")
 	check(run.state["status"] == "map" and run.available_nodes() == ["b1", "b2", "b3"], "branch offered")
 	var lost = new_run()
 	lost.enter("a1")
@@ -660,12 +679,9 @@ func test_adventure_victory_gives_rewards_and_loss_ends_run():
 	completed = true
 
 func test_adventure_power_choice_is_not_duplicated():
-	var run = new_run(5)
-	run.enter("a1")
-	run.finish_combat(0, 20)
-	run.choose_reward(-1)
-	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size(), "skipping adds nothing")
-	run.enter("b1")
+	var run = new_run(5, "base:starter_veyra", true)
+	check(run.available_nodes() == ["boon0"], "the run opens with a power")
+	run.enter("boon0")
 	var options = run.state["offer"]["options"]
 	check(run.state["status"] == "reward" and options.size() == 3, "three powers offered")
 	var unique = {}
@@ -675,7 +691,8 @@ func test_adventure_power_choice_is_not_duplicated():
 	check(unique.size() == 3, "offers are distinct")
 	run.choose_reward(0)
 	check(run.state["powers"] == [options[0]], "power gained")
-	run.enter("c1")
+	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size(), "a power adds no cards")
+	run.enter("a1")
 	check(run.encounter_config()["player"]["powers"] == [options[0]], "power goes into battles")
 	completed = true
 
@@ -684,6 +701,7 @@ func test_adventure_event_costs_and_rewards():
 	run.enter("a1")
 	run.finish_combat(0, 20)
 	run.choose_reward(-1)
+	skip_stop(run, "ally0")
 	run.enter("b2")
 	check(run.state["status"] == "event" and run.event_options().size() == 3, "event shown")
 	check(run.why_cannot_pick(1).contains("gold"), "cannot afford offering")
@@ -711,7 +729,10 @@ func test_adventure_shop_and_healer():
 	check(not run.remove_card(0), "one removal per shop")
 	run.state["gold"] = 0
 	check(run.why_cannot_buy(1) == "Not enough gold.", "gold checked")
-	check(run.leave() and run.available_nodes() == ["e1", "e2"], "left shop")
+	check(run.leave() and run.available_nodes() == ["mid1"], "left shop: the mid-boss is next")
+	run.state["position"] = "mid1"
+	run.state["completed"].append("mid1")
+	check(run.available_nodes() == ["e1", "e2"], "past the mid-boss")
 	run.enter("e1")
 	check(run.use_healer() and run.state["nexus"] == 13, "healer heals 8")
 	check(run.available_nodes() == ["f1"], "boss is next")
@@ -801,6 +822,9 @@ func test_ui_plays_a_whole_adventure_and_resumes():
 	check(ui.message != "" and ui.run.state["status"] == "map", "unreachable stop refused with a reason")
 	check(ui.render_count > before, "map redrawn")
 	ui.message = ""
+	ui.adventure_ui._on_node("boon0")
+	check(ui.run.state["status"] == "reward" and ui.run.state["offer"]["kind"] == "power", "the run opens with a power")
+	ui.adventure_ui._on_reward(0)
 	ui.adventure_ui._on_node("a1")
 	check(ui.screen == "combat" and ui.battle_name == "Roadside Ambush", "battle opened from map")
 	ui._on_confirm_mulligan()
@@ -891,6 +915,7 @@ func test_level_rewards_change_adventure_start():
 	run.start(ADV, c, 3, b, ["base:relic_crimson_vial"])
 	check(run.state["max_nexus"] == 20 + b["max_nexus"] and run.state["gold"] == b["start_gold"], "bonuses applied to the run")
 	check(run.state["deck"].size() == db.deck_list("base:starter_veyra").size() + 1, "bonus card in deck")
+	skip_stop(run, "boon0")
 	run.enter("a1")
 	check(run.encounter_config()["player"]["powers"].has("base:relic_crimson_vial"), "relic active in battle")
 	completed = true
@@ -1169,6 +1194,7 @@ func test_constellation_variants_and_sandbox():
 	check(not pr.set_active_constellation(c, "base:const_orla"), "cannot use another champion's constellation")
 	var run = AdventureRun.new(db)
 	run.start(ADV, c, 5, b)
+	skip_stop(run, "boon0")
 	run.enter("a1")
 	var g = Combat.new(db, run.state["combat"]["seed"])
 	g.setup(run.encounter_config())
@@ -1248,7 +1274,7 @@ func test_validator_constellations_and_adventures():
 	check(v.validate("adventures", adv).any(func(e): return e.contains("loops")), "route loop found")
 	adv["nodes"][-1]["next"] = []
 	adv["nodes"].append({"id": "zz", "type": "gold", "x": 9, "y": 1, "next": []})
-	adv["nodes"][0]["enemy"] = {"deck": "base:none"}
+	adv["nodes"][1]["enemy"] = {"deck": "base:none"}
 	adv["nodes"][0]["reward"] = {"choose": "hat"}
 	errs = v.validate("adventures", adv)
 	for word in ["zz cannot be reached", "known deck", "choose must be"]:
@@ -2288,7 +2314,7 @@ func test_items_in_battle_and_through_level_up():
 	completed = true
 
 func test_items_in_adventures():
-	var run = new_run(5)
+	var run = new_run(5, "base:starter_veyra", true)
 	run.state["status"] = "map"
 	run._grant({"choose": "item", "count": 3})
 	check(run.state["status"] == "reward" and run.state["offer"]["kind"] == "item", "item reward offered")
@@ -2360,7 +2386,7 @@ func test_validator_items():
 	check(errs.any(func(e): return e.contains("countdown")) and errs.any(func(e): return e.contains("flying")), "countdown and keyword checked: " + str(errs))
 	var adv = db.adventures[ADV].duplicate(true)
 	adv["id"] = "custom:adv"
-	adv["nodes"][0]["enemy"]["items"] = [{"card": "base:bolt", "item": "base:item_whetstone"}]
+	adv["nodes"][1]["enemy"]["items"] = [{"card": "base:bolt", "item": "base:item_whetstone"}]
 	check(v.validate("adventures", adv).any(func(e): return e.contains("cannot go on")), "enemy item must fit its card")
 	completed = true
 
@@ -2863,7 +2889,7 @@ func test_encounter_setup_and_mutators_reach_the_battle():
 	nm.state["status"] = "combat"
 	nm.state["node"] = "a1"
 	var ncfg = nm.encounter_config()
-	var plain = db.adventures["base:adv_crown_of_ash"]["nodes"][0]["enemy"]["nexus"]
+	var plain = db.adventures["base:adv_crown_of_ash"]["nodes"][1]["enemy"]["nexus"]
 	check(ncfg["enemy"]["nexus"] == plain + 6, "Nightmare adds enemy Nexus")
 	check(ncfg["enemy"]["powers"].has("base:nightmare_vigor") and ncfg["enemy"]["powers"].has("base:nightmare_dread"), "Nightmare powers")
 	check(ncfg["enemy"]["items"].has({"card": "base:recruit", "item": "base:item_whetstone"}), "Nightmare enemy items")
@@ -2900,8 +2926,8 @@ func test_validator_adventure_unlocks_mutators_and_enemy_setup():
 	check(v.validate("adventures", adv).is_empty(), "Frostmere copy validates: " + str(v.validate("adventures", adv)))
 	adv["unlock"] = {"completed": ["base:nowhere"]}
 	adv["mutators"] = {"enemy_powers": ["base:not_a_power"], "enemy_nexus": 500}
-	adv["nodes"][0]["enemy"]["board"] = ["base:not_a_card"]
-	adv["nodes"][0]["enemy"]["gems"] = 40
+	adv["nodes"][1]["enemy"]["board"] = ["base:not_a_card"]
+	adv["nodes"][1]["enemy"]["gems"] = 40
 	var errs = v.validate("adventures", adv)
 	check(errs.size() >= 5, "bad unlock, mutator power, mutator Nexus, board card and gems refused: " + str(errs))
 	completed = true
@@ -2934,6 +2960,7 @@ func test_new_adventures_play_through():
 
 # ---------- 0.18: revive tokens, rerolls, support champions, saved relic builds ----------
 func _won_first_battle(run):
+	skip_stop(run, "boon0")
 	run.enter("a1")
 	run.finish_combat(0, 15)
 
@@ -2941,6 +2968,7 @@ func test_revive_tokens():
 	var run = AdventureRun.new(db)
 	run.start(ADV, "base:champ_veyra", 5, {"revives": 1})
 	check(run.state["revives"] == 1, "revive from start bonuses")
+	skip_stop(run, "boon0")
 	run.enter("a1")
 	var nexus = run.state["nexus"]
 	var first_seed = run.state["combat"]["seed"]
@@ -2956,16 +2984,19 @@ func test_revive_tokens():
 	check(run.state["status"] == "lost", "second loss without revives ends the run")
 	var run2 = AdventureRun.new(db)
 	run2.start(ADV, "base:champ_veyra", 5, {"revives": 2})
+	skip_stop(run2, "boon0")
 	run2.enter("a1")
 	run2.finish_combat(1, 0)
 	check(run2.give_up() and run2.state["status"] == "lost" and run2.state["revives"] == 2, "giving up keeps the tokens unused")
 	var run3 = AdventureRun.new(db)
 	run3.start(ADV, "base:champ_veyra", 5)
+	skip_stop(run3, "boon0")
 	run3.enter("a1")
 	run3.finish_combat(1, 0)
 	check(run3.state["status"] == "lost", "no revives: the run ends at once")
 	var saved = AdventureRun.new(db)
 	saved.start(ADV, "base:champ_veyra", 5, {"revives": 1})
+	skip_stop(saved, "boon0")
 	saved.enter("a1")
 	saved.finish_combat(1, 0)
 	var back = AdventureRun.new(db, JSON.parse_string(JSON.stringify(saved.state)))
@@ -2998,9 +3029,7 @@ func test_rerolls():
 	# Power, relic and item offers reroll too.
 	var run2 = AdventureRun.new(db)
 	run2.start(ADV, "base:champ_veyra", 8, {"rerolls": 3})
-	_won_first_battle(run2)
-	run2.choose_reward(-1)
-	run2.enter("b1")
+	run2.enter("boon0")
 	check(run2.state["offer"]["kind"] == "power", "power reward")
 	var before = run2.state["offer"]["options"].duplicate()
 	check(run2.reroll() and run2.state["offer"]["options"] != before, "power offer rerolled")
@@ -3011,9 +3040,9 @@ func test_support_champions():
 	run.start(ADV, "base:champ_veyra", 9)
 	_won_first_battle(run)
 	run.choose_reward(-1)
-	check(run.available_nodes().has("b3"), "support champion stop on the Ashen Road")
+	check(run.available_nodes() == ["ally0"], "a support champion stop always follows the first battle")
 	var size = run.state["deck"].size()
-	check(run.enter("b3") and run.state["status"] == "reward", "support stop opens a choice")
+	check(run.enter("ally0") and run.state["status"] == "reward", "support stop opens a choice")
 	var offer = run.state["offer"]
 	check(offer["kind"] == "champion" and offer["options"].size() == 3, "three champions offered")
 	check(not offer["options"].has("base:champ_veyra"), "your own champion is never offered")
@@ -3023,7 +3052,7 @@ func test_support_champions():
 	var deck = run.state["deck"]
 	check(deck.count(champ["card"]) == 2, "two copies of the champion card")
 	for id in champ["support_cards"]:
-		check(deck.has(id), "support card added: " + id)
+		check(deck.any(func(x): return db.base_of(x) == id and x.contains("@")), "support card added with an item: " + id)
 	check(deck.size() == size + 2 + champ["support_cards"].size(), "deck grew by champion and support cards")
 	check(run.state["supports"] == [pick], "support recorded")
 	check(not run._support_candidates("").has(pick), "a champion already in the deck is not offered again")
@@ -3032,22 +3061,25 @@ func test_support_champions():
 	adv["id"] = "test:adv_support"
 	adv["pools"]["champions"] = ["base:champ_veyra", "base:champ_orla", "base:champ_kael"]
 	for n in adv["nodes"]:
-		if n["id"] == "b3":
-			n["reward"] = {"choose": "champion", "count": 3, "copies": 1}
+		if n["id"] == "ally0":
+			n["reward"] = {"choose": "champion", "count": 3, "copies": 1, "support_items": 0}
 	db.adventures[adv["id"]] = adv
 	var run2 = AdventureRun.new(db)
 	run2.start(adv["id"], "base:champ_veyra", 9)
 	_won_first_battle(run2)
 	run2.choose_reward(-1)
-	run2.enter("b3")
+	run2.enter("ally0")
 	var opts = run2.state["offer"]["options"].duplicate()
 	opts.sort()
 	check(opts == ["base:champ_kael", "base:champ_orla"], "pool minus your champion: " + str(opts))
 	var chosen = run2.state["offer"]["options"][0]
 	run2.choose_reward(0)
 	check(run2.state["deck"].count(db.champions[chosen]["card"]) == 1, "copies 1")
+	for id in db.champions[chosen]["support_cards"]:
+		check(run2.state["deck"].has(id), "support_items 0: plain support card " + id)
 	# The support champion plays and levels like any champion in battle.
-	run2.enter(run2.available_nodes()[0])
+	skip_stop(run2, "b3")
+	run2.enter("c1")
 	var g = Combat.new(db, 3)
 	g.setup(run2.encounter_config())
 	check(g.players[0]["deck"].size() + g.players[0]["hand"].size() == run2.state["deck"].size(), "battle deck includes support cards")
@@ -3059,8 +3091,10 @@ func test_support_champions():
 	check(v.validate("adventures", bad).is_empty(), "Ashen Road copy with a support stop validates: " + str(v.validate("adventures", bad)))
 	bad["pools"]["champions"] = ["base:nobody"]
 	bad["nodes"][0]["reward"] = {"choose": "champion", "copies": 9}
+	bad["nodes"][2]["reward"] = {"choose": "item", "target": "everyone", "then": {"choose": "nothing"}}
 	var errs = v.validate("adventures", bad)
 	check(errs.size() >= 2, "unknown pool champion and bad copies refused: " + str(errs))
+	check(errs.any(func(e): return e.contains("target")) and errs.any(func(e): return e.contains("then") and e.contains("choose")), "bad target and chained reward refused: " + str(errs))
 	var ch = db.champions["base:champ_orla"].duplicate(true)
 	ch["id"] = "x:champ"
 	ch["support_cards"] = ["base:not_a_card"]
@@ -3117,6 +3151,7 @@ func test_ui_revive_reroll_support_and_builds():
 	check(run != null, "adventure started")
 	run.state["revives"] = 1
 	run.state["rerolls"] = 1
+	skip_stop(run, "boon0")
 	run.enter("a1")
 	run.finish_combat(1, 0)
 	var before = ui.render_count
@@ -3130,7 +3165,7 @@ func test_ui_revive_reroll_support_and_builds():
 	ui.adventure_ui._on_reroll()
 	check(run.state["rerolls"] == 0 and run.state["offer"]["options"] != old, "reroll button")
 	ui.adventure_ui._on_reward(-1)
-	ui.adventure_ui._on_node("b3")
+	ui.adventure_ui._on_node("ally0")
 	check(run.state["offer"]["kind"] == "champion", "support champion screen")
 	before = ui.render_count
 	ui.show_run()
@@ -3357,7 +3392,7 @@ func test_random_map_runs_save_and_play():
 	var run = AdventureRun.new(db)
 	run.start(adv, "base:champ_rhoswen", 9)
 	check(run.state["generated"]["id"] == "gen:play" and run.adventure()["name"] == adv["name"], "run keeps its generated map")
-	run.enter(run.available_nodes()[0])
+	to_first_battle(run)
 	play_run_battle(run)
 	run.finish_combat(0, 12)   # the battle is played to its end above; the walk below needs the run alive
 	var back = AdventureRun.new(db, JSON.parse_string(JSON.stringify(run.state)))
@@ -3366,7 +3401,8 @@ func test_random_map_runs_save_and_play():
 	check(back.is_over() and back.state["status"] == "won", "a generated run reaches its end: " + back.state["status"])
 	var gq = _fresh_goals("tg5")
 	var stats = gq.run_stats(back.state, 0)
-	check(stats["bosses_won"] == 1 and stats["adventures_won"] == 1, "quests count bosses on generated maps")
+	var bosses = back.state["completed"].filter(func(id): return back.node(id)["type"] == "boss").size()
+	check(bosses == 2 and stats["bosses_won"] == bosses and stats["adventures_won"] == 1, "quests count bosses (mid-boss and boss) on generated maps")
 	completed = true
 
 func test_endless_floors():
@@ -3507,7 +3543,7 @@ func test_double_champion_mode():
 	check(deck.count(db.champions["base:champ_veyra"]["card"]) == db.deck_list(db.champions["base:champ_veyra"]["starter_deck"]).count(db.champions["base:champ_veyra"]["card"]), "first champion's copies kept")
 	check(run.state["second_champion"] == "base:champ_tamsin" and run.state["supports"] == ["base:champ_tamsin"], "second champion recorded")
 	check(not run._support_candidates("").has("base:champ_tamsin"), "the second champion is not offered as a support")
-	run.enter(run.available_nodes()[0])
+	to_first_battle(run)
 	var g = play_run_battle(run)
 	check(g.phase == "over", "a double-champion battle plays")
 	var same = AdventureRun.new(db)
@@ -3653,6 +3689,7 @@ func test_ai_level_settings_and_pacing():
 	adv["mutators"] = {"ai_level": "hard"}
 	db.adventures[adv["id"]] = adv
 	run.start(adv["id"], "base:champ_veyra", 2)
+	skip_stop(run, "boon0")
 	run.enter("a1")
 	check(run.encounter_config()["enemy"]["ai_level"] == "hard", "adventure mutator sets the AI level")
 	db.adventures.erase(adv["id"])
@@ -3919,6 +3956,7 @@ func test_bundled_packs_and_pack_champions():
 	var run = AdventureRun.new(full)
 	run.start(ADV, "astra_elight:champ_elight_aurelian", 3)
 	check(run.state["deck"].size() == 40 and run.state["champion_id"] == "astra_elight:champ_elight_aurelian", "adventure starts with Aurelian")
+	skip_stop(run, "boon0")
 	run.enter("a1")
 	var cfg = run.encounter_config()
 	var battle = Combat.new(full, 5)

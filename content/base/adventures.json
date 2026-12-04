@@ -5,7 +5,7 @@
       "id": "base:adv_ashen_road",
       "name": "The Ashen Road",
       "difficulty": 1,
-      "description": "A short first adventure: six stops, a shop, a healer and the Iron Warden at the end.",
+      "description": "A short first adventure: a starting power, an ally, a shop, a healer, a mid-boss and the Iron Warden at the end.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -53,7 +53,7 @@
         "nexus": 20,
         "gold": 0,
         "nodes": [
-          "a1"
+          "boon0"
         ]
       },
       "healer_amount": 8,
@@ -690,15 +690,27 @@
       },
       "nodes": [
         {
-          "id": "a1",
-          "type": "encounter",
-          "name": "Roadside Ambush",
+          "id": "boon0",
+          "type": "power",
+          "name": "Starting Boon",
           "x": 0,
           "y": 1,
           "next": [
-            "b1",
-            "b2",
-            "b3"
+            "a1"
+          ],
+          "description": "Every journey starts with a gift: choose one of three powers.",
+          "reward": {
+            "choose": "power"
+          }
+        },
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Roadside Ambush",
+          "x": 1,
+          "y": 1,
+          "next": [
+            "ally0"
           ],
           "enemy": {
             "deck": "base:deck_kael",
@@ -712,21 +724,42 @@
           "description": "Pit hunters wait by the road."
         },
         {
+          "id": "ally0",
+          "type": "champion",
+          "name": "Sworn Ally",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2",
+            "b3"
+          ],
+          "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+          "reward": {
+            "choose": "champion",
+            "support_items": 1
+          }
+        },
+        {
           "id": "b1",
-          "type": "power",
-          "name": "Ember Altar",
-          "x": 1,
+          "type": "item",
+          "name": "Armsmith's Camp",
+          "x": 3,
           "y": 0,
           "next": [
             "c1"
           ],
-          "description": "Choose one of three powers."
+          "description": "A smith who only works on champions: choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          }
         },
         {
           "id": "b2",
           "type": "event",
           "name": "Wayside Shrine",
-          "x": 1,
+          "x": 3,
           "y": 2,
           "next": [
             "c1",
@@ -766,7 +799,7 @@
           "id": "b3",
           "type": "champion",
           "name": "Wandering Ally",
-          "x": 1,
+          "x": 3,
           "y": 1,
           "next": [
             "c1"
@@ -777,7 +810,7 @@
           "id": "c1",
           "type": "encounter",
           "name": "Hollow Choir",
-          "x": 2,
+          "x": 4,
           "y": 0,
           "next": [
             "d1"
@@ -796,7 +829,7 @@
           "id": "c2",
           "type": "elite",
           "name": "The Clockkeeper",
-          "x": 2,
+          "x": 4,
           "y": 2,
           "next": [
             "d1"
@@ -819,11 +852,10 @@
           "id": "d1",
           "type": "shop",
           "name": "Ashen Market",
-          "x": 3,
+          "x": 5,
           "y": 1,
           "next": [
-            "e1",
-            "e2"
+            "mid1"
           ],
           "shop": {
             "cards": 3,
@@ -831,10 +863,35 @@
           }
         },
         {
+          "id": "mid1",
+          "type": "boss",
+          "name": "The Ember Sentinel",
+          "description": "Mid-boss: a burning guard bars the road. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:starter_skarn",
+            "nexus": 8,
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 6,
+          "y": 1,
+          "next": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
           "id": "e1",
           "type": "healer",
           "name": "Quiet Spring",
-          "x": 4,
+          "x": 7,
           "y": 0,
           "next": [
             "f1"
@@ -845,7 +902,7 @@
           "id": "e2",
           "type": "encounter",
           "name": "Pit Veterans",
-          "x": 4,
+          "x": 7,
           "y": 2,
           "next": [
             "f1"
@@ -866,7 +923,7 @@
           "id": "f1",
           "type": "boss",
           "name": "The Iron Warden",
-          "x": 5,
+          "x": 8,
           "y": 1,
           "next": [],
           "enemy": {
@@ -908,7 +965,7 @@
       "name": "Frostmere Crossing",
       "difficulty": 2,
       "region": "Frostmere",
-      "description": "Cross the frozen lake to the Rime Matron's hall. Eight stops, two elites and a boss who calls the cold.",
+      "description": "Cross the frozen lake to the Rime Matron's hall. A mid-boss, two elites and a boss who calls the cold.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -956,7 +1013,7 @@
         "nexus": 20,
         "gold": 0,
         "nodes": [
-          "a1"
+          "boon0"
         ]
       },
       "healer_amount": 8,
@@ -1593,14 +1650,27 @@
       },
       "nodes": [
         {
-          "id": "a1",
-          "type": "encounter",
-          "name": "Lost Patrol",
+          "id": "boon0",
+          "type": "power",
+          "name": "Starting Boon",
           "x": 0,
           "y": 1,
           "next": [
-            "b1",
-            "b2"
+            "a1"
+          ],
+          "description": "Every journey starts with a gift: choose one of three powers.",
+          "reward": {
+            "choose": "power"
+          }
+        },
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Lost Patrol",
+          "x": 1,
+          "y": 1,
+          "next": [
+            "ally0"
           ],
           "enemy": {
             "nexus": 7,
@@ -1645,21 +1715,41 @@
           }
         },
         {
-          "id": "b1",
+          "id": "ally0",
           "type": "champion",
-          "name": "Wandering Ally",
-          "x": 1,
+          "name": "Sworn Ally",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+          "reward": {
+            "choose": "champion",
+            "support_items": 1
+          }
+        },
+        {
+          "id": "b1",
+          "type": "item",
+          "name": "Armsmith's Camp",
+          "x": 3,
           "y": 0,
           "next": [
             "c1"
           ],
-          "description": "A champion offers to travel with you. Their card and two of their signature cards join your deck."
+          "description": "A smith who only works on champions: choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          }
         },
         {
           "id": "b2",
           "type": "event",
           "name": "Frozen Shrine",
-          "x": 1,
+          "x": 3,
           "y": 2,
           "next": [
             "c1",
@@ -1699,7 +1789,7 @@
           "id": "c1",
           "type": "encounter",
           "name": "Saltspire Raiders",
-          "x": 2,
+          "x": 4,
           "y": 0,
           "next": [
             "d1"
@@ -1743,7 +1833,7 @@
           "id": "c2",
           "type": "elite",
           "name": "Steppe Warband",
-          "x": 2,
+          "x": 4,
           "y": 2,
           "next": [
             "d1"
@@ -1789,12 +1879,10 @@
           "id": "d1",
           "type": "shop",
           "name": "Ice Market",
-          "x": 3,
+          "x": 5,
           "y": 1,
           "next": [
-            "e1",
-            "e2",
-            "e3"
+            "mid1"
           ],
           "shop": {
             "cards": 3,
@@ -1802,10 +1890,36 @@
           }
         },
         {
+          "id": "mid1",
+          "type": "boss",
+          "name": "The Frost Herald",
+          "description": "Mid-boss: the Matron's herald tests every traveller. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:starter_tova",
+            "nexus": 8,
+            "personality": "control"
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 6,
+          "y": 1,
+          "next": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
           "id": "e1",
           "type": "healer",
           "name": "Hot Spring",
-          "x": 4,
+          "x": 7,
           "y": 0,
           "next": [
             "f1",
@@ -1817,7 +1931,7 @@
           "id": "e2",
           "type": "encounter",
           "name": "Grave Tenders",
-          "x": 4,
+          "x": 7,
           "y": 1,
           "next": [
             "f1",
@@ -1862,7 +1976,7 @@
           "id": "e3",
           "type": "relic",
           "name": "Sunken Reliquary",
-          "x": 4,
+          "x": 7,
           "y": 2,
           "next": [
             "f2"
@@ -1872,7 +1986,7 @@
           "id": "f1",
           "type": "elite",
           "name": "The Last Watch",
-          "x": 5,
+          "x": 8,
           "y": 0,
           "next": [
             "g1"
@@ -1917,7 +2031,7 @@
           "id": "f2",
           "type": "encounter",
           "name": "Frozen Monks",
-          "x": 5,
+          "x": 8,
           "y": 2,
           "next": [
             "g1"
@@ -1961,7 +2075,7 @@
           "id": "g1",
           "type": "healer",
           "name": "Matron's Gate",
-          "x": 6,
+          "x": 9,
           "y": 1,
           "next": [
             "h1",
@@ -1973,7 +2087,7 @@
           "id": "h1",
           "type": "boss",
           "name": "The Rime Matron",
-          "x": 7,
+          "x": 10,
           "y": 1,
           "next": [],
           "enemy": {
@@ -2000,7 +2114,7 @@
           "id": "s1",
           "type": "boss",
           "name": "The Pale Sovereign",
-          "x": 7,
+          "x": 10,
           "y": 2,
           "next": [],
           "secret": {
@@ -2036,7 +2150,7 @@
       "name": "Gearhaven Undercity",
       "difficulty": 3,
       "region": "Gearhaven",
-      "description": "Below the clock city the Brass Foreman keeps the machines running at any cost. Nine stops with a mid-run miniboss.",
+      "description": "Below the clock city the Brass Foreman keeps the machines running at any cost. A mid-run miniboss guards the way.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -2084,8 +2198,7 @@
         "nexus": 20,
         "gold": 0,
         "nodes": [
-          "a1",
-          "a2"
+          "boon0"
         ]
       },
       "healer_amount": 8,
@@ -2722,14 +2835,28 @@
       },
       "nodes": [
         {
+          "id": "boon0",
+          "type": "power",
+          "name": "Starting Boon",
+          "x": 0,
+          "y": 1,
+          "next": [
+            "a1",
+            "a2"
+          ],
+          "description": "Every journey starts with a gift: choose one of three powers.",
+          "reward": {
+            "choose": "power"
+          }
+        },
+        {
           "id": "a1",
           "type": "encounter",
           "name": "Loose Gears",
-          "x": 0,
+          "x": 1,
           "y": 0,
           "next": [
-            "b1",
-            "b2"
+            "ally0"
           ],
           "enemy": {
             "nexus": 8,
@@ -2770,11 +2897,10 @@
           "id": "a2",
           "type": "encounter",
           "name": "Vat Leak",
-          "x": 0,
+          "x": 1,
           "y": 2,
           "next": [
-            "b1",
-            "b2"
+            "ally0"
           ],
           "enemy": {
             "nexus": 8,
@@ -2812,21 +2938,42 @@
           }
         },
         {
+          "id": "ally0",
+          "type": "champion",
+          "name": "Sworn Ally",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+          "reward": {
+            "choose": "champion",
+            "support_items": 1
+          }
+        },
+        {
           "id": "b1",
           "type": "item",
           "name": "Tinker's Bench",
-          "x": 1,
+          "x": 3,
           "y": 0,
           "next": [
             "c1",
             "c2"
-          ]
+          ],
+          "description": "A smith who only works on champions: choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          }
         },
         {
           "id": "b2",
           "type": "event",
           "name": "Steam Vent",
-          "x": 1,
+          "x": 3,
           "y": 2,
           "next": [
             "c1",
@@ -2864,7 +3011,7 @@
           "id": "c1",
           "type": "elite",
           "name": "Forge Hall",
-          "x": 2,
+          "x": 4,
           "y": 0,
           "next": [
             "d1",
@@ -2909,7 +3056,7 @@
           "id": "c2",
           "type": "encounter",
           "name": "Clockwork Patrol",
-          "x": 2,
+          "x": 4,
           "y": 2,
           "next": [
             "d1",
@@ -2954,7 +3101,7 @@
           "id": "d1",
           "type": "shop",
           "name": "Scrap Bazaar",
-          "x": 3,
+          "x": 5,
           "y": 0,
           "next": [
             "e1"
@@ -2968,7 +3115,7 @@
           "id": "d2",
           "type": "champion",
           "name": "Wandering Ally",
-          "x": 3,
+          "x": 5,
           "y": 2,
           "next": [
             "e1"
@@ -2979,7 +3126,7 @@
           "id": "e1",
           "type": "boss",
           "name": "The Gatekeeper",
-          "x": 4,
+          "x": 6,
           "y": 1,
           "next": [
             "f1",
@@ -2995,7 +3142,11 @@
           },
           "reward": {
             "gold": 30,
-            "choose": "relic"
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
           },
           "description": "Miniboss: chips at your Nexus every round."
         },
@@ -3003,7 +3154,7 @@
           "id": "f1",
           "type": "healer",
           "name": "Coolant Pool",
-          "x": 5,
+          "x": 7,
           "y": 0,
           "next": [
             "g1"
@@ -3014,7 +3165,7 @@
           "id": "f2",
           "type": "encounter",
           "name": "Scrap Pickers",
-          "x": 5,
+          "x": 7,
           "y": 2,
           "next": [
             "g1"
@@ -3058,7 +3209,7 @@
           "id": "g1",
           "type": "gold",
           "name": "Payroll Office",
-          "x": 6,
+          "x": 8,
           "y": 1,
           "next": [
             "h1"
@@ -3071,7 +3222,7 @@
           "id": "h1",
           "type": "boss",
           "name": "The Brass Foreman",
-          "x": 7,
+          "x": 9,
           "y": 1,
           "next": [],
           "enemy": {
@@ -3106,7 +3257,7 @@
       "name": "The Rift Below",
       "difficulty": 4,
       "region": "The Rift",
-      "description": "The Hollow King rules the dead under the Rift and will not let them rest. Ten stops; the dead come back.",
+      "description": "The Hollow King rules the dead under the Rift and will not let them rest. The dead come back.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -3154,7 +3305,7 @@
         "nexus": 20,
         "gold": 0,
         "nodes": [
-          "a1"
+          "boon0"
         ]
       },
       "healer_amount": 8,
@@ -3791,14 +3942,27 @@
       },
       "nodes": [
         {
-          "id": "a1",
-          "type": "encounter",
-          "name": "Restless Dead",
+          "id": "boon0",
+          "type": "power",
+          "name": "Starting Boon",
           "x": 0,
           "y": 1,
           "next": [
-            "b1",
-            "b2"
+            "a1"
+          ],
+          "description": "Every journey starts with a gift: choose one of three powers.",
+          "reward": {
+            "choose": "power"
+          }
+        },
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Restless Dead",
+          "x": 1,
+          "y": 1,
+          "next": [
+            "ally0"
           ],
           "enemy": {
             "nexus": 9,
@@ -3836,21 +4000,41 @@
           }
         },
         {
-          "id": "b1",
+          "id": "ally0",
           "type": "champion",
-          "name": "Wandering Ally",
-          "x": 1,
+          "name": "Sworn Ally",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2"
+          ],
+          "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+          "reward": {
+            "choose": "champion",
+            "support_items": 1
+          }
+        },
+        {
+          "id": "b1",
+          "type": "item",
+          "name": "Armsmith's Camp",
+          "x": 3,
           "y": 0,
           "next": [
             "c1"
           ],
-          "description": "A champion offers to travel with you. Their card and two of their signature cards join your deck."
+          "description": "A smith who only works on champions: choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          }
         },
         {
           "id": "b2",
           "type": "encounter",
           "name": "Rift Touched",
-          "x": 1,
+          "x": 3,
           "y": 2,
           "next": [
             "c1"
@@ -3894,7 +4078,7 @@
           "id": "c1",
           "type": "event",
           "name": "Whispering Pit",
-          "x": 2,
+          "x": 4,
           "y": 1,
           "next": [
             "d1",
@@ -3934,7 +4118,7 @@
           "id": "d1",
           "type": "elite",
           "name": "Feeding Grounds",
-          "x": 3,
+          "x": 5,
           "y": 0,
           "next": [
             "e1"
@@ -3980,7 +4164,7 @@
           "id": "d2",
           "type": "shop",
           "name": "Ghost Market",
-          "x": 3,
+          "x": 5,
           "y": 2,
           "next": [
             "e1"
@@ -3994,7 +4178,7 @@
           "id": "e1",
           "type": "healer",
           "name": "Lantern Shrine",
-          "x": 4,
+          "x": 6,
           "y": 1,
           "next": [
             "f1"
@@ -4005,7 +4189,7 @@
           "id": "f1",
           "type": "boss",
           "name": "The Seer Below",
-          "x": 5,
+          "x": 7,
           "y": 1,
           "next": [
             "g1",
@@ -4021,7 +4205,11 @@
           },
           "reward": {
             "gold": 30,
-            "choose": "relic"
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
           },
           "description": "Miniboss: sees your plays coming."
         },
@@ -4029,7 +4217,7 @@
           "id": "g1",
           "type": "encounter",
           "name": "Rift Legion",
-          "x": 6,
+          "x": 8,
           "y": 0,
           "next": [
             "h1",
@@ -4074,7 +4262,7 @@
           "id": "g2",
           "type": "relic",
           "name": "Fallen Knight's Grave",
-          "x": 6,
+          "x": 8,
           "y": 2,
           "next": [
             "h1",
@@ -4085,7 +4273,7 @@
           "id": "h1",
           "type": "shop",
           "name": "Last Stall",
-          "x": 7,
+          "x": 9,
           "y": 0,
           "next": [
             "i1"
@@ -4099,7 +4287,7 @@
           "id": "h2",
           "type": "healer",
           "name": "Still Water",
-          "x": 7,
+          "x": 9,
           "y": 2,
           "next": [
             "i1"
@@ -4110,7 +4298,7 @@
           "id": "i1",
           "type": "boss",
           "name": "The Hollow King",
-          "x": 8,
+          "x": 10,
           "y": 1,
           "next": [],
           "enemy": {
@@ -4149,7 +4337,7 @@
       "name": "Crown of Ash",
       "difficulty": 5,
       "region": "Ashfall Keep",
-      "description": "Storm the Ash Tyrant's keep. Eleven stops, two minibosses and a Titanic final boss.",
+      "description": "Storm the Ash Tyrant's keep. Two minibosses and a Titanic final boss.",
       "any_champion": true,
       "champions": [
         "base:champ_veyra",
@@ -4197,8 +4385,7 @@
         "nexus": 20,
         "gold": 0,
         "nodes": [
-          "a1",
-          "a2"
+          "boon0"
         ]
       },
       "healer_amount": 8,
@@ -4835,13 +5022,28 @@
       },
       "nodes": [
         {
+          "id": "boon0",
+          "type": "power",
+          "name": "Starting Boon",
+          "x": 0,
+          "y": 1,
+          "next": [
+            "a1",
+            "a2"
+          ],
+          "description": "Every journey starts with a gift: choose one of three powers.",
+          "reward": {
+            "choose": "power"
+          }
+        },
+        {
           "id": "a1",
           "type": "encounter",
           "name": "Outer Wall",
-          "x": 0,
+          "x": 1,
           "y": 0,
           "next": [
-            "b1"
+            "ally0"
           ],
           "enemy": {
             "nexus": 10,
@@ -4882,10 +5084,10 @@
           "id": "a2",
           "type": "encounter",
           "name": "Siege Camp",
-          "x": 0,
+          "x": 1,
           "y": 2,
           "next": [
-            "b1"
+            "ally0"
           ],
           "enemy": {
             "nexus": 10,
@@ -4923,10 +5125,25 @@
           }
         },
         {
+          "id": "ally0",
+          "type": "champion",
+          "name": "Sworn Ally",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "b1"
+          ],
+          "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+          "reward": {
+            "choose": "champion",
+            "support_items": 1
+          }
+        },
+        {
           "id": "b1",
           "type": "power",
           "name": "War Council",
-          "x": 1,
+          "x": 3,
           "y": 1,
           "next": [
             "c1"
@@ -4936,7 +5153,7 @@
           "id": "c1",
           "type": "boss",
           "name": "The Duelist of Ash",
-          "x": 2,
+          "x": 4,
           "y": 1,
           "next": [
             "d1",
@@ -4950,7 +5167,11 @@
           },
           "reward": {
             "gold": 30,
-            "choose": "relic"
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
           },
           "description": "Miniboss: a champion duelist and his banner."
         },
@@ -4958,7 +5179,7 @@
           "id": "d1",
           "type": "shop",
           "name": "Keep Armoury",
-          "x": 3,
+          "x": 5,
           "y": 0,
           "next": [
             "e1",
@@ -4973,18 +5194,23 @@
           "id": "d2",
           "type": "item",
           "name": "Smithy",
-          "x": 3,
+          "x": 5,
           "y": 2,
           "next": [
             "e1",
             "e2"
-          ]
+          ],
+          "description": "A smith who only works on champions: choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          }
         },
         {
           "id": "e1",
           "type": "elite",
           "name": "Dominion Guard",
-          "x": 4,
+          "x": 6,
           "y": 0,
           "next": [
             "f1"
@@ -5030,7 +5256,7 @@
           "id": "e2",
           "type": "event",
           "name": "Throne Room Door",
-          "x": 4,
+          "x": 6,
           "y": 2,
           "next": [
             "f1"
@@ -5069,7 +5295,7 @@
           "id": "f1",
           "type": "healer",
           "name": "Field Hospital",
-          "x": 5,
+          "x": 7,
           "y": 1,
           "next": [
             "g1"
@@ -5080,7 +5306,7 @@
           "id": "g1",
           "type": "boss",
           "name": "The Feast Lord",
-          "x": 6,
+          "x": 8,
           "y": 1,
           "next": [
             "h1",
@@ -5096,7 +5322,11 @@
           },
           "reward": {
             "gold": 40,
-            "choose": "relic"
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
           },
           "description": "Miniboss: eats his own army to grow."
         },
@@ -5104,7 +5334,7 @@
           "id": "h1",
           "type": "champion",
           "name": "Wandering Ally",
-          "x": 7,
+          "x": 9,
           "y": 0,
           "next": [
             "i1"
@@ -5115,7 +5345,7 @@
           "id": "h2",
           "type": "encounter",
           "name": "Royal Guard",
-          "x": 7,
+          "x": 9,
           "y": 2,
           "next": [
             "i1"
@@ -5159,7 +5389,7 @@
           "id": "i1",
           "type": "shop",
           "name": "Black Market",
-          "x": 8,
+          "x": 10,
           "y": 1,
           "next": [
             "j1"
@@ -5173,7 +5403,7 @@
           "id": "j1",
           "type": "healer",
           "name": "Last Rest",
-          "x": 9,
+          "x": 11,
           "y": 1,
           "next": [
             "k1"
@@ -5184,7 +5414,7 @@
           "id": "k1",
           "type": "boss",
           "name": "The Ash Tyrant",
-          "x": 10,
+          "x": 12,
           "y": 1,
           "next": [],
           "enemy": {
@@ -5273,7 +5503,7 @@
         "nexus": 20,
         "gold": 0,
         "nodes": [
-          "a1"
+          "boon0"
         ]
       },
       "healer_amount": 8,
@@ -5910,15 +6140,27 @@
       },
       "nodes": [
         {
-          "id": "a1",
-          "type": "encounter",
-          "name": "Roadside Ambush",
+          "id": "boon0",
+          "type": "power",
+          "name": "Starting Boon",
           "x": 0,
           "y": 1,
           "next": [
-            "b1",
-            "b2",
-            "b3"
+            "a1"
+          ],
+          "description": "Every journey starts with a gift: choose one of three powers.",
+          "reward": {
+            "choose": "power"
+          }
+        },
+        {
+          "id": "a1",
+          "type": "encounter",
+          "name": "Roadside Ambush",
+          "x": 1,
+          "y": 1,
+          "next": [
+            "ally0"
           ],
           "enemy": {
             "deck": "base:deck_kael",
@@ -5932,21 +6174,42 @@
           "description": "Pit hunters wait by the road."
         },
         {
+          "id": "ally0",
+          "type": "champion",
+          "name": "Sworn Ally",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "b1",
+            "b2",
+            "b3"
+          ],
+          "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+          "reward": {
+            "choose": "champion",
+            "support_items": 1
+          }
+        },
+        {
           "id": "b1",
-          "type": "power",
-          "name": "Ember Altar",
-          "x": 1,
+          "type": "item",
+          "name": "Armsmith's Camp",
+          "x": 3,
           "y": 0,
           "next": [
             "c1"
           ],
-          "description": "Choose one of three powers."
+          "description": "A smith who only works on champions: choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          }
         },
         {
           "id": "b2",
           "type": "event",
           "name": "Wayside Shrine",
-          "x": 1,
+          "x": 3,
           "y": 2,
           "next": [
             "c1",
@@ -5986,7 +6249,7 @@
           "id": "b3",
           "type": "champion",
           "name": "Wandering Ally",
-          "x": 1,
+          "x": 3,
           "y": 1,
           "next": [
             "c1"
@@ -5997,7 +6260,7 @@
           "id": "c1",
           "type": "encounter",
           "name": "Hollow Choir",
-          "x": 2,
+          "x": 4,
           "y": 0,
           "next": [
             "d1"
@@ -6016,7 +6279,7 @@
           "id": "c2",
           "type": "elite",
           "name": "The Clockkeeper",
-          "x": 2,
+          "x": 4,
           "y": 2,
           "next": [
             "d1"
@@ -6039,11 +6302,10 @@
           "id": "d1",
           "type": "shop",
           "name": "Ashen Market",
-          "x": 3,
+          "x": 5,
           "y": 1,
           "next": [
-            "e1",
-            "e2"
+            "mid1"
           ],
           "shop": {
             "cards": 3,
@@ -6051,10 +6313,35 @@
           }
         },
         {
+          "id": "mid1",
+          "type": "boss",
+          "name": "The Ember Sentinel",
+          "description": "Mid-boss: a burning guard bars the road. Beat it for a champion item and a power.",
+          "enemy": {
+            "deck": "base:starter_skarn",
+            "nexus": 10,
+            "personality": "aggressive"
+          },
+          "reward": {
+            "gold": 25,
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
+          },
+          "x": 6,
+          "y": 1,
+          "next": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
           "id": "e1",
           "type": "healer",
           "name": "Quiet Spring",
-          "x": 4,
+          "x": 7,
           "y": 0,
           "next": [
             "f1"
@@ -6065,7 +6352,7 @@
           "id": "e2",
           "type": "encounter",
           "name": "Pit Veterans",
-          "x": 4,
+          "x": 7,
           "y": 2,
           "next": [
             "f1"
@@ -6086,7 +6373,7 @@
           "id": "f1",
           "type": "boss",
           "name": "The Iron Warden",
-          "x": 5,
+          "x": 8,
           "y": 1,
           "next": [],
           "enemy": {
@@ -6191,8 +6478,7 @@
         "nexus": 20,
         "gold": 0,
         "nodes": [
-          "a1",
-          "a2"
+          "boon0"
         ]
       },
       "healer_amount": 8,
@@ -6829,13 +7115,28 @@
       },
       "nodes": [
         {
+          "id": "boon0",
+          "type": "power",
+          "name": "Starting Boon",
+          "x": 0,
+          "y": 1,
+          "next": [
+            "a1",
+            "a2"
+          ],
+          "description": "Every journey starts with a gift: choose one of three powers.",
+          "reward": {
+            "choose": "power"
+          }
+        },
+        {
           "id": "a1",
           "type": "encounter",
           "name": "Outer Wall",
-          "x": 0,
+          "x": 1,
           "y": 0,
           "next": [
-            "b1"
+            "ally0"
           ],
           "enemy": {
             "nexus": 10,
@@ -6876,10 +7177,10 @@
           "id": "a2",
           "type": "encounter",
           "name": "Siege Camp",
-          "x": 0,
+          "x": 1,
           "y": 2,
           "next": [
-            "b1"
+            "ally0"
           ],
           "enemy": {
             "nexus": 10,
@@ -6917,10 +7218,25 @@
           }
         },
         {
+          "id": "ally0",
+          "type": "champion",
+          "name": "Sworn Ally",
+          "x": 2,
+          "y": 1,
+          "next": [
+            "b1"
+          ],
+          "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+          "reward": {
+            "choose": "champion",
+            "support_items": 1
+          }
+        },
+        {
           "id": "b1",
           "type": "power",
           "name": "War Council",
-          "x": 1,
+          "x": 3,
           "y": 1,
           "next": [
             "c1"
@@ -6930,7 +7246,7 @@
           "id": "c1",
           "type": "boss",
           "name": "The Duelist of Ash",
-          "x": 2,
+          "x": 4,
           "y": 1,
           "next": [
             "d1",
@@ -6944,7 +7260,11 @@
           },
           "reward": {
             "gold": 30,
-            "choose": "relic"
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
           },
           "description": "Miniboss: a champion duelist and his banner."
         },
@@ -6952,7 +7272,7 @@
           "id": "d1",
           "type": "shop",
           "name": "Keep Armoury",
-          "x": 3,
+          "x": 5,
           "y": 0,
           "next": [
             "e1",
@@ -6967,18 +7287,23 @@
           "id": "d2",
           "type": "item",
           "name": "Smithy",
-          "x": 3,
+          "x": 5,
           "y": 2,
           "next": [
             "e1",
             "e2"
-          ]
+          ],
+          "description": "A smith who only works on champions: choose an item for one of your champion cards.",
+          "reward": {
+            "choose": "item",
+            "target": "champion"
+          }
         },
         {
           "id": "e1",
           "type": "elite",
           "name": "Dominion Guard",
-          "x": 4,
+          "x": 6,
           "y": 0,
           "next": [
             "f1"
@@ -7024,7 +7349,7 @@
           "id": "e2",
           "type": "event",
           "name": "Throne Room Door",
-          "x": 4,
+          "x": 6,
           "y": 2,
           "next": [
             "f1"
@@ -7063,7 +7388,7 @@
           "id": "f1",
           "type": "healer",
           "name": "Field Hospital",
-          "x": 5,
+          "x": 7,
           "y": 1,
           "next": [
             "g1"
@@ -7074,7 +7399,7 @@
           "id": "g1",
           "type": "boss",
           "name": "The Feast Lord",
-          "x": 6,
+          "x": 8,
           "y": 1,
           "next": [
             "h1",
@@ -7090,7 +7415,11 @@
           },
           "reward": {
             "gold": 40,
-            "choose": "relic"
+            "choose": "item",
+            "target": "champion",
+            "then": {
+              "choose": "power"
+            }
           },
           "description": "Miniboss: eats his own army to grow."
         },
@@ -7098,7 +7427,7 @@
           "id": "h1",
           "type": "champion",
           "name": "Wandering Ally",
-          "x": 7,
+          "x": 9,
           "y": 0,
           "next": [
             "i1"
@@ -7109,7 +7438,7 @@
           "id": "h2",
           "type": "encounter",
           "name": "Royal Guard",
-          "x": 7,
+          "x": 9,
           "y": 2,
           "next": [
             "i1"
@@ -7153,7 +7482,7 @@
           "id": "i1",
           "type": "shop",
           "name": "Black Market",
-          "x": 8,
+          "x": 10,
           "y": 1,
           "next": [
             "j1"
@@ -7167,7 +7496,7 @@
           "id": "j1",
           "type": "healer",
           "name": "Last Rest",
-          "x": 9,
+          "x": 11,
           "y": 1,
           "next": [
             "k1"
@@ -7178,7 +7507,7 @@
           "id": "k1",
           "type": "boss",
           "name": "The Ash Tyrant",
-          "x": 10,
+          "x": 12,
           "y": 1,
           "next": [],
           "enemy": {

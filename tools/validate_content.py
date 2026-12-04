@@ -279,8 +279,18 @@ def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
 
 def validate_reward(r, where, cards, power_ids, pools):
     errs = []
-    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity"}
+    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity",
+               "target", "support_items", "then"}
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
+    if r.get("target", "") not in ("", "champion"):
+        errs.append(f"{where}: target must be champion")
+    if "support_items" in r and r["support_items"] not in (0, 1, 2, 3):
+        errs.append(f"{where}: support_items must be 0 to 3")
+    if "then" in r:
+        if not isinstance(r["then"], dict):
+            errs.append(f"{where}: then must be a reward object")
+        else:
+            errs += validate_reward(r["then"], where + " then", cards, power_ids, pools)
     errs += [f"{where}: unknown card {c}" for c in r.get("cards", []) if c not in cards]
     errs += [f"{where}: unknown power {p}" for p in r.get("powers", []) if p not in power_ids]
     if r.get("choose", "") not in ("", "card", "power", "relic", "item", "champion", "upgrade"):
@@ -302,6 +312,12 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
     if errs:
         return errs
     errs += [f"{aid}: unlock needs unknown adventure {x}" for x in adv.get("unlock", {}).get("completed", []) if x not in adv_ids]
+    errs += [f"{aid}: node_effect_pool has unknown power {p}" for p in adv.get("node_effect_pool", []) if p not in power_ids]
+    if "node_effects" in adv and not isinstance(adv["node_effects"], bool):
+        errs.append(f"{aid}: node_effects must be true or false")
+    for k, v in adv.get("enemy_scaling", {}).items():
+        if k not in ("per_power", "per_support", "per_item", "max") or not isinstance(v, (int, float)) or not 0 <= v <= 200:
+            errs.append(f"{aid}: enemy_scaling {k} must be per_power, per_support, per_item or max, 0 to 200")
     mut = adv.get("mutators", {})
     for key in ("enemy_powers", "player_powers"):
         errs += [f"{aid}: mutator {key} has unknown power {p}" for p in mut.get(key, []) if p not in power_ids]
@@ -338,6 +354,8 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
             errs += [f"{where}: unknown card {c}" for c in foe.get("cards", []) if c not in cards]
             errs += [f"{where}: unknown power {p}" for p in foe.get("powers", []) if p not in power_ids]
             errs += [f"{where}: unknown card {c}" for c in foe.get("hand", []) + foe.get("board", []) if c not in cards]
+            if foe.get("effect", "none") not in power_ids and foe.get("effect", "none") != "none":
+                errs.append(f"{where}: unknown enemy effect {foe['effect']}")
         if "reward" in n:
             errs += validate_reward(n["reward"], where, cards, power_ids, pools)
         if "secret" in n:

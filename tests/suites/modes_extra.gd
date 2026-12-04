@@ -64,7 +64,10 @@ func test_daily_twist_and_monthly_trial():
 	# A monthly battle carries the twists into the enemy setup.
 	var run = AdventureRun.new(db)
 	run.start(adv, "base:champ_orla", mon["seed"], {}, [], "monthly", mon["opts"])
-	run.enter(run.available_nodes()[0])
+	while run.state["status"] != "combat":   # the opening power stop comes first
+		run.enter(run.available_nodes()[0])
+		if run.state["status"] == "reward":
+			run.choose_reward(-1)
 	var cfg = run.encounter_config()
 	check(cfg["enemy"].get("ai_level", "") == "hard", "monthly enemy plays on Hard")
 	check(run.state["powers"].size() >= 1, "the blessing is a run power")
