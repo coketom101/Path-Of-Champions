@@ -110,8 +110,10 @@ func validate(kind, entry, extra = {}) -> Array:
 			if typeof(entry.get("text")) != TYPE_STRING:
 				_err("needs text")
 			for key in entry:
-				if not key in ["id", "name", "text", "abilities"]:
-					_err("keywords only have id, name, text and abilities")
+				if not key in KEYWORD_KEYS:
+					_err("keywords only have " + ", ".join(PackedStringArray(KEYWORD_KEYS)))
+			if entry.has("stat_per_stack") and typeof(entry["stat_per_stack"]) != TYPE_DICTIONARY:
+				_err("stat_per_stack must be {power, health}")
 			if entry.has("abilities"):
 				if typeof(entry["abilities"]) != TYPE_ARRAY:
 					_err("abilities must be a list")
@@ -120,6 +122,10 @@ func validate(kind, entry, extra = {}) -> Array:
 		_:
 			_err("this content type cannot be checked in game yet")
 	return errors
+
+# id, name, text, abilities; stacking (a count on the unit), harmful (Cleanse removes it),
+# ai_value (how much the AI likes one, per stack; negative for curses), stat_per_stack ({power, health}).
+const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack"]
 
 func _is_keyword(kw, extra):
 	return keyword_ids.has(kw) or db.keywords.has(kw) or extra.get("keywords", {}).has(kw)
@@ -846,6 +852,9 @@ func _param(kind, v, extra, depth):
 		"pick":
 			if not Vocab.PICKS.has(v):
 				_err("pick must be one of " + str(Vocab.PICKS.keys()))
+		"zone":
+			if not Vocab.ZONES.has(v):
+				_err("from must be one of " + str(Vocab.ZONES.keys()))
 		"item":
 			if not _has(null, v, extra, "items"):
 				_err("unknown item " + str(v))
@@ -856,7 +865,7 @@ func _param(kind, v, extra, depth):
 			if not _is_power(v, extra):
 				_err("unknown power or relic " + str(v))
 
-const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div"]
+const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent"]
 
 func _value(v, depth):
 	if _is_int(v):
@@ -876,8 +885,11 @@ func _value(v, depth):
 			if not Vocab.COUNTS.has(v["count"]):
 				_err("unknown count " + str(v["count"]))
 		"stat":
-			if not v["stat"] in ["power", "health"]:
-				_err("stat must be power or health")
+			if not v["stat"] in ["power", "health", "cost"]:
+				_err("stat must be power, health or cost")
+		"stacks":
+			if not keyword_ids.has(v["stacks"]) and not db.keywords.has(v["stacks"]):
+				_err("unknown keyword " + str(v["stacks"]))
 		"nexus":
 			if not v["nexus"] in ["own", "enemy"]:
 				_err("nexus must be own or enemy")

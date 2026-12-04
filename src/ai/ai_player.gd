@@ -211,7 +211,23 @@ func _pick_option(c, p, choice):
 
 func _value(c, u):
 	var gear = 1.0 if u["equip"] != "" else 0.0
-	return c.power_of(u) + c.health_of(u) + 0.5 * c.keywords_of(u).size() + gear + (3.0 if c.is_champion(u) else 0.0)
+	return c.power_of(u) + c.health_of(u) + _keyword_value(c, u) + gear + (3.0 if c.is_champion(u) else 0.0)
+
+# Keywords are worth their keywords.json "ai_value" (default 0.5), once per stack for stacking keywords;
+# curses (negative values) lower a unit's worth.
+static func _keyword_value(c, u):
+	var total = 0.0
+	for kw in c.keywords_of(u):
+		var w = float(c.db.keywords.get(kw, {}).get("ai_value", 0.5))
+		total += w * (c.stacks_of(u, kw) if c.is_stacking(kw) else 1)
+	return total
+
+static func _harmful(c, kw):
+	return HARMFUL_KEYWORDS.has(kw) or c.db.keywords.get(kw, {}).get("harmful", false)
+
+# Targets that are your own side (for effects whose target is a group rather than the chosen unit).
+const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies"]
+const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_enemy"]
 
 func _best_play(c, p) -> Variant:
 	var best = null
@@ -336,11 +352,53 @@ func _score_effect(c, p, e, target, depth = 0):
 				if a["attacker"] == target:
 					return c.power_of(u) + 3.0
 			return -1.0
+		"add_stacks":
+			var w = float(c.db.keywords.get(e.get("keyword", ""), {}).get("ai_value", 0.5)) * _amount(c, p, e, target)
+			var spec = e.get("target", "chosen")
+			if u != null:
+				return w if mine else -w
+			if ALLY_SPECS.has(spec):
+				return w * (c.players[p]["board"].size() if spec in ["all_allies", "other_allies", "all_equipped_allies"] else 1) if not c.players[p]["board"].is_empty() else -1.0
+			if ENEMY_SPECS.has(spec):
+				return -w * (c.players[1 - p]["board"].size() if spec == "all_enemies" else 1) if not c.players[1 - p]["board"].is_empty() else -1.0
+			return 0.0
+		"spend_stacks":
+			var spent = 0.0
+			for sub in e.get("effects", []):
+				spent += _score_effect(c, p, sub, target, depth + 1)
+			return spent
+		"cleanse":
+			if u == null or not mine:
+				return -1.0
+			var bad = 1.0 if (u["frozen"] or u["stunned"]) else 0.0
+			for kw in c.keywords_of(u):
+				if _harmful(c, kw):
+					bad += 1.5 * (c.stacks_of(u, kw) if c.is_stacking(kw) else 1)
+			return bad if bad > 0.0 else -1.0
+		"steal_unit":
+			if u == null or mine or not c.has_room(p):
+				return -5.0
+			return 1.8 * _value(c, u)
+		"steal_card":
+			var zone = c.players[1 - p]["hand" if e.get("from", "deck") == "hand" else "deck"]
+			return 2.5 * min(zone.size(), max(1, _amount(c, p, e, target))) if c.players[p]["hand"].size() < 9 else -1.0
+		"recruit":
+			for id in c.players[p]["deck"]:
+				if c.card(id)["type"] == "unit":
+					return 3.0 * max(1, _amount(c, p, e, target, "count")) if c.has_room(p) else -1.0
+			return 0.0
+		"volley":
+			if not c.has_room(p):
+				return -1.0
+			var blades = min(c.MAX_BOARD - c.players[p]["board"].size() - c.players[p]["landmarks"].size(), max(1, _amount(c, p, e, target, "count")))
+			return 1.5 * blades + (2.0 if c.attacking_player == -1 and c.phase == "main" else 0.0)
 		"grant_keyword":
-			if HARMFUL_KEYWORDS.has(e["keyword"]) and e.get("target", "chosen") != "chosen":
+			if c.is_stacking(e["keyword"]):
+				return _score_effect(c, p, {"op": "add_stacks", "target": e.get("target", "chosen"), "keyword": e["keyword"], "amount": e.get("amount", 1)}, target, depth + 1)
+			if _harmful(c, e["keyword"]) and e.get("target", "chosen") != "chosen":
 				var foes = c.board_ids(1 - p).size()
 				return -1.0 if foes == 0 else (1.5 * foes if e["target"] == "all_enemies" else 2.0)
-			if u != null and HARMFUL_KEYWORDS.has(e["keyword"]):
+			if u != null and _harmful(c, e["keyword"]):
 				if mine or c.has_kw(u, e["keyword"]):
 					return -2.0
 				# Corrupted kills a 1-health unit at the next Round Start; otherwise it is slow attrition.

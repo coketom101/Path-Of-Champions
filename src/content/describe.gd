@@ -15,6 +15,11 @@ static func value(db, v) -> String:
 		return "[%s of %s]" % [v["stat"], Vocab.TARGETS.get(v.get("of", "event_unit"), "?")]
 	if v.has("round"):
 		return "[round number]"
+	if v.has("stacks"):
+		var kw = db.keywords[v["stacks"]]["name"] if db.keywords.has(v["stacks"]) else str(v["stacks"])
+		return "[%s on %s]" % [kw, Vocab.TARGETS.get(v.get("of", "self"), "?")]
+	if v.has("spent"):
+		return "[N spent]"
 	if v.has("nexus"):
 		return "[%s Nexus health]" % ("your" if v["nexus"] == "own" else "enemy")
 	var symbols = {"add": " + ", "mul": " x ", "sub": " - ", "div": " / "}
@@ -59,6 +64,8 @@ static func effect(db, e) -> String:
 				shown = Vocab.HAND_CARDS.get(v, "?")
 			"pick":
 				shown = Vocab.PICKS.get(v if v != null else "cheapest", "?")
+			"zone":
+				shown = Vocab.ZONES.get(v if v != null else "deck", "?")
 			"item":
 				shown = db.items[v]["name"] if db.items.has(v) else str(v)
 			"power":

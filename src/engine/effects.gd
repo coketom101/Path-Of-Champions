@@ -9,6 +9,8 @@ const MAX_DEPTH = 8
 # Expressions are small JSON objects, never code:
 #   5 | {"counter": name, "scope": "game"|"adventure"} | {"count": what} | {"stat": "power"|"health", "of": target}
 #   {"round": true} | {"nexus": "own"|"enemy"} | {"random": [min, max]}
+#   {"stacks": keyword, "of": target (default "self")} | {"spent": true} (stacks spent by spend_stacks)
+#   {"stat": "cost", "of": target} (a unit's card cost)
 #   {"add": [...]} {"mul": [...]} {"sub": [a, b]} {"div": [a, b]} {"min": [...]} {"max": [...]}
 static func value(c, v, ctx, depth = 0) -> int:
 	if typeof(v) == TYPE_INT:
@@ -24,11 +26,23 @@ static func value(c, v, ctx, depth = 0) -> int:
 		return int(c.players[p]["counters"].get(v["counter"], 0))
 	if v.has("count"):
 		return count(c, v["count"], p)
+	if v.has("stacks"):
+		var spec = v.get("of", "self")
+		var st = targets(c, spec, ctx) if spec != "self" else [ctx.get("source", -1)]
+		var su = c.find_unit(st[0]) if not st.is_empty() else null
+		if su == null:
+			# A unit that just died: its Last Breath reads the stacks it had.
+			return int(ctx.get("source_stacks", {}).get(v["stacks"], 0)) if spec == "self" else 0
+		return c.stacks_of(su, v["stacks"])
+	if v.has("spent"):
+		return int(ctx.get("spent", 0))
 	if v.has("stat"):
 		var ts = targets(c, v.get("of", "event_unit"), ctx)
 		var u = c.find_unit(ts[0]) if not ts.is_empty() else null
 		if u == null:
 			return 0
+		if v["stat"] == "cost":
+			return int(c.card(u["card"]).get("cost", 0))
 		return c.power_of(u) if v["stat"] == "power" else max(0, c.health_of(u))
 	if v.has("round"):
 		return c.round_num
@@ -110,6 +124,15 @@ static func condition(c, cond, ctx):
 		"source_is_champion":
 			var s = c.find_unit(ctx.get("source", -1))
 			return s != null and c.is_champion(s)
+		"source_is_attacking":
+			for a in c.attacks:
+				if a["attacker"] == ctx.get("source", -1):
+					return true
+			return false
+		"event_unit_has_stacks":
+			if ev == null:
+				return int(ctx.get("event_stacks", {}).get(cond["keyword"], 0)) >= value(c, cond.get("value", 1), ctx)
+			return c.stacks_of(ev, cond["keyword"]) >= value(c, cond.get("value", 1), ctx)
 		"champion_on_board":
 			for u in c.players[p]["board"]:
 				if c.is_champion(u) and (not cond.has("card") or c.db.base_of(u["card"]) == cond["card"] or c.card(u["card"]).get("base", "") == cond["card"]):
@@ -213,7 +236,8 @@ static func _extreme(c, ids, highest):
 # Ops whose amount is a size the Power Fantasy level scales (Combat.effect_amount). Draws, mana and counts never scale.
 const SCALED_OPS = ["damage", "heal", "drain", "forge"]
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
-	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge"]
+	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge",
+	"add_stacks", "cleanse", "steal_unit"]
 
 # Hand positions an effect changes. Picks of one card are deterministic apart from the random one.
 static func hand_indices(c, which, p):
@@ -368,6 +392,26 @@ static func run(c, effect, ctx, depth = 0):
 					c.create_in_hand(p, copy_id if copy_id != "" else ev)
 		"foresee":
 			c.foresee(p, amount)
+		"spend_stacks":
+			# Removes all of a stacking keyword from the targets, then runs the effects once per unit
+			# with {"spent": n} as the number spent (nothing happens for a unit that had none).
+			for t in targets(c, effect.get("target", "self"), ctx):
+				var su = c.find_unit(t)
+				var n = c.take_stacks(su, effect.get("keyword", ""))
+				if n <= 0 and not effect.get("always", false):
+					continue
+				var sub = ctx.duplicate()
+				sub["spent"] = n
+				run_list(c, effect.get("effects", []), sub, depth + 1)
+		"steal_card":
+			for i in range(max(1, amount)):
+				c.steal_card(p, effect.get("from", "deck"))
+		"recruit":
+			var max_cost = value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				c.recruit(p, max_cost, effect.get("subtype", ""))
+		"volley":
+			c.volley(p, effect.get("card", ""), max(1, value(c, effect.get("count", 1), ctx)), c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx))
 		"conjure":
 			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1)
 		_:
@@ -426,7 +470,10 @@ static func _on_target(c, effect, t, ctx, amount):
 				u["damage"] = 0
 		"grant_keyword":
 			var list = "keywords" if effect.get("duration", "permanent") == "permanent" else "keywords_temp"
-			if not u[list].has(effect["keyword"]):
+			# A permanent grant of a stacking keyword adds stacks (amount, default 1).
+			if list == "keywords" and c.is_stacking(effect["keyword"]):
+				c.add_stacks(u, effect["keyword"], max(1, value(c, effect.get("amount", 1), ctx)))
+			elif not u[list].has(effect["keyword"]):
 				u[list].append(effect["keyword"])
 		"remove_keyword":
 			c._remove_kw(u, effect["keyword"])
@@ -455,6 +502,18 @@ static func _on_target(c, effect, t, ctx, amount):
 			c.transform(u, effect["card"])
 		"create_copy":
 			c.create_in_hand(p, u["card"])
+		"add_stacks":
+			# Adds (or with a negative amount removes) stacks of a stacking keyword.
+			c.add_stacks(u, effect["keyword"], amount)
+		"cleanse":
+			# Removes harmful keywords (keywords.json "harmful": true, with their stacks), Frostbite and Stun.
+			for kw in c.keywords_of(u):
+				if c.db.keywords.has(kw) and c.db.keywords[kw].get("harmful", false):
+					c._remove_kw(u, kw)
+			u["frozen"] = false
+			u["stunned"] = false
+		"steal_unit":
+			c.steal_unit(p, u)
 
 # How many hand cards an effect would change, without rolling the random pick (for the AI).
 static func hand_indices_preview(c, which, p):
