@@ -75,8 +75,8 @@ legend.json (base only): {id: "base:legend", max_level, xp_to_next [per level], 
 Profiles keep `goals`: {legend_xp, lifetime {stat or stat@champion or stat@adventure: total}, periods {daily/weekly/monthly: {key, quests, progress, claimed}}, achievements [claimed ids]}.
 
 ## modes.json (0.20, base only)
-Mode: id, name, description, kind (random, daily, weekly, boss_rush, endless), order, difficulty (1-5: which adventures supply enemies), columns (5-12), seed ("day" or "week": the map comes from the date), attempts (per day or week), unlock {adventures_won}, enemy_power_pool + enemy_powers (how many to pick), player_power_pool + player_powers.
-A mode run stores its generated adventure in the run save (`generated`), plus `mode` (kind), `mode_id`, `mode_opts` and `floor` (endless). Profiles keep `modes` {mode id: {key, attempts, played, wins, best, period_best}}.
+Mode: id, name, description, kind (random, daily, weekly, boss_rush, endless, draft, double), picks and champion_copies (draft), order, difficulty (1-5: which adventures supply enemies), columns (5-12), seed ("day" or "week": the map comes from the date), attempts (per day or week), unlock {adventures_won}, enemy_power_pool + enemy_powers (how many to pick), player_power_pool + player_powers.
+A mode run stores its generated adventure in the run save (`generated`), plus `mode` (kind), `mode_id`, `mode_opts`, `floor` (endless), `draft` {left, options, picked} (status "draft" until the picks are made) and `second_champion` (double). Profiles keep `modes` {mode id: {key, attempts, played, wins, best, period_best}}.
 Generated adventures are normal adventures (they pass the validator) with `generated: true`.
 
 ## Run saves

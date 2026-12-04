@@ -22,6 +22,6 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 4. Adventures 2-5 up to Nightmare, boss phases (done in 0.17: 7 adventures, 2 Nightmare); missing stop types next.
 5. Support champions, revive tokens, rerolls, saved relic builds (done in 0.18).
 6. Legend levels, quests, daily/weekly/monthly challenges, achievements (done in 0.19).
-7. Modes: random maps, daily seeded, weekly, boss rush, endless (done in 0.20); draft and double champion next.
+7. Modes: random maps, daily seeded, weekly, boss rush, endless (done in 0.20); draft and double champion (done in 0.21).
 8. AI look-ahead, difficulty levels, more styles.
 9. Animations, settings, audio, art import, accessibility, balance reports, Windows build.

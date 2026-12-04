@@ -74,6 +74,32 @@
       "unlock": {
         "adventures_won": 1
       }
+    },
+    {
+      "id": "base:mode_draft",
+      "name": "Draft Road",
+      "kind": "draft",
+      "order": 6,
+      "description": "Start with only your champion and build the deck yourself: pick one of three cards, 22 times, then take on a random map.",
+      "difficulty": 2,
+      "columns": 7,
+      "picks": 22,
+      "champion_copies": 3,
+      "unlock": {
+        "adventures_won": 1
+      }
+    },
+    {
+      "id": "base:mode_double",
+      "name": "Twin Banners",
+      "kind": "double",
+      "order": 7,
+      "description": "Two champions share one deck: your second champion and its signature cards replace the most common cards of the first.",
+      "difficulty": 4,
+      "columns": 9,
+      "unlock": {
+        "adventures_won": 2
+      }
     }
   ]
 }

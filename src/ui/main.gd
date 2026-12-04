@@ -24,7 +24,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.20.0"
+const VERSION = "0.21.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -174,7 +174,7 @@ func start_adventure(adventure_id, who, seed_value = -1):
 	show_run()
 
 # Starts a game mode run: the mode builds a generated map (seeded by the date for daily and weekly).
-func start_mode(mode_id, who, seed_value = -1):
+func start_mode(mode_id, who, seed_value = -1, second = ""):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	if saves.load_run(PROFILE) != null:
@@ -188,9 +188,20 @@ func start_mode(mode_id, who, seed_value = -1):
 		message = why
 		menus.show_modes()
 		return
-	var built = modes.build(mode_id, local_now(), seed_value)
-	run = AdventureRun.new(db)
 	var kind = db.modes[mode_id].get("kind", "random")
+	if why == "" and kind == "double":
+		if not db.champions.has(second) or second == who:
+			why = "Choose two different champions."
+		elif not progression.is_unlocked(second):
+			why = progression.why_locked(second)
+	if why != "":
+		message = why
+		menus.show_modes()
+		return
+	var built = modes.build(mode_id, local_now(), seed_value)
+	if kind == "double":
+		built["opts"]["second"] = second
+	run = AdventureRun.new(db)
 	if db.champions.has(who):
 		run.start(built["adventure"], who, built["seed"], progression.start_bonuses(who), progression.equipped_relics(who), kind, built["opts"])
 	else:
@@ -259,6 +270,8 @@ func show_run():
 			adventure_ui.show_event()
 		"defeated":
 			adventure_ui.show_defeated()
+		"draft":
+			adventure_ui.show_draft()
 		"won", "lost":
 			_apply_run_result()
 			adventure_ui.show_end()
@@ -1680,6 +1693,17 @@ func screenshot_setup(scenario):
 				run.choose_reward(-1)
 				run.enter("b3")
 			show_run()
+		"draft", "double_pick":
+			profile["adventures"]["won"] = 3
+			clock_override = 1796342400
+			saves.delete_run(PROFILE)
+			if scenario == "draft":
+				start_mode("base:mode_draft", "base:champ_mirela", 9)
+				for i in range(7):
+					run.draft_pick(i % 3)
+				show_run()
+			else:
+				menus.show_adventure_champions("", "base:mode_double", "base:champ_hessa")
 		"modes", "random_map":
 			profile["adventures"]["won"] = 3
 			clock_override = 1796342400

@@ -172,3 +172,10 @@ Next (gap audit order): modes (random maps, daily seeded, weekly, boss rush, end
 - Boss rush starts with two reward columns and its bosses have 3 less Nexus; tuned with the simulator.
 - Tests: 136 GDScript tests (1957 checks), 21 Python tests.
 Next: draft and double-champion modes, then AI improvements, polish and the Windows build.
+
+## Version 0.21 (2026-12-04)
+- Draft Road: start with 3 copies of your champion and draft the rest, one of three cards at a time (22 picks, at most 3 copies each), from the map's card pool and your champion's own cards, then play a random map. A new "draft" run status with its own screen; it saves mid-draft.
+- Twin Banners (double champion): pick two champions; 3 copies of the second champion and 2 of each of its support cards replace the most common cards of the first champion's starter deck, so the deck keeps its size. The picker asks for the first, then the second champion.
+- Simulation at level 1, 3 runs per champion: Draft 5% (the bot takes the first card offered), Twin Banners 27% at difficulty 4.
+- Tests: 139 GDScript tests (2098 checks), 21 Python tests.
+Next: AI (look-ahead, difficulty levels, paced enemy turns), then polish and the Windows build.

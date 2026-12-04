@@ -46,6 +46,10 @@ func _initialize():
 				target = built["adventure"]
 				kind = db.modes[mode_id].get("kind", "")
 				gen_opts = built["opts"]
+				if kind == "double":
+					var ids = db.champions.keys()
+					ids.sort()
+					gen_opts["second"] = ids[(ids.find(deck) + 1) % ids.size()]
 				run_seed = built["seed"]
 			var bonuses = {}
 			if db.champions.has(deck) and (level > 1 or args.has("stars")):
@@ -83,6 +87,8 @@ func _initialize():
 						run.choose_reward(0)
 					"defeated":
 						run.use_revive()
+					"draft":
+						run.draft_pick(0)
 					"shop":
 						for i in range(run.state["offer"]["items"].size()):
 							run.buy(i)

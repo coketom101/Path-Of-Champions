@@ -279,6 +279,32 @@ func _support_offer(parent, champ_id, copies, on_press):
 	_hover(b, detail)
 	return b
 
+# ---------- draft ----------
+func show_draft():
+	var d = run().state["draft"]
+	var parts = _layout("Draft")
+	var main = parts[0]
+	var head = ui._add_label(main, "Pick a card for your deck.  %d pick%s left." % [int(d["left"]), "" if int(d["left"]) == 1 else "s"], 18, ui.PROMPT_COLOR)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var gap = Control.new()
+	gap.custom_minimum_size.y = 30
+	main.add_child(gap)
+	var row = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 34)
+	main.add_child(row)
+	for i in range(d["options"].size()):
+		var id = d["options"][i]
+		var detail = CardView.card_info(db(), id)
+		var b = ui._card_widget(row, ui._card_info(id), "playable", Vector2(204, 286), false, _on_draft.bind(i), detail)
+		_hover(b, detail)
+	ui.render_count += 1
+
+func _on_draft(i):
+	run().draft_pick(i)
+	ui.save_run()
+	ui.show_run()
+
 # ---------- defeat with a revive left ----------
 func show_defeated():
 	var parts = _layout("Defeated")

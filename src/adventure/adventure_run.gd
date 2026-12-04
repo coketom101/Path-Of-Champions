@@ -27,7 +27,8 @@ func _init(card_db, saved = null):
 # `who` is a champion id (uses its starter deck) or a deck id (tests, sandbox).
 # `bonuses` comes from Progression.start_bonuses(); `relics` are the equipped relic ids.
 # `adventure_id` can also be a generated adventure Dictionary (random maps and modes); it is kept in the save.
-# `mode` names the game mode ("" for a normal adventure); `mode_opts` are the generator options for endless floors.
+# `mode` names the game mode ("" for a normal adventure); `mode_opts` are the generator options for endless floors,
+# plus "second" (double champion: the second champion) and "picks"/"champion_copies" (draft).
 func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", mode_opts = {}):
 	var generated = null
 	if typeof(adventure_id) == TYPE_DICTIONARY:
@@ -40,6 +41,13 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	var deck_id = db.champions[who]["starter_deck"] if champion_id != "" else who
 	var nexus = int(begin.get("nexus", 20)) + int(bonuses.get("max_nexus", 0))
 	var deck = db.deck_list(deck_id)
+	var champ_card = db.decks[deck_id].get("champion", "")
+	if mode == "double":
+		deck = _double_deck(deck, champion_id, mode_opts.get("second", ""))
+	elif mode == "draft":
+		deck = []
+		for i in range(int(mode_opts.get("champion_copies", 3))):
+			deck.append(champ_card)
 	deck.append_array(bonuses.get("cards", []))
 	# Starting items (champion levels, constellation stars) go on every copy of that card.
 	for pair in bonuses.get("items", []):
@@ -68,8 +76,84 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["mode"] = mode
 		state["mode_opts"] = mode_opts.duplicate(true)
 		state["floor"] = 1
+	if mode == "double" and db.champions.has(mode_opts.get("second", "")) and mode_opts["second"] != champion_id:
+		state["second_champion"] = mode_opts["second"]
+		state["supports"] = [mode_opts["second"]]
+	if mode == "draft":
+		state["status"] = "draft"
+		state["draft"] = {"left": int(mode_opts.get("picks", 20)), "options": [], "picked": 0}
+		_roll_draft()
 	_sync_rng()
 	_log("Adventure started: %s with %s" % [adv["name"], db.decks[deck_id]["name"]])
+
+# ---------- double champion ----------
+# The first champion's starter deck makes room for the second champion: 3 copies of its card and two copies of
+# each of its support cards replace the most common other cards, so the deck keeps its size.
+func _double_deck(deck, first_id, second_id):
+	if not db.champions.has(second_id) or second_id == first_id:
+		return deck
+	var c2 = db.champions[second_id]
+	var add = [c2["card"], c2["card"], c2["card"]]
+	for id in c2.get("support_cards", []):
+		if db.cards.has(id):
+			add.append_array([id, id])
+	var counts = {}
+	for id in deck:
+		if not db.cards[id].get("champion", false):
+			counts[id] = counts.get(id, 0) + 1
+	var out = deck.duplicate()
+	var removed = 0
+	while removed < add.size() and not counts.is_empty():
+		var ids = counts.keys()
+		ids.sort_custom(func(a, b): return [-counts[a], a] < [-counts[b], b])
+		for id in ids:
+			if removed >= add.size():
+				break
+			out.erase(id)
+			counts[id] -= 1
+			if counts[id] <= 0:
+				counts.erase(id)
+			removed += 1
+	out.append_array(add)
+	return out
+
+# ---------- draft ----------
+# Draft mode: the deck starts with the champion only; the player picks one of three cards until the picks run out.
+# Offers come from the adventure's card pool and the champion's own starter deck; at most 3 copies of a card.
+func _draft_pool():
+	var pool = {}
+	for id in adventure().get("pools", {}).get("cards", []):
+		pool[id] = true
+	if state.get("deck_id", "") != "" and db.decks.has(state["deck_id"]):
+		for id in db.decks[state["deck_id"]]["cards"]:
+			pool[id] = true
+	var out = []
+	for id in pool:
+		if db.cards.has(id) and not db.cards[id].get("token", false) and not db.cards[id].get("champion", false) and state["deck"].count(id) < 3:
+			out.append(id)
+	out.sort()
+	return out
+
+func _roll_draft():
+	var pool = _draft_pool()
+	rng.shuffle(pool)
+	state["draft"]["options"] = pool.slice(0, 3)
+
+func draft_pick(index):
+	if state["status"] != "draft" or index < 0 or index >= state["draft"]["options"].size():
+		return false
+	var id = state["draft"]["options"][index]
+	state["deck"].append(id)
+	state["draft"]["left"] = int(state["draft"]["left"]) - 1
+	state["draft"]["picked"] = int(state["draft"].get("picked", 0)) + 1
+	if state["draft"]["left"] <= 0 or _draft_pool().is_empty():
+		state["status"] = "map"
+		state["draft"]["options"] = []
+		_log("Draft finished: %d cards" % state["deck"].size())
+	else:
+		_roll_draft()
+	_sync_rng()
+	return true
 
 func adventure():
 	if state.has("generated"):

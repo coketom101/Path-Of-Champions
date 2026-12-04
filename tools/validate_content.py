@@ -388,7 +388,7 @@ def validate_legend(legend):
             errs += [f"{l.get('id')} level {e.get('level')}: unknown currency {k}" for k in e.get("reward", {}) if k not in CURRENCIES]
     return errs
 
-MODE_KINDS = {"random", "daily", "weekly", "boss_rush", "endless"}
+MODE_KINDS = {"random", "daily", "weekly", "boss_rush", "endless", "draft", "double"}
 
 def validate_modes(modes, power_ids):
     errs = []

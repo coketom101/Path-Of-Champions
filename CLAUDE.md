@@ -2,7 +2,7 @@
 - Read PROGRESS.md and KNOWN_ISSUES.md first. Full requirements live in the claude.ai Project instructions.
 - Godot 4 + GDScript. Scripts use `preload` constants, not `class_name`, so headless runs need no editor cache.
 - Godot can be downloaded in the cloud build environment (github.com releases, linux x86_64). Run tests with `godot --headless --path . -s tests/run_tests.gd`; render screens with `xvfb-run -a godot --path . -s tools/screenshot.gd -- <scenario> out.png`.
-- Last verified: 0.20 in Godot 4.7.2 Linux (1957 checks, 0 failures).
+- Last verified: 0.21 in Godot 4.7.2 Linux (2098 checks, 0 failures).
 - Modes: src/adventure/map_generator.gd builds maps from loaded adventures; src/adventure/modes.gd + modes.json; a run with state["generated"] uses that map (AdventureRun.adventure()). Endless floors regenerate in AdventureRun._next_floor.
 - Quests/legend: src/progression/goals.gd (profile["goals"]); main.local_now() is the clock (tests set clock_override). In tests never name a variable `g` unless it is a Combat (a Python test checks g.<name> against combat.gd).
 - Run statuses: map, combat, reward, shop, healer, event, defeated (a revive is left), won, lost. Support champions are reward kind "champion".

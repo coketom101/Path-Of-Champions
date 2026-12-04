@@ -369,12 +369,17 @@ func adventure_order():
 	return ids
 
 # Champion choice for an adventure, or for a game mode when `mode_id` is set (every champion can play a mode).
-func show_adventure_champions(adv_id, mode_id = ""):
+# Double-champion modes ask twice: `first` holds the champion already picked.
+func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	ui.screen = "adventure_champions"
 	var adv = db().adventures[adv_id] if mode_id == "" else {"name": db().modes[mode_id]["name"], "champions": _sorted(db().champions.keys())}
+	var double = mode_id != "" and db().modes[mode_id].get("kind", "") == "double"
 	ui.message = ""
 	var page = _header(adv["name"], true, show_adventures if mode_id == "" else show_modes)
-	UITheme.caption(ui._add_label(page, "CHOOSE YOUR CHAMPION", 13))
+	var prompt = "CHOOSE YOUR CHAMPION"
+	if double:
+		prompt = "CHOOSE YOUR FIRST CHAMPION" if first == "" else "CHOOSE A SECOND CHAMPION TO JOIN %s" % db().champions[first]["name"].to_upper()
+	UITheme.caption(ui._add_label(page, prompt, 13))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -385,12 +390,18 @@ func show_adventure_champions(adv_id, mode_id = ""):
 	flow.add_theme_constant_override("v_separation", 12)
 	scroll.add_child(flow)
 	for champ in adv["champions"]:
+		if champ == first:
+			continue
 		var why = prog().why_locked(champ)
 		var c = db().champions[champ]
 		var holder = VBoxContainer.new()
 		holder.add_theme_constant_override("separation", 2)
 		flow.add_child(holder)
 		var go = ui.start_adventure.bind(adv_id, champ) if mode_id == "" else ui.start_mode.bind(mode_id, champ)
+		if double and first == "":
+			go = show_adventure_champions.bind("", mode_id, champ)
+		elif double:
+			go = ui.start_mode.bind(mode_id, first, -1, champ)
 		var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false, go, "")
 		w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
 		w.dim = why != ""

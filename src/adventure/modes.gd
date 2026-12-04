@@ -5,7 +5,7 @@ extends RefCounted
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const Goals = preload("res://src/progression/goals.gd")
 const Rng = preload("res://src/engine/rng.gd")
-const KINDS = ["random", "daily", "weekly", "boss_rush", "endless"]
+const KINDS = ["random", "daily", "weekly", "boss_rush", "endless", "draft", "double"]
 
 var db
 var profile
@@ -63,6 +63,9 @@ func build(mode_id, now, random_seed):
 		"boss_rush": m.get("kind", "") == "boss_rush", "region": "Uncharted", "enemy_nexus": int(m.get("enemy_nexus", 0))}
 	if m.get("kind", "") == "endless":
 		opts["name"] = m["name"]
+	if m.get("kind", "") == "draft":
+		opts["picks"] = int(m.get("picks", 20))
+		opts["champion_copies"] = int(m.get("champion_copies", 3))
 	var enemy = _pick(rng, m.get("enemy_power_pool", []), int(m.get("enemy_powers", 0)))
 	if not enemy.is_empty():
 		opts["enemy_powers"] = enemy
@@ -96,7 +99,7 @@ func finish(run_state):
 	var r = record(mode_id)
 	var won = run_state.get("status", "") == "won"
 	var result = {"won": won, "battles": int(run_state.get("stats", {}).get("wins", 0)), "floor": int(run_state.get("floor", 1)),
-		"champion": run_state.get("champion_id", "")}
+		"champion": run_state.get("champion_id", ""), "second": run_state.get("second_champion", "")}
 	if won:
 		r["wins"] = int(r.get("wins", 0)) + 1
 	var best = r.get("best", {})
