@@ -41,6 +41,32 @@ def test_stage_keeps_pictures_as_plain_files(tmp_path):
         assert not (stage / gone).exists(), gone
 
 
+
+def test_stage_shrinks_pictures_for_phones(tmp_path):
+    from PIL import Image
+    proj = tmp_path / "proj"
+    _write(str(proj / "project.godot"), "config_version=5\n")
+    _write(str(proj / "art" / ".gdignore"), "")
+    os.makedirs(str(proj / "art" / "cards"))
+    os.makedirs(str(proj / "art" / "keywords"))
+    Image.new("RGB", (704, 905), (120, 40, 30)).save(str(proj / "art" / "cards" / "base--a.jpg"), quality=95)
+    Image.new("RGBA", (128, 128), (0, 0, 0, 0)).save(str(proj / "art" / "keywords" / "base--k.png"))
+    _write(str(proj / "art" / "cards" / "base--broken.jpg"), "not a picture")
+    imp = proj / "content" / "packs" / "p" / "images" / "x.webp.import"
+    _write(str(imp), '[remap]\nimporter="texture"\n[params]\ncompress/mode=0\nprocess/size_limit=0\n')
+    stage = tmp_path / "stage"
+    n = stage_project.stage(str(stage), str(proj), shrink=True)
+    assert n == 3
+    small = stage / "art" / "cards" / "base--a.webp"
+    assert small.exists() and not (stage / "art" / "cards" / "base--a.jpg").exists()
+    assert Image.open(str(small)).size == (448, 576)
+    assert (stage / "art" / "cards" / "base--a.webp.import").exists()
+    assert (stage / "art" / "keywords" / "base--k.png").exists(), "keyword icons are already small"
+    assert (stage / "art" / "cards" / "base--broken.jpg").exists(), "unreadable files are left alone"
+    text = (stage / "content" / "packs" / "p" / "images" / "x.webp.import").read_text()
+    assert "compress/mode=1" in text and "process/size_limit=640" in text
+    assert (proj / "art" / "cards" / "base--a.jpg").exists(), "the real project is never changed"
+
 def _presets():
     cfg = configparser.ConfigParser(strict=False, interpolation=None)
     cfg.read(os.path.join(ROOT, "export_presets.cfg"))
