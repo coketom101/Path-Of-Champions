@@ -70,6 +70,7 @@ The validator rejects unknown ids, broken links, unreachable nodes and routes th
 ## relics.json, champions.json, progression.json (0.4)
 - relic: id, name, rarity (common/rare/epic/legendary), text, abilities (same as powers). Optional: champion (only that champion may equip), stackable, archetype (0.30, same tags as items).
 - champion: id, name, card (champion card), region (one of the nine base regions for base champions), homeland (optional flavour: where in the region the champion comes from), description, starter_deck, progression (template id), signature_relic, unlock {adventures_won, champion_level {champ: level}}, level_rewards [{level, reward, text}].
+- Champion (champion editor, 2026-12-04): optional champion_spell (a spell card id) and forms (up to 8 extra unit cards the champion can turn into with Transform, beyond its level-up forms). Level rewards: level 2-50, reward keys as constellation star effects. Pack export files (format "poc-pack") may carry "images": {"images/<name>.<ext>": base64}; import writes only valid pictures up to 8 MB.
 - progression template: id, name, max_level, base_relic_slots, xp_to_next [XP from level n to n+1, one per level], rewards [{level, reward, text}].
 - Level reward keys: max_nexus, start_gold, heal_bonus, relic_slots (max 3 total), powers, cards (added to the starting deck), relics (granted once when the level is reached).
 - adventures: `champions` lists champion ids; `xp` {per_win, completion}; reward `choose` may be "relic" (pool `relics`).

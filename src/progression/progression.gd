@@ -98,13 +98,17 @@ func rewards_at(champ_id, lvl):
 # star count instead of what the profile has unlocked: {"level": 1-50, "stars": 0-6, "bonus_nodes": bool}.
 func start_bonuses(champ_id, fixed = {}):
 	var lvl = int(fixed["level"]) if fixed.has("level") else level(champ_id)
-	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "revives": 0, "rerolls": 0, "relic_slots": int(template(champ_id).get("base_relic_slots", 1)),
-		"powers": [], "cards": [], "items": []}
 	var sources = []
 	for e in all_rewards(champ_id):
 		if int(e["level"]) <= lvl:
 			sources.append(e["reward"])
 	sources.append_array(constellation_effects(champ_id) if not fixed.has("stars") else fixed_constellation_effects(champ_id, int(fixed["stars"]), fixed.get("bonus_nodes", false)))
+	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
+
+# Adds up level rewards and star effects (the studio's champion playtest uses this too).
+static func combine_bonuses(sources, base_relic_slots = 1):
+	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "revives": 0, "rerolls": 0, "relic_slots": base_relic_slots,
+		"powers": [], "cards": [], "items": []}
 	for r in sources:
 		for key in ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls"]:
 			b[key] += int(r.get(key, 0))

@@ -167,6 +167,12 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
             errors.append(f"{cid}: at most 6 support cards")
         for e in c.get("level_rewards", []):
             errors.extend(check_level_reward(e, cid, cards, power_ids, relic_ids))
+        spell = c.get("champion_spell", "")
+        if spell and (spell not in cards or cards[spell].get("type") != "spell"):
+            errors.append(f"{cid}: champion spell must be a known spell card")
+        for form in c.get("forms", []):
+            if form not in cards or cards[form].get("type") != "unit":
+                errors.append(f"{cid}: form {form} must be a known unit card")
         unknown = set(c.get("unlock", {})) - {"adventures_won", "champion_level"}
         errors.extend(f"{cid}: unknown unlock rule {k}" for k in unknown)
     for adv in adventures:

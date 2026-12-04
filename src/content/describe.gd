@@ -98,6 +98,8 @@ static func effect(db, e) -> String:
 			text = "Draw %s %s from %s deck" % [n, _card_name(db, e["card"]), "the enemy's" if e.get("side", "own") == "enemy" else "your"]
 		elif e.get("side", "own") == "enemy":
 			text = "Your opponent draws %s" % n
+		elif e.get("champion", false):
+			text = "Draw %s champion%s from your deck" % [n, "" if n == "1" else "s"]
 		else:
 			text = "Draw %s" % n
 	if e["op"] == "reduce_cost":
