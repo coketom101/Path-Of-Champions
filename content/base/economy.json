@@ -363,7 +363,23 @@
             }
           }
         ]
-      }
+      },
+      "first_win": {
+        "rewards": {
+          "gemstones": 20,
+          "stardust": 30
+        },
+        "per_difficulty": {
+          "gemstones": 10
+        }
+      },
+      "comeback": {
+        "max_wins": 0,
+        "count": 3,
+        "rarity": "common",
+        "rerolls": 1
+      },
+      "revive_full_health": true
     },
     {
       "id": "base:economy_fast",
@@ -727,7 +743,23 @@
             }
           }
         ]
-      }
+      },
+      "first_win": {
+        "rewards": {
+          "gemstones": 40,
+          "stardust": 60
+        },
+        "per_difficulty": {
+          "gemstones": 20
+        }
+      },
+      "comeback": {
+        "max_wins": 0,
+        "count": 3,
+        "rarity": "common",
+        "rerolls": 1
+      },
+      "revive_full_health": true
     }
   ]
 }

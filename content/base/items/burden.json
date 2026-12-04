@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "base:item_burden_rust",
+      "name": "Rust",
+      "rarity": "common",
+      "archetype": "burden",
+      "applies_to": [
+        "unit"
+      ],
+      "text": "-1|+0. A damaged card from a cheap trader.",
+      "power": -1
+    },
+    {
+      "id": "base:item_burden_lead_boots",
+      "name": "Lead Boots",
+      "rarity": "common",
+      "archetype": "burden",
+      "applies_to": [
+        "unit"
+      ],
+      "text": "Costs 1 more. A damaged card from a cheap trader.",
+      "cost": 1
+    },
+    {
+      "id": "base:item_burden_cracked_vial",
+      "name": "Cracked Vial",
+      "rarity": "common",
+      "archetype": "burden",
+      "applies_to": [
+        "spell"
+      ],
+      "text": "Costs 1 more. A damaged card from a cheap trader.",
+      "cost": 1
+    },
+    {
+      "id": "base:item_burden_bent_nail",
+      "name": "Bent Nail",
+      "rarity": "common",
+      "archetype": "burden",
+      "applies_to": [
+        "equipment",
+        "landmark"
+      ],
+      "text": "Costs 1 more. A damaged card from a cheap trader.",
+      "cost": 1
+    }
+  ]
+}

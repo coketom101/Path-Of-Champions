@@ -7,10 +7,11 @@ const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const World = preload("res://src/adventure/world.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
+const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
-	"upgrade", "removal", "treasure"]
+	"upgrade", "removal", "treasure", "trader"]
 # A treasure stop with no "reward" of its own: some gold and a choice of rare-or-better powers.
 const TREASURE = {"gold": 30, "choose": "power", "min_rarity": "rare"}
 const RARITY_RANK = {"common": 0, "rare": 1, "epic": 2, "legendary": 3}
@@ -34,6 +35,36 @@ func _init(card_db, saved = null):
 		# Upgraded relics ("<id>+<rank>") are derived relics; build them again too.
 		for id in state.get("relics", []):
 			db.ability_source(id)
+
+# Stop tiers, traders and richer events (src/adventure/wayfarers.gd). Made on demand so no reference cycle is kept.
+func wayfarers():
+	return Wayfarers.new(self)
+
+func stop_tier(n) -> String:
+	return wayfarers().stop_tier(n)
+
+# Comeback boon (economy "comeback", src/progression/progression.gd take_comeback): a free choice of `count` powers
+# of `rarity` (rerolls keep the rarity), claimed from the map whenever the player likes, plus `rerolls` rerolls.
+func offer_comeback(cfg) -> bool:
+	if typeof(cfg) != TYPE_DICTIONARY or cfg.is_empty():
+		return false
+	state["rerolls"] = int(state.get("rerolls", 0)) + int(cfg.get("rerolls", 0))
+	state["comeback"] = {"count": int(cfg.get("count", 3)), "rarity": str(cfg.get("rarity", "common"))}
+	_log("Comeback boon waiting: a free power choice")
+	return true
+
+func can_claim_comeback() -> bool:
+	return typeof(state.get("comeback")) == TYPE_DICTIONARY and state.get("status", "") == "map"
+
+func claim_comeback() -> bool:
+	if not can_claim_comeback():
+		return false
+	var cfg = state["comeback"]
+	state.erase("comeback")
+	state["stay"] = {"status": "map", "offer": {}}
+	state["comeback_rarity"] = str(cfg.get("rarity", "common"))   # rerolls of this choice keep the rarity
+	_grant({"choose": "power", "count": int(cfg.get("count", 3))})
+	return state["status"] == "reward"
 
 # ---------- setup ----------
 # `who` is a champion id (uses its starter deck) or a deck id (tests, sandbox).
@@ -312,6 +343,9 @@ func secret_open(n):
 	for id in cond.get("visited", []):
 		if not state["completed"].has(id):
 			return false
+	for f in cond.get("flags", []):
+		if not state.get("flags", []).has(str(f)):
+			return false
 	return true
 
 # The reason a secret stop is still hidden, for hints ("" when it is open).
@@ -330,6 +364,8 @@ func secret_hint(n):
 		bits.append("keep %d Nexus health" % int(cond["nexus"]))
 	if not cond.get("visited", []).is_empty():
 		bits.append("visit certain stops")
+	if not cond.get("flags", []).is_empty():
+		bits.append(str(cond.get("hint", "make a certain choice on the road")))
 	return " and ".join(PackedStringArray(bits))
 
 func _sync_rng():
@@ -345,6 +381,9 @@ func enter(node_id):
 	var n = node(node_id)
 	state["node"] = node_id
 	state["offer"] = {}
+	state.erase("notice")
+	state.erase("fight")
+	var w = wayfarers()
 	match n["type"]:
 		"encounter", "elite", "boss":
 			state["status"] = "combat"
@@ -352,22 +391,27 @@ func enter(node_id):
 			_log("Battle: " + n.get("name", n["type"]))
 		"shop":
 			state["status"] = "shop"
-			state["offer"] = _make_shop(n.get("shop", {}))
+			var cfg = n.get("shop", {}).duplicate()
+			cfg["cards"] = int(cfg.get("cards", 3)) + w.extra_options(n)
+			state["offer"] = _make_shop(cfg, w.price_mult(n))
+		"trader":
+			state["status"] = "trader"
+			state["offer"] = w.open_trader(n)
 		"healer":
 			state["status"] = "healer"
 		"card", "power", "relic", "item", "champion":
-			_grant(n.get("reward", {"choose": n["type"]}))
+			_grant(w.tiered_reward(n.get("reward", {"choose": n["type"]}), n))
 		"gold":
-			_grant(n.get("reward", {}))
+			_grant(w.tiered_reward(n.get("reward", {}), n))
 		"event":
 			state["status"] = "event"
 		"upgrade":
-			_grant(n.get("reward", {"choose": "upgrade", "count": 3}))
+			_grant(w.tiered_reward(n.get("reward", {"choose": "upgrade", "count": 3}), n))
 		"removal":
 			state["status"] = "removal"
 			state["offer"] = {"left": int(n.get("removals", 1)), "removed": 0}
 		"treasure":
-			_grant(n.get("reward", TREASURE))
+			_grant(w.tiered_reward(n.get("reward", TREASURE), n))
 		_:
 			return false
 	_sync_rng()
@@ -417,6 +461,15 @@ func _grant(reward):
 	_finish_node()
 
 func _finish_node():
+	# A trader's choice (a power or an item) comes back to the trader afterwards.
+	state.erase("comeback_rarity")
+	if typeof(state.get("stay")) == TYPE_DICTIONARY:
+		var stay = state["stay"]
+		state.erase("stay")
+		state["status"] = stay["status"]
+		state["offer"] = stay["offer"]
+		_sync_rng()
+		return
 	var id = state["node"]
 	if not state["completed"].has(id):
 		state["completed"].append(id)
@@ -519,7 +572,9 @@ func restore_checkpoint():
 # Builds the Combat.setup() config for the current battle node.
 func encounter_config():
 	var n = current_node()
-	var foe = n["enemy"]
+	# An event's optional fight (src/adventure/wayfarers.gd) brings its own enemy.
+	var fight = state.get("fight", {})
+	var foe = fight["enemy"] if typeof(fight) == TYPE_DICTIONARY and fight.has("enemy") else n["enemy"]
 	var adv = adventure()
 	# Adventure mutators (Nightmare and others): extra enemy powers, Nexus and card items; player curses.
 	var mut = adv.get("mutators", {})
@@ -558,7 +613,7 @@ func encounter_config():
 			player_powers.append(pw)
 	# Power Fantasy: the level frozen into this battle when it started (main.start_run_battle), else the run's.
 	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
-	return {"name": n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
+	return {"name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers,
@@ -726,7 +781,11 @@ func finish_combat(winner, nexus_left, persist = null):
 		if db.items.has(kept[base_id]) and ItemRarity.keep_in_deck(db, state["deck"], base_id, kept[base_id]) != -1:
 			_log("Kept: %s on %s" % [db.items[kept[base_id]]["name"], db.cards.get(base_id, {}).get("name", base_id)])
 	state["persist"]["outfit"] = {}
-	_grant(current_node().get("reward", {}))
+	var reward = current_node().get("reward", {})
+	if typeof(state.get("fight")) == TYPE_DICTIONARY:
+		reward = state["fight"].get("reward", {})
+		state.erase("fight")
+	_grant(reward)
 	return true
 
 func can_restore_checkpoint_after_loss():
@@ -738,6 +797,9 @@ func use_revive():
 		return false
 	state["revives"] = int(state["revives"]) - 1
 	state["stats"]["revives_used"] = int(state["stats"].get("revives_used", 0)) + 1
+	# Reward profile "revive_full_health" (main copies it into the run): the retry starts at full Nexus health.
+	if state.get("revive_full", false):
+		state["nexus"] = state["max_nexus"]
 	state["status"] = "combat"
 	state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": []}
 	_log("Revived: retrying " + current_node().get("name", "the battle"))
@@ -1073,7 +1135,7 @@ func _roll_item_offers(count, pool_name, target = ""):
 	var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
 	var candidates = []
 	for id in _pool("item", pool_name):
-		if db.items.has(id) and not item_targets(id, target).is_empty():
+		if db.items.has(id) and db.items[id].get("archetype", "") != Wayfarers.BURDEN and not item_targets(id, target).is_empty():
 			candidates.append(id)
 	var out = []
 	var used_cards = []
@@ -1118,10 +1180,16 @@ func _apply_item(deck_index, item_id, expected = ""):
 		deck_index = state["deck"].find(expected)
 	if deck_index < 0 or deck_index >= state["deck"].size():
 		return false
-	var id = db.with_item(state["deck"][deck_index], item_id)
+	var old = state["deck"][deck_index]
+	var id = db.with_item(old, item_id)
 	if id == "":
 		return false
 	state["deck"][deck_index] = id
+	# Reward profile "item_scope": "all_copies" puts the item on every copy of that card (main sets it per run).
+	if state.get("item_scope", "card") == "all_copies":
+		for i in range(state["deck"].size()):
+			if state["deck"][i] == old:
+				state["deck"][i] = id
 	state["stats"]["items_added"] = int(state["stats"].get("items_added", 0)) + 1
 	_log("Item: %s on %s" % [db.items[item_id]["name"], db.cards[id]["name"]])
 	return true
@@ -1149,6 +1217,8 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 		if kind == "relic" and state["relics_found"].has(id):
 			continue
 		if min_rarity != "" and kind in ["power", "relic"] and RARITY_RANK.get(db.ability_source(id).get("rarity", "common"), 0) < RARITY_RANK.get(min_rarity, 0):
+			continue
+		if kind == "power" and state.has("comeback_rarity") and db.powers[id].get("rarity", "common") != state["comeback_rarity"]:
 			continue
 		candidates.append(id)
 	var out = []
@@ -1262,9 +1332,12 @@ func _add_power(power_id):
 	_power_bonus(p.get("on_gain", {}))
 
 # ---------- shop ----------
-func _make_shop(cfg):
+func _make_shop(cfg, mult = 1.0):
 	var items = []
-	var prices = adventure().get("prices", {})
+	var prices = adventure().get("prices", {}).duplicate()
+	if mult != 1.0:
+		for k in prices:
+			prices[k] = max(1, int(round(float(prices[k]) * mult)))
 	for id in _roll_choices("card", int(cfg.get("cards", 3)), cfg.get("card_pool", "")):
 		items.append({"kind": "card", "id": id, "price": _card_price(id, prices), "sold": false})
 	for id in _roll_choices("power", int(cfg.get("powers", 1)), cfg.get("power_pool", "")):
@@ -1343,7 +1416,7 @@ func remove_card(deck_index):
 	return true
 
 func leave():
-	if state["status"] not in ["shop", "healer", "removal"]:
+	if state["status"] not in ["shop", "healer", "removal", "trader"]:
 		return false
 	_finish_node()
 	return true
@@ -1353,7 +1426,7 @@ func heal_amount():
 	var n = current_node()
 	if n == null:
 		return 0
-	return int(n.get("heal", adventure().get("healer_amount", 8))) + int(state.get("heal_bonus", 0))
+	return int(n.get("heal", adventure().get("healer_amount", 8))) + int(state.get("heal_bonus", 0)) + wayfarers().heal_bonus(n)
 
 func heal_nexus(amount):
 	var before = state["nexus"]
@@ -1377,21 +1450,9 @@ func why_cannot_pick(index):
 	var options = event_options()
 	if index < 0 or index >= options.size():
 		return "No such option."
-	var cost = options[index].get("cost", {})
-	if state["gold"] < int(cost.get("gold", 0)):
-		return "Not enough gold."
-	if state["nexus"] <= int(cost.get("nexus", 0)):
-		return "That would destroy your Nexus."
-	return ""
+	return wayfarers().why_not_option(options[index])
 
 func pick_event(index):
 	if state["status"] != "event" or why_cannot_pick(index) != "":
 		return false
-	var option = event_options()[index]
-	var cost = option.get("cost", {})
-	state["gold"] -= int(cost.get("gold", 0))
-	state["nexus"] -= int(cost.get("nexus", 0))
-	state["stats"]["damage_taken"] += int(cost.get("nexus", 0))
-	_log("Event: " + option["label"])
-	_grant(option.get("reward", {}))
-	return true
+	return wayfarers().pick(event_options()[index])

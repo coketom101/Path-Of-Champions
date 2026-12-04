@@ -11,6 +11,8 @@ var radius = 24.0
 var pulse = 0.0
 var mark = ""   # a third line, such as the enemy effect of a battle stop; draws a small rune on the orb too
 const MARK_COLOR = Color(0.82, 0.6, 1.0)
+var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
+const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
 
 func setup(glyph_name, node_state, caption_text, sub_text = "", r = 24.0):
 	glyph = glyph_name
@@ -70,6 +72,13 @@ func _draw():
 	if glyph == "boss":
 		draw_arc(c, r + 4, 0, TAU, 48, Color(ring, 0.6), 1.0, true)
 	_glyph(c, r * 0.5, ink)
+	if TIER_COLORS.has(tier):
+		var gat = c + Vector2(-r * 0.72, r * 0.62)
+		var g = 6.5 if tier == "epic" else 5.5
+		var gem = PackedVector2Array([gat + Vector2(0, -g), gat + Vector2(g * 0.8, 0), gat + Vector2(0, g), gat + Vector2(-g * 0.8, 0)])
+		draw_colored_polygon(gem, Color(TIER_COLORS[tier], 0.95 if state != "locked" else 0.6))
+		gem.append(gem[0])
+		draw_polyline(gem, Color(1, 1, 1, 0.8), 1.0, true)
 	var font = UITheme.display(700, 1)
 	if font == null:
 		font = get_theme_default_font()

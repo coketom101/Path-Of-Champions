@@ -3,6 +3,8 @@ extends RefCounted
 # all numbers come from content (progression.json, champions.json), never from code.
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const World = preload("res://src/adventure/world.gd")
+const Journeys = preload("res://src/progression/journeys.gd")
+const Marks = preload("res://src/progression/marks.gd")
 var db
 var profile
 
@@ -107,6 +109,10 @@ func start_bonuses(champ_id, fixed = {}):
 		if int(e["level"]) <= lvl:
 			sources.append(e["reward"])
 	sources.append_array(constellation_effects(champ_id) if not fixed.has("stars") else fixed_constellation_effects(champ_id, int(fixed["stars"]), fixed.get("bonus_nodes", false)))
+	# A bound Champion Mark (src/progression/marks.gd) adds its power; trials with fixed stars leave marks out.
+	var mark = Marks.new(db, self).power_for(champ_id) if not fixed.has("stars") else ""
+	if mark != "":
+		sources.append({"powers": [mark]})
 	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
@@ -607,9 +613,43 @@ func apply_run(run_state):
 			result["converted"]["wild_fragments"] = int(result["converted"].get("wild_fragments", 0)) + currency("wild_fragments") - wild_before
 		var hist = record(champ)["adventures"]
 		var h = hist.get(run_state["adventure"], {"won": 0, "lost": 0})
+		# First victory with this champion in this adventure (economy "first_win"; not for modes or random maps).
+		if won and int(h.get("won", 0)) == 0 and not run_state.has("generated") and not eco.get("first_win", {}).is_empty():
+			result["first_win"] = _first_win(champ, run_state, eco)
+		# Comeback boon: a run lost before winning more than max_wins battles gives the next run a free power choice.
+		var cb = eco.get("comeback", {})
+		if not won and not cb.is_empty() and int(run_state.get("stats", {}).get("wins", 0)) <= int(cb.get("max_wins", 0)):
+			record(champ)["comeback"] = true
+		var paid = Journeys.new(db, self).complete(run_state)
+		if not paid.is_empty():
+			result["journey"] = paid
 		h["won" if won else "lost"] = int(h.get("won" if won else "lost", 0)) + 1
 		hist[run_state["adventure"]] = h
 	return result
+
+func _first_win(champ, run_state, eco) -> Dictionary:
+	var fw = eco["first_win"]
+	var diff = int(db.adventures.get(run_state["adventure"], {}).get("difficulty", 1))
+	var gains = {}
+	for name in fw.get("rewards", {}):
+		gains[name] = int(gains.get(name, 0)) + int(fw["rewards"][name])
+	for name in fw.get("per_difficulty", {}):
+		gains[name] = int(gains.get(name, 0)) + int(fw["per_difficulty"][name]) * diff
+	var out = {}
+	for name in gains:
+		var amount = int(gains[name]) * int(eco.get("multiplier", 1))
+		if amount > 0:
+			gain(champ, name, amount)
+			out[name] = amount
+	return out
+
+# Takes the champion's comeback boon if it has one (main.start_adventure offers it once): the economy's
+# "comeback" block, or {} when there is none.
+func take_comeback(champ) -> Dictionary:
+	if not profile["champions"].get(champ, {}).get("comeback", false):
+		return {}
+	profile["champions"][champ].erase("comeback")
+	return economy().get("comeback", {})
 
 func _note_conversion(result, gains):
 	for name in gains:

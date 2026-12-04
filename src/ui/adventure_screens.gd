@@ -9,19 +9,20 @@ const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
+const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
 	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
-	"upgrade": "upgrade", "removal": "removal", "treasure": "treasure"}
+	"upgrade": "upgrade", "removal": "removal", "treasure": "treasure", "trader": "shop"}
 const COLUMN_GAP = 136
 const ROW_GAP = 130
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
 	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support",
-	"upgrade": "Upgrade", "removal": "Card removal", "treasure": "Treasure"}
+	"upgrade": "Upgrade", "removal": "Card removal", "treasure": "Treasure", "trader": "Trader"}
 const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion", "shop": "equipment",
 	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark", "item": "equipment", "champion": "champion",
-	"upgrade": "equipment", "removal": "spell", "treasure": "landmark"}
+	"upgrade": "equipment", "removal": "spell", "treasure": "landmark", "trader": "equipment"}
 
 var ui
 var detail_label
@@ -230,6 +231,12 @@ func show_map():
 	var main = parts[0]
 	var open = run().available_nodes()
 	ui._add_label(main, "Choose your next stop: glowing nodes are open." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
+	if run().can_claim_comeback():
+		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", _on_comeback))
+		cb.name = "ComebackBoon"
+		cb.tooltip_text = "Your last adventure with this champion ended early. Choose a power for this one."
+	if str(run().state.get("notice", "")) != "":
+		ui._add_label(main, str(run().state["notice"]), 14, UITheme.GOLD_BRIGHT).name = "RunNotice"
 	for n in run().adventure()["nodes"]:
 		if run().is_hidden(n):
 			var hint = ui._add_label(main, "A secret stop is hidden on this road. To find it: %s." % run().secret_hint(n), 13, Color(0.78, 0.6, 1.0))
@@ -278,6 +285,7 @@ func show_map():
 		var fx = run().node_effect(n)
 		if fx != "" and state != "done":
 			b.mark = db().ability_source(fx)["name"]
+		b.tier = run().stop_tier(n)
 		b.position = centers[n["id"]] - b.center()
 		b.pressed.connect(_on_node.bind(n["id"]))
 		_hover(b, node_details(n))
@@ -325,6 +333,16 @@ func node_details(n):
 		lines.append("Gold and a choice of rare or better powers.")
 	if n.has("secret"):
 		lines.append("A secret stop: it appeared because you met its condition.")
+	var tier = run().stop_tier(n)
+	if tier != "common":
+		lines.append(tier_text(tier))
+	if n["type"] == "trader":
+		var t = run().wayfarers().trader_for(n)
+		var wares = []
+		for sv in t.get("services", []):
+			wares.append(sv.get("label", sv.get("service", "")))
+		if not wares.is_empty():
+			lines.append("Sells: " + ", ".join(PackedStringArray(wares)))
 	var r = n.get("reward", {})
 	var bits = []
 	if r.has("gold"):
@@ -341,6 +359,27 @@ func node_details(n):
 	if not bits.is_empty():
 		lines.append("Reward: " + ", ".join(PackedStringArray(bits)))
 	return CardView.join_lines(lines)
+
+# What a rare or epic stop adds, for the map hover and the trader screen.
+func tier_text(tier) -> String:
+	var cfg = run().wayfarers().tier_rules().get("tiers", {}).get(tier, {})
+	var bits = []
+	if int(cfg.get("extra_options", 0)) > 0:
+		bits.append("+%d option" % int(cfg["extra_options"]))
+	if int(cfg.get("bonus_gold", 0)) > 0:
+		bits.append("+%d gold" % int(cfg["bonus_gold"]))
+	if str(cfg.get("min_rarity", "")) != "":
+		bits.append("powers and relics %s or better" % cfg["min_rarity"])
+	if int(cfg.get("heal_bonus", 0)) > 0:
+		bits.append("healers +%d" % int(cfg["heal_bonus"]))
+	if float(cfg.get("price_mult", 1.0)) < 1.0:
+		bits.append("prices -%d%%" % int(round(100 - 100 * float(cfg["price_mult"]))))
+	return "%s stop: %s." % [tier.capitalize(), ", ".join(PackedStringArray(bits))]
+
+func _on_comeback():
+	run().claim_comeback()
+	ui.save_run()
+	ui.show_run()
 
 func _on_node(id):
 	if not run().available_nodes().has(id):
@@ -1037,7 +1076,134 @@ func show_event():
 		b.custom_minimum_size = Vector2(0, 46)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.disabled = why != ""
+		# Chance outcomes show their odds under the option (src/adventure/wayfarers.gd).
+		var chances = Wayfarers.odds(options[i])
+		if not chances.is_empty():
+			var odds = ui._add_label(box, "      " + "   ".join(PackedStringArray(chances)), 12, UITheme.DIM)
+			odds.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	ui.render_count += 1
+
+# ---------- trader ----------
+# A trader's services: each button pays and uses one; deck services pick a card first, trade_power a power.
+var trader_pick = -1   # the service waiting for a card or power choice (-1 = none)
+
+func show_trader():
+	var offer = run().state["offer"]
+	var parts = _layout("Trader")
+	var main = parts[0]
+	var n = run().current_node()
+	var text = str(offer.get("text", ""))
+	var tier = run().stop_tier(n)
+	if tier != "common":
+		text += "\n\n" + tier_text(tier)
+	var art = str(offer.get("art", ""))
+	var box = _scene(main, str(offer.get("name", n.get("name", "Trader"))), text, "equipment", art if art != "" else scene_id(n))
+	var list = run().wayfarers().services()
+	for i in range(list.size()):
+		var sv = list[i]
+		var why = run().wayfarers().why_cannot_use(i, 0 if run().wayfarers().needs_card(sv) else -1,
+			run().state["powers"][0] if run().wayfarers().needs_power(sv) and not run().state["powers"].is_empty() else "")
+		if run().wayfarers().needs_card(sv) or run().wayfarers().needs_power(sv):
+			why = why if why in ["Sold out.", "Not enough gold.", "That would destroy your Nexus."] else ""
+		var label = str(sv.get("label", sv["service"]))
+		if sv["service"] == "burden_ware":
+			label = "%s: %s" % [label, db().cards[sv["card"]]["name"]]
+		var price = _cost_text(sv["cost"])
+		var b = ui._add_button(box, "%s  -  %s%s" % [label, price, "" if why == "" else "   (" + why + ")"], _on_service.bind(i))
+		b.custom_minimum_size = Vector2(0, 42)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.disabled = why != ""
+		if sv["service"] == "burden_ware":
+			_hover(b, CardView.card_info(db(), sv["card"]))
+	if trader_pick >= 0 and trader_pick < list.size():
+		_trader_choice(main, list[trader_pick])
+	var leave_row = HBoxContainer.new()
+	leave_row.alignment = BoxContainer.ALIGNMENT_END
+	main.add_child(leave_row)
+	UITheme.primary(ui._add_button(leave_row, "Leave", _on_trader_leave)).custom_minimum_size.x = 180
+	ui.render_count += 1
+
+static func _cost_text(cost) -> String:
+	var bits = []
+	if int(cost.get("gold", 0)) > 0:
+		bits.append("%d gold" % int(cost["gold"]))
+	if int(cost.get("nexus", 0)) > 0:
+		bits.append("%d Nexus health" % int(cost["nexus"]))
+	return "free" if bits.is_empty() else " and ".join(PackedStringArray(bits))
+
+# The card or power picker for the service in trader_pick.
+func _trader_choice(main, sv):
+	var panel = PanelContainer.new()
+	panel.name = "TraderPick"
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	main.add_child(panel)
+	var inner = VBoxContainer.new()
+	panel.add_child(inner)
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var flow = HFlowContainer.new()
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 10)
+	flow.add_theme_constant_override("v_separation", 10)
+	scroll.add_child(flow)
+	var w = run().wayfarers()
+	if w.needs_power(sv):
+		inner.add_child(UITheme.SectionTitle.new("Choose a power to trade", "%d powers" % run().state["powers"].size()))
+		inner.add_child(scroll)
+		for pw in run().state["powers"]:
+			var why = w.why_cannot_use(trader_pick, -1, pw)
+			var b = ui._add_button(flow, db().powers[pw]["name"], _on_trade_power.bind(pw))
+			b.disabled = why != ""
+			_hover(b, db().powers[pw].get("text", "") + ("" if why == "" else "\n\n" + why))
+		return
+	var deck = run().state["deck"]
+	inner.add_child(UITheme.SectionTitle.new("Choose a card: " + str(sv.get("label", "")), "%d cards" % deck.size()))
+	inner.add_child(scroll)
+	var shown = {}
+	for i in range(deck.size()):
+		if shown.has(deck[i]):
+			continue
+		shown[deck[i]] = true
+		var info = ui._card_info(deck[i])
+		var copies = deck.count(deck[i])
+		var status = ["x%d in deck" % copies] if copies > 1 else []
+		if sv["service"] == "sell_card":
+			status.append("sells for %d" % w.sell_value(sv, i))
+		info["status"] = status
+		var why = w.why_cannot_use(trader_pick, i)
+		var b = ui._card_widget(flow, info, "none" if why != "" else "playable", Vector2(110, 154), true, _on_trade_card.bind(i),
+			CardView.card_info(db(), deck[i]) + ("" if why == "" else "\n\n" + why))
+		b.dim = why != ""
+
+func _on_service(i):
+	var sv = run().wayfarers().services()[i]
+	if run().wayfarers().needs_card(sv) or run().wayfarers().needs_power(sv):
+		trader_pick = -1 if trader_pick == i else i
+		show_trader()
+		return
+	_use_service(i)
+
+func _use_service(i, deck_index = -1, power_id = ""):
+	var why = run().wayfarers().why_cannot_use(i, deck_index, power_id)
+	ui.message = why
+	trader_pick = -1
+	if why == "":
+		run().wayfarers().use(i, deck_index, power_id)
+		ui.sfx("buy")
+		ui.save_run()
+	ui.show_run()
+
+func _on_trade_card(deck_index):
+	_use_service(trader_pick, deck_index)
+
+func _on_trade_power(pw):
+	_use_service(trader_pick, -1, pw)
+
+func _on_trader_leave():
+	trader_pick = -1
+	_on_leave()
 
 func _on_pick(i):
 	run().pick_event(i)
@@ -1177,6 +1343,17 @@ func result_lines(result, state, won) -> Array:
 		out.append(["REWARDS", _bundle_text(result["currencies"]), UITheme.GOLD_BRIGHT])
 	if not result.get("converted", {}).is_empty():
 		out.append(["CONVERTED", "Duplicates and spare progress: " + _bundle_text(result["converted"]), UITheme.DIM])
+	if not result.get("first_win", {}).is_empty():
+		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
+	if not result.get("journey", {}).is_empty():
+		var j = result["journey"]
+		var got = _bundle_text(j.get("currencies", {}))
+		if j.has("relic") and db().relics.has(j["relic"]):
+			got += (", " if got != "" else "") + "the relic " + db().relics[j["relic"]]["name"]
+		var jline = "Leg complete: %s. %s" % [j.get("leg", ""), j.get("outro", "")]
+		if got != "":
+			jline += " Reward: %s." % got
+		out.append(["JOURNEY", jline.strip_edges(), UITheme.GOLD_BRIGHT])
 	var w = state.get("world", {})
 	if typeof(w) == TYPE_DICTIONARY and not w.is_empty():
 		out.append(["WORLD", "%s: %d of %d chapters finished" % [w.get("name", "World"), int(w["chapter"]) + (1 if won else 0), w["chapters"].size()], UITheme.GOLD_BRIGHT])

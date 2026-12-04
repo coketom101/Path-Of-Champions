@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "marks": [
+    {
+      "id": "base:mark_warden",
+      "name": "Mark of the Warden",
+      "power": "base:power_bulwark_oath",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "For champions who hold the line."
+    },
+    {
+      "id": "base:mark_lantern",
+      "name": "Mark of the Lantern",
+      "power": "base:power_lantern_ward",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "A small light that keeps the first one safe."
+    },
+    {
+      "id": "base:mark_scholar",
+      "name": "Mark of the Scholar",
+      "power": "base:power_quiet_study",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "Every spell teaches the next."
+    },
+    {
+      "id": "base:mark_hearthspring",
+      "name": "Mark of the Hearthspring",
+      "power": "base:power_warm_springs",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "Rest comes a little easier."
+    },
+    {
+      "id": "base:mark_crown",
+      "name": "Mark of the Crown",
+      "power": "base:power_royal_summons",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "Champions answer the call sooner."
+    },
+    {
+      "id": "base:mark_anvil",
+      "name": "Mark of the Anvil",
+      "power": "base:power_forge_heart",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "For those who fight with steel in hand."
+    },
+    {
+      "id": "base:mark_charge",
+      "name": "Mark of the Charge",
+      "power": "base:power_warlords_banner",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "The first to ride out hit hardest."
+    },
+    {
+      "id": "base:mark_purse",
+      "name": "Mark of the Purse",
+      "power": "base:power_fortunes_favour",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "Every victory pays a little more."
+    },
+    {
+      "id": "base:mark_crest",
+      "name": "Mark of the Crest",
+      "power": "base:power_champions_crest",
+      "stars": 3,
+      "cost": {
+        "stardust": 300,
+        "gemstones": 80
+      },
+      "text": "A champion's rise feeds the hand."
+    },
+    {
+      "id": "base:mark_ascent",
+      "name": "Great Mark of Ascent",
+      "power": "base:power_champions_ascent",
+      "stars": 6,
+      "cost": {
+        "stardust": 900,
+        "gemstones": 240
+      },
+      "text": "Only a six-star champion can carry it."
+    },
+    {
+      "id": "base:mark_giant",
+      "name": "Great Mark of the Giant",
+      "power": "base:power_giants_footfall",
+      "stars": 6,
+      "cost": {
+        "stardust": 900,
+        "gemstones": 240
+      },
+      "text": "The great ones arrive with thunder."
+    },
+    {
+      "id": "base:mark_library",
+      "name": "Great Mark of the Library",
+      "power": "base:power_grand_library",
+      "stars": 6,
+      "cost": {
+        "stardust": 900,
+        "gemstones": 240
+      },
+      "text": "Every spell lifts the whole line."
+    }
+  ]
+}

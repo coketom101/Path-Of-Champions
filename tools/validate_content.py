@@ -13,8 +13,12 @@ UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
 NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
-              "upgrade", "removal", "treasure"}
-SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited"}
+              "upgrade", "removal", "treasure", "trader"}
+SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited", "flags", "hint"}
+STOP_TIERS = {"common", "rare", "epic"}
+TRADER_SERVICES = {"reroll", "revive", "heal", "max_nexus", "power", "item", "sell_card", "cut_card", "copy_card",
+                   "trade_power", "burden_ware"}
+EVENT_REQUIRES = {"gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint"}
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
@@ -305,6 +309,122 @@ def validate_reward(r, where, cards, power_ids, pools):
         errs.append(f"{where}: unknown pool {r['pool']}")
     return errs
 
+def validate_event_option(o, where, cards, deck_ids, power_ids, pools):
+    """An event option and its wayfarer extras (src/adventure/wayfarers.gd): requires, outcomes, fight, flags."""
+    errs = validate_reward(o.get("reward", {}), where, cards, power_ids, pools)
+    errs += [f"{where}: bad cost {k}" for k in o.get("cost", {}) if k not in ("gold", "nexus")]
+    errs += [f"{where}: unknown requirement {k}" for k in o.get("requires", {}) if k not in EVENT_REQUIRES]
+    if not isinstance(o.get("flags", []), list):
+        errs.append(f"{where}: flags must be a list")
+    for j, oc in enumerate(o.get("outcomes", [])):
+        errs += validate_reward(oc.get("reward", {}), f"{where} outcome {j}", cards, power_ids, pools)
+        errs += [f"{where} outcome {j}: bad cost {k}" for k in oc.get("cost", {}) if k not in ("gold", "nexus")]
+        if not isinstance(oc.get("weight", 1), int) or not 0 <= oc.get("weight", 1) <= 1000:
+            errs.append(f"{where} outcome {j}: weight must be 0 to 1000")
+    if "fight" in o:
+        foe = o["fight"].get("enemy", {}) if isinstance(o["fight"], dict) else {}
+        if foe.get("deck") not in deck_ids and "cards" not in foe:
+            errs.append(f"{where}: the fight's enemy needs a known deck or a card list")
+        errs += [f"{where}: unknown card {c}" for c in foe.get("cards", []) if c not in cards]
+        errs += [f"{where}: unknown power {p}" for p in foe.get("powers", []) if p not in power_ids]
+        errs += validate_reward(o["fight"].get("reward", {}), f"{where} fight", cards, power_ids, pools)
+    return errs
+
+def validate_services(services, where):
+    errs = []
+    if not isinstance(services, list) or not services:
+        return [f"{where}: services must be a non-empty list"]
+    for i, sv in enumerate(services):
+        if sv.get("service") not in TRADER_SERVICES:
+            errs.append(f"{where} service {i}: unknown service {sv.get('service')}")
+        errs += [f"{where} service {i}: bad price {k}" for k in sv.get("price", {}) if k not in ("gold", "nexus")]
+        if not 1 <= float(sv.get("growth", 1)) <= 5:
+            errs.append(f"{where} service {i}: growth must be 1 to 5")
+        if sv.get("min_rarity", "common") not in RARITIES:
+            errs.append(f"{where} service {i}: bad min_rarity")
+    return errs
+
+def validate_stops(stops, cards, deck_ids, power_ids, items=()):
+    """stops.json: the stop tier table, traders and library events."""
+    errs, seen = [], set()
+    for e in stops:
+        sid = e.get("id", "?")
+        if sid in seen:
+            errs.append(f"duplicate stop {sid}")
+        seen.add(sid)
+        kind = e.get("kind")
+        if kind == "tiers":
+            for t, cfg in e.get("tiers", {}).items():
+                if t not in STOP_TIERS:
+                    errs.append(f"{sid}: unknown tier {t}")
+                errs += [f"{sid} {t}: unknown field {k}" for k in cfg
+                         if k not in ("weight", "extra_options", "bonus_gold", "heal_bonus", "price_mult", "min_rarity")]
+            errs += [f"{sid}: unknown stop type {t}" for t in e.get("types", []) if t not in NODE_TYPES]
+        elif kind == "trader":
+            errs += validate_services(e.get("services"), sid)
+            if any(s.get("service") == "burden_ware" for s in e.get("services", [])) and not any(i.get("archetype") == "burden" for i in items):
+                errs.append(f"{sid}: burden wares need items with archetype burden")
+        elif kind == "event":
+            opts = e.get("event", {}).get("options", [])
+            if not opts:
+                errs.append(f"{sid}: event needs options")
+            for i, o in enumerate(opts):
+                if not o.get("label"):
+                    errs.append(f"{sid} option {i}: needs a label")
+                errs += validate_event_option(o, f"{sid} option {i}", cards, deck_ids, power_ids, {})
+        else:
+            errs.append(f"{sid}: kind must be tiers, trader or event")
+    return errs
+
+JOURNEY_REWARDS = set(CURRENCIES) | {"relic_rarity"}
+
+def validate_journeys(journeys, adventures, champ_ids):
+    """Champion journey templates (src/progression/journeys.gd)."""
+    errs, adv = [], {a["id"]: a for a in adventures}
+    defaults = [j for j in journeys if j.get("default")]
+    if journeys and len(defaults) != 1:
+        errs.append("journeys need exactly one default template")
+    for j in journeys:
+        jid = j.get("id", "?")
+        if j.get("champion") and j["champion"] not in champ_ids:
+            errs.append(f"{jid}: unknown champion {j['champion']}")
+        legs = j.get("legs", [])
+        if not legs:
+            errs.append(f"{jid}: needs legs")
+        for i, leg in enumerate(legs):
+            w = f"{jid} leg {i + 1}"
+            if not leg.get("name"):
+                errs.append(f"{w}: needs a name")
+            if leg.get("adventure") and leg["adventure"] not in adv:
+                errs.append(f"{w}: unknown adventure {leg['adventure']}")
+            if not 0 <= int(leg.get("stars", 0)) <= 6:
+                errs.append(f"{w}: stars must be 0 to 6")
+            if int(leg.get("min_difficulty", 1)) > int(leg.get("max_difficulty", 10)):
+                errs.append(f"{w}: min_difficulty is above max_difficulty")
+            for k, v in leg.get("reward", {}).items():
+                if k not in JOURNEY_REWARDS:
+                    errs.append(f"{w}: unknown reward {k}")
+                elif k == "relic_rarity" and v not in RARITIES:
+                    errs.append(f"{w}: relic_rarity must be a rarity")
+                elif k != "relic_rarity" and (not isinstance(v, int) or not 0 <= v <= 100000):
+                    errs.append(f"{w}: {k} must be 0 to 100000")
+    return errs
+
+def validate_marks(marks, power_ids):
+    """Champion Marks (src/progression/marks.gd): a power, a star requirement and a cost in currencies."""
+    errs = []
+    for m in marks:
+        mid = m.get("id", "?")
+        errs += [f"{mid}: unknown field {k}" for k in m if k not in ("id", "name", "power", "stars", "cost", "text")]
+        if not m.get("name"):
+            errs.append(f"{mid}: needs a name")
+        if m.get("power") not in power_ids:
+            errs.append(f"{mid}: unknown power {m.get('power')}")
+        if not isinstance(m.get("stars", 3), int) or not 0 <= m.get("stars", 3) <= 6:
+            errs.append(f"{mid}: stars must be 0 to 6")
+        errs += _bundle_errs(f"{mid} cost", m.get("cost", {}))
+    return errs
+
 def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), adv_ids=frozenset()):
     aid = adv.get("id", "?")
     errs = []
@@ -317,6 +437,8 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
     errs += [f"{aid}: node_effect_pool has unknown power {p}" for p in adv.get("node_effect_pool", []) if p not in power_ids]
     if "node_effects" in adv and not isinstance(adv["node_effects"], bool):
         errs.append(f"{aid}: node_effects must be true or false")
+    if "stop_tiers" in adv and not isinstance(adv["stop_tiers"], bool):
+        errs.append(f"{aid}: stop_tiers must be true or false")
     for k, v in adv.get("enemy_scaling", {}).items():
         if k == "stats_from_powers":
             if not isinstance(v, dict):
@@ -380,8 +502,11 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
             if not opts:
                 errs.append(f"{where}: event needs options")
             for i, o in enumerate(opts):
-                errs += validate_reward(o.get("reward", {}), f"{where} option {i}", cards, power_ids, pools)
-                errs += [f"{where} option {i}: bad cost {k}" for k in o.get("cost", {}) if k not in ("gold", "nexus")]
+                errs += validate_event_option(o, f"{where} option {i}", cards, deck_ids, power_ids, pools)
+        if "tier" in n and n["tier"] not in STOP_TIERS:
+            errs.append(f"{where}: tier must be common, rare or epic")
+        if n["type"] == "trader" and "services" in n:
+            errs += validate_services(n["services"], where)
     starts = adv["start"].get("nodes", [])
     if not starts:
         errs.append(f"{aid}: no start nodes")
@@ -655,6 +780,18 @@ def validate_economy_extras(economy):
     errs = []
     for eco in economy:
         eid = eco.get("id", "?")
+        fw = eco.get("first_win", {})
+        errs += [f"{eid}: first_win unknown field {k}" for k in fw if k not in ("rewards", "per_difficulty")]
+        for k in ("rewards", "per_difficulty"):
+            errs += _bundle_errs(f"{eid} first_win {k}", fw.get(k, {}))
+        if not isinstance(eco.get("revive_full_health", False), bool):
+            errs.append(f"{eid}: revive_full_health must be true or false")
+        if eco.get("item_scope", "card") not in ("card", "all_copies"):
+            errs.append(f"{eid}: item_scope must be card or all_copies")
+        cb = eco.get("comeback", {})
+        errs += [f"{eid}: comeback unknown field {k}" for k in cb if k not in ("max_wins", "count", "rarity", "rerolls")]
+        if cb.get("rarity", "common") not in RARITIES:
+            errs.append(f"{eid}: comeback rarity must be a rarity")
         ru = eco.get("relic_upgrades", {})
         if ru:
             if not 1 <= int(ru.get("max_rank", 3)) <= 5:
@@ -750,6 +887,10 @@ def validate_pack(pack):
     errors += validate_modes(opt("modes"), {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")},
                              {a["id"] for a in opt("adventures")}, {r["id"] for r in opt("relics")})
     errors += validate_economy_extras(opt("economy"))
+    errors += validate_journeys(opt("journeys"), opt("adventures"), {c["id"] for c in opt("champions")})
+    errors += validate_marks(opt("marks"), {p["id"] for p in load(pack, "powers")["powers"]})
+    errors += validate_stops(opt("stops"), cards, {d["id"] for d in load(pack, "decks")["decks"]},
+                             {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")}, items)
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),
                                        load(pack, "encounters")["encounters"])
 
