@@ -237,6 +237,8 @@ def main(argv=None):
     ap.add_argument("--wait", type=int, default=600, help="seconds to wait for one picture")
     ap.add_argument("--key-from-network", action="store_true", help="send no key: a proxy on this network adds it")
     ap.add_argument("--dry-run", action="store_true", help="list what would be made, make nothing")
+    ap.add_argument("--include-game-art", action="store_true",
+                    help="with --out somewhere else, also make pictures the game's art folder already has (normally skipped)")
     args = ap.parse_args(argv)
 
     if not os.path.exists(args.csv):
@@ -250,7 +252,10 @@ def main(argv=None):
         rows = [r for r in rows if r["category"] in only]
     if redo:
         rows = [r for r in rows if r["id"] in redo]
-    todo = [r for r in rows if r["id"] in redo or not existing(args.out, r["file"])]
+    game_art = os.path.join(ROOT, "art")
+    # A different --out starts empty, so also skip what the game already has (paying twice for a picture is easy to miss).
+    skip_dirs = [args.out] if args.include_game_art or os.path.abspath(args.out) == os.path.abspath(game_art) else [args.out, game_art]
+    todo = [r for r in rows if r["id"] in redo or not any(existing(d, r["file"]) for d in skip_dirs)]
     skipped = len(rows) - len(todo)
     if args.sample:
         todo = sample(todo, args.sample)

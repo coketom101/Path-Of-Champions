@@ -35,7 +35,10 @@
         "base:champ_hollis",
         "base:champ_vesna",
         "base:champ_caius",
-        "base:champ_tibbet"
+        "base:champ_tibbet",
+        "base:champ_garrow",
+        "base:champ_ilse",
+        "base:champ_kettu"
       ],
       "start": {
         "nexus": 20,
@@ -196,7 +199,24 @@
           "base:whistle_up",
           "base:burrow_warren",
           "base:thicket_elder",
-          "base:swarming_bite"
+          "base:swarming_bite",
+          "base:summit_horn",
+          "base:cairn_oath",
+          "base:sentinels_ward",
+          "base:pass_collapse",
+          "base:watchfire_cairn",
+          "base:matins_novice",
+          "base:sunrise_charge",
+          "base:bellrope_acolyte",
+          "base:long_shadow",
+          "base:sunrise_vigil",
+          "base:shellback_hermit",
+          "base:deep_rains",
+          "base:stonebloom",
+          "base:barrowback_titan",
+          "base:quake_stride",
+          "base:cairn_echo",
+          "base:roll_call"
         ],
         "powers": [
           "base:power_vanguard",
@@ -501,7 +521,10 @@
         "base:champ_hollis",
         "base:champ_vesna",
         "base:champ_caius",
-        "base:champ_tibbet"
+        "base:champ_tibbet",
+        "base:champ_garrow",
+        "base:champ_ilse",
+        "base:champ_kettu"
       ],
       "start": {
         "nexus": 20,
@@ -662,7 +685,24 @@
           "base:whistle_up",
           "base:burrow_warren",
           "base:thicket_elder",
-          "base:swarming_bite"
+          "base:swarming_bite",
+          "base:summit_horn",
+          "base:cairn_oath",
+          "base:sentinels_ward",
+          "base:pass_collapse",
+          "base:watchfire_cairn",
+          "base:matins_novice",
+          "base:sunrise_charge",
+          "base:bellrope_acolyte",
+          "base:long_shadow",
+          "base:sunrise_vigil",
+          "base:shellback_hermit",
+          "base:deep_rains",
+          "base:stonebloom",
+          "base:barrowback_titan",
+          "base:quake_stride",
+          "base:cairn_echo",
+          "base:roll_call"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1166,7 +1206,10 @@
         "base:champ_hollis",
         "base:champ_vesna",
         "base:champ_caius",
-        "base:champ_tibbet"
+        "base:champ_tibbet",
+        "base:champ_garrow",
+        "base:champ_ilse",
+        "base:champ_kettu"
       ],
       "start": {
         "nexus": 20,
@@ -1328,7 +1371,24 @@
           "base:whistle_up",
           "base:burrow_warren",
           "base:thicket_elder",
-          "base:swarming_bite"
+          "base:swarming_bite",
+          "base:summit_horn",
+          "base:cairn_oath",
+          "base:sentinels_ward",
+          "base:pass_collapse",
+          "base:watchfire_cairn",
+          "base:matins_novice",
+          "base:sunrise_charge",
+          "base:bellrope_acolyte",
+          "base:long_shadow",
+          "base:sunrise_vigil",
+          "base:shellback_hermit",
+          "base:deep_rains",
+          "base:stonebloom",
+          "base:barrowback_titan",
+          "base:quake_stride",
+          "base:cairn_echo",
+          "base:roll_call"
         ],
         "powers": [
           "base:power_vanguard",
@@ -1799,7 +1859,10 @@
         "base:champ_hollis",
         "base:champ_vesna",
         "base:champ_caius",
-        "base:champ_tibbet"
+        "base:champ_tibbet",
+        "base:champ_garrow",
+        "base:champ_ilse",
+        "base:champ_kettu"
       ],
       "start": {
         "nexus": 20,
@@ -1960,7 +2023,24 @@
           "base:whistle_up",
           "base:burrow_warren",
           "base:thicket_elder",
-          "base:swarming_bite"
+          "base:swarming_bite",
+          "base:summit_horn",
+          "base:cairn_oath",
+          "base:sentinels_ward",
+          "base:pass_collapse",
+          "base:watchfire_cairn",
+          "base:matins_novice",
+          "base:sunrise_charge",
+          "base:bellrope_acolyte",
+          "base:long_shadow",
+          "base:sunrise_vigil",
+          "base:shellback_hermit",
+          "base:deep_rains",
+          "base:stonebloom",
+          "base:barrowback_titan",
+          "base:quake_stride",
+          "base:cairn_echo",
+          "base:roll_call"
         ],
         "powers": [
           "base:power_vanguard",
@@ -2405,7 +2485,10 @@
         "base:champ_hollis",
         "base:champ_vesna",
         "base:champ_caius",
-        "base:champ_tibbet"
+        "base:champ_tibbet",
+        "base:champ_garrow",
+        "base:champ_ilse",
+        "base:champ_kettu"
       ],
       "start": {
         "nexus": 20,
@@ -2567,7 +2650,24 @@
           "base:whistle_up",
           "base:burrow_warren",
           "base:thicket_elder",
-          "base:swarming_bite"
+          "base:swarming_bite",
+          "base:summit_horn",
+          "base:cairn_oath",
+          "base:sentinels_ward",
+          "base:pass_collapse",
+          "base:watchfire_cairn",
+          "base:matins_novice",
+          "base:sunrise_charge",
+          "base:bellrope_acolyte",
+          "base:long_shadow",
+          "base:sunrise_vigil",
+          "base:shellback_hermit",
+          "base:deep_rains",
+          "base:stonebloom",
+          "base:barrowback_titan",
+          "base:quake_stride",
+          "base:cairn_echo",
+          "base:roll_call"
         ],
         "powers": [
           "base:power_vanguard",
@@ -3044,7 +3144,10 @@
         "base:champ_hollis",
         "base:champ_vesna",
         "base:champ_caius",
-        "base:champ_tibbet"
+        "base:champ_tibbet",
+        "base:champ_garrow",
+        "base:champ_ilse",
+        "base:champ_kettu"
       ],
       "start": {
         "nexus": 20,
@@ -3205,7 +3308,24 @@
           "base:whistle_up",
           "base:burrow_warren",
           "base:thicket_elder",
-          "base:swarming_bite"
+          "base:swarming_bite",
+          "base:summit_horn",
+          "base:cairn_oath",
+          "base:sentinels_ward",
+          "base:pass_collapse",
+          "base:watchfire_cairn",
+          "base:matins_novice",
+          "base:sunrise_charge",
+          "base:bellrope_acolyte",
+          "base:long_shadow",
+          "base:sunrise_vigil",
+          "base:shellback_hermit",
+          "base:deep_rains",
+          "base:stonebloom",
+          "base:barrowback_titan",
+          "base:quake_stride",
+          "base:cairn_echo",
+          "base:roll_call"
         ],
         "powers": [
           "base:power_vanguard",
@@ -3525,7 +3645,10 @@
         "base:champ_hollis",
         "base:champ_vesna",
         "base:champ_caius",
-        "base:champ_tibbet"
+        "base:champ_tibbet",
+        "base:champ_garrow",
+        "base:champ_ilse",
+        "base:champ_kettu"
       ],
       "start": {
         "nexus": 20,
@@ -3687,7 +3810,24 @@
           "base:whistle_up",
           "base:burrow_warren",
           "base:thicket_elder",
-          "base:swarming_bite"
+          "base:swarming_bite",
+          "base:summit_horn",
+          "base:cairn_oath",
+          "base:sentinels_ward",
+          "base:pass_collapse",
+          "base:watchfire_cairn",
+          "base:matins_novice",
+          "base:sunrise_charge",
+          "base:bellrope_acolyte",
+          "base:long_shadow",
+          "base:sunrise_vigil",
+          "base:shellback_hermit",
+          "base:deep_rains",
+          "base:stonebloom",
+          "base:barrowback_titan",
+          "base:quake_stride",
+          "base:cairn_echo",
+          "base:roll_call"
         ],
         "powers": [
           "base:power_vanguard",

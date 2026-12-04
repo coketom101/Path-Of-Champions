@@ -59,3 +59,7 @@
 - Power Fantasy (2026-12-04): Normal-level numbers in the simulator are at champion level 1 with no stars or relics, so they are much lower than a progressed player would see. Pack champions are scaled too; the Astralab packs were already strong (all three won 7-10 of 10 Ashen Road runs on Normal, 10 of 10 on Mythic). Effects that set stats (set_stats) and Evolve's +2|+2 are not scaled. Card text shows printed numbers, not the scaled ones.
 - Windows build (2026-12-04): the .exe is not code-signed, so SmartScreen warns on first start ("More info" > "Run anyway"). Pictures live in the "art" folder beside the .exe, not in the .pck: moving the .exe alone loses them (the game still runs with drawn art). Saves use Godot's default folder (%APPDATA%\Godot\app_userdata\Path of Champions - Offline Edition), so a rename of config/name in project.godot would start fresh saves. The smoke test runs headless, so it does not cover the renderer, audio or input on a real Windows PC.
 
+
+## Roster batch 7 (2026-12-04)
+- Garrow is the weakest of the three in bot play: the AI does not try to keep him alone and will play support units or attack with Cairn Echoes. He is near the roster median anyway.
+- Ilse's First Light reads the round's card count when an effect resolves: a Fast or Slow spell played first loses its bonus if you play another card before it resolves.
