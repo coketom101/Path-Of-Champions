@@ -15,8 +15,10 @@ var items = {}
 var quests = {}
 var legend = {}
 var modes = {}
+var music = {}         # music tracks (src/content/music_library.gd plays them)
 var errors = []
 var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
+var music_files = {} # music id -> .ogg file of a pack track (file resolved against its pack folder)
 
 # Each kind loads from <kind>.json, then from every <kind>/*.json fragment in name order
 # (same file format). Fragments let parallel branches add content without editing the same file.
@@ -35,7 +37,7 @@ static func content_files(dir_path, kind) -> Array:
 	return out
 
 func load_pack(dir_path):
-	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes"]:
+	for kind in ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music"]:
 		for path in content_files(dir_path, kind):
 			_load_file(path, kind)
 	return errors.is_empty()
@@ -88,7 +90,7 @@ func ability_source(id) -> Variant:
 # Loads a player-made or imported pack. Its content is untrusted: each entry is validated against
 # the already-loaded content plus the pack itself, and only valid entries are added. Returns errors.
 # Order matters: an entry is checked only after the kinds it can refer to.
-const USER_KINDS = ["keywords", "cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests"]
+const USER_KINDS = ["music", "keywords", "cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests"]
 
 # `prefix`: when set, every id in the pack must start with it (a pack only adds content in its own namespace).
 func load_user_pack(dir_path, prefix = "") -> Array:
@@ -117,11 +119,15 @@ func load_user_pack(dir_path, prefix = "") -> Array:
 	for kind in USER_KINDS:
 		for id in incoming[kind].keys():
 			var errs = checker.validate(kind, incoming[kind][id], incoming)
+			if errs.is_empty() and kind == "music" and not FileAccess.file_exists("%s/%s" % [dir_path, incoming[kind][id]["file"]]):
+				errs = ["music %s: file %s not found in the pack" % [id, incoming[kind][id]["file"]]]
 			if errs.is_empty():
 				get(kind)[id] = incoming[kind][id]
 				var look = incoming[kind][id].get("art", {})
 				if kind == "cards" and typeof(look) == TYPE_DICTIONARY and look.has("image"):
 					art_files[id] = "%s/%s" % [dir_path, look["image"]]
+				if kind == "music":
+					music_files[id] = "%s/%s" % [dir_path, incoming[kind][id]["file"]]
 			else:
 				problems.append_array(errs)
 				incoming[kind].erase(id)

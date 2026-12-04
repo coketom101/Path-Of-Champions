@@ -209,6 +209,11 @@ func show_menu():
 	UITheme.heading(mark, 12, UITheme.FAINT, 5, 600)
 	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
 	mark.position = Vector2(1000, 762)
+	var cr = ui._add_button(page, "Credits", show_credits)
+	cr.flat = true
+	cr.add_theme_font_size_override("font_size", 12)
+	cr.add_theme_color_override("font_color", UITheme.FAINT)
+	cr.position = Vector2(860, 754)
 	ui.render_count += 1
 
 func _relic_count():
@@ -861,6 +866,7 @@ func _on_quest_filter(f):
 
 func _on_claim(id):
 	var levels = ui.goals.claim(id)
+	ui.sfx("reward")
 	ui.message = "Claimed %s." % db().quests[id]["name"]
 	if not levels.is_empty():
 		ui.message += "  Legend level %d!" % int(levels[-1])
@@ -1206,7 +1212,13 @@ func show_settings():
 			ui.save_profile()
 			ui.apply_settings())
 		slider.drag_ended.connect(func(_c): if opt[0] == "sfx_volume": ui.sound.play("summon"))
-	ui._add_label(v, "Every sound and the music are made by the game itself; nothing is downloaded.", 12, UITheme.DIM)
+	var music_row = HBoxContainer.new()
+	music_row.add_theme_constant_override("separation", 8)
+	v.add_child(music_row)
+	var tracks = ui.music_lib.credits().size() if ui.music_lib != null else 0
+	ui._add_label(music_row, ("%d music tracks and the sound effects are all free to use (see Credits)." % tracks) if tracks > 0
+		else "No music files found, so the game plays its own generated music.", 12, UITheme.DIM)
+	ui._add_button(music_row, "Credits", show_credits)
 	UITheme.caption(ui._add_label(v, "ART", 13))
 	var counts = ArtFolder.count()
 	var total = 0
@@ -1228,6 +1240,65 @@ func show_settings():
 	fs.toggled.connect(func(on): set_setting("fullscreen", on))
 	fs_row.add_child(fs)
 	ui.render_count += 1
+
+# ---------- credits ----------
+# Everyone whose work ships with the game: the music (from the loaded music content, packs included).
+func show_credits():
+	ui.screen = "credits"
+	var page = _header("Credits")
+	var scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(scroll)
+	var v = VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 6)
+	scroll.add_child(v)
+	UITheme.caption(ui._add_label(v, "MUSIC", 13))
+	var lines = credit_lines()
+	if lines.is_empty():
+		ui._add_label(v, "No music tracks are loaded.", 13, UITheme.DIM)
+	ui._add_label(v, "Every track is free to use. CC0 tracks need no credit, but these composers deserve one. Thank you!", 12, UITheme.DIM)
+	for line in lines:
+		var row = VBoxContainer.new()
+		row.add_theme_constant_override("separation", 0)
+		v.add_child(row)
+		ui._add_label(row, line[0], 15, UITheme.TEXT)
+		ui._add_label(row, line[1], 12, UITheme.DIM)
+	UITheme.caption(ui._add_label(v, "SOUND EFFECTS", 13))
+	ui._add_label(v, "From these free CC0 sound packs, trimmed and levelled for the game. Anything else you hear is made by the game's own code.", 12, UITheme.DIM)
+	for line in sfx_credit_lines():
+		var row = VBoxContainer.new()
+		row.add_theme_constant_override("separation", 0)
+		v.add_child(row)
+		ui._add_label(row, line[0], 15, UITheme.TEXT)
+		ui._add_label(row, line[1], 12, UITheme.DIM)
+	UITheme.caption(ui._add_label(v, "ART", 13))
+	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game. Font: Cinzel, SIL Open Font License.", 12, UITheme.DIM)
+	ui.render_count += 1
+
+# [title line, detail line] for each music piece: "Title - Author", "Licence - used for - source".
+func credit_lines():
+	var out = []
+	if ui.music_lib == null:
+		return out
+	for c in ui.music_lib.credits():
+		var uses = ", ".join(PackedStringArray(c["used_for"].map(func(u): return str(u).replace("_", " "))))
+		var bits = [str(c["license"])]
+		if uses != "":
+			bits.append(uses)
+		if str(c["source_url"]) != "":
+			bits.append(str(c["source_url"]))
+		out.append(["%s  -  %s" % [c["name"], c["author"]], "   -   ".join(PackedStringArray(bits))])
+	return out
+
+# [title line, detail line] for each sound pack in assets/sfx/sfx.json.
+func sfx_credit_lines():
+	var out = []
+	for c in ui.Sound.manifest().get("credits", []):
+		out.append(["%s  -  %s" % [c.get("title", ""), c.get("author", "")], "%s   -   %s   -   %s" % [c.get("license", ""),
+			", ".join(PackedStringArray(c.get("used_for", []))), c.get("source_url", "")]])
+	return out
 
 # "x1 - win: 10 fragments, 15 gemstones - per battle: 2 fragments"
 static func economy_summary(eco):

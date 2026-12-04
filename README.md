@@ -6,6 +6,10 @@ Fan-made, offline roguelike card game. All current cards are original placeholde
 
 Font: Cinzel (c) The Cinzel Project Authors, SIL Open Font License 1.1 (assets/fonts/Cinzel-OFL.txt). All other visuals are drawn in code.
 
+Music: 28 CC0 tracks from OpenGameArt by Joth, RandomMind, cynicmusic, nene, Umplix, Kistol, HydroGene, yd, Thimras, Spring Spring, CodeManu, CleytonKauffman, TAD, Emma_MA and qubodup. Full list with titles and sources: assets/music/CREDITS.md, and the in-game Credits screen (main menu, bottom right).
+
+Sound effects: CC0 packs from OpenGameArt by Kenney, rubberduck, JaggedStone, StarNinjas, lentikula and untamedpixels (collection). List: assets/sfx/CREDITS.md and the Credits screen.
+
 ## Run (Windows)
 1. Download Godot 4 (standard build, 4.3 or newer; tested target 4.7.2).
 2. Open Godot, Import, choose `project.godot`, press F5.
@@ -31,7 +35,7 @@ Font: Cinzel (c) The Cinzel Project Authors, SIL Open Font License 1.1 (assets/f
 - Cards: the card library, with filters for cost, region, type, rarity, set and keyword, grouping and card sizes. Click a card for its details. The Deckbuilder tab makes your own decks (up to 3 copies of a card and 6 champions, aim for 40 cards), with a mana curve and deck codes to share; your decks can be played at once.
 - Battles: Play local puts any two decks against each other, vs the bot (Easy, Normal, Hard and a style) or hotseat. Simulation has two bots play many seeded games and shows win rates, game length, Nexus damage and which cards won. History lists your finished battles (filter by deck, kind and result) and plays any of them back.
 - In battle: Speed (slow to instant), Skip (the enemy's moves or the rest of a replay), FX (full, reduced, off) and Sound are in the top bar. Set battles are fixed fights; "The Keeper of Hours" uses equipment and landmarks.
-- In battle: Undo and Redo in the top bar (in adventures only with the setting on), Auto pass under the ring, and hovering a card shows it enlarged with its keywords explained. Effects and music volume are in Settings.
+- In battle: Undo and Redo in the top bar (in adventures only with the setting on), Auto pass under the ring, and hovering a card shows it enlarged with its keywords explained. Effects and music volume are in Settings. Music changes with the screen (menu, map, battle, boss, shop, healer, victory and defeat) and crossfades; adventures have regional map music.
 - Green border: you can use it now. Blue: valid target. Gold: selected. Orange: attacking, blocking or marked.
 - Equipment or targeted spell: click the card, then a blue target.
 - The round ring on the right is the main action: Pass, End round, Attack, Block, Keep hand, Continue. Extra actions appear under it.

@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "music": [
+    {
+      "id": "base:music_menu_main",
+      "name": "Fantasy Orchestral Theme",
+      "author": "Joth",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/fantasy-orchestral-theme",
+      "file": "core/menu_main.ogg",
+      "slots": [
+        "menu"
+      ]
+    },
+    {
+      "id": "base:music_adventure_map",
+      "name": "Medieval: Exploration",
+      "author": "RandomMind",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/medieval-exploration",
+      "file": "core/adventure_map.ogg",
+      "slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_battle_normal_a",
+      "name": "Battle Theme A",
+      "author": "cynicmusic",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/battle-theme-a",
+      "file": "core/battle_normal_a.ogg",
+      "slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_battle_normal_b",
+      "name": "Medieval: Battle",
+      "author": "RandomMind",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/medieval-battle",
+      "file": "core/battle_normal_b.ogg",
+      "slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_battle_boss",
+      "name": "Boss Battle #2 [Symphonic Metal]",
+      "author": "nene",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/boss-battle-2-symphonic-metal",
+      "file": "core/battle_boss.ogg",
+      "slots": [
+        "boss"
+      ],
+      "loop_offset": 39.724
+    },
+    {
+      "id": "base:music_battle_final_boss",
+      "name": "The Final Mega Boss",
+      "author": "Umplix",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/the-final-mega-boss",
+      "file": "core/battle_final_boss.ogg",
+      "slots": [
+        "final_boss"
+      ]
+    },
+    {
+      "id": "base:music_stinger_victory",
+      "name": "Medieval: Victory Theme",
+      "author": "RandomMind",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/medieval-victory-theme",
+      "file": "core/stinger_victory.ogg",
+      "slots": [
+        "victory"
+      ],
+      "loop": false
+    },
+    {
+      "id": "base:music_stinger_defeat",
+      "name": "Medieval: Defeat Theme",
+      "author": "RandomMind",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/medieval-defeat-theme",
+      "file": "core/stinger_defeat.ogg",
+      "slots": [
+        "defeat"
+      ],
+      "loop": false
+    },
+    {
+      "id": "base:music_shop",
+      "name": "Medieval: The Old Tower Inn (loop version)",
+      "author": "RandomMind",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/medieval-the-old-tower-inn",
+      "file": "core/shop.ogg",
+      "slots": [
+        "shop"
+      ]
+    },
+    {
+      "id": "base:music_healer",
+      "name": "Cathedral",
+      "author": "Umplix",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/cathedral-0",
+      "file": "core/healer.ogg",
+      "slots": [
+        "healer"
+      ]
+    },
+    {
+      "id": "base:music_region_frost",
+      "name": "Snowfall (looped version)",
+      "author": "Kistol",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/snowfall",
+      "file": "regional/region_frost.ogg",
+      "regions": [
+        "Frostmere",
+        "Frost"
+      ]
+    },
+    {
+      "id": "base:music_region_haunted",
+      "name": "Dark Forest Theme",
+      "author": "cynicmusic",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/dark-forest-theme",
+      "file": "regional/region_haunted.ogg",
+      "regions": [
+        "Haunted"
+      ]
+    },
+    {
+      "id": "base:music_region_depths",
+      "name": "JRPG - End Dungeon",
+      "author": "HydroGene",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/jrpg-end-dungeon",
+      "file": "regional/region_depths.ogg",
+      "regions": [
+        "The Rift",
+        "Depths"
+      ]
+    },
+    {
+      "id": "base:music_region_desert",
+      "name": "Desert theme",
+      "author": "yd",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/desert-theme",
+      "file": "regional/region_desert.ogg",
+      "regions": [
+        "Desert"
+      ]
+    },
+    {
+      "id": "base:music_region_coast",
+      "name": "A sailor's chant",
+      "author": "Thimras",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/a-sailors-chant",
+      "file": "regional/region_coast.ogg",
+      "regions": [
+        "Coast"
+      ]
+    },
+    {
+      "id": "base:music_region_war",
+      "name": "War Theme (ver 2)",
+      "author": "Spring Spring",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/war-theme",
+      "file": "regional/region_war.ogg",
+      "regions": [
+        "Ashfall Keep",
+        "War"
+      ],
+      "adventures": [
+        "base:adv_ashen_road",
+        "base:adv_nightmare_ashen_road"
+      ]
+    },
+    {
+      "id": "base:music_menu_a_legend_will_rise",
+      "name": "A Legend Will Rise (Orchestral)",
+      "author": "CodeManu",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/a-legend-will-rise-orchestral",
+      "file": "alternates/menu_a_legend_will_rise.ogg",
+      "slots": [
+        "menu"
+      ]
+    },
+    {
+      "id": "base:music_menu_ubermensch_loop",
+      "name": "Übermensch [Main Menu] (Epic Main Menu Theme ~ Loop)",
+      "author": "CleytonKauffman",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/epic-main-menu-theme-loop",
+      "file": "alternates/menu_ubermensch_loop.ogg",
+      "slots": [
+        "menu"
+      ]
+    },
+    {
+      "id": "base:music_map_once_upon_a_time",
+      "name": "Once Upon a Time (loop)",
+      "author": "TAD",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/once-upon-a-time-loop",
+      "file": "alternates/map_once_upon_a_time.ogg",
+      "slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_map_treasure_hunter",
+      "name": "Treasure Hunter",
+      "author": "TAD",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/treasure-hunter",
+      "file": "alternates/map_treasure_hunter.ogg",
+      "slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_battle_determined_pursuit",
+      "name": "Determined Pursuit (epic orchestra loop)",
+      "author": "Emma_MA",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/determined-pursuit-epic-orchestra-loop",
+      "file": "alternates/battle_determined_pursuit.ogg",
+      "slots": [
+        "battle",
+        "boss"
+      ]
+    },
+    {
+      "id": "base:music_battle_swordfight",
+      "name": "Swordfight",
+      "author": "Kistol",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/swordfight",
+      "file": "alternates/battle_swordfight.ogg",
+      "slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_boss_fall_of_nightmares",
+      "name": "Fall of Nightmares [Epic, Orchestral]",
+      "author": "nene",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/fall-of-nightmares-epic-orchestral",
+      "file": "alternates/boss_fall_of_nightmares.ogg",
+      "slots": [
+        "boss"
+      ]
+    },
+    {
+      "id": "base:music_stinger_victory_fanfare",
+      "name": "Victory Fanfare Short",
+      "author": "cynicmusic",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/victory-fanfare-short",
+      "file": "alternates/stinger_victory_fanfare.ogg",
+      "slots": [
+        "victory"
+      ],
+      "loop": false
+    },
+    {
+      "id": "base:music_shop_market_day",
+      "name": "Medieval: Market Day (loop version)",
+      "author": "RandomMind",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/medieval-market-day",
+      "file": "alternates/shop_market_day.ogg",
+      "slots": [
+        "shop"
+      ]
+    },
+    {
+      "id": "base:music_healer_a_fallen_dawn",
+      "name": "A Fallen Dawn",
+      "author": "Umplix",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/a-fallen-dawn",
+      "file": "alternates/healer_a_fallen_dawn.ogg",
+      "slots": [
+        "healer"
+      ]
+    },
+    {
+      "id": "base:music_healer_lament",
+      "name": "Fantasy: Lament for a Warrior's Soul (reupload)",
+      "author": "RandomMind",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/fantasy-lament-for-a-warriors-soul",
+      "file": "alternates/healer_lament.ogg",
+      "slots": [
+        "healer"
+      ]
+    },
+    {
+      "id": "base:music_region_dark_shrine",
+      "name": "Dark Shrine Loop",
+      "author": "qubodup (remix of yd's \"Shrine\")",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/dark-shrine-loop",
+      "file": "alternates/region_dark_shrine.ogg",
+      "regions": [
+        "Haunted"
+      ]
+    }
+  ]
+}

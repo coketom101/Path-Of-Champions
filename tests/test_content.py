@@ -247,3 +247,61 @@ def test_fragments_merge(tmp_path):
     (tmp_path / "cards" / "a.json").write_text(json.dumps({"schema_version": 1, "cards": [{"id": "t:b"}]}))
     assert [f.name for f in content_files(tmp_path, "cards")] == ["cards.json", "a.json", "b.json"]
     assert [c["id"] for c in load(tmp_path, "cards")["cards"]] == ["t:a", "t:b", "t:c"]
+
+# ---------- music ----------
+from validate_content import validate_music, MUSIC_SLOTS
+
+def music_doc():
+    return load(PACK, "music")["music"]
+
+def test_music_files_are_listed_imported_and_small():
+    music = music_doc()
+    listed = {m["file"] for m in music}
+    folder = ROOT / "assets/music"
+    on_disk = {p.relative_to(folder).as_posix() for p in folder.rglob("*.ogg")}
+    assert listed == on_disk, "every .ogg in assets/music is a track in music.json and the other way round"
+    for f in on_disk:
+        assert (folder / (f + ".import")).is_file(), f"{f} needs its .import file so it is exported with the game"
+    total = sum(p.stat().st_size for p in folder.rglob("*.ogg"))
+    assert total < 30 * 1024 * 1024, f"music is {total / 1e6:.1f} MB; keep the repo small (re-encode at a lower quality)"
+    assert len(music) >= 28 and all(m["license"] == "CC0" for m in music)
+    for slot in MUSIC_SLOTS:
+        assert any(slot in m.get("slots", []) for m in music), f"slot {slot} has a track"
+    stingers = [m for m in music if set(m.get("slots", [])) & {"victory", "defeat"}]
+    assert stingers and all(m.get("loop") is False for m in stingers), "stingers play once"
+    assert any(m.get("loop_offset", 0) > 0 for m in music if "boss" in m.get("slots", [])), "the boss track has an intro before its loop"
+
+def test_music_checks():
+    music = music_doc()
+    folder = ROOT / "assets/music"
+    bad = copy.deepcopy(music)
+    bad[0]["slots"] = ["lobby"]
+    bad[1]["file"] = "../secret.ogg"
+    bad[2]["license"] = "All rights reserved"
+    bad[3]["extra"] = 1
+    errs = validate_music(bad, folder)
+    assert any("unknown slot lobby" in e for e in errs)
+    assert any("../secret.ogg" in e for e in errs)
+    assert any("All rights reserved" in e for e in errs)
+    assert any("unknown field extra" in e for e in errs)
+    adv = {"id": "x:adv", "music": {"boss": "base:music_nope", "map": music[0]["id"], "region": "Frost"},
+           "nodes": [{"id": "a", "music": "final_boss"}, {"id": "b", "music": "base:music_gone"}]}
+    errs = validate_music(music, folder, [adv], [{"id": "x:enc", "music": "boss"}, {"id": "x:enc2", "music": 3}])
+    assert any("base:music_nope" in e for e in errs) and any("base:music_gone" in e for e in errs) and any("x:enc2" in e for e in errs)
+    assert not any("x:enc:" in e or "node a" in e for e in errs)
+    assert validate_music(music, folder) == []
+
+# ---------- sound effects ----------
+def test_sound_effect_files_are_listed_imported_and_credited():
+    folder = ROOT / "assets/sfx"
+    doc = json.loads((folder / "sfx.json").read_text(encoding="utf-8"))
+    listed = {f for files in doc["sounds"].values() for f in files}
+    on_disk = {p.name for p in folder.glob("*.ogg")}
+    assert listed == on_disk, "every sound file is used and every used file exists"
+    assert all((folder / (f + ".import")).is_file() for f in on_disk), "sound files are imported so they export"
+    assert sum((folder / f).stat().st_size for f in on_disk) < 2 * 1024 * 1024, "sound effects stay small"
+    for name in ("click", "draw", "play", "summon", "spell_burst", "spell_fast", "spell_slow", "attack", "block", "hit",
+                 "nexus", "death", "level_up", "reward", "buy", "map_move"):
+        assert doc["sounds"].get(name), f"{name} has files"
+    assert doc["credits"] and all(c["license"] == "CC0" and c["source_url"].startswith("https://opengameart.org/content/") for c in doc["credits"])
+    assert (folder / "CREDITS.md").is_file()

@@ -21,6 +21,8 @@ const PackManager = preload("res://src/packs/pack_manager.gd")
 const PacksScreen = preload("res://src/ui/packs_screen.gd")
 const CardsScreen = preload("res://src/ui/cards_screen.gd")
 const Sound = preload("res://src/ui/sound.gd")
+const MusicPlayer = preload("res://src/ui/music_player.gd")
+const MusicLibrary = preload("res://src/content/music_library.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
@@ -73,7 +75,11 @@ var sandbox_ui = null
 var packs = null
 var packs_ui = null
 var cards_ui = null
-var sound = null         # Sound node: effects and music
+var sound = null         # Sound node: effects (and the generated pad when no music files are loaded)
+var music = null         # MusicPlayer node: the music tracks, crossfaded between screens
+var music_lib = null     # MusicLibrary over the loaded music content
+var battle_serial = 0    # counts battles started, so each battle (and its stinger) is a new music moment
+var _music_queued = false
 var log_seen = 0         # battle log lines already turned into sounds
 var over_sounded = false
 var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
@@ -95,6 +101,8 @@ func _ready():
 	theme = UITheme.build()
 	sound = Sound.new()
 	add_child(sound)
+	music = MusicPlayer.new()
+	add_child(music)
 	var bg = Starfield.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
@@ -141,6 +149,9 @@ func reload_content() -> Variant:
 	content_problems = packs.load_into(fresh)
 	db = fresh
 	base_db = base
+	music_lib = MusicLibrary.new(db)
+	if music != null:
+		music.library = music_lib
 	if progression != null:
 		progression.db = db
 	if goals != null:
@@ -297,6 +308,7 @@ func show_run():
 # Rebuilds the battle from its seed and replays saved actions, so a battle can be resumed.
 func start_run_battle():
 	_reset_animation_memory()
+	battle_serial += 1
 	watching = false
 	skip_pending = false
 	redo_stack = []
@@ -366,6 +378,7 @@ func start_game(id, seed_value = -1):
 # Starts a battle from any encounter-shaped config (studio playtests use this directly).
 func start_config(enc, seed_value = -1):
 	_reset_animation_memory()
+	battle_serial += 1
 	ME = 0
 	FOE = 1
 	ai_enabled = not enc.get("hotseat", false)
@@ -441,10 +454,13 @@ func apply_settings():
 	var settings = profile.get("settings", {})
 	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
 	if sound != null:
+		sound.pad_enabled = music_lib == null or not music_lib.has_music()
 		if settings.get("muted", false):
 			sound.set_volumes(0, 0)
 		else:
 			sound.set_volumes(settings.get("sfx_volume", 70), settings.get("music_volume", 40))
+	if music != null:
+		music.set_volume(0 if settings.get("muted", false) else settings.get("music_volume", 40))
 	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
 		var want = DisplayServer.WINDOW_MODE_FULLSCREEN if settings.get("fullscreen", false) else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want and (want == DisplayServer.WINDOW_MODE_FULLSCREEN or DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN):
@@ -863,11 +879,13 @@ func _action_sound(action):
 			var i = int(action.get("index", -1))
 			if game != null and i >= 0 and i < game.players[p]["hand"].size():
 				var t = game.card(game.players[p]["hand"][i]).get("type", "unit")
-				return "spell" if t == "spell" else ("play" if t == "equipment" else "summon")
+				if t == "spell":
+					return Sound.spell_sound(game.card(game.players[p]["hand"][i]).get("speed", ""))
+				return "play" if t == "equipment" else "summon"
 		"attack":
 			return "attack"
 		"block":
-			return "attack" if not action.get("blocks", {}).is_empty() else ""
+			return "block" if not action.get("blocks", {}).is_empty() else ""
 		"mulligan":
 			return "draw"
 		"choose":
@@ -912,7 +930,9 @@ func _sounds_from_changes():
 	log_seen = game.log_lines.size()
 	if game.phase == "over" and not over_sounded:
 		over_sounded = true
-		sound.play("victory" if game.winner == ME else "defeat")
+		# with music loaded, the victory and defeat stingers are the sound of the result
+		if music_lib == null or not music_lib.has_music():
+			sound.play("victory" if game.winner == ME else "defeat")
 
 func _do(action):
 	if watching:
@@ -926,9 +946,60 @@ func _do(action):
 		selected_hand = -1
 	_advance()
 
+# A sound effect from a screen (adventure stops, rewards, the shop).
+func sfx(name):
+	if sound != null:
+		sound.play(name)
+
+# ---------- music ----------
+# Screens ask for music whenever they redraw; the check runs once at the end of the frame, after the screen has
+# set ui.screen and the run status. The same moment (key) never restarts its track.
+func _queue_music():
+	if _music_queued or not is_inside_tree():
+		return
+	_music_queued = true
+	call_deferred("update_music")
+
+func update_music():
+	_music_queued = false
+	if music == null or music_lib == null:
+		return
+	var req = music_request()
+	if req["key"] == music.current_key or (not music.pending.is_empty() and music.pending["key"] == req["key"]):
+		return
+	music.request(req["key"], music_lib.track_for(req["ctx"]), req["wait"])
+
+# What should play now: {key, ctx (for MusicLibrary.track_for), wait (true: let a stinger finish first)}.
+func music_request() -> Dictionary:
+	var adv = run.adventure() if run != null else {}
+	var aid = str(adv.get("id", run.state.get("adventure", "") if run != null else ""))
+	if screen == "combat" and game != null:
+		if game.phase == "over":
+			var slot = "victory" if game.winner == ME else "defeat"
+			return {"key": "%s:%d" % [slot, battle_serial], "ctx": {"slot": slot, "adventure": adv}, "wait": false}
+		var ctx = {"slot": "battle", "adventure": adv}
+		if run != null and run.state.get("status", "") == "combat":
+			var node = run.current_node()
+			ctx["node"] = node
+			ctx["slot"] = MusicLibrary.battle_slot(adv, node)
+		else:
+			ctx["encounter"] = battle_config
+		return {"key": "battle:%d" % battle_serial, "ctx": ctx, "wait": false}
+	if screen == "adventure" and run != null:
+		var status = run.state.get("status", "map")
+		match status:
+			"shop", "healer":
+				return {"key": "%s:%s" % [status, aid], "ctx": {"slot": status, "adventure": adv}, "wait": true}
+			"won", "lost":
+				var slot = "victory" if status == "won" else "defeat"
+				return {"key": "%s:%d" % [slot, battle_serial], "ctx": {"slot": slot, "adventure": adv}, "wait": true}
+		return {"key": "map:" + aid, "ctx": {"slot": "map", "adventure": adv}, "wait": true}
+	return {"key": "menu", "ctx": {"slot": "menu"}, "wait": true}
+
 # ---------- widgets ----------
 func _clear_screen():
 	set_mood("screen")
+	_queue_music()
 	for child in screen_root.get_children():
 		child.hide()
 		child.queue_free()
