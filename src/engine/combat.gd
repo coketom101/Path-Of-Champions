@@ -26,6 +26,7 @@ var next_uid = 1
 var events = []         # pending triggered abilities
 var history = []        # applied actions, for replay
 var log_lines = []
+var first_attacker = 0  # who has the attack token in round 1 (0 you, 1 the enemy); it alternates after
 var fx = []              # what happened, for the UI's animations: {t: play|cast|strike, ...}; not game state
 var error = ""
 var max_effect_steps = 500
@@ -45,7 +46,7 @@ func _init(card_db, seed_value = 1):
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error"]
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -70,6 +71,9 @@ func setup(config):
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [],
 			"persist": _persist(s.get("persist", {}))})
 	sandbox = config.get("sandbox", false)
+	# config "first": 0 (you, the default), 1 (the enemy) or "random" (decided by the seed)
+	var first = config.get("first", 0)
+	first_attacker = rng.next_int(2) if str(first) == "random" else clamp(int(first), 0, 1)
 	# Optional starting state (encounters and sandbox): gems at round 1, spell mana, fixed hand, starting board.
 	for p in range(2):
 		var s = config["player" if p == 0 else "enemy"]
@@ -1342,7 +1346,7 @@ func _check_winner():
 # ---------- rounds ----------
 func _start_round():
 	round_num += 1
-	var attacker = (round_num - 1) % 2
+	var attacker = (round_num - 1 + first_attacker) % 2
 	passes = 0
 	phase = "main"
 	priority = attacker

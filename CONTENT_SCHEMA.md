@@ -47,6 +47,7 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 Node: id, type, name, x (column), y (row), next [node ids; empty = final node], description.
 Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion choice; reward {choose: "champion", count, copies, pool}), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}).
 - enemy: deck or cards, nexus, powers, personality, items [{card, item}]; 0.17: gems, spell_mana, hand [card ids], board [card ids]; 0.22: ai_level (easy, normal, hard; overrides the player's Enemy AI setting).
+- 0.28 battle setup (encounters and the sandbox): `first` on the encounter: 0 (you attack first, the default), 1 (the enemy does) or "random" (decided by the seed). `no_shuffle: true` on a side keeps that deck in list order, top card first.
 - reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card", "power", "relic", "item" or "champion"), count, pool, copies (champion cards added by a support champion, 1-3, default 2).
 - pools: a pool named `champions` limits support champion offers (default: every champion except yours and any already in the deck).
 - start: revives and rerolls can also be set here (added to the champion's level bonuses).

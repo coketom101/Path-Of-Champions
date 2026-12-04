@@ -79,6 +79,8 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
             if not 1 <= n <= MAX_COPIES:
                 errors.append(f"{d['id']}: bad copy count for {cid}")
     for enc in encounters:
+        if enc.get("first", 0) not in (0, 1, "random"):
+            errors.append(f"{enc['id']}: first must be 0 (you), 1 (the enemy) or \"random\"")
         for side in ("player", "enemy"):
             s = enc[side]
             if s["deck"] not in deck_ids:

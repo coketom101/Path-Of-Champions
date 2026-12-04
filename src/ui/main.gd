@@ -984,7 +984,7 @@ var nexus_widgets = [null, null]
 var board_rows = [null, null]
 var fx_before = {}      # BattleFx.snapshot at the previous render
 var fx_seen = 0         # how much of game.fx the last render has shown
-var fx_game = 0         # instance id of the battle fx_seen belongs to
+var fx_game = null      # the battle fx_seen belongs to
 var last_fx_plan = []   # the animation steps of the latest render (tests read it)
 
 func _refresh():
@@ -1672,8 +1672,8 @@ func _float_number(parent, text, color):
 
 # Animations for what changed since the last render (see battle_fx.gd).
 func _plan_fx(old_rects):
-	if fx_game != game.get_instance_id():
-		fx_game = game.get_instance_id()   # a new or rebuilt battle (undo, replay, restart): nothing to animate yet
+	if not is_same(fx_game, game):
+		fx_game = game   # a new or rebuilt battle (undo, replay, restart): nothing to animate yet
 		fx_seen = game.fx.size()
 		fx_before = {}
 	var events = game.fx.slice(fx_seen)
@@ -1698,7 +1698,7 @@ func _run_fx(steps, layer, widgets, old_rects, orbs):
 			center = (board_rows[0].get_global_rect().get_center() + board_rows[1].get_global_rect().get_center()) / 2.0
 		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center)
 
-func _fx_card(card_id, card_size):
+func _fx_card(card_id, card_size) -> Variant:
 	if game == null or not db.cards.has(card_id):
 		return null
 	var w = CardWidget.new()

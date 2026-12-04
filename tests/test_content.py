@@ -229,3 +229,12 @@ def test_art_generator_openai_backend(tmp_path, monkeypatch):
         finally:
             srv.shutdown()
         assert rc == 2 and len(seen) == 1
+
+
+def test_encounter_first_attacker_is_checked():
+    d = docs()
+    d[3][0]["first"] = "enemy"
+    assert any("first must be" in e for e in validate(*d))
+    for ok in (0, 1, "random"):
+        d[3][0]["first"] = ok
+        assert not any("first must be" in e for e in validate(*d))

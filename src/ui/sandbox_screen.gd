@@ -45,7 +45,33 @@ func battle_config():
 				c[side].erase(key)
 		if int(c[side].get("gems", 0)) == 0:
 			c[side].erase("gems")
+	if str(c.get("first", 0)) == "0":
+		c.erase("first")
 	return c
+
+# Who attacks first in round 1: you, the opponent, or the seed decides.
+const FIRST = [[0, "You"], [1, "Opponent"], ["random", "Random (seed)"]]
+
+func first_index():
+	var f = config.get("first", 0)
+	for i in range(FIRST.size()):
+		if str(FIRST[i][0]) == str(f):
+			return i
+	return 0
+
+func set_first(value):
+	config["first"] = value
+
+# Unshuffled decks: both sides draw in list order.
+func unshuffled():
+	return config["player"].get("no_shuffle", false)
+
+func set_unshuffled(on):
+	for side in ["player", "enemy"]:
+		if on:
+			config[side]["no_shuffle"] = true
+		else:
+			config[side].erase("no_shuffle")
 
 func start():
 	ui.show_tools = true
@@ -125,6 +151,24 @@ func _lab_tab(page):
 	hs.button_pressed = hotseat
 	hs.toggled.connect(func(on): hotseat = on)
 	bottom.add_child(hs)
+	var setup_row = HBoxContainer.new()
+	setup_row.add_theme_constant_override("separation", 12)
+	page.add_child(setup_row)
+	page.move_child(setup_row, bottom.get_index())
+	ui._add_label(setup_row, "Attacks first", 13, UITheme.DIM)
+	var first = OptionButton.new()
+	first.add_theme_font_override("font", ThemeDB.fallback_font)
+	for f in FIRST:
+		first.add_item(f[1])
+	first.selected = first_index()
+	first.item_selected.connect(func(i): set_first(FIRST[i][0]))
+	setup_row.add_child(first)
+	var order = CheckBox.new()
+	order.text = "Decks in list order (no shuffle)"
+	order.tooltip_text = "Each deck is drawn in the order it is listed, top card first, so a battle can be set up exactly"
+	order.button_pressed = unshuffled()
+	order.toggled.connect(set_unshuffled)
+	setup_row.add_child(order)
 	var gap = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom.add_child(gap)

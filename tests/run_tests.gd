@@ -4691,3 +4691,50 @@ func test_battle_animations_on_the_combat_screen():
 	ui.profile["settings"]["effects"] = "full"
 	ui.save_profile()
 	completed = true
+
+func test_who_goes_first_and_unshuffled_decks():
+	var list = ["base:recruit", "base:duelist", "base:moth", "base:troll", "base:brute", "base:ranger", "base:horror", "base:leech"]
+	var cfg = {"player": {"cards": list.duplicate(), "no_shuffle": true}, "enemy": {"cards": list.duplicate()}, "first": 1}
+	var g = Combat.new(db, 5)
+	g.setup(cfg)
+	check(g.players[0]["hand"] == list.slice(0, 4) and g.players[0]["deck"] == list.slice(4), "an unshuffled deck is drawn in list order")
+	g.apply({"type": "mulligan", "player": 0, "indices": []})
+	g.apply({"type": "mulligan", "player": 1, "indices": []})
+	check(g.round_num == 1 and g.priority == 1 and g.players[1]["attack_token"] and not g.players[0]["attack_token"], "first: 1 gives the enemy round 1")
+	g.apply({"type": "pass", "player": 1})
+	g.apply({"type": "pass", "player": 0})
+	check(g.round_num == 2 and g.players[0]["attack_token"] and g.priority == 0, "and it alternates")
+	check(g.clone().first_attacker == 1, "look-ahead copies keep it")
+	var seen = {}
+	for sd in range(1, 30):
+		var r = Combat.new(db, sd)
+		r.setup({"player": {"cards": list.duplicate()}, "enemy": {"cards": list.duplicate()}, "first": "random"})
+		var again = Combat.new(db, sd)
+		again.setup({"player": {"cards": list.duplicate()}, "enemy": {"cards": list.duplicate()}, "first": "random"})
+		check(r.first_attacker == again.first_attacker, "random first is decided by the seed")
+		seen[r.first_attacker] = true
+	check(seen.size() == 2, "both sides get to go first across seeds")
+	var plain = Combat.new(db, 5)
+	plain.setup({"player": {"cards": list.duplicate()}, "enemy": {"cards": list.duplicate()}})
+	check(plain.first_attacker == 0, "you go first by default")
+	# the sandbox lab sets both
+	var ui = make_studio_ui("sandbox_first")
+	ui.show_sandbox()
+	var sb = ui.sandbox_ui
+	sb.load_encounter("base:enc_hours")
+	sb.set_first(1)
+	sb.set_unshuffled(true)
+	sb.show()
+	var bc = sb.battle_config()
+	check(bc["first"] == 1 and bc["player"]["no_shuffle"] and bc["enemy"]["no_shuffle"], "the lab passes who goes first and unshuffled decks")
+	check(sb.first_index() == 1 and sb.unshuffled(), "and shows them")
+	sb.seed_value = 4
+	sb.start()
+	check(ui.game.first_attacker == 1, "the battle starts with the enemy attacking first")
+	var expect = db.materialize_all(db.deck_list(sb.config["player"]["deck"]))
+	if sb.config["player"].get("hand", []).is_empty():
+		check(ui.game.players[0]["hand"] == expect.slice(0, 4), "your opening hand is the top of your list")
+	sb.set_unshuffled(false)
+	sb.set_first(0)
+	check(not sb.battle_config()["player"].has("no_shuffle") and not sb.battle_config().has("first"), "defaults leave the config clean")
+	completed = true

@@ -344,6 +344,9 @@ func _deck(d, extra):
 		_err("the champion card must be in the deck")
 
 func _encounter(e, extra):
+	var first = e.get("first", 0)
+	if not (str(first) == "random" or (_is_int(first) and int(first) in [0, 1])):
+		_err("first must be 0 (you), 1 (the enemy) or \"random\"")
 	for side in ["player", "enemy"]:
 		var s = e.get(side, {})
 		if typeof(s) != TYPE_DICTIONARY:
