@@ -4,6 +4,7 @@ extends RefCounted
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
@@ -349,7 +350,8 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 func power_info(id):
 	var p = db().ability_source(id)
 	return {"id": id, "name": p["name"], "kind": "champion" if p.get("rarity", "") in ["epic", "legendary"] else "spell",
-		"type": "power", "text": p["text"], "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else " power")}
+		"type": "power", "text": p["text"], "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else " power"),
+		"art_file": ArtFolder.find("relics" if db().relics.has(id) else "powers", id)}
 
 func power_face(id):
 	var p = db().ability_source(id)

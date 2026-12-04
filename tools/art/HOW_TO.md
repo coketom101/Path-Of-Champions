@@ -1,0 +1,38 @@
+# Making card art with a free AI tool
+
+The game draws every card in code. Any picture you add replaces the drawn art for that one card, relic, power or adventure. Everything else keeps the drawn art, so you can add pictures a few at a time.
+
+## 1. Install the free tool (once)
+
+- **ComfyUI Desktop** is free, runs offline on your own PC and has a Windows installer: https://www.comfy.org/download
+- It needs an NVIDIA graphics card. Check which model fits yours:
+  - **FLUX.1 schnell** (best pictures, free for any use under the Apache 2.0 licence): about 12 GB of graphics memory is comfortable, and 8 GB can work. Download `flux1-schnell-fp8.safetensors` from https://huggingface.co/Comfy-Org/flux1-schnell and put it in `ComfyUI/models/checkpoints`.
+  - **SDXL base 1.0** (for 6-8 GB cards; its licence allows game use, with a short list of banned uses): download `sd_xl_base_1.0.safetensors` from https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0 into the same folder.
+- Avoid "FLUX.1 dev". It is not free for commercial use.
+
+## 2. Make the pictures
+
+**Automatically (recommended).** Open ComfyUI and leave it running. Then, in the game's project folder, run:
+
+```
+python tools/art/generate_art.py --only cards --limit 5     (try five first)
+python tools/art/generate_art.py                            (everything, FLUX.1 schnell)
+python tools/art/generate_art.py --model sdxl               (everything, SDXL)
+```
+
+This needs Python 3 from https://www.python.org. The script saves each picture in the right place (`art/cards/...`) under the right name, and skips pictures that already exist, so you can stop it and run it again. To get a new take on a picture you don't like: `python tools/art/generate_art.py --redo base:veyra --seed 7`.
+
+**By hand.** Open `art_list.csv` in Excel. Each row has the prompt to paste, the size and the file name. Save the picture under that name in the game's `art` folder.
+
+## 3. See it in the game
+
+Go to Settings > Art > **Reload art** (or restart the game). Settings > Art also shows how many pictures were found and opens the folder.
+
+- **Folder:** `art/` in the project folder. In an exported build, use an `art` folder next to the .exe.
+- **File names:** the id with `:` written as `--`, for example `art/cards/base--veyra.png`. PNG, JPG and WEBP all work, at any size. Card pictures are cropped to the card's art window, so keep the subject in the upper part of the picture.
+
+## Notes
+
+- The list has 327 pictures: 202 cards (champion forms included), 29 relics, 89 powers and 7 adventures. The Astralab packs already have their own pictures, so they aren't listed.
+- The prompts describe this game's own original characters in one shared painted style. Keep any edits free of other games', studios' and artists' names, and of existing characters.
+- If you add cards later, run `python tools/art/make_art_list.py` to rebuild the list.

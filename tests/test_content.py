@@ -133,3 +133,21 @@ def test_constellation_checks():
     nodes[1]["cost"] = {"diamonds": 5}
     errs = validate(*d)
     assert any("loop" in e for e in errs) and any("diamonds" in e for e in errs)
+
+
+def test_art_list_covers_content_and_names_no_one():
+    import csv, subprocess, tempfile, json, os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = tempfile.mkdtemp()
+    subprocess.run(["python3", os.path.join(root, "tools", "art", "make_art_list.py"), out], check=True, capture_output=True)
+    rows = list(csv.DictReader(open(os.path.join(out, "art_list.csv"), encoding="utf-8")))
+    ids = {r["id"] for r in rows}
+    cards = json.load(open(os.path.join(root, "content", "base", "cards.json")))["cards"]
+    relics = json.load(open(os.path.join(root, "content", "base", "relics.json")))["relics"]
+    assert all(c["id"] in ids for c in cards) and all(r["id"] in ids for r in relics)
+    for r in rows:
+        assert r["file"] == "%s/%s.png" % (r["category"], r["id"].replace(":", "--"))
+        text = (r["prompt"] + " " + r["negative"]).lower()
+        for banned in ["runeterra", "riot", "legends of", "astralab", "dragon ball", "ben 10", "clannad", "artstation", "greg rutkowski"]:
+            assert banned not in text, (r["id"], banned)
+        assert r["size"] in ("896x1152", "1024x1024", "1152x896")

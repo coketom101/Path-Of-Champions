@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Builds the art list: every card, champion form, relic, power and adventure the game draws, with the file name
+the game looks for, a size to generate at, and a ready-to-paste prompt in one shared painted style.
+
+    python3 tools/art/make_art_list.py [out_dir]      (default: art_list/ beside this script)
+
+Writes art_list.csv (opens in Excel or Google Sheets) and art_list.md. Pack entries that already ship with an
+image are skipped. Prompts describe this game's own original characters only: no game, studio, artist or
+franchise names. Champion looks are written by hand below; everything else is built from the card's data.
+"""
+import csv
+import json
+import os
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+STYLE = ("rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, "
+         "glowing magical accents, detailed brushwork, cinematic composition, high detail, no text")
+NEGATIVE = ("text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, "
+            "blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head")
+
+# Generate at a size the image models handle well; the game crops to fit, so any size works.
+SIZES = {"cards": "896x1152", "relics": "1024x1024", "powers": "1024x1024", "adventures": "1152x896"}
+SHOWN = {"cards": "card art (cropped to the card's art window, top part matters most)",
+         "relics": "relic face (round window)", "powers": "power face (round window)",
+         "adventures": "adventure tile and banner"}
+
+# Hand-written looks for the base champions: who they are, what they wear, the light around them.
+# Original characters; keep them clearly their own (no resemblance to any existing franchise character).
+CHAMPION_LOOKS = {
+    "base:champ_veyra": ("a fierce young knight woman with cropped dark hair and a scar across her cheek, crimson lacquered armour, "
+                         "a red oath ribbon bound around her sword arm, standing in a field of red poppies under a burning sky",
+                         "wreathed in crimson light, her armour now gilded and cracked with glowing red seams"),
+    "base:champ_orla": ("a broad, grey-haired dwarf-sized woman smith with braided sideburns, leather apron over chainmail, "
+                        "holding a war hammer beside a roaring forge and racks of new weapons",
+                        "haloed by forge fire like a saint, molten runes glowing on her hammer"),
+    "base:champ_kael": ("a lean pit fighter with a shaved head and tribal paint, twin curved knives, standing in a sand arena "
+                        "under torchlight, crowd silhouettes behind him",
+                        "a towering champion of the pit wearing a trophy cloak of beast pelts, blades dripping light"),
+    "base:champ_ysolde": ("a pale oracle woman with long white hair frozen into icicles, layered blue furs, a staff of blue crystal, "
+                          "ice obelisks rising from a frozen lake behind her",
+                          "her mouth exhaling a blizzard, eyes glowing ice blue, the frozen lake cracking around her"),
+    "base:champ_tamsin": ("a young tinkerer woman with goggles pushed up in curly hair, brass mechanical gauntlet, a satchel of "
+                          "ticking clockwork bombs, in a workshop full of gears and teal steam",
+                          "standing atop a giant clockwork engine, gears orbiting her like planets"),
+    "base:champ_corvin": ("a gaunt gravedigger in a tattered green coat with a lantern and a spade, crows on his shoulders, "
+                          "misty swamp graveyard with leaning headstones",
+                          "a lord of the fen crowned with antlers of bone, spectral dead rising from the green mist"),
+    "base:champ_nerra": ("a sea captain woman with windswept teal hair and a tricorn hat, cutlass drawn, standing on the prow of a "
+                         "ship slicing through a storm wave",
+                         "an admiral commanding the storm itself, lightning in her cutlass, ghostly ships behind"),
+    "base:champ_kaito": ("an old wandering monk with a shaved head and a long grey braided beard, dark indigo wrapped robes and "
+                         "wooden prayer beads, barefoot on a cliff above a sea of clouds",
+                         "the same monk lifted off the ground in meditation, translucent spirit hands around him"),
+    "base:champ_varek": ("a tall proud fencer with long silver hair tied back, a long violet coat with high collar, a slim rapier, "
+                         "standing in a burned-out castle hall with drifting ash",
+                         "the fencer unbowed, coat torn, rapier blazing with violet fire among falling embers"),
+    "base:champ_gorm": ("a hulking swamp beast like a giant mossy toad with tusks and a vast belly, small eyes, lily pads and "
+                        "reeds around it in a green marsh",
+                        "the beast grown enormous, its gaping maw swallowing the marsh mist"),
+    "base:champ_sorvane": ("a stern middle-aged human empress with short black hair, polished steel plate armour and a heavy blue "
+                           "cloak, a tall iron crown, ranks of armoured soldiers behind her",
+                           "the empress on an iron throne carried by soldiers, banners of the legion around her"),
+    "base:champ_specimen_v": ("a lanky bio-engineered construct of amber resin and brass tubing with a smooth mask-like face, standing "
+                              "in an alchemist's laboratory among bubbling vats",
+                              "the construct refined, sleek armour plates of polished amber, glowing yellow veins"),
+    "base:champ_grask": ("a scarred grey-bearded steppe warrior in heavy furs and a ram-horned iron helmet, a huge two-handed axe, "
+                         "wind-swept grassland under a red dusk",
+                         "the warrior unchained, broken shackles on his wrists, red steam rising from his wounds"),
+    "base:champ_velzhar": ("a tall robed figure whose hood hides everything but one great violet eye, tendrils of shadow at the hem, "
+                           "a tear in reality glowing purple behind it",
+                           "the figure grown vast, many smaller eyes opening along the rift around it"),
+    "base:champ_hessa": ("a cheerful young smith woman with freckles and a long copper braid, soot on her face, bellows and anvil, "
+                         "orange sparks lighting a stone smithy",
+                         "the smith working giant bellows that breathe fire across a row of glowing blades"),
+    "base:champ_mirela": ("a serene astronomer woman in a deep magenta robe embroidered with constellations, holding a brass astrolabe, "
+                          "under a night sky with nine bright stars",
+                          "the astronomer floating among the stars, constellation lines connecting to her hands"),
+    "base:champ_lio": ("a soft-spoken young bard with short teal hair and a long pale green scarf, singing, translucent mirror images "
+                       "of the bard echoing behind, a valley of standing mirrors",
+                       "the bard surrounded by dozens of glowing echo reflections, sound waves visible as light"),
+    "base:champ_rhoswen": ("a weathered woman guard in grey chainmail and a hooded cloak holding a blue lantern high on a crumbling "
+                           "stone wall at night, rain falling",
+                           "the guard standing unbroken, the lantern blazing, ghostly fallen guards standing beside her"),
+    "base:champ_tova": ("a sturdy woman captain with a weathered face and short brown hair, green tabard over plate, carrying a "
+                        "tattered green war banner at the front of a shield line",
+                        "the captain raising the banner high as the whole line charges behind her"),
+    "base:champ_skarn": ("a wiry goblin-like scavenger with oversized ears, a coat stitched from scraps, a rusty claw gauntlet, "
+                         "sitting on a heap of junk and gears",
+                         "the scavenger crowned with a bent pot on a throne built from junk, sparks flying"),
+    "base:champ_oren": ("a quiet wanderer with tanned skin and long dark hair, wearing a hand-carved wooden stag mask with antlers, "
+                        "a carving knife and a pack of unfinished masks, a storm-torn forest",
+                        "the wanderer half-transformed into the beast of the mask, antlers and fur glowing amber"),
+    "base:champ_brisa": ("a broad-shouldered middle-aged village guardian woman with short red hair, a leather apron and a round "
+                         "wooden shield, standing in front of a cottage door at sunrise",
+                         "the guardian bathed in warm hearth light, shield glowing like the sun, villagers safe behind her"),
+}
+
+KEYWORD_CUES = {
+    "overwhelm": "massive and towering", "elusive": "shadowy and half-visible", "tough": "heavily armoured",
+    "challenger": "in a dueling stance, pointing a weapon", "quick_attack": "lunging with swift motion",
+    "regeneration": "covered in living healing vines", "last_breath": "with a ghostly afterglow",
+    "lifesteal": "crimson blood magic swirling", "fearsome": "terrifying and menacing", "deathless": "wreathed in pale immortal light",
+    "barrier": "behind a shimmering shield of light", "spellshield": "warded by floating runes", "frostbite": "rimed with frost",
+    "ephemeral": "translucent and spectral", "fury": "roaring with rage", "support": "standing protectively beside an ally",
+    "gloom": "draped in dark mist", "scout": "a swift scout", "titanic": "colossal", "spirit": "a glowing spirit",
+}
+MOTIF_CUES = {
+    "horns": "horned beast mask motif", "sun": "radiant sunlight", "blade": "gleaming blades", "banner": "war banners",
+    "eye": "a great watching eye", "helix": "alchemical vats and glass tubes", "flame": "embers and fire", "snowflake": "ice and snow",
+    "gear": "brass clockwork", "skull": "bones and grave mist", "wave": "crashing sea waves", "maw": "a gaping fanged maw",
+    "crown": "imperial regalia", "anvil": "a forge and anvil", "moon": "a crescent moon and stars", "mirror": "shimmering mirrors",
+    "lantern": "a glowing lantern", "claw": "rusted scrap and claws",
+}
+OP_CUES = {
+    "damage": "a searing bolt of magic striking a foe", "heal": "warm healing light washing over a wounded warrior",
+    "buff": "a warrior surging with empowering light", "draw": "glowing scrolls and pages swirling out of an open tome",
+    "summon": "allies stepping out of a glowing summoning circle", "grant_keyword": "a warrior blessed by a floating magical sigil",
+    "transform": "a creature changing shape in swirling magic", "foresee": "an oracle gazing into a starlit scrying pool",
+    "forge": "a hammer striking a glowing blade on an anvil, sparks flying", "create": "new magic conjured from glowing motes",
+    "frostbite": "a foe encased in creeping frost", "advance_countdown": "an ornate clockwork dial spinning faster",
+    "kill": "a fatal strike in shadowy light", "revive": "a fallen warrior rising from the grave in pale light",
+    "conjure": "a sorcerer pulling a glowing token out of thin air", "discard": "torn pages scattering into flames",
+    "drain": "crimson life energy pulled out of a foe", "rally": "a war horn sounding as troops charge",
+    "copy_spell": "a spell mirrored in a shimmering reflection", "reduce_cost": "golden coins dissolving into light",
+    "mill": "a burning library", "silence": "a sigil of silence binding a creature", "recall": "a warrior pulled back through a portal",
+    "toss": "loose pages blown away by the wind", "win_game": "a world-ending cataclysm", "stun": "a foe dazed by a thunderclap",
+    "destroy_landmark": "a tower crumbling", "buff_hand": "glowing hands gathering power", "gain_mana": "a fountain of blue mana",
+    "gain_spell_mana": "a fountain of blue mana", "refill_mana": "a fountain of blue mana",
+}
+
+
+def hue_words(hue):
+    if hue is None:
+        return ""
+    h = int(hue) % 360
+    names = [(15, "crimson red"), (40, "ember orange"), (65, "golden amber"), (100, "olive gold"), (150, "emerald green"),
+             (185, "teal"), (215, "icy blue"), (250, "deep blue"), (290, "violet"), (330, "magenta"), (360, "crimson red")]
+    for top, name in names:
+        if h < top:
+            return name + " colour palette"
+    return ""
+
+
+def ops_of(x, out):
+    if isinstance(x, dict):
+        if "op" in x:
+            out.append(x["op"])
+        for v in x.values():
+            ops_of(v, out)
+    elif isinstance(x, list):
+        for v in x:
+            ops_of(v, out)
+    return out
+
+
+def effect_cue(entry):
+    for op in ops_of(entry.get("abilities", []), []) + ops_of(entry.get("effects", []), []):
+        if op in OP_CUES:
+            return OP_CUES[op]
+    return ""
+
+
+def file_for(kind, eid):
+    return "%s/%s.png" % (kind, eid.replace(":", "--"))
+
+
+def join(*parts):
+    return ", ".join(p for p in parts if p)
+
+
+def load(dir_path, kind):
+    path = os.path.join(dir_path, kind + ".json")
+    if not os.path.exists(path):
+        return []
+    data = json.load(open(path, encoding="utf-8"))
+    return data.get(kind, []) if isinstance(data, dict) else []
+
+
+def champion_forms(cards, champions):
+    """card id -> (champion id, form number) for every champion card and the forms it levels into."""
+    forms = {}
+    for ch in champions:
+        cid, n, guard = ch.get("card", ""), 0, 0
+        while cid and cid in cards and cid not in forms and guard < 10:
+            forms[cid] = (ch["id"], n)
+            cid = cards[cid].get("level_up", {}).get("into", "")
+            n += 1
+            guard += 1
+    return forms
+
+
+def card_prompt(card, forms):
+    look = card.get("art", {}) if isinstance(card.get("art"), dict) else {}
+    palette = hue_words(look.get("hue"))
+    motif = MOTIF_CUES.get(look.get("motif", ""), "")
+    cues = ", ".join(KEYWORD_CUES[k] for k in card.get("keywords", []) if k in KEYWORD_CUES)
+    t = card.get("type", "unit")
+    if card["id"] in forms:
+        champ, n = forms[card["id"]]
+        if champ in CHAMPION_LOOKS:
+            base, up = CHAMPION_LOOKS[champ]
+            subject = "heroic character portrait of " + base + ("" if n == 0 else ", ascended form: " + up + (", even mightier" if n > 1 else ""))
+            return join(subject, cues, motif, palette, STYLE), "champion"
+        subject = "heroic character portrait of a fantasy champion called the %s" % card["name"].split(",")[-1].strip()
+        return join(subject, cues, motif, palette, STYLE), "champion"
+    name = card["name"]
+    if t == "spell":
+        subject = join("spell illustration evoking '%s'" % name, effect_cue(card) or "an arcane spell being cast")
+    elif t == "landmark":
+        subject = "wide environment painting of a fantasy place: %s, standing in a dramatic landscape" % name.lower()
+    elif t == "equipment":
+        subject = "fantasy item study of %s, a weapon or piece of gear resting on dark stone, dramatic spotlight" % name.lower()
+    else:
+        subtypes = " ".join(s for s in card.get("subtypes", []) if s.lower() not in name.lower())
+        subject = join("full-body character illustration of a %s" % name.lower(), subtypes and ("a " + subtypes))
+    return join(subject, cues, motif, palette, STYLE), ("token" if card.get("token") else t)
+
+
+def rows_for(pack_dir, prefix_note):
+    cards = {c["id"]: c for c in load(pack_dir, "cards")}
+    champions = load(pack_dir, "champions")
+    forms = champion_forms(cards, champions)
+    rows = []
+    for cid in sorted(cards, key=lambda i: (0 if i in forms else 1, cards[i].get("type", ""), cards[i]["name"].lower())):
+        c = cards[cid]
+        if "@" in cid or "~" in cid:
+            continue
+        if isinstance(c.get("art"), dict) and c["art"].get("image"):
+            continue
+        prompt, what = card_prompt(c, forms)
+        rows.append({"category": "cards", "what": what, "id": cid, "name": c["name"], "file": file_for("cards", cid),
+                     "size": SIZES["cards"], "shown_as": SHOWN["cards"], "prompt": prompt, "negative": NEGATIVE, "pack": prefix_note})
+    for kind, label in (("relics", "a magical relic"), ("powers", "an emblem of a mystical power")):
+        for r in sorted(load(pack_dir, kind), key=lambda x: x["name"].lower()):
+            if isinstance(r.get("art"), dict) and r["art"].get("image"):
+                continue
+            subject = join("fantasy object illustration of %s called %s, centered on a dark background" % (label, r["name"].lower()),
+                           {"common": "", "rare": "faint blue glow", "epic": "intense purple glow",
+                                           "legendary": "blazing golden glow"}.get(r.get("rarity", ""), ""))
+            rows.append({"category": kind, "what": kind[:-1], "id": r["id"], "name": r["name"], "file": file_for(kind, r["id"]),
+                         "size": SIZES[kind], "shown_as": SHOWN[kind], "prompt": join(subject, STYLE), "negative": NEGATIVE, "pack": prefix_note})
+    for a in sorted(load(pack_dir, "adventures"), key=lambda x: x["name"].lower()):
+        look = a.get("art", {}) if isinstance(a.get("art"), dict) else {}
+        subject = join("epic wide fantasy landscape, %s, a winding road through it toward a distant stronghold" % a["name"].lower(),
+                       MOTIF_CUES.get(look.get("motif", ""), ""), hue_words(look.get("hue")),
+                       "nightmarish, ominous" if a.get("nightmare") else "")
+        rows.append({"category": "adventures", "what": "adventure", "id": a["id"], "name": a["name"], "file": file_for("adventures", a["id"]),
+                     "size": SIZES["adventures"], "shown_as": SHOWN["adventures"], "prompt": join(subject, STYLE), "negative": NEGATIVE, "pack": prefix_note})
+    return rows
+
+
+def main():
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "art_list")
+    os.makedirs(out_dir, exist_ok=True)
+    rows = rows_for(os.path.join(ROOT, "content", "base"), "base")
+    packs_root = os.path.join(ROOT, "content", "packs")
+    if os.path.isdir(packs_root):
+        for p in sorted(os.listdir(packs_root)):
+            rows += rows_for(os.path.join(packs_root, p), p)
+    fields = ["category", "what", "id", "name", "file", "size", "shown_as", "prompt", "negative", "pack"]
+    with open(os.path.join(out_dir, "art_list.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    counts = {}
+    for r in rows:
+        counts[r["category"]] = counts.get(r["category"], 0) + 1
+    with open(os.path.join(out_dir, "art_list.md"), "w", encoding="utf-8") as f:
+        f.write("# Art list\n\n%d pictures: %s. Shared negative prompt: `%s`\n\n" % (
+            len(rows), ", ".join("%d %s" % (counts[k], k) for k in counts), NEGATIVE))
+        current = None
+        for r in rows:
+            if r["category"] != current:
+                current = r["category"]
+                f.write("\n## %s (generate at %s)\n\n" % (current.capitalize(), SIZES[current]))
+            f.write("- **%s** (%s) - `art/%s`\n  %s\n" % (r["name"], r["what"], r["file"], r["prompt"]))
+    print("%d rows -> %s" % (len(rows), out_dir))
+
+
+if __name__ == "__main__":
+    main()

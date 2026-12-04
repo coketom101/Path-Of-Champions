@@ -1,0 +1,72 @@
+extends RefCounted
+# Drop-in art. A picture named after a card, relic, power or adventure id, put in an "art" folder, replaces the
+# code-drawn art; anything without a picture keeps the code art. File names: <kind>/<id with ":" as "--">.<ext>,
+# for example art/cards/base--veyra.png or art/relics/base--relic_whetstone.jpg (tools/art/make_art_list.py
+# lists every name). Folders are checked in this order, first match wins:
+#   1. "art" beside the game's .exe (exported builds)   2. res://art (the project folder; it has a .gdignore,
+#   so Godot doesn't import the pictures)   3. user://art (the game's save-data folder).
+const EXTS = ["png", "jpg", "jpeg", "webp"]
+const KINDS = ["cards", "relics", "powers", "adventures"]
+
+static var _found = {}          # "kind|id" -> path ("" when there is none)
+static var roots_override = []  # tests point this at their own folders
+
+static func roots():
+	if not roots_override.is_empty():
+		return roots_override
+	var out = []
+	if not OS.has_feature("editor"):
+		out.append(OS.get_executable_path().get_base_dir().path_join("art"))
+	out.append("res://art")
+	out.append("user://art")
+	return out
+
+static func file_stem(kind, id):
+	return "%s/%s" % [kind, str(id).replace(":", "--")]
+
+# The picture for an id, or "" when there is none.
+static func find(kind, id) -> String:
+	var key = "%s|%s" % [kind, id]
+	if _found.has(key):
+		return _found[key]
+	var hit = ""
+	var stem = file_stem(kind, id)
+	for r in roots():
+		for e in EXTS:
+			var path = "%s/%s.%s" % [r, stem, e]
+			if FileAccess.file_exists(path):
+				hit = path
+				break
+		if hit != "":
+			break
+	_found[key] = hit
+	return hit
+
+# Forget what was found (after pictures are added or removed).
+static func reset():
+	_found = {}
+
+# How many pictures each folder holds, per kind: {kind: n} over every folder.
+static func count():
+	var out = {}
+	for k in KINDS:
+		out[k] = 0
+		for r in roots():
+			var d = "%s/%s" % [r, k]
+			if not DirAccess.dir_exists_absolute(d):
+				continue
+			for f in DirAccess.get_files_at(d):
+				if EXTS.has(f.get_extension().to_lower()):
+					out[k] += 1
+	return out
+
+# The folder to open for the player: the first one that exists, else the user-data one (made on request).
+static func main_folder():
+	for r in roots():
+		if DirAccess.dir_exists_absolute(r):
+			return r
+	return roots()[-1]
+
+static func make_folders(root):
+	for k in KINDS:
+		DirAccess.make_dir_recursive_absolute("%s/%s" % [root, k])

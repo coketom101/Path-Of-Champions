@@ -6,6 +6,7 @@ const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const SimScreen = preload("res://src/ui/sim_screen.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
 const HistoryScreen = preload("res://src/ui/history_screen.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
@@ -243,6 +244,7 @@ func show_adventures():
 		var art_info = {"art_only": true, "id": id, "kind": "landmark" if adv.get("nightmare", false) else ("spell" if diff >= 3 else "unit")}
 		if typeof(adv.get("art")) == TYPE_DICTIONARY:
 			art_info["art"] = adv["art"]
+		art_info["art_file"] = ArtFolder.find("adventures", id)
 		art.setup(art_info)
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		art.dim = why != ""
@@ -639,7 +641,17 @@ func _relic_tab(body, id):
 		v.add_child(pick)
 		if slots[i] != "":
 			var r = db().relics[slots[i]]
-			ui._add_label(v, r["text"], 12, RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
+			var rrow = HBoxContainer.new()
+			rrow.add_theme_constant_override("separation", 8)
+			v.add_child(rrow)
+			var icon = ui.CardWidget.new()
+			icon.custom_minimum_size = Vector2(52, 52)
+			icon.setup({"art_only": true, "id": slots[i], "kind": "spell", "art_file": ArtFolder.find("relics", slots[i])})
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			rrow.add_child(icon)
+			var rt = ui._add_label(rrow, r["text"], 12, RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
+			rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_builds_section(body, id)
 	UITheme.caption(ui._add_label(body, "RELIC INVENTORY", 13))
 	if _relic_ids().is_empty():
@@ -1184,6 +1196,18 @@ func show_settings():
 			ui.apply_settings())
 		slider.drag_ended.connect(func(_c): if opt[0] == "sfx_volume": ui.sound.play("summon"))
 	ui._add_label(v, "Every sound and the music are made by the game itself; nothing is downloaded.", 12, UITheme.DIM)
+	UITheme.caption(ui._add_label(v, "ART", 13))
+	var counts = ArtFolder.count()
+	var total = 0
+	for k in counts:
+		total += counts[k]
+	ui._add_label(v, ("%d pictures found (%d cards, %d relics, %d powers, %d adventures). " % [total, counts["cards"], counts["relics"], counts["powers"], counts["adventures"]] if total > 0 else "No pictures yet. ")
+		+ "Pictures named after a card, relic, power or adventure in the art folder replace the drawn art. The art kit lists every name and a prompt for each.", 12, UITheme.DIM)
+	var art_row = HBoxContainer.new()
+	art_row.add_theme_constant_override("separation", 8)
+	v.add_child(art_row)
+	ui._add_button(art_row, "Open art folder", open_art_folder).tooltip_text = ProjectSettings.globalize_path(ArtFolder.main_folder())
+	ui._add_button(art_row, "Reload art", reload_art).tooltip_text = "Look for new pictures without restarting"
 	UITheme.caption(ui._add_label(v, "DISPLAY", 13))
 	var fs_row = HBoxContainer.new()
 	v.add_child(fs_row)
@@ -1214,6 +1238,17 @@ static func economy_summary(eco):
 
 func set_economy(id):
 	set_setting("economy", id)
+
+func open_art_folder():
+	var root = ArtFolder.main_folder()
+	ArtFolder.make_folders(root)
+	OS.shell_open(ProjectSettings.globalize_path(root))
+
+func reload_art():
+	ArtFolder.reset()
+	ui.CardWidget._textures = {}
+	ui.message = "Art reloaded."
+	show_settings()
 
 func set_setting(key, value):
 	ui.profile["settings"][key] = value

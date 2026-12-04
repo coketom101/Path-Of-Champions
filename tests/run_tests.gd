@@ -74,7 +74,7 @@ func test_all_scripts_compile():
 			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd",
 			"res://src/progression/goals.gd", "res://src/adventure/map_generator.gd", "res://src/adventure/modes.gd",
 			"res://tools/simulate_adventure.gd", "res://tools/screenshot.gd", "res://src/packs/astralab_import.gd", "res://tools/import_astralab.gd",
-			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd", "res://src/tutorial/tutorial.gd", "res://src/sim/batch_sim.gd", "res://src/ui/sim_screen.gd", "res://src/content/deck_rules.gd", "res://src/ui/deckbuilder_screen.gd", "res://src/progression/match_history.gd", "res://src/ui/history_screen.gd"]:
+			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd", "res://src/tutorial/tutorial.gd", "res://src/sim/batch_sim.gd", "res://src/ui/sim_screen.gd", "res://src/content/deck_rules.gd", "res://src/ui/deckbuilder_screen.gd", "res://src/progression/match_history.gd", "res://src/ui/history_screen.gd", "res://src/content/art_folder.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -4439,6 +4439,53 @@ func test_playback_controls():
 	ui.profile["settings"]["effects"] = "full"
 	ui.save_profile()
 	completed = true
+
+const ArtFolder = preload("res://src/content/art_folder.gd")
+
+func test_drop_in_art_folder():
+	var root = "user://test_art"
+	var second = "user://test_art_b"
+	for r in [root, second]:
+		for k in ArtFolder.KINDS:
+			if DirAccess.dir_exists_absolute("%s/%s" % [r, k]):
+				for f in DirAccess.get_files_at("%s/%s" % [r, k]):
+					DirAccess.remove_absolute("%s/%s/%s" % [r, k, f])
+	ArtFolder.make_folders(root)
+	ArtFolder.make_folders(second)
+	ArtFolder.roots_override = [root, second]
+	ArtFolder.reset()
+	var img = Image.create(8, 10, false, Image.FORMAT_RGB8)
+	img.fill(Color(0.8, 0.2, 0.2))
+	var db = CardDB.new()
+	db.load_pack("res://content/base")
+	check(db.art_file("base:veyra") == "" and ArtFolder.count()["cards"] == 0, "no pictures: the drawn art stays")
+	check(ArtFolder.file_stem("cards", "base:veyra") == "cards/base--veyra", "file names use -- for the colon")
+	img.save_png(root + "/cards/base--veyra.png")
+	img.save_jpg(second + "/cards/base--veyra.jpg")
+	img.save_jpg(second + "/relics/base--relic_whetstone.jpg")
+	check(db.art_file("base:veyra") == "", "found pictures are remembered until Reload art")
+	ArtFolder.reset()
+	check(db.art_file("base:veyra") == root + "/cards/base--veyra.png", "a picture named after the card is used, first folder first")
+	var with_item = db.with_item("base:veyra", db.items.keys()[0])
+	check(with_item == "" or db.art_file(with_item) == db.art_file("base:veyra"), "cards with items use the same picture")
+	check(ArtFolder.find("relics", "base:relic_whetstone").ends_with(".jpg") and ArtFolder.find("powers", "base:power_vanguard") == "", "relics, jpg too")
+	var counts = ArtFolder.count()
+	check(counts["cards"] == 2 and counts["relics"] == 1 and counts["adventures"] == 0, "Settings counts the pictures")
+	check(CardWidget.texture(db.art_file("base:veyra")) != null, "the picture loads as a texture")
+	var ui = make_studio_ui("art")
+	var info = ui.adventure_ui.power_info("base:relic_whetstone")
+	check(info["art_file"] == second + "/relics/base--relic_whetstone.jpg", "relic faces get their picture")
+	check(ui._card_info("base:veyra").get("art_file", "") == root + "/cards/base--veyra.png", "card widgets get the picture")
+	check(ui._card_info("base:kael").get("art_file", "") == "", "other cards keep the drawn art")
+	ui.menus.show_settings()
+	ui.menus.reload_art()
+	check(ui.message == "Art reloaded.", "Reload art")
+	ArtFolder.roots_override = []
+	ArtFolder.reset()
+	check(ArtFolder.roots().has("res://art") and ArtFolder.roots().has("user://art"), "the real folders are the project's art and the save folder's art")
+	completed = true
+
+const CardWidget = preload("res://src/ui/card_widget.gd")
 
 const Sound = preload("res://src/ui/sound.gd")
 

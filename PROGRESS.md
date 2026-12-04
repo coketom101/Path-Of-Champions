@@ -272,3 +272,13 @@ Thomas asked to keep going until the game matches astralab.win. astralab.win has
 - Long battle titles end with "..." instead of being cut on both sides.
 - Tests: 166 GDScript tests (2560 checks), 21 Python tests.
 Next: animations (attacks, plays, hits, deaths), then tournaments and sandbox extras, then an original archetype expansion (new champions and cards for frostbite control, self-damage, spells, equipment, countdowns, swarm, revive, deck-burn and discard, designed fresh, never one-for-one ports of LoR cards).
+
+## Version 0.26.1 (2026-12-04): art kit
+Thomas asked for an art list and a free AI art tool.
+- Drop-in art (src/content/art_folder.gd): a picture named after a card, relic, power or adventure id replaces the drawn art. Names: `art/<cards|relics|powers|adventures>/<id with ":" as "--">.png|jpg|jpeg|webp`. Folders, first match wins: `art` next to the exported .exe, the project's `art/` (it has a .gdignore so Godot doesn't import the pictures), then `user://art`. Anything without a picture keeps the drawn art. A picture overrides a pack image too.
+  - Used by card widgets (CardDB.art_file), relic and power faces, adventure tiles, and new relic icons in the champion relic slots.
+  - Settings > Art: how many pictures were found, Open art folder, and Reload art (no restart).
+- Art list (tools/art/make_art_list.py; output in tools/art/art_list/ and /mnt/project-files/art/): 327 pictures (202 cards including champion forms, 29 relics, 89 powers, 7 adventures), each with file name, size to generate at, where it shows, and a prompt in one shared painted dark-fantasy style plus a shared negative prompt. Champion looks are written by hand as clearly original characters. The prompts name no game, studio, artist or franchise (a Python test checks).
+- Batch generator (tools/art/generate_art.py, standard library only): drives ComfyUI running on the player's PC with FLUX.1 schnell (Apache 2.0) or SDXL base 1.0. It saves each picture under its game name, skips existing ones, and has --only, --limit, --redo and --seed. It was tested against a mock ComfyUI server, not a real one (this build machine has no graphics card).
+- How-to for Thomas: tools/art/HOW_TO.md (also in /mnt/project-files/art/).
+- Tests: 167 GDScript tests (2575 checks), 22 Python tests.

@@ -1,4 +1,7 @@
 # Test report (2026-12-04)
+## Version 0.26.1 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 2575 checks, 0 failures, 167 tests. New: drop-in art (no picture keeps the drawn art; -- file names; the first folder wins; found pictures are cached until Reload art; cards with items share the picture; relics and JPG; counts; the picture loads as a texture; card, relic and power faces get it; other cards keep drawn art). Python: 22 passed (new: the art list covers every base card and relic, file names match ids, and no prompt names a game, studio, artist or franchise). The batch generator made pictures through a mock ComfyUI server (FLUX and SDXL graphs, skip existing, --redo, --limit). A real picture was shown on Brisa's card in the library (a placeholder image).
+
 ## Version 0.26 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2560 checks, 0 failures, 166 tests. New checks:
 - Match history: a Play local battle played to the end is recorded once, with kind, seed, winner, rounds, decks, champions and every action. Watch plays it back: one step at a time, your clicks do nothing, Skip ends it the same way, and the replay is not recorded. Hotseat games say which player won; set battles are recorded. Filters by deck, kind and result, totals, decks seen; the history is saved, and a battle loaded from the save plays back the same; only the newest 50 are kept. The History tab lists, filters, watches and clears (asking first).

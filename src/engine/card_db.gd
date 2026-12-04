@@ -1,4 +1,5 @@
 extends RefCounted
+const ArtFolder = preload("res://src/content/art_folder.gd")
 var cards = {}
 var decks = {}
 var powers = {}
@@ -130,8 +131,13 @@ func adventure_champions(adv):
 	return adv.get("champions", [])
 
 # The image file for a card's art ("" when it has none), for derived cards too.
+# A picture in the drop-in art folder (src/content/art_folder.gd) wins over a pack image.
 func art_file(id):
-	return art_files.get(base_of(id), "")
+	var base = base_of(id)
+	var own = ArtFolder.find("cards", base)
+	if own != "":
+		return own
+	return art_files.get(base, "")
 
 static func base_of(id):
 	return strip_mods(id).get_slice(ITEM_SEP, 0)
