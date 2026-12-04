@@ -16,8 +16,8 @@
         "base:archive": 2,
         "base:acolyte": 2,
         "base:war_drum": 2,
-        "base:brute": 2,
-        "base:ash_guard": 2
+        "base:stonewright": 2,
+        "base:root_warden": 2
       }
     },
     {
@@ -35,7 +35,7 @@
         "base:rummage": 3,
         "base:ash_scrounger": 3,
         "base:rubble_golem": 2,
-        "base:bolt": 2
+        "base:cinder_scholar": 2
       }
     },
     {
@@ -51,10 +51,10 @@
         "base:shatterlight": 2,
         "base:facet_ward": 2,
         "base:chant_of_echoes": 2,
-        "base:gear_sprite": 3,
         "base:bolt": 2,
-        "base:study": 2,
-        "base:spark": 2
+        "base:spark": 2,
+        "base:mirror_sprite": 3,
+        "base:read_the_heavens": 2
       }
     },
     {
@@ -69,10 +69,11 @@
         "base:burrow_warren": 2,
         "base:thicket_elder": 2,
         "base:swarming_bite": 2,
-        "base:dominion_recruiter": 3,
         "base:forward_march": 2,
-        "base:bone_wisp": 3,
-        "base:recruit": 3
+        "base:bramble_shrew": 3,
+        "base:warren_matriarch": 2,
+        "base:shared_supper": 1,
+        "base:hedge_wisp": 3
       }
     }
   ]
