@@ -46,6 +46,14 @@ FORM_LOOKS = {
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
+    "base:call_out": "a soldier pointing his sword across a muddy field straight at an enemy knight, both glaring, everyone else stepping back",
+    "base:blood_feud": "two old family banners burning side by side over a skirmish in a marsh village, red light on clashing swords",
+    "base:lay_eggs": "a cluster of glistening amber eggs laid in the hollow of a warrior's shield, faint shapes moving inside",
+    "base:hatching_swarm": "dozens of small green-shelled hatchlings bursting out of amber eggs in a misty fen, skittering toward the viewer",
+    "base:banner_of_oaths": "an old oak-leaf banner being handed from a white-bearded knight to a kneeling young squire in a sunlit chapel",
+    "base:oath_renewed": "a line of knights raising their swords together under a great oak, golden light falling through the leaves onto them",
+    "base:muster_horn": "a soldier blowing a long brass horn from a keep tower at dawn, townsfolk grabbing spears and running to the gate",
+    "base:call_to_colours": "a great courtyard filling with soldiers forming ranks under blue-grey banners, a marshal on the steps raising her baton",
     "base:heralds_summons": "a mounted herald raising a long brass trumpet before a castle gate at dawn, banners streaming, a hero's silhouette appearing in the light",
     "base:fading_double": "a dancer in silver mid-spin, a translucent pale copy of her peeling away from her body, moonlit courtyard",
     "base:briar_coat": "a warrior's cloak woven of living thorny briars wrapping around his shoulders, small red berries, dark forest",
@@ -124,6 +132,14 @@ CARD_LOOKS = {
 
 # Relics and powers whose name alone reads badly as a picture prompt (or names something else).
 OBJECT_LOOKS = {
+    "base:relic_duelists_tally": "a small leather-bound tally book with rows of knife-scratched marks on its cover, a red ribbon bookmark",
+    "base:relic_brood_jar": "a stoppered glass jar holding amber eggs, a tiny hatchling pressing against the glass",
+    "base:relic_order_charter": "a rolled parchment charter tied with an oak-leaf seal of green wax",
+    "base:relic_recruiting_drum": "a small military drum with blue-grey rope tension cords and worn sticks resting on top",
+    "expansion1:relic_feud_ledger": "an old ledger book with red family crests on its cover and a dagger stuck through the pages",
+    "expansion1:relic_amber_clutch": "a clutch of glowing amber eggs nested in moss inside a carved wooden box",
+    "expansion1:relic_oakheart_signet": "a heavy silver signet ring set with a carved oak-heart seal of dark wood",
+    "expansion1:relic_marshals_baton": "a polished black marshal's baton with brass caps and a blue-grey tassel",
     "base:relic_grief_token": "a small black ribbon knotted around a dented silver coin, resting on a stone",
     "base:relic_saga_medallion": "a bronze medallion engraved with a crowned hero, glowing faintly gold at the rim, on a velvet cloth",
     "expansion1:relic_gallows_lockpick": "a set of slim silver lockpicks on a leather roll, one shaped like a tiny gallows, a gold coin beside them",
@@ -212,6 +228,18 @@ OBJECT_LOOKS = {
 }
 
 CHAMPION_LOOKS = {
+    "expansion1:champ_dain": ("a lean scowling man in his thirties with a shaved head, a scar through one eyebrow and a long red sash over a battered leather brigandine, "
+                              "a heavy curved sabre pointed at someone off to the side, standing in a muddy marsh village square at dusk",
+                              "standing over a broken rival's shield with his sabre raised, a crowd behind him roaring, red banners snapping in the wind"),
+    "expansion1:champ_vessa": ("a plump middle-aged woman beekeeper with frizzy copper hair, a veiled wide hat pushed back and an amber-stained apron, "
+                               "beetles, moths and glowing larvae crawling happily over her arms, in a steaming fen at twilight",
+                               "seated on a huge hive of amber wax and roots, a living cloud of insects and hatchlings swirling around her like a cloak"),
+    "expansion1:champ_hallam": ("a very old knight with a long white beard and kind eyes, in dented antique plate armour with an oak-leaf tabard, "
+                                "leaning on a two-handed sword under an ancient oak tree, young squires gathered around him",
+                                "riding at the head of a long column of knights carrying oak-leaf banners, sunlight breaking through the old oak forest"),
+    "expansion1:champ_ebba": ("a broad-shouldered woman marshal in her fifties with a grey braid and a weathered face, in a long blue-grey military greatcoat "
+                              "with brass buttons, holding a baton and a brass horn on the walls of a stone keep",
+                              "on a stone rampart with her baton raised, rows upon rows of soldiers marching out of the gate below, horns sounding"),
     "expansion1:champ_tansy": ("a nimble young woman thief with a short dark auburn bob, freckles and a sly grin, in a patched charcoal hooded coat with many pockets, "
                                "crouched on a slate rooftop at night above a crooked canal city, a stolen silver key twirling on one finger",
                                "standing tall on the highest spire, coat flared, dozens of stolen trinkets and glittering cards orbiting her, the city lights below"),

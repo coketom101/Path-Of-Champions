@@ -6,7 +6,7 @@
       "name": "Dain Corrowmark",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 2,
       "health": 3,
       "keywords": [
         "rivalry"
@@ -22,11 +22,11 @@
           ]
         }
       ],
-      "text": "Rivalry. When my Rival dies, draw 1. Level up: 2 Rivals have been defeated.",
+      "text": "Rivalry. When my Rival dies, draw 1. Level up: 3 Rivals have been defeated.",
       "champion": true,
       "level_up": {
         "counter": "rivals_defeated",
-        "at_least": 2,
+        "at_least": 3,
         "into": "expansion1:dain_2"
       },
       "art": {
@@ -75,13 +75,22 @@
       "id": "expansion1:vessa",
       "name": "Vessa Hivecroft",
       "type": "unit",
-      "cost": 3,
+      "cost": 2,
       "power": 2,
-      "health": 3,
+      "health": 4,
       "keywords": [
         "brood"
       ],
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:broodling"
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -94,14 +103,14 @@
           ]
         }
       ],
-      "text": "Brood 2. Round Start: Grant your weakest ally Brood 1. Level up: 5 Broodlings have hatched.",
+      "text": "Brood 2. When summoned, summon a Broodling. Round Start: Grant your weakest ally Brood 1. Level up: 4 Broodlings have hatched.",
       "stacks": {
         "brood": 2
       },
       "champion": true,
       "level_up": {
         "counter": "broodlings",
-        "at_least": 5,
+        "at_least": 4,
         "into": "expansion1:vessa_2"
       },
       "art": {
@@ -163,7 +172,7 @@
       "id": "expansion1:hallam",
       "name": "Hallam Oakes",
       "type": "unit",
-      "cost": 4,
+      "cost": 3,
       "power": 3,
       "health": 4,
       "keywords": [
@@ -189,11 +198,11 @@
           ]
         }
       ],
-      "text": "Legacy. When I attack, grant your allies with Oathbound +1|+1. Level up: I've attacked 3 times.",
+      "text": "Legacy. When I attack, grant your allies with Oathbound +1|+1. Level up: I've attacked 2 times.",
       "champion": true,
       "level_up": {
         "counter": "oaths",
-        "at_least": 3,
+        "at_least": 2,
         "into": "expansion1:hallam_2"
       },
       "art": {
@@ -250,9 +259,7 @@
       "cost": 4,
       "power": 3,
       "health": 4,
-      "keywords": [
-        "muster"
-      ],
+      "keywords": [],
       "abilities": [
         {
           "trigger": "round_end",
@@ -270,16 +277,16 @@
                 "count": "allies"
               },
               "op": "<=",
-              "right": 3
+              "right": 2
             }
           ]
         }
       ],
-      "text": "Muster. Round End: If you have 3 or fewer allies, recruit a unit that costs 2 or less. Level up: you've recruited 4 units.",
+      "text": "Round End: If you have 2 or fewer allies, recruit a unit that costs 2 or less. Level up: you've recruited 5 units.",
       "champion": true,
       "level_up": {
         "counter": "recruited",
-        "at_least": 4,
+        "at_least": 5,
         "into": "expansion1:ebba_2"
       },
       "art": {
@@ -294,9 +301,7 @@
       "cost": 4,
       "power": 4,
       "health": 5,
-      "keywords": [
-        "muster"
-      ],
+      "keywords": [],
       "abilities": [
         {
           "trigger": "round_start",
@@ -304,7 +309,7 @@
             {
               "op": "recruit",
               "count": 1,
-              "max_cost": 3
+              "max_cost": 2
             }
           ]
         },
@@ -321,7 +326,7 @@
           ]
         }
       ],
-      "text": "Muster. Round Start: Recruit a unit that costs 3 or less. When I attack, grant your other allies +1|+0 this round.",
+      "text": "Round Start: Recruit a unit that costs 2 or less. When I attack, grant your other allies +1|+0 this round.",
       "champion": true,
       "token": true,
       "art": {

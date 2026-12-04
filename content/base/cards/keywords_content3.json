@@ -23,7 +23,7 @@
       "name": "Feud Hound",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 2,
       "health": 2,
       "keywords": [
         "quick_attack",
@@ -42,7 +42,7 @@
       "type": "unit",
       "cost": 4,
       "power": 3,
-      "health": 4,
+      "health": 3,
       "keywords": [
         "tough",
         "rivalry"
@@ -120,12 +120,12 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "text": "Grant your allies with Rivalry +2|+1 this round.",
+      "text": "Grant your allies with Rivalry +1|+1 this round.",
       "effects": [
         {
           "op": "buff",
           "target": "all_allies",
-          "power": 2,
+          "power": 1,
           "health": 1,
           "duration": "round",
           "with_keyword": "rivalry"
@@ -142,7 +142,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 1,
+      "health": 2,
       "keywords": [
         "brood"
       ],
@@ -157,8 +157,8 @@
       "id": "base:brood_warden",
       "name": "Brood Warden",
       "type": "unit",
-      "cost": 3,
-      "power": 2,
+      "cost": 2,
+      "power": 1,
       "health": 3,
       "keywords": [
         "tough"
@@ -171,7 +171,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -183,7 +183,7 @@
           ]
         }
       ],
-      "text": "Tough. When you summon a Broodling, grant it +1|+0.",
+      "text": "Tough. When you summon a Broodling, grant it +1|+1.",
       "art": {
         "motif": "maw",
         "hue": 100
@@ -193,7 +193,7 @@
       "id": "base:skittering_matron",
       "name": "Skittering Matron",
       "type": "unit",
-      "cost": 4,
+      "cost": 3,
       "power": 3,
       "health": 3,
       "keywords": [
@@ -213,7 +213,7 @@
       "id": "base:hive_tyrant",
       "name": "Hive Tyrant",
       "type": "unit",
-      "cost": 6,
+      "cost": 5,
       "power": 5,
       "health": 5,
       "keywords": [
@@ -255,14 +255,20 @@
       "id": "base:hatching_swarm",
       "name": "Hatching Swarm",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "slow",
-      "text": "Summon 3 Broodlings.",
+      "text": "Summon 2 Broodlings. Grant your allies Brood 1.",
       "effects": [
         {
           "op": "summon",
           "card": "base:broodling",
-          "count": 3
+          "count": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "brood",
+          "amount": 1
         }
       ],
       "art": {
@@ -276,7 +282,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 1,
+      "health": 2,
       "keywords": [
         "oathbound",
         "legacy"
@@ -293,7 +299,7 @@
       "name": "Veteran of the Oak",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "keywords": [
         "oathbound",
@@ -312,7 +318,7 @@
       "type": "unit",
       "cost": 5,
       "power": 4,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "challenger",
         "oathbound",
@@ -356,7 +362,7 @@
       "id": "base:oath_renewed",
       "name": "Oath Renewed",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "fast",
       "text": "Grant your allies with Legacy +1|+1.",
       "effects": [
@@ -397,7 +403,7 @@
       "type": "unit",
       "cost": 2,
       "power": 1,
-      "health": 3,
+      "health": 2,
       "keywords": [
         "muster"
       ],
@@ -414,7 +420,7 @@
       "type": "unit",
       "cost": 3,
       "power": 2,
-      "health": 3,
+      "health": 2,
       "keywords": [
         "muster",
         "warcry"
@@ -432,7 +438,7 @@
       "type": "unit",
       "cost": 6,
       "power": 4,
-      "health": 6,
+      "health": 5,
       "keywords": [
         "tough",
         "muster"
@@ -450,12 +456,12 @@
       "type": "spell",
       "cost": 2,
       "speed": "slow",
-      "text": "Recruit a unit that costs 3 or less.",
+      "text": "Recruit a unit that costs 2 or less.",
       "effects": [
         {
           "op": "recruit",
           "count": 1,
-          "max_cost": 3
+          "max_cost": 2
         }
       ],
       "art": {
@@ -467,21 +473,14 @@
       "id": "base:call_to_colours",
       "name": "Call to Colours",
       "type": "spell",
-      "cost": 5,
+      "cost": 6,
       "speed": "slow",
-      "text": "Recruit 2 units that cost 4 or less. Grant your allies +1|+0 this round.",
+      "text": "Recruit 2 units that cost 3 or less.",
       "effects": [
         {
           "op": "recruit",
           "count": 2,
-          "max_cost": 4
-        },
-        {
-          "op": "buff",
-          "target": "all_allies",
-          "power": 1,
-          "health": 0,
-          "duration": "round"
+          "max_cost": 3
         }
       ],
       "art": {

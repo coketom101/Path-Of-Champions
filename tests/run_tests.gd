@@ -7526,10 +7526,12 @@ func test_kwc3_level_ups_and_filters():
 	var g2 = Combat.new(d, 5)
 	g2.setup({"player": {"cards": filler}, "enemy": {"cards": filler}})
 	var vessa = g2.summon(0, "expansion1:vessa")
-	for i in range(5):
+	g2._settle()
+	check(g2.players[0]["counters"].get("broodlings", 0) == 1 and vessa["card"] == "expansion1:vessa", "Vessa hatches a Broodling when summoned")
+	for i in range(3):
 		g2.summon(0, "base:broodling")
 	g2._settle()
-	check(g2.players[0]["counters"].get("broodlings", 0) == 5 and vessa["card"] == "expansion1:vessa_2", "Vessa levels after 5 Broodlings")
+	check(g2.players[0]["counters"].get("broodlings", 0) == 4 and vessa["card"] == "expansion1:vessa_2", "Vessa levels after 4 Broodlings")
 	var nexus = g2.players[1]["nexus"]
 	for u in g2.players[0]["board"]:
 		if u["card"] == "base:broodling":
@@ -7551,9 +7553,9 @@ func test_kwc3_level_ups_and_filters():
 	var g4 = Combat.new(d, 5)
 	g4.setup({"player": {"cards": filler}, "enemy": {"cards": filler}})
 	var dain = g4.summon(0, "expansion1:dain")
-	g4.players[0]["counters"]["rivals_defeated"] = 2
+	g4.players[0]["counters"]["rivals_defeated"] = 3
 	g4._settle()
-	check(dain["card"] == "expansion1:dain_2", "Dain levels after 2 Rivals")
+	check(dain["card"] == "expansion1:dain_2", "Dain levels after 3 Rivals")
 	for id in ["base:call_out", "base:hatching_swarm", "base:banner_of_oaths", "base:muster_horn"]:
 		check(db.adventures[ADV]["pools"]["cards"].has(id), id + " in the card pool")
 	for id in ["base:relic_duelists_tally", "base:relic_recruiting_drum"]:
