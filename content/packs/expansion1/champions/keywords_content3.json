@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_dain",
+      "name": "Dain Corrowmark",
+      "card": "expansion1:dain",
+      "region": "Varrow Marches",
+      "description": "The Corrowmarks and the Ashbys have hated each other for nine generations. Dain is the last Corrowmark, so he hates everyone on the Ashbys' behalf too, just to be fair.",
+      "starter_deck": "expansion1:starter_dain",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_feud_ledger",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:bitter_contender",
+        "base:call_out"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:blood_feud"
+            ]
+          },
+          "text": "Add a Blood Feud to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_feud_ledger"
+            ]
+          },
+          "text": "Unlock the Feud Ledger relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:dain",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:sworn_challenger",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Sworn Challengers start with Whetstone"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_vessa",
+      "name": "Vessa Hivecroft",
+      "card": "expansion1:vessa",
+      "region": "Mirelight Fens",
+      "description": "Vessa keeps bees, moths, beetles and several things nobody has a name for. She says they're all family. Her neighbours moved away; the family stayed.",
+      "starter_deck": "expansion1:starter_vessa",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_amber_clutch",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:burrow_tick",
+        "base:lay_eggs"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:hatching_swarm"
+            ]
+          },
+          "text": "Add a Hatching Swarm to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_amber_clutch"
+            ]
+          },
+          "text": "Unlock the Amber Clutch relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:vessa",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:skittering_matron",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Skittering Matrons start with Padded Vest"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_hallam",
+      "name": "Hallam Oakes",
+      "card": "expansion1:hallam",
+      "region": "Oakhallow",
+      "description": "Sir Hallam swore his oath to an order that disbanded forty years ago. Nobody told him, so he kept recruiting. The order now has more knights than it ever did.",
+      "starter_deck": "expansion1:starter_hallam",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_oakheart_signet",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:oathsworn_page",
+        "base:banner_of_oaths"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:oath_renewed"
+            ]
+          },
+          "text": "Add a Oath Renewed to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_oakheart_signet"
+            ]
+          },
+          "text": "Unlock the Oakheart Signet relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hallam",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:order_veteran",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Veterans of the Oak start with Padded Vest"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_ebba",
+      "name": "Ebba Stonemarch",
+      "card": "expansion1:ebba",
+      "region": "Greywall",
+      "description": "Ebba can raise a company from a market crowd in the time it takes to ring a bell. She has done it four times, and the market has never been the same.",
+      "starter_deck": "expansion1:starter_ebba",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_marshals_baton",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "base:raw_levy",
+        "base:drill_yard_sergeant"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:muster_horn"
+            ]
+          },
+          "text": "Add a Muster Horn to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_marshals_baton"
+            ]
+          },
+          "text": "Unlock the Marshal's Baton relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ebba",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:levy_captain",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Levy Captains start with Padded Vest"
+        }
+      ]
+    }
+  ]
+}

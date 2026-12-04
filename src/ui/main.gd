@@ -17,6 +17,7 @@ const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const StudioScreen = preload("res://src/ui/studio_screen.gd")
 const SandboxScreen = preload("res://src/ui/sandbox_screen.gd")
@@ -1906,7 +1907,22 @@ func _keyword_box(kw):
 	v.add_theme_constant_override("separation", 2)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(v)
-	var name = _add_label(v, "\u25C6  " + str(kw.get("name", "")).to_upper(), 13)
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 6)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(head)
+	var tex = CardWidget.texture(ArtFolder.keyword_icon(kw.get("id", "")))
+	if tex != null:
+		var icon = TextureRect.new()
+		icon.name = "KeywordIcon"
+		icon.texture = tex
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(26, 26)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		head.add_child(icon)
+	var name = _add_label(head, ("" if tex != null else "\u25C6  ") + str(kw.get("name", "")).to_upper(), 13)
+	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	UITheme.heading(name, 13, UITheme.GOLD, 2, 700)
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var t = _add_label(v, str(kw.get("text", "")), 12, UITheme.TEXT)

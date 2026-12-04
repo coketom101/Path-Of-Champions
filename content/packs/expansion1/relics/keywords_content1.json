@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_gallows_lockpick",
+      "name": "Gallows Lockpick",
+      "rarity": "epic",
+      "text": "Tansy only. Game Start: Filch 1 from the top of the enemy deck. When you steal a card, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        }
+      ],
+      "archetype": "steal",
+      "champion": "expansion1:champ_tansy"
+    },
+    {
+      "id": "expansion1:relic_mirrorsteel_sheath",
+      "name": "Mirrorsteel Sheath",
+      "rarity": "epic",
+      "text": "Seren only. When your champion attacks, Volley 1.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "archetype": "volley",
+      "champion": "expansion1:champ_seren"
+    },
+    {
+      "id": "expansion1:relic_coalheart_locket",
+      "name": "Coal-Heart Locket",
+      "rarity": "epic",
+      "text": "Brannoc only. Round Start: Grant your champions 1 Ember and 1 Sunder.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "ember",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "sunder",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "archetype": "ember",
+      "champion": "expansion1:champ_brannoc"
+    },
+    {
+      "id": "expansion1:relic_first_acorn",
+      "name": "Acorn of the First Grove",
+      "rarity": "epic",
+      "text": "Oriel only. Game Start: Create a Seedling Sprite in hand. Round Start: Cleanse your allies.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:seedling_sprite"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "cleanse",
+              "target": "all_allies"
+            }
+          ]
+        }
+      ],
+      "archetype": "bloom",
+      "champion": "expansion1:champ_oriel"
+    }
+  ]
+}

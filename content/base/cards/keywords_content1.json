@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:light_fingers",
+      "name": "Light Fingers",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Filch 1 from the top of the enemy deck.",
+      "effects": [
+        {
+          "op": "steal_card",
+          "from": "deck",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 290
+      }
+    },
+    {
+      "id": "base:cutpurse",
+      "name": "Gallowmere Cutpurse",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "pickpocket"
+      ],
+      "abilities": [],
+      "text": "Pickpocket.",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "base:alley_fence",
+      "name": "Alley Fence",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you steal a card or unit, grant me +1|+1.",
+      "art": {
+        "motif": "eye",
+        "hue": 300
+      }
+    },
+    {
+      "id": "base:sleight_of_hand",
+      "name": "Sleight of Hand",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Filch 1 from the enemy hand. Draw 1.",
+      "effects": [
+        {
+          "op": "steal_card",
+          "from": "hand",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 290
+      }
+    },
+    {
+      "id": "base:rooftop_lookout",
+      "name": "Rooftop Lookout",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "elusive",
+        "pickpocket"
+      ],
+      "abilities": [],
+      "text": "Elusive. Pickpocket.",
+      "art": {
+        "motif": "eye",
+        "hue": 270
+      }
+    },
+    {
+      "id": "base:grand_heist",
+      "name": "Grand Heist",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "text": "Seize an enemy with 4 or less Power.",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "chosen",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "crown",
+        "hue": 295
+      }
+    },
+    {
+      "id": "base:glinting_cut",
+      "name": "Glinting Cut",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Volley 2. The blades have +1|+0.",
+      "effects": [
+        {
+          "op": "volley",
+          "count": 2,
+          "power": 1
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:storm_of_edges",
+      "name": "Storm of Edges",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Volley 4. The blades have +2|+0.",
+      "effects": [
+        {
+          "op": "volley",
+          "count": 4,
+          "power": 2
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 205
+      }
+    },
+    {
+      "id": "base:blade_initiate",
+      "name": "Blade Initiate",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "oathbound"
+      ],
+      "abilities": [],
+      "text": "Oathbound.",
+      "art": {
+        "motif": "blade",
+        "hue": 210
+      }
+    },
+    {
+      "id": "base:edge_warden",
+      "name": "Edge Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "oathbound",
+        "tough"
+      ],
+      "abilities": [],
+      "text": "Oathbound. Tough.",
+      "art": {
+        "motif": "banner",
+        "hue": 205
+      }
+    },
+    {
+      "id": "base:echo_duelist",
+      "name": "Echo Duelist",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "oathbound"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "volley",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "Oathbound. When I attack, Volley 1.",
+      "art": {
+        "motif": "blade",
+        "hue": 195
+      }
+    },
+    {
+      "id": "base:veil_squire",
+      "name": "Veil Squire",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "oathbound"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:glinting_cut"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "champion_on_board"
+            }
+          ]
+        }
+      ],
+      "text": "Oathbound. When summoned: Create a Glinting Cut in hand if you have a champion.",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "base:stoke",
+      "name": "Stoke",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally 2 Ember.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "ember",
+          "amount": 2
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "flame",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:bellows_hand",
+      "name": "Bellows Hand",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "ember"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "ember",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Ember 1. Round Start: Grant your strongest ally 1 Ember.",
+      "art": {
+        "motif": "anvil",
+        "hue": 25
+      },
+      "stacks": {
+        "ember": 1
+      }
+    },
+    {
+      "id": "base:slagbreaker",
+      "name": "Slagbreaker",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "sunder",
+        "ember"
+      ],
+      "abilities": [],
+      "text": "Sunder 1. Ember 1.",
+      "art": {
+        "motif": "anvil",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:let_it_roar",
+      "name": "Let It Roar",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Your allies spend all their Ember. Deal that much to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "spend_stacks",
+          "target": "all_allies",
+          "keyword": "ember",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "spent": true
+              }
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 10
+      }
+    },
+    {
+      "id": "base:anvil_oath",
+      "name": "Anvil Oath",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally 1 Sunder and +1|+1.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "sunder",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "anvil",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:cinder_ram",
+      "name": "Cinder Ram",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "overwhelm",
+        "sunder"
+      ],
+      "abilities": [],
+      "text": "Overwhelm. Sunder 2.",
+      "stacks": {
+        "sunder": 2
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 18
+      }
+    },
+    {
+      "id": "base:seedling_sprite",
+      "name": "Seedling Sprite",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "bloom"
+      ],
+      "abilities": [],
+      "text": "Bloom 1.",
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:rot_whisper",
+      "name": "Rot Whisper",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Give an enemy 2 Wither.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "wither",
+          "amount": 2
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "skull",
+        "hue": 80
+      }
+    },
+    {
+      "id": "base:verdant_rite",
+      "name": "Verdant Rite",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Grant all allies 1 Bloom.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "bloom",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:blight_tender",
+      "name": "Blight Tender",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "wither",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Wither.",
+      "art": {
+        "motif": "skull",
+        "hue": 90
+      }
+    },
+    {
+      "id": "base:spring_cleansing",
+      "name": "Spring Cleansing",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Cleanse an ally and grant it 1 Bloom.",
+      "effects": [
+        {
+          "op": "cleanse",
+          "target": "chosen"
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "bloom",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "base:heartwood_giant",
+      "name": "Heartwood Giant",
+      "type": "unit",
+      "cost": 6,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "tough",
+        "bloom"
+      ],
+      "abilities": [],
+      "text": "Tough. Bloom 1.",
+      "art": {
+        "motif": "horns",
+        "hue": 100
+      }
+    }
+  ]
+}

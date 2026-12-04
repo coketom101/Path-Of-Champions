@@ -85,6 +85,7 @@ static func count(c, what, p):
 		"spell_mana": return c.players[p]["spell_mana"]
 		"mana": return c.players[p]["mana"]
 		"gems": return c.players[p]["gems"]
+		"levelups": return int(c.players[p]["counters"].get("champion_levelups", 0))
 	c.fail("Unknown count: " + str(what))
 	return 0
 
@@ -129,6 +130,9 @@ static func condition(c, cond, ctx):
 				if a["attacker"] == ctx.get("source", -1):
 					return true
 			return false
+		"event_card_is_champion":
+			var cid = _event_card(c, ctx)
+			return cid != "" and c.db.cards.has(cid) and c.card(cid).get("champion", false)
 		"event_unit_has_stacks":
 			if ev == null:
 				return int(ctx.get("event_stacks", {}).get(cond["keyword"], 0)) >= value(c, cond.get("value", 1), ctx)
@@ -295,7 +299,17 @@ static func run(c, effect, ctx, depth = 0):
 			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
 			var who = 1 - p if effect.get("side", "own") == "enemy" else p
 			for i in range(amount):
-				c.draw_card(who, false, effect.get("card", ""))
+				var wanted = effect.get("card", "")
+				# champion: true draws the first champion card in the deck (nothing if there is none).
+				if effect.get("champion", false):
+					wanted = ""
+					for id in c.players[who]["deck"]:
+						if c.card(id).get("champion", false):
+							wanted = c.db.base_of(id)
+							break
+					if wanted == "":
+						break
+				c.draw_card(who, false, wanted)
 		"summon":
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.summon(p, effect["card"])
@@ -406,6 +420,13 @@ static func run(c, effect, ctx, depth = 0):
 				var sub = ctx.duplicate()
 				sub["spent"] = n
 				run_list(c, effect.get("effects", []), sub, depth + 1)
+		"summon_copy":
+			# A copy of the event card (the unit that just died, the card played...).
+			c.summon_copy(p, str(_event_card(c, ctx)), effect.get("ephemeral", false), effect.get("without", ""))
+		"inherit":
+			# The targets take the keywords and stacks of the unit that just died (ally_dies / enemy_dies).
+			for t in targets(c, effect.get("target", "self"), ctx):
+				c.inherit(c.find_unit(t), ctx.get("event_keywords", []), ctx.get("event_stacks", {}))
 		"steal_card":
 			for i in range(max(1, amount)):
 				c.steal_card(p, effect.get("from", "deck"))
@@ -421,6 +442,11 @@ static func run(c, effect, ctx, depth = 0):
 			if TARGETED_OPS.has(effect["op"]):
 				var list = targets(c, effect["target"], ctx)
 				for t in list:
+					# with_keyword: only the units among the targets that have that keyword.
+					if effect.has("with_keyword") and typeof(t) == TYPE_INT:
+						var tu = c.find_unit(t)
+						if tu == null or not c.has_kw(tu, effect["with_keyword"]):
+							continue
 					_on_target(c, effect, t, ctx, amount)
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
@@ -478,6 +504,8 @@ static func _on_target(c, effect, t, ctx, amount):
 				c.add_stacks(u, effect["keyword"], max(1, value(c, effect.get("amount", 1), ctx)))
 			elif not u[list].has(effect["keyword"]):
 				u[list].append(effect["keyword"])
+			if effect["keyword"] == "rivalry" and c.rival_of(u) == null:
+				c.mark_rival(u)
 		"remove_keyword":
 			c._remove_kw(u, effect["keyword"])
 		"frostbite":

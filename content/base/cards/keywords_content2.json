@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:road_crier",
+      "name": "Road Crier",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "herald"
+      ],
+      "abilities": [],
+      "text": "Herald.",
+      "art": {
+        "motif": "banner",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:gate_trumpeter",
+      "name": "Gate Trumpeter",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "herald",
+        "warcry"
+      ],
+      "abilities": [],
+      "text": "Herald. Warcry.",
+      "art": {
+        "motif": "banner",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:heralds_summons",
+      "name": "Herald's Summons",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "text": "Draw a champion from your deck, then draw 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1,
+          "champion": true
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:saga_singer",
+      "name": "Saga Singer",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "echo_of_legend"
+      ],
+      "abilities": [],
+      "text": "Echo of Legend.",
+      "art": {
+        "motif": "moon",
+        "hue": 48
+      }
+    },
+    {
+      "id": "base:chronicle_warden",
+      "name": "Chronicle Warden",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "tough",
+        "echo_of_legend"
+      ],
+      "abilities": [],
+      "text": "Tough. Echo of Legend.",
+      "art": {
+        "motif": "eye",
+        "hue": 52
+      }
+    },
+    {
+      "id": "base:heir_of_the_fallen",
+      "name": "Heir of the Fallen",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "mantle"
+      ],
+      "abilities": [],
+      "text": "Mantle.",
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "base:last_standard",
+      "name": "Last Standard-Bearer",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "challenger",
+        "mantle"
+      ],
+      "abilities": [],
+      "text": "Challenger. Mantle.",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "base:war_drummer",
+      "name": "War Drummer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "warcry"
+      ],
+      "abilities": [],
+      "text": "Warcry.",
+      "art": {
+        "motif": "banner",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:howling_vanguard",
+      "name": "Howling Vanguard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "quick_attack",
+        "warcry"
+      ],
+      "abilities": [],
+      "text": "Quick Attack. Warcry.",
+      "art": {
+        "motif": "claw",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:votive_acolyte",
+      "name": "Votive Acolyte",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "martyr"
+      ],
+      "abilities": [],
+      "text": "Martyr.",
+      "art": {
+        "motif": "lantern",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:ashen_sworn",
+      "name": "Ashen Sworn",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "challenger",
+        "martyr"
+      ],
+      "abilities": [],
+      "text": "Challenger. Martyr.",
+      "art": {
+        "motif": "lantern",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:hope_torchbearer",
+      "name": "Hope Torchbearer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "inspire"
+      ],
+      "abilities": [],
+      "text": "Inspire.",
+      "art": {
+        "motif": "flame",
+        "hue": 42
+      }
+    },
+    {
+      "id": "base:rally_captain",
+      "name": "Rally Captain",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "inspire"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Inspire. When summoned, grant your other allies +1|+0 this round.",
+      "art": {
+        "motif": "banner",
+        "hue": 38
+      }
+    },
+    {
+      "id": "base:starlit_witness",
+      "name": "Starlit Witness",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "ascendant"
+      ],
+      "abilities": [],
+      "text": "Ascendant.",
+      "art": {
+        "motif": "sun",
+        "hue": 230
+      }
+    },
+    {
+      "id": "base:dawn_choir",
+      "name": "Dawn Choir",
+      "type": "unit",
+      "cost": 6,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "spellshield",
+        "ascendant"
+      ],
+      "abilities": [],
+      "text": "Spellshield. Ascendant.",
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "base:mirror_dancer",
+      "name": "Mirror Dancer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "afterimage"
+      ],
+      "abilities": [],
+      "text": "Afterimage.",
+      "art": {
+        "motif": "mirror",
+        "hue": 260
+      }
+    },
+    {
+      "id": "base:phantom_lancer",
+      "name": "Phantom Lancer",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "quick_attack",
+        "afterimage"
+      ],
+      "abilities": [],
+      "text": "Quick Attack. Afterimage.",
+      "art": {
+        "motif": "blade",
+        "hue": 250
+      }
+    },
+    {
+      "id": "base:fading_double",
+      "name": "Fading Double",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant an ally Afterimage and +1|+1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "afterimage",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "mirror",
+        "hue": 255
+      }
+    },
+    {
+      "id": "base:pocket_sage",
+      "name": "Pocket Sage",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "brimming"
+      ],
+      "abilities": [],
+      "text": "Brimming.",
+      "art": {
+        "motif": "eye",
+        "hue": 60
+      }
+    },
+    {
+      "id": "base:bookwyrm",
+      "name": "Bookwyrm",
+      "type": "unit",
+      "cost": 5,
+      "power": 2,
+      "health": 6,
+      "keywords": [
+        "tough",
+        "brimming"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Tough. Brimming. When summoned, draw 1.",
+      "art": {
+        "motif": "maw",
+        "hue": 65
+      }
+    },
+    {
+      "id": "base:tide_warden",
+      "name": "Tide Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "undertow"
+      ],
+      "abilities": [],
+      "text": "Undertow.",
+      "art": {
+        "motif": "wave",
+        "hue": 195
+      }
+    },
+    {
+      "id": "base:riptide_colossus",
+      "name": "Riptide Colossus",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "undertow",
+        "tough"
+      ],
+      "abilities": [],
+      "text": "Undertow. Tough.",
+      "art": {
+        "motif": "wave",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:grieving_blade",
+      "name": "Grieving Blade",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "grudge"
+      ],
+      "abilities": [],
+      "text": "Grudge.",
+      "art": {
+        "motif": "blade",
+        "hue": 0
+      }
+    },
+    {
+      "id": "base:vengeful_ironclad",
+      "name": "Vengeful Ironclad",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "tough",
+        "grudge"
+      ],
+      "abilities": [],
+      "text": "Tough. Grudge.",
+      "art": {
+        "motif": "crown",
+        "hue": 5
+      }
+    },
+    {
+      "id": "base:charging_boar",
+      "name": "Charging Boar",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "momentum"
+      ],
+      "abilities": [],
+      "text": "Momentum.",
+      "art": {
+        "motif": "horns",
+        "hue": 28
+      }
+    },
+    {
+      "id": "base:avalanche_rider",
+      "name": "Avalanche Rider",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "overwhelm",
+        "momentum"
+      ],
+      "abilities": [],
+      "text": "Overwhelm. Momentum.",
+      "art": {
+        "motif": "horns",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:bramble_hog",
+      "name": "Bramble Hog",
+      "type": "unit",
+      "cost": 1,
+      "power": 0,
+      "health": 3,
+      "keywords": [
+        "thorns"
+      ],
+      "abilities": [],
+      "text": "Thorns 1.",
+      "art": {
+        "motif": "spiral",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:thornback_brute",
+      "name": "Thornback Brute",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "thorns"
+      ],
+      "abilities": [],
+      "text": "Thorns 2.",
+      "stacks": {
+        "thorns": 2
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:briar_coat",
+      "name": "Briar Coat",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Thorns 2.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "thorns",
+          "amount": 2
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "base:carrion_crow",
+      "name": "Carrion Crow",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "elusive",
+        "scavenger"
+      ],
+      "abilities": [],
+      "text": "Elusive. Scavenger.",
+      "art": {
+        "motif": "claw",
+        "hue": 280
+      }
+    },
+    {
+      "id": "base:bone_picker",
+      "name": "Bone Picker",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "scavenger"
+      ],
+      "abilities": [],
+      "text": "Scavenger.",
+      "art": {
+        "motif": "skull",
+        "hue": 285
+      }
+    },
+    {
+      "id": "base:smoke_reader",
+      "name": "Smoke Reader",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "omen"
+      ],
+      "abilities": [],
+      "text": "Omen.",
+      "art": {
+        "motif": "eye",
+        "hue": 270
+      }
+    },
+    {
+      "id": "base:star_chart_sibyl",
+      "name": "Star-Chart Sibyl",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "omen",
+        "spellbound"
+      ],
+      "abilities": [],
+      "text": "Omen. Spellbound.",
+      "art": {
+        "motif": "eye",
+        "hue": 240
+      }
+    },
+    {
+      "id": "base:runeblade_novice",
+      "name": "Runeblade Novice",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "spellbound"
+      ],
+      "abilities": [],
+      "text": "Spellbound.",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "base:glyph_knight",
+      "name": "Glyph Knight",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "spellbound"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        }
+      ],
+      "text": "Spellbound. When summoned, create a Spark in hand.",
+      "art": {
+        "motif": "spiral",
+        "hue": 225
+      }
+    }
+  ]
+}

@@ -56,6 +56,9 @@ static func effect(db, e) -> String:
 					shown = "a"
 			"target":
 				shown = Vocab.TARGETS.get(v, "?")
+				var only = str(e.get("with_keyword", ""))
+				if only != "":
+					shown += " with " + (db.keywords[only]["name"] if db.keywords.has(only) else only)
 			"keyword":
 				shown = db.keywords[v]["name"] if db.keywords.has(v) else str(v)
 			"card", "unit_card":

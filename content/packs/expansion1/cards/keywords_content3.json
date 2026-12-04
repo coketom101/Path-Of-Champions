@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:dain",
+      "name": "Dain Corrowmark",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "rivalry"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_rival_defeated",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Rivalry. When my Rival dies, draw 1. Level up: 3 Rivals have been defeated.",
+      "champion": true,
+      "level_up": {
+        "counter": "rivals_defeated",
+        "at_least": 3,
+        "into": "expansion1:dain_2"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 10
+      }
+    },
+    {
+      "id": "expansion1:dain_2",
+      "name": "Dain, the Unrivalled",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "challenger",
+        "rivalry"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_rival_defeated",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Challenger. Rivalry. When my Rival dies, draw 1 and grant your other allies +1|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 10
+      }
+    },
+    {
+      "id": "expansion1:vessa",
+      "name": "Vessa Hivecroft",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "brood"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:broodling"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "brood",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Brood 2. When summoned, summon a Broodling. Round Start: Grant your weakest ally Brood 1. Level up: 4 Broodlings have hatched.",
+      "stacks": {
+        "brood": 2
+      },
+      "champion": true,
+      "level_up": {
+        "counter": "broodlings",
+        "at_least": 4,
+        "into": "expansion1:vessa_2"
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "expansion1:vessa_2",
+      "name": "Vessa, Mother of Thousands",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "brood"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "brood",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:broodling"
+            }
+          ]
+        }
+      ],
+      "text": "Brood 3. Round Start: Grant your allies Brood 1. When a Broodling dies, deal 1 to the enemy Nexus.",
+      "stacks": {
+        "brood": 3
+      },
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "expansion1:hallam",
+      "name": "Hallam Oakes",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "legacy"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "oathbound"
+            },
+            {
+              "op": "add_counter",
+              "counter": "oaths",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Legacy. When I attack, grant your allies with Oathbound +1|+1. Level up: I've attacked 2 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "oaths",
+        "at_least": 2,
+        "into": "expansion1:hallam_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 120
+      }
+    },
+    {
+      "id": "expansion1:hallam_2",
+      "name": "Hallam, the Oath Unbroken",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "tough",
+        "legacy"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "oathbound"
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "legacy"
+            }
+          ]
+        }
+      ],
+      "text": "Tough. Legacy. When I attack, grant your allies with Oathbound +2|+1 and your allies with Legacy +0|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 120
+      }
+    },
+    {
+      "id": "expansion1:ebba",
+      "name": "Ebba Stonemarch",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you have 2 or fewer allies, recruit a unit that costs 2 or less. Level up: you've recruited 5 units.",
+      "champion": true,
+      "level_up": {
+        "counter": "recruited",
+        "at_least": 5,
+        "into": "expansion1:ebba_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 40
+      }
+    },
+    {
+      "id": "expansion1:ebba_2",
+      "name": "Ebba, Lord Marshal",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Recruit a unit that costs 2 or less. When I attack, grant your other allies +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 40
+      }
+    }
+  ]
+}

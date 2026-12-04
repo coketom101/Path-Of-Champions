@@ -67,7 +67,23 @@
         "ember",
         "brood",
         "pickpocket",
-        "muster"
+        "muster",
+        "herald",
+        "echo_of_legend",
+        "mantle",
+        "warcry",
+        "afterimage",
+        "brimming",
+        "undertow",
+        "grudge",
+        "momentum",
+        "thorns",
+        "martyr",
+        "scavenger",
+        "omen",
+        "spellbound",
+        "ascendant",
+        "inspire"
       ]
     },
     "condition": {
@@ -98,7 +114,8 @@
             "event_unit_is_ally",
             "source_is_attacking",
             "event_unit_has_stacks",
-            "took_path"
+            "took_path",
+            "event_card_is_champion"
           ]
         },
         "keyword": {
@@ -400,7 +417,9 @@
             "steal_unit",
             "steal_card",
             "recruit",
-            "volley"
+            "volley",
+            "summon_copy",
+            "inherit"
           ]
         },
         "target": {
@@ -547,6 +566,18 @@
         },
         "always": {
           "type": "boolean"
+        },
+        "champion": {
+          "type": "boolean"
+        },
+        "ephemeral": {
+          "type": "boolean"
+        },
+        "without": {
+          "$ref": "#/$defs/keyword"
+        },
+        "with_keyword": {
+          "$ref": "#/$defs/keyword"
         }
       },
       "allOf": [
@@ -575,7 +606,8 @@
                   "forge",
                   "add_stacks",
                   "cleanse",
-                  "steal_unit"
+                  "steal_unit",
+                  "inherit"
                 ]
               }
             }
@@ -815,7 +847,8 @@
             "enemy_overdraws",
             "you_steal",
             "on_rival_defeated",
-            "ally_gains_stacks"
+            "ally_gains_stacks",
+            "on_struck"
           ]
         },
         "conditions": {
@@ -1318,7 +1351,8 @@
                 "dead_allies",
                 "spell_mana",
                 "mana",
-                "gems"
+                "gems",
+                "levelups"
               ]
             },
             "stat": {

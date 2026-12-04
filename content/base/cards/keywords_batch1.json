@@ -36,7 +36,19 @@
       "art": {
         "motif": "maw",
         "hue": 110
-      }
+      },
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "broodlings",
+              "amount": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

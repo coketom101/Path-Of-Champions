@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_heralds_horn",
+      "name": "Herald's Horn",
+      "rarity": "common",
+      "text": "Game Start: Create a Road Crier in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:road_crier"
+            }
+          ]
+        }
+      ],
+      "archetype": "herald"
+    },
+    {
+      "id": "base:relic_saga_medallion",
+      "name": "Saga Medallion",
+      "rarity": "rare",
+      "text": "When your champion levels up, grant your other allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "archetype": "champion"
+    },
+    {
+      "id": "base:relic_briar_bracer",
+      "name": "Briar Bracer",
+      "rarity": "common",
+      "text": "The first ally you summon each round gets Thorns 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "thorns",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "archetype": "thorns"
+    },
+    {
+      "id": "base:relic_grief_token",
+      "name": "Grief Token",
+      "rarity": "rare",
+      "text": "The first time an ally dies each round, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "archetype": "martyr"
+    },
+    {
+      "id": "base:relic_omen_candle",
+      "name": "Omen Candle",
+      "rarity": "common",
+      "text": "Round Start: Foresee 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "archetype": "omen"
+    },
+    {
+      "id": "base:relic_scavengers_sack",
+      "name": "Scavenger's Sack",
+      "rarity": "common",
+      "text": "The first time an enemy dies each round, grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "archetype": "scavenger"
+    }
+  ]
+}

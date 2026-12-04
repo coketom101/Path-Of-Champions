@@ -2291,7 +2291,9 @@
       "cost": 3,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "brood"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2303,7 +2305,10 @@
           ]
         }
       ],
-      "text": "When summoned, summon a Morsel."
+      "text": "Brood 1. When summoned, summon a Morsel.",
+      "stacks": {
+        "brood": 1
+      }
     },
     {
       "id": "base:feast",

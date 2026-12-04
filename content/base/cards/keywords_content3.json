@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:bitter_contender",
+      "name": "Bitter Contender",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "rivalry"
+      ],
+      "abilities": [],
+      "text": "Rivalry.",
+      "art": {
+        "motif": "claw",
+        "hue": 10
+      }
+    },
+    {
+      "id": "base:feud_hound",
+      "name": "Feud Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "quick_attack",
+        "rivalry"
+      ],
+      "abilities": [],
+      "text": "Quick Attack. Rivalry.",
+      "art": {
+        "motif": "claw",
+        "hue": 15
+      }
+    },
+    {
+      "id": "base:sworn_challenger",
+      "name": "Sworn Challenger",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "tough",
+        "rivalry"
+      ],
+      "abilities": [],
+      "text": "Tough. Rivalry.",
+      "art": {
+        "motif": "crown",
+        "hue": 20
+      }
+    },
+    {
+      "id": "base:arena_champion",
+      "name": "Arena Champion",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "challenger",
+        "rivalry"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "rivalry"
+            }
+          ]
+        }
+      ],
+      "text": "Challenger. Rivalry. When summoned, grant your other allies with Rivalry +1|+1.",
+      "art": {
+        "motif": "crown",
+        "hue": 25
+      }
+    },
+    {
+      "id": "base:call_out",
+      "name": "Call Out",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Rivalry and +1|+0 this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "rivalry",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "claw",
+        "hue": 5
+      }
+    },
+    {
+      "id": "base:blood_feud",
+      "name": "Blood Feud",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant your allies with Rivalry +1|+1 this round.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round",
+          "with_keyword": "rivalry"
+        }
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 0
+      }
+    },
+    {
+      "id": "base:burrow_tick",
+      "name": "Burrow Tick",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "brood"
+      ],
+      "abilities": [],
+      "text": "Brood 1.",
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:brood_warden",
+      "name": "Brood Warden",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:broodling"
+            }
+          ]
+        }
+      ],
+      "text": "Tough. When you summon a Broodling, grant it +1|+1.",
+      "art": {
+        "motif": "maw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:skittering_matron",
+      "name": "Skittering Matron",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "brood"
+      ],
+      "abilities": [],
+      "text": "Brood 2.",
+      "stacks": {
+        "brood": 2
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "base:hive_tyrant",
+      "name": "Hive Tyrant",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "overwhelm",
+        "brood"
+      ],
+      "abilities": [],
+      "text": "Overwhelm. Brood 3.",
+      "stacks": {
+        "brood": 3
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 110
+      }
+    },
+    {
+      "id": "base:lay_eggs",
+      "name": "Lay Eggs",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Brood 2.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "brood",
+          "amount": 2
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:hatching_swarm",
+      "name": "Hatching Swarm",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Summon 2 Broodlings. Grant your allies Brood 1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "base:broodling",
+          "count": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "brood",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 100
+      }
+    },
+    {
+      "id": "base:oathsworn_page",
+      "name": "Oathsworn Page",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "oathbound",
+        "legacy"
+      ],
+      "abilities": [],
+      "text": "Oathbound. Legacy.",
+      "art": {
+        "motif": "banner",
+        "hue": 120
+      }
+    },
+    {
+      "id": "base:order_veteran",
+      "name": "Veteran of the Oak",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "oathbound",
+        "legacy"
+      ],
+      "abilities": [],
+      "text": "Oathbound. Legacy.",
+      "art": {
+        "motif": "banner",
+        "hue": 125
+      }
+    },
+    {
+      "id": "base:knight_errant",
+      "name": "Knight-Errant",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "challenger",
+        "oathbound",
+        "legacy"
+      ],
+      "abilities": [],
+      "text": "Challenger. Oathbound. Legacy.",
+      "art": {
+        "motif": "crown",
+        "hue": 130
+      }
+    },
+    {
+      "id": "base:banner_of_oaths",
+      "name": "Banner of Oaths",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally Oathbound and Legacy.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "oathbound",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "legacy",
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "banner",
+        "hue": 115
+      }
+    },
+    {
+      "id": "base:oath_renewed",
+      "name": "Oath Renewed",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Grant your allies with Legacy +1|+1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "legacy"
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 120
+      }
+    },
+    {
+      "id": "base:raw_levy",
+      "name": "Raw Levy",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "warcry"
+      ],
+      "abilities": [],
+      "text": "Warcry.",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:drill_yard_sergeant",
+      "name": "Drill-Yard Sergeant",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "muster"
+      ],
+      "abilities": [],
+      "text": "Muster.",
+      "art": {
+        "motif": "banner",
+        "hue": 35
+      }
+    },
+    {
+      "id": "base:levy_captain",
+      "name": "Levy Captain",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "muster",
+        "warcry"
+      ],
+      "abilities": [],
+      "text": "Muster. Warcry.",
+      "art": {
+        "motif": "banner",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:garrison_commander",
+      "name": "Garrison Commander",
+      "type": "unit",
+      "cost": 6,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "tough",
+        "muster"
+      ],
+      "abilities": [],
+      "text": "Tough. Muster.",
+      "art": {
+        "motif": "crown",
+        "hue": 40
+      }
+    },
+    {
+      "id": "base:muster_horn",
+      "name": "Muster Horn",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "text": "Recruit a unit that costs 2 or less.",
+      "effects": [
+        {
+          "op": "recruit",
+          "count": 1,
+          "max_cost": 2
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:call_to_colours",
+      "name": "Call to Colours",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "text": "Recruit 2 units that cost 3 or less.",
+      "effects": [
+        {
+          "op": "recruit",
+          "count": 2,
+          "max_cost": 3
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 50
+      }
+    }
+  ]
+}
