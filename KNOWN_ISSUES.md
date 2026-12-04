@@ -160,3 +160,6 @@
 - Touch scrolling was tested with synthetic touch events under xvfb (tools/scroll_check.gd), not on a real phone.
 - Playstyles for the bundled champions are hand-picked labels (PLAYSTYLE_OF); champions from other packs or the studio get a guess unless they set "playstyle". The studio has no field for it yet.
 - The "local" screenshot scenario errors (menus.local is null), a dev-tool issue only.
+
+## Quenna on Nightmare Crown (2026-12-04)
+- In bot runs Quenna still loses most Nightmare Crown runs at The Feast Lord (g1): at round 5 she often has a much bigger board and the boss is untouched, so the bot seems not to attack there. Not investigated further; may be an AI attack decision with Challenger/Vulnerable rather than a card problem.
