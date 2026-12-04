@@ -64,7 +64,7 @@ func test_five_star_brings_the_champion_early():
 	var u = g.summon(0, "base:kael")
 	g._resolve_events()
 	g._settle()
-	check(g.power_of(u) == d.cards["base:kael"]["power"] + 2 and g.has_kw(u, "quick_attack"), "summoned champions get +2|+2 and Quick Attack")
+	check(g.power_of(u) == d.cards["base:kael"]["power"] + 1 and g.has_kw(u, "quick_attack"), "summoned champions get +1|+1 and Quick Attack")
 	var f = g.summon(0, "base:recruit")
 	g._resolve_events()
 	check(g.power_of(f) == d.cards["base:recruit"]["power"], "followers don't")

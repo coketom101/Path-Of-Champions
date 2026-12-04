@@ -10,7 +10,7 @@ to change how the champion plays, with extra starting mana gems and strong champ
   3 stars: the 1-star power, much stronger.
   4 stars: a new rule that bends the deck around the champion's theme.
   5 stars: your champion arrives early and huge: draw it at Game Start, it costs 1 less this battle, and
-           your champions are summoned with +2|+2 and a signature keyword.
+           your champions are summoned with +1|+1 and a signature keyword.
 The old 2/4/5-star bonuses (Nexus, gold, items, cards) stay on those nodes as well.
 Every design is original (no Legends of Runeterra powers or text).
 
@@ -790,13 +790,13 @@ def star5(key, design, champ_card, champ_name):
     name, kw_id, kw_name, extra_text, extra, do_draw = design
     first = ("Game Start: Draw a %s from your deck; it costs 1 less this battle. " % champ_name) if do_draw else \
         ("Game Start: %s costs 1 less this battle. " % champ_name)
-    text = first + "When you summon a champion, grant it +2|+2 and %s." % kw_name
+    text = first + "When you summon a champion, grant it +1|+1 and %s." % kw_name
     if extra_text:
         text += " " + extra_text
     start = ([draw(1, champ_card)] if do_draw else []) + [cheaper(champ_card)]
     return {"name": name, "text": text,
             "abilities": [ab("game_start", start),
-                          ab("ally_summoned", [buff("event_unit", 2, 2), kw("event_unit", kw_id)], [IS_CHAMP])] + extra}
+                          ab("ally_summoned", [buff("event_unit", 1, 1), kw("event_unit", kw_id)], [IS_CHAMP])] + extra}
 
 
 def load_all(paths, kind):

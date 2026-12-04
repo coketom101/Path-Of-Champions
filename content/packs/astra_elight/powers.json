@@ -150,9 +150,9 @@
           "effects": [
             {
               "duration": "permanent",
-              "health": 2,
+              "health": 1,
               "op": "buff",
-              "power": 2,
+              "power": 1,
               "target": "event_unit"
             },
             {
@@ -188,7 +188,7 @@
       "kind": "star_power",
       "name": "Choir Ascendant",
       "rarity": "legendary",
-      "text": "Game Start: Draw an Aurelian from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Lifesteal. Round Start: From round 4, grant all allies +0|+1."
+      "text": "Game Start: Draw an Aurelian from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Lifesteal. Round Start: From round 4, grant all allies +0|+1."
     },
     {
       "abilities": [

@@ -98,7 +98,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Draw a Wynn Ashgrave from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Lifesteal.",
+      "text": "Game Start: Draw a Wynn Ashgrave from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Lifesteal.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -123,8 +123,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -206,7 +206,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Game Start: Corwen Brightwater costs 1 less this battle. When you summon a champion, grant it +2|+2 and Tough.",
+      "text": "Game Start: Corwen Brightwater costs 1 less this battle. When you summon a champion, grant it +1|+1 and Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -226,8 +226,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -311,7 +311,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_orrin",
-      "text": "Game Start: Draw a Orrin Sevenfold from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "text": "Game Start: Draw a Orrin Sevenfold from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and SpellShield.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -336,8 +336,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -441,7 +441,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Game Start: Draw a Severine Marrow from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Lifesteal.",
+      "text": "Game Start: Draw a Severine Marrow from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Lifesteal.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -466,8 +466,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -544,7 +544,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "Game Start: Draw a Nim from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Barrier.",
+      "text": "Game Start: Draw a Nim from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Barrier.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -569,8 +569,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -644,7 +644,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Draw a Sola Brindlethorn from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Regeneration.",
+      "text": "Game Start: Draw a Sola Brindlethorn from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Regeneration.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -669,8 +669,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -754,7 +754,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dagny",
-      "text": "Game Start: Draw a Dagny Hornblow from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "text": "Game Start: Draw a Dagny Hornblow from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Overwhelm.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -779,8 +779,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -860,7 +860,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
-      "text": "Game Start: Draw a Quenna Halloway from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Quick Attack.",
+      "text": "Game Start: Draw a Quenna Halloway from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Quick Attack.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -885,8 +885,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -970,7 +970,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "Game Start: Draw a Juniper Quickwick from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Elusive.",
+      "text": "Game Start: Draw a Juniper Quickwick from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Elusive.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -995,8 +995,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -1074,7 +1074,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tansy",
-      "text": "Game Start: Draw a Tansy Gallowglass from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Quick Attack.",
+      "text": "Game Start: Draw a Tansy Gallowglass from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Quick Attack.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1099,8 +1099,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -1201,7 +1201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_seren",
-      "text": "Game Start: Draw a Seren Vael from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Elusive.",
+      "text": "Game Start: Draw a Seren Vael from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Elusive.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1226,8 +1226,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -1300,7 +1300,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brannoc",
-      "text": "Game Start: Draw a Brannoc Emberjaw from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Tough.",
+      "text": "Game Start: Draw a Brannoc Emberjaw from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1325,8 +1325,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -1403,7 +1403,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_oriel",
-      "text": "Game Start: Draw a Oriel Mossveil from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and SpellShield.",
+      "text": "Game Start: Draw a Oriel Mossveil from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and SpellShield.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1428,8 +1428,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -1509,7 +1509,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dain",
-      "text": "Game Start: Draw a Dain Corrowmark from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Challenger.",
+      "text": "Game Start: Draw a Dain Corrowmark from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Challenger.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1534,8 +1534,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -1616,7 +1616,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "Game Start: Draw a Vessa Hivecroft from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Overwhelm.",
+      "text": "Game Start: Draw a Vessa Hivecroft from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Overwhelm.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1641,8 +1641,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -1722,7 +1722,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hallam",
-      "text": "Game Start: Draw a Hallam Oakes from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Challenger.",
+      "text": "Game Start: Draw a Hallam Oakes from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Challenger.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1747,8 +1747,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
@@ -1823,7 +1823,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Game Start: Draw a Ebba Stonemarch from your deck; it costs 1 less this battle. When you summon a champion, grant it +2|+2 and Tough.",
+      "text": "Game Start: Draw a Ebba Stonemarch from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1848,8 +1848,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             },
             {
