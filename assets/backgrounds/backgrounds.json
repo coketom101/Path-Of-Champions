@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "_about": "Painted backgrounds (src/content/backgrounds.gd). Pictures: art/backgrounds/<id>.jpg. Prompts: tools/art/backgrounds.csv.",
+  "_about": "Painted backgrounds (src/content/backgrounds.gd). Pictures: art/backgrounds/<id>.jpg. Prompts: tools/art/art_list/backgrounds.csv.",
   "aliases": {
     "The Pits": "Crimson Reach",
     "Shattered Steppe": "Crimson Reach",
@@ -42,7 +42,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "screens": [
         "menu"
       ]
@@ -54,7 +54,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "screens": [
         "battle"
       ]
@@ -66,7 +66,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Crimson Reach"
       ]
@@ -78,7 +78,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Iron Dominion"
       ],
@@ -93,7 +93,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Frostmere"
       ],
@@ -108,7 +108,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Gearhaven"
       ],
@@ -123,7 +123,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Cinderholt"
       ]
@@ -135,7 +135,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Hollowfen"
       ]
@@ -147,7 +147,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Saltspire"
       ]
@@ -159,7 +159,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Starweald"
       ]
@@ -171,7 +171,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "regions": [
         "Thornwild"
       ]
@@ -183,7 +183,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "adventures": [
         "base:adv_rift_below"
       ]
@@ -195,7 +195,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "adventures": [
         "base:adv_crown_of_ash"
       ]
@@ -207,7 +207,7 @@
       "year": "2026",
       "license": "Original",
       "source_url": "",
-      "prompt_csv": "tools/art/backgrounds.csv",
+      "prompt_csv": "tools/art/art_list/backgrounds.csv",
       "adventures": [
         "base:adv_nightmare_ashen_road",
         "base:adv_nightmare_crown"

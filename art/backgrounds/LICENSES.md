@@ -3,7 +3,7 @@
 Shown behind the menus, adventure maps and battles (assets/backgrounds/backgrounds.json lists where each one shows).
 
 All 14 pictures were made for this game on 2026-12-04 with OpenAI's image model, from original prompts in
-tools/art/backgrounds.csv (no artist, game or franchise names). They belong to the project like the card art,
+tools/art/art_list/backgrounds.csv (no artist, game or franchise names). They belong to the project like the card art,
 need no credit and carry no third-party licence. Full-size originals: /mnt/project-files/art/generated/backgrounds/.
 
 | File | Shows for |
