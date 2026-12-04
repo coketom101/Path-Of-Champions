@@ -32,4 +32,4 @@ Quick self-check
   From a command prompt in the game folder run
     PathOfChampions.console.exe --headless -- --smoke-test
   It loads all content, saves a test profile, plays one bot battle and ends with
-  "SMOKE RESULT: 11 passed, 0 failed". Send the output if any line says FAIL.
+  "SMOKE RESULT: 13 passed, 0 failed". Send the output if any line says FAIL.

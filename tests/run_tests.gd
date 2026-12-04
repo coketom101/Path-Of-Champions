@@ -5867,7 +5867,7 @@ func test_windows_build_smoke_test_passes():
 	var smoke = SmokeTest.new()
 	var failed = smoke.run(ui)
 	check(failed == 0, "smoke test: " + str(smoke.lines.filter(func(l): return "FAIL" in l)))
-	check(smoke.lines.size() >= 11, "every smoke check ran")
+	check(smoke.lines.size() >= 13, "every smoke check ran")
 	check(not DirAccess.dir_exists_absolute(SmokeTest.TEMP), "its test files are removed")
 	ui.free()
 	completed = true

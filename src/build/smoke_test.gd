@@ -45,6 +45,7 @@ func run(main):
 	check("bundled packs", bundled.size() >= 3 and pack_cards > 0, "%s, %d cards" % [bundled, pack_cards])
 	check("tutorials", Tutorial.lessons().size() > 0, "%d lessons" % Tutorial.lessons().size())
 	_check_art(db)
+	_check_audio(main)
 	_check_saves(main)
 	_check_packs(main)
 	_check_battle(db)
@@ -70,6 +71,18 @@ func _check_art(db):
 				pack_tex = CardWidget.texture(db.art_files[id])
 				break
 	check("pack art loads", pack_tex != null)
+
+# Music tracks and sound effects are imported .ogg files inside the PCK.
+func _check_audio(main):
+	var ids = main.db.music.keys() if main.db != null else []
+	var loaded = 0
+	for id in ids:
+		if main.music_lib != null and main.music_lib.stream(id) != null:
+			loaded += 1
+	check("music loads", ids.size() > 0 and loaded == ids.size(), "%d of %d tracks" % [loaded, ids.size()])
+	var files = main.sound.files_for("click") if main.sound != null else []
+	var sfx = main.sound.stream_for("click") if main.sound != null else null
+	check("sound effects load", files.size() > 0 and sfx is AudioStreamOggVorbis, "%d files for click" % files.size())
 
 func _check_saves(main):
 	var path = ProjectSettings.globalize_path(main.save_root)
