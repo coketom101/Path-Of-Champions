@@ -12,6 +12,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const HistoryScreen = preload("res://src/ui/history_screen.gd")
 const TournamentScreen = preload("res://src/ui/tournament_screen.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
+const SettingsScreen = preload("res://src/ui/settings_screen.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -1226,177 +1227,13 @@ func _on_variant(index, champ_id, pick):
 	show_constellation(champ_id)
 
 # ---------- settings ----------
-const SPEEDS = {"slow": "Slow", "normal": "Normal", "fast": "Fast"}
-const AI_LEVELS = {"easy": "Easy", "normal": "Normal", "hard": "Hard"}
-const PACES = {"instant": "Instant", "fast": "Fast", "normal": "Normal", "slow": "Slow"}
+# The Settings screen lives in settings_screen.gd (tabs: gameplay, display, sound, accessibility, controls).
+var settings_screen = null
 
 func show_settings():
-	ui.screen = "settings"
-	var page = _header("Settings")
-	var settings = ui.profile.get("settings", {})
-	ui.profile["settings"] = settings
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(scroll)
-	settings_scroll = scroll
-	var keep = settings_scroll_y
-	scroll.get_v_scroll_bar().value_changed.connect(func(y): settings_scroll_y = y)
-	_restore_scroll.call_deferred(weakref(scroll), keep)
-	var v = VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 10)
-	scroll.add_child(v)
-	UITheme.caption(ui._add_label(v, "POWER FANTASY", 13))
-	ui._add_label(v, "How mighty your champions and their cards are in adventures and encounters. Enemies grow too, so fights stay a challenge. A battle in progress keeps its level.", 13, UITheme.DIM)
-	var pf_grid = GridContainer.new()
-	pf_grid.columns = 3
-	pf_grid.add_theme_constant_override("h_separation", 12)
-	pf_grid.add_theme_constant_override("v_separation", 12)
-	v.add_child(pf_grid)
-	var pf_now = ui.power_fantasy()
-	for id in PowerFantasy.ordered(db()):
-		var lvl = db().power_levels[id]
-		var pb = Button.new()
-		pb.toggle_mode = true
-		pb.button_pressed = id == pf_now
-		pb.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pb.text = "%s\n%s" % [lvl.get("name", id), PowerFantasy.summary(db(), id)]
-		pb.tooltip_text = lvl.get("description", "")
-		pb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		UITheme.chip(pb, id == pf_now)
-		pb.custom_minimum_size = Vector2(360, 96)
-		pb.pressed.connect(set_setting.bind("power_fantasy", id))
-		pf_grid.add_child(pb)
-	UITheme.caption(ui._add_label(v, "REWARD PROFILE", 13))
-	ui._add_label(v, "How much adventures pay out in fragments, crystals, gemstones and stardust. Make your own in the studio's Rewards tab.", 13, UITheme.DIM)
-	var grid = GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 12)
-	v.add_child(grid)
-	var current = ui.progression.economy().get("id", "")
-	var ids = db().economy.keys()
-	ids.sort()
-	for id in ids:
-		var eco = db().economy[id]
-		var b = Button.new()
-		b.toggle_mode = true
-		b.button_pressed = id == current
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.text = "%s\n%s" % [eco.get("name", id), economy_summary(eco)]
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		UITheme.chip(b, id == current)
-		b.custom_minimum_size = Vector2(360, 84)
-		b.pressed.connect(set_economy.bind(id))
-		grid.add_child(b)
-	UITheme.caption(ui._add_label(v, "BATTLES", 13))
-	var speed_row = HBoxContainer.new()
-	speed_row.add_theme_constant_override("separation", 8)
-	v.add_child(speed_row)
-	ui._add_label(speed_row, "Sandbox replay pace", 14).custom_minimum_size.x = 220
-	for key in SPEEDS:
-		var sb = ui._add_button(speed_row, SPEEDS[key], set_setting.bind("speed", key))
-		UITheme.chip(sb, settings.get("speed", "normal") == key)
-	var ai_row = HBoxContainer.new()
-	ai_row.add_theme_constant_override("separation", 8)
-	v.add_child(ai_row)
-	ui._add_label(ai_row, "Enemy AI", 14).custom_minimum_size.x = 220
-	for key in AI_LEVELS:
-		var ab = ui._add_button(ai_row, AI_LEVELS[key], set_setting.bind("ai_difficulty", key))
-		UITheme.chip(ab, settings.get("ai_difficulty", "normal") == key)
-	ui._add_label(v, "Easy sometimes misses plays and blocks. Hard tries its best moves ahead before it acts. Some battles set their own level.", 12, UITheme.DIM)
-	var pace_row = HBoxContainer.new()
-	pace_row.add_theme_constant_override("separation", 8)
-	v.add_child(pace_row)
-	ui._add_label(pace_row, "Enemy turns", 14).custom_minimum_size.x = 220
-	for key in PACES:
-		var pb = ui._add_button(pace_row, PACES[key], set_setting.bind("enemy_pace", key))
-		UITheme.chip(pb, settings.get("enemy_pace", "normal") == key)
-	var fx_row = HBoxContainer.new()
-	fx_row.add_theme_constant_override("separation", 6)
-	v.add_child(fx_row)
-	ui._add_label(fx_row, "Battle effects", 14).custom_minimum_size.x = 220
-	for key in [["full", "Full"], ["reduced", "Reduced"], ["off", "Off"]]:
-		UITheme.chip(ui._add_button(fx_row, key[1], set_setting.bind("effects", key[0])), settings.get("effects", "full") == key[0])
-	for opt in [["auto_pass", "Auto pass", "Pass for me when I can't play a card or attack (blocking is always mine to choose)."],
-			["undo_in_runs", "Undo in adventures", "Allow Undo and Redo in adventure battles too. Free battles always have them."]]:
-		var row = HBoxContainer.new()
-		v.add_child(row)
-		ui._add_label(row, opt[1], 14).custom_minimum_size.x = 220
-		var cb = CheckBox.new()
-		cb.button_pressed = settings.get(opt[0], false)
-		cb.toggled.connect(func(on): set_setting(opt[0], on))
-		row.add_child(cb)
-		ui._add_label(row, opt[2], 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_accessibility_section(v, settings)
-	_controls_section(v)
-	UITheme.caption(ui._add_label(v, "SOUND", 13))
-	var mute_row = HBoxContainer.new()
-	v.add_child(mute_row)
-	ui._add_label(mute_row, "Sound on", 14).custom_minimum_size.x = 220
-	var mute = CheckBox.new()
-	mute.button_pressed = not settings.get("muted", false)
-	mute.toggled.connect(func(on): set_setting("muted", not on))
-	mute_row.add_child(mute)
-	for opt in [["sfx_volume", "Effects volume", 70], ["music_volume", "Music volume", 40]]:
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		v.add_child(row)
-		ui._add_label(row, opt[1], 14).custom_minimum_size.x = 220
-		var slider = HSlider.new()
-		slider.min_value = 0
-		slider.max_value = 100
-		slider.step = 5
-		slider.value = int(settings.get(opt[0], opt[2]))
-		slider.custom_minimum_size = Vector2(260, 24)
-		slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(slider)
-		var val = ui._add_label(row, "%d" % int(slider.value) if slider.value > 0 else "Off", 13, UITheme.DIM)
-		slider.value_changed.connect(func(x):
-			ui.profile["settings"][opt[0]] = int(x)
-			val.text = "%d" % int(x) if x > 0 else "Off"
-			ui.save_profile()
-			ui.apply_settings())
-		slider.drag_ended.connect(func(_c): if opt[0] == "sfx_volume": ui.sound.play("summon"))
-	var music_row = HBoxContainer.new()
-	music_row.add_theme_constant_override("separation", 8)
-	v.add_child(music_row)
-	var tracks = ui.music_lib.credits().size() if ui.music_lib != null else 0
-	ui._add_label(music_row, ("%d music tracks and the sound effects are all free to use (see Credits)." % tracks) if tracks > 0
-		else "No music files found, so the game plays its own generated music.", 12, UITheme.DIM)
-	ui._add_button(music_row, "Credits", show_credits)
-	UITheme.caption(ui._add_label(v, "ART", 13))
-	var counts = ArtFolder.count()
-	var total = 0
-	for k in counts:
-		total += counts[k]
-	ui._add_label(v, ("%d pictures found (%d cards, %d relics, %d powers, %d items, %d adventures, %d keyword icons, %d backgrounds). " % [total, counts["cards"], counts["relics"], counts["powers"], counts["items"], counts["adventures"], counts["keywords"], counts["backgrounds"]] if total > 0 else "No pictures yet. ")
-		+ "Pictures named after a card, relic, power or adventure in the art folder replace the drawn art. The art kit lists every name and a prompt for each.", 12, UITheme.DIM)
-	var art_row = HBoxContainer.new()
-	art_row.add_theme_constant_override("separation", 8)
-	v.add_child(art_row)
-	ui._add_button(art_row, "Open art folder", open_art_folder).tooltip_text = ProjectSettings.globalize_path(ArtFolder.main_folder())
-	ui._add_button(art_row, "Reload art", reload_art).tooltip_text = "Look for new pictures without restarting"
-	var bg_row = HBoxContainer.new()
-	v.add_child(bg_row)
-	ui._add_label(bg_row, "Painted backgrounds", 14).custom_minimum_size.x = 220
-	var bg = CheckBox.new()
-	bg.button_pressed = settings.get("backgrounds", true)
-	bg.toggled.connect(func(on):
-		set_setting("backgrounds", on)
-		ui.update_backdrop())
-	bg_row.add_child(bg)
-	ui._add_label(bg_row, "Painted scenes behind menus, maps and battles, chosen by adventure and region. Off shows the starfield only.", 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UITheme.caption(ui._add_label(v, "DISPLAY", 13))
-	var fs_row = HBoxContainer.new()
-	v.add_child(fs_row)
-	ui._add_label(fs_row, "Full screen", 14).custom_minimum_size.x = 220
-	var fs = CheckBox.new()
-	fs.button_pressed = settings.get("fullscreen", false)
-	fs.toggled.connect(func(on): set_setting("fullscreen", on))
-	fs_row.add_child(fs)
-	ui.render_count += 1
+	if settings_screen == null:
+		settings_screen = SettingsScreen.new(self)
+	settings_screen.show()
 
 # ---------- credits ----------
 # Everyone whose work ships with the game: the music (from the loaded music content, packs included).
@@ -1501,61 +1338,12 @@ func reload_art():
 	ui.message = "Art reloaded."
 	show_settings()
 
-# ---------- accessibility and controls ----------
-var settings_scroll = null
-var settings_scroll_y = 0.0
-const TEXT_SIZES = [["normal", "Normal"], ["large", "Large"], ["larger", "Larger"]]
-
-func _restore_scroll(ref, y):
-	var scroll = ref.get_ref()
-	if scroll != null:
-		scroll.scroll_vertical = int(y)
-
-func _setting_row(v, label):
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	v.add_child(row)
-	ui._add_label(row, label, 14).custom_minimum_size.x = 220
-	return row
-
-func _accessibility_section(v, settings):
-	UITheme.caption(ui._add_label(v, "ACCESSIBILITY", 13))
-	var size_row = _setting_row(v, "Card text size")
-	for opt in TEXT_SIZES:
-		UITheme.chip(ui._add_button(size_row, opt[1], set_setting.bind("text_size", opt[0])), str(settings.get("text_size", "normal")) == opt[0])
-	for opt in [["colour_safe", "Colour-blind safe colours", "Blue and orange instead of green and red for playable cards, gains and losses. Spell speeds also have their own symbols."],
-			["reduced_motion", "Reduce motion", "No card lunges, fly-ins, shakes or hover zooms. Flashes and fades stay so you can follow the battle."]]:
-		var row = _setting_row(v, opt[1])
-		var cb = CheckBox.new()
-		cb.button_pressed = settings.get(opt[0], false)
-		cb.toggled.connect(func(on): set_setting(opt[0], on))
-		row.add_child(cb)
-		ui._add_label(row, opt[2], 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-func _controls_section(v):
-	UITheme.caption(ui._add_label(v, "CONTROLS", 13))
-	ui._add_label(v, "Keyboard shortcuts in battle. Click a key to change it, then press the new key (Escape keeps the old one).", 12, UITheme.DIM)
-	var grid = GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 6)
-	v.add_child(grid)
-	var all = KeyBindings.bindings(ui.profile["settings"])
-	for a in KeyBindings.ACTIONS:
-		var name = ui._add_label(grid, a[1], 13)
-		name.custom_minimum_size.x = 300
-		name.autowrap_mode = TextServer.AUTOWRAP_OFF
-		var b = Button.new()
-		b.text = "Press a key..." if ui.key_capture == a[0] else KeyBindings.label(all[a[0]])
-		b.custom_minimum_size = Vector2(140, 30)
-		b.pressed.connect(capture_key.bind(a[0]))
-		UITheme.chip(b, ui.key_capture == a[0])
-		grid.add_child(b)
-	var reset = ui._add_button(v, "Reset keys", reset_keys)
-	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-
+# ---------- settings changes (the Settings screen and tests call these) ----------
 func capture_key(id):
 	ui.key_capture = id
+	if settings_screen == null:
+		settings_screen = SettingsScreen.new(self)
+	settings_screen.tab = "controls"
 	show_settings()
 
 func reset_keys():

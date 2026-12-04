@@ -17,6 +17,26 @@ const HIT_STOP = 0.07       # seconds the action freezes
 const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
 const ROUND_BANNER = 1.3    # seconds the round banner stays up
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
+const FxTheme = preload("res://src/ui/ui_theme.gd")
+
+# Settings (main.apply_settings, settings_model.gd): animation speed (2.0 = twice as fast), screen shakes and
+# bright flashes (off for photosensitive players: no white-hot flashes or bursts, numbers and fades stay).
+static var speed = 1.0
+static var shake = true
+static var flashes = true
+
+# Damage and healing number colours: red and green, or the colour-blind palette's pair (UITheme.colour_mode).
+static func _hurt_colour() -> Color:
+	return FxTheme.bad() if FxTheme.colour_safe else Color(1.0, 0.4, 0.4)
+
+static func _heal_colour() -> Color:
+	return FxTheme.good() if FxTheme.colour_safe else Color(0.5, 1.0, 0.5)
+
+# Every battle animation tween runs through here so the animation speed setting applies to all of them.
+static func _tween(node) -> Tween:
+	var t = node.create_tween()
+	t.set_speed_scale(clamp(speed, 0.25, 4.0))
+	return t
 
 # What the board looks like now, for the next plan().
 static func snapshot(game):
@@ -262,7 +282,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 			if shift.length() > 2.0 or abs(grow - 1.0) > 0.05:
 				var home = w.position
 				w.position = home + shift
-				var t = w.create_tween().set_parallel(true)
+				var t = _tween(w).set_parallel(true)
 				t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
 				if abs(grow - 1.0) > 0.05:
 					# no hover while it grows or shrinks: the hover tween would fight over the scale
@@ -301,7 +321,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if is_instance_valid(w):
 					var size = s.get("size", "normal")
 					_flash(w, Color(1.9, 0.6, 0.55), at)
-					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else Color(1.0, 0.4, 0.4), at, NUMBER_FONT.get(size, 28))
+					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else _hurt_colour(), at, NUMBER_FONT.get(size, 28))
 					_land_stat(w, s.get("to", -1), at)
 					if s.get("shake", false):
 						_shake(w, at, 1.0 + min(s["amount"], 8) * 0.15)
@@ -312,7 +332,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
 					_flash(w, Color(0.7, 1.6, 0.8), at)
-					_number(w, "+%d" % s["amount"], Color(0.5, 1.0, 0.5), at)
+					_number(w, "+%d" % s["amount"], _heal_colour(), at)
 					_land_stat(w, s.get("to", -1), at)
 			"summon":
 				var w = widgets.get(s["uid"])
@@ -335,7 +355,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var hurt = a == "nexus_hit"
 					_flash(orb, Color(1.9, 0.6, 0.55) if hurt else Color(0.7, 1.6, 0.8), at)
 					var nsize = s.get("size", "normal") if hurt else "normal"
-					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (Color(1.0, 0.4, 0.4) if hurt else Color(0.5, 1.0, 0.5)), at, NUMBER_FONT.get(nsize, 28))
+					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (_hurt_colour() if hurt else _heal_colour()), at, NUMBER_FONT.get(nsize, 28))
 					_land_nexus(orb, s.get("to", -1), at)
 					if hurt:
 						_burst(layer, _center_of(orb), Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4))
@@ -376,7 +396,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 
 # A damage or healing number rising from a widget, when the hit lands.
 static func _number(w, text, color, at, font_size = 28):
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at)
 	t.tween_callback(func():
 		var f = HudWidgets.floating(text, color, font_size)
@@ -387,7 +407,7 @@ static func _number(w, text, color, at, font_size = 28):
 static func _land_stat(w, value, at):
 	if value < 0 or not ("info" in w):
 		return
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at)
 	t.tween_callback(func():
 		w.info["health"] = value
@@ -399,7 +419,7 @@ static func _land_stat(w, value, at):
 static func _land_nexus(orb, value, at):
 	if value < 0:
 		return
-	var t = orb.create_tween()
+	var t = _tween(orb)
 	t.tween_interval(at)
 	t.tween_callback(func():
 		orb.value = value
@@ -458,7 +478,7 @@ static func _level_flip(layer, w, s, at):
 	w.pivot_offset = w.size / 2
 	var lift = FLIP_LIFT if big else 0.0
 	var top = FLIP_SCALE if big else 1.0
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at)
 	if big:
 		t.tween_property(w, "scale", Vector2(top, top), lift).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -491,7 +511,7 @@ static func _rays(layer, at_pos, reach, at, length, w_parent = null):
 	if holder != layer:
 		holder.move_child(r, 0)
 	r.global_position = at_pos - r.size / 2
-	var t = r.create_tween()
+	var t = _tween(r)
 	t.tween_interval(at)
 	t.set_parallel(true)
 	t.tween_property(r, "modulate:a", 1.0, 0.2)
@@ -518,7 +538,7 @@ static func _level_flourish(layer, w, at, big):
 	_number(w, "LEVEL UP", Color(1.0, 0.86, 0.35), at, 30)
 	if big:
 		w.pivot_offset = w.size / 2
-		var t = w.create_tween()
+		var t = _tween(w)
 		t.tween_interval(at)
 		t.tween_property(w, "scale", Vector2(1.18, 1.18), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.tween_property(w, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
@@ -532,22 +552,26 @@ static func _lunge(w, to, at):
 	if reach.length() > 150:
 		reach = reach.normalized() * 150
 	w.z_index = 5
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at)
 	t.tween_property(w, "position", home + reach, LUNGE_IN).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.tween_property(w, "position", home, LUNGE_OUT).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.tween_callback(func(): w.z_index = 0)
 
 static func _flash(w, color, at):
+	if not flashes:
+		return
 	var base = w.modulate
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at)
 	t.tween_property(w, "modulate", color, 0.06)
 	t.tween_property(w, "modulate", base, 0.3)
 
 static func _shake(w, at, strength = 1.0):
+	if not shake:
+		return
 	var home = w.position
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at + 0.02)
 	for dx in [7, -6, 4, -2]:
 		t.tween_property(w, "position", home + Vector2(dx * strength, 0), 0.04)
@@ -557,7 +581,7 @@ static func _arrive(w, side, fly, at):
 	var home = w.position
 	w.modulate.a = 0.0
 	w.pivot_offset = w.size / 2
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at)
 	if fly:
 		w.position = home + Vector2(0, 110 if side == 0 else -110)
@@ -575,7 +599,7 @@ static func _fall(layer, ghost, rect, fall, at):
 	ghost.global_position = rect.position
 	ghost.size = rect.size
 	ghost.pivot_offset = rect.size / 2
-	var t = ghost.create_tween()
+	var t = _tween(ghost)
 	t.tween_interval(at)
 	t.tween_property(ghost, "modulate", Color(2.0, 0.6, 0.5, 1.0), 0.08)
 	t.set_parallel(true)
@@ -600,7 +624,7 @@ static func _show_cast(layer, card, side, at, center, start = Rect2()):
 		card.global_position = start.get_center() - card.size / 2
 		card.scale = Vector2.ONE * (start.size.x / card.size.x)
 	card.modulate.a = 0.0
-	var t = card.create_tween()
+	var t = _tween(card)
 	t.tween_interval(at)
 	t.set_parallel(true)
 	t.tween_property(card, "position", home, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).set_delay(at)
@@ -611,6 +635,8 @@ static func _show_cast(layer, card, side, at, center, start = Rect2()):
 	t.chain().tween_callback(card.queue_free)
 
 static func _burst(layer, at_pos, color, delay, size_mul = 1.0):
+	if not flashes:
+		return
 	var b = Burst.new()
 	b.color = color
 	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -618,7 +644,7 @@ static func _burst(layer, at_pos, color, delay, size_mul = 1.0):
 	b.global_position = at_pos - b.size / 2
 	b.modulate.a = 0.0
 	layer.add_child(b)
-	var t = b.create_tween()
+	var t = _tween(b)
 	t.tween_interval(delay)
 	t.tween_property(b, "modulate:a", 1.0, 0.04)
 	t.set_parallel(true)
@@ -650,7 +676,7 @@ class Burst extends Control:
 static func _draw_in(w, from_rect, at, fly):
 	var home = w.lift_home if "lift_home" in w and w.lift_home != null else w.position
 	var rot = w.lift_rot if "lift_rot" in w else w.rotation_degrees
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at)
 	if not fly or from_rect.size.x <= 0:
 		t.tween_callback(func(): w.modulate.a = 1.0)
@@ -681,7 +707,7 @@ static func _arrive_from(layer, w, from_rect, at):
 	w.scale = Vector2(s0, s0)
 	w.modulate.a = 1.0
 	w.z_index = 6
-	var t = w.create_tween()
+	var t = _tween(w)
 	t.tween_interval(at)
 	t.tween_method(func(k):
 		var a = start.lerp(ctrl, k)
@@ -698,9 +724,9 @@ static func _arrive_from(layer, w, from_rect, at):
 
 # Shakes the whole battle screen. A new shake replaces one still running, and the screen always ends where it started.
 static func _quake(target, strength, at):
-	if not is_instance_valid(target):
+	if not shake or not is_instance_valid(target):
 		return
-	var t0 = target.create_tween()
+	var t0 = _tween(target)
 	t0.tween_interval(at)
 	t0.tween_callback(func():
 		if not is_instance_valid(target):
@@ -711,7 +737,7 @@ static func _quake(target, strength, at):
 		var home = target.get_meta("quake_home") if target.has_meta("quake_home") else target.position
 		target.set_meta("quake_home", home)
 		target.position = home
-		var t = target.create_tween()
+		var t = _tween(target)
 		target.set_meta("quake_tween", t)
 		var k = strength
 		for i in range(6):
@@ -729,7 +755,7 @@ static func _hit_stop(node, at):
 	if not node.is_inside_tree():
 		return
 	var tree = node.get_tree()
-	var t = node.create_tween()
+	var t = _tween(node)
 	t.tween_interval(at)
 	t.tween_callback(func():
 		if _stops == 0:
@@ -758,7 +784,7 @@ static func _round_banner(layer, round_num, side, at, slide, center):
 	var home = b.position
 	if slide:
 		b.position = home + Vector2(-60, 0)
-	var t = b.create_tween()
+	var t = _tween(b)
 	t.tween_interval(at)
 	t.set_parallel(true)
 	t.tween_property(b, "modulate:a", 1.0, 0.18)

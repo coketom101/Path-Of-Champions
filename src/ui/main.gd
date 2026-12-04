@@ -31,6 +31,7 @@ const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
+const SettingsModel = preload("res://src/ui/settings_model.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
@@ -507,25 +508,61 @@ func local_now():
 func save_profile():
 	saves.save(PROFILE, profile)
 
-# Applies profile settings that affect the window and pacing.
+# Applies profile settings (settings_model.gd): sound, text sizes, colours, motion, animation speed, the window
+# and touch layout. Called at start and after every change on the Settings screen.
 func apply_settings():
-	var settings = profile.get("settings", {})
+	var settings = SettingsModel.migrate(profile.get("settings", {}))
 	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
+	var vol = SettingsModel.volumes(settings)
 	if sound != null:
 		sound.pad_enabled = music_lib == null or not music_lib.has_music()
-		if settings.get("muted", false):
-			sound.set_volumes(0, 0)
-		else:
-			sound.set_volumes(settings.get("sfx_volume", 70), settings.get("music_volume", 40))
+		sound.set_volumes(vol[0], vol[1])
 	if music != null:
-		music.set_volume(0 if settings.get("muted", false) else settings.get("music_volume", 40))
-	UITheme.text_scale = {"normal": 1.0, "large": 1.15, "larger": 1.3}.get(str(settings.get("text_size", "normal")), 1.0)
-	UITheme.colour_safe = bool(settings.get("colour_safe", false))
-	UITheme.reduced_motion = bool(settings.get("reduced_motion", false))
-	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
-		var want = DisplayServer.WINDOW_MODE_FULLSCREEN if settings.get("fullscreen", false) else DisplayServer.WINDOW_MODE_WINDOWED
-		if DisplayServer.window_get_mode() != want and (want == DisplayServer.WINDOW_MODE_FULLSCREEN or DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN):
+		music.set_volume(vol[1])
+	UITheme.text_scale = SettingsModel.card_text_scale(settings)
+	UITheme.set_colour_mode(SettingsModel.value(settings, "colour_mode"))
+	UITheme.reduced_motion = SettingsModel.value(settings, "reduced_motion")
+	BattleFx.speed = SettingsModel.anim_speed(settings)
+	BattleFx.shake = SettingsModel.value(settings, "screen_shake") and not UITheme.reduced_motion
+	BattleFx.flashes = SettingsModel.value(settings, "flashes")
+	var ui_scale = SettingsModel.ui_text_scale(settings)
+	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
+	if not is_equal_approx(ui_scale, UITheme.ui_scale) or touch_now != UITheme.touch:
+		UITheme.ui_scale = ui_scale
+		UITheme.touch = touch_now
+		theme = UITheme.build()
+	if touch_input != null and is_instance_valid(touch_input):
+		touch_input.configure(touch_now, SettingsModel.long_press_seconds(settings), SettingsModel.value(settings, "vibrate"))
+	_apply_window(settings)
+
+var _window_size_applied = ""
+
+# Window mode, window size, vsync and frame cap. Desktop only: phones and headless runs keep their own.
+func _apply_window(settings):
+	if DisplayServer.get_name() == "headless" or Engine.is_editor_hint() or OS.has_feature("mobile"):
+		return
+	var modes = {"windowed": DisplayServer.WINDOW_MODE_WINDOWED, "borderless": DisplayServer.WINDOW_MODE_FULLSCREEN,
+		"fullscreen": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN}
+	var want = modes.get(SettingsModel.value(settings, "window_mode"), DisplayServer.WINDOW_MODE_WINDOWED)
+	var now = DisplayServer.window_get_mode()
+	if want == DisplayServer.WINDOW_MODE_WINDOWED:
+		if now in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]:
 			DisplayServer.window_set_mode(want)
+		# Only once the player picks a size, and then only when it changes (or the window leaves full screen),
+		# so a window resized by hand stays put and tools that size the window themselves are left alone.
+		var key = str(SettingsModel.value(settings, "window_size")) if settings.has("window_size") else ""
+		var size = SettingsModel.parse_size(key)
+		var changed = key != _window_size_applied or now != DisplayServer.WINDOW_MODE_WINDOWED
+		_window_size_applied = key
+		if changed and size != Vector2i.ZERO and now != DisplayServer.WINDOW_MODE_MAXIMIZED and DisplayServer.window_get_size() != size:
+			var screen = DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
+			size = Vector2i(min(size.x, screen.size.x), min(size.y, screen.size.y))
+			DisplayServer.window_set_size(size)
+			DisplayServer.window_set_position(screen.position + (screen.size - size) / 2)
+	elif now != want:
+		DisplayServer.window_set_mode(want)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if SettingsModel.value(settings, "vsync") else DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = SettingsModel.value(settings, "max_fps")
 
 # Keyboard shortcuts (KeyBindings; rebound on the Settings screen). Returns the action handled, or "".
 func _unhandled_key_input(event):
@@ -1202,13 +1239,13 @@ func _fade_in():
 		return
 	screen_root.modulate.a = 0.0
 	var t = create_tween()
-	t.tween_property(screen_root, "modulate:a", 1.0, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_property(screen_root, "modulate:a", 1.0, 0.2 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	var l = Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_font_size_override("font_size", UITheme.fs(font_size))
 	l.add_theme_color_override("font_color", color)
 	# Short labels beside other controls would otherwise collapse to one letter per line.
 	if (parent is HBoxContainer or parent is HFlowContainer or parent is GridContainer) and text.length() < 48 and not text.contains("\n"):
@@ -1223,7 +1260,7 @@ func _add_button(parent, text, callback):
 	# Engraved caps suit short labels; sentences and multi-line buttons read better in the body face.
 	if text.length() > 26 or text.contains("\n"):
 		b.add_theme_font_override("font", ThemeDB.fallback_font)
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_size_override("font_size", UITheme.fs(14))
 	b.pressed.connect(callback)
 	b.pressed.connect(_click)
 	parent.add_child(b)
@@ -2941,6 +2978,10 @@ func fx_demo_step(n):
 
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
 func screenshot_setup(scenario):
+	if scenario.begins_with("settings_"):   # settings_display, settings_accessibility, ...: one Settings tab
+		menus.show_settings()
+		menus.settings_screen.set_tab(scenario.trim_prefix("settings_"))
+		return
 	match scenario:
 		"tournament_setup", "tournament_bracket", "tournament_rr", "sandbox_setup":
 			if scenario == "sandbox_setup":

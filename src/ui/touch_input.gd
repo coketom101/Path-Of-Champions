@@ -23,6 +23,8 @@ const MIN_BUTTON_H = 40      # buttons are at least this tall on touch screens (
 static var force = null      # tests: true / false overrides the detection
 
 var enabled = false
+var long_press_time = LONG_PRESS   # Settings > Controls "Long-press time" (settings_model.gd)
+var vibrate = true                 # a short buzz when a long-press opens (phones only)
 var tip = null               # the tooltip panel shown by a long-press (null when none)
 var last_target = null       # the control the last long-press went to (tests read it)
 var _layer = null
@@ -36,14 +38,32 @@ static func is_touch() -> bool:
 	return OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 
 func _ready():
-	enabled = is_touch()
 	set_process(false)
-	if not enabled:
+	configure(is_touch(), long_press_time, vibrate)
+
+# Turns touch support on or off (Settings > Controls "Touch layout") and sets the long-press time and buzz.
+func configure(on, press_time = LONG_PRESS, buzz = true):
+	long_press_time = clamp(float(press_time), 0.15, 2.0)
+	vibrate = bool(buzz)
+	if not is_inside_tree():
+		enabled = bool(on)
 		return
-	_layer = CanvasLayer.new()
-	_layer.layer = 120
-	add_child(_layer)
-	get_tree().node_added.connect(adapt)
+	if bool(on) == enabled and (_layer != null or not enabled):
+		return
+	enabled = bool(on)
+	if not enabled:
+		hide_tip()
+		_down = false
+		set_process(false)
+		if get_tree().node_added.is_connected(adapt):
+			get_tree().node_added.disconnect(adapt)
+		return
+	if _layer == null:
+		_layer = CanvasLayer.new()
+		_layer.layer = 120
+		add_child(_layer)
+	if not get_tree().node_added.is_connected(adapt):
+		get_tree().node_added.connect(adapt)
 	_adapt_all(get_tree().root)
 	if OS.has_feature("mobile"):
 		fit_window(get_window())
@@ -120,7 +140,7 @@ func _process(delta):
 		set_process(false)
 		return
 	_held += delta
-	if _held >= LONG_PRESS:
+	if _held >= long_press_time:
 		_down = false
 		set_process(false)
 		var c = get_viewport().gui_get_hovered_control()
@@ -155,6 +175,8 @@ func long_press(c, pos = Vector2.ZERO) -> Variant:
 	last_target = target
 	if target == null:
 		return null
+	if vibrate and OS.has_feature("mobile"):
+		Input.vibrate_handheld(30)
 	if target.mouse_entered.get_connections().size() > 0:
 		target.mouse_entered.emit()
 	if str(target.tooltip_text) != "":
