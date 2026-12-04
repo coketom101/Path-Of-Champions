@@ -73,7 +73,8 @@ func test_all_scripts_compile():
 			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd",
 			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd",
 			"res://src/progression/goals.gd", "res://src/adventure/map_generator.gd", "res://src/adventure/modes.gd",
-			"res://tools/simulate_adventure.gd", "res://tools/screenshot.gd", "res://src/packs/astralab_import.gd", "res://tools/import_astralab.gd"]:
+			"res://tools/simulate_adventure.gd", "res://tools/screenshot.gd", "res://src/packs/astralab_import.gd", "res://tools/import_astralab.gd",
+			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd"]:
 		var script = load(path)
 		check(script != null and script.can_instantiate(), "compiles: " + path)
 	completed = true
@@ -457,6 +458,64 @@ func test_ui_plays_a_full_match():
 	check(ui.game.phase == "over", "match finishes")
 	ui.show_menu()
 	check(ui.screen == "menu", "back to menu")
+	ui.free()
+	completed = true
+
+func test_undo_redo_and_auto_pass():
+	var ui = make_ui(31)
+	ui.profile["settings"]["auto_pass"] = false
+	ui._on_confirm_mulligan()
+	var g = ui.game
+	check(ui.undo_allowed(), "the mulligan can be undone in a free battle")
+	var act = {}
+	for a in g.legal_actions(0):
+		if a["type"] == "play":
+			act = a
+			break
+	if act.is_empty():
+		act = {"type": "pass", "player": 0}
+	var before = JSON.stringify(ui.game.players)
+	var hist = ui.game.history.duplicate(true)
+	ui._do(act)
+	check(ui.game.history.size() > hist.size(), "the move was made")
+	ui.undo()
+	check(ui.game.history == hist, "undo takes back my move and the enemy moves after it")
+	check(JSON.stringify(ui.game.players) == before, "undo gives back the same state")
+	check(ui.redo_stack.size() == 1, "the undone move can be redone")
+	ui.redo()
+	check(ui.game.history.size() > hist.size() and ui.game.history[hist.size()] == act, "redo plays it again")
+	check(ui.redo_stack.is_empty(), "redo used up")
+	ui.undo()
+	ui._do({"type": "pass", "player": 0})
+	check(ui.redo_stack.is_empty(), "a new move clears redo")
+	ui.run = RefCounted.new()
+	check(not ui.undo_allowed(), "no undo in adventures by default")
+	ui.profile["settings"]["undo_in_runs"] = true
+	check(ui.undo_allowed(), "the setting allows undo in adventures")
+	ui.profile["settings"]["undo_in_runs"] = false
+	ui.run = null
+	# Auto pass: with nothing to play and no attackers, my moves are passed for me.
+	ui.start_game("base:enc_hours", 32)
+	ui._on_confirm_mulligan()
+	g = ui.game
+	g.players[0]["hand"] = []
+	g.players[0]["board"] = []
+	g.players[0]["deck"] = []
+	check(ui._auto_pass_due() == false, "auto pass is off by default")
+	var n = g.history.size()
+	ui.set_auto_pass(true)
+	check(ui.game.history.size() > n, "auto pass passed for me")
+	check(ui.game.phase == "over" or not ui._auto_pass_due(), "it stops when it is no longer due")
+	ui.start_game("base:enc_hours", 33)
+	ui._on_confirm_mulligan()
+	g = ui.game
+	g.phase = "block"
+	g.attacking_player = 1
+	g.priority = 0
+	g.stack = []
+	check(not ui._auto_pass_due(), "blocking is never passed for me")
+	ui.profile["settings"]["auto_pass"] = false
+	ui.save_profile()
 	ui.free()
 	completed = true
 
@@ -3935,4 +3994,183 @@ func test_packs_screen_imports_astralab():
 	check(ui.db.champions.has("astra_tp:champ_hero") and ui.db.decks["astra_tp:deck"]["cards"].size() == 3, "the game sees the new champion and deck")
 	check(ui.screen == "packs", "packs screen shown")
 	check(ui.packs.pack_ids().has("astra_torment") and ui.packs.is_bundled("astra_torment"), "bundled packs listed")
+	completed = true
+
+# ---------- card library (0.24) ----------
+const CardLibrary = preload("res://src/content/card_library.gd")
+
+func test_card_library_filters_and_groups():
+	var d = bundled_db()
+	var lib = CardLibrary.new(d)
+	check(CardLibrary.clean_region("Placeholder: Crimson Reach") == "Crimson Reach", "placeholder prefix is dropped")
+	check(lib.region_of("base:veyra") == "Crimson Reach", "a champion card takes its champion's region")
+	check(lib.region_of("base:oren_2") == "Thornwild", "level-up forms share it")
+	check(lib.region_of("base:mask_carver") == "Thornwild", "starter deck cards share it")
+	d.cards["base:spark"]["region"] = "Testland"
+	check(lib.region_of("base:spark") == "Testland", "a card's own region wins")
+	d.cards["base:spark"].erase("region")
+	check(lib.rarity_of("base:veyra") == "champion" and lib.rarity_of("astra_rev:rev_architect") == "rare", "rarity: champion cards, then the card's own")
+	check(lib.rarity_of("base:spark") == "common", "rarity defaults to common")
+	check(lib.set_of("astra_rev:rev_architect") == "astra_rev" and lib.set_ids()[0] == "base", "sets come from pack ids, base first")
+	var all = lib.filtered({})
+	check(all.size() == d.content_card_ids().size(), "no filters shows every card")
+	var cheap = lib.filtered({"costs": [0, 1]})
+	check(not cheap.is_empty() and cheap.all(func(id): return int(d.cards[id]["cost"]) <= 1), "cost filter")
+	var big = lib.filtered({"costs": [7]})
+	check(big.all(func(id): return int(d.cards[id]["cost"]) >= 7), "7+ bucket")
+	var spells = lib.filtered({"kinds": ["spell"], "sets": ["base"]})
+	check(not spells.is_empty() and spells.all(func(id): return d.cards[id]["type"] == "spell" and id.begins_with("base:")), "type and set filters combine")
+	var tough = lib.filtered({"keyword": "tough"})
+	check(not tough.is_empty() and tough.all(func(id): return d.cards[id].get("keywords", []).has("tough")), "keyword filter")
+	var tokens = lib.filtered({"collectible": "other"})
+	check(not tokens.is_empty() and tokens.all(func(id): return d.cards[id].get("token", false)), "tokens only")
+	check(lib.filtered({"collectible": "collectible"}).size() + tokens.size() == all.size(), "collectible and tokens split the library")
+	check(lib.filtered({"text": "ashmask"}).has("base:oren"), "search finds names")
+	check(lib.filtered({"text": "TOUGH"}).size() >= tough.size(), "search finds keyword names, any case")
+	check(lib.filtered({"regions": ["Thornwild"]}).has("base:oren"), "region filter")
+	var groups = lib.grouped(all, "kind")
+	check(groups[0][0] == "Champions" and groups.size() == 5, "grouped by type, champions first")
+	var by_cost = lib.grouped(all, "cost")
+	check(by_cost[0][0] == "0 mana" and by_cost[-1][0] == "7+ mana", "grouped by cost")
+	var by_region = lib.grouped(all, "region")
+	check(by_region[-1][0] == CardLibrary.NEUTRAL, "Neutral comes last")
+	var n = 0
+	for grp in by_region:
+		n += grp[1].size()
+	check(n == all.size(), "every card is in one group")
+	completed = true
+
+func test_cards_screen():
+	var ui = make_studio_ui("cards")
+	ui.show_cards()
+	var cs = ui.cards_ui
+	check(ui.screen == "cards" and not cs.shown_ids.is_empty(), "the library opens with cards")
+	var before = cs.shown_ids.size()
+	cs.toggle("kinds", "spell")
+	check(cs.shown_ids.size() < before and cs.shown_ids.all(func(id): return ui.db.cards[id]["type"] == "spell"), "type chip filters")
+	cs.toggle("kinds", "spell")
+	check(cs.shown_ids.size() == before, "a second click removes it")
+	cs.set_text("zzzz no such card")
+	check(cs.shown_ids.is_empty(), "nothing matches")
+	cs.clear_filters()
+	cs.set_group("cost")
+	cs.set_size(240)
+	check(cs.shown_ids.size() == before and cs.card_w == 240, "group and size change the view only")
+	cs.open("base:oren")
+	check(cs.opened == "base:oren", "details open")
+	cs.close()
+	check(cs.opened == "", "details close")
+	ui.menus.show_menu()
+	completed = true
+
+func test_hover_preview_with_keyword_boxes():
+	var ui = make_ui(5)
+	ui._on_confirm_mulligan()
+	ui.game.players[0]["hand"].append("base:troll")
+	ui._refresh()
+	var found = null
+	for w in ui._all_card_widgets(ui.screen_root):
+		if w.info.get("id", "") == "base:troll":
+			found = w
+	check(found != null and found.info.get("keyword_ids", []).has("regeneration"), "hand cards carry their keyword ids")
+	ui._show_inspect(ui.CardView.details(ui.game, 0, "base:troll"), found, found.info)
+	check(ui.inspect_panel.visible, "the hover panel shows")
+	var previews = ui._all_card_widgets(ui.inspect_panel)
+	check(previews.size() == 1 and previews[0].custom_minimum_size.x >= 200, "with an enlarged card")
+	var texts = []
+	for l in _labels(ui.inspect_panel):
+		texts.append(l.text)
+	var all_text = "\n".join(PackedStringArray(texts))
+	check(all_text.contains("REGENERATION"), "and a box for its keyword")
+	check(not ui.inspect_label.text.contains("Regeneration:"), "the details do not repeat the keyword")
+	ui._hide_inspect()
+	check(not ui.inspect_panel.visible, "it hides again")
+	ui.free()
+	completed = true
+
+func _labels(node):
+	var out = []
+	for c in node.get_children():
+		if c is Label:
+			out.append(c)
+		out.append_array(_labels(c))
+	return out
+
+func test_play_local_setup():
+	var ui = make_studio_ui("local")
+	ui.menus.show_battles()
+	var lc = ui.menus.local
+	check(ui.screen == "battles" and lc != null, "Play local is the first Battles tab")
+	var offered = lc.deck_ids()
+	check(not offered.is_empty() and offered.all(func(id): return not lc.champions_in(id).is_empty()), "decks with champions are offered")
+	lc.show_all = true
+	check(lc.deck_ids().size() >= offered.size(), "Show all decks adds the rest")
+	lc.show_all = false
+	check(lc.deck_ids("ashmask") == ["base:starter_oren"], "deck search")
+	var a = lc.build_config(77)
+	var b = lc.build_config(77)
+	check(a == b and ui.db.decks.has(a["player"]["deck"]) and ui.db.decks.has(a["enemy"]["deck"]), "random decks come from the seed")
+	lc.pick_deck(0, "base:starter_oren")
+	lc.pick_deck(1, "base:starter_brisa")
+	lc.set_level("hard")
+	lc.style = "aggressive"
+	var cfg = lc.build_config(5)
+	check(cfg["player"]["deck"] == "base:starter_oren" and cfg["enemy"]["deck"] == "base:starter_brisa", "picked decks are used")
+	check(cfg["enemy"]["ai_level"] == "hard" and cfg["enemy"]["personality"] == "aggressive" and not cfg["hotseat"], "bot level and style")
+	lc.random_seed = false
+	lc.seed_value = 42
+	lc.start()
+	check(ui.screen == "combat" and ui.seed_used == 42 and ui.ai_enabled and ui.ai.difficulty == "hard" and ui.ai.personality == "aggressive", "the battle starts vs the bot")
+	check(ui.intro.is_empty(), "the vs splash is only shown in the running game")
+	var wins = ui.profile["wins"]
+	ui.menus.show_battles()
+	lc.set_mode("hotseat")
+	lc.start()
+	check(not ui.ai_enabled, "hotseat: both sides are yours")
+	var bot = AIPlayer.new("aggressive")
+	var steps = 0
+	while ui.game.phase != "over" and steps < 3000:
+		steps += 1
+		var p = ui.game.priority if ui.game.phase != "mulligan" else (0 if not ui.game.players[0]["mulligan_done"] else 1)
+		ui._do(bot.choose(ui.game, p))
+	check(ui.game.phase == "over" and ui.profile["wins"] == wins, "a hotseat game does not change your win record")
+	completed = true
+
+const Sound = preload("res://src/ui/sound.gd")
+
+func test_sounds_are_made_in_code():
+	for name in Sound.NAMES:
+		var data = Sound.samples(name)
+		var peak = 0.0
+		for v in data:
+			peak = max(peak, abs(v))
+		check(data.size() > 100 and peak > 0.05 and peak <= 1.2, "%s is a real sound within range (peak %.2f)" % [name, peak])
+	var wav = Sound.make("summon")
+	check(wav.data.size() == Sound.samples("summon").size() * 2 and wav.mix_rate == Sound.RATE, "effects become 16-bit clips")
+	var total = Sound.CHORD_SECONDS * Sound.CHORDS.size()
+	var step = 1.0 / Sound.MUSIC_RATE
+	var jump = abs(Sound.music_sample(total - step) - Sound.music_sample(0.0))
+	var usual = abs(Sound.music_sample(5.0) - Sound.music_sample(5.0 - step))
+	check(jump < 0.05 and jump <= usual * 4 + 0.01, "the music loop has no click where it wraps (%.4f vs %.4f)" % [jump, usual])
+	# The battle screen asks for sounds as things happen (they are only heard in the running game).
+	var ui = make_ui(9)
+	ui._on_confirm_mulligan()
+	check(ui.sound.played.has("draw"), "the mulligan makes a sound")
+	ui.game.players[0]["hand"] = ["base:spark"]
+	ui.game.players[0]["mana"] = 5
+	ui.game.players[0]["spell_mana"] = 0
+	check(ui._action_sound({"type": "play", "player": 0, "index": 0}) == "spell", "a spell sparkles")
+	ui.game.players[0]["hand"] = ["base:recruit"]
+	check(ui._action_sound({"type": "play", "player": 0, "index": 0}) == "summon", "a unit chimes")
+	ui.sound.played.clear()
+	ui.game.players[1]["nexus"] -= 3
+	ui._refresh()
+	check(ui.sound.played.has("nexus"), "Nexus damage booms")
+	ui.game.declare_winner(0, "test")
+	ui._refresh()
+	check(ui.sound.played.has("victory"), "a win plays the victory sound")
+	var n = ui.sound.played.size()
+	ui._refresh()
+	check(ui.sound.played.size() == n, "only once")
+	ui.free()
 	completed = true

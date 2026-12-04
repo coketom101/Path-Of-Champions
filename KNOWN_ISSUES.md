@@ -18,18 +18,21 @@
 - Shop and reward cards come from one pool regardless of champion.
 - Map layout uses fixed x/y grid positions; very wide maps scroll.
 - Champion progression numbers are placeholders, not official Path of Champions values.
-- Card art is procedural (painted sky, ridges and a type sigil per card); custom art files are not supported yet.
+- Card art is procedural (painted sky, ridges and a type sigil per card) unless a pack card names an image file (0.23); base cards have no image files.
 - No attack/strike movement animations yet; damage numbers and summon fade-ins only.
-- Not yet in the effect engine: cost modifiers, Predict/Invoke/Manifest, spell copying, choosing several targets.
+- Not yet in the effect engine: choosing several targets. (Cost modifiers, Foresee/Conjure and spell copies were added in 0.15.)
 - The AI scores effect data heuristically; it does not plan around alternative victory conditions.
-- Packs: the pack file path is typed in a text field (no file browser yet). Overrides replace whole fields (no partial merges inside effect lists).
+- Packs: overrides replace whole fields (no partial merges inside effect lists). (A Browse button was added in 0.23.)
 - Sandbox: replay rebuilds the battle from its seed and actions; the tools cannot yet undo a single step. Hotseat hides nothing between the two players.
 - Graph editors: nodes snap to a grid (constellations x 0-40, y 0-20; maps x 0-60, y 0-20). Map playtests use the adventure's first champion. Economy reward tables (economy.json) are still edited as JSON.
 - Roster batch 1 (0.11) balance is untested with players. AI-vs-AI on The Ashen Road (40 runs each): Veyra 13, Ysolde 10, Orla 9, Nerra 6, Kael 4, Corvin 3, Tamsin 3 wins. The AI plays spell-heavy decks (Tamsin) and sacrifice decks (Corvin) poorly, so these numbers understate them.
 - Roster batch 2 (0.12) balance is untested with players. AI-vs-AI on The Ashen Road (40 runs each, after one tuning pass): Kaito 9, Grask 9, Sorvane 8, Specimen V 5, Vel'Zhar 4, Gorm 3, Varek 2 wins (batch 1 and the first three in the same range, 2-13). The AI picks challenge targets and sacrifice spells (Feast, Assimilate, Spend the Ranks) simply, so Varek and Gorm look weaker here than they may be.
 - Card items (0.13): a card's rules text is not rewritten for its items (except the countdown number); item names and gems show on the card and full item text in the details. The AI-only simulation always takes the first item offer. There are no item removal or upgrade stops yet, and the AI opponent does not choose items (enemy items are set per battle).
-- Champion art is procedural: each champion now has its own emblem and colour (card field "art"), but there is no image import yet.
-- Settings: no audio or key binding settings yet.
+- Champion art is procedural for base champions: each has its own emblem and colour (card field "art"). Pack champions can use image files (0.23).
+- Settings: no key binding settings yet.
+- Sound (0.24): effects and music are made in code and simple by design; there is one music loop. Sounds were checked for range and timing in tests, not listened to on a Windows PC yet.
+- Undo (0.24) rebuilds the battle from the start, so it reveals nothing hidden but does let you see a card you drew and take the move back. In adventures it is off unless "Undo in adventures" is on.
+- Cards library (0.24): base cards have no rarity set, so they show as Common; regions come from the champion that owns each card. Only the first 400 matching cards are drawn at once.
 - Astralab packs (0.23): the three bundled packs are much stronger than base content (Aurelian won 20 of 20 simulated Ashen Road runs), because they were balanced against each other in Astralab. Imported champions have no star powers or relics (a plain six-star path of Nexus, gold and healing); add them in the studio. The importer cannot convert passive abilities, castSpell, per-unit counters, filtered journal counts or Fleeting, and lists what it dropped in import_report.txt. The AI does not see abilities that come from pack keywords when it values a card.
 - Pack export (poc-pack JSON) does not carry images; copy the pack folder to share a pack with art. A Windows export must include content/packs (JSON and images) in its export filter.
 - The studio edits base content and the user pack only; entries that refer to bundled pack cards are not offered in its pickers.

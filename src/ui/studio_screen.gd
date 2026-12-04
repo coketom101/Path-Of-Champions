@@ -554,9 +554,12 @@ func _card_form(form):
 	if d["type"] == "unit":
 		_bool(form, "Champion", d, "champion")
 	_bool(form, "Token (not in decks)", d, "token")
+	_enum(form, "Rarity", [""] + Vocab.RARITIES, d, "rarity", "(not set)")
+	_text(form, "Region", d, "region").placeholder_text = "empty: the region of its champion"
 	_subtypes(form, d)
 	_art(form, d)
 	_text(form, "Card text", d, "text")
+	_text(form, "Flavour text", d, "flavor").placeholder_text = "optional, shown in the card details"
 	var gen = _btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit())
 	gen.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if d["type"] in ["unit", "equipment"]:

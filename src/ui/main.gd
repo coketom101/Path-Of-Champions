@@ -19,12 +19,14 @@ const StudioScreen = preload("res://src/ui/studio_screen.gd")
 const SandboxScreen = preload("res://src/ui/sandbox_screen.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
 const PacksScreen = preload("res://src/ui/packs_screen.gd")
+const CardsScreen = preload("res://src/ui/cards_screen.gd")
+const Sound = preload("res://src/ui/sound.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.23.0"
+const VERSION = "0.24.0"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -67,6 +69,11 @@ var ai_enabled = true      # false: you play both sides (sandbox hotseat)
 var sandbox_ui = null
 var packs = null
 var packs_ui = null
+var cards_ui = null
+var sound = null         # Sound node: effects and music
+var log_seen = 0         # battle log lines already turned into sounds
+var over_sounded = false
+var intro = {}           # {names, decks}: a "vs" splash shown once when a local battle starts
 var show_tools = false
 var show_state = false
 var replay_queue = []
@@ -79,6 +86,8 @@ var battle_config = {}    # last battle started outside an adventure, for "Play 
 
 func _ready():
 	theme = UITheme.build()
+	sound = Sound.new()
+	add_child(sound)
 	var bg = Starfield.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
@@ -280,6 +289,7 @@ func show_run():
 # Rebuilds the battle from its seed and replays saved actions, so a battle can be resumed.
 func start_run_battle():
 	_reset_animation_memory()
+	redo_stack = []
 	var cfg = run.encounter_config()
 	game = Combat.new(db, run.state["combat"]["seed"])
 	game.setup(cfg)
@@ -335,6 +345,8 @@ func _reset_animation_memory():
 	last_health = {}
 	last_nexus = [-1, -1]
 	seen_units = {}
+	log_seen = -1          # catch up with the log on the next screen without playing anything
+	over_sounded = false
 
 func start_game(id, seed_value = -1):
 	start_config(db.encounters[id], seed_value)
@@ -347,6 +359,7 @@ func start_config(enc, seed_value = -1):
 	FOE = 1
 	ai_enabled = not enc.get("hotseat", false)
 	replay_queue = []
+	redo_stack = []
 	encounter_id = ""
 	battle_config = enc
 	if seed_value < 0:
@@ -405,6 +418,8 @@ func save_profile():
 func apply_settings():
 	var settings = profile.get("settings", {})
 	step_delay = {"slow": 0.8, "normal": 0.4, "fast": 0.15}.get(settings.get("speed", "normal"), 0.4)
+	if sound != null:
+		sound.set_volumes(settings.get("sfx_volume", 70), settings.get("music_volume", 40))
 	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
 		var want = DisplayServer.WINDOW_MODE_FULLSCREEN if settings.get("fullscreen", false) else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want and (want == DisplayServer.WINDOW_MODE_FULLSCREEN or DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN):
@@ -415,6 +430,11 @@ func show_packs():
 		packs_ui = PacksScreen.new(self)
 	packs_ui.show()
 
+func show_cards():
+	if cards_ui == null:
+		cards_ui = CardsScreen.new(self)
+	cards_ui.show()
+
 func show_sandbox():
 	if sandbox_ui == null:
 		sandbox_ui = SandboxScreen.new(self)
@@ -422,6 +442,7 @@ func show_sandbox():
 
 # ---------- sandbox tools in battle ----------
 func sandbox_do(op, side, extra = {}):
+	redo_stack = []
 	var action = {"type": "sandbox", "player": side, "op": op}
 	action.merge(extra)
 	if not game.apply(action):
@@ -522,7 +543,7 @@ func _ai_step(token):
 	if token != ai_token or game == null or screen != "combat" or not _ai_must_act():
 		return
 	var action = ai.choose(game, FOE)
-	if not game.apply(action):
+	if not _apply_with_sound(action):
 		message = "AI produced an illegal action: " + str(action)
 	elif not game.log_lines.is_empty():
 		message = "Enemy: " + str(game.log_lines[-1])
@@ -531,20 +552,28 @@ func _ai_step(token):
 func _advance():
 	var guard = 0
 	var paced = _paced()
-	while _ai_must_act() and guard < 100:
-		if paced:
-			if not ai_busy:
-				ai_busy = true
-				get_tree().create_timer(ENEMY_PACES.get(profile["settings"].get("enemy_pace", "normal"), 0.6)).timeout.connect(_ai_step.bind(ai_token))
-			break
+	# The AI acts until it is your move; with Auto pass on, moves where you can do nothing are passed for you.
+	while guard < 120:
 		guard += 1
-		var action = ai.choose(game, FOE)
-		if not game.apply(action):
-			message = "AI produced an illegal action: " + str(action)
-			break
+		if _ai_must_act():
+			if paced:
+				if not ai_busy:
+					ai_busy = true
+					get_tree().create_timer(ENEMY_PACES.get(profile["settings"].get("enemy_pace", "normal"), 0.6)).timeout.connect(_ai_step.bind(ai_token))
+				break
+			var action = ai.choose(game, FOE)
+			if not _apply_with_sound(action):
+				message = "AI produced an illegal action: " + str(action)
+				break
+			continue
+		if _auto_pass_due():
+			if not game.apply({"type": "pass", "player": ME}):
+				break
+			continue
+		break
 	if game.phase == "over" and not recorded:
 		recorded = true
-		if not game.sandbox:
+		if not game.sandbox and ai_enabled:
 			if game.winner == 0:
 				profile["wins"] += 1
 			elif game.winner == 1:
@@ -557,8 +586,152 @@ func _advance():
 		save_run()
 	_refresh()
 
-func _do(action):
+# ---------- undo, redo and auto pass ----------
+var redo_stack = []    # your undone moves, newest last
+
+# Undo works in free battles (Battles, Play local, sandbox, studio playtests), and in adventures only when
+# the "Undo in adventures" setting is on. It rebuilds the battle from its seed and replays every move but your last.
+func undo_allowed():
+	if game == null or screen != "combat" or not replay_queue.is_empty():
+		return false
+	if run != null and not profile.get("settings", {}).get("undo_in_runs", false):
+		return false
+	return _last_own_action() >= 0
+
+func _is_own(action):
+	if action.get("type", "") == "sandbox" or not ai_enabled:
+		return true
+	return int(action.get("player", -1)) == ME
+
+func _last_own_action():
+	for i in range(game.history.size() - 1, -1, -1):
+		if _is_own(game.history[i]):
+			return i
+	return -1
+
+func undo():
+	if not undo_allowed():
+		return
+	var hist = game.history.duplicate(true)
+	var i = _last_own_action()
+	redo_stack.append(hist[i])
+	_rebuild(hist.slice(0, i))
+	message = "Move undone."
+	_advance()
+
+func redo():
+	if redo_stack.is_empty() or game == null:
+		return
+	var action = redo_stack.pop_back()
 	if game.apply(action):
+		message = ""
+		_reset_selection()
+	else:
+		redo_stack = []
+		message = "That move can't be redone now."
+	_advance()
+
+# Plays the battle again from its seed up to the given moves.
+func _rebuild(actions):
+	_reset_animation_memory()
+	var cfg = run.encounter_config() if run != null else battle_config
+	var seed_value = int(run.state["combat"]["seed"]) if run != null else seed_used
+	game = Combat.new(db, seed_value)
+	game.setup(cfg)
+	for a in actions:
+		if not game.apply(a):
+			push_warning("Undo could not replay a move.")
+			break
+	ai_token += 1
+	ai_busy = false
+	_reset_selection()
+
+func auto_pass_on():
+	return profile.get("settings", {}).get("auto_pass", false)
+
+func set_auto_pass(on):
+	profile["settings"]["auto_pass"] = on
+	save_profile()
+	_advance()
+
+# Auto pass skips your move only when nothing in hand can be played and no unit can attack.
+# Choosing blockers is always left to you.
+func _auto_pass_due():
+	if not auto_pass_on() or not ai_enabled or not replay_queue.is_empty():
+		return false
+	if game.phase == "over" or game.phase == "mulligan" or game.priority != ME or not game.choices.is_empty() or game.error != "":
+		return false
+	if game.phase == "block" and game.stack.is_empty() and game.attacking_player != ME:
+		return false
+	if game.can_attack(ME):
+		return false
+	for a in game.legal_actions(ME):
+		if a["type"] == "play":
+			return false
+	return true
+
+# The sound a move makes: a unit or landmark lands with a chime, a spell sparkles, attacks swoosh.
+func _action_sound(action):
+	match action.get("type", ""):
+		"play":
+			var p = int(action.get("player", 0))
+			var i = int(action.get("index", -1))
+			if game != null and i >= 0 and i < game.players[p]["hand"].size():
+				var t = game.card(game.players[p]["hand"][i]).get("type", "unit")
+				return "spell" if t == "spell" else ("play" if t == "equipment" else "summon")
+		"attack":
+			return "attack"
+		"block":
+			return "attack" if not action.get("blocks", {}).is_empty() else ""
+		"mulligan":
+			return "draw"
+		"choose":
+			return "click"
+	return ""
+
+func _apply_with_sound(action):
+	var name = _action_sound(action)
+	var ok = game.apply(action)
+	if ok and name != "" and sound != null:
+		sound.play(name)
+	return ok
+
+# Sounds for what the last moves changed: Nexus damage, hurt units, deaths, level-ups and the result.
+func _sounds_from_changes():
+	if sound == null or game == null:
+		return
+	for p in range(2):
+		if last_nexus[p] >= 0 and game.players[p]["nexus"] < last_nexus[p]:
+			sound.play("nexus")
+			break
+	var alive = {}
+	var hurt = false
+	for p in range(2):
+		for u in game.players[p]["board"]:
+			alive[u["uid"]] = true
+			if last_health.has(u["uid"]) and game.health_of(u) < last_health[u["uid"]]:
+				hurt = true
+	if hurt:
+		sound.play("hit")
+	for uid in last_health:
+		if not alive.has(uid):
+			sound.play("death")
+			break
+	if log_seen < 0 or log_seen > game.log_lines.size():
+		log_seen = game.log_lines.size()
+		over_sounded = game.phase == "over"
+	for i in range(log_seen, game.log_lines.size()):
+		if str(game.log_lines[i]).begins_with("Level up"):
+			sound.play("level_up")
+			break
+	log_seen = game.log_lines.size()
+	if game.phase == "over" and not over_sounded:
+		over_sounded = true
+		sound.play("victory" if game.winner == ME else "defeat")
+
+func _do(action):
+	redo_stack = []
+	if _apply_with_sound(action):
 		message = ""
 		_reset_selection()
 	else:
@@ -594,8 +767,13 @@ func _add_button(parent, text, callback):
 		b.add_theme_font_override("font", ThemeDB.fallback_font)
 		b.add_theme_font_size_override("font_size", 14)
 	b.pressed.connect(callback)
+	b.pressed.connect(_click)
 	parent.add_child(b)
 	return b
+
+func _click():
+	if sound != null:
+		sound.play("click")
 
 func _add_strip(parent, height):
 	var scroll = ScrollContainer.new()
@@ -655,7 +833,12 @@ func _refresh():
 	_build_table(table)
 	_build_right(right)
 	_build_overlays()
+	_sounds_from_changes()
 	_remember_state()
+	if not intro.is_empty():
+		if is_inside_tree():
+			_show_intro(intro)
+		intro = {}
 	render_count += 1
 
 func _table_w():
@@ -677,6 +860,13 @@ func _top_bar(box):
 	_bar_button(bar, "Save & quit" if run != null else "Menu", show_menu)
 	if run == null and game.phase != "over":
 		_bar_button(bar, "Restart", start_config.bind(battle_config))
+	if run == null or profile.get("settings", {}).get("undo_in_runs", false):
+		var ub = _bar_button(bar, "Undo", undo)
+		ub.disabled = not undo_allowed()
+		ub.tooltip_text = "Take back your last move"
+		var rb = _bar_button(bar, "Redo", redo)
+		rb.disabled = redo_stack.is_empty()
+		rb.tooltip_text = "Play the move you took back again"
 	var log_btn = _bar_button(bar, "Hide log" if show_log else "Log", _on_toggle_log)
 	log_btn.tooltip_text = "Show the battle log"
 	if game.sandbox:
@@ -687,9 +877,9 @@ func _top_bar(box):
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.clip_text = true
-	var seed_label = _add_label(bar, "Seed %d" % seed_used, 11, UITheme.FAINT)
+	var seed_label = _add_label(bar, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
 	seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	seed_label.custom_minimum_size.x = 96
+	seed_label.custom_minimum_size.x = 130
 	seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 func _build_left(box):
@@ -811,6 +1001,21 @@ func _build_right(box):
 	controls.add_theme_constant_override("separation", 6)
 	box.add_child(controls)
 	_build_controls(controls)
+	if ai_enabled and game.phase != "over":
+		var ap = CheckButton.new()
+		ap.text = "AUTO PASS"
+		ap.button_pressed = auto_pass_on()
+		ap.focus_mode = Control.FOCUS_NONE
+		ap.tooltip_text = "Pass for me when I can't play a card or attack"
+		var apf = UITheme.display(700, 2)
+		if apf != null:
+			ap.add_theme_font_override("font", apf)
+		ap.add_theme_font_size_override("font_size", 12)
+		ap.add_theme_color_override("font_color", UITheme.GOLD if auto_pass_on() else UITheme.DIM)
+		ap.toggled.connect(set_auto_pass)
+		var apc = CenterContainer.new()
+		apc.add_child(ap)
+		controls.add_child(apc)
 	var gap2 = Control.new()
 	gap2.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(gap2)
@@ -849,15 +1054,12 @@ func _build_overlays():
 	screen_root.add_child(overlay)
 	if _my_choice():
 		_choice_panel(overlay)
-	inspect_panel = PanelContainer.new()
-	inspect_panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), UITheme.GOLD_DIM, Color(0, 0, 0, 0.6), 1, 10, 16))
-	inspect_panel.custom_minimum_size = Vector2(300, 0)
+	inspect_panel = Control.new()
 	inspect_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inspect_panel.visible = false
+	inspect_panel.z_index = 20
 	overlay.add_child(inspect_panel)
-	inspect_label = _add_label(inspect_panel, inspect_text, 13)
-	inspect_label.custom_minimum_size.x = 276
-	inspect_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inspect_label = null
 	if show_log:
 		var logs = PanelContainer.new()
 		logs.position = Vector2(1252 - 380, 44)
@@ -1027,16 +1229,164 @@ func _on_toggle_log():
 	show_log = not show_log
 	_refresh()
 
-func _show_inspect(text, w):
+# Hovering a card in battle shows it enlarged, with a box for each of its keywords and the full details beside it.
+func _show_inspect(text, w, info = {}):
 	_on_inspect(text)
 	if not is_instance_valid(inspect_panel) or text == "":
 		return
+	for child in inspect_panel.get_children():
+		child.queue_free()
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inspect_panel.add_child(row)
+	var preview_w = 0
+	if not info.is_empty() and not info.get("back", false) and info.has("name"):
+		var big = CardWidget.new()
+		big.custom_minimum_size = Vector2(220, 308)
+		big.size = big.custom_minimum_size
+		big.setup(info, "none", false)
+		big.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		big.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(big)
+		preview_w = 230
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.custom_minimum_size.x = 280
+	row.add_child(col)
+	var shown = []
+	for kw in info.get("keyword_ids", []):
+		if db.keywords.has(kw):
+			col.add_child(_keyword_box(db.keywords[kw]))
+			shown.append(CardView.keyword_line(db, kw))
+	# The keyword boxes already explain these, so the details leave them out.
+	var parts = []
+	for para in text.split("\n\n"):
+		if not shown.has(para) and not shown.has(para.trim_prefix("Gained ")):
+			parts.append(para)
+	text = "\n\n".join(PackedStringArray(parts))
+	var panel = PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), UITheme.GOLD_DIM, Color(0, 0, 0, 0.6), 1, 10, 12))
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(panel)
+	inspect_label = _add_label(panel, text, 13)
+	inspect_label.custom_minimum_size.x = 256
+	inspect_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var width = preview_w + 290
 	var gp = w.global_position - screen_root.global_position
-	var x = gp.x + w.size.x + 18 if gp.x < 640 else gp.x - 320
-	var y = clamp(gp.y - 40, 40, 520)
-	inspect_panel.position = Vector2(clamp(x, 0, 1252 - 300), y)
-	inspect_panel.reset_size()
+	var x = gp.x + w.size.x * w.scale.x + 16 if gp.x + w.size.x / 2 < 640 else gp.x - width - 16
+	var y = clamp(gp.y - 60, 40, 772 - 330)
+	inspect_panel.position = Vector2(clamp(x, 0, 1252 - width), y)
 	inspect_panel.visible = true
+	_fit_inspect.call_deferred(row)
+
+# Once laid out, the hover panel is moved up if it would run off the bottom of the window.
+func _fit_inspect(row):
+	if not is_instance_valid(row) or not is_instance_valid(inspect_panel):
+		return
+	var h = row.get_combined_minimum_size().y
+	inspect_panel.position.y = max(0.0, min(inspect_panel.position.y, 772 - h))
+
+# The "vs" splash: both sides' names, decks and champions, then it fades away (or on a click).
+func _show_intro(info):
+	var root = Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.z_index = 50
+	add_child(root)
+	var shade = ColorRect.new()
+	shade.color = Color(0.01, 0.02, 0.07, 0.92)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_child(shade)
+	var line = ColorRect.new()
+	line.color = Color(UITheme.GOLD, 0.7)
+	line.position = Vector2(639, 0)
+	line.size = Vector2(2, 800)
+	root.add_child(line)
+	for side in range(2):
+		var cx = 320 + side * 640
+		var name = _add_label(root, str(info["names"][side]).to_upper(), 44)
+		UITheme.heading(name, 44, UITheme.GOLD_BRIGHT, 4, 800)
+		name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name.position = Vector2(cx - 300, 170)
+		name.size = Vector2(600, 60)
+		var deck_id = info["decks"][side]
+		var deck_name = _add_label(root, str(db.decks.get(deck_id, {}).get("name", deck_id)), 18, UITheme.DIM)
+		deck_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		deck_name.position = Vector2(cx - 300, 232)
+		deck_name.size = Vector2(600, 30)
+		var champs = []
+		for c in db.decks.get(deck_id, {}).get("cards", {}):
+			if db.cards.has(c) and db.cards[c].get("champion", false) and champs.size() < 2:
+				champs.append(c)
+		for i in range(champs.size()):
+			var w = CardWidget.new()
+			var cinfo = _card_info(champs[i])
+			cinfo["art_only"] = true
+			w.setup(cinfo)
+			w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			w.size = Vector2(130, 200)
+			w.position = Vector2(cx - (champs.size() * 140) / 2.0 + i * 140 + 5, 290)
+			root.add_child(w)
+			var cn = _add_label(root, db.cards[champs[i]]["name"], 13, UITheme.TEXT)
+			cn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			cn.position = Vector2(w.position.x - 10, 496)
+			cn.size = Vector2(150, 40)
+	var vs = Label.new()
+	vs.text = "VS"
+	UITheme.heading(vs, 54, UITheme.GOLD, 4, 900)
+	vs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vs.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	vs.position = Vector2(560, 340)
+	vs.size = Vector2(160, 100)
+	vs.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	vs.add_theme_constant_override("outline_size", 10)
+	root.add_child(vs)
+	root.modulate.a = 0.0
+	var t = root.create_tween()
+	t.tween_property(root, "modulate:a", 1.0, 0.25)
+	t.tween_interval(1.4)
+	t.tween_property(root, "modulate:a", 0.0, 0.35)
+	t.tween_callback(root.queue_free)
+	shade.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and is_instance_valid(root): root.queue_free())
+
+func _hover_shot():
+	ai_token += 1
+	ai_enabled = false
+	_refresh()
+	for i in range(3):
+		await get_tree().process_frame
+	for w in _all_card_widgets(screen_root):
+		if w.info.get("id", "") == "astra_torment:torment_king":
+			_show_inspect(CardView.unit_details(game, game.players[FOE]["board"][0]), w, w.info)
+			break
+
+func _all_card_widgets(node):
+	var out = []
+	for c in node.get_children():
+		if c.is_queued_for_deletion():
+			continue
+		if c is CardWidget:
+			out.append(c)
+		out.append_array(_all_card_widgets(c))
+	return out
+
+# One keyword explained: its name in gold above its rules text.
+func _keyword_box(kw):
+	var box = PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), UITheme.LINE_BRIGHT, Color(0, 0, 0, 0.5), 1, 8, 8))
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(v)
+	var name = _add_label(v, "\u25C6  " + str(kw.get("name", "")).to_upper(), 13)
+	UITheme.heading(name, 13, UITheme.GOLD, 2, 700)
+	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t = _add_label(v, str(kw.get("text", "")), 12, UITheme.TEXT)
+	t.custom_minimum_size.x = 256
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return box
 
 func _hide_inspect():
 	if is_instance_valid(inspect_panel):
@@ -1058,7 +1408,7 @@ func _remember_state():
 func _card_info(id):
 	var data = db.cards[id]
 	var out = {"id": id, "name": data["name"], "cost": data["cost"], "kind": CardView.kind_of(data), "type": data["type"],
-		"keywords": _kw_names(data.get("keywords", [])), "text": data.get("text", "")}
+		"keywords": _kw_names(data.get("keywords", [])), "keyword_ids": data.get("keywords", []).duplicate(), "text": data.get("text", "")}
 	if data.has("art"):
 		out["art"] = data["art"]
 	if db.art_file(id) != "":
@@ -1110,7 +1460,7 @@ func _unit_info(u):
 		status.append("SILENCED")
 	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
-		"damaged": u["damage"] > 0, "keywords": _kw_names(game.keywords_of(u)), "status": status, "text": data.get("text", ""),
+		"damaged": u["damage"] > 0, "keywords": _kw_names(game.keywords_of(u)), "keyword_ids": game.keywords_of(u), "status": status, "text": data.get("text", ""),
 		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", []))}
 
 func _log_text():
@@ -1255,7 +1605,7 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	w.size = card_size
 	w.setup(info, mark, compact)
 	w.pressed.connect(callback)
-	w.mouse_entered.connect(func(): _show_inspect(detail, w))
+	w.mouse_entered.connect(func(): _show_inspect(detail, w, info))
 	w.mouse_exited.connect(_hide_inspect)
 	parent.add_child(w)
 	return w
@@ -1578,6 +1928,9 @@ func screenshot_setup(scenario):
 			_on_confirm_mulligan()
 			show_state = false
 			_refresh()
+		"hover":
+			screenshot_setup("astra_battle")
+			_hover_shot()
 		"roster2":
 			progression.add_xp("base:champ_velzhar", 1200)
 			menus.show_champions("base:champ_velzhar")
@@ -1625,6 +1978,40 @@ func screenshot_setup(scenario):
 			for id in ["base:hessa", "base:mirela", "base:lio", "base:rhoswen", "base:tova", "base:skarn",
 					"base:hessa_2", "base:mirela_2", "base:lio_2", "base:rhoswen_2", "base:tova_2", "base:skarn_2"]:
 				_card_widget(flow4, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"library":
+			show_cards()
+		"local":
+			menus.show_battles()
+			menus.local.decks = ["base:starter_oren", "astra_elight:deck"]
+			menus.show_battles()
+		"intro":
+			menus.show_battles()
+			menus.local.decks = ["base:starter_oren", "astra_elight:deck"]
+			menus.local.random_seed = false
+			menus.local.start()
+		"library_detail":
+			show_cards()
+			cards_ui.filters["kinds"] = ["champion"]
+			cards_ui.group_by = "region"
+			cards_ui.open("base:oren")
+		"frames":
+			_clear_screen()
+			var flow5 = HFlowContainer.new()
+			flow5.add_theme_constant_override("h_separation", 18)
+			flow5.add_theme_constant_override("v_separation", 18)
+			screen_root.add_child(flow5)
+			var picks = {}
+			for id in db.content_card_ids():
+				var c = db.cards[id]
+				var k = "champion" if c.get("champion", false) else c["type"]
+				if c.get("token", false) or picks.get(k, []).size() >= (2 if k != "spell" else 3):
+					continue
+				if not picks.has(k):
+					picks[k] = []
+				picks[k].append(id)
+			for k in ["spell", "unit", "champion", "landmark", "equipment"]:
+				for id in picks.get(k, []):
+					_card_widget(flow5, _card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
 		"roster3":
 			progression.add_xp("base:champ_mirela", 1200)
 			menus.show_champions("base:champ_mirela")

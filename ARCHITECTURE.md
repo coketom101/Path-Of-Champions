@@ -25,6 +25,9 @@ SaveSystem (user://profiles)
 | Content packs (mod manager) | src/packs/pack_manager.gd, src/ui/packs_screen.gd |
 | Graph editor canvas (constellations, maps) | src/ui/graph_canvas.gd |
 | Sandbox lab and profile | src/ui/sandbox_screen.gd (+ Combat sandbox actions) |
+| Card library (rules / screen) (0.24) | src/content/card_library.gd, src/ui/cards_screen.gd |
+| Play local setup (0.24) | src/ui/local_screen.gd |
+| Sound effects and music, generated in code (0.24) | src/ui/sound.gd |
 | Validator (dev, Python) | tools/validate_content.py |
 | Simulation, screenshots | tools/simulate_adventure.gd, tools/screenshot.gd |
 

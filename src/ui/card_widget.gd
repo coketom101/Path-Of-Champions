@@ -139,6 +139,7 @@ func _draw():
 	var ab = _art_bottom()
 	var art = Rect2(5, 5, size.x - 10, ab - 5)
 	_draw_art(art)
+	_shape_art(art, frame)
 	# Text panel: dark gradient below the art
 	var panel = Rect2(5, ab, size.x - 10, size.y - ab - 5)
 	for i in range(8):
@@ -206,6 +207,80 @@ func _draw():
 		_center_text(type_line, Vector2(size.x / 2, size.y - 10), 9, Color(frame.lightened(0.2), 0.9), true)
 	if dim:
 		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, 10), rect)
+
+# Each card type gets its own art window: spells a round one, landmarks an arch, equipment a shield;
+# units and champions keep the full painting. The corners outside the window are filled with the card body.
+func art_shape(art: Rect2) -> PackedVector2Array:
+	var k = info.get("type", "unit")
+	var cx = art.position.x + art.size.x / 2.0
+	var pts = PackedVector2Array()
+	if k == "spell":
+		var r = min(art.size.x / 2.0 - 6, art.size.y / 2.0 - 2)
+		var c = Vector2(cx, art.position.y + art.size.y / 2.0 + 1)
+		for i in range(49):
+			var a = PI / 2 + TAU * i / 48.0
+			pts.append(c + Vector2(cos(a), sin(a)) * r)
+	elif k == "landmark":
+		var l = art.position.x + 7
+		var rr = art.end.x - 7
+		var r2 = (rr - l) / 2.0
+		var top = art.position.y + 3 + r2
+		var bottom = art.end.y
+		pts.append(Vector2(cx, bottom))
+		pts.append(Vector2(l, bottom))
+		for i in range(25):
+			var a = PI + PI * i / 24.0
+			pts.append(Vector2(cx, top) + Vector2(cos(a), sin(a) * 0.8) * r2)
+		pts.append(Vector2(rr, bottom))
+	elif k == "equipment":
+		var l = art.position.x + 8
+		var rr = art.end.x - 8
+		var t = art.position.y + 4
+		var b = art.end.y
+		var h = b - t
+		pts.append(Vector2(cx, b))
+		pts.append(Vector2(l, t + h * 0.62))
+		pts.append(Vector2(l, t + h * 0.16))
+		pts.append(Vector2(cx, t))
+		pts.append(Vector2(rr, t + h * 0.16))
+		pts.append(Vector2(rr, t + h * 0.62))
+	return pts
+
+func _shape_art(art: Rect2, frame: Color):
+	var pts = art_shape(art)
+	if pts.size() < 3:
+		return
+	var body = Color("#0a0f26").lerp(frame, 0.16)
+	var cx = art.position.x + art.size.x / 2.0
+	# Split at the top point (the one nearest the top centre) into a left and a right half, each a simple polygon.
+	var top_i = 0
+	for i in range(pts.size()):
+		if pts[i].y < pts[top_i].y - 0.01 or (abs(pts[i].y - pts[top_i].y) <= 0.01 and abs(pts[i].x - cx) < abs(pts[top_i].x - cx)):
+			top_i = i
+	var left = PackedVector2Array([Vector2(cx, art.position.y), art.position, Vector2(art.position.x, art.end.y), Vector2(cx, art.end.y)])
+	for i in range(0, top_i + 1):
+		left.append(pts[i])
+	var right = PackedVector2Array([Vector2(cx, art.end.y), art.end, Vector2(art.end.x, art.position.y), Vector2(cx, art.position.y)])
+	for i in range(top_i, pts.size()):
+		right.append(pts[i])
+	right.append(pts[0])
+	for poly in [left, right]:
+		var clean = _dedupe(poly)
+		if clean.size() >= 3 and not Geometry2D.triangulate_polygon(clean).is_empty():
+			draw_colored_polygon(clean, body)
+	var outline = pts.duplicate()
+	outline.append(pts[0])
+	draw_polyline(outline, Color(frame, 0.9), 2.0, true)
+	draw_polyline(outline, Color(1, 1, 1, 0.12), 1.0, true)
+
+static func _dedupe(poly: PackedVector2Array) -> PackedVector2Array:
+	var out = PackedVector2Array()
+	for p in poly:
+		if out.is_empty() or out[out.size() - 1].distance_to(p) > 0.5:
+			out.append(p)
+	if out.size() > 1 and out[0].distance_to(out[out.size() - 1]) <= 0.5:
+		out.remove_at(out.size() - 1)
+	return out
 
 func _type_line():
 	if info.has("subtitle"):
@@ -343,7 +418,7 @@ func _draw_art(art):
 	var moon = art.position + Vector2(art.size.x * side, art.size.y * rng.randf_range(0.16, 0.32))
 	var mr = art.size.x * rng.randf_range(0.08, 0.14)
 	for k in range(5):
-		draw_circle(moon, mr * (2.6 - k * 0.35), Color(glow, 0.05 + k * 0.02))
+		_clipped_circle(moon, mr * (2.6 - k * 0.35), Color(glow, 0.05 + k * 0.02), art)
 	draw_circle(moon, mr, Color(glow, 0.85))
 	draw_circle(moon + Vector2(mr * 0.35, -mr * 0.2), mr * 0.85, Color(glow.lerp(horizon, 0.35), 0.5))
 	# Ridges, back to front
@@ -378,6 +453,17 @@ func _draw_art(art):
 	for i in range(6):
 		var t = float(i) / 6.0
 		draw_rect(Rect2(art.position.x, art.end.y - 14 + 14 * t, art.size.x, 14.0 / 6.0 + 1), Color(0.02, 0.03, 0.09, t * 0.8))
+
+# A filled circle cut to the art rectangle, so halos never spill over the frame.
+func _clipped_circle(c: Vector2, r: float, col: Color, area: Rect2):
+	var circle = PackedVector2Array()
+	for i in range(32):
+		var a = TAU * i / 32.0
+		circle.append(c + Vector2(cos(a), sin(a)) * r)
+	var box = PackedVector2Array([area.position, Vector2(area.end.x, area.position.y), area.end, Vector2(area.position.x, area.end.y)])
+	for poly in Geometry2D.intersect_polygons(circle, box):
+		if poly.size() >= 3:
+			draw_colored_polygon(poly, col)
 
 func _shift(c, dh):
 	return Color.from_hsv(fposmod(c.h + dh, 1.0), c.s, c.v)

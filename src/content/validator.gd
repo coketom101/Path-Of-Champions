@@ -160,6 +160,11 @@ func _card(c, extra):
 				_err("unknown art motif " + str(look["motif"]))
 			if look.has("hue") and (not _is_int(look["hue"]) or int(look["hue"]) < 0 or int(look["hue"]) > 359):
 				_err("art hue must be a whole number from 0 to 359")
+	if c.has("rarity") and not Vocab.RARITIES.has(c["rarity"]):
+		_err("rarity must be one of " + str(Vocab.RARITIES))
+	for key in [["region", 40], ["flavor", 300]]:
+		if c.has(key[0]) and (typeof(c[key[0]]) != TYPE_STRING or str(c[key[0]]).length() > key[1]):
+			_err("%s must be text of up to %d characters" % [key[0], key[1]])
 	if c.has("subtypes"):
 		var subs = c["subtypes"]
 		if typeof(subs) != TYPE_ARRAY or subs.size() > 4:

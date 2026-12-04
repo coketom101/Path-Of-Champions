@@ -54,3 +54,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 - Done: all main screens; saves (profiles, progression, mid-run, backups, migration); tests and seeded simulator; this coverage report.
 - Partial: several player profiles (normal and sandbox only).
 - Missing: settings screen; attack/strike animations and effect previews; world map; accessibility; balance reports (star levels, constellations, relic combos, resources); Windows build; music and sound.
+
+## astralab.win baseline (0.24)
+- Done: Cards library with astralab-style filters and grouping; Undo and Redo; Auto pass; enlarged hover card with keyword boxes; card frames per type; Play local (vs bot with level and style, hotseat, deck search, random deck, seed); vs splash; generated sound effects and music with volume settings; card rarity, region and flavour fields.
+- Missing: tutorial, Simulation screen, deckbuilder screen, effects level and playback speed settings, card-size "board frames" view.

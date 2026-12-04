@@ -13,7 +13,13 @@ const SPEED_TEXT = {"burst": "Burst: resolves at once and you keep your turn.",
 const COUNTER_TEXT = {"self_kills": "kills by this unit", "ally_kills": "kills by your units",
 	"allies_survived_damage": "times your units survived damage", "allies_equipped": "times you equipped a unit",
 	"countdowns_completed": "countdowns finished", "spells_cast": "spells cast", "allies_died": "allied deaths",
-	"nexus_strikes": "strikes on the enemy Nexus", "enemies_died": "enemy deaths"}
+	"nexus_strikes": "strikes on the enemy Nexus", "enemies_died": "enemy deaths", "cards_played": "cards played",
+	"enemy_cards_played": "cards your opponent played", "cards_drawn": "cards drawn", "cards_discarded": "cards discarded",
+	"cards_created": "cards created", "cards_tossed": "cards tossed", "forges": "Forges", "foresees": "Foresees", "blocks": "blocks"}
+
+# Built-in counters have their own wording; custom ones ("masks_worn") read as "masks worn".
+static func counter_text(counter):
+	return COUNTER_TEXT.get(counter, str(counter).replace("_", " "))
 
 # "soldier, construct" -> "Soldier · Construct" (shown along the card's bottom edge).
 static func subtype_line(data):
@@ -99,8 +105,9 @@ static func details(game, p, card_id, kills = 0):
 	var lines = [card_info(game.db, card_id)]
 	var progress = game.level_progress(p, card_id, kills)
 	if progress != null:
-		lines.append("Level up progress: %d / %d %s" % [progress["value"], progress["needed"], COUNTER_TEXT.get(progress["counter"], progress["counter"])])
-		lines.append("Becomes:\n" + face(game.db, progress["into"]))
+		lines.append("Level up progress: %d / %d %s" % [progress["value"], progress["needed"], counter_text(progress["counter"])])
+		if game.db.cards.get(card_id, {}).get("level_up", {}).is_empty():
+			lines.append("Becomes:\n" + face(game.db, progress["into"]))
 	return join_lines(lines, "\n\n")
 
 # Card description without a game in progress (rewards, shop, deck lists).
@@ -120,7 +127,9 @@ static func card_info(db, card_id):
 		lines.append("Countdown %d: drops by 1 each Round Start. At 0 the effect happens and the landmark is destroyed." % data["countdown"])
 	var rule = data.get("level_up", {})
 	if not rule.is_empty():
-		lines.append("Levels up after %d %s, becoming:\n%s" % [rule["at_least"], COUNTER_TEXT.get(rule["counter"], rule["counter"]), face(db, rule["into"])])
+		lines.append("Levels up after %d %s, becoming:\n%s" % [rule["at_least"], counter_text(rule["counter"]), face(db, rule["into"])])
+	if str(data.get("flavor", "")) != "":
+		lines.append("\"%s\"" % data["flavor"])
 	return join_lines(lines, "\n\n")
 
 static func unit_details(game, u):

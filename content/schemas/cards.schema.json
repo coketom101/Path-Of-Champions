@@ -906,6 +906,25 @@
               "maximum": 359
             }
           }
+        },
+        "rarity": {
+          "enum": [
+            "common",
+            "rare",
+            "epic",
+            "legendary"
+          ],
+          "description": "Optional. Champion cards show as Champion whatever this says."
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional. When missing, the library uses the region of the champion whose starter deck holds the card, else Neutral."
+        },
+        "flavor": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional flavour text, shown in card details."
         }
       },
       "allOf": [

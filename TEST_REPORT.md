@@ -1,4 +1,16 @@
 # Test report (2026-12-04)
+## Version 0.24 (Godot 4.7.2 Linux headless)
+tests/run_tests.gd: 2414 checks, 0 failures, 158 tests. New checks:
+- Undo and Redo: undo takes back your move and the enemy moves after it, and gives back exactly the same state. Redo plays the move again, and a new move clears redo. Undo is off in adventures unless the setting allows it.
+- Auto pass: off by default; passes when nothing can be played or attack; stops when it is no longer due; never passes a block for you.
+- Card library: regions from champions (forms, starter decks, rewards), a card's own region wins, rarity and set rules. Cost (7+), type, set, keyword, collectible and token filters, search by name and keyword, and grouping by type, cost and region (Neutral last, every card in one group). The Cards screen filters, clears, groups, resizes and opens details.
+- Hover preview: hand cards carry keyword ids; the panel shows an enlarged card and a box per keyword, without repeating the keyword in the details.
+- Play local: deck offer, search and Show all; random decks come from the seed; picked decks, bot level and style reach the battle; the battle starts with the chosen seed; the vs splash is only shown in the running game; a hotseat game played to the end leaves the win record alone.
+- Sound: every effect is a real sound within range, effects become 16-bit clips, the music loop has no click where it wraps, and the battle asks for the draw, spell, summon, Nexus and victory sounds at the right moments (once).
+
+Python: 21 passed. The game ran for 10 seconds with sound on and no errors. Synthesis cost: about 6 ms per frame while the music loop is made (first few seconds), effects one per frame at start.
+Screens checked: card frames by type, Cards library and details, the hover panel with keyword boxes, Play local, the vs splash, Settings with sound sliders, the battle top bar with Undo and Redo, the main menu with Cards.
+
 ## Version 0.23 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2317 checks, 0 failures, 152 tests. New checks:
 - Engine: play and draw counters and triggers for both sides (Torment on plays, draws and overdraws but not opening hands; round counters reset); Chain Warden hits the unit just played; Awakening lowers Eternus's cost in hand and deck; named draw (and nothing when no copy is left).

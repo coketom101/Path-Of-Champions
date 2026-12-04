@@ -4,6 +4,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
+const LocalScreen = preload("res://src/ui/local_screen.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -89,7 +90,7 @@ func _menu_item(parent, text, caption, callback, tip = ""):
 	b.caption = caption
 	b.text = "    " + text
 	b.tooltip_text = tip
-	b.custom_minimum_size = Vector2(460, 42)
+	b.custom_minimum_size = Vector2(460, 38)
 	var f = UITheme.display(700, 4)
 	if f != null:
 		b.add_theme_font_override("font", f)
@@ -97,6 +98,7 @@ func _menu_item(parent, text, caption, callback, tip = ""):
 	b.add_theme_color_override("font_color", UITheme.TEXT)
 	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
 	b.pressed.connect(callback)
+	b.pressed.connect(ui._click)
 	parent.add_child(b)
 	if caption != "":
 		var m = MarginContainer.new()
@@ -173,10 +175,11 @@ func show_menu():
 	else:
 		_menu_item(col, "ADVENTURE", "", show_adventures, "Choose an adventure or a mode (random maps, daily, weekly, boss rush, endless) and a champion")
 	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
+	_menu_item(col, "CARDS", "", ui.show_cards, "Every card, with filters for cost, region, type, rarity, set and keyword")
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
 	_menu_item(col, "QUESTS", "Legend %d%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else ""],
 		show_quests, "Legend level, daily, weekly and monthly quests, and achievements")
-	_menu_item(col, "BATTLES", "", show_battles, "Quick fights with fixed decks")
+	_menu_item(col, "BATTLES", "", show_battles, "Play local: any two decks, vs the bot or hotseat. Set battles: fixed fights")
 	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
 	_menu_item(col, "SANDBOX", "Sandbox profile is on" if ui.PROFILE == "sandbox" else "", ui.show_sandbox,
 		"Battle lab with every testing tool, and a separate profile with everything unlocked")
@@ -846,9 +849,22 @@ func _on_claim(id):
 	show_quests()
 
 # ---------- single battles ----------
+var battles_tab = "local"
+var local = null
+
 func show_battles():
 	ui.screen = "battles"
 	var page = _header("Battles")
+	var tabs = HBoxContainer.new()
+	page.add_child(tabs)
+	for t in [["local", "Play local"], ["set", "Set battles"]]:
+		UITheme.tab(ui._add_button(tabs, t[1], func(): battles_tab = t[0]; show_battles()), battles_tab == t[0]).custom_minimum_size = Vector2(0, 36)
+	if battles_tab == "local":
+		if local == null:
+			local = LocalScreen.new(ui)
+		local.show(page)
+		ui.render_count += 1
+		return
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -1064,6 +1080,38 @@ func show_settings():
 	for key in PACES:
 		var pb = ui._add_button(pace_row, PACES[key], set_setting.bind("enemy_pace", key))
 		UITheme.chip(pb, settings.get("enemy_pace", "normal") == key)
+	for opt in [["auto_pass", "Auto pass", "Pass for me when I can't play a card or attack (blocking is always mine to choose)."],
+			["undo_in_runs", "Undo in adventures", "Allow Undo and Redo in adventure battles too. Free battles always have them."]]:
+		var row = HBoxContainer.new()
+		v.add_child(row)
+		ui._add_label(row, opt[1], 14).custom_minimum_size.x = 220
+		var cb = CheckBox.new()
+		cb.button_pressed = settings.get(opt[0], false)
+		cb.toggled.connect(func(on): set_setting(opt[0], on))
+		row.add_child(cb)
+		ui._add_label(row, opt[2], 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UITheme.caption(ui._add_label(v, "SOUND", 13))
+	for opt in [["sfx_volume", "Effects volume", 70], ["music_volume", "Music volume", 40]]:
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		v.add_child(row)
+		ui._add_label(row, opt[1], 14).custom_minimum_size.x = 220
+		var slider = HSlider.new()
+		slider.min_value = 0
+		slider.max_value = 100
+		slider.step = 5
+		slider.value = int(settings.get(opt[0], opt[2]))
+		slider.custom_minimum_size = Vector2(260, 24)
+		slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(slider)
+		var val = ui._add_label(row, "%d" % int(slider.value) if slider.value > 0 else "Off", 13, UITheme.DIM)
+		slider.value_changed.connect(func(x):
+			ui.profile["settings"][opt[0]] = int(x)
+			val.text = "%d" % int(x) if x > 0 else "Off"
+			ui.save_profile()
+			ui.apply_settings())
+		slider.drag_ended.connect(func(_c): if opt[0] == "sfx_volume": ui.sound.play("summon"))
+	ui._add_label(v, "Every sound and the music are made by the game itself; nothing is downloaded.", 12, UITheme.DIM)
 	UITheme.caption(ui._add_label(v, "DISPLAY", 13))
 	var fs_row = HBoxContainer.new()
 	v.add_child(fs_row)

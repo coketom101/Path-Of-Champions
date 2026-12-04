@@ -24,5 +24,6 @@ Legend: [x] verified, [~] written but unrun or partial, [ ] not started
 6. Legend levels, quests, daily/weekly/monthly challenges, achievements (done in 0.19).
 7. Modes: random maps, daily seeded, weekly, boss rush, endless (done in 0.20); draft and double champion (done in 0.21).
 8. AI look-ahead, difficulty levels, paced enemy turns (done in 0.22); more styles next.
-9. Animations, settings, audio, art import (card images from packs done in 0.23), accessibility, balance reports, Windows build.
+9. Animations, settings, audio (done in 0.24), art import (card images from packs done in 0.23), accessibility, balance reports, Windows build.
 10. Astralab import (done in 0.23); new original champions Oren and Brisa (0.23).
+11. astralab.win baseline (0.24): Cards library, Undo/Redo, Auto pass, keyword hover boxes, card frames per type, Play local, vs splash, sound and music (done). Next from it: tutorial, Simulation screen, deckbuilder.

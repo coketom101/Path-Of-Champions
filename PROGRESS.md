@@ -211,3 +211,25 @@ Next: polish (card art variety, animations, audio, accessibility), constellation
 - Simulation, The Ashen Road at level 1, 20 runs each: Aurelian 20/20, Eternus 16/20, Malachar 13/20, Oren 6/20, Brisa 3/20 (Veyra 4/20, Rhoswen 3/20). The Astralab packs are far stronger than base content, as designed in Astralab.
 - Tests: 152 GDScript tests (2317 checks), 21 Python tests.
 Next: balance options for the Astralab packs if Thomas wants them, then polish (card art variety, animations, audio, accessibility) and the Windows build.
+
+## Version 0.24 (2026-12-04): astralab.win as the baseline
+Thomas asked to use astralab.win as the baseline. He allowed the site in the cloud environment, so its menu, Play Local, Cards, Sandbox, Workshop, Deckbuilder, Simulation, tutorial and a live battle were studied with a headless browser. These features follow it, made in this game's own style. No art, sound or text was copied.
+- Cards library (menu > Cards; src/content/card_library.gd + src/ui/cards_screen.gd):
+  - Every loaded card, with search and filter chips for cost (0-7+), region, type, rarity, set (pack), keyword and collectible/tokens.
+  - Grouping by type, region or cost, and four card sizes. Clicking a card opens its details.
+  - A card's region is its own `region` field, else the region of the champion that owns it, else Neutral.
+- Battle:
+  - Undo and Redo: the battle is rebuilt from its seed and every move except your last. Always available in free battles; in adventures only with the "Undo in adventures" setting.
+  - Auto pass toggle: passes for you when nothing can be played and no unit can attack; choosing blockers is always left to you.
+  - A step counter in the top bar.
+  - Hovering a card shows it enlarged, with a box for each of its keywords and the details beside it.
+- Card frames per type: spells have a round art window, landmarks an arch, equipment a shield. Units and champions keep the full painting. Halos no longer spill over card edges.
+- Play local (Battles > Play local):
+  - Vs bot (Easy, Normal or Hard, plus an AI style) or hotseat, with any two decks.
+  - Searchable deck tiles show the decks' champions; "Show all decks" adds decks without champions. A side left on Random deck gets one from the seed.
+  - Random seed or a fixed seed.
+  - A "vs" splash opens the battle. Hotseat games do not change your win record.
+- Sound: effects (click, draw, play, summon, spell, attack, hit, Nexus hit, death, level-up, victory, defeat) and an ambient music loop. All are made in code from waves and noise, with no audio files. Effects and music volume sliders are in Settings.
+- Cards can now set `rarity`, `region` and `flavor` (schema, validator and studio card editor); flavour text shows in card details. Custom level-up counters read as words ("masks worn").
+- Tests: 158 GDScript tests (2414 checks), 21 Python tests.
+Next: astralab's tutorial (a guided first battle), a Simulation screen (bot vs bot matchups with win rates), a deckbuilder screen, then balance options for the Astralab packs, animations and the Windows build.
