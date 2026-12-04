@@ -27,6 +27,7 @@ const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
+const TouchInput = preload("res://src/ui/touch_input.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -97,8 +98,13 @@ var bundled_packs_root = "res://content/packs"   # packs that ship with the game
 var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 
+var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
+
 func _ready():
+	UITheme.touch = TouchInput.is_touch()
 	theme = UITheme.build()
+	touch_input = TouchInput.new()
+	add_child(touch_input)
 	sound = Sound.new()
 	add_child(sound)
 	music = MusicPlayer.new()

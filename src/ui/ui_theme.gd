@@ -21,6 +21,8 @@ const BAD = Color(1.0, 0.45, 0.45)
 const FONT_PATH = "res://assets/fonts/Cinzel.ttf"
 
 static var _fonts = {}
+static var touch = false   # set by main on touch screens (TouchInput.is_touch()): taller chips, tabs and Back
+                           # buttons; TouchInput.adapt gives every other button at least TouchInput.MIN_BUTTON_H
 
 # The display face at a weight (400-900) and letter spacing in pixels. Null if the font file is missing.
 static func display(weight = 700, spacing = 1) -> Variant:
@@ -157,8 +159,8 @@ static func tab(b, active):
 	on.border_width_bottom = 2
 	on.content_margin_left = 14
 	on.content_margin_right = 14
-	on.content_margin_top = 8
-	on.content_margin_bottom = 8
+	on.content_margin_top = 12 if touch else 8
+	on.content_margin_bottom = 12 if touch else 8
 	var hover = on.duplicate()
 	hover.border_color = GOLD_DIM if not active else GOLD
 	for state in ["normal", "pressed", "disabled", "focus"]:
@@ -188,19 +190,20 @@ static func chip(b, active):
 	b.add_theme_font_override("font", ThemeDB.fallback_font)
 	b.add_theme_font_size_override("font_size", 13)
 	b.add_theme_color_override("font_color", GOLD if active else Color("#c8cde6"))
-	b.custom_minimum_size = Vector2(0, 26)
+	b.custom_minimum_size = Vector2(0, 40 if touch else 26)
 	return b
 
 # Compact "< BACK" style button used at the top-left of every screen.
 static func back(b):
 	b.text = "<  BACK"
+	b.set_meta("back", true)   # the Android back gesture presses it (TouchInput.go_back)
 	var f = display(700, 3)
 	if f != null:
 		b.add_theme_font_override("font", f)
 	b.add_theme_font_size_override("font_size", 13)
 	b.add_theme_color_override("font_color", Color("#aab2d4"))
 	b.add_theme_stylebox_override("normal", glow_box(Color("#081030"), Color("#2a3770"), Color(0.2, 0.3, 0.8, 0.18), 1, 6, 6))
-	b.custom_minimum_size = Vector2(104, 36)
+	b.custom_minimum_size = Vector2(120, 48) if touch else Vector2(104, 36)
 	return b
 
 # Big call-to-action (gold border, warm glow).

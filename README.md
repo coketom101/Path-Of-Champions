@@ -14,11 +14,16 @@ Sound effects: CC0 packs from OpenGameArt by Kenney, rubberduck, JaggedStone, St
 1. Download Godot 4 (standard build, 4.3 or newer; tested target 4.7.2).
 2. Open Godot, Import, choose `project.godot`, press F5.
 
+## Run (Android)
+Install the APK from the releases folder (sideload; see ANDROID.md for the steps and the touch controls), or build it
+with `tools/android/build_apk.sh`. GitHub Actions builds it on every pull request ("android-apk" artifact).
+
 ## Test
 - Engine and screen: `run_tests.bat "C:\path\to\Godot_vX_console.exe"` (output saved to `test_output.txt`)
 - Content: `python -m pytest tests` and `python tools/validate_content.py` (needs `pip install pytest jsonschema`)
 - AI strength: `godot --headless --path . -s tools/ai_duel.gd -- hard normal 200` (two AI levels play each other)
 - Adventure balance: `godot --headless --path . -s tools/simulate_adventure.gd -- 100 [adventure id] [level=30] [stars]` (AI plays whole runs; `level=N` and `stars` add progression bonuses; add `-v` for loss details)
+- Touch (dev): `xvfb-run -a godot --path . --audio-driver Dummy -s tools/touch_check.gd -- <out dir>` sends real touch events to a running game (long-press, tap, back gesture) and saves phone-size screenshots
 - Screenshots (dev): `godot --path . -s tools/screenshot.gd -- map out.png` (scenarios: menu, cards, battle, victory, combat, champions, constellation, adventures, map, reward, shop, event, adventure_combat, studio, studio_rules, studio_stars, studio_map, roster, roster_stars, roster2, roster3, cards2, cards3, cards_rules, choice, adventure_pick, map_crown, boss_phase, support_pick, revive, relic_builds, quests, modes, random_map, draft, double_pick, sandbox, sandbox_battle, packs, astra_battle, astra_roster, astra_stars, oren_roster, frames, library, library_detail, hover, local, intro, tutorials, tutorial_battle, simulation, simulation_all, simulation_cards, simulation_live, deckbuilder, deckbuilder_edit, history, replay)
 
 ## Playing

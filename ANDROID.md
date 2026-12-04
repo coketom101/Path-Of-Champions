@@ -1,0 +1,47 @@
+# Android version
+
+The game runs on Android phones and tablets (Android 7.0 or newer, 64-bit ARM, which is nearly every phone from
+2017 on). It is the same game as the desktop version, fully offline, in landscape.
+
+## Install (sideload)
+1. Copy `path-of-champions-<version>-android.apk` to the phone or tablet (USB cable, Google Drive, e-mail to
+   yourself, or download it straight onto the device).
+2. Open the file on the device. Android asks to allow installs from that app (Files, Drive, Chrome, ...): allow it
+   for that app, go back and tap Install. Play Protect may warn that the app is from an unknown developer: tap
+   "More details" then "Install anyway". The app is debug-signed (see below), which is normal for a sideloaded test build.
+3. Open "Path of Champions" from the app drawer.
+
+Updating: install a newer APK over the old one. Every build is signed with the same key
+(tools/android/debug.keystore), so updates keep your saves. Uninstalling the app deletes its saves.
+
+## Touch controls
+- Tap: what a mouse click does (play a card, select an attacker, press a button).
+- Long-press (hold about half a second): what hovering does with a mouse. In battle it shows the enlarged card with
+  its keyword boxes and details, without playing it. On other screens it shows the details panel and the tooltip.
+- Drag a list to scroll it, even when the drag starts on a button. Drag nodes in the studio graph editors as with a mouse.
+- The Android back gesture or button closes a popup or tooltip, otherwise it presses the screen's Back button.
+  On the main menu it does nothing (use the Home gesture to leave the game).
+
+## Where things are on the device
+- Saves, the custom studio pack, installed packs and their backups live in the app's private storage (`user://`),
+  exactly as on Windows.
+- Installing a pack: Packs > Browse opens Android's file picker; pick the pack's .json file (for example from
+  Downloads), then press Install.
+- The card art ships inside the APK. Drop-in art (user://art) cannot be reached on Android without a file manager
+  that can open app storage, so custom pictures come through packs instead.
+
+## Build it yourself
+The GitHub Actions job "Android build" (.github/workflows/build-android.yml) builds the APK on every pull request
+and on main; download it from the run's "android-apk" artifact. Locally:
+
+    tools/android/build_apk.sh build/android/path-of-champions-android.apk
+
+needs Godot 4.7.2 with its export templates, JDK 17 and an Android SDK with build-tools and platform-tools (set
+in Godot's editor settings: Export > Android). The script stages a copy of the project in build/android_stage (so
+the art folder is packed in as plain files; see tools/android/stage_project.py), imports it and exports the
+"Android" preset from export_presets.cfg.
+
+## Signing
+The APK is signed with a debug key (tools/android/debug.keystore, alias androiddebugkey, password android). It is
+committed on purpose so that every build installs over the last one. It is fine for sideloading; a Play Store
+release would need a private release key, which must never be committed.

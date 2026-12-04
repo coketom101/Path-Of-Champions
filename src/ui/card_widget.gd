@@ -9,6 +9,7 @@ const FRAME_COLORS = {"unit": Color("#7f8bc4"), "champion": Color("#e2b85a"), "s
 	"equipment": Color("#5fd0a8"), "landmark": Color("#e08a4a")}
 # Sky palettes for the art: [top, horizon, glow]
 const Motifs = preload("res://src/ui/art_motifs.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
 const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 	"champion": [Color("#2a1a12"), Color("#b8742c"), Color("#ffe2a0")],
 	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
@@ -367,8 +368,8 @@ static func texture(path) -> Variant:
 	if path.begins_with("res://") and ResourceLoader.exists(path):
 		tex = load(path)
 	if tex == null:
-		var img = Image.load_from_file(ProjectSettings.globalize_path(path) if path.begins_with("res://") else path)
-		if img != null and not img.is_empty():
+		var img = ArtFolder.load_image(path)
+		if img != null:
 			tex = ImageTexture.create_from_image(img)
 	_textures[path] = tex
 	return tex

@@ -4,7 +4,8 @@ extends RefCounted
 # for example art/cards/base--veyra.png or art/relics/base--relic_whetstone.jpg (tools/art/make_art_list.py
 # lists every name). Folders are checked in this order, first match wins:
 #   1. "art" beside the game's .exe (exported builds)   2. res://art (the project folder; it has a .gdignore,
-#   so Godot doesn't import the pictures)   3. user://art (the game's save-data folder).
+#   so Godot doesn't import the pictures; the Android build packs them in as plain files, see tools/android/stage_project.py)
+#   3. user://art (the game's save-data folder).
 const EXTS = ["png", "jpg", "jpeg", "webp"]
 const KINDS = ["cards", "relics", "powers", "items", "adventures"]
 
@@ -20,6 +21,24 @@ static func roots():
 	out.append("res://art")
 	out.append("user://art")
 	return out
+
+# The picture at `path` as an Image (null when it can't be read). Reads through FileAccess, so res:// paths work
+# inside an exported game too (Image.load_from_file needs a real disk path, which res:// isn't in an APK or .pck).
+static func load_image(path) -> Variant:
+	var name = str(path)
+	var bytes = FileAccess.get_file_as_bytes(name)
+	if bytes.is_empty():
+		return null
+	var img = Image.new()
+	var err = ERR_FILE_UNRECOGNIZED
+	match name.get_extension().to_lower():
+		"png": err = img.load_png_from_buffer(bytes)
+		"jpg", "jpeg": err = img.load_jpg_from_buffer(bytes)
+		"webp": err = img.load_webp_from_buffer(bytes)
+		"svg": err = img.load_svg_from_buffer(bytes)
+	if err != OK or img.is_empty():
+		return null
+	return img
 
 static func file_stem(kind, id):
 	return "%s/%s" % [kind, str(id).replace(":", "--")]
