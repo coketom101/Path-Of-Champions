@@ -111,3 +111,16 @@ func test_event_healer_and_defeat_scene_art():
 	var art = ui.screen_root.find_child("SceneArt", true, false)
 	check(art != null and str(art.info.get("art_file", "")).ends_with("scenes/wayside_shrine.jpg"), "the event shows its painted scene")
 	completed = true
+
+func test_champion_page_hero_banner():
+	var ui = runner.make_adventure_ui()
+	ui.menus.show_champions("base:champ_veyra")
+	var hero = ui.screen_root.find_child("ChampionHero", true, false)
+	check(hero != null, "the champion's hero area sits on a glass panel")
+	var banner = ui.screen_root.find_child("HeroBanner", true, false)
+	check(banner != null and banner.art_file == ui.db.art_file(ui.db.champions["base:champ_veyra"]["card"]) and banner.art_file != "",
+		"the banner shows the champion's painting")
+	check(ui.screen_root.find_child("RosterPanel", true, false) != null and ui.screen_root.find_child("ChampionTabBody", true, false) != null,
+		"the roster and the tab body sit on glass panels")
+	check(ui.menus.roster_grid != null and ui.menus.roster_grid.get_child_count() > 0, "the roster still lists champions")
+	completed = true

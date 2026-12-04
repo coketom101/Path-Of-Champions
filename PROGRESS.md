@@ -804,3 +804,7 @@ Thomas, playing 0.32 on his phone: lists often would not scroll (constellations,
 - Thomas asked for art on events. New art kind `scenes` (art/scenes/<id>.jpg, 960 wide; originals in /mnt/project-files/art/generated/scenes/; prompts tools/art/art_list/scenes.csv; 8 pictures at medium, about $0.40, logged).
 - An event node's `event.art` names its picture (the five base events have their own); events without one show `event.jpg`, healers `healer.jpg` (or the node's `art`), the revive screen `defeat.jpg`. AdventureScreens.scene_id / scene_file pick them; the validator checks `event.art` is a string.
 - Test: tests/suites/astral_screens.gd test_event_healer_and_defeat_scene_art.
+
+## Champion page in the astralab.win look (astralab look thread, 2026-12-04)
+- The champion page's hero area sits on a glass panel ("ChampionHero") with the champion's painting fading in from the right (src/ui/art_banner.gd, "HeroBanner"); the roster ("RosterPanel") and the tab body ("ChampionTabBody") are glass panels, the roster heading is a section title.
+- Test: tests/suites/astral_screens.gd test_champion_page_hero_banner; tools/scroll_check.gd reports 0 problems at 1280x800 and 2400x1080 touch.
