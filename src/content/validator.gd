@@ -779,6 +779,15 @@ func _adventure(a, extra):
 		_err("enemy_scaling must be an object")
 	else:
 		for k in scaling:
+			if k == "stats_from_powers":
+				var sfp = scaling[k]
+				if typeof(sfp) != TYPE_DICTIONARY:
+					_err("enemy_scaling stats_from_powers must be an object")
+					continue
+				for k2 in sfp:
+					if not Vocab.STATS_FROM_POWERS_KEYS.has(k2) or not typeof(sfp[k2]) in [TYPE_INT, TYPE_FLOAT] or float(sfp[k2]) < 0 or float(sfp[k2]) > 20:
+						_err("enemy_scaling stats_from_powers %s must be one of %s, 0 to 20" % [str(k2), Vocab.STATS_FROM_POWERS_KEYS])
+				continue
 			if not Vocab.ENEMY_SCALING_KEYS.has(k) or not typeof(scaling[k]) in [TYPE_INT, TYPE_FLOAT] or float(scaling[k]) < 0 or float(scaling[k]) > 200:
 				_err("enemy_scaling %s must be one of %s, 0 to 200" % [str(k), Vocab.ENEMY_SCALING_KEYS])
 	var mut = a.get("mutators", {})

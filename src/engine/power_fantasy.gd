@@ -9,7 +9,8 @@ extends RefCounted
 #   nexus            multiplies starting and maximum Nexus health (an adventure keeps the unscaled value)
 #   level_up_needed  multiplies champion level-up thresholds (0.5 = level up in half the time; never below 1)
 #   level_up         {power, health, keywords, heal}: an extra payoff each time a champion levels up
-# Combat.setup takes config "power_fantasy": a level id; a side's own "power" block overrides keys of its side.
+# Combat.setup takes config "power_fantasy": a level id; a side's own "power" block overrides keys of its side,
+# and its "power_mult" block multiplies them (adventure enemy growth, AdventureRun.enemy_power_mult).
 
 const NORMAL = "base:power_normal"
 const DEFAULT = "base:power_story"   # what a new profile plays at (Thomas asked for an easier game, 2026-12-04)
@@ -19,7 +20,7 @@ const NUMBERS = {"unit_stats": 1.0, "champion_stats": 1.0, "effects": 1.0, "powe
 const LIMITS = [0.1, 10.0]   # every multiplier is clamped to this range
 
 # The resolved block for one side ("player" or "enemy"): every number present, plus the level id.
-static func side(db, level_id, side_name, override = {}) -> Dictionary:
+static func side(db, level_id, side_name, override = {}, mult = {}) -> Dictionary:
 	var lvl = {}
 	if typeof(level_id) == TYPE_STRING and level_id != "" and db != null and db.power_levels.has(level_id):
 		lvl = db.power_levels[level_id]
@@ -28,7 +29,8 @@ static func side(db, level_id, side_name, override = {}) -> Dictionary:
 		src.merge(override, true)
 	var out = {"level": lvl.get("id", ""), "name": lvl.get("name", "")}
 	for k in NUMBERS:
-		out[k] = clamp(float(src.get(k, NUMBERS[k])), LIMITS[0], LIMITS[1])
+		var m = float(mult.get(k, 1.0)) if typeof(mult) == TYPE_DICTIONARY else 1.0
+		out[k] = clamp(float(src.get(k, NUMBERS[k])) * m, LIMITS[0], LIMITS[1])
 	var lu = src.get("level_up", {})
 	out["level_up"] = {"power": int(lu.get("power", 0)), "health": int(lu.get("health", 0)),
 		"keywords": lu.get("keywords", []).duplicate(), "heal": bool(lu.get("heal", false))}

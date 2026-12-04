@@ -1617,6 +1617,22 @@ func _adventure_structure_form(form, d):
 				d["enemy_scaling"] = own
 			commit())
 		r2.add_child(spin)
+	var grow = CheckBox.new()
+	grow.text = "Enemy stats, effects and starting mana also grow with your powers (Nightmare tuning)"
+	grow.button_pressed = sc.has("stats_from_powers")
+	grow.tooltip_text = "From %s powers held; uses AdventureRun.STATS_FROM_POWERS" % str(AdventureRun.STATS_FROM_POWERS["start"])
+	grow.toggled.connect(func(on):
+		var own = d.get("enemy_scaling", {}).duplicate()
+		if on:
+			own["stats_from_powers"] = AdventureRun.STATS_FROM_POWERS.duplicate()
+		else:
+			own.erase("stats_from_powers")
+		if own.is_empty():
+			d.erase("enemy_scaling")
+		else:
+			d["enemy_scaling"] = own
+		commit())
+	form.add_child(grow)
 
 func _stop_form(form, d, n):
 	_section(form, "STOP  " + n["id"])

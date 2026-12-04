@@ -776,6 +776,7 @@ Thomas asked for an effect on every adventure battle, a fair opening, armed supp
 - Support champion offers now show one framed panel per champion: the champion card, every support card it brings (built as the armed derived card, so its items are on it), each item's icon and name, and a Choose button (adventure_screens._support_offer, last_support_panels for tests).
 - Adventure screens have their own hover overlay (InspectPanel in adventure_screens._layout), so hovering any card in the panel shows the big card preview with its item text.
 - Screenshot scenario `support_hover`; test test_support_offer_panel_shows_armed_cards_and_hover in tests/suites/adventure_flow.gd.
+
 ## Screens in the astralab.win look (2026-12-04, branch claude/project-thread-tnu2or)
 Thomas asked for the other screens to come closer to astralab.win the way the board did. Studied there with Playwright (layout and feel only; no art, code or text taken).
 - Title bars: menu screens (menu_screens._header) and adventure screens (adventure_screens._layout) put Back, the title and (in a run) the stat chips in a dark strip with a gold hairline (UITheme.title_bar(), node "TitleBar").
@@ -784,3 +785,8 @@ Thomas asked for the other screens to come closer to astralab.win the way the bo
 - Run panel (right of every adventure screen): a glass panel with section titles and the deck as rows (cost gem, name, items, xN, tinted by card type; adventure_screens.deck_rows() is the data).
 - Shop: the wares sit on a glass "For sale" counter with gold price chips (coin + price); card removal has a section title.
 - Tests: tests/suites/astral_screens.gd.
+
+
+## Nightmare enemy growth from powers (adventure flow thread, 2026-12-04)
+- Tuned with the star powers thread's sims (level 30, Normal, 12 champions x 10 runs): enemy Nexus alone could not hold max-star Nightmare runs (9.6-9.8 of 10). New `enemy_scaling.stats_from_powers` (AdventureRun.STATS_FROM_POWERS, enemy_power_growth/enemy_power_mult/enemy_extra_gems) grows enemy stats, effects and starting gems with the powers held; on for both Nightmares only. Their sims: Ashen Road 6 stars 7.2, 3 stars 6.7, Crown 6 stars 6.3 of 10.
+- Combat setup side `power_mult` multiplies the resolved Power Fantasy numbers (PowerFantasy.side's new `mult`), so Story's 0.85 enemy stats stay. The map details show "Enemy grows with your powers"; the studio map editor has a checkbox. Test: adventure_flow.test_nightmare_enemy_stats_grow_with_powers.

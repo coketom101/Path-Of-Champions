@@ -177,6 +177,8 @@ const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "
 const REWARD_TARGETS = ["", "champion"]
 # Adventure "enemy_scaling" keys (AdventureRun.ENEMY_SCALING): percent of enemy Nexus per power, support, item; cap.
 const ENEMY_SCALING_KEYS = ["per_power", "per_support", "per_item", "max"]
+# enemy_scaling "stats_from_powers" keys (AdventureRun.STATS_FROM_POWERS).
+const STATS_FROM_POWERS_KEYS = ["start", "per", "max", "stats", "effects", "gems"]
 const RESTRICTIONS = {"per_round": "times per round", "per_game": "times per battle", "per_adventure": "times per adventure"}
 
 # Default values the editor fills in when a new op or condition is picked.
