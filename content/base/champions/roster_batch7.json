@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "base:champ_garrow",
+      "name": "Garrow Thane",
+      "card": "base:garrow",
+      "region": "Cairnreach",
+      "description": "The watch order of Cairnreach pass numbered three hundred. Garrow built the other two hundred and ninety-nine cairns himself, and he still answers the evening roll call for everyone.",
+      "starter_deck": "base:starter_garrow",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_cairnstone_shard",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "support_cards": [
+        "base:watchfire_cairn",
+        "base:cairn_oath"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:sentinels_ward"
+            ]
+          },
+          "text": "Add a Sentinel's Ward to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_cairnstone_shard"
+            ]
+          },
+          "text": "Unlock the Cairnstone Shard relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:garrow",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:cairn_oath",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cairn Oaths start with Thrift Rune (costs 1 less)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_ilse",
+      "name": "Ilse Morrowlark",
+      "card": "base:ilse",
+      "region": "Lark's Rest",
+      "description": "The bell-ringers of Lark's Rest strike one note at sunrise and believe the first thing done each day decides the rest of it. Ilse is the youngest ringer the monastery has ever had, and she has never once rung late.",
+      "starter_deck": "base:starter_ilse",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_bronze_matin_bell",
+      "unlock": {},
+      "support_cards": [
+        "base:matins_novice",
+        "base:bellrope_acolyte"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:matins_novice"
+            ]
+          },
+          "text": "Add a Matins Novice to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_bronze_matin_bell"
+            ]
+          },
+          "text": "Unlock the Bronze Matin Bell relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:ilse",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:sunrise_charge",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          },
+          "text": "Your Sunrise Charges start with Spark Rune (also deal 1 to the enemy Nexus)"
+        }
+      ]
+    },
+    {
+      "id": "base:champ_kettu",
+      "name": "Old Kettu",
+      "card": "base:kettu",
+      "region": "Barrowback Steppe",
+      "description": "A tortoise the size of a hill, with a village of hermits living on its shell. It sleeps for years at a time; when it wakes and walks, the maps have to be redrawn.",
+      "starter_deck": "base:starter_kettu",
+      "progression": "base:default_levels",
+      "signature_relic": "base:relic_moss_grown_bell",
+      "unlock": {
+        "adventures_won": 3
+      },
+      "support_cards": [
+        "base:shellback_hermit",
+        "base:deep_rains"
+      ],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "base:deep_rains"
+            ]
+          },
+          "text": "Add a Deep Rains to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_moss_grown_bell"
+            ]
+          },
+          "text": "Unlock the Moss-Grown Bell relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "base:kettu",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "base:barrowback_titan",
+                "item": "base:item_lean_build"
+              }
+            ]
+          },
+          "text": "Your Barrowback Titans start with Lean Build (costs 1 less)"
+        }
+      ]
+    }
+  ]
+}

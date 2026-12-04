@@ -47,10 +47,27 @@ CARD_LOOKS = {
     "base:scaffold_crew": "full-body character illustration of three sturdy masons on wooden scaffolding hauling a carved stone block with ropes",
     "base:waymarker_stone": "wide environment painting of a single carved waymarker stone on a misty moorland path, "
                             "a faint amber rune pointing the way",
+    "base:cairn_echo": "full-body character illustration of a translucent pale-blue ghostly soldier in old scale armour holding a spear, "
+                       "stepping out of a stone cairn in a snowy mountain pass at night",
+    "base:watchfire_cairn": "wide environment painting of a tall stone cairn in a narrow mountain pass with a watchfire burning on top, snow falling",
+    "base:matins_novice": "full-body character illustration of a young novice in a pale blue monastic robe holding a small hand bell, "
+                          "standing on cliffside stone steps at sunrise",
+    "base:bellrope_acolyte": "full-body character illustration of a strong acolyte in a blue robe hauling on a thick bell rope inside a stone belfry, "
+                             "morning light through the arches",
+    "base:sunrise_vigil": "full-body character illustration of an armoured monastery guardian with a tall halberd standing watch on a sea-cliff "
+                          "wall as the sun rises behind, a small novice beside them",
+    "base:shellback_hermit": "full-body character illustration of an old hermit with a long white beard and a walking staff, sitting cross-legged "
+                             "on the mossy shell of a giant tortoise among small stone huts",
+    "base:stonebloom": "wide environment painting of giant stone flowers opening on a windswept steppe, glowing blue light at their centres",
+    "base:barrowback_titan": "full-body character illustration of a colossal horned beast of earth and rock with grassy burial mounds on its back, "
+                             "striding across a wide steppe as the ground cracks",
 }
 
 # Relics and powers whose name alone reads badly as a picture prompt (or names something else).
 OBJECT_LOOKS = {
+    "base:relic_cairnstone_shard": "a flat grey shard of cairn stone carved with a watchtower rune, a faint blue ward glowing around it",
+    "base:relic_bronze_matin_bell": "a small bronze hand bell with a worn wooden handle, warm sunrise light glinting on its rim",
+    "base:relic_moss_grown_bell": "an old iron bell overgrown with green moss and tiny ferns, hanging from a knotted rope",
     "base:relic_cornerstone_chisel": "a worn steel stonemason's chisel with an amber rune carved into its handle, resting on a block of granite",
     "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
     "base:relic_faceted_lens": "a round cut-crystal lens in a brass rim, casting several small rainbows",
@@ -112,6 +129,15 @@ OBJECT_LOOKS = {
 }
 
 CHAMPION_LOOKS = {
+    "base:champ_garrow": ("a towering grey-bearded sentinel man in battered steel scale armour and a long fur-lined cloak, a tall shield planted "
+                          "in the snow, standing alone in a narrow mountain pass lined with hundreds of stone cairns at dusk",
+                          "every cairn behind him lit by a small watchfire, faint shapes of armoured comrades standing in the firelight, his shield glowing"),
+    "base:champ_ilse": ("a slight young woman bell-ringer with short sandy hair and a pale blue monastic robe, hands on a thick bell rope, "
+                        "standing in an open stone belfry on a sea cliff with the first light of sunrise behind her",
+                        "a great bronze bell ringing above her, rings of golden light spreading across the clouds, larks circling the tower"),
+    "base:champ_kettu": ("an ancient giant tortoise the size of a hill, its mossy shell covered in small stone huts, prayer flags and tiny "
+                         "hermit figures, walking slowly across a wide windswept steppe at dawn",
+                         "the tortoise rearing up as the ground cracks around it, the shell village lit with lanterns, distant mountains seeming to bow"),
     "base:champ_hollis": ("a broad-shouldered middle-aged mason man with a short grey-streaked beard and dusty forearms, a canvas work coat "
                           "and a mason's mallet on his belt, laying a carved standing stone on a windswept heather moor at dusk",
                           "a ring of tall carved standing stones glowing with amber runes around him, a stone road unrolling across the moor behind him"),

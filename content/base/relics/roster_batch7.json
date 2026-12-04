@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_cairnstone_shard",
+      "name": "Cairnstone Shard",
+      "rarity": "epic",
+      "text": "Garrow only. Game Start: Draw a Garrow Thane from your deck. Round Start: If you have exactly 1 ally, grant it SpellShield this round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "card": "base:garrow"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "spellshield",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_garrow"
+    },
+    {
+      "id": "base:relic_bronze_matin_bell",
+      "name": "Bronze Matin Bell",
+      "rarity": "epic",
+      "text": "Ilse only. When you play your first card each round, heal your Nexus 1 and gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_ilse"
+    },
+    {
+      "id": "base:relic_moss_grown_bell",
+      "name": "Moss-Grown Bell",
+      "rarity": "epic",
+      "text": "Kettu only. Game Start: Gain 1 mana gem. Round Start: If you have 8 or more mana gems, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ],
+      "champion": "base:champ_kettu"
+    }
+  ]
+}
