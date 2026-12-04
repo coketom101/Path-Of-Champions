@@ -1,5 +1,6 @@
 {
   "author": "Custom fan pack",
+  "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md).",
   "credits": "Fan-made card design and AI-generated artwork. Original fantasy setting inspired by a radiant celestial order.",
   "dependencies": [
     "base"
@@ -8,5 +9,5 @@
   "id": "astra_elight",
   "name": "Order of the Eternal Light",
   "source": "Astralab pack order_of_the_eternal_light",
-  "version": "2"
+  "version": "3"
 }

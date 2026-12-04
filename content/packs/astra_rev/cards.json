@@ -5,7 +5,7 @@
         {
           "effects": [
             {
-              "amount": 10,
+              "amount": 6,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -17,7 +17,7 @@
         {
           "effects": [
             {
-              "amount": 4,
+              "amount": 2,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -31,16 +31,16 @@
         "image": "images/rev_architect.webp"
       },
       "cost": 5,
-      "health": 7,
+      "health": 6,
       "id": "astra_rev:rev_architect",
       "keywords": [
         "astra_rev:rev_meditation",
         "spellshield"
       ],
       "name": "Architect of Destiny",
-      "power": 5,
+      "power": 4,
       "rarity": "rare",
-      "text": "When summoned: Awakening 10. Round Start: Awakening 4 (in addition to Meditation).",
+      "text": "When summoned: Awakening 6. Round Start: Awakening 2 (in addition to Meditation).",
       "type": "unit"
     },
     {
@@ -50,14 +50,14 @@
       "cost": 5,
       "effects": [
         {
-          "amount": 10,
+          "amount": 6,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
           "op": "reduce_cost"
         },
         {
-          "amount": 4,
+          "amount": 2,
           "op": "damage",
           "target": "all_enemies"
         }
@@ -66,7 +66,7 @@
       "name": "Celestial Cataclysm",
       "rarity": "rare",
       "speed": "fast",
-      "text": "Awakening 10. Deal 4 to all enemy units.",
+      "text": "Awakening 6. Deal 2 to all enemy units.",
       "type": "spell"
     },
     {
@@ -76,19 +76,19 @@
       "cost": 8,
       "effects": [
         {
-          "amount": 25,
+          "amount": 15,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
           "op": "reduce_cost"
         },
         {
-          "amount": 8,
+          "amount": 4,
           "op": "heal",
           "target": "own_nexus"
         },
         {
-          "amount": 2,
+          "amount": 1,
           "op": "draw"
         },
         {
@@ -99,7 +99,7 @@
       "id": "astra_rev:rev_champion_spell",
       "name": "Eternus's Final Ritual",
       "speed": "slow",
-      "text": "Awakening 25. Heal your Nexus 8 and draw 2. Create an Eternus in your deck at base cost.",
+      "text": "Awakening 15. Heal your Nexus 4 and draw 1. Create an Eternus in your deck at base cost.",
       "token": true,
       "type": "spell"
     },
@@ -108,7 +108,7 @@
         {
           "effects": [
             {
-              "amount": 8,
+              "amount": 4,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -122,17 +122,16 @@
         "image": "images/rev_crusader.webp"
       },
       "cost": 4,
-      "health": 6,
+      "health": 5,
       "id": "astra_rev:rev_crusader",
       "keywords": [
         "astra_rev:rev_devotion",
-        "challenger",
-        "lifesteal"
+        "challenger"
       ],
       "name": "Eternal Crusader",
-      "power": 5,
+      "power": 4,
       "rarity": "rare",
-      "text": "Nexus Strike: Awakening 8.",
+      "text": "Nexus Strike: Awakening 4.",
       "type": "unit"
     },
     {
@@ -140,7 +139,7 @@
         {
           "effects": [
             {
-              "amount": 3,
+              "amount": 2,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -160,9 +159,9 @@
         "astra_rev:rev_meditation"
       ],
       "name": "Disciple of Eternity",
-      "power": 2,
+      "power": 1,
       "rarity": "rare",
-      "text": "When summoned: Awakening 3.",
+      "text": "When summoned: Awakening 2.",
       "type": "unit"
     },
     {
@@ -201,7 +200,7 @@
         {
           "effects": [
             {
-              "amount": 15,
+              "amount": 10,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -210,36 +209,6 @@
           ],
           "trigger": "on_summon"
         },
-        {
-          "effects": [
-            {
-              "amount": 10,
-              "card": "astra_rev:rev_eternus",
-              "cards": "hand",
-              "deck": true,
-              "op": "reduce_cost"
-            },
-            {
-              "amount": 4,
-              "op": "heal",
-              "target": "own_nexus"
-            }
-          ],
-          "trigger": "round_start"
-        }
-      ],
-      "art": {
-        "image": "images/rev_gateway.webp"
-      },
-      "cost": 6,
-      "id": "astra_rev:rev_gateway",
-      "name": "Gateway of Revelation",
-      "rarity": "rare",
-      "text": "When summoned: Awakening 15. Round Start: Awakening 10 and heal your Nexus 4.",
-      "type": "landmark"
-    },
-    {
-      "abilities": [
         {
           "effects": [
             {
@@ -255,6 +224,36 @@
               "target": "own_nexus"
             }
           ],
+          "trigger": "round_start"
+        }
+      ],
+      "art": {
+        "image": "images/rev_gateway.webp"
+      },
+      "cost": 6,
+      "id": "astra_rev:rev_gateway",
+      "name": "Gateway of Revelation",
+      "rarity": "rare",
+      "text": "When summoned: Awakening 10. Round Start: Awakening 5 and heal your Nexus 2.",
+      "type": "landmark"
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 3,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            },
+            {
+              "amount": 1,
+              "op": "heal",
+              "target": "own_nexus"
+            }
+          ],
           "trigger": "on_summon"
         }
       ],
@@ -262,16 +261,16 @@
         "image": "images/rev_guardian.webp"
       },
       "cost": 2,
-      "health": 5,
+      "health": 4,
       "id": "astra_rev:rev_guardian",
       "keywords": [
         "tough",
         "astra_rev:rev_preservation"
       ],
       "name": "Guardian of the Seal",
-      "power": 3,
+      "power": 2,
       "rarity": "rare",
-      "text": "When summoned: Awakening 5 and heal your Nexus 2.",
+      "text": "When summoned: Awakening 3 and heal your Nexus 1.",
       "type": "unit"
     },
     {
@@ -279,19 +278,19 @@
         {
           "effects": [
             {
-              "amount": 20,
+              "amount": 12,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
               "op": "reduce_cost"
             },
             {
-              "amount": 4,
+              "amount": 2,
               "op": "damage",
               "target": "all_enemies"
             },
             {
-              "amount": 5,
+              "amount": 3,
               "op": "heal",
               "target": "own_nexus"
             }
@@ -301,7 +300,7 @@
         {
           "effects": [
             {
-              "amount": 5,
+              "amount": 3,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -315,7 +314,7 @@
         "image": "images/rev_herald.webp"
       },
       "cost": 7,
-      "health": 10,
+      "health": 7,
       "id": "astra_rev:rev_herald",
       "keywords": [
         "overwhelm",
@@ -323,9 +322,9 @@
         "astra_rev:rev_preservation"
       ],
       "name": "Herald of the Absolute",
-      "power": 8,
+      "power": 6,
       "rarity": "rare",
-      "text": "When summoned: Awakening 20, deal 4 to all enemy units and heal your Nexus 5. Round Start: Awakening 5.",
+      "text": "When summoned: Awakening 12, deal 2 to all enemy units and heal your Nexus 3. Round Start: Awakening 3.",
       "type": "unit"
     },
     {
@@ -333,7 +332,7 @@
         {
           "effects": [
             {
-              "amount": 8,
+              "amount": 5,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -345,15 +344,11 @@
         {
           "effects": [
             {
-              "amount": 5,
+              "amount": 3,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
               "op": "reduce_cost"
-            },
-            {
-              "amount": 1,
-              "op": "draw"
             }
           ],
           "trigger": "round_start"
@@ -366,7 +361,7 @@
       "id": "astra_rev:rev_hourglass",
       "name": "Hourglass of Destiny",
       "rarity": "rare",
-      "text": "When summoned: Awakening 8. Round Start: Awakening 5 and draw 1.",
+      "text": "When summoned: Awakening 5. Round Start: Awakening 3.",
       "type": "landmark"
     },
     {
@@ -376,19 +371,19 @@
       "cost": 3,
       "effects": [
         {
-          "amount": 5,
+          "amount": 3,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
           "op": "reduce_cost"
         },
         {
-          "amount": 5,
+          "amount": 3,
           "op": "damage",
           "target": "chosen"
         },
         {
-          "amount": 4,
+          "amount": 2,
           "op": "heal",
           "target": "own_nexus"
         }
@@ -398,7 +393,7 @@
       "rarity": "rare",
       "speed": "fast",
       "target": "enemy_unit",
-      "text": "Awakening 5. Deal 5 to an enemy unit and heal your Nexus 4.",
+      "text": "Awakening 3. Deal 3 to an enemy unit and heal your Nexus 2.",
       "type": "spell"
     },
     {
@@ -415,7 +410,7 @@
         {
           "effects": [
             {
-              "amount": 2,
+              "amount": 1,
               "op": "gain_spell_mana"
             }
           ],
@@ -432,9 +427,9 @@
         "astra_rev:rev_meditation"
       ],
       "name": "Keeper of Time",
-      "power": 3,
+      "power": 2,
       "rarity": "rare",
-      "text": "When summoned, draw 1. Round Start: Gain 2 spell mana.",
+      "text": "When summoned, draw 1. Round Start: Gain 1 spell mana.",
       "type": "unit"
     },
     {
@@ -444,14 +439,14 @@
       "cost": 1,
       "effects": [
         {
-          "amount": 3,
+          "amount": 2,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
           "op": "reduce_cost"
         },
         {
-          "amount": 3,
+          "amount": 2,
           "op": "heal",
           "target": "own_nexus"
         }
@@ -460,7 +455,7 @@
       "name": "Ancient Prayer",
       "rarity": "rare",
       "speed": "burst",
-      "text": "Awakening 3. Heal your Nexus 3.",
+      "text": "Awakening 2. Heal your Nexus 2.",
       "type": "spell"
     },
     {
@@ -468,7 +463,7 @@
         {
           "effects": [
             {
-              "amount": 8,
+              "amount": 5,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -493,9 +488,9 @@
         "astra_rev:rev_preservation"
       ],
       "name": "Prophet of Revelation",
-      "power": 3,
+      "power": 2,
       "rarity": "rare",
-      "text": "When summoned: Awakening 8, then draw an Eternus from your deck.",
+      "text": "When summoned: Awakening 5, then draw an Eternus from your deck.",
       "type": "unit"
     },
     {
@@ -505,7 +500,7 @@
       "cost": 2,
       "effects": [
         {
-          "amount": 4,
+          "amount": 2,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
@@ -519,7 +514,7 @@
         },
         {
           "duration": "permanent",
-          "health": 3,
+          "health": 2,
           "op": "buff",
           "power": 0,
           "target": "chosen"
@@ -530,7 +525,7 @@
       "rarity": "rare",
       "speed": "burst",
       "target": "ally_unit",
-      "text": "Awakening 4. Grant an ally SpellShield and +0/+3.",
+      "text": "Awakening 2. Grant an ally SpellShield and +0|+2.",
       "type": "spell"
     },
     {
@@ -540,19 +535,19 @@
       "cost": 8,
       "effects": [
         {
-          "amount": 25,
+          "amount": 20,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
           "op": "reduce_cost"
         },
         {
-          "amount": 8,
+          "amount": 4,
           "op": "heal",
           "target": "own_nexus"
         },
         {
-          "amount": 2,
+          "amount": 1,
           "op": "draw"
         }
       ],
@@ -560,7 +555,7 @@
       "name": "The Final Ritual",
       "rarity": "rare",
       "speed": "slow",
-      "text": "Awakening 25. Heal your Nexus 8 and draw 2.",
+      "text": "Awakening 20. Heal your Nexus 4 and draw 1.",
       "type": "spell"
     },
     {
@@ -568,7 +563,7 @@
         {
           "effects": [
             {
-              "amount": 5,
+              "amount": 2,
               "op": "heal",
               "target": "own_nexus"
             }
@@ -578,7 +573,7 @@
         {
           "effects": [
             {
-              "amount": 2,
+              "amount": 1,
               "op": "draw"
             }
           ],
@@ -589,16 +584,16 @@
         "image": "images/rev_sacrificial.webp"
       },
       "cost": 4,
-      "health": 7,
+      "health": 6,
       "id": "astra_rev:rev_sacrificial",
       "keywords": [
         "tough",
         "astra_rev:rev_sacrifice"
       ],
       "name": "Sacrificial Guardian",
-      "power": 4,
+      "power": 3,
       "rarity": "rare",
-      "text": "When summoned, heal your Nexus 5. When I am destroyed, draw 2.",
+      "text": "When summoned, heal your Nexus 2. When I am destroyed, draw 1.",
       "type": "unit"
     },
     {
@@ -608,14 +603,14 @@
       "cost": 2,
       "effects": [
         {
-          "amount": 5,
+          "amount": 3,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
           "op": "reduce_cost"
         },
         {
-          "amount": 2,
+          "amount": 1,
           "op": "draw"
         }
       ],
@@ -623,7 +618,7 @@
       "name": "Unseal the Scriptures",
       "rarity": "rare",
       "speed": "burst",
-      "text": "Awakening 5. Draw 2.",
+      "text": "Awakening 3. Draw 1.",
       "type": "spell"
     },
     {
@@ -633,14 +628,14 @@
       "cost": 4,
       "effects": [
         {
-          "amount": 15,
+          "amount": 12,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
           "op": "reduce_cost"
         },
         {
-          "amount": 3,
+          "amount": 2,
           "op": "heal",
           "target": "own_nexus"
         }
@@ -649,7 +644,7 @@
       "name": "Shatter the Seals",
       "rarity": "rare",
       "speed": "burst",
-      "text": "Awakening 15. Heal your Nexus 3.",
+      "text": "Awakening 12. Heal your Nexus 2.",
       "type": "spell"
     },
     {
@@ -657,7 +652,7 @@
         {
           "effects": [
             {
-              "amount": 4,
+              "amount": 3,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -669,7 +664,7 @@
         {
           "effects": [
             {
-              "amount": 4,
+              "amount": 3,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -686,7 +681,7 @@
       "id": "astra_rev:rev_temple",
       "name": "Temple of Eternity",
       "rarity": "rare",
-      "text": "When summoned: Awakening 4. Round Start: Awakening 4.",
+      "text": "When summoned: Awakening 3. Round Start: Awakening 3.",
       "type": "landmark"
     },
     {
@@ -696,7 +691,7 @@
       "cost": 3,
       "effects": [
         {
-          "amount": 8,
+          "amount": 5,
           "card": "astra_rev:rev_eternus",
           "cards": "hand",
           "deck": true,
@@ -711,7 +706,7 @@
       "name": "Time Distortion",
       "rarity": "rare",
       "speed": "burst",
-      "text": "Awakening 8. Gain 2 spell mana.",
+      "text": "Awakening 5. Gain 2 spell mana.",
       "type": "spell"
     }
   ],

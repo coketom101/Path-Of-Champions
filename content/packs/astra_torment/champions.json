@@ -4,12 +4,47 @@
       "card": "astra_torment:torment_king",
       "description": "Punishment control archetype.",
       "id": "astra_torment:champ_torment_king",
-      "level_rewards": [],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:torment_warden"
+            ]
+          },
+          "text": "Add a Chain Warden to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_thorned_diadem"
+            ]
+          },
+          "text": "Unlock the Thorned Diadem relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:torment_king",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ],
       "name": "Malachar",
       "progression": "base:default_levels",
       "region": "Reign of Torment",
+      "signature_relic": "astra_torment:relic_thorned_diadem",
       "starter_deck": "astra_torment:deck",
-      "support_cards": [],
+      "support_cards": [
+        "astra_torment:torment_warden",
+        "astra_torment:torment_temple"
+      ],
       "unlock": {}
     }
   ],

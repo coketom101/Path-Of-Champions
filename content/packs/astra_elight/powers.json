@@ -1,4 +1,143 @@
 {
-  "powers": [],
+  "powers": [
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "card": "astra_elight:elight_divine_blessing",
+              "op": "create"
+            }
+          ],
+          "trigger": "game_start"
+        }
+      ],
+      "champion": "astra_elight:champ_elight_aurelian",
+      "id": "astra_elight:star_aurelian_1",
+      "kind": "star_power",
+      "name": "Dawn Vow I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Divine Blessing in hand."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 1,
+              "op": "heal",
+              "target": "all_allies"
+            }
+          ],
+          "trigger": "round_end"
+        }
+      ],
+      "champion": "astra_elight:champ_elight_aurelian",
+      "id": "astra_elight:star_aurelian_2",
+      "kind": "star_power",
+      "name": "Lantern of Mercy",
+      "rarity": "legendary",
+      "text": "Round End: Heal all allies 1."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "card": "astra_elight:elight_divine_blessing",
+              "op": "create"
+            },
+            {
+              "card": "astra_elight:elight_mark",
+              "op": "create"
+            }
+          ],
+          "trigger": "game_start"
+        }
+      ],
+      "champion": "astra_elight:champ_elight_aurelian",
+      "id": "astra_elight:star_aurelian_3",
+      "kind": "star_power",
+      "name": "Dawn Vow III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Divine Blessing and a Mark of Judgement in hand."
+    },
+    {
+      "abilities": [
+        {
+          "conditions": [
+            {
+              "keyword": "astra_elight:judgement_keyword",
+              "type": "event_unit_has_keyword"
+            }
+          ],
+          "effects": [
+            {
+              "amount": 1,
+              "op": "damage",
+              "target": "enemy_nexus"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          },
+          "trigger": "ally_attacks"
+        }
+      ],
+      "champion": "astra_elight:champ_elight_aurelian",
+      "id": "astra_elight:star_aurelian_4",
+      "kind": "star_power",
+      "name": "Unbroken Faith",
+      "rarity": "legendary",
+      "text": "When an ally with Judgement attacks, deal 1 more to the enemy Nexus. Once per round."
+    },
+    {
+      "abilities": [
+        {
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 4
+            }
+          ],
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 1,
+              "op": "buff",
+              "power": 0,
+              "target": "all_allies"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "champion": "astra_elight:champ_elight_aurelian",
+      "id": "astra_elight:star_aurelian_5",
+      "kind": "star_power",
+      "name": "Choir Ascendant",
+      "rarity": "legendary",
+      "text": "Round Start: From round 4, grant all allies +0|+1."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "card": "astra_elight:elight_final",
+              "op": "create"
+            }
+          ],
+          "trigger": "champion_levels_up"
+        }
+      ],
+      "champion": "astra_elight:champ_elight_aurelian",
+      "id": "astra_elight:star_aurelian_6",
+      "kind": "star_power",
+      "name": "The Eternal Verdict",
+      "rarity": "legendary",
+      "text": "When your champion levels up, create a Final Judgement in hand."
+    }
+  ],
   "schema_version": 1
 }

@@ -11,11 +11,13 @@
             "fragments": 10
           },
           "effect": {
-            "max_nexus": 1
+            "powers": [
+              "astra_torment:star_malachar_1"
+            ]
           },
           "id": "s1",
           "kind": "star",
-          "name": "1 Star",
+          "name": "1 Star: Cruel Tithe I",
           "requires": [],
           "star": 1,
           "x": 0,
@@ -26,11 +28,14 @@
             "fragments": 25
           },
           "effect": {
-            "start_gold": 5
+            "max_nexus": 1,
+            "powers": [
+              "astra_torment:star_malachar_2"
+            ]
           },
           "id": "s2",
           "kind": "star",
-          "name": "2 Stars",
+          "name": "2 Stars: Weight of Chains",
           "requires": [
             "s1"
           ],
@@ -44,11 +49,14 @@
             "star_crystals": 1
           },
           "effect": {
-            "max_nexus": 2
+            "powers": [
+              "astra_torment:star_malachar_3"
+            ]
           },
           "id": "s3",
           "kind": "star",
-          "name": "3 Stars",
+          "name": "3 Stars: Cruel Tithe III",
+          "replaces": "s1",
           "requires": [
             "s2"
           ],
@@ -62,11 +70,14 @@
             "star_crystals": 2
           },
           "effect": {
-            "heal_bonus": 1
+            "powers": [
+              "astra_torment:star_malachar_4"
+            ],
+            "start_gold": 10
           },
           "id": "s4",
           "kind": "star",
-          "name": "4 Stars",
+          "name": "4 Stars: Rack and Ruin",
           "requires": [
             "s3"
           ],
@@ -80,11 +91,16 @@
             "star_crystals": 3
           },
           "effect": {
-            "start_gold": 10
+            "cards": [
+              "astra_torment:torment_chains"
+            ],
+            "powers": [
+              "astra_torment:star_malachar_5"
+            ]
           },
           "id": "s5",
           "kind": "star",
-          "name": "5 Stars",
+          "name": "5 Stars: Spiteful Court",
           "requires": [
             "s4"
           ],
@@ -98,17 +114,101 @@
             "nova_crystals": 1
           },
           "effect": {
-            "max_nexus": 3
+            "powers": [
+              "astra_torment:star_malachar_6"
+            ]
           },
           "id": "s6",
           "kind": "star",
-          "name": "6 Stars",
+          "name": "6 Stars: Endless Torment",
           "requires": [
             "s5"
           ],
           "star": 6,
           "x": 5,
           "y": 1
+        },
+        {
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          },
+          "id": "b_blessing",
+          "kind": "bonus",
+          "name": "Blessing Star",
+          "requires": [
+            "s2"
+          ],
+          "x": 1,
+          "y": 0
+        },
+        {
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          },
+          "id": "b_bounty",
+          "kind": "bonus",
+          "name": "Bounty Star",
+          "requires": [
+            "s3"
+          ],
+          "x": 2,
+          "y": 2
+        },
+        {
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          },
+          "id": "b_discovery",
+          "kind": "bonus",
+          "name": "Discovery Star",
+          "requires": [
+            "s4"
+          ],
+          "x": 3,
+          "y": 0
+        },
+        {
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_thick_hide"
+            ]
+          },
+          "id": "b_wonder",
+          "kind": "bonus",
+          "name": "Wonder Star",
+          "requires": [
+            "s5"
+          ],
+          "x": 4,
+          "y": 2
+        },
+        {
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          },
+          "id": "b_legends",
+          "kind": "bonus",
+          "name": "Legend Star",
+          "requires": [
+            "s6"
+          ],
+          "x": 5,
+          "y": 0
         }
       ]
     }

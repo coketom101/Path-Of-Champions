@@ -1,5 +1,6 @@
 {
   "author": "Custom fan pack",
+  "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md).",
   "credits": "Original custom card design and AI-generated artwork; V3 celestial artwork refresh.",
   "dependencies": [
     "base"
@@ -8,5 +9,5 @@
   "id": "astra_rev",
   "name": "The Final Revelation",
   "source": "Astralab pack the_final_revelation",
-  "version": "3"
+  "version": "4"
 }

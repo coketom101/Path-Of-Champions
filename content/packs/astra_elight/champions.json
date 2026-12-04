@@ -4,12 +4,47 @@
       "card": "astra_elight:elight_aurelian",
       "description": "Holy midrange-control archetype built around Judgement, healing and divine pressure.",
       "id": "astra_elight:champ_elight_aurelian",
-      "level_rewards": [],
+      "level_rewards": [
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:elight_oracle"
+            ]
+          },
+          "text": "Add a Divine Oracle to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_sunforged_censer"
+            ]
+          },
+          "text": "Unlock the Sunforged Censer relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:elight_aurelian",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        }
+      ],
       "name": "Aurelian",
       "progression": "base:default_levels",
       "region": "Order of the Eternal Light",
+      "signature_relic": "astra_elight:relic_sunforged_censer",
       "starter_deck": "astra_elight:deck",
-      "support_cards": [],
+      "support_cards": [
+        "astra_elight:elight_oracle",
+        "astra_elight:elight_shield"
+      ],
       "unlock": {}
     }
   ],
