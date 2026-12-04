@@ -560,16 +560,15 @@
       "format": "starter",
       "cards": {
         "base:idris": 2,
-        "base:margin_scribbler": 3,
-        "base:blot_out": 2,
         "base:ink_wraith": 3,
         "base:hush_warden": 3,
         "base:lost_chapter": 2,
-        "base:scribe": 2,
+        "base:scribe": 3,
         "base:formula_student": 3,
         "base:lexicon_automaton": 2,
         "base:index_the_archive": 1,
-        "base:tune_up": 2
+        "base:tune_up": 3,
+        "base:arc_lancer": 3
       }
     },
     {

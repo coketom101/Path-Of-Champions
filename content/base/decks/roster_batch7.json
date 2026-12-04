@@ -49,18 +49,18 @@
       "format": "starter",
       "cards": {
         "base:kettu": 2,
-        "base:shellback_hermit": 3,
-        "base:deep_rains": 3,
+        "base:shellback_hermit": 2,
+        "base:deep_rains": 2,
         "base:stonebloom": 2,
-        "base:barrowback_titan": 2,
-        "base:quake_stride": 1,
+        "base:barrowback_titan": 1,
+        "base:quake_stride": 2,
         "base:reedback_colossus": 1,
         "base:oathstone_golem": 3,
         "base:rimeling": 3,
         "base:moraine_druid": 3,
-        "base:glacier_matriarch": 1,
         "base:barrow_giant": 1,
-        "base:frozen_grasp": 2
+        "base:frozen_grasp": 3,
+        "base:glacier_ox": 2
       }
     }
   ]

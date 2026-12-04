@@ -817,7 +817,7 @@
       "type": "unit",
       "cost": 4,
       "power": 3,
-      "health": 6,
+      "health": 5,
       "keywords": [
         "tough"
       ],
@@ -847,12 +847,12 @@
                 "count": "gems"
               },
               "op": ">=",
-              "right": 8
+              "right": 9
             }
           ]
         }
       ],
-      "text": "When summoned: Gain 1 mana gem. Level up: a round starts while I'm on the board and you have 8 or more mana gems.",
+      "text": "When summoned: Gain 1 mana gem. Level up: a round starts while I'm on the board and you have 9 or more mana gems.",
       "champion": true,
       "level_up": {
         "counter": "high_ground",
@@ -869,8 +869,8 @@
       "name": "Old Kettu, Mountain Awake",
       "type": "unit",
       "cost": 4,
-      "power": 8,
-      "health": 8,
+      "power": 7,
+      "health": 7,
       "keywords": [
         "titanic",
         "overwhelm"

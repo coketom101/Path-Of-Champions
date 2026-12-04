@@ -512,3 +512,19 @@ func _bundled(d, powers):
 		pl["gems"] = 10
 		pl["mana"] = 10
 	return gm
+
+func test_kettu_idris_ai_tuning():
+	# Smarter-AI tuning: Kettu levels at 9 gems (not 8) into a 7|7; the starter decks ramp and burn less.
+	var g = make_game([])
+	var k = put(g, 0, "base:kettu")
+	g.players[0]["gems"] = 7
+	end_round(g)
+	check(g.players[0]["gems"] == 8 and g.find_unit(k["uid"])["card"] == "base:kettu", "Kettu does not level at 8 gems")
+	end_round(g)
+	check(g.find_unit(k["uid"])["card"] == "base:kettu_2", "Kettu levels at 9 gems")
+	check(g.power_of(g.find_unit(k["uid"])) == 7, "levelled Kettu is a 7|7")
+	var kd = db.decks["base:starter_kettu"]["cards"]
+	check(kd.get("base:shellback_hermit", 0) == 2 and kd.get("base:deep_rains", 0) == 2 and not kd.has("base:glacier_matriarch"), "Kettu's starter ramps less")
+	var idd = db.decks["base:starter_idris"]["cards"]
+	check(not idd.has("base:margin_scribbler") and not idd.has("base:blot_out") and idd.get("base:arc_lancer", 0) == 3, "Idris's starter burns fewer pages")
+	completed = true

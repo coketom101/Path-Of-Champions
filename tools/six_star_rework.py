@@ -372,6 +372,14 @@ def _sefa_2(c):
     c["text"] = "Round End: Revive your most recently dead ally. When an ally is summoned, grant it +0|+1."
 
 
+def _kettu(c):
+    for a in c["abilities"]:
+        for cond in a.get("conditions", []):
+            if cond.get("left") == {"count": "gems"}:
+                cond["right"] = 9
+    c["text"] = "When summoned: Gain 1 mana gem. Level up: a round starts while I'm on the board and you have 9 or more mana gems."
+
+
 TUNING = {
     "base:sefa": {"power": 2, "health": 3, "level_at": 3, "text": "Round End: If an ally has died, revive the most recent one and add 1 Rekindled. Level up: 3 Rekindled."},
     "base:sefa_2": {"fn": _sefa_2},
@@ -388,6 +396,9 @@ TUNING = {
     "base:hollis_2": {"power": 5, "health": 6},
     "base:mirela": {"health": 4, "level_at": 3, "text": "When summoned: Foresee 3. Round Start: Foresee 2. Level up: you have Foreseen 3 times."},
     "base:mirela_2": {"power": 5, "health": 5},
+    # Smarter AI tuning: Kettu levels later (9 gems) into a smaller mountain.
+    "base:kettu": {"health": 5, "fn": _kettu},
+    "base:kettu_2": {"power": 7, "health": 7},
 }
 
 
@@ -397,20 +408,31 @@ DECK_COUNTS = {
     "base:starter_oren": {"base:steppe_hound": 0, "base:thornwild_elk": 1, "base:herbwife": 3, "base:bramble_snare": 2},
     # One Fen Revenant out, one Spark Whelp in.
     "base:starter_sefa": {"base:fen_revenant": 1, "base:spark_whelp": 1},
+    # Smarter AI (PR 36) plays ramp and deck-burn on purpose: Kettu ramps less and keeps fewer giants,
+    # Idris burns fewer pages from cheap cards.
+    "base:starter_kettu": {"base:shellback_hermit": 2, "base:deep_rains": 2, "base:barrowback_titan": 1,
+                           "base:glacier_matriarch": 0, "base:glacier_ox": 2, "base:frozen_grasp": 3,
+                           "base:quake_stride": 2},
+    "base:starter_idris": {"base:margin_scribbler": 0, "base:blot_out": 0, "base:scribe": 3, "base:tune_up": 3,
+                           "base:arc_lancer": 3},
 }
 
 
 def apply_deck_swaps():
-    path = os.path.join(BASE, "decks.json")
-    data = json.load(open(path, encoding="utf-8"))
-    for d in data["decks"]:
-        cards = d["cards"]   # {card id: copies}
-        for card, n in DECK_COUNTS.get(d["id"], {}).items():
-            if n <= 0:
-                cards.pop(card, None)
-            else:
-                cards[card] = n
-    write(path, data)
+    paths = [os.path.join(BASE, "decks.json")] + sorted(glob.glob(os.path.join(BASE, "decks", "*.json")))
+    for path in paths:
+        data = json.load(open(path, encoding="utf-8"))
+        changed = False
+        for d in data["decks"]:
+            cards = d["cards"]   # {card id: copies}
+            for card, n in DECK_COUNTS.get(d["id"], {}).items():
+                changed = True
+                if n <= 0:
+                    cards.pop(card, None)
+                else:
+                    cards[card] = n
+        if changed:
+            write(path, data)
 
 
 def card_files():
