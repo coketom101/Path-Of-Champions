@@ -19,7 +19,7 @@
 - Map layout uses fixed x/y grid positions; very wide maps scroll.
 - Champion progression numbers are placeholders, not official Path of Champions values.
 - Card art is procedural (painted sky, ridges and a type sigil per card) unless a pack card names an image file (0.23); base cards have no image files.
-- No attack/strike movement animations yet; damage numbers and summon fade-ins only.
+- Animations (0.27) come from comparing two renders, so moves the enemy makes at Speed: instant animate together. Quick Attack strikes are shown at the same moment as the blocker's strike back. Spells that resolve show their card; a spell that fizzles shows nothing. Played landmarks and equipment have no animation of their own.
 - Not yet in the effect engine: choosing several targets. (Cost modifiers, Foresee/Conjure and spell copies were added in 0.15.)
 - The AI scores effect data heuristically; it does not plan around alternative victory conditions.
 - Packs: overrides replace whole fields (no partial merges inside effect lists). (A Browse button was added in 0.23.)
@@ -32,7 +32,7 @@
 - Settings: no key binding settings yet.
 - Sound (0.24): effects and music are made in code and simple by design; there is one music loop. Sounds were checked for range and timing in tests, not listened to on a Windows PC yet.
 - Undo (0.24) rebuilds the battle from the start, so it reveals nothing hidden but does let you see a card you drew and take the move back. In adventures it is off unless "Undo in adventures" is on.
-- Art kit (0.26.1): tools/art/generate_art.py was tested against a mock ComfyUI server only. Card pictures show in the card's art window, a band across the top of the card, so most of a portrait picture is only seen in the enlarged hover card. Items have no pictures of their own (they show on the card they are attached to).
+- Art kit (0.26.1): tools/art/generate_art.py was tested against a mock ComfyUI server and a mock OpenAI API only (no real OpenAI picture yet: needs an API key and API credit). Card pictures show in the card's art window, a band across the top of the card, so most of a portrait picture is only seen in the enlarged hover card. Items have no pictures of their own (they show on the card they are attached to).
 - Match history (0.26): replays rebuild a battle from its config and seed, so a battle whose cards changed since (studio edits, a pack update or a disabled pack) may stop partway with "an action no longer applies". Replays show side 1 at the bottom, labelled "You", even for hotseat games.
 - Simulation (0.25): bots on Hard look ahead with copies of the battle, so Hard games run slower. A game that reaches 3000 decisions counts as a draw (a stall). Nexus damage counts what each side dealt, not healing.
 - Deckbuilder (0.25): the 40-card, 3-copy and 6-champion limits apply to cards you add; a copied deck keeps whatever it had. Decks that use cards from a pack need that pack enabled and loaded before your own pack (packs load in name order by default, and "custom" comes after the bundled packs). Saving a deck also saves any unsaved studio edits.

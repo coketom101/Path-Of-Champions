@@ -26,6 +26,7 @@ var next_uid = 1
 var events = []         # pending triggered abilities
 var history = []        # applied actions, for replay
 var log_lines = []
+var fx = []              # what happened, for the UI's animations: {t: play|cast|strike, ...}; not game state
 var error = ""
 var max_effect_steps = 500
 var _resolving = false
@@ -416,6 +417,7 @@ func _play(p, index, target):
 		id = db.strip_mods(id)
 	passes = 0
 	_log("P%d: played %s" % [p, c["name"]])
+	fx.append({"t": "play", "p": p, "card": id, "type": c["type"]})
 	if c["type"] == "unit":
 		var u = summon(p, id)
 		_queue_unit(u, "on_play", {})
@@ -477,6 +479,7 @@ func _cast(item):
 			_log(c["name"] + " fizzles")
 			return
 	var ctx = {"player": item["player"], "source": -1, "target": t}
+	fx.append({"t": "cast", "p": item["player"], "card": item["card"], "target": t})
 	Effects.run_list(self, c["effects"], ctx)
 	_count(item["player"], "spells_cast", 1)
 	_broadcast(item["player"], "spell_cast", {"event_card": item["card"], "event_unit": t if typeof(t) == TYPE_INT else -1, "event_target": t})
@@ -671,6 +674,7 @@ func _strike_attacker(a, defender):
 		if strike_power(att) <= 0:
 			return
 		var dealt = damage_nexus(defender, strike_power(att))
+		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt})
 		_lifesteal(att, dealt)
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1)
@@ -685,6 +689,7 @@ func _strike(source, target, amount = -1):
 	if strike_power(source) <= 0:
 		return
 	var dealt = damage_unit(target, amount, false)
+	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt})
 	_lifesteal(source, dealt)
 	_queue_unit(source, "on_strike", {})
 	if health_of(target) <= 0:

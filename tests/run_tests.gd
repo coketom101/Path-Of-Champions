@@ -71,7 +71,7 @@ func test_all_scripts_compile():
 			"res://src/ui/adventure_screens.gd", "res://src/ui/map_view.gd",
 			"res://src/progression/progression.gd", "res://src/ui/menu_screens.gd", "res://src/ui/ui_theme.gd", "res://src/ui/starfield.gd",
 			"res://src/content/vocabulary.gd", "res://src/content/validator.gd", "res://src/content/describe.gd",
-			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd",
+			"res://src/ui/card_widget.gd", "res://src/ui/hud_widgets.gd", "res://src/studio/studio_model.gd", "res://src/ui/studio_screen.gd", "res://src/ui/pass_ring.gd", "res://src/ui/battle_fx.gd", "res://src/ui/node_button.gd", "res://src/ui/sandbox_screen.gd", "res://src/packs/pack_manager.gd", "res://src/ui/packs_screen.gd", "res://src/ui/graph_canvas.gd", "res://src/ui/art_motifs.gd",
 			"res://src/progression/goals.gd", "res://src/adventure/map_generator.gd", "res://src/adventure/modes.gd",
 			"res://tools/simulate_adventure.gd", "res://tools/screenshot.gd", "res://src/packs/astralab_import.gd", "res://tools/import_astralab.gd",
 			"res://src/content/card_library.gd", "res://src/ui/cards_screen.gd", "res://src/ui/local_screen.gd", "res://src/ui/sound.gd", "res://src/tutorial/tutorial.gd", "res://src/sim/batch_sim.gd", "res://src/ui/sim_screen.gd", "res://src/content/deck_rules.gd", "res://src/ui/deckbuilder_screen.gd", "res://src/progression/match_history.gd", "res://src/ui/history_screen.gd", "res://src/content/art_folder.gd"]:
@@ -4589,4 +4589,105 @@ func test_tutorial_steps_wait_for_the_right_thing():
 	check(gm.apply({"type": "pass", "player": 0}), "pass")
 	t.update(gm)
 	check(t.step >= 3, "passing moves on (and round 2 has begun, so that step is already done)")
+	completed = true
+
+const BattleFx = preload("res://src/ui/battle_fx.gd")
+
+func _fx_kinds(steps):
+	var out = []
+	for s in steps:
+		out.append(s["anim"])
+	return out
+
+func _fx_find(steps, anim, key = "", value = null) -> Variant:
+	for s in steps:
+		if s["anim"] == anim and (key == "" or s.get(key) == value):
+			return s
+	return null
+
+func test_battle_animation_plans():
+	# a blocked attack where both units die: two lunges, then both fade out after they are struck
+	var g = make_game()
+	var a = put(g, 0, "base:recruit")
+	var b = put(g, 1, "base:recruit")
+	var before = BattleFx.snapshot(g)
+	var start = g.fx.size()
+	fight(g, a, b)
+	var events = g.fx.slice(start)
+	check(events.size() == 2 and events[0]["t"] == "strike" and events[0]["src"] == a["uid"] and events[0]["dst"] == b["uid"], "the engine records each strike")
+	var steps = BattleFx.plan(before, BattleFx.snapshot(g), events, "full")
+	var lunge = _fx_find(steps, "lunge", "uid", a["uid"])
+	check(lunge != null and lunge["target"] == b["uid"], "the attacker lunges at its blocker")
+	check(_fx_find(steps, "lunge", "uid", b["uid"]) != null, "the blocker strikes back")
+	var death = _fx_find(steps, "death", "uid", b["uid"])
+	check(death != null and death["card"] == "base:recruit" and death["at"] > lunge["at"] and death["fall"], "the blocker dies after the hit lands")
+	check(_fx_find(steps, "death", "uid", a["uid"]) != null, "and so does the attacker")
+	var reduced = BattleFx.plan(before, BattleFx.snapshot(g), events, "reduced")
+	check(_fx_find(reduced, "lunge") == null and _fx_find(reduced, "death") != null and not _fx_find(reduced, "death")["fall"], "reduced: no movement, deaths still fade")
+	check(BattleFx.plan(before, BattleFx.snapshot(g), events, "off").is_empty(), "off: nothing")
+	check(BattleFx.plan({}, BattleFx.snapshot(g), events, "full").is_empty(), "nothing on the first render of a battle")
+
+	# an unblocked attack: a lunge at the enemy Nexus and a Nexus hit
+	g = make_game()
+	a = put(g, 0, "base:recruit")
+	before = BattleFx.snapshot(g)
+	start = g.fx.size()
+	fight(g, a)
+	steps = BattleFx.plan(before, BattleFx.snapshot(g), g.fx.slice(start), "full")
+	check(_fx_find(steps, "lunge", "uid", a["uid"]) != null and _fx_find(steps, "lunge", "uid", a["uid"])["nexus"] == 1, "lunge at the enemy Nexus")
+	var hit = _fx_find(steps, "nexus_hit", "side", 1)
+	check(hit != null and hit["amount"] == 2 and hit["at"] > 0.0, "the Nexus flashes when the strike lands")
+
+	# a spell: its card is shown, and the unit it hurts flashes
+	g = make_game()
+	var big = put(g, 1, "base:recruit")
+	big["health"] = 3
+	before = BattleFx.snapshot(g)
+	start = g.fx.size()
+	give(g, "base:spark")
+	g.priority = 0
+	check(play_on(g, big["uid"]), "spark played")
+	steps = BattleFx.plan(before, BattleFx.snapshot(g), g.fx.slice(start), "full")
+	check(_fx_find(steps, "cast", "card", "base:spark") != null, "the cast spell is shown")
+	var h = _fx_find(steps, "hit", "uid", big["uid"])
+	check(h != null and h["amount"] == 1 and h["shake"], "the damaged unit flashes and shakes")
+	check(not _fx_find(BattleFx.plan(before, BattleFx.snapshot(g), g.fx.slice(start), "reduced"), "hit", "uid", big["uid"])["shake"], "reduced: no shake")
+
+	# a new unit flies in from its owner's side
+	before = BattleFx.snapshot(g)
+	var fresh = put(g, 0, "base:recruit")
+	var s = _fx_find(BattleFx.plan(before, BattleFx.snapshot(g), [], "full"), "summon", "uid", fresh["uid"])
+	check(s != null and s["side"] == 0 and s["fly"], "summon flies in")
+	check(BattleFx.duration(steps) > 0.5, "a plan has a length")
+	completed = true
+
+func test_battle_animations_on_the_combat_screen():
+	var ui = make_studio_ui("fx")
+	ui.profile["settings"]["effects"] = "full"
+	ui.start_game("base:enc_hours", 7)
+	ui._on_confirm_mulligan()
+	check(ui.last_fx_plan.is_empty() or ui.fx_before.size() > 0, "first render plans from a fresh snapshot")
+	check(ui.nexus_widgets[0] != null and ui.nexus_widgets[1] != null, "both Nexus orbs are known")
+	var u = ui.game.summon(0, "base:recruit")
+	ui._refresh()
+	check(_fx_find(ui.last_fx_plan, "summon", "uid", u["uid"]) != null, "a unit that appears is animated in")
+	check(ui.unit_widgets.has(u["uid"]) and ui.unit_widgets[u["uid"]].get_parent().get_class() == "Control", "units sit in their own slot")
+	var count = 0
+	for p in range(2):
+		count += ui.game.players[p]["board"].size()
+	check(ui.unit_widgets.size() == count, "every unit on the board has a widget")
+	ui._refresh()
+	check(_fx_find(ui.last_fx_plan, "summon") == null, "nothing new, nothing animated")
+	# a rebuilt battle (undo) starts clean instead of replaying old events
+	var old = ui.game
+	ui.game = ui.Combat.new(ui.db, 7)
+	ui.game.setup(old.config if "config" in old else {"player": {"cards": ["base:recruit"]}, "enemy": {"cards": ["base:recruit"]}})
+	ui._refresh()
+	check(ui.last_fx_plan.is_empty() and ui.fx_seen == ui.game.fx.size(), "a new battle object resets the animations")
+	ui.profile["settings"]["effects"] = "off"
+	ui.game.summon(0, "base:recruit")
+	ui._refresh()
+	check(ui.last_fx_plan.is_empty(), "effects off: no animations")
+	ui.profile["settings"]["effects"] = "full"
+	ui.save_profile()
 	completed = true

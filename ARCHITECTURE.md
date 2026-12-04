@@ -28,6 +28,7 @@ SaveSystem (user://profiles)
 | Card library (rules / screen) (0.24) | src/content/card_library.gd, src/ui/cards_screen.gd |
 | Play local setup (0.24) | src/ui/local_screen.gd |
 | Sound effects and music, generated in code (0.24) | src/ui/sound.gd |
+| Battle animations: plans from what changed between renders (0.27) | src/ui/battle_fx.gd (Combat.fx records plays, casts, strikes) |
 | Drop-in art folder; art list and batch generator (0.26.1) | src/content/art_folder.gd, tools/art/ |
 | Match history and replays (rules / screen) (0.26) | src/progression/match_history.gd, src/ui/history_screen.gd |
 | Tutorial lessons (0.25) | src/tutorial/tutorial.gd, content/base/tutorials.json |

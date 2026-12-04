@@ -24,11 +24,12 @@ const Sound = preload("res://src/ui/sound.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
+const BattleFx = preload("res://src/ui/battle_fx.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.26.1"
+const VERSION = "0.27"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -978,10 +979,25 @@ func _add_card(parent, text, kind, mark, height, callback, detail):
 var last_health = {}    # uid -> health at the previous render, for damage numbers
 var last_nexus = [-1, -1]
 var seen_units = {}
+var unit_widgets = {}   # uid -> CardWidget on the board now
+var nexus_widgets = [null, null]
+var board_rows = [null, null]
+var fx_before = {}      # BattleFx.snapshot at the previous render
+var fx_seen = 0         # how much of game.fx the last render has shown
+var fx_game = 0         # instance id of the battle fx_seen belongs to
+var last_fx_plan = []   # the animation steps of the latest render (tests read it)
 
 func _refresh():
 	if screen != "combat":
 		return
+	# where each unit was drawn, so a unit that has just died can fade out in its old place
+	var old_rects = {}
+	for uid in unit_widgets:
+		var w = unit_widgets[uid]
+		if is_instance_valid(w) and w.is_inside_tree():
+			old_rects[uid] = w.get_global_rect()
+	unit_widgets = {}
+	nexus_widgets = [null, null]
 	_clear_screen()
 	set_mood("battle")
 	var layout = VBoxContainer.new()
@@ -1012,6 +1028,7 @@ func _refresh():
 	if tutorial != null:
 		_tutorial_panel()
 	_sounds_from_changes()
+	_plan_fx(old_rects)
 	_remember_state()
 	if not intro.is_empty():
 		if is_inside_tree() and effects_level() == "full":
@@ -1090,10 +1107,7 @@ func _side_plate(box, side):
 func _nexus_orb(side):
 	var pl = game.players[side]
 	var orb = HudWidgets.nexus(pl["nexus"], pl["max_nexus"], side == FOE)
-	if last_nexus[side] > pl["nexus"]:
-		_float_number(orb, "-%d" % (last_nexus[side] - pl["nexus"]), Color(1.0, 0.4, 0.4))
-	elif last_nexus[side] != -1 and last_nexus[side] < pl["nexus"]:
-		_float_number(orb, "+%d" % (pl["nexus"] - last_nexus[side]), Color(0.5, 1.0, 0.5))
+	nexus_widgets[side] = orb
 	return orb
 
 func _build_table(box):
@@ -1656,7 +1670,48 @@ func _float_number(parent, text, color):
 	f.position = Vector2(parent.custom_minimum_size.x / 2 - 14, 0)
 	parent.add_child(f)
 
+# Animations for what changed since the last render (see battle_fx.gd).
+func _plan_fx(old_rects):
+	if fx_game != game.get_instance_id():
+		fx_game = game.get_instance_id()   # a new or rebuilt battle (undo, replay, restart): nothing to animate yet
+		fx_seen = game.fx.size()
+		fx_before = {}
+	var events = game.fx.slice(fx_seen)
+	fx_seen = game.fx.size()
+	last_fx_plan = BattleFx.plan(fx_before, BattleFx.snapshot(game), events, effects_level())
+	if last_fx_plan.is_empty() or not is_inside_tree():
+		return
+	var layer = Control.new()
+	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.z_index = 15
+	screen_root.add_child(layer)
+	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate())
+
+func _run_fx(steps, layer, widgets, old_rects, orbs):
+	if not is_instance_valid(layer):
+		return
+	await get_tree().process_frame   # let the new screen lay out first
+	if is_instance_valid(layer):
+		# spells show in the middle of the table, between the two rows of units
+		var center = Vector2.ZERO
+		if is_instance_valid(board_rows[0]) and is_instance_valid(board_rows[1]):
+			center = (board_rows[0].get_global_rect().get_center() + board_rows[1].get_global_rect().get_center()) / 2.0
+		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center)
+
+func _fx_card(card_id, card_size):
+	if game == null or not db.cards.has(card_id):
+		return null
+	var w = CardWidget.new()
+	w.custom_minimum_size = card_size
+	w.size = card_size
+	var info = _card_info(card_id)
+	if card_size.x < 130:
+		info.erase("cost")   # a unit that has just died: drawn like the board unit it was
+	w.setup(info, "none", card_size.x < 130)
+	return w
+
 func _remember_state():
+	fx_before = BattleFx.snapshot(game)
 	last_health = {}
 	for p in range(2):
 		last_nexus[p] = game.players[p]["nexus"]
@@ -1841,23 +1896,23 @@ func _on_clear_and_pass():
 	_on_pass()
 
 func _fill_board(row, side):
+	board_rows[side] = row
 	var pl = game.players[side]
 	if pl["board"].is_empty() and pl["landmarks"].is_empty():
 		var empty = _add_label(row, "ENEMY BOARD" if side == FOE else "YOUR BOARD", 13)
 		UITheme.heading(empty, 13, Color(UITheme.FAINT, 0.6), 6, 600)
 	for u in pl["board"]:
-		var w = _card_widget(row, _unit_info(u), _unit_mark(u, side), Vector2(112, 152), true,
+		# Each unit sits in a fixed slot, so animations can move the card without the row re-laying it out.
+		var slot = Control.new()
+		slot.custom_minimum_size = Vector2(112, 152)
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(slot)
+		var w = _card_widget(slot, _unit_info(u), _unit_mark(u, side), Vector2(112, 152), true,
 			_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
-		if last_health.has(u["uid"]) and last_health[u["uid"]] > game.health_of(u):
-			_float_number(w, "-%d" % (last_health[u["uid"]] - game.health_of(u)), Color(1.0, 0.4, 0.4))
-		if not seen_units.has(u["uid"]) and effects_level() == "full":
-			w.scale = Vector2(0.5, 0.5)
-			w.modulate.a = 0.0
-			var t = w.create_tween().set_parallel(true)
-			t.tween_property(w, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-			t.tween_property(w, "modulate:a", 1.0, 0.18)
+		unit_widgets[u["uid"]] = w
+		# damage and healing numbers rise when the hit lands (battle_fx.gd)
 		if _in_combat(u["uid"]) or attack_group.has(u["uid"]):
-			w.position.y += -10 if side == ME else 10
+			w.position.y += -14 if side == ME else 14
 	for l in pl["landmarks"]:
 		var info = _card_info(l["card"])
 		info["countdown"] = l["countdown"]
@@ -2117,13 +2172,56 @@ func _on_attack():
 		list.append({"attacker": uid, "challenge": attack_group[uid]})
 	_do({"type": "attack", "player": ME, "attackers": list})
 
+# Dev tool hook for tools/anim_frames.gd: the moves that the "fx_combat" scenario animates, one per call.
+func fx_demo_step(n):
+	var pace = playback_speed()
+	profile["settings"]["enemy_pace"] = "instant"
+	match n:
+		1:
+			_do({"type": "pass", "player": ME})
+		2:
+			game.players[ME]["hand"] = ["base:spark"]
+			game.players[ME]["mana"] = 10
+			game.priority = ME
+			var foe = game.players[FOE]["board"]
+			_do({"type": "play", "player": ME, "index": 0, "target": foe[-1]["uid"] if not foe.is_empty() else -1})
+		3:
+			game.players[ME]["hand"] = ["base:moth"]
+			game.players[ME]["mana"] = 10
+			game.priority = ME
+			_do({"type": "play", "player": ME, "index": 0})
+	profile["settings"]["enemy_pace"] = pace
+
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
 func screenshot_setup(scenario):
 	match scenario:
+		"fx_combat":
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			for p in range(2):
+				game.players[p]["board"] = []
+				game.players[p]["hand"] = game.players[p]["hand"].slice(0, 4)
+			var mine = []
+			for id in ["base:brute", "base:duelist", "base:ranger"]:
+				mine.append(game.summon(ME, id)["uid"])
+			var theirs = []
+			for id in ["base:recruit", "base:troll"]:
+				theirs.append(game.summon(FOE, id)["uid"])
+			game.events.clear()
+			game.phase = "main"
+			game.priority = ME
+			game.attacking_player = -1
+			game.players[ME]["attack_token"] = true
+			game.apply({"type": "attack", "player": ME, "attackers": [{"attacker": mine[0]}, {"attacker": mine[1]}, {"attacker": mine[2]}]})
+			game.apply({"type": "block", "player": FOE, "blocks": {mine[0]: theirs[0], mine[1]: theirs[1]}})
+			_refresh()
 		"combat":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
 		"battle":
+			# the enemy must answer at once here, or the loop below waits on its paced moves
+			var pace = playback_speed()
+			profile["settings"]["enemy_pace"] = "instant"
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
 			var bot = AIPlayer.new("midrange")
@@ -2131,6 +2229,8 @@ func screenshot_setup(scenario):
 			while steps < 400 and game.phase != "over" and not (game.round_num >= 5 and game.priority == ME and game.phase == "main"):
 				steps += 1
 				_do(bot.choose(game, ME))
+			profile["settings"]["enemy_pace"] = pace
+			_refresh()
 		"choice", "cards_rules":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
