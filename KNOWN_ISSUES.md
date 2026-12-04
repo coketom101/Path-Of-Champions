@@ -91,3 +91,7 @@
 - The 48 new powers were played in one bot game each (no errors), not balanced against players. Legendary powers such as Everwinter (Frostbite all enemies each round) and Titan's Stride are meant to feel strong; watch them in play.
 - Card text size scales card text and names only; the rest of the UI keeps its sizes.
 - Keyboard shortcuts work in battle only (plus Escape for Back elsewhere). Keyboard focus navigation of menus is not there yet.
+
+## Regional starter decks (2026-12-04)
+- Adventure sim outliers at Ashen Road level 10 (60 runs, after the starter rework; all were outliers before it too): Sefa 51 and Oren 42 wins are high; Varek 5, Tamsin 6, Hollis 6 and Mirela 7 are low. Their decks or kits need their own tuning pass.
+- Rosalind and Hesper starters have no regional cards yet (the champion thread owns them).

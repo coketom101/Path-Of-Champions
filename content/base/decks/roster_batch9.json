@@ -13,12 +13,12 @@
         "base:bathhouse_orderly": 3,
         "base:scalding_draught": 2,
         "base:tidewell_rite": 2,
-        "base:leech": 3,
-        "base:troll": 2,
         "base:warm_meal": 2,
         "base:hearth_guard": 2,
         "base:village_lookout": 2,
-        "base:shieldbearer": 2
+        "base:dew_sprite": 3,
+        "base:herbwife": 2,
+        "base:shared_supper": 2
       }
     },
     {
@@ -36,7 +36,7 @@
         "base:homeward": 2,
         "base:scribe": 3,
         "base:lantern_ghost": 2,
-        "base:echo_novice": 2
+        "base:pearl_diver": 2
       }
     },
     {
@@ -53,9 +53,9 @@
         "base:low_tide_prayer": 2,
         "base:abyss_lurker": 3,
         "base:clear_the_clutter": 3,
-        "base:shieldbearer": 2,
-        "base:troll": 2,
-        "base:scribe": 2
+        "base:abyssal_diver": 2,
+        "base:barnacle_brute": 2,
+        "base:salvage_the_wreck": 2
       }
     }
   ]
