@@ -7,6 +7,7 @@ const AIPlayer = preload("res://src/ai/ai_player.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const Journeys = preload("res://src/progression/journeys.gd")
 const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
 const Progression = preload("res://src/progression/progression.gd")
 const Goals = preload("res://src/progression/goals.gd")
@@ -244,12 +245,30 @@ func start_adventure(adventure_id, who, seed_value = -1):
 	run = AdventureRun.new(db)
 	if db.champions.has(who):
 		run.start(adventure_id, who, seed_value, progression.start_bonuses(who), progression.equipped_relics(who))
+		run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
 	else:
 		run.start(adventure_id, who, seed_value)
 	profile["adventures"]["started"] += 1
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()
+
+# Starts a champion journey leg (src/progression/journeys.gd): its adventure, marked so a win completes the leg.
+func start_journey(champ_id, index, seed_value = -1):
+	var leg = Journeys.new(db, progression).leg(champ_id, index)
+	if saves.load_run(PROFILE) != null:
+		start_adventure(leg.get("adventure", ""), champ_id, seed_value)   # says to finish the current one first
+		return
+	if leg.is_empty() or leg["why"] != "":
+		message = leg.get("why", "No such journey leg.")
+		menus.show_champions(champ_id)
+		return
+	start_adventure(leg["adventure"], champ_id, seed_value)
+	if run != null and run.state.get("adventure", "") == leg["adventure"] and not run.state.has("journey"):
+		run.state["journey"] = {"champion": champ_id, "leg": index}
+		run.state["notice"] = "%s: %s" % [leg["name"], leg["intro"]]
+		save_run()
+		show_run()
 
 # The champions a mode offers: every unlocked champion, or a few picked at random (champion draft modes).
 func mode_champions(mode_id):
@@ -357,6 +376,8 @@ func show_run():
 			adventure_ui.show_removal()
 		"event":
 			adventure_ui.show_event()
+		"trader":
+			adventure_ui.show_trader()
 		"defeated":
 			adventure_ui.show_defeated()
 		"chapter":

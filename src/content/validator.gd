@@ -106,6 +106,8 @@ func validate(kind, entry, extra = {}) -> Array:
 			_adventure(entry, extra)
 		"music":
 			_music(entry)
+		"stops":
+			_stop(entry, extra)
 		"keywords":
 			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
 			if typeof(entry.get("text")) != TYPE_STRING:
@@ -298,9 +300,27 @@ func _economy(e, extra):
 		_err("default_rewards must be an object")
 	else:
 		_outcomes(d, "default", extra)
-	for key in ["relic_upgrades", "duplicates", "vault"]:
+	for key in ["relic_upgrades", "duplicates", "vault", "first_win", "comeback"]:
 		if e.has(key) and typeof(e[key]) != TYPE_DICTIONARY:
 			_err(key + " must be an object")
+	# First victory per champion and adventure, and the comeback boon after an early loss (progression.gd).
+	if typeof(e.get("first_win", {})) == TYPE_DICTIONARY:
+		for k in e.get("first_win", {}):
+			if k in ["rewards", "per_difficulty"]:
+				_bundle(e["first_win"][k], "first_win " + k, extra, false)
+			else:
+				_err("first_win has rewards and per_difficulty")
+	if typeof(e.get("comeback", {})) == TYPE_DICTIONARY:
+		var cb = e.get("comeback", {})
+		for k in cb:
+			if k in ["max_wins", "count", "rerolls"]:
+				if not _int_range(cb[k], 0, 10):
+					_err("comeback %s must be 0 to 10" % k)
+			elif k == "rarity":
+				if not cb[k] in ["common", "rare", "epic", "legendary"]:
+					_err("comeback rarity must be common, rare, epic or legendary")
+			else:
+				_err("comeback has max_wins, count, rarity and rerolls")
 	if typeof(e.get("vault", {})) == TYPE_DICTIONARY:
 		var last = -1
 		for t in e.get("vault", {}).get("tiers", []):
@@ -325,7 +345,7 @@ func _economy(e, extra):
 			_outcomes(per[adv], str(adv), extra)
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
-				"relic_upgrades", "duplicates", "vault"]:
+				"relic_upgrades", "duplicates", "vault", "first_win", "comeback"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):
@@ -804,6 +824,8 @@ func _adventure(a, extra):
 			_err("node_effect_pool: unknown power " + str(pw))
 	if a.has("node_effects") and typeof(a["node_effects"]) != TYPE_BOOL:
 		_err("node_effects must be true or false")
+	if a.has("stop_tiers") and typeof(a["stop_tiers"]) != TYPE_BOOL:
+		_err("stop_tiers must be true or false")
 	var scaling = a.get("enemy_scaling", {})
 	if typeof(scaling) != TYPE_DICTIONARY:
 		_err("enemy_scaling must be an object")
@@ -922,6 +944,13 @@ func _adventure(a, extra):
 			_err(w + ": heal must be 0 to 200")
 		if t == "removal" and not _int_range(n.get("removals", 1), 1, 5):
 			_err(w + ": removals must be 1 to 5")
+		if n.has("tier") and not Vocab.STOP_TIERS.has(str(n["tier"])):
+			_err(w + ": tier must be common, rare or epic")
+		if t == "trader":
+			if n.has("trader") and not _has(null, str(n["trader"]), extra, "stops"):
+				_err("%s: unknown trader %s" % [w, str(n["trader"])])
+			if n.has("services"):
+				_services(n["services"], w, extra)
 		if n.has("secret"):
 			var sc = n["secret"]
 			if typeof(sc) != TYPE_DICTIONARY or sc.is_empty():
@@ -934,6 +963,11 @@ func _adventure(a, extra):
 						for x in _ids_list(sc[k], w + " secret visited"):
 							if not nodes.has(x):
 								_err("%s: secret needs unknown stop %s" % [w, x])
+					elif k == "flags":
+						_ids_list(sc[k], w + " secret flags")
+					elif k == "hint":
+						if typeof(sc[k]) != TYPE_STRING:
+							_err(w + ": secret hint must be text")
 					elif not _int_range(sc[k], 0, 999):
 						_err("%s: secret %s must be 0 to 999" % [w, k])
 		if t == "event":
@@ -948,10 +982,7 @@ func _adventure(a, extra):
 					if typeof(o) != TYPE_DICTIONARY:
 						_err("%s option %d is not an object" % [w, i + 1])
 						continue
-					_reward(o.get("reward", {}), "%s option %d" % [w, i + 1], extra, pools)
-					for k in o.get("cost", {}):
-						if not k in ["gold", "nexus"] or not _int_range(o["cost"][k], 0, 999):
-							_err("%s option %d: bad cost %s" % [w, i + 1, k])
+					_event_option(o, "%s option %d" % [w, i + 1], extra, pools)
 	var start = a.get("start", {})
 	var starts = start.get("nodes", []) if typeof(start) == TYPE_DICTIONARY else []
 	if typeof(starts) != TYPE_ARRAY or starts.is_empty():
@@ -978,6 +1009,135 @@ func _adventure(a, extra):
 	for id in nodes:
 		if not seen.has(id):
 			_err("stop %s cannot be reached from the start" % id)
+
+# One event option: label, cost, reward, and the wayfarer extras (requires, outcomes, fight, flags, text).
+func _event_option(o, w, extra, pools):
+	_reward(o.get("reward", {}), w, extra, pools)
+	_cost(o.get("cost", {}), w)
+	var req = o.get("requires", {})
+	if typeof(req) != TYPE_DICTIONARY:
+		_err(w + ": requires must be an object")
+	else:
+		for k in req:
+			if not Vocab.EVENT_REQUIRES.has(k):
+				_err("%s: unknown requirement %s" % [w, k])
+			elif k in ["gold", "powers", "nexus"] and not _int_range(req[k], 0, 999):
+				_err("%s: requires %s must be 0 to 999" % [w, k])
+			elif k == "champion" and not _has(null, str(req[k]), extra, "champions"):
+				_err("%s: requires unknown champion %s" % [w, str(req[k])])
+			elif k == "relic" and not _has(null, str(req[k]), extra, "relics"):
+				_err("%s: requires unknown relic %s" % [w, str(req[k])])
+	_ids_list(o.get("flags", []), w + " flags")
+	if o.has("outcomes"):
+		if typeof(o["outcomes"]) != TYPE_ARRAY or o["outcomes"].is_empty():
+			_err(w + ": outcomes must be a list")
+		else:
+			for j in range(o["outcomes"].size()):
+				var oc = o["outcomes"][j]
+				var ow = "%s outcome %d" % [w, j + 1]
+				if typeof(oc) != TYPE_DICTIONARY:
+					_err(ow + " is not an object")
+					continue
+				if not _int_range(oc.get("weight", 1), 0, 1000):
+					_err(ow + ": weight must be 0 to 1000")
+				_reward(oc.get("reward", {}), ow, extra, pools)
+				_cost(oc.get("cost", {}), ow)
+				_ids_list(oc.get("flags", []), ow + " flags")
+	if o.has("fight"):
+		var f = o["fight"]
+		var foe = f.get("enemy", {}) if typeof(f) == TYPE_DICTIONARY else null
+		if typeof(foe) != TYPE_DICTIONARY:
+			_err(w + ": fight needs an enemy")
+		else:
+			if typeof(foe.get("cards")) == TYPE_ARRAY:
+				for cid in foe["cards"]:
+					_card_ref(cid, extra)
+			elif not _has(null, foe.get("deck", ""), extra, "decks"):
+				_err(w + ": the fight's enemy needs a known deck")
+			if not _int_range(foe.get("nexus", 20), 1, 200):
+				_err(w + ": the fight's enemy Nexus must be 1 to 200")
+			for pw in _ids_list(foe.get("powers", []), w + " fight powers"):
+				if not _is_power(pw, extra):
+					_err("%s: unknown power %s" % [w, pw])
+			_reward(f.get("reward", {}), w + " fight", extra, pools)
+
+func _cost(c, w):
+	if typeof(c) != TYPE_DICTIONARY:
+		_err(w + ": cost must be an object")
+		return
+	for k in c:
+		if not k in ["gold", "nexus"] or not _int_range(c[k], 0, 999):
+			_err("%s: bad cost %s" % [w, k])
+
+# Trader services (src/adventure/wayfarers.gd).
+func _services(list, w, extra):
+	if typeof(list) != TYPE_ARRAY or list.is_empty():
+		_err(w + ": services must be a non-empty list")
+		return
+	for i in range(list.size()):
+		var sv = list[i]
+		var sw = "%s service %d" % [w, i + 1]
+		if typeof(sv) != TYPE_DICTIONARY or not Vocab.TRADER_SERVICES.has(sv.get("service", "")):
+			_err("%s: service must be one of %s" % [sw, Vocab.TRADER_SERVICES])
+			continue
+		_cost(sv.get("price", {}), sw + " price")
+		var growth = sv.get("growth", 1.0)
+		if not (typeof(growth) in [TYPE_INT, TYPE_FLOAT]) or growth < 1.0 or growth > 5.0:
+			_err(sw + ": growth must be 1 to 5")
+		for k in ["limit", "amount", "count", "percent", "pays", "pays_per_cost"]:
+			if sv.has(k) and not _int_range(sv[k], 0, 999):
+				_err("%s: %s must be 0 to 999" % [sw, k])
+		if sv.has("min_rarity") and not sv["min_rarity"] in ["common", "rare", "epic", "legendary"]:
+			_err(sw + ": min_rarity must be common, rare, epic or legendary")
+		if sv.has("target") and not Vocab.REWARD_TARGETS.has(sv["target"]):
+			_err(sw + ": unknown target")
+
+# Stops library (stops.json): the tier table, traders and library events.
+func _stop(e, extra):
+	var kind = e.get("kind", "")
+	if not Vocab.STOP_KINDS.has(kind):
+		_err("kind must be one of %s" % [Vocab.STOP_KINDS])
+		return
+	match kind:
+		"tiers":
+			var tiers = e.get("tiers", {})
+			if typeof(tiers) != TYPE_DICTIONARY:
+				_err("tiers must be an object")
+				return
+			for t in tiers:
+				if not Vocab.STOP_TIERS.has(t) or typeof(tiers[t]) != TYPE_DICTIONARY:
+					_err("tiers are common, rare and epic objects")
+					continue
+				for k in tiers[t]:
+					if k == "min_rarity":
+						if not tiers[t][k] in ["common", "rare", "epic", "legendary"]:
+							_err("tier %s: bad min_rarity" % t)
+					elif k == "price_mult":
+						if not (typeof(tiers[t][k]) in [TYPE_INT, TYPE_FLOAT]) or tiers[t][k] < 0.1 or tiers[t][k] > 3.0:
+							_err("tier %s: price_mult must be 0.1 to 3" % t)
+					elif k in ["weight", "extra_options", "bonus_gold", "heal_bonus"]:
+						if not _int_range(tiers[t][k], 0, 999):
+							_err("tier %s: %s must be 0 to 999" % [t, k])
+					else:
+						_err("tier %s: unknown field %s" % [t, k])
+			for t in _ids_list(e.get("types", []), "types"):
+				if not Vocab.MAP_NODE_TYPES.has(t):
+					_err("types: unknown stop type " + str(t))
+		"trader":
+			_services(e.get("services", []), "trader", extra)
+			if e.has("weight") and not _int_range(e["weight"], 0, 1000):
+				_err("weight must be 0 to 1000")
+		"event":
+			var ev = e.get("event", {})
+			var opts = ev.get("options", []) if typeof(ev) == TYPE_DICTIONARY else []
+			if typeof(opts) != TYPE_ARRAY or opts.is_empty():
+				_err("an event needs options")
+				return
+			for i in range(opts.size()):
+				if typeof(opts[i]) != TYPE_DICTIONARY or typeof(opts[i].get("label")) != TYPE_STRING:
+					_err("option %d needs a label" % (i + 1))
+					continue
+				_event_option(opts[i], "option %d" % (i + 1), extra, {})
 
 func _reward(r, w, extra, pools):
 	if typeof(r) != TYPE_DICTIONARY:

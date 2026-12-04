@@ -177,3 +177,9 @@
 ## Bug sweep (2026-12-04, polish thread)
 - The studio model reads base content only after a reload (main.reload_content sets studio.model.db = base_db) but was created with the full game content, so bundled pack entries show in the studio list only until the first save or reload. The pickers now list only what the model can read; making the studio see bundled packs throughout is a design choice left open.
 - tools/monkey.gd presses buttons through their signals, so it does not test real touch or mouse input (tools/touch_check.gd does).
+
+## Stop tiers, traders, journeys (2026-12-04)
+- The bot simulators (tools/simulate_adventure.gd, the deterministic run test) leave traders without buying anything, so sims undersell traders.
+- Journeys only use the base template; no champion has hand-written legs yet, and pack champions use the same template. journeys.json is not loaded from user packs.
+- Library events use pool-less rewards, so a library event's card choice draws from the adventure's default card pool.
+- Burden items have no pictures; a damaged card shows the card's own art with the item's name.

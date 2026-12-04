@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "stops": [
+    {
+      "id": "base:stop_tiers",
+      "kind": "tiers",
+      "name": "Stop tiers",
+      "description": "Non-battle stops roll common, rare or epic. Rarer stops offer more, pay gold and discount prices.",
+      "types": [
+        "card",
+        "power",
+        "relic",
+        "item",
+        "champion",
+        "gold",
+        "treasure",
+        "upgrade",
+        "shop",
+        "healer",
+        "trader"
+      ],
+      "tiers": {
+        "common": {
+          "weight": 66
+        },
+        "rare": {
+          "weight": 25,
+          "extra_options": 1,
+          "bonus_gold": 10,
+          "heal_bonus": 3,
+          "price_mult": 0.9
+        },
+        "epic": {
+          "weight": 9,
+          "extra_options": 1,
+          "bonus_gold": 25,
+          "min_rarity": "rare",
+          "heal_bonus": 6,
+          "price_mult": 0.75
+        }
+      }
+    },
+    {
+      "id": "base:trader_turning_wheel",
+      "kind": "trader",
+      "name": "The Turning Wheel",
+      "region": "Gearhaven",
+      "description": "A brass wheel of fortune clicks in a cart. Each spin sells you another chance, and each costs more.",
+      "art": "steam_vent",
+      "weight": 10,
+      "services": [
+        {
+          "service": "reroll",
+          "label": "Buy a reroll",
+          "price": {
+            "gold": 25
+          },
+          "growth": 2.0
+        },
+        {
+          "service": "item",
+          "label": "Tinker a part (choose an item)",
+          "price": {
+            "gold": 45
+          },
+          "growth": 1.5,
+          "limit": 2,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "base:trader_ember_keeper",
+      "kind": "trader",
+      "name": "The Ember Keeper",
+      "region": "Cinderholt",
+      "description": "She keeps a coal that never dies. For a price she will set one aside for you.",
+      "art": "healer",
+      "weight": 10,
+      "services": [
+        {
+          "service": "revive",
+          "label": "Bank an ember (a revive)",
+          "price": {
+            "gold": 90
+          },
+          "limit": 1
+        },
+        {
+          "service": "heal",
+          "label": "Warm yourself (heal a quarter)",
+          "price": {
+            "gold": 15
+          },
+          "percent": 25,
+          "growth": 1.5,
+          "limit": 3
+        }
+      ]
+    },
+    {
+      "id": "base:trader_reach_pawnbroker",
+      "kind": "trader",
+      "name": "Pawnbroker of the Reach",
+      "region": "Crimson Reach",
+      "description": "Everything has a price here, including the cards in your pack.",
+      "art": "event",
+      "weight": 10,
+      "services": [
+        {
+          "service": "sell_card",
+          "label": "Pawn a card",
+          "price": {},
+          "pays": 20,
+          "pays_per_cost": 6,
+          "limit": 2
+        },
+        {
+          "service": "sell_card",
+          "label": "Sell every copy of a card",
+          "price": {},
+          "pays": 10,
+          "pays_per_cost": 3,
+          "all_copies": true,
+          "limit": 1
+        }
+      ]
+    },
+    {
+      "id": "base:trader_weeding_woman",
+      "kind": "trader",
+      "name": "The Weeding Woman",
+      "region": "Hollowfen",
+      "description": "She pulls what does not belong, roots and all. It stings a little more every time.",
+      "art": "whispering_pit",
+      "weight": 10,
+      "services": [
+        {
+          "service": "cut_card",
+          "label": "Cut every copy of a card",
+          "price": {
+            "nexus": 1
+          },
+          "growth": 2.0
+        }
+      ]
+    },
+    {
+      "id": "base:trader_mirror_smith",
+      "kind": "trader",
+      "name": "The Mirror-Smith",
+      "region": "Starweald",
+      "description": "A smith of glass and starlight hammers out a copy of anything you lay on her anvil.",
+      "art": "frozen_shrine",
+      "weight": 10,
+      "services": [
+        {
+          "service": "copy_card",
+          "label": "Copy a card (items too)",
+          "price": {
+            "gold": 55
+          },
+          "growth": 1.5,
+          "limit": 2
+        }
+      ]
+    },
+    {
+      "id": "base:trader_tide_broker",
+      "kind": "trader",
+      "name": "The Tide Broker",
+      "region": "Saltspire",
+      "description": "Trade one gift of the road for something rarer. The tide decides which.",
+      "art": "event",
+      "weight": 10,
+      "services": [
+        {
+          "service": "trade_power",
+          "label": "Trade a power for a rarer one",
+          "price": {
+            "gold": 30
+          },
+          "growth": 2.0,
+          "limit": 2
+        }
+      ]
+    },
+    {
+      "id": "base:trader_blood_scrivener",
+      "kind": "trader",
+      "name": "The Blood Scrivener",
+      "region": "Iron Dominion",
+      "description": "He writes in red and asks for ink from your own veins.",
+      "art": "throne_room_door",
+      "weight": 10,
+      "services": [
+        {
+          "service": "item",
+          "label": "Pay in blood for an item",
+          "price": {
+            "nexus": 3
+          },
+          "growth": 2.0,
+          "count": 3
+        },
+        {
+          "service": "item",
+          "label": "A champion's seal (champion item)",
+          "price": {
+            "nexus": 5
+          },
+          "target": "champion",
+          "limit": 1,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "base:trader_frost_oracle",
+      "kind": "trader",
+      "name": "The Frost Oracle",
+      "region": "Frostmere",
+      "description": "She reads the ice for you. Every vision costs a little warmth.",
+      "art": "frozen_shrine",
+      "weight": 10,
+      "services": [
+        {
+          "service": "power",
+          "label": "Pay in warmth for a power",
+          "price": {
+            "nexus": 5
+          },
+          "growth": 2.0,
+          "count": 3
+        },
+        {
+          "service": "max_nexus",
+          "label": "Harden your heart (+3 max Nexus)",
+          "price": {
+            "gold": 40
+          },
+          "amount": 3,
+          "limit": 1
+        }
+      ]
+    },
+    {
+      "id": "base:trader_rag_and_bone",
+      "kind": "trader",
+      "name": "Rag-and-Bone Cart",
+      "region": "Thornwild",
+      "description": "Cheap cards, every one of them a little broken. Who are you to judge?",
+      "art": "event",
+      "weight": 10,
+      "services": [
+        {
+          "service": "burden_ware",
+          "label": "Buy a damaged card",
+          "price": {
+            "gold": 8
+          },
+          "count": 3
+        },
+        {
+          "service": "sell_card",
+          "label": "Sell a card",
+          "price": {},
+          "pays": 15,
+          "pays_per_cost": 4,
+          "limit": 1
+        }
+      ]
+    },
+    {
+      "id": "base:trader_quartermaster",
+      "kind": "trader",
+      "name": "Wandering Quartermaster",
+      "region": "",
+      "description": "An old soldier with a mule full of supplies, and no questions.",
+      "art": "wayside_shrine",
+      "weight": 14,
+      "services": [
+        {
+          "service": "heal",
+          "label": "Field dressing (heal half)",
+          "price": {
+            "gold": 30
+          },
+          "percent": 50,
+          "limit": 1
+        },
+        {
+          "service": "max_nexus",
+          "label": "Spare plate (+2 max Nexus)",
+          "price": {
+            "gold": 35
+          },
+          "amount": 2,
+          "growth": 2.0,
+          "limit": 2
+        },
+        {
+          "service": "reroll",
+          "label": "Supply chit (a reroll)",
+          "price": {
+            "gold": 35
+          },
+          "growth": 2.0,
+          "limit": 2
+        }
+      ]
+    },
+    {
+      "id": "base:event_duelists_circle",
+      "kind": "event",
+      "name": "Duelist's Circle",
+      "region": "Crimson Reach",
+      "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+      "event": {
+        "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Step into the ring (a battle for a rare power)",
+            "fight": {
+              "name": "The Undefeated",
+              "enemy": {
+                "deck": "base:deck_sennet",
+                "nexus": 10,
+                "powers": [
+                  "base:power_thick_hide"
+                ],
+                "personality": "midrange"
+              },
+              "reward": {
+                "gold": 20,
+                "choose": "power",
+                "min_rarity": "rare"
+              }
+            }
+          },
+          {
+            "label": "Walk on",
+            "reward": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_gamblers_cup",
+      "kind": "event",
+      "name": "The Gambler's Cup",
+      "region": "Saltspire",
+      "description": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+      "event": {
+        "text": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Bet 30 gold",
+            "cost": {
+              "gold": 30
+            },
+            "outcomes": [
+              {
+                "weight": 45,
+                "label": "win 80 gold",
+                "text": "The coin was under your cup!",
+                "reward": {
+                  "gold": 80
+                }
+              },
+              {
+                "weight": 40,
+                "label": "get 10 back",
+                "text": "Close. He tosses you a few coins for your trouble.",
+                "reward": {
+                  "gold": 10
+                }
+              },
+              {
+                "weight": 15,
+                "label": "a relic instead",
+                "text": "He pays in trinkets instead of coin.",
+                "reward": {
+                  "choose": "relic",
+                  "count": 2
+                }
+              }
+            ]
+          },
+          {
+            "label": "Walk on",
+            "reward": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_brass_key",
+      "kind": "event",
+      "name": "The Hanged Key",
+      "region": "Gearhaven",
+      "description": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+      "event": {
+        "text": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Take the key (a locked vault may open later)",
+            "flags": [
+              "brass_key"
+            ],
+            "text": "The key is warm in your hand.",
+            "reward": {
+              "gold": 5
+            }
+          },
+          {
+            "label": "Melt it down (15 gold)",
+            "reward": {
+              "gold": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_locked_vault",
+      "kind": "event",
+      "name": "The Locked Vault",
+      "region": "Gearhaven",
+      "description": "A vault door with a brass lock, sealed for a hundred years.",
+      "event": {
+        "text": "A vault door with a brass lock, sealed for a hundred years.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Open it with the brass key (a relic)",
+            "requires": {
+              "flag": "brass_key",
+              "hint": "You need the key from the hanged lantern."
+            },
+            "flags": [
+              "vault_opened"
+            ],
+            "reward": {
+              "choose": "relic",
+              "count": 3
+            }
+          },
+          {
+            "label": "Pry at the hinges (lose 4 Nexus health)",
+            "cost": {
+              "nexus": 4
+            },
+            "outcomes": [
+              {
+                "weight": 50,
+                "label": "it gives",
+                "text": "The hinges give way.",
+                "reward": {
+                  "choose": "item",
+                  "count": 3
+                }
+              },
+              {
+                "weight": 50,
+                "label": "nothing",
+                "text": "The door does not move.",
+                "reward": {}
+              }
+            ]
+          },
+          {
+            "label": "Walk on",
+            "reward": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_rime_hermit",
+      "kind": "event",
+      "name": "The Rime Hermit",
+      "region": "Frostmere",
+      "description": "An old hermit recognises the cold in your champion's eyes and offers a gift.",
+      "event": {
+        "text": "An old hermit recognises the cold in your champion's eyes and offers a gift.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Accept the gift (champion item)",
+            "requires": {
+              "region": "Frostmere"
+            },
+            "reward": {
+              "choose": "item",
+              "target": "champion",
+              "count": 3
+            }
+          },
+          {
+            "label": "Share a meal (heal 6)",
+            "reward": {
+              "heal": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_blood_altar",
+      "kind": "event",
+      "name": "The Blood Altar",
+      "region": "Crimson Reach",
+      "description": "The altar drinks. What it gives back depends on its mood.",
+      "event": {
+        "text": "The altar drinks. What it gives back depends on its mood.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Bleed on it (lose 4 Nexus health)",
+            "cost": {
+              "nexus": 4
+            },
+            "outcomes": [
+              {
+                "weight": 70,
+                "label": "a power",
+                "text": "The altar is pleased.",
+                "reward": {
+                  "choose": "power"
+                }
+              },
+              {
+                "weight": 30,
+                "label": "an epic power",
+                "text": "The altar is delighted.",
+                "reward": {
+                  "choose": "power",
+                  "min_rarity": "epic"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Walk on",
+            "reward": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_stargazer",
+      "kind": "event",
+      "name": "The Stargazer",
+      "region": "Starweald",
+      "description": "She only speaks to travellers already marked by the road's gifts.",
+      "event": {
+        "text": "She only speaks to travellers already marked by the road's gifts.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Show her your gifts (needs 3 powers: an epic power)",
+            "requires": {
+              "powers": 3
+            },
+            "reward": {
+              "choose": "power",
+              "min_rarity": "epic"
+            }
+          },
+          {
+            "label": "Ask for directions (a card)",
+            "reward": {
+              "choose": "card"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_smuggler",
+      "kind": "event",
+      "name": "The Smuggler's Hold",
+      "region": "Saltspire",
+      "description": "Crates of contraband. The smuggler wants coin up front.",
+      "event": {
+        "text": "Crates of contraband. The smuggler wants coin up front.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Pay 50 gold (choose from 4 items)",
+            "cost": {
+              "gold": 50
+            },
+            "requires": {
+              "gold": 50
+            },
+            "reward": {
+              "choose": "item",
+              "count": 4
+            }
+          },
+          {
+            "label": "Report him (20 gold reward)",
+            "reward": {
+              "gold": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_old_battlefield",
+      "kind": "event",
+      "name": "The Old Battlefield",
+      "region": "Thornwild",
+      "description": "The dead here still stand guard over a fallen captain's treasure.",
+      "event": {
+        "text": "The dead here still stand guard over a fallen captain's treasure.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Fight the guard (a battle for a relic)",
+            "fight": {
+              "name": "Barrow Guard",
+              "enemy": {
+                "nexus": 8,
+                "powers": [
+                  "base:power_thick_hide"
+                ],
+                "personality": "aggressive",
+                "cards": [
+                  "base:steppe_hound",
+                  "base:steppe_hound",
+                  "base:steppe_hound",
+                  "base:scarred_veteran",
+                  "base:scarred_veteran",
+                  "base:scarred_veteran",
+                  "base:war_howl",
+                  "base:war_howl",
+                  "base:war_howl",
+                  "base:trial_pit",
+                  "base:trial_pit",
+                  "base:troll",
+                  "base:troll",
+                  "base:brute",
+                  "base:brute",
+                  "base:sanguine_rite",
+                  "base:sanguine_rite",
+                  "base:blood_tithe",
+                  "base:blood_tithe",
+                  "base:recruit",
+                  "base:recruit",
+                  "base:skirmisher",
+                  "base:skirmisher"
+                ]
+              },
+              "reward": {
+                "choose": "relic",
+                "count": 2
+              }
+            }
+          },
+          {
+            "label": "Pick over the edges (a card)",
+            "reward": {
+              "choose": "card"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "base:event_crossroads_reader",
+      "kind": "event",
+      "name": "The Crossroads Reader",
+      "region": "Hollowfen",
+      "description": "A fortune teller lays out two cards: the Bold Road and the Careful Road.",
+      "event": {
+        "text": "A fortune teller lays out two cards: the Bold Road and the Careful Road.",
+        "art": "event",
+        "options": [
+          {
+            "label": "The Bold Road (+1 max Nexus later pays off)",
+            "flags": [
+              "fate_bold"
+            ],
+            "text": "She nods. 'Fortune favours you, for now.'",
+            "reward": {
+              "max_nexus": 1
+            }
+          },
+          {
+            "label": "The Careful Road (heal 5)",
+            "flags": [
+              "fate_careful"
+            ],
+            "text": "She smiles. 'Wise.'",
+            "reward": {
+              "heal": 5
+            }
+          },
+          {
+            "label": "A second reading (needs a road chosen before: a rare power)",
+            "requires": {
+              "flag": "fate_bold",
+              "hint": "Choose the Bold Road at a reader first."
+            },
+            "reward": {
+              "choose": "power",
+              "min_rarity": "rare"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

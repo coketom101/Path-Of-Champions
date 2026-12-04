@@ -171,9 +171,15 @@ const CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crysta
 const STAR_NODE_KINDS = ["star", "bonus", "regional", "custom"]
 const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items"]
 const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
-	"upgrade", "removal", "treasure"]
-# A secret stop's "secret" conditions (adventure_run.secret_open).
-const SECRET_KEYS = ["elites", "gold", "powers", "nexus", "visited"]
+	"upgrade", "removal", "treasure", "trader"]
+# A secret stop's "secret" conditions (adventure_run.secret_open); "flags" are set by event options, "hint" is text.
+const SECRET_KEYS = ["elites", "gold", "powers", "nexus", "visited", "flags", "hint"]
+# Wayfarer stops (src/adventure/wayfarers.gd, content kind "stops").
+const STOP_KINDS = ["tiers", "trader", "event"]
+const STOP_TIERS = ["common", "rare", "epic"]
+const TRADER_SERVICES = ["reroll", "revive", "heal", "max_nexus", "power", "item", "sell_card", "cut_card", "copy_card",
+	"trade_power", "burden_ware"]
+const EVENT_REQUIRES = ["gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint"]
 const AI_LEVELS = ["easy", "normal", "hard"]
 const QUEST_PERIODS = ["daily", "weekly", "monthly", "achievement"]
 # What quests and achievements count, from finished adventures (Goals.run_stats).

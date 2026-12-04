@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "base:journey_default",
+      "name": "A Champion's Journey",
+      "default": true,
+      "description": "Four legs that every champion walks unless it has a journey of its own. Legs prefer adventures in the champion's home region.",
+      "legs": [
+        {
+          "name": "The Call",
+          "stars": 0,
+          "min_difficulty": 1,
+          "max_difficulty": 2,
+          "intro": "Word reaches {name} that {adventure} has gone quiet. Someone from {homeland} has to go and look.",
+          "outro": "{name} comes back from {adventure} with more questions than answers, and a name: whoever stirred the road is still out there.",
+          "reward": {"fragments": 10, "gemstones": 30, "stardust": 30}
+        },
+        {
+          "name": "The Proving",
+          "stars": 1,
+          "min_difficulty": 2,
+          "max_difficulty": 4,
+          "intro": "To be trusted with the truth, {name} must prove they can survive {adventure}.",
+          "outro": "The elders of {region} hand {name} a keepsake from their vault: the road ahead will need it.",
+          "reward": {"fragments": 15, "star_crystals": 1, "relic_rarity": "rare"}
+        },
+        {
+          "name": "The Reckoning",
+          "stars": 3,
+          "min_difficulty": 4,
+          "max_difficulty": 6,
+          "intro": "The trail leads to {adventure}. {name} goes in knowing that someone is waiting.",
+          "outro": "{name} breaks the plan made in {adventure}, but the one behind it slips away into the dark.",
+          "reward": {"fragments": 20, "star_crystals": 2, "gemstones": 60}
+        },
+        {
+          "name": "The Legend",
+          "stars": 5,
+          "min_difficulty": 6,
+          "max_difficulty": 10,
+          "intro": "One last road. {adventure} is where it ends, one way or another.",
+          "outro": "The songs of {homeland} will remember what {name} did in {adventure}.",
+          "reward": {"fragments": 30, "nova_crystals": 1, "relic_rarity": "epic"}
+        }
+      ]
+    }
+  ]
+}

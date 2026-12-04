@@ -7,6 +7,7 @@ const Rng = preload("res://src/engine/rng.gd")
 
 var db
 var rng
+var _seed = 0
 
 func _init(card_db):
 	db = card_db
@@ -22,6 +23,7 @@ func _init(card_db):
 #            the first do. Maps always get a mid-boss and a champion item stop (src/adventure/adventure_structure.gd).
 func generate(seed_value, opts = {}):
 	rng = Rng.new(max(1, int(seed_value)))
+	_seed = int(seed_value)
 	var difficulty = clamp(int(opts.get("difficulty", 2)), 1, 5)
 	var opening = opts.get("opening", true)
 	# The opening adds two columns in front of the map's own length.
@@ -121,7 +123,7 @@ func _layout(columns, opening = true):
 		var count = 2 + rng.next_int(2)
 		var col = []
 		for i in range(count):
-			col.append(_pick_type(x))
+			col.append(_trader_or(_pick_type(x), x, i))
 		if x == shop_at:
 			col[0] = "shop"
 		if x == support_at:
@@ -135,6 +137,30 @@ func _layout(columns, opening = true):
 	out.append(["healer", "power"] if rng.next_int(2) == 0 else ["healer", "elite"])
 	out.append(["boss"])
 	return out
+
+func _has_traders():
+	for id in db.stops:
+		if db.stops[id].get("kind", "") == "trader":
+			return true
+	return false
+
+# Library events (stops.json, kind "event") join the events of the loaded adventures.
+func _library_events():
+	var out = []
+	var ids = db.stops.keys()
+	ids.sort()
+	for id in ids:
+		var e = db.stops[id]
+		if e.get("kind", "") == "event":
+			out.append({"name": e.get("name", "Event"), "description": e.get("description", ""), "event": e["event"]})
+	return out
+
+# About two in five card and gold stops become traders when the content has traders. The roll is a hash of the
+# seed and the spot, not the map's random stream, so maps made before traders existed keep their other stops.
+func _trader_or(t, x, i):
+	if not t in ["card", "gold"] or not _has_traders():
+		return t
+	return "trader" if (hash("trader|%d|%d|%d" % [_seed, x, i]) & 0xffff) % 5 < 2 else t
 
 func _pick_type(x):
 	var table = [["encounter", 40], ["elite", 12 if x >= 2 else 0], ["event", 12], ["card", 8], ["power", 8], ["item", 7], ["gold", 5], ["healer", 4], ["relic", 4],
@@ -173,15 +199,25 @@ func _fill(n, src, difficulty, bonus):
 			n["reward"] = pick["reward"].duplicate(true)
 			n["reward"].erase("pool")   # pools belong to the source adventure
 		"event":
-			if src["event"].is_empty():
+			var events = src["event"] + _library_events()
+			if events.is_empty():
 				n["type"] = "gold"
 				n["reward"] = {"gold": 20}
 				n["name"] = "Abandoned Camp"
 				return
-			var ev = src["event"][rng.next_int(src["event"].size())]
+			var ev = events[rng.next_int(events.size())]
 			n["event"] = ev["event"].duplicate(true)
 			n["name"] = ev["name"]
 			n["description"] = ev["description"]
+		"trader":
+			var ids = []
+			for id in db.stops:
+				if db.stops[id].get("kind", "") == "trader":
+					ids.append(id)
+			ids.sort()
+			n["trader"] = ids[rng.next_int(ids.size())]
+			n["name"] = db.stops[n["trader"]].get("name", "Trader")
+			n["description"] = db.stops[n["trader"]].get("description", "")
 		"shop":
 			n["name"] = "Wayside Market"
 			n["shop"] = {"cards": 3, "powers": 1, "items": 1}

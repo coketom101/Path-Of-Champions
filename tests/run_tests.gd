@@ -760,7 +760,7 @@ func test_adventure_full_run_is_deterministic():
 					run.leave()
 				"healer":
 					run.use_healer()
-				"removal":
+				"removal", "trader":
 					run.leave()
 				"event":
 					run.pick_event(run.event_options().size() - 1)

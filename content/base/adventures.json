@@ -5,6 +5,7 @@
       "id": "base:adv_ashen_road",
       "name": "The Ashen Road",
       "difficulty": 1,
+      "stop_tiers": false,
       "description": "A short first adventure: a starting power, an ally, a shop, a healer, a mid-boss and the Iron Warden at the end.",
       "any_champion": true,
       "champions": [
@@ -814,7 +815,8 @@
           "x": 4,
           "y": 0,
           "next": [
-            "d1"
+            "d1",
+            "wf_trader"
           ],
           "enemy": {
             "deck": "base:deck_hollow",
@@ -833,7 +835,8 @@
           "x": 4,
           "y": 2,
           "next": [
-            "d1"
+            "d1",
+            "wf_trader"
           ],
           "enemy": {
             "deck": "base:deck_sennet",
@@ -950,6 +953,18 @@
             "choose": "relic"
           },
           "description": "Boss: summons a Wisp every round."
+        },
+        {
+          "id": "wf_trader",
+          "type": "trader",
+          "name": "The Turning Wheel",
+          "trader": "base:trader_turning_wheel",
+          "description": "A brass wheel of fortune clicks in a cart. Each spin sells you another chance, and each costs more.",
+          "x": 5,
+          "y": 4,
+          "next": [
+            "mid1"
+          ]
         }
       ],
       "xp": {
@@ -1794,7 +1809,8 @@
           "x": 4,
           "y": 0,
           "next": [
-            "d1"
+            "d1",
+            "wf_trader"
           ],
           "enemy": {
             "nexus": 7,
@@ -1838,7 +1854,8 @@
           "x": 4,
           "y": 2,
           "next": [
-            "d1"
+            "d1",
+            "wf_trader"
           ],
           "enemy": {
             "nexus": 8,
@@ -1991,7 +2008,8 @@
           "x": 8,
           "y": 0,
           "next": [
-            "g1"
+            "g1",
+            "wf_event"
           ],
           "enemy": {
             "nexus": 8,
@@ -2036,7 +2054,8 @@
           "x": 8,
           "y": 2,
           "next": [
-            "g1"
+            "g1",
+            "wf_event"
           ],
           "enemy": {
             "nexus": 7,
@@ -2136,6 +2155,77 @@
             "min_rarity": "epic"
           },
           "description": "Secret boss: only travellers who beat both elite guards find the way to her throne. Summons a Rime Thrall every round."
+        },
+        {
+          "id": "wf_trader",
+          "type": "trader",
+          "name": "The Ember Keeper",
+          "trader": "base:trader_ember_keeper",
+          "description": "She keeps a coal that never dies. For a price she will set one aside for you.",
+          "x": 5,
+          "y": 4,
+          "next": [
+            "mid1"
+          ]
+        },
+        {
+          "id": "wf_event",
+          "type": "event",
+          "name": "The Locked Vault",
+          "description": "A vault door with a brass lock, sealed for a hundred years.",
+          "event": {
+            "text": "A vault door with a brass lock, sealed for a hundred years.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Open it with the brass key (a relic)",
+                "requires": {
+                  "flag": "brass_key",
+                  "hint": "You need the key from the hanged lantern."
+                },
+                "flags": [
+                  "vault_opened"
+                ],
+                "reward": {
+                  "choose": "relic",
+                  "count": 3
+                }
+              },
+              {
+                "label": "Pry at the hinges (lose 4 Nexus health)",
+                "cost": {
+                  "nexus": 4
+                },
+                "outcomes": [
+                  {
+                    "weight": 50,
+                    "label": "it gives",
+                    "text": "The hinges give way.",
+                    "reward": {
+                      "choose": "item",
+                      "count": 3
+                    }
+                  },
+                  {
+                    "weight": 50,
+                    "label": "nothing",
+                    "text": "The door does not move.",
+                    "reward": {}
+                  }
+                ]
+              },
+              {
+                "label": "Walk on",
+                "reward": {}
+              }
+            ]
+          },
+          "x": 9,
+          "y": 4,
+          "next": [
+            "h1",
+            "s1"
+          ]
         }
       ],
       "xp": {
@@ -3018,7 +3108,8 @@
           "y": 0,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "wf_trader"
           ],
           "enemy": {
             "nexus": 9,
@@ -3063,7 +3154,8 @@
           "y": 2,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "wf_trader"
           ],
           "enemy": {
             "nexus": 8,
@@ -3160,7 +3252,8 @@
           "x": 7,
           "y": 0,
           "next": [
-            "g1"
+            "g1",
+            "wf_event"
           ],
           "heal": 10
         },
@@ -3171,7 +3264,8 @@
           "x": 7,
           "y": 2,
           "next": [
-            "g1"
+            "g1",
+            "wf_event"
           ],
           "enemy": {
             "nexus": 8,
@@ -3241,6 +3335,51 @@
             "choose": "relic"
           },
           "description": "Boss: strengthens his best machine every round, and calls in repairs at half health."
+        },
+        {
+          "id": "wf_trader",
+          "type": "trader",
+          "name": "Pawnbroker of the Reach",
+          "trader": "base:trader_reach_pawnbroker",
+          "description": "Everything has a price here, including the cards in your pack.",
+          "x": 5,
+          "y": 4,
+          "next": [
+            "e1"
+          ]
+        },
+        {
+          "id": "wf_event",
+          "type": "event",
+          "name": "The Stargazer",
+          "description": "She only speaks to travellers already marked by the road's gifts.",
+          "event": {
+            "text": "She only speaks to travellers already marked by the road's gifts.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Show her your gifts (needs 3 powers: an epic power)",
+                "requires": {
+                  "powers": 3
+                },
+                "reward": {
+                  "choose": "power",
+                  "min_rarity": "epic"
+                }
+              },
+              {
+                "label": "Ask for directions (a card)",
+                "reward": {
+                  "choose": "card"
+                }
+              }
+            ]
+          },
+          "x": 8,
+          "y": 4,
+          "next": [
+            "h1"
+          ]
         }
       ],
       "xp": {
@@ -4025,7 +4164,8 @@
           "x": 3,
           "y": 0,
           "next": [
-            "c1"
+            "c1",
+            "wf_event"
           ],
           "description": "A smith who only works on champions: choose an item for one of your champion cards.",
           "reward": {
@@ -4040,7 +4180,8 @@
           "x": 3,
           "y": 2,
           "next": [
-            "c1"
+            "c1",
+            "wf_event"
           ],
           "enemy": {
             "nexus": 9,
@@ -4085,7 +4226,8 @@
           "y": 1,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "wf_trader"
           ],
           "event": {
             "text": "Voices in the dark offer power for blood.",
@@ -4322,6 +4464,68 @@
             "choose": "relic"
           },
           "description": "Boss: revives his dead every round and corrupts your army at half health."
+        },
+        {
+          "id": "wf_trader",
+          "type": "trader",
+          "name": "The Weeding Woman",
+          "trader": "base:trader_weeding_woman",
+          "description": "She pulls what does not belong, roots and all. It stings a little more every time.",
+          "x": 5,
+          "y": 4,
+          "next": [
+            "e1"
+          ]
+        },
+        {
+          "id": "wf_event",
+          "type": "event",
+          "name": "The Crossroads Reader",
+          "description": "A fortune teller lays out two cards: the Bold Road and the Careful Road.",
+          "event": {
+            "text": "A fortune teller lays out two cards: the Bold Road and the Careful Road.",
+            "art": "event",
+            "options": [
+              {
+                "label": "The Bold Road (+1 max Nexus later pays off)",
+                "flags": [
+                  "fate_bold"
+                ],
+                "text": "She nods. 'Fortune favours you, for now.'",
+                "reward": {
+                  "max_nexus": 1
+                }
+              },
+              {
+                "label": "The Careful Road (heal 5)",
+                "flags": [
+                  "fate_careful"
+                ],
+                "text": "She smiles. 'Wise.'",
+                "reward": {
+                  "heal": 5
+                }
+              },
+              {
+                "label": "A second reading (needs a road chosen before: a rare power)",
+                "requires": {
+                  "flag": "fate_bold",
+                  "hint": "Choose the Bold Road at a reader first."
+                },
+                "reward": {
+                  "choose": "power",
+                  "min_rarity": "rare"
+                }
+              }
+            ]
+          },
+          "x": 4,
+          "y": 4,
+          "next": [
+            "d1",
+            "d2",
+            "wf_trader"
+          ]
         }
       ],
       "xp": {
@@ -5187,7 +5391,8 @@
           "y": 0,
           "next": [
             "e1",
-            "e2"
+            "e2",
+            "wf_trader"
           ],
           "shop": {
             "cards": 4,
@@ -5202,7 +5407,8 @@
           "y": 2,
           "next": [
             "e1",
-            "e2"
+            "e2",
+            "wf_trader"
           ],
           "description": "A smith who only works on champions: choose an item for one of your champion cards.",
           "reward": {
@@ -5217,7 +5423,8 @@
           "x": 6,
           "y": 0,
           "next": [
-            "f1"
+            "f1",
+            "wf_event"
           ],
           "enemy": {
             "nexus": 11,
@@ -5263,7 +5470,8 @@
           "x": 6,
           "y": 2,
           "next": [
-            "f1"
+            "f1",
+            "wf_event"
           ],
           "event": {
             "text": "A cracked shrine hums with old power.",
@@ -5442,6 +5650,52 @@
             "choose": "relic"
           },
           "description": "Final boss: every unit he summons is Titanic. At half health a Colossus joins him."
+        },
+        {
+          "id": "wf_trader",
+          "type": "trader",
+          "name": "The Mirror-Smith",
+          "trader": "base:trader_mirror_smith",
+          "description": "A smith of glass and starlight hammers out a copy of anything you lay on her anvil.",
+          "x": 6,
+          "y": 4,
+          "next": [
+            "f1",
+            "wf_event"
+          ]
+        },
+        {
+          "id": "wf_event",
+          "type": "event",
+          "name": "The Hanged Key",
+          "description": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+          "event": {
+            "text": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Take the key (a locked vault may open later)",
+                "flags": [
+                  "brass_key"
+                ],
+                "text": "The key is warm in your hand.",
+                "reward": {
+                  "gold": 5
+                }
+              },
+              {
+                "label": "Melt it down (15 gold)",
+                "reward": {
+                  "gold": 15
+                }
+              }
+            ]
+          },
+          "x": 7,
+          "y": 4,
+          "next": [
+            "g1"
+          ]
         }
       ],
       "xp": {
@@ -6269,7 +6523,8 @@
           "x": 4,
           "y": 0,
           "next": [
-            "d1"
+            "d1",
+            "wf_trader"
           ],
           "enemy": {
             "deck": "base:deck_hollow",
@@ -6288,7 +6543,8 @@
           "x": 4,
           "y": 2,
           "next": [
-            "d1"
+            "d1",
+            "wf_trader"
           ],
           "enemy": {
             "deck": "base:deck_sennet",
@@ -6405,6 +6661,18 @@
             "choose": "relic"
           },
           "description": "Boss: summons a Wisp every round."
+        },
+        {
+          "id": "wf_trader",
+          "type": "trader",
+          "name": "The Tide Broker",
+          "trader": "base:trader_tide_broker",
+          "description": "Trade one gift of the road for something rarer. The tide decides which.",
+          "x": 5,
+          "y": 4,
+          "next": [
+            "mid1"
+          ]
         }
       ],
       "xp": {
@@ -7292,7 +7560,8 @@
           "y": 0,
           "next": [
             "e1",
-            "e2"
+            "e2",
+            "wf_trader"
           ],
           "shop": {
             "cards": 4,
@@ -7307,7 +7576,8 @@
           "y": 2,
           "next": [
             "e1",
-            "e2"
+            "e2",
+            "wf_trader"
           ],
           "description": "A smith who only works on champions: choose an item for one of your champion cards.",
           "reward": {
@@ -7322,7 +7592,8 @@
           "x": 6,
           "y": 0,
           "next": [
-            "f1"
+            "f1",
+            "wf_event"
           ],
           "enemy": {
             "nexus": 11,
@@ -7368,7 +7639,8 @@
           "x": 6,
           "y": 2,
           "next": [
-            "f1"
+            "f1",
+            "wf_event"
           ],
           "event": {
             "text": "A cracked shrine hums with old power.",
@@ -7547,6 +7819,84 @@
             "choose": "relic"
           },
           "description": "Final boss: every unit he summons is Titanic. At half health a Colossus joins him."
+        },
+        {
+          "id": "wf_trader",
+          "type": "trader",
+          "name": "The Blood Scrivener",
+          "trader": "base:trader_blood_scrivener",
+          "description": "He writes in red and asks for ink from your own veins.",
+          "x": 6,
+          "y": 4,
+          "next": [
+            "f1",
+            "wf_event"
+          ]
+        },
+        {
+          "id": "wf_event",
+          "type": "event",
+          "name": "The Old Battlefield",
+          "description": "The dead here still stand guard over a fallen captain's treasure.",
+          "event": {
+            "text": "The dead here still stand guard over a fallen captain's treasure.",
+            "art": "event",
+            "options": [
+              {
+                "label": "Fight the guard (a battle for a relic)",
+                "fight": {
+                  "name": "Barrow Guard",
+                  "enemy": {
+                    "nexus": 8,
+                    "powers": [
+                      "base:power_thick_hide"
+                    ],
+                    "personality": "aggressive",
+                    "cards": [
+                      "base:steppe_hound",
+                      "base:steppe_hound",
+                      "base:steppe_hound",
+                      "base:scarred_veteran",
+                      "base:scarred_veteran",
+                      "base:scarred_veteran",
+                      "base:war_howl",
+                      "base:war_howl",
+                      "base:war_howl",
+                      "base:trial_pit",
+                      "base:trial_pit",
+                      "base:troll",
+                      "base:troll",
+                      "base:brute",
+                      "base:brute",
+                      "base:sanguine_rite",
+                      "base:sanguine_rite",
+                      "base:blood_tithe",
+                      "base:blood_tithe",
+                      "base:recruit",
+                      "base:recruit",
+                      "base:skirmisher",
+                      "base:skirmisher"
+                    ]
+                  },
+                  "reward": {
+                    "choose": "relic",
+                    "count": 2
+                  }
+                }
+              },
+              {
+                "label": "Pick over the edges (a card)",
+                "reward": {
+                  "choose": "card"
+                }
+              }
+            ]
+          },
+          "x": 7,
+          "y": 4,
+          "next": [
+            "g1"
+          ]
         }
       ],
       "xp": {
