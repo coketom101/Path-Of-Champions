@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_gilda",
+      "name": "Quartermaster (starter)",
+      "champion": "expansion1:gilda",
+      "format": "starter",
+      "cards": {
+        "expansion1:gilda": 2,
+        "expansion1:apprentice_fitter": 3,
+        "expansion1:kitted_veteran": 2,
+        "expansion1:grindstone_cart": 2,
+        "expansion1:masters_seal": 3,
+        "expansion1:quartermasters_crate": 2,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "expansion1:starter_peregrine",
+      "name": "Charm-Weaver (starter)",
+      "champion": "expansion1:peregrine",
+      "format": "starter",
+      "cards": {
+        "expansion1:peregrine": 2,
+        "expansion1:bead_stringer": 3,
+        "expansion1:four_leaf_pouch": 3,
+        "expansion1:lucky_hound": 2,
+        "expansion1:hedge_charmwife": 2,
+        "expansion1:lucky_streak": 2,
+        "base:recruit": 3,
+        "base:shieldbearer": 2,
+        "base:duelist": 3,
+        "base:troll": 3,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

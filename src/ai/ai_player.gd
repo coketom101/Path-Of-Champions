@@ -1064,6 +1064,16 @@ func _score_op(c, p, e, target, depth, source):
 			if u != null and not mine:
 				return -1.0
 			return (1.5 if u != null and u["equip"] != "" else 1.0) * float(w["equipment"])
+		"outfit":
+			# A card item on a unit already on the board: worth about a +1|+1 buff per rarity.
+			if u != null and not mine:
+				return -1.0
+			var ranks = {"common": 1.2, "rare": 2.0, "epic": 3.0, "legendary": 4.0}
+			return ranks.get(e.get("rarity", "common"), 1.2) if not c.players[p]["board"].is_empty() else -1.0
+		"hone":
+			return 1.0 * max(1, _amount(c, p, e, target)) if not c.players[p]["board"].is_empty() else 0.0
+		"talisman":
+			return 2.0 * max(1, _amount(c, p, e, target, "count")) if not c.players[p]["board"].is_empty() else -1.0
 	return 0.5
 
 # Removal on a small target is worth less to a patient style that saves it for threats.

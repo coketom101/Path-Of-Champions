@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_gilda",
+      "name": "Gilda Rivetbright",
+      "card": "expansion1:gilda",
+      "region": "Gearhaven",
+      "homeland": "Rivet Row",
+      "description": "Gilda kits out every soldier who walks past her stall, and she never stops improving what she handed out. Half the army is wearing her work; the other half is waiting for it to come back from sharpening.",
+      "playstyle": "midrange",
+      "themes": [
+        "equipment",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_gilda",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_quartermasters_ledger",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:apprentice_fitter",
+        "expansion1:masters_seal"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:apprentice_fitter",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Apprentice Fitters start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:kitted_veteran"
+            ]
+          },
+          "text": "Add a Kitted Veteran to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_quartermasters_ledger"
+            ]
+          },
+          "text": "Unlock the Quartermaster's Ledger relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:gilda",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:masters_seal",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Master's Seals start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:kitted_veteran",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Kitted Veterans start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_peregrine",
+      "name": "Peregrine Thimble",
+      "card": "expansion1:peregrine",
+      "region": "Hollowfen",
+      "homeland": "Thimblewick",
+      "description": "Peregrine sews charms into hems and pockets. Nobody knows what a charm will do until it is found, and that includes Peregrine, who considers this the best part.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "engine"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_peregrine",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_lucky_thimble",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:bead_stringer",
+        "expansion1:four_leaf_pouch"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bead_stringer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Bead-Stringers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:hedge_charmwife"
+            ]
+          },
+          "text": "Add a Hedge Charmwife to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_lucky_thimble"
+            ]
+          },
+          "text": "Unlock the Lucky Thimble relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:peregrine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:four_leaf_pouch",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Four-Leaf Pouches start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hedge_charmwife",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Hedge Charmwives start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

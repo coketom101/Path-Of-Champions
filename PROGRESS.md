@@ -862,3 +862,11 @@ Thomas asked for more adventures and more varied enemy encounters at every level
 
 ## Two more world adventures (2026-12-04, branch claude/project-thread-yws3oq)
 - With the adventures thread's new maps merged (PR 58), content/base/modes/worlds.json adds The Wildwater Road (Thornwild Ramble, Saltspire Shallows, Hollowfen Vigil; 2 stars) and The Iron Descent (Starweald Observatory, Iron March, Deep Forge, Blood Pits; 4 chapters, 5 stars). Test: pocs_systems test_longer_world_reaches_its_fourth_chapter.
+
+## Expansion 1 batch 4: Gilda and Peregrine (2026-12-04, branch claude/project-thread-tolslr)
+Two champions from Thomas's own ideas, designed fresh (design doc: Claude Doc "New champions and keywords: proposal").
+- Gilda Rivetbright (Gearhaven, Rivet Row): Outfit gives units on the board card items; Hone raises them common -> rare -> epic -> legendary every round; her allies get +1|+0 each round per epic or legendary item on the board. After a won battle each card's best ladder item stays on one copy in the deck for the adventure. Levels at 4 Hones.
+- Peregrine Thimble (Hollowfen, Thimblewick): shuffles Talismans into the deck. A Talisman drawn with an ally on board is used at once (free, replaced): it rolls a rarity and grants that rarity's stats and random keywords. Luck bends the odds; her six star powers chase epic and legendary rolls (pity, double rolls, a legendary for everyone). Levels at 3 rare-or-better rolls.
+- Engine: src/engine/item_rarity.gd; ops outfit, hone, talisman; triggers ally_honed, talisman_rolled; condition event_rarity_at_least; count fine_items; item fields ladder/upgrades_to; card fields talisman, talisman_magnet, talisman_bonus (schema, vocabulary, validators, describe, studio rarity picker, EFFECT_ENGINE.md, CONTENT_SCHEMA.md). AI scores the new ops.
+- Content: tools/expansion1_batch4.py -> content/packs/expansion1/<kind>/expansion1_batch4.json (16 ladder items, 15 cards, 2 relics, 12 star powers with all six stars). Art: 33 OpenAI pictures ($0.96; the four rarities of a ladder share one picture).
+- Tests: tests/suites/expansion1_batch4.gd (9 tests).

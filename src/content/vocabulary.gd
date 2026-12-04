@@ -2,7 +2,7 @@ extends RefCounted
 # Single in-game source for the effect-engine vocabulary. The studio's rule builder, the in-game
 # validator and the text generator read these tables; a test checks them against the JSON schema.
 # Param kinds: value, int, card, unit_card, keyword, duration, target, counter, scope, side, effects,
-# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power, zone.
+# options, card_type, string, condition, conditions, compare, percent, hand, pick, item, bool, power, zone, rarity.
 
 const TRIGGERS = {
 	"game_start": "At Game Start", "round_start": "Round Start", "round_end": "Round End",
@@ -27,6 +27,7 @@ const TRIGGERS = {
 	"ally_gains_stacks": "When an ally gains stacks of a keyword",
 	"on_struck": "When a unit strikes me (that unit is the striker)",
 	"ally_grafted": "When you Graft (that unit is the receiver)",
+	"ally_honed": "When an item on an ally is Honed (that unit)", "talisman_rolled": "When a Talisman lands on an ally (that unit)",
 }
 
 const TARGETS = {
@@ -46,11 +47,11 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained"]
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
-const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups"]
+const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
@@ -120,6 +121,9 @@ const OPS = {
 	"steal_card": {"params": {"from": "zone", "amount": "value"}, "required": [], "text": "Filch {amount}: steal from {from} into your hand"},
 	"recruit": {"params": {"count": "value", "max_cost": "value", "subtype": "string"}, "required": [], "text": "Recruit {count}: summon the first unit in your deck costing at most {max_cost} {subtype}"},
 	"volley": {"params": {"count": "value", "card": "unit_card", "power": "value"}, "required": ["count"], "text": "Volley {count}: summon {count} attacking Spectral Blades (+{power}|+0) that vanish after striking"},
+	"outfit": {"params": {"target": "target", "rarity": "rarity"}, "required": ["target"], "text": "Outfit {target} with a random {rarity} item"},
+	"hone": {"params": {"target": "target", "amount": "value", "each": "bool", "all_items": "bool"}, "required": [], "text": "Hone {amount} (raise the lowest-rarity item on {target} a rarity)"},
+	"talisman": {"params": {"count": "value", "luck": "value"}, "required": [], "text": "Talisman: roll a rarity and grant {count} allies its stats and keywords"},
 	"conjure": {"params": {"card_type": "card_type", "subtype": "string", "max_cost": "value"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
 }
 
@@ -141,6 +145,7 @@ const CONDITIONS = {
 	"compare": {"params": {"left": "value", "op": "compare", "right": "value"}, "required": ["left", "right"], "text": "{left} {op} {right}"},
 	"counter_at_least": {"params": {"counter": "counter", "value": "value", "scope": "scope"}, "required": ["counter", "value"], "text": "counter {counter} is at least {value}"},
 	"round_at_least": {"params": {"value": "int"}, "required": ["value"], "text": "it is round {value} or later"},
+	"event_rarity_at_least": {"params": {"rarity": "rarity"}, "required": ["rarity"], "text": "the Talisman or Hone reached {rarity} or better"},
 	"took_path": {"params": {"path": "string"}, "required": ["path"], "text": "your champion took the {path} path"},
 	"chance": {"params": {"percent": "percent"}, "required": ["percent"], "text": "{percent}% chance"},
 	"not": {"params": {"condition": "condition"}, "required": ["condition"], "text": "NOT ({condition})"},
@@ -233,6 +238,8 @@ static func default_param(kind) -> Variant:
 			return "cheapest"
 		"zone":
 			return "deck"
+		"rarity":
+			return "common"
 		"item":
 			return "base:item_whetstone"
 		"compare":

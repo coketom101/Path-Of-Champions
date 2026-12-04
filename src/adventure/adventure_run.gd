@@ -6,6 +6,7 @@ const Rng = preload("res://src/engine/rng.gd")
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const World = preload("res://src/adventure/world.gd")
+const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -719,6 +720,12 @@ func finish_combat(winner, nexus_left, persist = null):
 	for pw in state["powers"]:
 		if db.powers.has(pw):
 			_power_bonus(db.powers[pw].get("after_win", {}))
+	# Outfit (Gilda): the best ladder item each card wore stays on one copy of it for the rest of the adventure.
+	var kept = state["persist"].get("outfit", {})
+	for base_id in kept:
+		if db.items.has(kept[base_id]) and ItemRarity.keep_in_deck(db, state["deck"], base_id, kept[base_id]) != -1:
+			_log("Kept: %s on %s" % [db.items[kept[base_id]]["name"], db.cards.get(base_id, {}).get("name", base_id)])
+	state["persist"]["outfit"] = {}
 	_grant(current_node().get("reward", {}))
 	return true
 

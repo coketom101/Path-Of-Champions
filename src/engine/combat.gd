@@ -4,6 +4,7 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
+const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const MAX_BOARD = 6
 const MAX_HAND = 10
 const MAX_GEMS = 10
@@ -120,7 +121,7 @@ func _with_items(deck, list):
 # Adventure-wide counters and once-per-adventure uses travel in and out of a battle here.
 func _persist(src):
 	var out = src.duplicate(true)
-	for key in ["counters", "uses", "legacy"]:
+	for key in ["counters", "uses", "legacy", "outfit"]:
 		if typeof(out.get(key)) != TYPE_DICTIONARY:
 			out[key] = {}
 	return out
@@ -270,6 +271,16 @@ func _card_keywords(u, c, keep_stacks = false):
 	for kw in counts:
 		if is_stacking(kw):
 			u["stacks"][kw] = max(int(u["stacks"].get(kw, 0)), int(counts[kw]))
+
+# Hone (ItemRarity): an item on one of your units just went up to rarity r (1 rare .. 3 legendary).
+func honed(u, r):
+	_count(u["owner"], "hones", 1)
+	_broadcast(u["owner"], "ally_honed", {"event_unit": u["uid"], "rarity": r})
+
+# A Talisman (ItemRarity.use_talisman) landed on a unit with rarity r (0 common .. 3 legendary).
+func talisman_landed(p, u, r):
+	_count(p, "talismans", 1)
+	_broadcast(p, "talisman_rolled", {"event_unit": u["uid"], "rarity": r})
 
 # Rivalry: marks the strongest enemy (ties: the one played first) as this unit's Rival.
 func mark_rival(u):
@@ -1179,6 +1190,19 @@ func draw_card(p, quiet = false, wanted = ""):
 		if at == -1:
 			return
 	var id = pl["deck"].pop_at(at)
+	# Talismans are used the moment they are drawn (free, with an ally on board) and replaced with another draw.
+	# Opening hands and mulligans skip them: they go to the bottom of the deck.
+	if card(id).get("talisman", false) and (quiet or not pl["board"].is_empty()):
+		if quiet:
+			pl["deck"].append(id)
+			if pl["deck"].any(func(x): return not card(x).get("talisman", false)):
+				draw_card(p, quiet, wanted)
+			return
+		_count(p, "talismans_drawn", 1)
+		_log("P%d draws a Talisman" % p)
+		Effects.run_list(self, card(id).get("effects", []), {"player": p, "source": -1, "event_card": id}, 1)
+		draw_card(p, quiet, wanted)
+		return
 	if pl["hand"].size() < MAX_HAND:
 		pl["hand"].append(id)
 		if not quiet:
@@ -1321,6 +1345,15 @@ func conjure(p, card_type, subtype, max_cost):
 # (the best seen this adventure, capped). Kept in persist, so it carries to the next battle of the run.
 func _store_legacy():
 	for p in range(players.size()):
+		# Outfit: the best ladder item on each card is kept for the adventure (AdventureRun applies it after a win).
+		var best = ItemRarity.best_items(self, p)
+		if not best.is_empty():
+			var kept = players[p]["persist"].get("outfit", {})
+			for key in best:
+				var old_item = str(kept.get(key, ""))
+				if old_item == "" or ItemRarity.rank(db.items[best[key]].get("rarity")) > ItemRarity.rank(db.items.get(old_item, {}).get("rarity")):
+					kept[key] = best[key]
+			players[p]["persist"]["outfit"] = kept
 		for u in players[p]["board"]:
 			if not has_kw(u, "legacy"):
 				continue

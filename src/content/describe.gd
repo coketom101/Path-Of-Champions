@@ -71,6 +71,8 @@ static func effect(db, e) -> String:
 				shown = Vocab.PICKS.get(v if v != null else "cheapest", "?")
 			"zone":
 				shown = Vocab.ZONES.get(v if v != null else "deck", "?")
+			"rarity":
+				shown = str(v if v != null else "common")
 			"item":
 				shown = db.items[v]["name"] if db.items.has(v) else str(v)
 			"power":

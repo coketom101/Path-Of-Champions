@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "expansion1:item_whetstone_1",
+      "name": "Field Whetstone",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+1|+0. Hones into Honed Whetstone.",
+      "archetype": "outfit",
+      "ladder": "whetstone",
+      "power": 1,
+      "upgrades_to": "expansion1:item_whetstone_2"
+    },
+    {
+      "id": "expansion1:item_whetstone_2",
+      "name": "Honed Whetstone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+2|+0. Hones into Master's Whetstone.",
+      "archetype": "outfit",
+      "ladder": "whetstone",
+      "power": 2,
+      "upgrades_to": "expansion1:item_whetstone_3"
+    },
+    {
+      "id": "expansion1:item_whetstone_3",
+      "name": "Master's Whetstone",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+3|+0, Quick Attack. Hones into Heartforged Whetstone.",
+      "archetype": "outfit",
+      "ladder": "whetstone",
+      "power": 3,
+      "keywords": [
+        "quick_attack"
+      ],
+      "upgrades_to": "expansion1:item_whetstone_4"
+    },
+    {
+      "id": "expansion1:item_whetstone_4",
+      "name": "Heartforged Whetstone",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+4|+1, Quick Attack, Overwhelm.",
+      "archetype": "outfit",
+      "ladder": "whetstone",
+      "power": 4,
+      "health": 1,
+      "keywords": [
+        "quick_attack",
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "expansion1:item_gambeson_1",
+      "name": "Padded Gambeson",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+0|+2. Hones into Riveted Gambeson.",
+      "archetype": "outfit",
+      "ladder": "gambeson",
+      "health": 2,
+      "upgrades_to": "expansion1:item_gambeson_2"
+    },
+    {
+      "id": "expansion1:item_gambeson_2",
+      "name": "Riveted Gambeson",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+0|+3. Hones into Warden's Gambeson.",
+      "archetype": "outfit",
+      "ladder": "gambeson",
+      "health": 3,
+      "upgrades_to": "expansion1:item_gambeson_3"
+    },
+    {
+      "id": "expansion1:item_gambeson_3",
+      "name": "Warden's Gambeson",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+1|+4, Tough. Hones into Bastion Gambeson.",
+      "archetype": "outfit",
+      "ladder": "gambeson",
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "upgrades_to": "expansion1:item_gambeson_4"
+    },
+    {
+      "id": "expansion1:item_gambeson_4",
+      "name": "Bastion Gambeson",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+2|+5, Tough, Regeneration.",
+      "archetype": "outfit",
+      "ladder": "gambeson",
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "tough",
+        "regeneration"
+      ]
+    },
+    {
+      "id": "expansion1:item_spurs_1",
+      "name": "Tin Spurs",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+1|+1. Hones into Brass Spurs.",
+      "archetype": "outfit",
+      "ladder": "spurs",
+      "power": 1,
+      "health": 1,
+      "upgrades_to": "expansion1:item_spurs_2"
+    },
+    {
+      "id": "expansion1:item_spurs_2",
+      "name": "Brass Spurs",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+1|+1, Scout. Hones into Silver Spurs.",
+      "archetype": "outfit",
+      "ladder": "spurs",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "scout"
+      ],
+      "upgrades_to": "expansion1:item_spurs_3"
+    },
+    {
+      "id": "expansion1:item_spurs_3",
+      "name": "Silver Spurs",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+2|+2, Scout, Challenger. Hones into Starsteel Spurs.",
+      "archetype": "outfit",
+      "ladder": "spurs",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "scout",
+        "challenger"
+      ],
+      "upgrades_to": "expansion1:item_spurs_4"
+    },
+    {
+      "id": "expansion1:item_spurs_4",
+      "name": "Starsteel Spurs",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+3|+3, Scout, Challenger, Lifesteal.",
+      "archetype": "outfit",
+      "ladder": "spurs",
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "scout",
+        "challenger",
+        "lifesteal"
+      ]
+    },
+    {
+      "id": "expansion1:item_lantern_1",
+      "name": "Shuttered Lantern",
+      "rarity": "common",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+0|+1, Spirit. Hones into Signal Lantern.",
+      "archetype": "outfit",
+      "ladder": "lantern",
+      "health": 1,
+      "keywords": [
+        "spirit"
+      ],
+      "upgrades_to": "expansion1:item_lantern_2"
+    },
+    {
+      "id": "expansion1:item_lantern_2",
+      "name": "Signal Lantern",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+1|+1, Spirit, Impact. Hones into Watch Lantern.",
+      "archetype": "outfit",
+      "ladder": "lantern",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spirit",
+        "impact"
+      ],
+      "upgrades_to": "expansion1:item_lantern_3"
+    },
+    {
+      "id": "expansion1:item_lantern_3",
+      "name": "Watch Lantern",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+1|+2, Spirit, Impact, Fearsome. Hones into Lighthouse Lantern.",
+      "archetype": "outfit",
+      "ladder": "lantern",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "spirit",
+        "impact",
+        "fearsome"
+      ],
+      "upgrades_to": "expansion1:item_lantern_4"
+    },
+    {
+      "id": "expansion1:item_lantern_4",
+      "name": "Lighthouse Lantern",
+      "rarity": "legendary",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "text": "+2|+3, Spirit, Impact, Fearsome, Spellshield.",
+      "archetype": "outfit",
+      "ladder": "lantern",
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "spirit",
+        "impact",
+        "fearsome",
+        "spellshield"
+      ]
+    }
+  ]
+}

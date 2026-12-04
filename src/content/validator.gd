@@ -421,6 +421,8 @@ func _item(it, extra):
 	for key in ["power", "health", "cost", "countdown"]:
 		if it.has(key) and (not _is_int(it[key]) or abs(int(it[key])) > 9):
 			_err("%s must be a whole number from -9 to 9" % key)
+	if it.has("upgrades_to") and not _has(null, it["upgrades_to"], extra, "items"):
+		_err("upgrades_to: unknown item " + str(it["upgrades_to"]))
 	if it.has("countdown") and slots != ["landmark"]:
 		_err("countdown changes fit landmark items only")
 	for kw in it.get("keywords", []):
@@ -440,7 +442,7 @@ func _item(it, extra):
 	if it.has("champion") and not _has(null, it["champion"], extra, "champions"):
 		_err("unknown champion " + str(it["champion"]))
 	for key in it:
-		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype"]:
+		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to"]:
 			_err("unknown field " + str(key))
 
 func _power(p, extra):
@@ -1139,6 +1141,9 @@ func _param(kind, v, extra, depth):
 		"zone":
 			if not Vocab.ZONES.has(v):
 				_err("from must be one of " + str(Vocab.ZONES.keys()))
+		"rarity":
+			if not Vocab.RARITIES.has(v):
+				_err("rarity must be one of " + str(Vocab.RARITIES))
 		"item":
 			if not _has(null, v, extra, "items"):
 				_err("unknown item " + str(v))

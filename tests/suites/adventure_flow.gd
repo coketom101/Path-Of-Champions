@@ -398,10 +398,10 @@ func test_support_offer_panel_shows_armed_cards_and_hover():
 		var cid = offer["options"][i]
 		var panel = a.last_support_panels[i]
 		check(panel["champion"] == cid, "panel for " + cid)
-		var supports = db.champions[cid]["support_cards"].filter(func(x): return db.cards.has(x))
+		var supports = run.db.champions[cid]["support_cards"].filter(func(x): return run.db.cards.has(x))
 		check(panel["cards"].size() == supports.size(), "every support card shown for " + cid)
 		for pair in offer["support_items"].get(cid, []):
-			check(panel["cards"].any(func(x): return db.base_of(x) == pair[0] and x.contains(pair[1])), "support card shown with its item: " + str(pair))
+			check(panel["cards"].any(func(x): return run.db.base_of(x) == pair[0] and x.contains(pair[1])), "support card shown with its item: " + str(pair))
 	var panels = _all(ui).filter(func(n): return n.has_meta("support_champion") and not n.is_queued_for_deletion())
 	check(panels.size() == offer["options"].size(), "framed panels drawn: %d" % panels.size())
 	# Hovering a support card shows it large, with its item named in the details.
@@ -413,7 +413,7 @@ func test_support_offer_panel_shows_armed_cards_and_hover():
 	check(widget != null, "the armed card is a card widget in the panel")
 	if widget != null:
 		widget.mouse_entered.emit()
-		check(ui.inspect_text.contains(db.items[pair[1]]["name"]), "hover names the item: " + ui.inspect_text)
+		check(ui.inspect_text.contains(run.db.items[pair[1]]["name"]), "hover names the item: " + ui.inspect_text)
 		check(is_instance_valid(ui.inspect_panel) and ui.inspect_panel.visible, "hover shows the big preview")
 		# Clicking a support card picks that champion.
 		widget.pressed.emit()
