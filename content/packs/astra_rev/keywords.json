@@ -29,7 +29,7 @@
         {
           "effects": [
             {
-              "amount": 2,
+              "amount": 1,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -41,14 +41,14 @@
       ],
       "id": "astra_rev:rev_devotion",
       "name": "Devotion",
-      "text": "Attack: Awakening 2."
+      "text": "Attack: Awakening 1."
     },
     {
       "abilities": [
         {
           "effects": [
             {
-              "amount": 5,
+              "amount": 3,
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
@@ -60,14 +60,14 @@
       ],
       "id": "astra_rev:rev_sacrifice",
       "name": "Sacrifice",
-      "text": "When I am destroyed: Awakening 5."
+      "text": "When I am destroyed: Awakening 3."
     },
     {
       "abilities": [
         {
           "effects": [
             {
-              "amount": 3,
+              "amount": 1,
               "op": "heal",
               "target": "own_nexus"
             }
@@ -77,7 +77,7 @@
       ],
       "id": "astra_rev:rev_preservation",
       "name": "Preservation",
-      "text": "Round Start: Heal your Nexus 3."
+      "text": "Round Start: Heal your Nexus 1."
     }
   ],
   "schema_version": 1

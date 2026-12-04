@@ -3651,31 +3651,34 @@ func pack_game(d, deck0 = [], deck1 = []):
 func test_play_and_draw_counters_and_triggers():
 	var d = bundled_db()
 	var gm = pack_game(d)
-	var acolyte = gm.summon(0, "astra_torment:torment_acolyte")   # Torment: opponent plays/draws -> 1 to their Nexus
+	var acolyte = gm.summon(0, "astra_torment:torment_acolyte")   # Torment: the first enemy draw and overdraw each round -> 1 to their Nexus
 	gm.events.clear()
 	gm.priority = 1
 	gm.players[1]["hand"] = ["base:recruit", "base:recruit"]
 	var before = gm.players[1]["nexus"]
 	check(gm.apply({"type": "play", "player": 1, "index": 0}), "enemy plays a unit")
-	check(gm.players[1]["nexus"] == before - 1, "Torment hits the Nexus when the opponent plays a card")
+	check(gm.players[1]["nexus"] == before, "Torment (balanced) does not count plays")
 	check(gm.players[1]["counters"].get("cards_played", 0) == 1 and gm.players[0]["counters"].get("enemy_cards_played", 0) == 1, "played counters for both sides")
 	check(gm.players[0]["counters"].get("enemy_cards_played_round", 0) == 1, "round counter")
+	gm.draw_card(1, true)
+	gm._resolve_events()
+	check(gm.players[1]["nexus"] == before, "opening-hand draws do not count")
 	gm.draw_card(1)
 	gm._resolve_events()
-	check(gm.players[1]["nexus"] == before - 2, "Torment hits when the opponent draws")
+	check(gm.players[1]["nexus"] == before - 1, "Torment hits when the opponent draws")
+	gm.draw_card(1)
+	gm._resolve_events()
+	check(gm.players[1]["nexus"] == before - 1, "Torment hits only the first draw each round")
 	gm.players[1]["hand"] = []
 	for i in range(10):
 		gm.players[1]["hand"].append("base:recruit")
 	gm.draw_card(1)
 	gm._resolve_events()
-	check(gm.players[1]["nexus"] == before - 3, "Torment hits on an overdraw")
-	gm.draw_card(1, true)
-	gm._resolve_events()
-	check(gm.players[1]["nexus"] == before - 3, "opening-hand draws do not count")
+	check(gm.players[1]["nexus"] == before - 2, "Torment hits on an overdraw")
 	gm.players[1]["hand"] = []
 	gm._end_round()
 	check(not gm.players[0]["counters"].has("enemy_cards_played_round") and gm.players[0]["counters"].get("enemy_cards_played", 0) == 1, "round counters reset, battle counters stay")
-	# Chain Warden: when the opponent plays a unit, deal 2 to it.
+	# Chain Warden: the first time each round the opponent plays a unit, deal 1 to it.
 	var gm2 = pack_game(d)
 	gm2.summon(0, "astra_torment:torment_warden")
 	gm2.events.clear()
@@ -3683,7 +3686,7 @@ func test_play_and_draw_counters_and_triggers():
 	gm2.players[1]["hand"] = ["base:troll"]
 	gm2.apply({"type": "play", "player": 1, "index": 0})
 	var troll = gm2.players[1]["board"][0]
-	check(troll["damage"] == 2, "Chain Warden hits the unit just played (event unit)")
+	check(troll["damage"] == 1, "Chain Warden hits the unit just played (event unit)")
 	check(acolyte != null, "acolyte placed")
 	completed = true
 
@@ -3693,8 +3696,8 @@ func test_deck_cost_changes_named_draw_and_temporary_powers():
 	gm.players[0]["deck"].push_front("astra_rev:rev_eternus")
 	gm.players[0]["hand"] = ["astra_rev:rev_eternus", "astra_rev:rev_prayer"]
 	check(gm.apply({"type": "play", "player": 0, "index": 1}), "Ancient Prayer cast")
-	check(gm.card(gm.players[0]["hand"][0])["cost"] == 97, "Eternus in hand costs 3 less")
-	check(gm.card(gm.players[0]["deck"][0])["cost"] == 97, "Eternus in the deck costs 3 less too")
+	check(gm.card(gm.players[0]["hand"][0])["cost"] == 98, "Eternus in hand costs 2 less")
+	check(gm.card(gm.players[0]["deck"][0])["cost"] == 98, "Eternus in the deck costs 2 less too")
 	check(gm.card(gm.players[0]["deck"][1])["cost"] == 1, "other deck cards unchanged")
 	# Prophet of Revelation: draw an Eternus from the deck.
 	gm.players[0]["deck"].push_back("astra_rev:rev_eternus")
@@ -3704,13 +3707,13 @@ func test_deck_cost_changes_named_draw_and_temporary_powers():
 	gm.apply({"type": "play", "player": 0, "index": 0})
 	var drawn = gm.players[0]["hand"].filter(func(id): return d.base_of(id) == "astra_rev:rev_eternus")
 	check(drawn.size() == 1 and gm.players[0]["deck"].size() == deck_before - 1, "named draw takes Eternus from the deck")
-	check(gm.card(drawn[0])["cost"] <= 89, "drawn Eternus keeps its cost changes (Awakening 8 more)")
+	check(gm.card(drawn[0])["cost"] <= 93, "drawn Eternus keeps its cost changes (Awakening 5 more)")
 	var empty = Effects.new()
 	var nothing_deck = gm.players[0]["deck"].size()
 	Effects.run(gm, {"op": "draw", "amount": 1, "card": "astra_rev:rev_ritual"}, {"player": 0, "source": -1})
 	check(gm.players[0]["deck"].size() == nothing_deck and not gm.players[0]["decked"], "a named draw with no copy left draws nothing")
 	check(empty != null, "effects object")
-	# Painful Decision: the next enemy card played this round deals 3 to their Nexus, then the emblem ends.
+	# Painful Decision: the next enemy card played this round deals 1 to their Nexus, then the emblem ends.
 	var gm2 = pack_game(d)
 	gm2.players[0]["hand"] = ["astra_torment:torment_decision"]
 	gm2.apply({"type": "play", "player": 0, "index": 0})
@@ -3719,11 +3722,11 @@ func test_deck_cost_changes_named_draw_and_temporary_powers():
 	gm2.priority = 1
 	gm2.players[1]["hand"] = ["base:recruit", "base:recruit"]
 	gm2.apply({"type": "play", "player": 1, "index": 0})
-	check(gm2.players[1]["nexus"] == n - 3, "3 damage on the next enemy card")
+	check(gm2.players[1]["nexus"] == n - 1, "1 damage on the next enemy card")
 	check(not gm2.players[0]["powers"].has("astra_torment:power_torment_decision_e"), "the power removes itself")
 	gm2.priority = 1
 	gm2.apply({"type": "play", "player": 1, "index": 0})
-	check(gm2.players[1]["nexus"] == n - 3, "no damage after it ended")
+	check(gm2.players[1]["nexus"] == n - 1, "no damage after it ended")
 	# Eternal Suffering is unique: casting it twice gives one power.
 	var gm3 = pack_game(d)
 	for i in range(2):
@@ -3740,12 +3743,13 @@ func test_pack_keywords_with_abilities():
 	var u = gm.summon(0, "base:brute")
 	gm.events.clear()
 	u["damage"] = 3
-	gm.players[0]["hand"] = ["astra_elight:elight_mark"]   # Mark of Judgement: grant Judgement and Blessed and +2|+2
+	gm.players[0]["hand"] = ["astra_elight:elight_mark"]   # Mark of Judgement: grant Judgement and +1|+0
 	check(gm.apply({"type": "play", "player": 0, "index": 0, "target": u["uid"]}), "Mark of Judgement cast")
+	Effects.run(gm, {"op": "grant_keyword", "target": "chosen", "keyword": "astra_elight:blessed_keyword", "duration": "permanent"}, {"player": 0, "source": -1, "target": u["uid"]})
 	check(gm.has_kw(u, "astra_elight:blessed_keyword") and gm.has_kw(u, "astra_elight:judgement_keyword"), "keywords granted")
 	gm.players[0]["nexus"] = 10
 	gm._end_round()
-	check(u["damage"] == 1 and gm.players[0]["nexus"] >= 13, "Blessed (granted): Round Start heals the unit 2 and the Nexus 3")
+	check(u["damage"] == 2 and gm.players[0]["nexus"] >= 11, "Blessed (granted): Round Start heals the unit 1 and the Nexus 1")
 	gm.silence(u)
 	gm.players[0]["nexus"] = 10
 	gm._end_round()
@@ -3860,18 +3864,18 @@ func test_bundled_packs_and_pack_champions():
 	check(full.art_file("astra_elight:elight_aurelian").ends_with(".webp") and FileAccess.file_exists(full.art_file("astra_elight:elight_aurelian")), "art file")
 	var CardWidget = load("res://src/ui/card_widget.gd")
 	check(CardWidget.texture(full.art_file("astra_elight:elight_aurelian")) != null, "bundled WebP art loads")
-	# Malachar levels up after the opponent plays 8 cards.
+	# Malachar levels up after the opponent plays 10 cards.
 	var gm = pack_game(full)
 	var mal = gm.summon(0, "astra_torment:torment_king")
 	gm.events.clear()
-	for i in range(8):
+	for i in range(10):
 		gm.priority = 1
 		gm.players[1]["hand"] = ["base:spark"]
 		gm.players[1]["mana"] = 10
 		gm.apply({"type": "play", "player": 1, "index": 0, "target": mal["uid"]})
 		if gm.phase != "main":
 			break
-	check(mal["card"] == "astra_torment:torment_king_l2", "Malachar levels up after 8 enemy cards")
+	check(mal["card"] == "astra_torment:torment_king_l2", "Malachar levels up after 10 enemy cards")
 	# A full adventure battle with a pack champion.
 	var run = AdventureRun.new(full)
 	run.start(ADV, "astra_elight:champ_elight_aurelian", 3)
@@ -5562,4 +5566,47 @@ func test_sound_effects_in_play():
 	check(lines.size() >= 6 and lines.any(func(l): return l[0].contains("Kenney")), "the Credits screen lists the sound packs")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
+# ---------- Astralab balance (tools/balance_astralab.py) ----------
+# Aurelian, Malachar and Eternus each have six star powers, a signature relic, a constellation that gives them, and level rewards.
+func test_astralab_champions_have_stars_and_relics():
+	var d = bundled_db()
+	for champ in ["astra_torment:champ_torment_king", "astra_elight:champ_elight_aurelian", "astra_rev:champ_rev_eternus"]:
+		var c = d.champions[champ]
+		var relic = c.get("signature_relic", "")
+		check(d.relics.has(relic) and d.relics[relic].get("champion", "") == champ, champ + " has its signature relic")
+		var stars = d.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ)
+		check(stars.size() == 6, "%s has 6 star powers (%d)" % [champ, stars.size()])
+		var cons = d.constellations[champ.replace(":champ_", ":const_")]
+		var given = []
+		for n in cons["nodes"]:
+			if n.get("kind", "") == "star":
+				given.append_array(n["effect"].get("powers", []))
+		check(given.size() == 6 and stars.all(func(p): return given.has(p["id"])), champ + ": each of the six stars gives one of its star powers")
+		check(cons["nodes"].filter(func(n): return n["id"] == "s3")[0].get("replaces", "") == "s1", champ + ": 3 stars replaces the 1-star power")
+		check(c["level_rewards"].any(func(r): return r["reward"].get("relics", []).has(relic)), champ + ": a level unlocks the relic")
+	completed = true
+
+func test_astralab_star_powers_run():
+	var d = bundled_db()
+	var gm = Combat.new(d, 5)
+	var filler = []
+	for i in range(30):
+		filler.append("base:recruit")
+	gm.setup({"player": {"cards": filler, "powers": ["astra_elight:star_aurelian_3", "astra_rev:relic_sealbreaker_key", "astra_rev:star_eternus_1"]},
+		"enemy": {"cards": filler}, "sandbox": true})
+	gm.apply({"type": "mulligan", "player": 0, "indices": []})
+	gm.apply({"type": "mulligan", "player": 1, "indices": []})
+	var hand = gm.players[0]["hand"]
+	check(hand.has("astra_elight:elight_divine_blessing") and hand.has("astra_elight:elight_mark"), "Dawn Vow III creates its two cards: " + str(hand))
+	gm.players[0]["hand"].append("astra_rev:rev_eternus")
+	Effects.run(gm, {"op": "reduce_cost", "card": "astra_rev:rev_eternus", "cards": "hand", "deck": true, "amount": 0}, {"player": 0, "source": -1})
+	check(gm.card(gm.players[0]["hand"].back())["cost"] == 100, "Eternus added after Game Start keeps its base cost")
+	# Malachar's Weight of Chains heals once per round when the opponent draws.
+	var gm2 = pack_game(d)
+	gm2.players[0]["powers"].append("astra_torment:star_malachar_2")
+	gm2.players[0]["nexus"] = 10
+	gm2.draw_card(1)
+	gm2.draw_card(1)
+	gm2._resolve_events()
+	check(gm2.players[0]["nexus"] == 11, "Weight of Chains: heal 1, once per round")
 	completed = true

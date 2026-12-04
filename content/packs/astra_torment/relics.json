@@ -1,0 +1,28 @@
+{
+  "relics": [
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "card": "astra_torment:torment_chains",
+              "op": "create"
+            },
+            {
+              "amount": 1,
+              "op": "draw",
+              "side": "enemy"
+            }
+          ],
+          "trigger": "game_start"
+        }
+      ],
+      "champion": "astra_torment:champ_torment_king",
+      "id": "astra_torment:relic_thorned_diadem",
+      "name": "Thorned Diadem",
+      "rarity": "epic",
+      "text": "Malachar only. Game Start: Create a Chains of Agony in hand. Your opponent draws 1."
+    }
+  ],
+  "schema_version": 1
+}

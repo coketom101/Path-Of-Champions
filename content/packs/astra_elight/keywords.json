@@ -5,14 +5,9 @@
         {
           "effects": [
             {
-              "amount": 3,
+              "amount": 1,
               "op": "damage",
               "target": "enemy_nexus"
-            },
-            {
-              "amount": 2,
-              "op": "heal",
-              "target": "own_nexus"
             }
           ],
           "trigger": "on_attack"
@@ -20,19 +15,19 @@
       ],
       "id": "astra_elight:judgement_keyword",
       "name": "Judgement",
-      "text": "Attack: Deal 3 to the enemy Nexus and heal your Nexus 2."
+      "text": "Attack: Deal 1 to the enemy Nexus."
     },
     {
       "abilities": [
         {
           "effects": [
             {
-              "amount": 2,
+              "amount": 1,
               "op": "heal",
               "target": "self"
             },
             {
-              "amount": 3,
+              "amount": 1,
               "op": "heal",
               "target": "own_nexus"
             }
@@ -42,7 +37,7 @@
       ],
       "id": "astra_elight:blessed_keyword",
       "name": "Blessed",
-      "text": "Round Start: Heal me 2 and your Nexus 3."
+      "text": "Round Start: Heal me 1 and your Nexus 1."
     },
     {
       "abilities": [
@@ -50,9 +45,9 @@
           "effects": [
             {
               "duration": "permanent",
-              "health": 2,
+              "health": 0,
               "op": "buff",
-              "power": 2,
+              "power": 1,
               "target": "self"
             }
           ],
@@ -61,7 +56,7 @@
       ],
       "id": "astra_elight:conviction_keyword",
       "name": "Conviction",
-      "text": "Attack: Grant me +2/+2."
+      "text": "Attack: Grant me +1|+0."
     }
   ],
   "schema_version": 1

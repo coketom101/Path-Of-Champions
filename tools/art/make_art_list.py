@@ -55,6 +55,10 @@ OBJECT_LOOKS = {
     "base:relic_smouldering_quill": "a long feather quill whose tip glows like a live ember, wisps of smoke curling from it",
     "base:relic_faceted_lens": "a round cut-crystal lens in a brass rim, casting several small rainbows",
     "base:relic_reed_whistle": "a small carved reed whistle tied with green thread, a sprig of heather tucked into the knot",
+    # signature relics of the Astralab champions (tools/balance_astralab.py)
+    "astra_elight:relic_sunforged_censer": "a golden censer shaped like a small sun hanging from a chain, glowing incense smoke curling out",
+    "astra_torment:relic_thorned_diadem": "a dark iron circlet wrapped in thorned crimson chains, a faint red glow between the thorns",
+    "astra_rev:relic_sealbreaker_key": "an ornate silver key with a star-shaped bow, a cracked wax seal hanging from it on a ribbon",
     "base:relic_rime_pin": "a silver brooch pin crusted with frost, a tiny ice crystal at its head",
     "base:relic_glacier_shard": "a jagged pale blue shard of glacier ice bound in iron wire, cold mist rising from it",
     "base:relic_winters_hold": "a heavy iron gauntlet clenched around a ball of swirling snow and blue light",

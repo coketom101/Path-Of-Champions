@@ -1,4 +1,150 @@
 {
-  "powers": [],
+  "powers": [
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 5,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "game_start"
+        }
+      ],
+      "champion": "astra_rev:champ_rev_eternus",
+      "id": "astra_rev:star_eternus_1",
+      "kind": "star_power",
+      "name": "Patient Vigil I",
+      "rarity": "legendary",
+      "text": "Game Start: Awakening 5."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "ally_dies"
+        }
+      ],
+      "champion": "astra_rev:champ_rev_eternus",
+      "id": "astra_rev:star_eternus_2",
+      "kind": "star_power",
+      "name": "Martyr's Due",
+      "rarity": "legendary",
+      "text": "When an ally dies, Awakening 2."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 10,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            },
+            {
+              "card": "astra_rev:rev_prayer",
+              "op": "create"
+            }
+          ],
+          "trigger": "game_start"
+        }
+      ],
+      "champion": "astra_rev:champ_rev_eternus",
+      "id": "astra_rev:star_eternus_3",
+      "kind": "star_power",
+      "name": "Patient Vigil III",
+      "rarity": "legendary",
+      "text": "Game Start: Awakening 10 and create an Ancient Prayer in hand."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": 2,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "round_end"
+        }
+      ],
+      "champion": "astra_rev:champ_rev_eternus",
+      "id": "astra_rev:star_eternus_4",
+      "kind": "star_power",
+      "name": "Turning Ages",
+      "rarity": "legendary",
+      "text": "Round End: Awakening 2."
+    },
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "duration": "permanent",
+              "health": 2,
+              "op": "buff",
+              "power": 0,
+              "target": "event_unit"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          },
+          "trigger": "ally_summoned"
+        }
+      ],
+      "champion": "astra_rev:champ_rev_eternus",
+      "id": "astra_rev:star_eternus_5",
+      "kind": "star_power",
+      "name": "Wardens of the Seal",
+      "rarity": "legendary",
+      "text": "The first time you summon an ally each round, grant it +0|+2."
+    },
+    {
+      "abilities": [
+        {
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 6
+            }
+          ],
+          "effects": [
+            {
+              "amount": 5,
+              "card": "astra_rev:rev_eternus",
+              "cards": "hand",
+              "deck": true,
+              "op": "reduce_cost"
+            }
+          ],
+          "trigger": "round_start"
+        }
+      ],
+      "champion": "astra_rev:champ_rev_eternus",
+      "id": "astra_rev:star_eternus_6",
+      "kind": "star_power",
+      "name": "The Last Revelation",
+      "rarity": "legendary",
+      "text": "Round Start: From round 6, Awakening 5."
+    }
+  ],
   "schema_version": 1
 }

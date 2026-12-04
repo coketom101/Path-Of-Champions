@@ -1,5 +1,6 @@
 {
   "author": "Custom fan pack",
+  "balance": "Balanced for the base roster by tools/balance_astralab.py (see BALANCE_ASTRALAB.md).",
   "credits": "Original custom card designs.",
   "dependencies": [
     "base"
@@ -8,5 +9,5 @@
   "id": "astra_torment",
   "name": "Reign of Torment",
   "source": "Astralab pack reign_of_torment",
-  "version": "4"
+  "version": "5"
 }

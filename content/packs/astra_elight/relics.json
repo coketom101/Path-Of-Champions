@@ -1,0 +1,23 @@
+{
+  "relics": [
+    {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "card": "astra_elight:elight_retribution",
+              "op": "create"
+            }
+          ],
+          "trigger": "game_start"
+        }
+      ],
+      "champion": "astra_elight:champ_elight_aurelian",
+      "id": "astra_elight:relic_sunforged_censer",
+      "name": "Sunforged Censer",
+      "rarity": "epic",
+      "text": "Aurelian only. Game Start: Create a Holy Retribution in hand."
+    }
+  ],
+  "schema_version": 1
+}

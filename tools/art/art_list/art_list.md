@@ -1,6 +1,6 @@
 # Art list
 
-461 pictures: 245 cards, 66 relics, 107 powers, 36 items, 7 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+482 pictures: 245 cards, 69 relics, 125 powers, 36 items, 7 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -934,11 +934,68 @@
 - **The Rift Below** (adventure) - `art/adventures/base--adv_rift_below.png`
   epic wide fantasy landscape, the rift below, a winding road through it toward a distant stronghold, a great watching eye, violet colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 
+## Relics (generate at 1024x1024)
+
+- **Sunforged Censer** (relic) - `art/relics/astra_elight--relic_sunforged_censer.png`
+  fantasy object illustration of a magical relic: a golden censer shaped like a small sun hanging from a chain, glowing incense smoke curling out, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+
 ## Powers (generate at 1024x1024)
 
+- **Choir Ascendant** (power) - `art/powers/astra_elight--star_aurelian_5.png`
+  fantasy object illustration of an emblem of a mystical power called choir ascendant, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Dawn Vow I** (power) - `art/powers/astra_elight--star_aurelian_1.png`
+  fantasy object illustration of an emblem of a mystical power called dawn vow i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Dawn Vow III** (power) - `art/powers/astra_elight--star_aurelian_3.png`
+  fantasy object illustration of an emblem of a mystical power called dawn vow iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lantern of Mercy** (power) - `art/powers/astra_elight--star_aurelian_2.png`
+  fantasy object illustration of an emblem of a mystical power called lantern of mercy, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **The Eternal Verdict** (power) - `art/powers/astra_elight--star_aurelian_6.png`
+  fantasy object illustration of an emblem of a mystical power called the eternal verdict, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Unbroken Faith** (power) - `art/powers/astra_elight--star_aurelian_4.png`
+  fantasy object illustration of an emblem of a mystical power called unbroken faith, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+
+## Relics (generate at 1024x1024)
+
+- **Sealbreaker Key** (relic) - `art/relics/astra_rev--relic_sealbreaker_key.png`
+  fantasy object illustration of a magical relic: an ornate silver key with a star-shaped bow, a cracked wax seal hanging from it on a ribbon, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+
+## Powers (generate at 1024x1024)
+
+- **Martyr's Due** (power) - `art/powers/astra_rev--star_eternus_2.png`
+  fantasy object illustration of an emblem of a mystical power called martyr's due, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Patient Vigil I** (power) - `art/powers/astra_rev--star_eternus_1.png`
+  fantasy object illustration of an emblem of a mystical power called patient vigil i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Patient Vigil III** (power) - `art/powers/astra_rev--star_eternus_3.png`
+  fantasy object illustration of an emblem of a mystical power called patient vigil iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **The Last Revelation** (power) - `art/powers/astra_rev--star_eternus_6.png`
+  fantasy object illustration of an emblem of a mystical power called the last revelation, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Turning Ages** (power) - `art/powers/astra_rev--star_eternus_4.png`
+  fantasy object illustration of an emblem of a mystical power called turning ages, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wardens of the Seal** (power) - `art/powers/astra_rev--star_eternus_5.png`
+  fantasy object illustration of an emblem of a mystical power called wardens of the seal, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+
+## Relics (generate at 1024x1024)
+
+- **Thorned Diadem** (relic) - `art/relics/astra_torment--relic_thorned_diadem.png`
+  fantasy object illustration of a magical relic: a dark iron circlet wrapped in thorned crimson chains, a faint red glow between the thorns, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+
+## Powers (generate at 1024x1024)
+
+- **Cruel Tithe I** (power) - `art/powers/astra_torment--star_malachar_1.png`
+  fantasy object illustration of an emblem of a mystical power called cruel tithe i, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Cruel Tithe III** (power) - `art/powers/astra_torment--star_malachar_3.png`
+  fantasy object illustration of an emblem of a mystical power called cruel tithe iii, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Curse of Silence** (power) - `art/powers/astra_torment--power_torment_silence_e.png`
   fantasy object illustration of an emblem of a mystical power called curse of silence, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Endless Torment** (power) - `art/powers/astra_torment--star_malachar_6.png`
+  fantasy object illustration of an emblem of a mystical power called endless torment, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Eternal Suffering** (power) - `art/powers/astra_torment--power_torment_eternal_e.png`
   fantasy object illustration of an emblem of a mystical power called eternal suffering, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Painful Decision** (power) - `art/powers/astra_torment--power_torment_decision_e.png`
   fantasy object illustration of an emblem of a mystical power called painful decision, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Rack and Ruin** (power) - `art/powers/astra_torment--star_malachar_4.png`
+  fantasy object illustration of an emblem of a mystical power called rack and ruin, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Spiteful Court** (power) - `art/powers/astra_torment--star_malachar_5.png`
+  fantasy object illustration of an emblem of a mystical power called spiteful court, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Weight of Chains** (power) - `art/powers/astra_torment--star_malachar_2.png`
+  fantasy object illustration of an emblem of a mystical power called weight of chains, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text

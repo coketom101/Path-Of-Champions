@@ -10,16 +10,9 @@
               "target": "enemy_nexus"
             }
           ],
-          "trigger": "enemy_plays"
-        },
-        {
-          "effects": [
-            {
-              "amount": 1,
-              "op": "damage",
-              "target": "enemy_nexus"
-            }
-          ],
+          "restriction": {
+            "per_round": 1
+          },
           "trigger": "enemy_draws"
         },
         {
@@ -30,12 +23,15 @@
               "target": "enemy_nexus"
             }
           ],
+          "restriction": {
+            "per_round": 1
+          },
           "trigger": "enemy_overdraws"
         }
       ],
       "id": "astra_torment:torment_keyword",
       "name": "Torment",
-      "text": "Whenever your opponent plays, draws or overdraws a card, deal 1 damage to their Nexus."
+      "text": "Each round, the first card your opponent draws and the first card they overdraw each deal 1 to their Nexus."
     }
   ],
   "schema_version": 1
