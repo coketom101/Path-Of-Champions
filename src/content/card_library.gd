@@ -35,6 +35,8 @@ func _build_regions():
 			continue
 		var owned = []
 		var todo = [str(ch.get("card", ""))]
+		for form in ch.get("forms", []):
+			todo.append(str(form))
 		var guard = 0
 		# Every form, including each branch of a level_paths champion.
 		while not todo.is_empty() and guard < 20:
@@ -44,6 +46,8 @@ func _build_regions():
 				continue
 			owned.append(card)
 			todo.append_array(CardDB.level_forms(db.cards[card]))
+		if str(ch.get("champion_spell", "")) != "":
+			owned.append(str(ch["champion_spell"]))
 		var deck = db.decks.get(ch.get("starter_deck", ""), {})
 		for entry in deck.get("cards", {}):
 			owned.append(str(entry))

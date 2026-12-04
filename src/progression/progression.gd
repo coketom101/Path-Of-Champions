@@ -96,13 +96,17 @@ func rewards_at(champ_id, lvl):
 # Everything a champion's level gives at the start of an adventure.
 func start_bonuses(champ_id):
 	var lvl = level(champ_id)
-	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "revives": 0, "rerolls": 0, "relic_slots": int(template(champ_id).get("base_relic_slots", 1)),
-		"powers": [], "cards": [], "items": []}
 	var sources = []
 	for e in all_rewards(champ_id):
 		if int(e["level"]) <= lvl:
 			sources.append(e["reward"])
 	sources.append_array(constellation_effects(champ_id))
+	return combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
+
+# Adds up level rewards and star effects (the studio's champion playtest uses this too).
+static func combine_bonuses(sources, base_relic_slots = 1):
+	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "revives": 0, "rerolls": 0, "relic_slots": base_relic_slots,
+		"powers": [], "cards": [], "items": []}
 	for r in sources:
 		for key in ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls"]:
 			b[key] += int(r.get(key, 0))

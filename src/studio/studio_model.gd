@@ -184,14 +184,52 @@ func duplicate_entry(kind, id):
 	pack[kind][e["id"]] = e
 	return e["id"]
 
-# Replaces a custom entry with an edited version. Changing the id renames it.
+# Replaces a custom entry with an edited version. Changing the id renames it, and every reference to the
+# old id in the pack follows (a champion's constellation, relic and star powers keep pointing at it).
 func update(kind, old_id, entry):
-	if not pack[kind].has(old_id):
+	return batch([[kind, old_id, entry]])
+
+# Several changes as one undo step. Each change is [kind, old_id, entry]: old_id "" adds the entry,
+# entry null deletes old_id. Fails (and changes nothing) if an edited or deleted entry is not in the pack.
+func batch(changes):
+	for ch in changes:
+		if ch[1] != "" and not pack[ch[0]].has(ch[1]):
+			return false
+	if changes.is_empty():
 		return false
 	_snapshot()
-	pack[kind].erase(old_id)
-	pack[kind][entry["id"]] = entry.duplicate(true)
+	var renames = {}
+	for ch in changes:
+		var k = ch[0]
+		if ch[1] != "":
+			pack[k].erase(ch[1])
+		if ch[2] != null:
+			var e = ch[2].duplicate(true)
+			pack[k][e["id"]] = e
+			if ch[1] != "" and ch[1] != e["id"]:
+				renames[ch[1]] = e["id"]
+	if not renames.is_empty():
+		for k in KINDS:
+			for id in pack[k].keys():
+				pack[k][id] = remap_ids(pack[k][id], renames)
 	return true
+
+# A deep copy of `v` with every string (and dictionary key) found in `ids` replaced by its new id.
+static func remap_ids(v, ids):
+	match typeof(v):
+		TYPE_STRING:
+			return ids.get(v, v)
+		TYPE_ARRAY:
+			var out = []
+			for x in v:
+				out.append(remap_ids(x, ids))
+			return out
+		TYPE_DICTIONARY:
+			var out = {}
+			for key in v:
+				out[ids.get(key, key) if typeof(key) == TYPE_STRING else key] = remap_ids(v[key], ids)
+			return out
+	return v
 
 func delete(kind, id):
 	if not pack[kind].has(id):
@@ -240,11 +278,56 @@ func validate_all():
 	return errors
 
 # ---------- import / export ----------
-func export_to(path):
+func export_to(path, only = {}):
 	var bundle = {"format": "poc-pack", "schema_version": 1, "id": PACK_ID, "content": {}}
 	for kind in KINDS:
-		bundle["content"][kind] = pack[kind].values()
+		var list = []
+		for id in pack[kind]:
+			if only.is_empty() or only.get(kind, []).has(id):
+				list.append(pack[kind][id])
+		bundle["content"][kind] = list
+	# Pictures the cards use travel inside the file (base64), so a shared pack keeps its art.
+	var images = {}
+	for e in bundle["content"]["cards"]:
+		var img = image_of(e)
+		if img != "" and FileAccess.file_exists("%s/%s" % [dir(), img]):
+			images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [dir(), img]))
+	if not images.is_empty():
+		bundle["images"] = images
 	return _write(path, bundle)
+
+static func image_of(card):
+	var look = card.get("art", {})
+	return str(look.get("image", "")) if typeof(look) == TYPE_DICTIONARY else ""
+
+# Pictures from an imported file: only pack image paths (images/<name>.png|jpg|jpeg|webp), at most 8 MB each,
+# and only files that really decode as a picture are written.
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024
+func _import_images(images, errors):
+	if typeof(images) != TYPE_DICTIONARY:
+		return
+	for path in images:
+		if not Validator.valid_image_path(path) or typeof(images[path]) != TYPE_STRING:
+			errors.append("Picture skipped: " + str(path))
+			continue
+		var bytes = Marshalls.base64_to_raw(images[path])
+		if bytes.is_empty() or bytes.size() > MAX_IMAGE_BYTES or not _is_picture(bytes, path.get_extension()):
+			errors.append("Picture skipped: " + str(path))
+			continue
+		DirAccess.make_dir_recursive_absolute("%s/images" % dir())
+		var f = FileAccess.open("%s/%s" % [dir(), path], FileAccess.WRITE)
+		if f != null:
+			f.store_buffer(bytes)
+			f.close()
+
+static func _is_picture(bytes, ext):
+	var img = Image.new()
+	var err = ERR_FILE_UNRECOGNIZED
+	match ext.to_lower():
+		"png": err = img.load_png_from_buffer(bytes)
+		"jpg", "jpeg": err = img.load_jpg_from_buffer(bytes)
+		"webp": err = img.load_webp_from_buffer(bytes)
+	return err == OK and not img.is_empty()
 
 # Imports a bundle as untrusted content: every entry is validated; nothing is executed.
 # Entries whose id exists already are skipped unless `replace` is true. Returns {added, skipped, errors}.
@@ -274,6 +357,7 @@ func import_from(path, replace = false):
 		merged[kind].merge(incoming[kind], replace)
 	var v = Validator.new(db)
 	_snapshot()
+	_import_images(data.get("images", {}), result["errors"])
 	for kind in KINDS:
 		for id in incoming[kind]:
 			if pack[kind].has(id) and not replace:

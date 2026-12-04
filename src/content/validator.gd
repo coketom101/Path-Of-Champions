@@ -501,6 +501,47 @@ func _champion(c, extra):
 		_err("at most 6 support cards")
 	for cid in support:
 		_card_ref(cid, extra)
+	# Studio champion fields: the champion spell and extra forms (stances, transformations) beyond level-ups.
+	if str(c.get("champion_spell", "")) != "":
+		_card_ref(c["champion_spell"], extra)
+		var sp = db.cards.get(c["champion_spell"], extra.get("cards", {}).get(c["champion_spell"], {}))
+		if not sp.is_empty() and sp.get("type", "") != "spell":
+			_err("the champion spell must be a spell")
+	var forms = _ids_list(c.get("forms", []), "forms")
+	if forms.size() > 8:
+		_err("at most 8 extra forms")
+	for cid in forms:
+		_card_ref(cid, extra, true)
+	for key in ["region", "homeland", "description"]:
+		if c.has(key) and (typeof(c[key]) != TYPE_STRING or c[key].length() > 300):
+			_err(key + " must be text (up to 300 letters)")
+	var unlock = c.get("unlock", {})
+	if typeof(unlock) != TYPE_DICTIONARY:
+		_err("unlock must be an object")
+	else:
+		for k in unlock:
+			if not k in ["adventures_won", "champion_level"]:
+				_err("unknown unlock rule " + str(k))
+		if unlock.has("adventures_won") and not _int_range(unlock["adventures_won"], 0, 999):
+			_err("unlock adventures_won must be 0 to 999")
+		var need = unlock.get("champion_level", {})
+		if typeof(need) != TYPE_DICTIONARY:
+			_err("unlock champion_level must be {champion id: level}")
+		else:
+			for other in need:
+				if other == c.get("id", "") or not _has(null, other, extra, "champions"):
+					_err("unlock needs an unknown champion " + str(other))
+				elif not _int_range(need[other], 1, 50):
+					_err("unlock champion level must be 1 to 50")
+	var rewards = c.get("level_rewards", [])
+	for r in _ids_list(rewards, "level rewards"):
+		if typeof(r) != TYPE_DICTIONARY or typeof(r.get("reward")) != TYPE_DICTIONARY:
+			_err("each level reward needs a level and a reward")
+			continue
+		var w = "level %s reward" % str(r.get("level", "?"))
+		if not _int_range(r.get("level", 0), 2, 50):
+			_err(w + ": level must be 2 to 50")
+		_star_effect(r["reward"], w, extra)
 
 func _is_power(id, extra):
 	return _has(null, id, extra, "powers") or _has(null, id, extra, "relics")

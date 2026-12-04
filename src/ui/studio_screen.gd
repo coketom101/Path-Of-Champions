@@ -12,6 +12,7 @@ const CardDB = preload("res://src/engine/card_db.gd")
 const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
 	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
+const StudioChampion = preload("res://src/ui/studio_champion.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
 	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion"}
@@ -32,10 +33,13 @@ var io_path = "user://exports/my_content.json"
 var graph_node = ""     # selected star or stop in the graph editors
 var link_mode = false
 var canvas = null       # the graph editor on screen (tests drive it)
+var champ = null        # the champion workshop page (src/ui/studio_champion.gd)
+var return_to = []      # [kind, id] to go back to after opening a champion's part in its own editor
 
 func _init(main_ui):
 	ui = main_ui
 	model = StudioModel.new(ui.db, ui.packs_root)
+	champ = StudioChampion.new(self)
 
 func db():
 	return ui.db
@@ -96,6 +100,9 @@ func _toolbar(page):
 	row.add_theme_constant_override("separation", 14)
 	page.add_child(row)
 	UITheme.back(_btn(row, "Back", on_back)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if not return_to.is_empty() and model.get_entry(return_to[0], return_to[1]) != null:
+		var back_name = str(model.get_entry(return_to[0], return_to[1]).get("name", return_to[1]))
+		_bar(row, "Back to " + back_name, go_back).custom_minimum_size.x = 160
 	var title = ui._add_label(row, "STUDIO", 30)
 	UITheme.heading(title, 34, UITheme.GOLD, 6, 700)
 	var status = ui._add_label(row, "UNSAVED CHANGES" if model.dirty else "SAVED", 11)
@@ -209,6 +216,12 @@ func _editor_panel(cols):
 	if selected == "":
 		ui._add_label(form, "Pick something on the left, or press New to make your own.\nBase content is read-only: press Duplicate to make an editable copy.", 15)
 		return
+	if kind == "champions":
+		if model.is_custom(kind, selected):
+			champ.form(form)
+		else:
+			champ.base_form(form)
+		return
 	if not model.is_custom(kind, selected):
 		ui._add_label(form, "This is base content (read-only). Press Duplicate to make an editable copy in your pack.", 14, UITheme.GOLD)
 		ui._add_label(form, JSON.stringify(model.get_entry(kind, selected), "  "), 12, UITheme.DIM)
@@ -244,6 +257,9 @@ func _preview_panel(cols):
 	panel.add_child(v)
 	UITheme.caption(ui._add_label(v, "PREVIEW", 12))
 	if selected == "":
+		return
+	if kind == "champions":
+		champ.preview(v)
 		return
 	var e = model.get_entry(kind, selected)
 	if kind == "cards" or kind in ["powers", "relics", "items"]:
@@ -320,6 +336,7 @@ func _preview_info(e):
 # ---------- actions ----------
 func select_kind(k):
 	kind = k
+	return_to = []
 	selected = ""
 	graph_node = ""
 	link_mode = false
@@ -337,7 +354,7 @@ func select_entry(id):
 
 func on_new():
 	graph_node = ""
-	selected = model.create(kind)
+	selected = champ.kit.create() if kind == "champions" else model.create(kind)
 	working = model.get_entry(kind, selected).duplicate(true)
 	note = "Created %s." % selected
 	show()
@@ -345,12 +362,25 @@ func on_new():
 func on_duplicate():
 	if selected == "":
 		return
-	selected = model.duplicate_entry(kind, selected)
+	if kind == "champions":
+		var from = selected
+		selected = champ.kit.duplicate(selected)
+		note = "Copied the whole champion (%d parts) into your pack." % champ.kit.part_count(selected) if selected != "" else "Nothing to copy."
+		if selected == "":
+			selected = from
+	else:
+		selected = model.duplicate_entry(kind, selected)
+		note = "Copied into your pack as %s." % selected
 	working = model.get_entry(kind, selected).duplicate(true)
-	note = "Copied into your pack as %s." % selected
 	show()
 
 func on_delete():
+	if kind == "champions" and model.is_custom(kind, selected):
+		var n = champ.kit.delete(selected)
+		note = "Deleted %s and %d of its parts (Undo brings them back)." % [selected, n - 1]
+		selected = ""
+		show()
+		return
 	if model.delete(kind, selected):
 		note = "Deleted %s." % selected
 		selected = ""
@@ -383,12 +413,31 @@ func on_save():
 func on_back():
 	ui.show_menu()
 
+# Opens one of a champion's parts (a form card, a constellation) in its own editor, with a way back.
+func open_part(part_kind, id):
+	var back = [kind, selected]
+	select_kind(part_kind)
+	return_to = back
+	if model.get_entry(part_kind, id) != null:
+		select_entry(id)
+
+func go_back():
+	var back = return_to
+	select_kind(back[0])
+	if model.get_entry(back[0], back[1]) != null:
+		select_entry(back[1])
+
 func _can_playtest():
+	if kind == "champions":
+		return selected != "" and model.is_custom(kind, selected) and champ.kit.check(selected)["errors"].is_empty()
 	return selected != "" and kind in ["encounters", "cards", "adventures"] and model.validate_entry(kind, model.get_entry(kind, selected)).is_empty()
 
 # Encounters start as they are; a card gets a quick test battle with 6 copies in a basic deck.
 func on_playtest():
 	if not _can_playtest():
+		return
+	if kind == "champions":
+		champ.playtest()
 		return
 	model.save_pack()
 	ui.reload_content()
@@ -425,7 +474,10 @@ func commit():
 	var old = selected
 	if kind == "cards":
 		_fix_card_shape(working)
-	if not model.update(kind, old, working):
+	if kind == "champions" and model.is_custom(kind, old):
+		if not champ.commit(old):
+			return
+	elif not model.update(kind, old, working):
 		return
 	selected = working.get("id", old)
 	show()

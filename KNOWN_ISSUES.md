@@ -95,3 +95,9 @@
 ## Regional starter decks (2026-12-04)
 - Adventure sim outliers at Ashen Road level 10 (60 runs, after the starter rework; all were outliers before it too): Sefa 51 and Oren 42 wins are high; Varek 5, Tamsin 6, Hollis 6 and Mirela 7 are low. Their decks or kits need their own tuning pass.
 - Rosalind and Hesper starters have no regional cards yet (the champion thread owns them).
+
+## Champion editor (2026-12-04)
+- The champion spell is a normal spell card that the editor puts in the starting deck; the engine gives it no special rule (for example it is not created in hand at Game Start).
+- A picture replaced under the same file name can show the old picture until the game restarts in places that cached it (the studio clears the cache for the champion's own cards).
+- Deleting a champion keeps parts that other content still uses; a kept constellation or relic that names the deleted champion then shows as a problem until it is removed or re-pointed.
+- The page was checked in screenshots at 1280x800 only.
