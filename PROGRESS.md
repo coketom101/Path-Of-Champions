@@ -315,6 +315,6 @@ Thomas asked for an art list and a free AI art tool.
 ## Version 0.30 (2026-12-04): relics and card items doubled
 - 31 new relics (62 in all) and 18 new card items (36 in all), designed fresh around the archetypes: frostbite, self-damage, spells, equipment and forge, countdowns and landmarks, swarm, revive, deck-burn, discard and elusive tempo, plus a few universal ones. Relics: 10 common, 10 rare, 8 epic, 3 legendary. Items: 4 common, 8 rare, 4 epic, 2 legendary. Each carries an "archetype" tag. Every new relic joins every adventure's relic pool; items are offered from the full item list as before. Source: tools/relics_items_batch1.py.
 - Card items can now have their own pictures (art/items/<id>), shown as an icon above each item offer and in the studio preview; Settings counts them. The studio preview also shows relic and power pictures.
-- The art list has 416 rows; the 67 new ones (31 relics, all 36 items) each have a hand-written object description and went to the art thread for a low-quality batch.
+- The art list has 416 rows; the 67 new ones (31 relics, all 36 items) each have a hand-written object description. They were painted at low quality to save cost ($1.70 in all), shrunk to 512 and ship in art/relics and art/items (kept out of git like the other pictures).
 - Verified: 2847 checks, 0 failures, 179 tests; Python 24 passed.
 
