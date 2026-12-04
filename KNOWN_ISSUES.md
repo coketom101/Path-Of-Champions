@@ -173,3 +173,7 @@
 - A relic's upgraded text is made by swapping its numbers; when one number means two things the text lists the changes instead ("Upgraded: 2 -> 3").
 - World adventures reuse the existing adventures as chapters, so each chapter repeats its opening (power pick, one battle, support champion). The new adventures from the adventures thread can be added as chapters in content/base/modes/worlds.json once they merge.
 - The Weekly Cache counts finished adventure and mode runs only (not single battles or tournaments). Caches pile up to four; older ones open themselves (relic picks take the first choice).
+
+## Bug sweep (2026-12-04, polish thread)
+- The studio model reads base content only after a reload (main.reload_content sets studio.model.db = base_db) but was created with the full game content, so bundled pack entries show in the studio list only until the first save or reload. The pickers now list only what the model can read; making the studio see bundled packs throughout is a design choice left open.
+- tools/monkey.gd presses buttons through their signals, so it does not test real touch or mouse input (tools/touch_check.gd does).

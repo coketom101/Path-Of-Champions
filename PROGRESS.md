@@ -821,6 +821,7 @@ Thomas, playing 0.32 on his phone: lists often would not scroll (constellations,
 - Sims (level 30, 6 stars, Normal, 20 runs, with the Nightmare enemy scaling): Nightmare Ashen Road 0/10 before, 13/20 now; Nightmare Crown 1/10 before, 4/20 now (most losses are to The Feast Lord at g1, see KNOWN_ISSUES).
 - tools/star_powers_rework.py: 2-star texts that start with "Game Start:" now read "Game Start: Gain 1 mana gem and ..." instead of repeating "Game Start:".
 - Tests: tests/suites/quenna_retune.gd.
+
 ## Modes with painted pictures (astralab look thread, 2026-12-04)
 - Each mode row on the Modes tab is a glass panel with a painted picture reused from the screen backgrounds (menu_screens MODE_PICTURE by kind; a mode can name its own background id with "art"). No new art was generated.
 - Test: tests/suites/astral_screens.gd test_modes_show_painted_pictures.
@@ -844,3 +845,9 @@ Five progression systems, all our own take, with every number in content/base/ec
 - World adventures (src/adventure/world.gd, modes.json kind `world`, content/base/modes/worlds.json): one run through several adventures as chapters; deck, powers, gold and supports carry; each chapter banks a reward kept even on a later loss; the start of each chapter is a checkpoint (`checkpoints` retries for the whole world) offered on the defeated screen; the last chapter pays `rewards.win`. Two worlds: The Long Ember Road (Ashen Road, Frostmere, Undercity) and Descent to the Crown (Undercity, Rift Below, Crown of Ash).
 - Studio: the Rewards form edits relic upgrade costs, duplicate values, max-level XP and the cache's embers and tiers. Worlds are edited as modes.json entries (validated by tools/validate_content.py).
 - Tests: tests/suites/pocs_systems.gd. Screens: xvfb-run -a godot --path . --audio-driver Dummy -s tools/systems_shots.gd -- <cache|cache_pick|chapter|checkpoint|upgrade|shop|relics|modes> out.png.
+
+## Bug sweep and 0.33 (2026-12-04, polish thread)
+- tools/monkey.gd: random-play bug hunter. Runs the real game (main.gd in a SceneTree), presses random visible buttons and, in battles, mostly plays AI moves for you; catches every engine/script error through a Logger with the last steps; flags screens with no buttons ("stuck"). `-- steps=N seed=S [phone] [-v]`; each seed has its own save and pack folders (user://monkey_profiles/s<seed>) and a flushed step trace (s<seed>_trace.txt) for hard crashes. Exit code = distinct errors. 54,000 steps over 18 seeds before 0.33.
+- Fixed from it: Packs screen endless layout loop with ~30 packs (the wrapped load order label taller than the screen; now in its own bounded scroll box); use_profile left goals and modes on the old profile and an old Progression (quest progress written to the wrong profile, missing-champion errors after pack changes); sandbox Lab kept card/deck ids from removed packs (_list drops them, _pick falls back to the shown entry); studio Save with a bundled pack entry selected (_resync after reload, preview null guard) and the champion Cards tab after a reload (_card_ids lists only cards the model can read); art_motifs moon crescent self-intersection (and _closed skips the fill of shapes that cannot be triangulated).
+- Card backs redrawn (CardWidget._draw_back: frame, lattice, star sigil, edge ornaments) and the enemy hand peeks 46 px instead of 36 (Thomas's phone screenshot showed bare outlines). tools/screenshot.gd takes a WxH size (1733x800 = 19.5:9 phone).
+- Tests: tests/suites/bug_sweep.gd.

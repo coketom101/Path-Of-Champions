@@ -156,9 +156,17 @@ static func draw(ci, name, c, r, col):
 			for i in range(25):
 				var a = PI * 0.25 + PI * 1.5 * i / 24.0
 				pts.append(c + Vector2(cos(a), sin(a)) * r * 0.8)
-			for i in range(25):
-				var a = PI * 1.75 - PI * 1.5 * i / 24.0
-				pts.append(c + Vector2(r * 0.3, 0) + Vector2(cos(a), sin(a)) * r * 0.62)
+			# The inner arc runs between the outer arc's two ends, so the outline never crosses itself.
+			var inner = c + Vector2(r * 0.35, 0)
+			var tip = pts[24] - inner
+			var rho = tip.length()
+			var a0 = atan2(tip.y, tip.x)   # the end at the top (negative y), then round the left side to the bottom end
+			if a0 < 0:
+				a0 += TAU
+			var a1 = TAU - a0
+			for i in range(1, 24):
+				var a = a0 - (a0 - a1) * i / 24.0
+				pts.append(inner + Vector2(cos(a), sin(a)) * rho)
 			_closed(ci, pts, Color(col, 0.22), col, lw)
 			for sp in [Vector2(r * 0.55, -r * 0.6), Vector2(r * 0.8, r * 0.1), Vector2(r * 0.45, r * 0.65)]:
 				ci.draw_line(c + sp + Vector2(-r * 0.09, 0), c + sp + Vector2(r * 0.09, 0), col, 1.2, true)
@@ -190,7 +198,9 @@ static func draw(ci, name, c, r, col):
 				ci.draw_polyline(pts, Color(col, 0.3), lw * 4.0, true)
 
 static func _closed(ci, pts, fill, col, lw):
-	ci.draw_colored_polygon(pts, fill)
+	# A shape that cannot be filled (it crosses itself) keeps just its outline instead of logging an engine error.
+	if not Geometry2D.triangulate_polygon(pts).is_empty():
+		ci.draw_colored_polygon(pts, fill)
 	var line = pts.duplicate()
 	line.append(pts[0])
 	ci.draw_polyline(line, col, lw, true)

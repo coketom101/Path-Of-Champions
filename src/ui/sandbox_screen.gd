@@ -223,6 +223,8 @@ func _pick(v, label, ids, current, on_pick, name_of):
 		pick.add_item(name_of.call(ids[i]))
 		pick.set_item_metadata(i, ids[i])
 	pick.select(max(0, ids.find(current)))
+	if str(current) != "" and not ids.has(current) and not ids.is_empty():
+		on_pick.call(ids[0])   # the picked entry is gone (its pack was disabled or deleted): use what is shown
 	pick.item_selected.connect(func(i): on_pick.call(pick.get_item_metadata(i)))
 	row.add_child(pick)
 
@@ -238,6 +240,10 @@ func _spin(v, label, s, key, lo, hi, default):
 func _list(v, label, s, key, ids, name_of, limit):
 	var list = s.get(key, [])
 	s[key] = list
+	# Drop picks whose content is gone (a pack was disabled or deleted since they were chosen).
+	for i in range(list.size() - 1, -1, -1):
+		if not ids.has(list[i]):
+			list.remove_at(i)
 	var row = _row(v, label)
 	var names = []
 	for id in list:

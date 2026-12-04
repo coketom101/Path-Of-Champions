@@ -45,7 +45,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.32"
+const VERSION = "0.33"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -505,6 +505,11 @@ func use_profile(name):
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
 	progression.convert_old_duplicates()
+	# Quests and modes keep their own reference to the profile: rebuild them too, or they would keep
+	# recording into the profile that was left (and read a stale content database).
+	goals = Goals.new(db, profile, progression)
+	goals.refresh(local_now())
+	modes = Modes.new(db, profile)
 	history = MatchHistory.new(saves, PROFILE)
 	apply_settings()
 	run = null
@@ -1591,7 +1596,7 @@ func _enemy_hand(box):
 		w.size = w.custom_minimum_size
 		w.setup({"back": true})
 		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		w.position = Vector2(left + step * i, -46)
+		w.position = Vector2(left + step * i, -36)   # a little over half of each card shows below the top bar
 		w.rotation_degrees = (i - (n - 1) / 2.0) * -2.0
 		strip.add_child(w)
 
