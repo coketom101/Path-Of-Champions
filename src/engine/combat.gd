@@ -718,6 +718,9 @@ func _note_play(p, id, uid = -1):
 		_count(1 - p, "enemy_" + key, 1)
 	if db.cards.has(id) and card(id)["type"] == "unit":
 		_count(p, "units_played", 1)
+	if db.cards.has(id) and card(id).has("knot_parts"):
+		_count(p, "knots_played", 1)
+		_broadcast(p, "knot_played", {"event_card": id, "event_unit": uid})
 	if din >= 0:
 		_add_din(p, din_of(id))
 	var info = {"event_card": id, "event_unit": uid}
@@ -985,6 +988,9 @@ func _strike_attacker(a, defender):
 	var att = find_unit(a["attacker"])
 	if att == null:
 		return
+	if att.has("mask_of"):
+		shatter_mask(att)   # a Mask never deals damage: it shatters the moment it strikes
+		return
 	var blk = find_unit(a["blocker"])
 	if blk != null:
 		var lethal = max(0, health_of(blk))
@@ -1014,6 +1020,9 @@ func _strike_attacker(a, defender):
 		_after_strike(att)
 
 func _strike(source, target, amount = -1):
+	if source.has("mask_of"):
+		shatter_mask(source)
+		return
 	if amount < 0:
 		amount = strike_power(source)
 	if strike_power(source) <= 0:
@@ -1503,6 +1512,86 @@ func _shatter(r):
 	draw_card(p)
 	_broadcast(p, "reflection_shatters", info)
 
+# ---------- Masquerade (Sabine) ----------
+# A Masquerade unit summons Masks: copies with its card, stats and keywords that have no abilities. A Mask never deals
+# damage: it shatters (and its owner counts a Ruse) when it strikes, is dealt damage or is targeted by an enemy effect.
+# Nothing in the battle data marks a Mask for the enemy except u["mask_of"], which the AI never reads.
+func masquerade(u, count = 2):
+	if u == null or u.has("mask_of"):
+		return
+	var p = u["owner"]
+	for i in range(count):
+		if not has_room(p):
+			return
+		var m = u.duplicate(true)
+		m["uid"] = next_uid
+		next_uid += 1
+		m["mask_of"] = u["uid"]
+		m["damage"] = 0
+		m["equip"] = ""
+		m.erase("captured")
+		m["spent"] = false
+		# a Mask takes a random slot, so the real unit does not always sit first
+		players[p]["board"].insert(rng.next_int(players[p]["board"].size() + 1), m)
+	_count(p, "masks_made", count)
+	_log("P%d: %s and its Masks" % [p, card(u["card"])["name"]])
+
+func shatter_mask(m):
+	if m.get("shattered", false):
+		return
+	m["shattered"] = true
+	m["doomed"] = true
+	_count(m["owner"], "ruses", 1)
+	_log("A Mask shatters")
+	_broadcast(m["owner"], "mask_shatters", {"event_unit": m["mask_of"]})
+
+func _mask_leaves(m):
+	var p = m["owner"]
+	players[p]["board"].erase(m)
+	if attacking_player != -1:
+		for a in attacks:
+			if a["blocker"] == m["uid"]:
+				a["blocker"] = -1
+	if not m.get("shattered", false):
+		_count(p, "ruses", 1)
+		_broadcast(p, "mask_shatters", {"event_unit": m["mask_of"]})
+
+# ---------- Knot (Tessaly) ----------
+# Ties hand cards into one Knot card (CardDB.with_knot). pick: "cheapest" (the two cheapest), "unit_and_spell"
+# (the cheapest unit and the cheapest spell). Only plain content cards are tied, at most one that needs a target.
+func knot_hand(p, pick = "cheapest"):
+	var hand = players[p]["hand"]
+	var ok = []
+	for i in range(hand.size()):
+		var id = str(hand[i])
+		if db.cards.has(id) and db.knot_part_ok(id):
+			ok.append(i)
+	ok.sort_custom(func(a, b): return card(hand[a])["cost"] < card(hand[b])["cost"] or (card(hand[a])["cost"] == card(hand[b])["cost"] and a < b))
+	var chosen = []
+	if pick == "unit_and_spell":
+		for want in ["unit", "spell"]:
+			for i in ok:
+				if card(hand[i])["type"] == want and not chosen.has(i):
+					chosen.append(i)
+					break
+	for i in ok:
+		if chosen.size() >= 2:
+			break
+		if not chosen.has(i) and not (chosen.size() == 1 and needs_target(card(hand[chosen[0]])) and needs_target(card(hand[i]))):
+			chosen.append(i)
+	if chosen.size() < 2:
+		return
+	chosen.sort()
+	var parts = [hand[chosen[0]], hand[chosen[1]]]
+	var knot = db.with_knot(parts)
+	if knot == "":
+		return
+	hand.remove_at(chosen[1])
+	hand.remove_at(chosen[0])
+	hand.append(knot)
+	_count(p, "knots_tied", 1)
+	_log("P%d: ties a Knot" % p)
+
 # ---------- Din (Wenna) ----------
 # How much Din a played card adds: its cost plus Clamour (card field "clamour"); Hushed cards add none.
 func din_of(card_id):
@@ -1760,6 +1849,9 @@ func _choose(p, index):
 func damage_unit(u, amount, noncombat):
 	if amount <= 0 or u["doomed"]:
 		return 0
+	if u.has("mask_of"):
+		shatter_mask(u)
+		return 0
 	if has_kw(u, "barrier"):
 		_remove_kw(u, "barrier")
 		return 0
@@ -1808,6 +1900,9 @@ func _check_deaths():
 	for p in range(2):
 		for u in players[p]["board"].duplicate():
 			if u["doomed"] or u["spent"] or health_of(u) <= 0:
+				if u.has("mask_of"):
+					_mask_leaves(u)
+					continue
 				# Deathless: the first time it would die, it stays with 1 Health and loses Deathless.
 				if has_kw(u, "deathless"):
 					_remove_kw(u, "deathless")
@@ -1853,7 +1948,7 @@ func _queue_unit(u, trigger, info, p = -1):
 		return
 	if p == -1:
 		p = u["owner"]
-	if not u.get("silenced", false):
+	if not u.get("silenced", false) and not u.has("mask_of"):
 		_queue_abilities(u["card"], trigger, info, p, u["uid"], "u%d:%s" % [u["uid"], u["card"]])  # per form, so a levelled form starts with fresh limits
 		# Pack keywords can carry abilities (Torment, Blessed...): every unit with the keyword has them.
 		for kw in keywords_of(u):
@@ -1954,7 +2049,7 @@ func _settle():
 			# A levelled form can have its own level-up, so a champion can climb several forms at once
 			# (capped, so a badly made chain that loops back cannot spin forever).
 			for step in range(MAX_FORMS):
-				if u.get("path_pending", false):
+				if u.get("path_pending", false) or u.has("mask_of"):
 					break
 				if card(u["card"]).has("level_paths"):
 					# One finished path levels up along it; several at once (or paths that share a counter) ask the owner.

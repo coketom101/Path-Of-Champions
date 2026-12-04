@@ -2596,6 +2596,10 @@ func _tile_info(info, side, u = null):
 		if u.get("silenced", false):
 			st.append("silence")
 		info["fx_status"] = st
+		# Masquerade: only the Mask's owner sees that it is a Mask.
+		if u.has("mask_of") and side == ME:
+			info["keyword_ids"] = info.get("keyword_ids", []) + ["mask"]
+			info["subtitle"] = "Mask"
 	return info
 
 # ---------- dragging units into the lane ----------

@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_tessaly",
+      "name": "Tessaly Hitch",
+      "card": "expansion1:tessaly",
+      "region": "Saltspire",
+      "homeland": "Hitchwater",
+      "description": "Tessaly ties sailors' luck into rope. A good knot holds two things together that should never have met, and hers never come undone until she says so.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "engine"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_tessaly",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_tide_knot",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:netmender",
+        "expansion1:bowline_drill"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:netmender",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Netmenders start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:anchor_line"
+            ]
+          },
+          "text": "Add a Anchor Line to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_tide_knot"
+            ]
+          },
+          "text": "Unlock the Tide Knot relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tessaly",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bowline_drill",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Bowline Drills start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:anchor_line",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Anchor Lines start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_sabine",
+      "name": "Sabine Underveil",
+      "card": "expansion1:sabine",
+      "region": "Starweald",
+      "homeland": "the Star-Court",
+      "description": "At the star-court every guest wears a mask, and the one who ordered the masks wears three. Nobody has ever been sure which Sabine they were talking to.",
+      "playstyle": "tempo",
+      "themes": [
+        "evasion",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_sabine",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_star_court_fan",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:courtier_of_smoke",
+        "expansion1:gilded_mask"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:courtier_of_smoke",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Courtiers of Smoke start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:veiled_duelist"
+            ]
+          },
+          "text": "Add a Veiled Duelist to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_star_court_fan"
+            ]
+          },
+          "text": "Unlock the Star-Court Fan relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sabine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:gilded_mask",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Gilded Masks start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:veiled_duelist",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Veiled Duelists start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

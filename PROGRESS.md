@@ -888,3 +888,12 @@ Two champions who play the opponent (pipeline 3 design doc).
 - Content: tools/expansion1_batch6.py -> content/packs/expansion1/<kind>/expansion1_batch6.json; call cards in content/base/cards/gambit_calls.json. Art: 38 OpenAI pictures ($1.15).
 - Balance (Ashen Road level 10, 60 runs): Wenna 19, Corisande 19 (first try 31: no Gambit on summon, Read the Field costs 2, smaller payouts, level-ups at 4/9 Insight).
 - Tests: tests/suites/expansion1_batch6.gd (12 tests).
+
+## Expansion 1 batch 7: Tessaly and Sabine (2026-12-04, branch claude/project-thread-tolslr)
+The last two of the eight pipeline-3 champions Thomas picked.
+- Tessaly Hitch (Saltspire, Hitchwater): Knot. Ties hand cards into one Knot that costs their total minus 2 and plays them in order; Knotted cards do more inside a Knot (Snare also Frostbites, Anchor Line arrives Tough with Barrier, Fisher's Gamble draws 3, Deckhand Pair brings a twin). Levels at 2 and 5 Knots played.
+- Sabine Underveil (Starweald, the Star-Court): Masquerade. Her units arrive with two Masks the enemy can't tell apart; Masks deal no damage and shatter when they strike, are hit or are targeted by an enemy effect (a Ruse). Levels at 4 and 10 Ruses.
+- Engine: CardDB knots (with_knot, knot_parts, knot_part_ok), Combat.knot_hand, masquerade, shatter_mask; ops knot, masquerade; targets summoned, all_ally_masks; count masks; triggers knot_played, mask_shatters. UI: your own Masks show a Mask keyword; Knots show in hand with their first part's art.
+- Content: tools/expansion1_batch7.py -> content/packs/expansion1/<kind>/expansion1_batch7.json. Art: 33 OpenAI pictures ($0.98).
+- Balance (Ashen Road level 10, 60 runs): Tessaly 19, Sabine 23 (first runs 14 and 27: Knots now cost 2 less instead of 1, cheaper Tessaly supports; Courtier costs 3, Sabine levels at 4/10 Ruses).
+- Tests: tests/suites/expansion1_batch7.gd (10 tests).

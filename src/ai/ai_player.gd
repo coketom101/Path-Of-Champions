@@ -1103,6 +1103,10 @@ func _score_op(c, p, e, target, depth, source):
 			return 1.0 * max(1, _amount(c, p, e, target)) if not c.players[p]["board"].is_empty() else 0.0
 		"talisman":
 			return 2.0 * max(1, _amount(c, p, e, target, "count")) if not c.players[p]["board"].is_empty() else -1.0
+		"masquerade":
+			return 2.0 if c.has_room(p) else 0.0
+		"knot":
+			return 1.0 if c.players[p]["hand"].filter(func(id): return c.db.knot_part_ok(id)).size() >= 2 else 0.0
 		"din":
 			return 1.0
 		"gambit":

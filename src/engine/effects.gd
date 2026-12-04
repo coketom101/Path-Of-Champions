@@ -93,6 +93,7 @@ static func count(c, what, p):
 		"levelups": return int(c.players[p]["counters"].get("champion_levelups", 0))
 		"fine_items": return ItemRarity.fine_items(c, p)
 		"din": return max(0, c.din)
+		"masks": return c.players[p]["board"].filter(func(u): return u.has("mask_of")).size()
 	c.fail("Unknown count: " + str(what))
 	return 0
 
@@ -255,6 +256,11 @@ static func targets(c, spec, ctx):
 			return ["nexus%d" % p]
 		"enemy_nexus":
 			return ["nexus%d" % (1 - p)]
+		"summoned":
+			var sid = ctx.get("summoned", -1)
+			return [sid] if c.find_unit(sid) != null else []
+		"all_ally_masks":
+			return c.board_ids(p).filter(func(uid): return c.find_unit(uid).has("mask_of"))
 		"enemy_reflections":
 			return c.board_ids(1 - p).filter(func(uid): return int(c.find_unit(uid).get("reflector", -1)) == p)
 	c.fail("Unknown target: " + str(spec))
@@ -359,7 +365,9 @@ static func run(c, effect, ctx, depth = 0):
 				"fewer":
 					who = 1 - p if c.players[1 - p]["board"].size() < c.players[p]["board"].size() else p
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
-				c.summon(who, effect["card"])
+				var su = c.summon(who, effect["card"])
+				if su != null:
+					ctx["summoned"] = su["uid"]   # target "summoned": the unit this list just summoned (Knotted bonuses)
 		"create":
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.create_in_hand(p, effect["card"])
@@ -506,6 +514,13 @@ static func run(c, effect, ctx, depth = 0):
 		"din":
 			# Stirs the Wyrm (Wenna): the Din starts (at least `at_least`) and moves by amount (effects never wake it).
 			c.stir_din(value(c, effect.get("amount", 0), ctx), value(c, effect.get("at_least", 0), ctx))
+		"masquerade":
+			# Sabine: each target unit summons `count` Masks of itself (Combat.masquerade).
+			for t in targets(c, effect.get("target", "self"), ctx):
+				c.masquerade(c.find_unit(t), max(1, value(c, effect.get("count", 2), ctx)))
+		"knot":
+			# Tessaly: ties two hand cards into a Knot (pick "cheapest" or "unit_and_spell").
+			c.knot_hand(p, effect.get("pick", "cheapest"))
 		"gambit":
 			# Corisande: its player secretly calls the enemy's next move; `pay` runs at Round End if the call came true.
 			c.ask_gambit(p, effect.get("pay", []), ctx)
@@ -545,6 +560,12 @@ static func run(c, effect, ctx, depth = 0):
 
 static func _on_target(c, effect, t, ctx, amount):
 	var p = ctx["player"]
+	# Masquerade: an enemy effect aimed at a Mask is wasted and the Mask shatters.
+	if typeof(t) == TYPE_INT:
+		var mu = c.find_unit(t)
+		if mu != null and mu.has("mask_of") and mu["owner"] != p:
+			c.shatter_mask(mu)
+			return
 	if typeof(t) == TYPE_STRING:
 		var side = 0 if t == "nexus0" else 1
 		match effect["op"]:

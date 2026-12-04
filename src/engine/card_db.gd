@@ -147,7 +147,7 @@ const MAX_ITEMS = 3
 
 # Content card ids only (no derived cards with items), for pickers and lists.
 func content_card_ids():
-	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP))
+	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP) and not str(id).begins_with(KNOT_PREFIX))
 
 # Champions that can take an adventure: its list, or every loaded champion when "any_champion" is true
 # (so champions from packs can play the base adventures).
@@ -162,6 +162,8 @@ func adventure_champions(adv):
 # A picture in the drop-in art folder (src/content/art_folder.gd) wins over a pack image.
 func art_file(id):
 	var base = base_of(id)
+	if str(id).begins_with(KNOT_PREFIX):
+		base = knot_parts(id)[0]
 	var own = ArtFolder.find("cards", base)
 	if own != "":
 		return own
@@ -174,6 +176,74 @@ static func items_on(id):
 	var parts = strip_mods(id).split(ITEM_SEP)
 	parts.remove_at(0)
 	return Array(parts)
+
+# ---------- Knots (Tessaly) ----------
+# A Knot is a derived spell made from 2-3 plain hand cards: "knot:<id>+<id>". It costs their total minus 2, plays its
+# parts in order (units are summoned, spells' effects run; a part's "knotted" effects replace its own inside a Knot)
+# and takes the slowest speed. At most one part may need a target; the Knot uses that part's target.
+const KNOT_PREFIX = "knot:"
+const KNOT_SEP = "+"
+const SPEED_ORDER = ["burst", "focus", "fast", "slow"]
+const KNOT_DISCOUNT = 2
+
+static func knot_parts(id):
+	var s = str(id)
+	if not s.begins_with(KNOT_PREFIX):
+		return []
+	return Array(s.substr(KNOT_PREFIX.length()).split(KNOT_SEP))
+
+# Can this hand card go into a Knot? Plain unit or spell content cards only (no items, hand changes, Knots, champions).
+func knot_part_ok(id):
+	var s = str(id)
+	if s.contains(ITEM_SEP) or s.contains(MOD_SEP) or s.begins_with(KNOT_PREFIX) or not cards.has(s):
+		return false
+	var c = cards[s]
+	return c["type"] in ["unit", "spell"] and not c.get("champion", false) and not c.get("talisman", false)
+
+func with_knot(parts):
+	if parts.size() < 2 or parts.size() > 3 or not parts.all(func(x): return knot_part_ok(x)):
+		return ""
+	var id = KNOT_PREFIX + KNOT_SEP.join(PackedStringArray(parts))
+	return id if materialize(id) else ""
+
+func _build_knot(id):
+	var parts = knot_parts(id)
+	if parts.size() < 2 or parts.size() > 3 or not parts.all(func(x): return knot_part_ok(x)):
+		return false
+	var cost = -KNOT_DISCOUNT
+	var speed = 0
+	var effects = []
+	var names = []
+	var texts = []
+	var target = null
+	var hushed = true
+	for part in parts:
+		var c = cards[part]
+		cost += int(c["cost"])
+		names.append(c["name"])
+		hushed = hushed and c.get("keywords", []).has("hushed")
+		if c["type"] == "unit":
+			speed = max(speed, SPEED_ORDER.find("slow"))
+			effects.append({"op": "summon", "card": part})
+			texts.append("Summon " + c["name"])
+			for e in c.get("knotted", []):
+				effects.append(e)
+		else:
+			speed = max(speed, max(0, SPEED_ORDER.find(c.get("speed", "slow"))))
+			effects.append_array(c.get("knotted", c["effects"]))
+			texts.append(c["name"])
+			if c.has("target") and target == null:
+				target = c["target"]
+			elif c.has("target"):
+				return false
+	var k = {"id": id, "name": "Knot: " + " + ".join(PackedStringArray(names)), "type": "spell", "cost": max(0, cost),
+		"speed": SPEED_ORDER[speed], "effects": effects, "token": true, "knot_parts": parts,
+		"text": "A Knot. Plays in order: " + ", then ".join(PackedStringArray(texts)) + ".",
+		"art": cards[parts[0]].get("art", {}), "keywords": ["hushed"] if hushed else []}
+	if target != null:
+		k["target"] = target
+	cards[id] = k
+	return true
 
 # ---------- hand changes ----------
 # A card in hand whose cost or stats were changed during a battle is a derived card too:
@@ -245,6 +315,8 @@ func with_item(card_id, item_id):
 func materialize(id):
 	if cards.has(id):
 		return true
+	if str(id).begins_with(KNOT_PREFIX):
+		return _build_knot(id)
 	if str(id).contains(MOD_SEP):
 		var clean = strip_mods(id)
 		if not materialize(clean):

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_tessaly",
+      "name": "Knot-Witch (starter)",
+      "champion": "expansion1:tessaly",
+      "format": "starter",
+      "cards": {
+        "expansion1:tessaly": 2,
+        "expansion1:netmender": 3,
+        "expansion1:sheepshank_snare": 3,
+        "expansion1:anchor_line": 2,
+        "expansion1:bowline_drill": 3,
+        "expansion1:fishers_gamble": 2,
+        "expansion1:deckhand_twins": 3,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "expansion1:starter_sabine",
+      "name": "Mistress of Masks (starter)",
+      "champion": "expansion1:sabine",
+      "format": "starter",
+      "cards": {
+        "expansion1:sabine": 2,
+        "expansion1:courtier_of_smoke": 3,
+        "expansion1:veiled_duelist": 2,
+        "expansion1:gilded_mask": 3,
+        "expansion1:mask_maker": 3,
+        "expansion1:curtain_call": 2,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 3,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

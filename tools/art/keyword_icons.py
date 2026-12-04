@@ -66,6 +66,8 @@ GLYPHS = {
     "reflect": "a hand mirror showing a second faint figure",
     "hushed": "a finger raised to closed lips above a small snowflake",
     "clamour": "a horn blasting three curved sound waves",
+    "masquerade": "three identical masquerade masks fanned out",
+    "mask": "a single cracked porcelain mask",
     "muster": "a war horn with sound rings",
     "herald": "a long trumpet with a hanging banner",
     "echo_of_legend": "a star with three fading echo rings",
