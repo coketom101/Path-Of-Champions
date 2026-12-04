@@ -473,3 +473,7 @@ Thomas asked for an art list and a free AI art tool.
 - main.combat_pairs() lists the pairs (declared attacks with your planned blocks, or attack_group with challenges); _fill_battle_lane builds both rows; lane_card_size(n) shrinks the cards so six pairs still fit; bench_width() follows the fuller side.
 - A finished fight stays in the lane while its blows play out (fight_lane, held for that battle step only and only with effects on), then the survivors glide back to the bench. BattleFx.play now also animates a size change (bench to lane and back), not only the position.
 - The cards use CardWidget, so the full-art frame from the polish thread applies to the lane automatically when it lands.
+
+## Reward card flips (2026-12-04)
+- Reward offers arrive face down and turn over one after another (src/ui/reward_reveal.gd): each card narrows to its edge showing a card back, then opens on its face. Rare and better rewards finish with a ring of light in their rarity colour; legendary ones add rays and the reward sound. Reduced effects fade the faces in; effects off shows them at once.
+- Played once per offer: adventure_screens.revealed_offer remembers the offer it has shown, so redraws do not replay it and a reroll (a new offer) does. Rarity comes from the power, relic or item; support champions are legendary, champion cards epic, other cards common (AdventureScreens.reward_rarity).
