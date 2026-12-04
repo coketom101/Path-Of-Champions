@@ -11,7 +11,9 @@ UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy
                "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy"}
 MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
-NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion"}
+NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
+              "upgrade", "removal", "treasure"}
+SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited"}
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
@@ -50,17 +52,25 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
                 errors.append(f"{where}: bad card reference {e['card']}")
             target = e.get("target")
             on_landmark = e["op"] in LANDMARK_OPS
-            if target == "chosen":
-                if card_target is None:
-                    errors.append(f"{where}: 'chosen' used without a card target")
-                elif on_landmark == card_target.endswith("_unit"):
-                    errors.append(f"{where}: {e['op']} cannot use a {card_target} target")
+            picks = card_target if isinstance(card_target, list) else ([] if card_target is None else [card_target])
+            pick_at = {"chosen": [0], "chosen2": [1], "chosen3": [2], "all_chosen": list(range(max(2, len(picks))))}
+            for key in ("target", "holder"):
+                spec = e.get(key)
+                if spec in pick_at and any(i >= len(picks) for i in pick_at[spec]):
+                    errors.append(f"{where}: '{spec}' used without enough card targets")
+            if target in pick_at:
+                for i in pick_at[target]:
+                    if i < len(picks) and on_landmark == picks[i].endswith("_unit"):
+                        errors.append(f"{where}: {e['op']} cannot use a {picks[i]} target")
             elif on_landmark and target in UNIT_GROUPS:
                 errors.append(f"{where}: {e['op']} cannot target {target}")
             elif not on_landmark and target in LANDMARK_GROUPS:
                 errors.append(f"{where}: {e['op']} cannot target {target}")
     for c in cards.values():
-        refs(c.get("effects", []), c["id"], c.get("target"))
+        refs(c.get("effects", []), c["id"], c.get("targets") or c.get("target"))
+        champ = c.get("champion_spell_of")
+        if champ is not None and not cards.get(champ, {}).get("champion"):
+            errors.append(f"{c['id']}: champion_spell_of must name a champion card")
         for a in c.get("abilities", []):
             refs(a["effects"], c["id"], None)
             if a["trigger"] == "on_countdown" and "countdown" not in c:
@@ -262,12 +272,14 @@ def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
 
 def validate_reward(r, where, cards, power_ids, pools):
     errs = []
-    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies"}
+    allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity"}
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
     errs += [f"{where}: unknown card {c}" for c in r.get("cards", []) if c not in cards]
     errs += [f"{where}: unknown power {p}" for p in r.get("powers", []) if p not in power_ids]
-    if r.get("choose", "") not in ("", "card", "power", "relic", "item", "champion"):
-        errs.append(f"{where}: choose must be card, power, relic, item or champion")
+    if r.get("choose", "") not in ("", "card", "power", "relic", "item", "champion", "upgrade"):
+        errs.append(f"{where}: choose must be card, power, relic, item, champion or upgrade")
+    if r.get("min_rarity", "common") not in ("common", "rare", "epic", "legendary"):
+        errs.append(f"{where}: min_rarity must be common, rare, epic or legendary")
     if "copies" in r and r["copies"] not in (1, 2, 3):
         errs.append(f"{where}: copies must be 1 to 3")
     if r.get("pool") and r["pool"] not in pools:
@@ -321,6 +333,13 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
             errs += [f"{where}: unknown card {c}" for c in foe.get("hand", []) + foe.get("board", []) if c not in cards]
         if "reward" in n:
             errs += validate_reward(n["reward"], where, cards, power_ids, pools)
+        if "secret" in n:
+            sc = n["secret"]
+            if not isinstance(sc, dict) or not sc:
+                errs.append(f"{where}: secret must be an object of conditions")
+            else:
+                errs += [f"{where}: unknown secret condition {k}" for k in sc if k not in SECRET_KEYS]
+                errs += [f"{where}: secret needs unknown node {x}" for x in sc.get("visited", []) if x not in nodes]
         if n["type"] == "event":
             opts = n.get("event", {}).get("options", [])
             if not opts:
@@ -415,11 +434,35 @@ def validate_item_refs(item_ids, items_by_id, cards, champions, constellations, 
 
 QUEST_PERIODS = {"daily", "weekly", "monthly", "achievement"}
 GOAL_STATS = {"adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
-              "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels"}
+              "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won",
+              "cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won",
+              "tournaments_won", "champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
+STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
+QUEST_PICKS = {"champion", "region", "adventure"}
+WEEKDAYS = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
+QUEST_FIELDS = {"id", "name", "text", "period", "stat", "target", "champion", "adventure", "region", "mode", "each_champion", "pick",
+                "weight", "weekdays", "reward", "order"}
 
-def validate_quests(quests, champ_ids, adv_ids, relic_ids):
+def validate_quests(quests, champ_ids, adv_ids, relic_ids, mode_ids=None):
     errs, seen = [], set()
     for q in quests:
+        qid = q.get("id", "?")
+        period = q.get("period")
+        errs += [f"{qid}: unknown field {k}" for k in q if k not in QUEST_FIELDS]
+        if q.get("stat") in STATE_GOAL_STATS and period != "achievement":
+            errs.append(f"{qid}: {q['stat']} can only be counted by an achievement")
+        if mode_ids is not None and q.get("mode") and q["mode"] not in mode_ids:
+            errs.append(f"{qid}: unknown mode {q['mode']}")
+        if (q.get("region") or q.get("mode")) and (q.get("champion") or q.get("adventure")):
+            errs.append(f"{qid}: region and mode can't be combined with a champion or adventure")
+        if q.get("each_champion") and (period != "achievement" or q.get("champion")):
+            errs.append(f"{qid}: each_champion is for achievements without a champion")
+        if "pick" in q and (q["pick"] not in QUEST_PICKS or period == "achievement" or q.get(q["pick"])):
+            errs.append(f"{qid}: bad pick {q['pick']}")
+        if "weight" in q and not (isinstance(q["weight"], int) and 1 <= q["weight"] <= 100):
+            errs.append(f"{qid}: weight must be 1 to 100")
+        if "weekdays" in q and (period != "daily" or not q["weekdays"] or any(d not in WEEKDAYS for d in q["weekdays"])):
+            errs.append(f"{qid}: weekdays must be a daily quest's list of mon..sun")
         qid = q.get("id", "?")
         if qid in seen:
             errs.append(f"{qid}: duplicate id")
@@ -449,6 +492,18 @@ def validate_legend(legend):
             errs.append(f"{l.get('id')}: xp_to_next needs a positive value for every level")
         for e in l.get("rewards", []):
             errs += [f"{l.get('id')} level {e.get('level')}: unknown currency {k}" for k in e.get("reward", {}) if k not in CURRENCIES]
+        sched = l.get("schedule", {})
+        if not isinstance(sched.get("reset_hour", 0), int) or not 0 <= sched.get("reset_hour", 0) <= 23:
+            errs.append(f"{l.get('id')}: schedule reset_hour must be 0 to 23")
+        if sched.get("week_start", "mon") not in WEEKDAYS:
+            errs.append(f"{l.get('id')}: schedule week_start must be mon..sun")
+        for k in ("daily", "weekly", "monthly"):
+            if not isinstance(sched.get(k, 1), int) or not 0 <= sched.get(k, 1) <= 10:
+                errs.append(f"{l.get('id')}: schedule {k} must be 0 to 10 quests")
+        errs += [f"{l.get('id')}: schedule rerolls for {k} must be 0 to 10" for k, v in sched.get("rerolls", {}).items()
+                 if k not in ("daily", "weekly", "monthly") or not isinstance(v, int) or not 0 <= v <= 10]
+        errs += [f"{l.get('id')}: unknown schedule field {k}" for k in sched
+                 if k not in ("reset_hour", "week_start", "daily", "weekly", "monthly", "rerolls")]
     return errs
 
 POWER_NUMBERS = ("unit_stats", "champion_stats", "effects", "power_effects", "nexus", "level_up_needed")
@@ -480,7 +535,25 @@ def validate_power_levels(levels, keyword_ids):
                     errs.append(f"{lid} {side}: unknown key {k}")
     return errs
 
-MODE_KINDS = {"random", "daily", "weekly", "boss_rush", "endless", "draft", "double"}
+MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial"}
+MODE_START_KEYS = {"nexus", "gold", "revives", "rerolls", "powers"}
+MODE_MUTATOR_KEYS = {"enemy_powers", "player_powers", "enemy_nexus", "enemy_items", "ai_level"}
+
+def _mode_rules(mid, rules, power_ids):
+    """The "mutators" and "start" of a mode or of one of its twists."""
+    errs = []
+    mut, start = rules.get("mutators", {}), rules.get("start", {})
+    errs += [f"{mid}: unknown mutator {k}" for k in mut if k not in MODE_MUTATOR_KEYS]
+    errs += [f"{mid}: unknown start key {k}" for k in start if k not in MODE_START_KEYS]
+    for key in ("enemy_powers", "player_powers"):
+        errs += [f"{mid}: unknown power {p}" for p in mut.get(key, []) if p not in power_ids]
+    errs += [f"{mid}: unknown power {p}" for p in start.get("powers", []) if p not in power_ids]
+    if mut.get("ai_level", "normal") not in ("easy", "normal", "hard"):
+        errs.append(f"{mid}: ai_level must be easy, normal or hard")
+    for k, v in start.items():
+        if k != "powers" and not isinstance(v, int):
+            errs.append(f"{mid}: start {k} must be a whole number")
+    return errs
 
 def validate_modes(modes, power_ids):
     errs = []
@@ -490,10 +563,25 @@ def validate_modes(modes, power_ids):
             errs.append(f"{mid}: unknown kind {m.get('kind')}")
         if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 12:
             errs.append(f"{mid}: difficulty 1-5 and columns 5-12")
-        if m.get("seed", "") not in ("", "day", "week"):
-            errs.append(f"{mid}: seed must be day or week")
+        if m.get("seed", "") not in ("", "day", "week", "month"):
+            errs.append(f"{mid}: seed must be day, week or month")
         for key in ("enemy_power_pool", "player_power_pool"):
             errs += [f"{mid}: unknown power {p}" for p in m.get(key, []) if p not in power_ids]
+        errs += _mode_rules(mid, m, power_ids)
+        for i, t in enumerate(m.get("twists", [])):
+            if not isinstance(t.get("name"), str) or not t["name"]:
+                errs.append(f"{mid}: twist {i + 1} needs a name")
+            if not t.get("mutators") and not t.get("start"):
+                errs.append(f"{mid}: twist {i + 1} changes nothing")
+            errs += _mode_rules(f"{mid} twist {i + 1}", t, power_ids)
+        if not 0 <= int(m.get("twist_count", 0)) <= len(m.get("twists", [])):
+            errs.append(f"{mid}: twist_count is more than the twists")
+        if "level" in m and not 1 <= int(m["level"]) <= 50:
+            errs.append(f"{mid}: level must be 1 to 50")
+        if "stars" in m and not 0 <= int(m["stars"]) <= 6:
+            errs.append(f"{mid}: stars must be 0 to 6")
+        if not 0 <= int(m.get("champion_offers", 0)) <= 10:
+            errs.append(f"{mid}: champion_offers must be 0 to 10")
     return errs
 
 MUSIC_SLOTS = {"menu", "map", "battle", "boss", "final_boss", "victory", "defeat", "shop", "healer"}
@@ -544,7 +632,7 @@ def validate_pack(pack):
     errors += validate_items(items, cards, {c["id"] for c in opt("champions")})
     by_id = {i["id"]: i for i in items}
     errors += validate_quests(opt("quests"), {c["id"] for c in opt("champions")}, {a["id"] for a in opt("adventures")},
-                              {r["id"] for r in opt("relics")})
+                              {r["id"] for r in opt("relics")}, {m["id"] for m in opt("modes")} if opt("modes") else None)
     errors += validate_legend(opt("legend"))
     music_folder = ROOT / "assets/music" if pack.resolve() == (ROOT / "content/base").resolve() else pack
     errors += validate_music(opt("music"), music_folder, opt("adventures"), load(pack, "encounters")["encounters"])

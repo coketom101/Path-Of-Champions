@@ -46,6 +46,24 @@ FORM_LOOKS = {
 
 # Cards whose name alone reads badly as a picture prompt (made-up creature names).
 CARD_LOOKS = {
+    "base:call_out": "a soldier pointing his sword across a muddy field straight at an enemy knight, both glaring, everyone else stepping back",
+    "base:blood_feud": "two old family banners burning side by side over a skirmish in a marsh village, red light on clashing swords",
+    "base:lay_eggs": "a cluster of glistening amber eggs laid in the hollow of a warrior's shield, faint shapes moving inside",
+    "base:hatching_swarm": "dozens of small green-shelled hatchlings bursting out of amber eggs in a misty fen, skittering toward the viewer",
+    "base:banner_of_oaths": "an old oak-leaf banner being handed from a white-bearded knight to a kneeling young squire in a sunlit chapel",
+    "base:oath_renewed": "a line of knights raising their swords together under a great oak, golden light falling through the leaves onto them",
+    "base:muster_horn": "a soldier blowing a long brass horn from a keep tower at dawn, townsfolk grabbing spears and running to the gate",
+    "base:call_to_colours": "a great courtyard filling with soldiers forming ranks under blue-grey banners, a marshal on the steps raising her baton",
+    "base:heralds_summons": "a mounted herald raising a long brass trumpet before a castle gate at dawn, banners streaming, a hero's silhouette appearing in the light",
+    "base:fading_double": "a dancer in silver mid-spin, a translucent pale copy of her peeling away from her body, moonlit courtyard",
+    "base:briar_coat": "a warrior's cloak woven of living thorny briars wrapping around his shoulders, small red berries, dark forest",
+    "base:bookwyrm": "full-body character illustration of a long scaled dragon coiled around towering shelves of old books in a candlelit library, spectacles on its snout",
+    "base:pocket_sage": "full-body character illustration of a tiny old scholar with bulging coat pockets stuffed with scrolls and cards, perched on a stack of books",
+    "base:saga_singer": "full-body character illustration of a young bard with a small harp singing beside a campfire, ghostly heroes rising in the smoke",
+    "base:last_standard": "full-body character illustration of a battered knight holding a torn banner upright on a battlefield at dusk, fallen comrades around",
+    "base:starlit_witness": "full-body character illustration of a robed young pilgrim gazing up at a falling star, starlight gathering in her open hands",
+    "base:dawn_choir": "a choir of white-robed singers on a mountain temple terrace at sunrise, golden light pouring around them",
+    "base:hope_torchbearer": "full-body character illustration of a young villager raising a burning torch high in a dark street, faces turning toward the light",
     "base:volley_blade": "a single floating sword made of pale blue light, translucent and glowing, slashing through the night air, motion trail",
     "base:broodling": "full-body character illustration of a small green-shelled hatchling creature with too many legs, just cracked out of a leathery egg in a damp burrow",
     "base:light_fingers": "close-up of a gloved hand lifting a card from the top of a stack on a candlelit tavern table, the other player looking away",
@@ -55,6 +73,8 @@ CARD_LOOKS = {
     "base:glinting_cut": "two pale blue blades of light slicing through the air in an arc, sparks of light where they cut, dark battlefield",
     "base:storm_of_edges": "a whirlwind of dozens of glowing spectral swords descending on a battlefield from a stormy sky",
 
+    "base:meteor_shower": "spell illustration of a shower of glowing blue falling stars streaking across a deep twilight sky "
+                          "above a quiet mountain valley, trails of starlight",
     "base:thistling": "full-body character illustration of a small round moor creature covered in thistle burrs and soft down, "
                       "bright black eyes and tiny paws, peeking out of a burrow in the heather",
     "base:burrow_scout": "full-body character illustration of a small round moor creature covered in thistle burrs, wearing a tiny "
@@ -114,6 +134,16 @@ CARD_LOOKS = {
 
 # Relics and powers whose name alone reads badly as a picture prompt (or names something else).
 OBJECT_LOOKS = {
+    "base:relic_duelists_tally": "a small leather-bound tally book with rows of knife-scratched marks on its cover, a red ribbon bookmark",
+    "base:relic_brood_jar": "a stoppered glass jar holding amber eggs, a tiny hatchling pressing against the glass",
+    "base:relic_order_charter": "a rolled parchment charter tied with an oak-leaf seal of green wax",
+    "base:relic_recruiting_drum": "a small military drum with blue-grey rope tension cords and worn sticks resting on top",
+    "expansion1:relic_feud_ledger": "an old ledger book with red family crests on its cover and a dagger stuck through the pages",
+    "expansion1:relic_amber_clutch": "a clutch of glowing amber eggs nested in moss inside a carved wooden box",
+    "expansion1:relic_oakheart_signet": "a heavy silver signet ring set with a carved oak-heart seal of dark wood",
+    "expansion1:relic_marshals_baton": "a polished black marshal's baton with brass caps and a blue-grey tassel",
+    "base:relic_grief_token": "a small black ribbon knotted around a dented silver coin, resting on a stone",
+    "base:relic_saga_medallion": "a bronze medallion engraved with a crowned hero, glowing faintly gold at the rim, on a velvet cloth",
     "expansion1:relic_gallows_lockpick": "a set of slim silver lockpicks on a leather roll, one shaped like a tiny gallows, a gold coin beside them",
     "expansion1:relic_mirrorsteel_sheath": "an ornate sword sheath of polished mirror-bright steel, reflections of floating blades in its surface",
     "expansion1:relic_coalheart_locket": "a heavy iron locket with a glowing coal visible through its cracked lid, warm orange light",
@@ -200,6 +230,18 @@ OBJECT_LOOKS = {
 }
 
 CHAMPION_LOOKS = {
+    "expansion1:champ_dain": ("a lean scowling man in his thirties with a shaved head, a scar through one eyebrow and a long red sash over a battered leather brigandine, "
+                              "a heavy curved sabre pointed at someone off to the side, standing in a muddy marsh village square at dusk",
+                              "standing over a broken rival's shield with his sabre raised, a crowd behind him roaring, red banners snapping in the wind"),
+    "expansion1:champ_vessa": ("a plump middle-aged woman beekeeper with frizzy copper hair, a veiled wide hat pushed back and an amber-stained apron, "
+                               "beetles, moths and glowing larvae crawling happily over her arms, in a steaming fen at twilight",
+                               "seated on a huge hive of amber wax and roots, a living cloud of insects and hatchlings swirling around her like a cloak"),
+    "expansion1:champ_hallam": ("a very old knight with a long white beard and kind eyes, in dented antique plate armour with an oak-leaf tabard, "
+                                "leaning on a two-handed sword under an ancient oak tree, young squires gathered around him",
+                                "now riding a grey warhorse at the head of a column of knights with oak-leaf banners, sunlight through the oak forest, one single scene"),
+    "expansion1:champ_ebba": ("a broad-shouldered woman marshal in her fifties with a grey braid and a weathered face, in a long blue-grey military greatcoat "
+                              "with brass buttons, holding a baton and a brass horn on the walls of a stone keep",
+                              "on a stone rampart with her baton raised, rows upon rows of soldiers marching out of the gate below, horns sounding"),
     "expansion1:champ_tansy": ("a nimble young woman thief with a short dark auburn bob, freckles and a sly grin, in a patched charcoal hooded coat with many pockets, "
                                "crouched on a slate rooftop at night above a crooked canal city, a stolen silver key twirling on one finger",
                                "standing tall on the highest spire, coat flared, dozens of stolen trinkets and glittering cards orbiting her, the city lights below"),

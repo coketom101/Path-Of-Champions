@@ -5,6 +5,7 @@ extends SceneTree
 # "stars" adds every constellation star of the champion's default constellation.
 # The packs that ship with the game (content/packs) are loaded too; "nopacks" leaves them out.
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
+# Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
 # only=a,b plays just those champions (ids or the part after the colon, e.g. only=champ_oren,champ_torment_king).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
@@ -80,6 +81,8 @@ func _initialize():
 			if db.champions.has(deck) and (level > 1 or args.has("stars")):
 				prog.record(deck)["xp"] = prog.total_xp_for_level(deck, level)
 				bonuses = prog.start_bonuses(deck)
+			if mode_id != "" and db.champions.has(deck) and not modes.fixed_progress(mode_id).is_empty():
+				bonuses = prog.start_bonuses(deck, modes.fixed_progress(mode_id))
 			run.start(target, deck, run_seed, bonuses, [], kind, gen_opts)
 			run.state["power_fantasy"] = power
 			var guard = 0
@@ -114,13 +117,15 @@ func _initialize():
 					"defeated":
 						run.use_revive()
 					"draft":
-						run.draft_pick(0)
+						run.draft_pick(0 if args.has("pick=first") else run.draft_suggest())
 					"shop":
 						for i in range(run.state["offer"]["items"].size()):
 							run.buy(i)
 						run.leave()
 					"healer":
 						run.use_healer()
+					"removal":
+						run.leave()
 					"event":
 						run.pick_event(run.event_options().size() - 1)
 			floors += int(run.state.get("floor", 1))

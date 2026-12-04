@@ -14,7 +14,8 @@ const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "re
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
-	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion"}
+	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
+	"upgrade": "upgrade", "removal": "removal", "treasure": "treasure"}
 const CURRENCY_LABELS = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const MAX_UI_DEPTH = 3
@@ -536,6 +537,42 @@ func _section(form, title):
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	return l
 
+# Up to three picks: the first is "target"; with a second or third the card also lists them all in "targets"
+# (effects then aim at chosen, chosen2, chosen3 or all_chosen).
+func _spell_targets(form, d):
+	var picks = d.get("targets", [])
+	if typeof(picks) != TYPE_ARRAY or picks.is_empty():
+		picks = [d.get("target", "")]
+	var labels = ["Spell target", "Second target", "Third target"]
+	for slot in range(3):
+		if slot > 0 and (picks.size() < slot or str(picks[slot - 1]) == ""):
+			break
+		var row = _row(form, labels[slot])
+		var at = slot
+		_option(row, [""] + Vocab.CARD_TARGETS, picks[slot] if slot < picks.size() else "", func(v):
+			var next = picks.slice(0, at)
+			if v != "":
+				next.append(v)
+				next.append_array(picks.slice(at + 1).filter(func(x): return x != ""))
+			_set_spell_targets(d, next)
+			commit(), "(no target)" if slot == 0 else "(none)")
+
+static func _set_spell_targets(d, picks):
+	d.erase("targets")
+	d.erase("target")
+	if picks.is_empty():
+		return
+	d["target"] = picks[0]
+	if picks.size() > 1:
+		d["targets"] = picks.slice(0, 3)
+
+func _champion_card_ids():
+	var out = []
+	for id in _card_ids(true):
+		if db().cards.get(id, model.pack["cards"].get(id, {})).get("champion", false):
+			out.append(id)
+	return out
+
 # ---------- kind forms ----------
 func _card_form(form):
 	var d = working
@@ -550,7 +587,8 @@ func _card_form(form):
 		_int(form, "Health", d, "health", 0 if d["type"] == "equipment" else 1, 99)
 	if d["type"] == "spell":
 		_enum(form, "Speed", Vocab.SPEEDS, d, "speed")
-		_enum(form, "Spell target", [""] + Vocab.CARD_TARGETS, d, "target", "(no target)")
+		_spell_targets(form, d)
+		_enum(form, "Champion spell of", [""] + _champion_card_ids(), d, "champion_spell_of", "(not a champion spell)")
 	if d["type"] == "landmark":
 		_int(form, "Countdown (0 = none)", d, "countdown", 0, 20)
 		if int(d.get("countdown", 0)) == 0:
@@ -593,7 +631,7 @@ func _fix_card_shape(d):
 			d["effects"] = [{"op": "draw", "amount": 1}]
 		d.erase("abilities")
 	else:
-		for key in ["speed", "effects", "target"]:
+		for key in ["speed", "effects", "target", "targets", "champion_spell_of"]:
 			d.erase(key)
 	if t != "landmark":
 		d.erase("countdown")
@@ -1526,8 +1564,34 @@ func _stop_form(form, d, n):
 			_int(form, "Powers for sale", shop, "powers", 0, 4)
 		"event":
 			_event_editor(form, n)
-	if t in ["encounter", "elite", "boss", "gold", "card", "power", "relic"]:
-		_reward_editor(form, n, "reward", "REWARD")
+		"removal":
+			_int(form, "Cards removed", n, "removals", 1, 5)
+	if t in ["encounter", "elite", "boss", "gold", "card", "power", "relic", "treasure"]:
+		_reward_editor(form, n, "reward", "REWARD" if t != "treasure" else "REWARD (none = 30 gold and a rare or better power)")
+	_secret_editor(form, n)
+
+# A secret stop stays hidden on the map until every condition set here holds (all 0 = a normal stop).
+func _secret_editor(form, n):
+	ui._add_label(form, "SECRET STOP (hidden until all set conditions hold; all 0 = always shown)", 13, UITheme.GOLD)
+	for pair in [["elites", "Elite battles won", 20], ["gold", "Gold held", 999], ["powers", "Powers held", 30], ["nexus", "Nexus health", 200]]:
+		var key = pair[0]
+		var row = _row(form, pair[1])
+		var spin = SpinBox.new()
+		spin.min_value = 0
+		spin.max_value = pair[2]
+		spin.value = int(n.get("secret", {}).get(key, 0))
+		spin.value_changed.connect(func(v):
+			var sc = n.get("secret", {}).duplicate()
+			if int(v) == 0:
+				sc.erase(key)
+			else:
+				sc[key] = int(v)
+			if sc.is_empty():
+				n.erase("secret")
+			else:
+				n["secret"] = sc
+			commit())
+		row.add_child(spin)
 
 func _reward_editor(form, owner, key, title):
 	ui._add_label(form, title, 13, UITheme.GOLD)
@@ -1574,14 +1638,56 @@ func _quest_form(form):
 	_int(form, "Target", d, "target", 1, 100000)
 	_enum(form, "Only with champion", [""] + _ids_of("champions"), d, "champion", "(any)")
 	_enum(form, "Only in adventure", [""] + _ids_of("adventures"), d, "adventure", "(any)")
-	for key in ["champion", "adventure"]:
+	_enum(form, "Only with region", [""] + _quest_regions(), d, "region", "(any)")
+	_enum(form, "Only in mode", [""] + _sorted_keys(db().modes), d, "mode", "(any)")
+	for key in ["champion", "adventure", "region", "mode"]:
 		if d.get(key, "") == "":
 			d.erase(key)
+	_section(form, "SCHEDULE AND TEMPLATES")
+	ui._add_label(form, "Names and text can use {champion}, {region}, {adventure} and {mode}.", 12, UITheme.FAINT)
+	if d.get("period", "") == "achievement":
+		_bool(form, "One for every champion", d, "each_champion")
+	else:
+		_enum(form, "Pick each period", [""] + Vocab.QUEST_PICKS, d, "pick", "(nothing)")
+		_int_opt(form, "Weight (how often it comes up)", d, "weight", 1, 100)
+	if d.get("period", "") == "daily":
+		var row = _row(form, "Only on")
+		var days = d.get("weekdays", [])
+		for day in Vocab.WEEKDAYS:
+			var box = CheckBox.new()
+			box.text = day.capitalize()
+			box.button_pressed = days.has(day)
+			box.toggled.connect(func(on):
+				var now = d.get("weekdays", []).duplicate()
+				if on and not now.has(day):
+					now.append(day)
+				elif not on:
+					now.erase(day)
+				if now.is_empty():
+					d.erase("weekdays")
+				else:
+					d["weekdays"] = Vocab.WEEKDAYS.filter(func(x): return now.has(x))
+				commit())
+			row.add_child(box)
 	_section(form, "REWARD")
 	var rw = d.get("reward", {})
 	d["reward"] = rw
 	_int_opt(form, "Legend XP", rw, "legend_xp", 0, 100000)
 	_bundle_editor(form, d, "reward", true)
+
+func _quest_regions():
+	var out = []
+	for c in db().champions:
+		var r = str(db().champions[c].get("region", ""))
+		if r != "" and not out.has(r):
+			out.append(r)
+	out.sort()
+	return out
+
+func _sorted_keys(d):
+	var out = d.keys()
+	out.sort()
+	return out
 
 # ---------- reward profiles (economy) ----------
 # What adventures pay out after they end: currencies per battle won, per outcome, per adventure, and relics on a win.

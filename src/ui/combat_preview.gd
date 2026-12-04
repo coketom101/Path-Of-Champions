@@ -74,6 +74,12 @@ static func compare(game, sim, mode, me):
 					o["dmg"] = game.health_of(u)
 				else:
 					o["gone"] = true
+					# held inside one of the units still on the board (Capture)
+					for side in range(2):
+						for holder in sim.players[side]["board"]:
+							for held in holder.get("captured", []):
+								if held["uid"] == u["uid"]:
+									o["captured"] = true
 				units[u["uid"]] = o
 				continue
 			var was = game.health_of(u)

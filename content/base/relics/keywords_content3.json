@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_duelists_tally",
+      "name": "Duelist's Tally",
+      "rarity": "rare",
+      "text": "Round Start: Grant your strongest ally Rivalry.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "rivalry",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "archetype": "rivalry"
+    },
+    {
+      "id": "base:relic_brood_jar",
+      "name": "Brood Jar",
+      "rarity": "common",
+      "text": "The first ally you summon each battle gets Brood 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "brood",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "archetype": "brood"
+    },
+    {
+      "id": "base:relic_order_charter",
+      "name": "Order Charter",
+      "rarity": "common",
+      "text": "The first ally you summon each battle gets Legacy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "legacy",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "archetype": "legacy"
+    },
+    {
+      "id": "base:relic_recruiting_drum",
+      "name": "Recruiting Drum",
+      "rarity": "rare",
+      "text": "Round Start from round 3: Recruit a unit that costs 2 or less. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "archetype": "muster"
+    }
+  ]
+}

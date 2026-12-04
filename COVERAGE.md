@@ -6,7 +6,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## Combat and rules
 - Done: turn structure (mana, spell mana, token, priority, rounds, mulligan, draw, board 6, hand 10, Nexus); attacks, blocks, Rally, Scout, free attacks; spell stack (Burst/Focus/Fast/Slow); equipment, landmarks, Countdown; level-ups (8 counters); transform, create, copy, summon, revive, recall, obliterate, kill; alternative victory, deck exhaustion, seeds and replay.
 - Done (0.15): discard from hand and Toss; Forge effect and trigger; cost changes and buffs for cards in hand; give items to cards in hand; spell copying; Foresee (look at the top cards and choose one) and Conjure (choose 1 of 3 to create), with an in-battle choice picker.
-- Missing: champion spells; Capture; cost changes for cards still in the deck; choosing several targets.
+- Done (multi-target, Capture, champion spells): spells that pick 2 or 3 different targets (card "targets", effect targets chosen2, chosen3, all_chosen; click each in turn on the board), Capture (op capture with a holder; the unit comes back when the holder leaves play), champion spells (card field champion_spell_of moves the champion to the top of the deck or shuffles one in). Cost changes for cards in the deck arrived in 0.23 for named cards.
 
 ## Keywords and archetypes
 - Done: 23 keywords (Challenger, Vulnerable, Overwhelm, Quick Attack, Double Attack, Tough, Barrier, SpellShield, Regeneration, Lifesteal, Elusive, Fearsome, Ephemeral, Last Breath, Fury, Scout, Immobile, Can't Block, Deep, Attune, Hallowed, Impact, Fated) plus Frostbite, Stun, Silence effects.
@@ -48,7 +48,7 @@ Shared copy with editable status dropdowns: https://claude.ai/artifact/89RyK7QSg
 ## Studio, sandbox, modes, packs
 - Done: card/power/relic/deck/battle editors with rule builder etc.; constellation and map editors; sandbox lab, tools, replay, state view, profile; normal and custom adventures; pack manager.
 - Partial: champion editor (basic fields); sandbox relic-combination switch and run-deck editing.
-- Done (0.13): card item editor (Items tab). Done (0.14): reward editor (Rewards tab: reward profiles with currencies per battle, per adventure, win and loss, relic payouts, multiplier) and a Settings screen (reward profile, sandbox replay pace, full screen; partial: no audio or key settings yet). Done (0.20): modes (random maps, daily seeded map with one attempt, weekly map with enemy twists, boss rush, endless floors) with records. Done (0.21): draft and double-champion modes. Missing: custom art import; constellation challenge mode; art/music/sound in packs; file browser.
+- Done (0.13): card item editor (Items tab). Done (0.14): reward editor (Rewards tab: reward profiles with currencies per battle, per adventure, win and loss, relic payouts, multiplier) and a Settings screen (reward profile, sandbox replay pace, full screen; partial: no audio or key settings yet). Done (0.20): modes (random maps, daily seeded map with one attempt, weekly map with enemy twists, boss rush, endless floors) with records. Done (0.21): draft and double-champion modes. Done (modes batch): monthly trial, Nightmare of the week, champion draft (Wild Draft), constellation challenges (Starfall Trial, Starless Road) and seeded rule twists. Missing: custom art import; art/music/sound in packs; file browser.
 
 ## Interface, saves, testing, release
 - Done: all main screens; saves (profiles, progression, mid-run, backups, migration); tests and seeded simulator; this coverage report.

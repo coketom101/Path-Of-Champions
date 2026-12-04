@@ -162,11 +162,24 @@ func _card(c, extra):
 		if typeof(c.get("effects")) != TYPE_ARRAY or c["effects"].is_empty():
 			_err("a spell needs at least one effect")
 		else:
-			_effects(c["effects"], extra, 0, c.get("target", ""))
+			var many = c.get("targets", [])
+			_picks = many.size() if typeof(many) == TYPE_ARRAY else 0
+			var first = many[0] if _picks > 0 else c.get("target", "")
+			_effects(c["effects"], extra, 0, str(first))
+			_picks = 0
 		if c.has("target") and not Vocab.CARD_TARGETS.has(c["target"]):
 			_err("unknown spell target " + str(c["target"]))
-	elif c.has("effects") or c.has("speed"):
-		_err("only spells have speed and effects")
+		if c.has("targets"):
+			if typeof(c["targets"]) != TYPE_ARRAY or c["targets"].size() < 2 or c["targets"].size() > 3:
+				_err("targets lists 2 or 3 target kinds")
+			elif c["targets"].any(func(x): return not Vocab.CARD_TARGETS.has(x)):
+				_err("unknown spell target in " + str(c["targets"]))
+		if c.has("champion_spell_of"):
+			var champ = db.cards.get(c["champion_spell_of"], extra.get("cards", {}).get(c["champion_spell_of"], {}))
+			if not champ.get("champion", false):
+				_err("champion_spell_of must name a champion card")
+	elif c.has("effects") or c.has("speed") or c.has("targets") or c.has("champion_spell_of"):
+		_err("only spells have speed, effects, targets and champion_spell_of")
 	if t == "landmark" and c.has("countdown") and (not _is_int(c["countdown"]) or int(c["countdown"]) < 1):
 		_err("countdown must be 1 or more")
 	for kw in c.get("keywords", []):
@@ -309,6 +322,36 @@ func _quest(q, extra):
 		_err("unknown champion " + str(q["champion"]))
 	if q.get("adventure", "") != "" and not _has(null, q["adventure"], extra, "adventures"):
 		_err("unknown adventure " + str(q["adventure"]))
+	if q.get("mode", "") != "" and not db.modes.has(q["mode"]):
+		_err("unknown mode " + str(q["mode"]))
+	if q.has("region") and typeof(q["region"]) != TYPE_STRING:
+		_err("region must be text")
+	var period = q.get("period", "")
+	if Vocab.STATE_GOAL_STATS.has(q.get("stat", "")) and period != "achievement":
+		_err("%s can only be counted by an achievement" % q["stat"])
+	if (q.get("region", "") != "" or q.get("mode", "") != "") and (q.get("champion", "") != "" or q.get("adventure", "") != ""):
+		_err("region and mode can't be combined with a champion or adventure")
+	if q.get("region", "") != "" and q.get("mode", "") != "":
+		_err("use region or mode, not both")
+	if q.has("each_champion"):
+		if typeof(q["each_champion"]) != TYPE_BOOL:
+			_err("each_champion must be true or false")
+		elif q["each_champion"] and (period != "achievement" or q.get("champion", "") != ""):
+			_err("each_champion is for achievements without a champion")
+	if q.has("pick"):
+		if not Vocab.QUEST_PICKS.has(q["pick"]):
+			_err("pick must be one of %s" % [Vocab.QUEST_PICKS])
+		elif period == "achievement":
+			_err("pick is for daily, weekly and monthly quests")
+		elif q.get(q["pick"], "") != "":
+			_err("pick %s and a fixed %s can't be used together" % [q["pick"], q["pick"]])
+		elif q["pick"] == "region" and q.get("mode", "") != "" or q["pick"] != "region" and (q.get("region", "") != "" or q.get("mode", "") != ""):
+			_err("pick can't be combined with a region or mode")
+	if q.has("weight") and not _int_range(q["weight"], 1, 100):
+		_err("weight must be 1 to 100")
+	if q.has("weekdays"):
+		if period != "daily" or typeof(q["weekdays"]) != TYPE_ARRAY or q["weekdays"].is_empty() or q["weekdays"].any(func(d): return not Vocab.WEEKDAYS.has(d)):
+			_err("weekdays: a daily quest's list of %s" % [Vocab.WEEKDAYS])
 	var rw = q.get("reward", {})
 	if typeof(rw) != TYPE_DICTIONARY:
 		_err("reward must be an object")
@@ -319,7 +362,7 @@ func _quest(q, extra):
 		rest.erase("legend_xp")
 		_bundle(rest, "reward", extra, true)
 	for key in q:
-		if not key in ["id", "name", "text", "period", "stat", "target", "champion", "adventure", "reward", "order"]:
+		if not key in ["id", "name", "text", "period", "stat", "target", "champion", "adventure", "region", "mode", "each_champion", "pick", "weight", "weekdays", "reward", "order"]:
 			_err("unknown field " + str(key))
 
 func _outcomes(t, w, extra):
@@ -752,6 +795,22 @@ func _adventure(a, extra):
 			_reward(n["reward"], w, extra, pools)
 		if t == "healer" and not _int_range(n.get("heal", 0), 0, 200):
 			_err(w + ": heal must be 0 to 200")
+		if t == "removal" and not _int_range(n.get("removals", 1), 1, 5):
+			_err(w + ": removals must be 1 to 5")
+		if n.has("secret"):
+			var sc = n["secret"]
+			if typeof(sc) != TYPE_DICTIONARY or sc.is_empty():
+				_err(w + ": secret must be an object of conditions")
+			else:
+				for k in sc:
+					if not Vocab.SECRET_KEYS.has(k):
+						_err("%s: unknown secret condition %s" % [w, k])
+					elif k == "visited":
+						for x in _ids_list(sc[k], w + " secret visited"):
+							if not nodes.has(x):
+								_err("%s: secret needs unknown stop %s" % [w, x])
+					elif not _int_range(sc[k], 0, 999):
+						_err("%s: secret %s must be 0 to 999" % [w, k])
 		if t == "event":
 			var opts = n.get("event", {}).get("options", []) if typeof(n.get("event")) == TYPE_DICTIONARY else []
 			if typeof(opts) != TYPE_ARRAY or opts.is_empty():
@@ -806,7 +865,9 @@ func _reward(r, w, extra, pools):
 		if not _is_power(pid, extra):
 			_err("%s: unknown power %s" % [w, pid])
 	if not Vocab.REWARD_CHOICES.has(r.get("choose", "")):
-		_err(w + ": choose must be card, power, relic, item or champion")
+		_err(w + ": choose must be card, power, relic, item, champion or upgrade")
+	if r.has("min_rarity") and not ["common", "rare", "epic", "legendary"].has(r["min_rarity"]):
+		_err(w + ": min_rarity must be common, rare, epic or legendary")
 	if r.has("copies") and not _int_range(r["copies"], 1, 3):
 		_err(w + ": copies must be 1 to 3")
 	if r.get("pool", "") != "" and not pools.has(r["pool"]):
@@ -831,6 +892,8 @@ func _abilities(list, extra):
 		else:
 			_effects(a["effects"], extra, 0, "")
 
+var _picks = 0  # how many targets the spell being checked picks (chosen2, chosen3, all_chosen need them)
+
 func _effects(list, extra, depth, card_target):
 	if depth > MAX_DEPTH:
 		_err("effects nested too deeply")
@@ -850,8 +913,12 @@ func _effects(list, extra, depth, card_target):
 				_err("%s does not use %s" % [e["op"], name])
 				continue
 			_param(spec["params"][name], e[name], extra, depth)
-		if e.get("target", "") == "chosen" and card_target == "":
-			_err("'chosen' needs a spell with a target")
+		for key in ["target", "holder"]:
+			var aim = e.get(key, "")
+			if aim == "chosen" and card_target == "":
+				_err("'chosen' needs a spell with a target")
+			elif aim in ["chosen2", "chosen3", "all_chosen"] and _picks < {"chosen2": 2, "chosen3": 3, "all_chosen": 2}[aim]:
+				_err("'%s' needs a spell with that many targets" % aim)
 		_conditions(e.get("conditions", []), extra, depth)
 
 func _conditions(list, extra, depth):

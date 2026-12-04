@@ -184,6 +184,14 @@ static func targets(c, spec, ctx):
 	match spec:
 		"chosen":
 			return [ctx.get("target", -1)]
+		"chosen2", "chosen3":
+			# the second or third pick of a multi-target spell (-1 when it was lost)
+			var picks = ctx.get("targets", [])
+			var at = 1 if spec == "chosen2" else 2
+			return [picks[at]] if at < picks.size() else []
+		"all_chosen":
+			var picks = ctx.get("targets", [ctx.get("target", -1)])
+			return picks.filter(func(t): return t != -1)
 		"self":
 			return [ctx.get("source", -1)]
 		"event_unit":
@@ -244,7 +252,7 @@ static func _extreme(c, ids, highest):
 const SCALED_OPS = ["damage", "heal", "drain", "forge"]
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
 	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge",
-	"add_stacks", "cleanse", "steal_unit"]
+	"add_stacks", "cleanse", "steal_unit", "capture"]
 
 # Hand positions an effect changes. Picks of one card are deterministic apart from the random one.
 static func hand_indices(c, which, p):
@@ -442,6 +450,11 @@ static func run(c, effect, ctx, depth = 0):
 			if TARGETED_OPS.has(effect["op"]):
 				var list = targets(c, effect["target"], ctx)
 				for t in list:
+					# with_keyword: only the units among the targets that have that keyword.
+					if effect.has("with_keyword") and typeof(t) == TYPE_INT:
+						var tu = c.find_unit(t)
+						if tu == null or not c.has_kw(tu, effect["with_keyword"]):
+							continue
 					_on_target(c, effect, t, ctx, amount)
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
@@ -499,6 +512,8 @@ static func _on_target(c, effect, t, ctx, amount):
 				c.add_stacks(u, effect["keyword"], max(1, value(c, effect.get("amount", 1), ctx)))
 			elif not u[list].has(effect["keyword"]):
 				u[list].append(effect["keyword"])
+			if effect["keyword"] == "rivalry" and c.rival_of(u) == null:
+				c.mark_rival(u)
 		"remove_keyword":
 			c._remove_kw(u, effect["keyword"])
 		"frostbite":
@@ -538,6 +553,10 @@ static func _on_target(c, effect, t, ctx, amount):
 			u["stunned"] = false
 		"steal_unit":
 			c.steal_unit(p, u)
+		"capture":
+			# holder (default: the unit with this ability) keeps the target until it leaves play
+			var held = targets(c, effect.get("holder", "self"), ctx)
+			c.capture(c.find_unit(held[0]) if not held.is_empty() else null, u)
 
 # How many hand cards an effect would change, without rolling the random pick (for the AI).
 static func hand_indices_preview(c, which, p):

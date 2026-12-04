@@ -138,6 +138,20 @@ func _glyph(c, s, col):
 			draw_arc(c + Vector2(-s * 0.2, -s * 0.3), s * 0.32, 0, TAU, 20, col, lw, true)
 			draw_arc(c + Vector2(-s * 0.2, s * 0.85), s * 0.65, PI, TAU, 18, col, lw, true)
 			draw_line(c + Vector2(-s * 0.85, s * 0.85), c + Vector2(s * 0.45, s * 0.85), col, lw, true)
+		"upgrade":   # an arrow rising from an anvil
+			draw_rect(Rect2(c + Vector2(-s * 0.85, s * 0.35), Vector2(s * 1.7, s * 0.3)), Color(col, 0.5))
+			draw_rect(Rect2(c + Vector2(-s * 0.35, s * 0.65), Vector2(s * 0.7, s * 0.3)), Color(col, 0.5))
+			draw_line(c + Vector2(0, s * 0.2), c + Vector2(0, -s * 0.9), col, lw, true)
+			draw_line(c + Vector2(-s * 0.45, -s * 0.45), c + Vector2(0, -s * 0.9), col, lw, true)
+			draw_line(c + Vector2(s * 0.45, -s * 0.45), c + Vector2(0, -s * 0.9), col, lw, true)
+		"removal":   # a card struck through
+			draw_rect(Rect2(c + Vector2(-s * 0.55, -s * 0.8), Vector2(s * 1.1, s * 1.6)), col, false, lw)
+			draw_line(c + Vector2(-s * 0.9, s * 0.9), c + Vector2(s * 0.9, -s * 0.9), col, lw + 0.5, true)
+		"treasure":   # a chest
+			draw_rect(Rect2(c + Vector2(-s * 0.9, -s * 0.15), Vector2(s * 1.8, s * 0.95)), Color(col, 0.3))
+			draw_rect(Rect2(c + Vector2(-s * 0.9, -s * 0.15), Vector2(s * 1.8, s * 0.95)), col, false, lw)
+			draw_arc(c + Vector2(0, -s * 0.15), s * 0.9, PI, TAU, 18, col, lw, true)
+			draw_rect(Rect2(c + Vector2(-s * 0.15, -s * 0.05), Vector2(s * 0.3, s * 0.35)), col)
 		"gold":
 			draw_circle(c, s * 0.85, Color(col, 0.25))
 			draw_arc(c, s * 0.85, 0, TAU, 24, col, lw, true)

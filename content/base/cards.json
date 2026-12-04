@@ -2291,7 +2291,9 @@
       "cost": 3,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "brood"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2303,7 +2305,10 @@
           ]
         }
       ],
-      "text": "When summoned, summon a Morsel."
+      "text": "Brood 1. When summoned, summon a Morsel.",
+      "stacks": {
+        "brood": 1
+      }
     },
     {
       "id": "base:feast",
@@ -4043,10 +4048,19 @@
       "name": "Lio the Twice-Spoken",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "keywords": [],
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark"
+            }
+          ]
+        },
         {
           "trigger": "spell_cast",
           "effects": [
@@ -4054,17 +4068,17 @@
               "op": "buff",
               "target": "self",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ]
         }
       ],
-      "text": "When you cast a spell, grant me +1|+0 this round. Level up: you have cast 6 spells.",
+      "text": "When summoned: Create a Spark in hand. When you cast a spell, grant me +1|+1 this round. Level up: you have cast 5 spells.",
       "champion": true,
       "level_up": {
         "counter": "spells_cast",
-        "at_least": 6,
+        "at_least": 5,
         "into": "base:lio_2"
       },
       "art": {
@@ -4078,8 +4092,10 @@
       "type": "unit",
       "cost": 3,
       "power": 4,
-      "health": 4,
-      "keywords": [],
+      "health": 5,
+      "keywords": [
+        "quick_attack"
+      ],
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -4099,13 +4115,13 @@
               "op": "buff",
               "target": "self",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ]
         }
       ],
-      "text": "When you cast a spell: Cast a copy of it (once per round) and grant me +1|+0 this round.",
+      "text": "When you cast a spell: Cast a copy of it (once per round) and grant me +1|+1 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -4493,12 +4509,12 @@
             },
             {
               "op": "draw",
-              "amount": 2
+              "amount": 1
             }
           ]
         }
       ],
-      "text": "When summoned: Discard your cheapest card, then draw 2. Level up: you have discarded 4 cards.",
+      "text": "When summoned: Discard your cheapest card, then draw 1. Level up: you have discarded 4 cards.",
       "champion": true,
       "level_up": {
         "counter": "cards_discarded",

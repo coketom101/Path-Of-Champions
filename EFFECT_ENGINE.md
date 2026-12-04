@@ -24,6 +24,11 @@ not {condition}, any {conditions}, took_path {path} (a champion on your side lev
 chosen, self, event_unit, all_allies, other_allies, all_enemies, all_units, all_equipped_allies, random_ally, random_enemy,
 strongest_ally, weakest_ally, strongest_enemy, weakest_enemy (by power; ties go to the earliest played), own_nexus, enemy_nexus,
 all_ally_landmarks, all_enemy_landmarks, ally_champions (0.12; your champions on the board).
+Multi-target spells: a spell with a card field `targets` (2 or 3 target kinds, e.g. ["ally_unit", "enemy_unit"]) picks that many
+different targets in order. Effects name them chosen (first), chosen2, chosen3 or all_chosen (every pick still there). The play
+action carries `targets` (a list of uids, `target` is the first). As the spell resolves each pick is checked on its own: a pick
+that is gone or blocked by SpellShield drops out, and the spell fizzles only when none is left. legal_actions lists at most
+MAX_TARGET_COMBOS (36) plays per card; the AI scores each pick with the effects aimed at it.
 
 ## Ops
 - Damage and healing: damage, heal, drain (unit or Nexus targets).
@@ -115,6 +120,13 @@ Our own keywords and rules (names, rules and wording are original):
 - pickpocket: when it strikes the enemy Nexus, steal_card from the top of the enemy deck (data).
 - muster: when summoned, recruit the first unit in your deck costing less than it (data: max_cost = {"sub": [{"stat": "cost", "of": "self"}, 1]}).
 New ops: add_stacks {target, keyword, amount} (negative removes), spend_stacks {target, keyword, effects, always?} (removes all, then runs effects once per unit with `{"spent": true}` = the number spent), cleanse {target} (harmful keywords and their stacks, Frostbite, Stun), steal_unit {target} (Seize: take control, if you have room), steal_card {from deck|hand, amount} (Filch), recruit {count, max_cost?, subtype?} (summon the first fitting unit from your deck), volley {count, card?, power?} (summon Ephemeral attacking blades, default base:volley_blade; during your attack they join it, in your main phase they make a free attack that keeps the token, otherwise they just stay until Round End).
+
+capture {target, holder?} (holder default self): the holder takes the target off the board and keeps it in `u["captured"]`
+(a full unit dict, so it comes back as it was, minus Frostbite and Stun). When the holder dies, is recalled or obliterated the
+captured units go back to their owners' boards (lost if that board is full). Counter units_captured; trigger you_capture
+(event_unit = the holder). A spell captures with two picks: `{"op": "capture", "target": "chosen2", "holder": "chosen"}`.
+Champion spells: card field champion_spell_of names a champion card. Playing the spell moves a copy of that champion (any of
+its forms) from your deck to the top, or, when there is none in your deck, hand or board, shuffles one into the deck.
 New values: `{"stacks": kw, "of": target}` (default self), `{"spent": true}`, `{"stat": "cost", "of": target}`. New conditions: source_is_attacking, event_unit_has_stacks {keyword, value}. New triggers: you_steal, on_rival_defeated, ally_gains_stacks. New counters: cards_stolen, units_stolen, recruited, volley_units, rivals_defeated, stacks_added.
 `python tools/keyword_audit.py` reports keyword counts and card coverage against the target (60-75 keywords, 60-70% of units).
 
@@ -122,6 +134,9 @@ New values: `{"stacks": kw, "of": target}` (default self), `{"spent": true}`, `{
 Original names and rules. Data keywords (keyword abilities): herald (when summoned, draw a champion from your deck: draw {champion: true}), echo_of_legend (+2|+2 when one of your champions levels up), mantle (when an allied champion dies, take its keywords and stacks with op inherit, and +1|+1), warcry (+1|+1 this round when one of your champions attacks), afterimage (when it dies, summon_copy {ephemeral, without: afterimage}), undertow (when it blocks a unit with less Power, recall it), grudge (+1|+0 when another ally dies), momentum (+1|+0 for good when it attacks), thorns N (stacking; on_struck: deal N to the striker), martyr (when it dies, champions +2|+2), scavenger (+1|+1 when an enemy dies), omen (when summoned, Foresee 2), spellbound (+1|+0 this round when you cast a spell), inspire (when summoned, champions +1|+1).
 Count keywords (keywords.json `stat_from_count` {count, minus, power, health}: +power|+health per counted thing beyond `minus`): brimming (+1|+0 per card in hand beyond 3), ascendant (+2|+2 per champion level-up this battle, count "levelups").
 New: ops summon_copy {ephemeral?, without?} (a copy of the event card) and inherit {target} (keywords and stacks of the unit that died; ally_dies/enemy_dies carry event_keywords and event_stacks); trigger on_struck (event_unit = the striker); condition event_card_is_champion; count levelups and counter champion_levelups; on_death abilities get event_card (the dying card).
+
+## Target filter: with_keyword
+Targeted ops damage, heal, buff and grant_keyword take an optional `with_keyword` (a keyword id): of the units the target picks, only those with that keyword are affected, so `{"op": "buff", "target": "all_allies", "with_keyword": "legacy", ...}` reads "Grant all allies with Legacy +1|+1". Granting Rivalry marks a Rival straight away (otherwise only on summon and at Round Start).
 
 ## Pack keywords (0.23)
 A pack keyword can carry abilities. Every unit with that keyword runs them like its own card's abilities (limits are kept per unit and keyword), so keywords granted by effects bring their abilities along.
@@ -134,4 +149,4 @@ More than `max_effect_steps` (500) chained triggers stops resolution and sets `e
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
 ## Not yet
-"Everywhere" effects, player-chosen multiple targets. (Cost changes for cards in the deck arrived in 0.23 for named cards.)
+"Everywhere" effects. (Cost changes for cards in the deck arrived in 0.23 for named cards.)

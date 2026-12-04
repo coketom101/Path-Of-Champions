@@ -8,7 +8,7 @@ All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowerc
 | type | required | optional |
 |---|---|---|
 | unit | power, health (1+) | keywords, stacks {stacking keyword: count}, abilities, champion, level_up {counter, at_least, into} or level_paths [{id, name?, text?, counter, at_least, into, requires_power?, conditions?}] (branching level-ups, see EFFECT_ENGINE.md) |
-| spell | speed, effects | target |
+| spell | speed, effects | target, targets (2-3 target kinds, picked in order; effects use chosen, chosen2, chosen3, all_chosen), champion_spell_of (a champion card id) |
 | equipment | power, health (0+) | keywords, abilities |
 | landmark | - | abilities, countdown (1+) |
 
@@ -56,10 +56,12 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
 | nodes | list of nodes (below) |
 
 Node: id, type, name, x (column), y (row), next [node ids; empty = final node], description.
-Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion choice; reward {choose: "champion", count, copies, pool}), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}).
+Types: encounter, elite, boss (need `enemy`), champion (0.18: support champion choice; reward {choose: "champion", count, copies, pool}), shop (`shop` {cards, powers, card_pool, power_pool}), healer (`heal`), card, power, gold (use `reward`), event (`event` {text, options}), upgrade, removal (`removals`), treasure (see below).
 - enemy: deck or cards, nexus, powers, personality, items [{card, item}]; 0.17: gems, spell_mana, hand [card ids], board [card ids]; 0.22: ai_level (easy, normal, hard; overrides the player's Enemy AI setting).
 - 0.28 battle setup (encounters and the sandbox): `first` on the encounter: 0 (you attack first, the default), 1 (the enemy does) or "random" (decided by the seed). `no_shuffle: true` on a side keeps that deck in list order, top card first.
-- reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card", "power", "relic", "item" or "champion"), count, pool, copies (champion cards added by a support champion, 1-3, default 2).
+- reward: gold, heal, max_nexus, cards [ids], powers [ids], choose ("card", "power", "relic", "item", "champion" or "upgrade"), count, pool, copies (champion cards added by a support champion, 1-3, default 2), min_rarity (common, rare, epic or legendary: power and relic choices only offer that rarity or better).
+- Map stops (2026-12-04): `upgrade` (choose one of `count` (3) deck cards, each with an upgrade item that fits it; upgrade items are items with `"archetype": "upgrade"`, or the adventure pool `upgrades`; they never appear as ordinary item rewards), `removal` (remove up to `removals` (1-5, default 1) cards for free; never the champion, and the deck keeps at least 10), `treasure` (its `reward`, or by default 30 gold and a choice of rare or better powers).
+- Secret stops: any node may have `secret` {elites (elite battles won), gold (gold held), powers (powers held), nexus (Nexus health), visited [node ids completed]}. It is hidden on the map and cannot be entered until every condition holds; the map shows a hint while one is hidden. Frostmere's secret boss (s1) appears after both elite battles.
 - pools: a pool named `champions` limits support champion offers (default: every champion except yours and any already in the deck).
 - start: revives and rerolls can also be set here (added to the champion's level bonuses).
 - event option: label, cost {gold, nexus}, reward.
@@ -85,10 +87,24 @@ Quest: id, name, text, period (daily, weekly, monthly or achievement), stat, tar
 Stats (counted when an adventure ends): adventures_played, adventures_won, nightmares_won, battles_won, elites_won, bosses_won, gold_earned, cards_added, items_added, powers_gained, supports_recruited, relics_found, champion_levels.
 Champion quests pay "fragments" as that champion's fragments; without a champion they become wild fragments. A champion or adventure quest only rotates in once it is unlocked.
 legend.json (base only): {id: "base:legend", max_level, xp_to_next [per level], xp {adventure_won, adventure_lost, per_battle_win}, rotation {daily, weekly, monthly: quests shown}, rewards [{level, reward {currencies, relics}, text}]}.
-Profiles keep `goals`: {legend_xp, lifetime {stat or stat@champion or stat@adventure: total}, periods {daily/weekly/monthly: {key, quests, progress, claimed}}, achievements [claimed ids]}.
+Profiles keep `goals`: {legend_xp, lifetime {stat or stat@champion or stat@adventure or stat@region:<region> or stat@mode:<mode id>: total}, periods {daily/weekly/monthly: {key, quests, progress, claimed, picks {quest id: picked value}, rerolls}}, achievements [claimed ids]}.
+
+Quest fields added in the quests and achievements batch 2:
+- Stats (vocabulary.gd GOAL_STATS): besides the run stats, `modes_won` (runs won in a game mode), battle stats counted from every battle against the AI (`cards_played`, `spells_cast`, `champion_levelups`, `nexus_strikes`, `units_destroyed`, `blocks`), `single_battles_won` (Play local and tournament battles), `tournaments_won`, and profile stats read live, achievements only (`champion_level`, `stars_unlocked` (bought stars only), `champions_unlocked`, `legend_level`, `endless_floor`, `regions_won`).
+- `region` (a champion region) or `mode` (a mode id): only runs and battles with a champion of that region, or in that mode, count. Not combined with champion or adventure.
+- `each_champion: true` (achievements without a champion): a template; every champion, including pack champions, gets its own achievement "<template id>@<champion id>". Names and text use {champion}. An explicit achievement with the same stat, target and champion replaces the generated one.
+- `pick` ("champion", "region" or "adventure"; daily, weekly and monthly only): when the period starts, the seed picks an unlocked champion, a region of an unlocked champion, or an open adventure (not a Nightmare). Names and text use {champion}, {region}, {adventure} (and {mode}).
+- `weight` (1-100, default 1): how likely the quest is to come up. `weekdays` (daily only, ["mon".."sun"]): offered only on those days.
+legend.json `schedule`: {reset_hour 0-23, week_start "mon".."sun", daily, weekly, monthly (quests shown, replaces `rotation`), rerolls {daily, weekly, monthly: swaps per period}}.
 
 ## modes.json (0.20, base only)
-Mode: id, name, description, kind (random, daily, weekly, boss_rush, endless, draft, double), picks and champion_copies (draft), order, difficulty (1-5: which adventures supply enemies), columns (5-12), seed ("day" or "week": the map comes from the date), attempts (per day or week), unlock {adventures_won}, enemy_power_pool + enemy_powers (how many to pick), player_power_pool + player_powers.
+Mode: id, name, description, kind (random, daily, weekly, monthly, boss_rush, endless, draft, double, nightmare_week, trial), picks and champion_copies (draft), order, difficulty (1-5: which adventures supply enemies), columns (5-12), seed ("day", "week" or "month": the map comes from the date), attempts (per day, week or month), unlock {adventures_won}, enemy_power_pool + enemy_powers (how many to pick), player_power_pool + player_powers.
+Since the modes batch (2026-12-04):
+- `mutators` {enemy_powers, player_powers, enemy_nexus, enemy_items, ai_level} and `start` {nexus, gold, revives, rerolls (whole numbers, may be negative; a run never starts below 0 or 1 Nexus), powers}: rules every run of the mode has, merged into the adventure (powers added once, numbers added, ai_level replaced).
+- `twists` [{name, text (optional; else the powers' text), mutators, start}] and `twist_count`: rule twists picked by the seed, so a seeded mode has the same twists for everyone that day, week or month. The adventure lists the picked names in `twists`.
+- `champion_offers` N (champion draft): the champion picker offers N unlocked champions at random; a new set after each run of the mode.
+- `level` (1-50), `stars` (0-6), `bonus_nodes` (bool) and `relics` (bool, default true): constellation trials play every champion at that level and star count of its active constellation (custom variants too) instead of the profile's progress (Progression.start_bonuses(champ, fixed)).
+- kind `nightmare_week`: a copy of one loaded Nightmare adventure, picked by the week's seed, under the mode's id with `source` naming the original, open to every champion (its unlock is dropped). Falls back to a generated map when no Nightmare is loaded.
 A mode run stores its generated adventure in the run save (`generated`), plus `mode` (kind), `mode_id`, `mode_opts`, `floor` (endless), `draft` {left, options, picked} (status "draft" until the picks are made) and `second_champion` (double). Profiles keep `modes` {mode id: {key, attempts, played, wins, best, period_best}}.
 Generated adventures are normal adventures (they pass the validator) with `generated: true`.
 

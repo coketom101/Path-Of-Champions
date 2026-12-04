@@ -20,7 +20,7 @@
 - Champion progression numbers are placeholders, not official Path of Champions values.
 - Card art is procedural (painted sky, ridges and a type sigil per card) unless a pack card names an image file (0.23); base cards have no image files.
 - Animations (0.27) come from comparing two renders, so moves the enemy makes at Speed: instant animate together. Quick Attack strikes are shown at the same moment as the blocker's strike back. Spells that resolve show their card; a spell that fizzles shows nothing. Played landmarks and equipment have no animation of their own.
-- Not yet in the effect engine: choosing several targets. (Cost modifiers, Foresee/Conjure and spell copies were added in 0.15.)
+- Multi-target spells: "Cast a copy of that spell" copies only the first pick, so chosen2/chosen3 effects do nothing on the copy. (Choosing several targets arrived with Capture and champion spells; cost modifiers, Foresee/Conjure and spell copies were added in 0.15.)
 - The AI scores effect data heuristically; it does not plan around alternative victory conditions.
 - Packs: overrides replace whole fields (no partial merges inside effect lists). (A Browse button was added in 0.23.)
 - Sandbox: replay rebuilds the battle from its seed and actions; the tools cannot yet undo a single step. Hotseat hides nothing between the two players.
@@ -47,7 +47,7 @@
 - Fixed in 0.17: enemy card items set on an encounter were not passed to the battle.
 - Tournaments (0.28): bot matches play one game at a time in the background only while the Tournament tab is open (leave and come back to carry on). Brackets are single elimination for 4 or 8 decks; a bracket match drawn (stalled) more than 4 extra times goes to the higher seed. You can enter brackets but not round robins.
 - Idris (0.29) beats slow defensive starters almost every time (20-0 against Brisa in sims) because starter decks are 25 cards; adventure decks grow, which softens it. The AI gives deck-discard effects no special value, so it does not hold back cards against Idris.
-- Expansion batch 2: the AI gives landmarks and discards no special value, so it plays Hollis and Vesna less well than a person would (it may discard cards it would have liked to play). In the starter-deck round robin Skarn (3%) and Lio (17%) were far below the rest; not retuned in this batch.
+- Expansion batch 2: the AI gives landmarks and discards no special value, so it plays Hollis and Vesna less well than a person would (it may discard cards it would have liked to play). In the starter-deck round robin Skarn (3%) and Lio (17%) were far below the rest; retuned on 2026-12-04 (now 38% and 30%).
 - Astralab balance (2026-12-04): Malachar is the strongest of the three in Play local (78% against the base field) and the weakest on Ashen Road (3/20), because making the opponent draw empties the base roster's 25-card starter decks; about 1 win in 7 against them is by deck-out. Aurelian with every star wins Nightmare Ashen Road 19/20, level with Sefa.
 
 ## Music (2026-12-04)
@@ -95,3 +95,13 @@
 - The 48 new powers were played in one bot game each (no errors), not balanced against players. Legendary powers such as Everwinter (Frostbite all enemies each round) and Titan's Stride are meant to feel strong; watch them in play.
 - Card text size scales card text and names only; the rest of the UI keeps its sizes.
 - Keyboard shortcuts work in battle only (plus Escape for Back elsewhere). Keyboard focus navigation of menus is not there yet.
+
+## Regional starter decks (2026-12-04)
+- Adventure sim outliers at Ashen Road level 10 (60 runs, after the starter rework; all were outliers before it too): Sefa 51 and Oren 42 wins are high; Varek 5, Tamsin 6, Hollis 6 and Mirela 7 are low. Their decks or kits need their own tuning pass.
+- Rosalind and Hesper starters have no regional cards yet (the champion thread owns them).
+
+## Quests, challenges and achievements batch 2 (2026-12-04)
+- Reward amounts are placeholders, not tuned against a real play rate. Champion achievements pay a Nova crystal at level 50, at 6 stars and for a Nightmare win per champion, so a full roster pays many Nova crystals over time.
+- Battle stats count battles against the AI only (adventures, Play local vs AI, tournaments). Hot-seat, replays, the tutorial and the sandbox don't count.
+- Profile-stat achievements (levels, stars, unlocks) are not listed on the end-of-run screen when a run finishes them; they show as ready on the menu and the Quests screen.
+- The schedule has no editor screen; change legend.json "schedule".

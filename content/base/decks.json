@@ -81,16 +81,16 @@
       "format": "starter",
       "cards": {
         "base:veyra": 2,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
         "base:leech": 3,
         "base:mourner": 3,
-        "base:troll": 2,
-        "base:scribe": 2,
-        "base:spark": 3,
         "base:bolt": 2,
         "base:siphon": 1,
-        "base:brute": 1
+        "base:veincut_initiate": 3,
+        "base:scabmail_knight": 3,
+        "base:marrow_drinker": 2,
+        "base:lash_matron": 2,
+        "base:open_vein": 3,
+        "base:crimson_hemomancer": 1
       }
     },
     {
@@ -100,18 +100,18 @@
       "format": "starter",
       "cards": {
         "base:orla": 2,
-        "base:recruit": 3,
-        "base:shieldbearer": 3,
         "base:smith": 3,
         "base:iron_edge": 2,
         "base:oath_plate": 2,
         "base:charm": 2,
         "base:satchel": 2,
-        "base:troll": 2,
         "base:bolt": 2,
-        "base:brute": 1,
         "base:demolish": 1,
-        "base:spark": 1
+        "base:hammerhand_courier": 3,
+        "base:kiln_guard": 3,
+        "base:tempered_duelist": 2,
+        "base:steelsworn_breaker": 1,
+        "base:temper": 1
       }
     },
     {
@@ -156,16 +156,16 @@
       "format": "starter",
       "cards": {
         "base:kael": 2,
-        "base:recruit": 3,
         "base:duelist": 3,
-        "base:shieldbearer": 3,
         "base:leech": 2,
-        "base:troll": 2,
-        "base:brute": 2,
-        "base:ward": 2,
         "base:warcry": 2,
         "base:bolt": 2,
-        "base:spark": 2
+        "base:spark": 2,
+        "base:pit_cur": 3,
+        "base:bloodsworn_duelist": 3,
+        "base:sandpit_veteran": 2,
+        "base:red_oath": 2,
+        "base:grudgeholder": 2
       }
     },
     {
@@ -203,11 +203,11 @@
         "base:rime_lance": 2,
         "base:snowbound_seer": 2,
         "base:chill": 3,
-        "base:shieldbearer": 3,
         "base:troll": 2,
         "base:glacier_cairn": 2,
         "base:scribe": 2,
-        "base:recruit": 1
+        "base:rimeling": 3,
+        "base:rime_idol": 1
       }
     },
     {
@@ -224,9 +224,9 @@
         "base:spark": 2,
         "base:bolt": 2,
         "base:shardwright": 3,
-        "base:scribe": 2,
-        "base:troll": 2,
-        "base:shieldbearer": 2
+        "base:formula_student": 2,
+        "base:brass_turret": 2,
+        "base:chain_spark": 2
       }
     },
     {
@@ -241,11 +241,13 @@
         "base:soul_harvest": 2,
         "base:fen_revenant": 2,
         "base:mourner": 3,
-        "base:recruit": 3,
+        "base:recruit": 1,
         "base:grave_call": 2,
-        "base:troll": 2,
+        "base:troll": 1,
         "base:spark": 2,
-        "base:horror": 2
+        "base:mire_lurker": 2,
+        "base:bog_lantern": 2,
+        "base:barrow_wight": 1
       }
     },
     {
@@ -259,11 +261,12 @@
         "base:powder_imp": 3,
         "base:broadside": 2,
         "base:riptide": 3,
-        "base:skirmisher": 3,
-        "base:ranger": 2,
         "base:bolt": 2,
-        "base:recruit": 3,
-        "base:troll": 2
+        "base:troll": 1,
+        "base:gull_thief": 3,
+        "base:brine_swimmer": 2,
+        "base:deckhand_cutthroat": 3,
+        "base:smugglers_cove": 1
       }
     },
     {
@@ -278,11 +281,11 @@
         "base:palm_strike": 3,
         "base:summit_dojo": 2,
         "base:duelist": 3,
-        "base:skirmisher": 2,
-        "base:scribe": 2,
-        "base:ward": 2,
         "base:leech": 2,
-        "base:recruit": 1
+        "base:recruit": 1,
+        "base:dawnbell_disciple": 2,
+        "base:constellation_seer": 2,
+        "base:guiding_star": 2
       }
     },
     {
@@ -296,12 +299,12 @@
         "base:prideful_strike": 3,
         "base:rivals_call": 3,
         "base:ashen_lance": 1,
-        "base:duelist": 3,
-        "base:skirmisher": 2,
-        "base:brute": 2,
         "base:bolt": 2,
         "base:iron_edge": 2,
-        "base:recruit": 2
+        "base:pikeline_lancer": 3,
+        "base:gauntlet_thrown": 2,
+        "base:duel_marshal": 2,
+        "base:honor_guard": 2
       }
     },
     {
@@ -315,12 +318,12 @@
         "base:gluttonous_grub": 3,
         "base:feast": 2,
         "base:feeding_pit": 2,
-        "base:shieldbearer": 2,
-        "base:troll": 2,
         "base:leech": 2,
-        "base:duelist": 3,
         "base:bolt": 2,
-        "base:skirmisher": 2
+        "base:wisp_caller": 2,
+        "base:barrow_wight": 2,
+        "base:rot_hound": 3,
+        "base:witherroot_crawler": 2
       }
     },
     {
@@ -334,12 +337,13 @@
         "base:spend_the_ranks": 3,
         "base:legion_muster": 2,
         "base:war_camp": 2,
-        "base:recruit": 3,
         "base:mourner": 2,
-        "base:horror": 2,
-        "base:warcry": 2,
         "base:bolt": 2,
-        "base:shieldbearer": 2
+        "base:sworn_second": 3,
+        "base:shieldwall_recruit": 2,
+        "base:volunteers": 2,
+        "base:iron_discipline": 1,
+        "base:legion_tribune": 1
       }
     },
     {
@@ -354,11 +358,11 @@
         "base:assimilate": 3,
         "base:gene_splice": 2,
         "base:growth_vat": 2,
-        "base:smith": 2,
-        "base:shieldbearer": 2,
         "base:troll": 2,
         "base:spark": 2,
-        "base:scribe": 2
+        "base:scrapheap_construct": 2,
+        "base:vat_homunculus": 2,
+        "base:experimental_serum": 2
       }
     },
     {
@@ -372,12 +376,12 @@
         "base:scarred_veteran": 3,
         "base:war_howl": 3,
         "base:trial_pit": 2,
-        "base:troll": 2,
         "base:brute": 2,
         "base:sanguine_rite": 2,
         "base:blood_tithe": 2,
-        "base:recruit": 2,
-        "base:skirmisher": 2
+        "base:veincut_initiate": 2,
+        "base:bloodmad_thrall": 2,
+        "base:scabmail_knight": 2
       }
     },
     {
@@ -393,10 +397,10 @@
         "base:unmaking": 1,
         "base:rift_gate": 2,
         "base:static_burst": 2,
-        "base:shieldbearer": 2,
-        "base:horror": 2,
         "base:troll": 2,
-        "base:duelist": 3
+        "base:blight_leech": 3,
+        "base:gibbet_lantern": 2,
+        "base:night_terrors": 2
       }
     },
     {
@@ -413,8 +417,8 @@
         "base:iron_edge": 3,
         "base:oath_plate": 2,
         "base:oathstone_golem": 2,
-        "base:shieldbearer": 3,
-        "base:troll": 2
+        "base:kiln_guard": 3,
+        "base:anvilback_guardian": 2
       }
     },
     {
@@ -429,11 +433,11 @@
         "base:seers_glance": 3,
         "base:star_chart": 2,
         "base:wild_conjuring": 2,
-        "base:moth": 3,
-        "base:ward": 2,
-        "base:spark": 1,
-        "base:shieldbearer": 2,
-        "base:duelist": 2
+        "base:star_touched_acolyte": 3,
+        "base:read_the_heavens": 2,
+        "base:celestial_cartographer": 2,
+        "base:constellation_seer": 2,
+        "base:starlance": 1
       }
     },
     {
@@ -450,8 +454,9 @@
         "base:spark": 3,
         "base:bolt": 2,
         "base:study": 2,
-        "base:ward": 2,
-        "base:shieldbearer": 3
+        "base:shieldbearer": 1,
+        "base:gear_sprite": 2,
+        "base:guiding_star": 2
       }
     },
     {
@@ -467,9 +472,10 @@
         "base:mourning_knight": 2,
         "base:night_watch": 3,
         "base:last_watch_bell": 1,
-        "base:shieldbearer": 3,
-        "base:troll": 2,
-        "base:ward": 3
+        "base:hoarfrost_bulwark": 2,
+        "base:cairn_keeper": 1,
+        "base:hibernate": 2,
+        "base:shield_of_rime": 3
       }
     },
     {
@@ -483,11 +489,12 @@
         "base:drill_sergeant": 3,
         "base:forward_march": 3,
         "base:tavern_brawler": 3,
-        "base:duelist": 3,
-        "base:skirmisher": 2,
-        "base:warcry": 2,
         "base:ward": 1,
-        "base:shieldbearer": 3
+        "base:dominion_drummer": 3,
+        "base:shieldwall_recruit": 2,
+        "base:banner_captain": 2,
+        "base:line_captain": 1,
+        "base:hold_the_line": 2
       }
     },
     {
@@ -500,12 +507,12 @@
         "base:ash_scrounger": 3,
         "base:junk_rat": 3,
         "base:rummage": 3,
-        "base:rubble_golem": 2,
-        "base:clear_the_clutter": 2,
+        "base:rubble_golem": 3,
         "base:brute": 2,
-        "base:spark": 2,
-        "base:shieldbearer": 3,
-        "base:tavern_brawler": 3
+        "base:spark": 3,
+        "base:junkyard_tinkerer": 3,
+        "base:strip_for_parts": 2,
+        "base:brass_mite": 1
       }
     },
     {
@@ -520,10 +527,10 @@
         "base:thornwild_elk": 3,
         "base:wild_stampede": 2,
         "base:steppe_hound": 3,
-        "base:ranger": 3,
-        "base:troll": 2,
-        "base:brute": 2,
-        "base:ward": 2
+        "base:hedgerow_archer": 3,
+        "base:greatantler_stag": 2,
+        "base:thornback_boar": 2,
+        "base:overgrowth": 2
       }
     },
     {
@@ -538,10 +545,11 @@
         "base:stand_together": 3,
         "base:village_lookout": 3,
         "base:unbroken_promise": 2,
-        "base:shieldbearer": 3,
-        "base:ward": 2,
-        "base:troll": 2,
-        "base:scarred_veteran": 2
+        "base:troll": 1,
+        "base:scarred_veteran": 2,
+        "base:briar_guardian": 3,
+        "base:herbwife": 2,
+        "base:glenwood_guardian": 1
       }
     },
     {
@@ -556,10 +564,11 @@
         "base:ink_wraith": 3,
         "base:hush_warden": 3,
         "base:lost_chapter": 2,
-        "base:shieldbearer": 3,
         "base:scribe": 2,
-        "base:moth": 3,
-        "base:ward": 2
+        "base:formula_student": 3,
+        "base:lexicon_automaton": 2,
+        "base:index_the_archive": 1,
+        "base:tune_up": 2
       }
     },
     {
@@ -575,9 +584,9 @@
         "base:ember_pilgrim": 3,
         "base:flicker_moth": 3,
         "base:bone_wisp": 3,
-        "base:steppe_hound": 2,
-        "base:scarred_veteran": 2,
-        "base:fen_revenant": 2
+        "base:fen_revenant": 2,
+        "base:lantern_warden": 2,
+        "base:kindle_the_vault": 2
       }
     }
   ]
