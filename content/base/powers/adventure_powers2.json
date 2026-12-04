@@ -844,7 +844,7 @@
       "rarity": "rare",
       "archetype": "wither",
       "universal": true,
-      "text": "Round Start from round 3: Give the strongest enemy 1 Wither.",
+      "text": "Round Start from round 4: Give the strongest enemy 1 Wither.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -859,7 +859,7 @@
           "conditions": [
             {
               "type": "round_at_least",
-              "value": 3
+              "value": 4
             }
           ]
         }
@@ -1614,7 +1614,7 @@
       "rarity": "epic",
       "archetype": "aggro",
       "universal": true,
-      "text": "When an ally attacks, grant it +1|+0 and Overwhelm this round.",
+      "text": "The first two times each round an ally attacks, grant it +1|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1632,7 +1632,10 @@
               "keyword": "overwhelm",
               "duration": "round"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ]
     },
@@ -2118,7 +2121,7 @@
       "rarity": "legendary",
       "archetype": "defence",
       "universal": true,
-      "text": "When you summon an ally, grant it +0|+3. Round End: The enemy draws 1. (You can hold only one Pact.)",
+      "text": "When you summon an ally, grant it +0|+2. Round End: The enemy draws 1. (You can hold only one Pact.)",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2127,7 +2130,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ]

@@ -200,8 +200,8 @@ power("nesting_straw", "Nesting Straw", "rare", "brood",
       "When you summon an ally that costs 3 or more, give it 1 Brood.",
       [ab("ally_summoned", [stacks("event_unit", "brood")], [cost_of_event(">=", 3)])])
 power("blight_dust", "Blight Dust", "rare", "wither",
-      "Round Start from round 3: Give the strongest enemy 1 Wither.",
-      [ab("round_start", [stacks("strongest_enemy", "wither")], [from_round(3)])])
+      "Round Start from round 4: Give the strongest enemy 1 Wither.",
+      [ab("round_start", [stacks("strongest_enemy", "wither")], [from_round(4)])])
 power("light_fingers", "Light Fingers", "rare", "pickpocket",
       "The first time each round an ally strikes the enemy Nexus, Filch 1 (steal the top card of the enemy deck).",
       [ab("ally_strikes_nexus", [{"op": "steal_card", "from": "deck", "amount": 1}], restriction=per_round())])
@@ -287,8 +287,8 @@ power("mirrored_script", "Mirrored Script", "epic", "spells",
       "From round 4, the first spell you cast each round is cast again.",
       [ab("spell_cast", [{"op": "copy_spell"}], [from_round(4)], per_round())], requires=[deck("spell", 6)])
 power("warlords_banner", "Warlord's Banner", "epic", "aggro",
-      "When an ally attacks, grant it +1|+0 and Overwhelm this round.",
-      [ab("ally_attacks", [temp("event_unit", 1, 0), kw("event_unit", "overwhelm", "round")])])
+      "The first two times each round an ally attacks, grant it +1|+0 and Overwhelm this round.",
+      [ab("ally_attacks", [temp("event_unit", 1, 0), kw("event_unit", "overwhelm", "round")], restriction=per_round(2))])
 power("bulwark_oath", "Bulwark Oath", "epic", "defence",
       "When an ally blocks, grant it +1|+2 this round.",
       [ab("ally_blocks", [temp("event_unit", 1, 2)])])
@@ -344,8 +344,8 @@ power("pact_of_fury", "Pact of Fury", "legendary", "aggro",
       [ab("ally_summoned", [perm("event_unit", 2, 0)]), ab("round_start", [dmg("own_nexus", 1)])],
       excludes=[pid("pact_of_stone"), pid("pact_of_plenty")])
 power("pact_of_stone", "Pact of Stone", "legendary", "defence",
-      "When you summon an ally, grant it +0|+3. Round End: The enemy draws 1. (You can hold only one Pact.)",
-      [ab("ally_summoned", [perm("event_unit", 0, 3)]), ab("round_end", [{"op": "draw", "amount": 1, "side": "enemy"}])],
+      "When you summon an ally, grant it +0|+2. Round End: The enemy draws 1. (You can hold only one Pact.)",
+      [ab("ally_summoned", [perm("event_unit", 0, 2)]), ab("round_end", [{"op": "draw", "amount": 1, "side": "enemy"}])],
       excludes=[pid("pact_of_fury"), pid("pact_of_plenty")])
 power("pact_of_plenty", "Pact of Plenty", "legendary", "draw",
       "Round Start: Reduce the cost of the costliest card in your hand by 2. Round End: Heal the enemy Nexus 2. (You can hold only one Pact.)",
