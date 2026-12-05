@@ -258,3 +258,17 @@
   Center).
 - As before, nothing here was checked on a real phone or a Windows PC: the playtests run in the cloud with software
   rendering.
+
+## Full screen, map dragging, shop (2026-12-05, polish thread)
+- Full screen itself could not be seen in the cloud: Xvfb has no window manager, so the window never really changes
+  size there. The mode switch is checked (the game asks for borderless full screen on a new save) and the layout is
+  checked by setting window sizes by hand (tools/window_check.gd). Not yet seen on a Windows PC.
+- On start the window opens at 1280x800 for a moment before it goes full screen (the saved choice is only known once
+  the profile is loaded).
+- 4:3 and 5:4 screens show bars above and below, and screens wider than 2.4:1 show bars at the sides.
+- Other screens than the battle keep the layout they were built with when the window changes shape while they are
+  open; containers reflow, but anything sized once (a few fixed-width panels) only catches up on the next screen.
+- The map's zoom and place are kept while the game runs, not saved with the adventure.
+- Shop at 1280 wide: six wares with a two-version upgrade wrap onto a second row, so the removal list starts below the
+  fold (scroll the shelf); Leave shop is always visible.
+

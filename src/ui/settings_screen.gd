@@ -228,13 +228,13 @@ func _display(v):
 		_hint(v, "On phones and tablets the game always fills the screen. Text sizes are under Accessibility and touch options under Controls.")
 	else:
 		_choices(v, "Window mode", "window_mode", SettingsModel.CHOICES["window_mode"])
-		_hint(v, "Borderless full screen switches quickly between apps. Exclusive full screen can run smoother on some PCs.")
+		_hint(v, "F11 or Alt+Enter switches between full screen and a window. Borderless full screen switches quickly between apps; exclusive full screen can run smoother on some PCs.")
 		var screen = null
 		if DisplayServer.get_name() != "headless":
 			screen = DisplayServer.screen_get_size(DisplayServer.window_get_current_screen())
 		var sizes = SettingsModel.sizes_for(screen).map(func(s): return [s, s.replace("x", " x ")])
 		var size_row = _choices(v, "Window size", "window_size", sizes)
-		if val("window_mode") != "windowed":
+		if ui.window_mode(ui.profile.get("settings", {})) != "windowed":
 			_hint(size_row, "(used in Window mode)")
 		_hint(v, "Everything scales with the window, so a bigger window shows the same table, larger. Drag the window's edge for any other size.")
 	_choices(v, "Screen edge space", "edge_margin", SettingsModel.CHOICES["edge_margin"])

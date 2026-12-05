@@ -25,11 +25,14 @@ const DEFAULTS = {
 	"master_volume": 100, "sfx_volume": 70, "music_volume": 40, "muted": false,
 	"text_size": "normal", "ui_text_size": "normal", "colour_mode": "standard", "reduced_motion": false,
 	"screen_shake": true, "flashes": true, "anim_speed": "normal",
-	"window_mode": "windowed", "window_size": "1280x800", "vsync": true, "max_fps": 0,
+	"window_mode": "borderless", "window_size": "1280x800", "vsync": true, "max_fps": 0,
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false,
 }
+
+# The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
+# main._apply_window only uses that default for the real game (tools and tests that host the game keep their window).
 
 # Windowed sizes offered on desktop (the layout is drawn for 1280x800 and stretches to any of them).
 const WINDOW_SIZES = ["1280x800", "1366x768", "1440x900", "1600x900", "1680x1050", "1920x1080", "1920x1200", "2560x1440", "3840x2160"]
@@ -108,8 +111,34 @@ static func migrate(settings) -> Dictionary:
 	if not settings.get("auto_pass_default_on", false):
 		settings.erase("auto_pass")
 		settings["auto_pass_default_on"] = true
+	# The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05). A save that says "window" without a
+	# chosen window size never really picked one (it was the default), so it gets the new default once; a player
+	# who picked a window size keeps the window, and switching back to a window afterwards sticks.
+	if not settings.get("fullscreen_default_on", false):
+		if settings.get("window_mode", "") == "windowed" and not settings.has("window_size"):
+			settings.erase("window_mode")
+			settings.erase("fullscreen")
+		settings["fullscreen_default_on"] = true
 	sync_legacy(settings)
 	return settings
+
+# How the 1280x800 layout fills a desktop window of `window` pixels: [layout size, expand].
+# 16:10 and wider screens are filled edge to edge (the layout grows sideways, like on phones: 1422x800 on 16:9,
+# about 1900x800 on 21:9); anything wider than MAX_LAYOUT_WIDTH keeps that width with bars at the sides, and
+# screens taller than 16:10 (4:3, 5:4) keep 1280x800 with bars above and below, because the battle table has a
+# fixed height. expand false = keep the layout's shape (bars), true = let it grow to the window's shape.
+const LAYOUT_SIZE = Vector2i(1280, 800)
+const MAX_LAYOUT_WIDTH = 1920
+static func desktop_fit(window) -> Array:
+	var layout = desktop_layout(window)
+	return [layout, layout.x > LAYOUT_SIZE.x and layout.x < MAX_LAYOUT_WIDTH]
+
+# The layout size (in layout pixels) the game is drawn at in a desktop window of `window` pixels.
+static func desktop_layout(window) -> Vector2i:
+	var w = max(1, int(window.x))
+	var h = max(1, int(window.y))
+	var width = int(round(LAYOUT_SIZE.y * float(w) / h))
+	return Vector2i(clamp(width, LAYOUT_SIZE.x, MAX_LAYOUT_WIDTH), LAYOUT_SIZE.y)
 
 # Keeps the old keys that older builds read in step with the new ones.
 static func sync_legacy(settings):

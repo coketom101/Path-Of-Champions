@@ -1454,3 +1454,35 @@ and icons; nothing copied.
 - APK size: tools/android/stage_project.py re-encodes all music to mono 32 kbps Vorbis for phones (53 tracks: 39.8 MB -> 20.5 MB, against 22 MB of phone music in 0.35), so the APK gets a little smaller despite the new tracks. The Android workflows install ffmpeg; without it the stage stops (PHONE_MUSIC=keep skips).
 - Tests: tests/suites/region_music.gd, tests/test_content.py (every region has map music; repo music limit now 45 MB), tests/test_android.py (phone music is mono and smaller).
 - Listening page for Thomas: https://claude.ai/artifact/Fa7CCcW5n6KoQktv6Kpbxi (Keep/Swap per track). Picks were made from titles, tags and descriptions, not by ear.
+
+## Full screen on PC, a map you can drag, and the shop's Leave button (2026-12-05, polish thread)
+- Thomas: "can we make the pc version full screen as well". The window mode default is now "borderless" (full screen;
+  SettingsModel.DEFAULTS). main.window_mode(settings) only uses that default for the real game (main.owns_window: the
+  game's scene is the tree's current scene), so tools and tests that host the game keep their own window; Godot's
+  --windowed / --resolution switches also keep a window. F11 and Alt+Enter switch between full screen and a window
+  (main._input, toggle_fullscreen; saved like the Settings choice). Old saves: SettingsModel.migrate moves a save that
+  says "window" without a chosen window size to the new default once (marker fullscreen_default_on); a save with a
+  chosen window size keeps its window, and full screen choices are untouched.
+- Screen shapes: the project's stretch kept 1280x800 with black bars. SettingsModel.desktop_fit / desktop_layout now
+  decide the layout for the window's shape and main.fit_window_shape applies it when the window changes size or mode:
+  16:10 and wider screens are filled edge to edge by a wider layout (1422x800 on 16:9, about 1900x800 on 21:9, like
+  phones), wider than 1920 layout pixels keeps bars at the sides, and 4:3 / 5:4 keep 1280x800 with bars above and
+  below (the battle table has a fixed height). A battle is laid out again when the layout width changes.
+- Thomas: "can we navigate around the map using your mouse or finger" and "we are not locked to the position we
+  currently are on the map". src/ui/map_pan.gd (MapPan) replaces the map's ScrollContainer: drag with the left, middle
+  or right mouse button or a finger to move the map (a press that moves under 10 px still taps the stop; a drag cancels
+  the press), mouse wheel, two-finger pinch or trackpad gestures zoom (0.5x to 1.6x, kept in main.map_zoom). The map
+  opens centred on "you are here" (the middle of your stop and the stops open next), starts where the last map was and
+  glides over after each stop (main.map_last; no glide with reduced motion), and a BACK TO ME button appears in the
+  corner once you have moved the map away.
+- Thomas: "the leave button disappears" in the shop. Two causes, both layout: every different card in the deck adds a
+  removal chip, so buying cards grew that list until it pushed Leave shop off the bottom (about 30 different cards on a
+  phone, 40 on PC); and six wares with a two-version upgrade among them were wider than the column at 1280, which
+  pushed the run panel and the Leave button off the right edge. The wares (now a wrapping flow) and the removal list
+  share one scroll list (ShopScroll) and Leave shop is pinned under it.
+- Tools: tools/window_check.gd (the real game as current scene: layout at 16:9, 21:9, 16:10 and 4:3 with screenshots,
+  F11, then real mouse or touch input on the map: drag does not enter a stop, wheel zooms, a short press enters) and
+  tools/shop_check.gd (Leave shop stays on screen while 40 different cards are added; PC and phone sizes).
+- Tests: tests/suites/fullscreen_map_pan.gd (defaults and migration, screen shapes, keys, pan/zoom/drag/pinch rules,
+  follow and Back to me, the shop's structure); settings.gd and astral_screens.gd updated.
+

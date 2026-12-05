@@ -63,7 +63,7 @@ func test_map_reward_and_scene_panels():
 	ui.show_run()
 	var map_panel = ui.screen_root.find_child("MapPanel", true, false)
 	check(map_panel != null, "the map sits on its glass panel")
-	check(map_panel != null and map_panel.find_children("*", "ScrollContainer", true, false).size() == 1, "the map still scrolls inside it")
+	check(map_panel != null and map_panel.find_child("MapPan", true, false) != null, "the map still moves inside it")
 	# the opening power reward: choices on the reward panel, Skip stays a plain Skip button
 	ui.run.enter(ui.run.available_nodes()[0])
 	ui.show_run()
