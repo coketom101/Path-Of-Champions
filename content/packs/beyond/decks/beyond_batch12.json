@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_ezra",
+      "name": "Frontier Sheriff (starter)",
+      "champion": "beyond:ezra",
+      "format": "starter",
+      "cards": {
+        "beyond:ezra": 2,
+        "beyond:town_deputy": 3,
+        "beyond:jail_deputy": 3,
+        "beyond:iron_bars": 3,
+        "beyond:posse_rider": 3,
+        "beyond:prison_wagon": 2,
+        "beyond:frontier_jailhouse": 1,
+        "beyond:long_arm_of_the_law": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_grady",
+      "name": "the Blaster (starter)",
+      "champion": "beyond:grady",
+      "format": "starter",
+      "cards": {
+        "beyond:grady": 2,
+        "beyond:powder_monkey": 3,
+        "beyond:tnt_crate": 3,
+        "beyond:light_the_fuse": 3,
+        "beyond:runaway_mine_cart": 3,
+        "beyond:demolition_foreman": 2,
+        "beyond:blasting_shed": 1,
+        "beyond:big_bang": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_jed",
+      "name": "the Prospector (starter)",
+      "champion": "beyond:jed",
+      "format": "starter",
+      "cards": {
+        "beyond:jed": 2,
+        "beyond:claim_staker": 3,
+        "beyond:pan_for_gold": 3,
+        "beyond:pack_mule": 3,
+        "beyond:sluice_digger": 3,
+        "beyond:boomtown_brawler": 2,
+        "beyond:assay_office": 1,
+        "beyond:mother_lode": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

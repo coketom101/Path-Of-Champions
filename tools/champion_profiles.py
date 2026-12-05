@@ -114,6 +114,10 @@ BEYOND = {
     "tokiko": ("midrange", ["death", "engine"], "expert"),
     "ayame": ("control", ["removal"], "intermediate"), "kyo": ("control", ["removal", "defence"], "beginner"),
     "reiko": ("midrange", ["swarm", "growth"], "beginner"),
+    "ezra": ("control", ["removal"], "intermediate"), "grady": ("aggro", ["sacrifice", "removal"], "expert"),
+    "jed": ("ramp", ["spells", "growth"], "beginner"), "mae": ("aggro", ["removal"], "beginner"),
+    "wren": ("aggro", ["swarm"], "beginner"), "odessa": ("control", ["removal"], "intermediate"),
+    "hosea": ("ramp", ["growth"], "intermediate"),
 }
 for _key, (_style, _themes, _level) in BEYOND.items():
     PLAYSTYLE[_style].append("beyond:champ_" + _key)

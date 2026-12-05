@@ -2,7 +2,7 @@
 All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch10.json. No engine changes.
 
-  Koharu Ibuki, the Ace Striker (Momentum: when summoned, +1|+1 for each other card you played this round).
+  Koharu Ibuki, the Ace Striker (Tempo: when summoned, +1|+1 for each other card you played this round).
   Takumi Seno, the Mecha Pilot (Pilot: when equipped, +1|+1 and draw 1; Mecha Frames are equipment).
   Tokiko Minase, the Time Leaper (Rewind: when a Rewind ally dies, a copy returns to your hand, eight times a game)."""
 import os
@@ -31,10 +31,10 @@ b1.PROFILE.update({
 })
 
 # =====================================================================================================================
-# Koharu Ibuki, the Ace Striker (Momentum)
+# Koharu Ibuki, the Ace Striker (Tempo; keyword id momentum, renamed so it does not clash with the base Momentum)
 # =====================================================================================================================
 OTHERS_PLAYED = {"max": [{"sub": [{"counter": "cards_played_round"}, 1]}, 0]}
-MOMENTUM = keyword("momentum", "Momentum", "When summoned: I get +1|+1 for each other card you played this round.",
+MOMENTUM = keyword("momentum", "Tempo", "When summoned: I get +1|+1 for each other card you played this round.",
                    [ab("on_summon", [{"op": "buff", "target": "self", "power": OTHERS_PLAYED, "health": OTHERS_PLAYED, "duration": "permanent"},
                                      counter("momentum", OTHERS_PLAYED)])])
 CARDS.extend([
@@ -55,10 +55,10 @@ b1.EXTRA_ITEMS["koharu"] = extra_items(("base:first_year_runner", "First-Year Ru
 champion("koharu", "Koharu Ibuki", "Ace Striker", ACADEMY, "Hikari Athletics Field",
          "Koharu is never the first to the ball, and never the last to score. She waits for her team to move it, pass by "
          "pass, and when she finally runs, nobody on the field can keep up.",
-         art(unit("koharu", "Koharu Ibuki", 3, 3, 4, "Level up: you've built 4 Momentum.", kw=[MOMENTUM],
+         art(unit("koharu", "Koharu Ibuki", 3, 3, 4, "Level up: you've built 4 Tempo.", kw=[MOMENTUM],
                   champion=True, level_up={"counter": "momentum", "at_least": 4, "into": "base:koharu_2"}), "blade", 200),
          art(unit("koharu_2", "Koharu, Captain of the Field", 3, 4, 5, "When you play a card, grant me +1|+0 this round "
-                  "(three times a round). Level up: you've built 10 Momentum.", kw=[MOMENTUM],
+                  "(three times a round). Level up: you've built 10 Tempo.", kw=[MOMENTUM],
                   abilities=[ab("card_played", [temp("self", 1, 0)], restriction={"per_round": 3})],
                   champion=True, token=True, level_up={"counter": "momentum", "at_least": 10, "into": "base:koharu_3"}), "blade", 200),
          art(unit("koharu_3", "Koharu, Unstoppable", 3, 6, 6, "When you play a card, grant me +1|+0 this round and your "
@@ -74,7 +74,7 @@ champion("koharu", "Koharu Ibuki", "Ace Striker", ACADEMY, "Hikari Athletics Fie
           power("star_koharu_2", "Team Spirit", "When you summon an ally, grant it +0|+1.", [ab("ally_summoned", [perm("event_unit", 0, 1)])]),
           power("star_koharu_3", "Kick-Off III", "Game Start: Create a Quick Pass and a Warm-Up in hand.",
                 game_start_create("base:quick_pass", "base:warm_up")),
-          power("star_koharu_4", "Season Record", "Game Start: You've already built 3 Momentum.", [ab("game_start", [counter("momentum", 3)])]),
+          power("star_koharu_4", "Season Record", "Game Start: You've already built 3 Tempo.", [ab("game_start", [counter("momentum", 3)])]),
           power("star_koharu_5", "Fast Break", "When you play your third card in a round, draw 1.",
                 [ab("card_played", [draw(1)], conditions=[{"type": "compare", "left": {"counter": "cards_played_round"}, "op": "==", "right": 3}])]),
           power("star_koharu_6", "Golden Boot", "Round Start: Grant your strongest ally +1|+1.", [ab("round_start", [perm("strongest_ally", 1, 1)])])],

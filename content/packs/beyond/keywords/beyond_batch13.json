@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:quickdraw",
+      "name": "Quickdraw",
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "shots",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:stampede",
+      "name": "Stampede",
+      "text": "When I attack, attacking allies get +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "stampedes",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:venom",
+      "name": "Venom",
+      "text": "When I attack or block, I take 1 damage for each Venom.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": {
+                "stacks": "beyond:venom"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": {
+                "stacks": "beyond:venom"
+              }
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "harmful": true
+    },
+    {
+      "id": "beyond:rails",
+      "name": "Rails",
+      "text": "Round Start: The costliest card in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "track",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

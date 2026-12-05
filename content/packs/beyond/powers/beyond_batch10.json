@@ -69,7 +69,7 @@
       "id": "beyond:star_koharu_4",
       "name": "Season Record",
       "rarity": "legendary",
-      "text": "Game Start: You've already built 3 Momentum.",
+      "text": "Game Start: You've already built 3 Tempo.",
       "abilities": [
         {
           "trigger": "game_start",

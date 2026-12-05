@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_sheriffs_star",
+      "name": "Sheriff's Star",
+      "rarity": "epic",
+      "text": "Ezra only. When you capture an enemy, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_ezra"
+    },
+    {
+      "id": "beyond:relic_lucky_detonator",
+      "name": "Lucky Detonator",
+      "rarity": "epic",
+      "text": "Grady only. Round Start: Deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_grady"
+    },
+    {
+      "id": "beyond:relic_gold_pan",
+      "name": "Battered Gold Pan",
+      "rarity": "epic",
+      "text": "Jed only. Game Start: Create 2 Gold Nuggets in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            },
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_jed"
+    }
+  ]
+}

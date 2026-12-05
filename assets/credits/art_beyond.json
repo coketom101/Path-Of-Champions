@@ -4281,6 +4281,786 @@
    "source": "The Metropolitan Museum of Art",
    "license": "CC0 1.0 (Open Access)",
    "page": "https://www.metmuseum.org/art/collection/search/231857"
+  },
+  {
+   "picture": "cards/beyond:ezra",
+   "id": "beyond:ezra",
+   "title": "The Sergeant",
+   "artist": "Frederic Remington",
+   "date": "1904, cast before 1939",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11872"
+  },
+  {
+   "picture": "cards/beyond:ezra_2",
+   "id": "beyond:ezra_2",
+   "title": "Policeman Posing with Four \"Collared\" Thugs",
+   "artist": "Unknown",
+   "date": "ca. 1875",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/705540"
+  },
+  {
+   "picture": "cards/beyond:ezra_3",
+   "id": "beyond:ezra_3",
+   "title": "Trooper of the Plains",
+   "artist": "Frederic Remington",
+   "date": "1908, cast before 1939",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11873"
+  },
+  {
+   "picture": "cards/beyond:town_deputy",
+   "id": "beyond:town_deputy",
+   "title": "[Two Firemen (?) with Axes]",
+   "artist": "Unknown",
+   "date": "late 1850s–60s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291930"
+  },
+  {
+   "picture": "cards/beyond:jail_deputy",
+   "id": "beyond:jail_deputy",
+   "title": "Stella in Prison",
+   "artist": "Friedrich Hohe",
+   "date": "after 1810",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/434588"
+  },
+  {
+   "picture": "cards/beyond:iron_bars",
+   "id": "beyond:iron_bars",
+   "title": "Dark Prison (Carcere Oscura)",
+   "artist": "Joseph Mallord William Turner",
+   "date": "1790–99",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/361825"
+  },
+  {
+   "picture": "cards/beyond:posse_rider",
+   "id": "beyond:posse_rider",
+   "title": "On the Head-Waters--Burgess Finding a Ford",
+   "artist": "Frederic Remington",
+   "date": "ca. 1893",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11861"
+  },
+  {
+   "picture": "cards/beyond:prison_wagon",
+   "id": "beyond:prison_wagon",
+   "title": "Fleet Prison",
+   "artist": "Thomas Rowlandson",
+   "date": "September 1, 1808",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/744464"
+  },
+  {
+   "picture": "cards/beyond:frontier_jailhouse",
+   "id": "beyond:frontier_jailhouse",
+   "title": "Visitors leaving a prison",
+   "artist": "Hubert Robert",
+   "date": "1794–95",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/339691"
+  },
+  {
+   "picture": "cards/beyond:long_arm_of_the_law",
+   "id": "beyond:long_arm_of_the_law",
+   "title": "The Prison",
+   "artist": "Anonymous, Italian, 16th century",
+   "date": "1550–1600",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/367818"
+  },
+  {
+   "picture": "relics/beyond:relic_sheriffs_star",
+   "id": "beyond:relic_sheriffs_star",
+   "title": "Key",
+   "artist": "",
+   "date": "1–100 CE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1952.586"
+  },
+  {
+   "picture": "cards/beyond:grady",
+   "id": "beyond:grady",
+   "title": "[Stone Mason in Top Hat and Apron with Mallet and Chisel]",
+   "artist": "Unknown",
+   "date": "1870s–80s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291915"
+  },
+  {
+   "picture": "cards/beyond:grady_2",
+   "id": "beyond:grady_2",
+   "title": "[Man with Mustache Wearing Oilskin Hat]",
+   "artist": "Edward M. Tyler",
+   "date": "1854–55",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291783"
+  },
+  {
+   "picture": "cards/beyond:grady_3",
+   "id": "beyond:grady_3",
+   "title": "An Eruption of Vesuvius",
+   "artist": "Johan Christian Dahl",
+   "date": "1824",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/438159"
+  },
+  {
+   "picture": "cards/beyond:powder_monkey",
+   "id": "beyond:powder_monkey",
+   "title": "Powder Horn",
+   "artist": "",
+   "date": "1760",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/29589"
+  },
+  {
+   "picture": "cards/beyond:tnt_crate",
+   "id": "beyond:tnt_crate",
+   "title": "Powder Horn",
+   "artist": "",
+   "date": "dated 1770",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/24670"
+  },
+  {
+   "picture": "cards/beyond:light_the_fuse",
+   "id": "beyond:light_the_fuse",
+   "title": "Fireworks at Ryōgoku, from the series One Hundred Views of Famous Places in Edo",
+   "artist": "Utagawa Hiroshige (Japanese, 1797–1858)",
+   "date": "1858",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1940.986"
+  },
+  {
+   "picture": "cards/beyond:runaway_mine_cart",
+   "id": "beyond:runaway_mine_cart",
+   "title": "Kearsarge Mining Company, Kearsarge, California",
+   "artist": "Timothy H. O'Sullivan",
+   "date": "1871",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/264733"
+  },
+  {
+   "picture": "cards/beyond:demolition_foreman",
+   "id": "beyond:demolition_foreman",
+   "title": "The Miners",
+   "artist": "Constantin Meunier (Belgian, 1831–1905)",
+   "date": "c. 1890 – 1900",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1946.349"
+  },
+  {
+   "picture": "cards/beyond:blasting_shed",
+   "id": "beyond:blasting_shed",
+   "title": "[Mining Site Chincha Islands]",
+   "artist": "José Negretti",
+   "date": "1860s–70s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/764825"
+  },
+  {
+   "picture": "cards/beyond:big_bang",
+   "id": "beyond:big_bang",
+   "title": "Sketchbook: Souvenir of Naples",
+   "artist": "Unknown Artist",
+   "date": "after 1821",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/461568"
+  },
+  {
+   "picture": "relics/beyond:relic_lucky_detonator",
+   "id": "beyond:relic_lucky_detonator",
+   "title": "Powder Horn",
+   "artist": "",
+   "date": "1759",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/29566"
+  },
+  {
+   "picture": "cards/beyond:jed",
+   "id": "beyond:jed",
+   "title": "[Four Gold Miners Seated in Front of Their House]",
+   "artist": "Unknown",
+   "date": "ca. 1852",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/286443"
+  },
+  {
+   "picture": "cards/beyond:jed_2",
+   "id": "beyond:jed_2",
+   "title": "The Mountain Man",
+   "artist": "Frederic Remington",
+   "date": "1903, cast by March 1907",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11865"
+  },
+  {
+   "picture": "cards/beyond:jed_3",
+   "id": "beyond:jed_3",
+   "title": "[Older Man Wearing Top Hat and Coat]",
+   "artist": "Unknown",
+   "date": "1850s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291806"
+  },
+  {
+   "picture": "cards/beyond:claim_staker",
+   "id": "beyond:claim_staker",
+   "title": "[Bewhiskered Man in Hat and Plaid Vest]",
+   "artist": "Unknown",
+   "date": "1850s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291835"
+  },
+  {
+   "picture": "cards/beyond:pan_for_gold",
+   "id": "beyond:pan_for_gold",
+   "title": "Gold coin",
+   "artist": "",
+   "date": "ca. 320–309 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/243088"
+  },
+  {
+   "picture": "cards/beyond:gold_nugget",
+   "id": "beyond:gold_nugget",
+   "title": "Gold coin",
+   "artist": "",
+   "date": "ca. 391–380 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/243087"
+  },
+  {
+   "picture": "cards/beyond:pack_mule",
+   "id": "beyond:pack_mule",
+   "title": "Mules Harnessed",
+   "artist": "Victor Adam (French, 1801-1866) published by Aubert (French, 19th century)",
+   "date": "n.d.",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/117978"
+  },
+  {
+   "picture": "cards/beyond:sluice_digger",
+   "id": "beyond:sluice_digger",
+   "title": "Snow Peaks, Bull Run Mining District, Nevada",
+   "artist": "Timothy H. O'Sullivan",
+   "date": "1871",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/264701"
+  },
+  {
+   "picture": "cards/beyond:boomtown_brawler",
+   "id": "beyond:boomtown_brawler",
+   "title": "Man in a Hat",
+   "artist": "John Singer Sargent",
+   "date": "1880–82",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/12226"
+  },
+  {
+   "picture": "cards/beyond:assay_office",
+   "id": "beyond:assay_office",
+   "title": "Balance scale",
+   "artist": "Henry N. Hooper and Company",
+   "date": "ca. 1845–55",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/629597"
+  },
+  {
+   "picture": "cards/beyond:mother_lode",
+   "id": "beyond:mother_lode",
+   "title": "Disk Pendant (akrafokɔnmu)",
+   "artist": "",
+   "date": "1800s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1952.84"
+  },
+  {
+   "picture": "relics/beyond:relic_gold_pan",
+   "id": "beyond:relic_gold_pan",
+   "title": "Wooden Box with Bronze Balance Scale",
+   "artist": "",
+   "date": "500–600",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/473394"
+  },
+  {
+   "picture": "cards/beyond:mae",
+   "id": "beyond:mae",
+   "title": "Coming through the Rye",
+   "artist": "Winslow Homer",
+   "date": "1867",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/934941"
+  },
+  {
+   "picture": "cards/beyond:mae_2",
+   "id": "beyond:mae_2",
+   "title": "Life in Camp, Part 2: The Girl He Left Behind",
+   "artist": "Winslow Homer",
+   "date": "1864",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/429921"
+  },
+  {
+   "picture": "cards/beyond:mae_3",
+   "id": "beyond:mae_3",
+   "title": "On the Southern Plains",
+   "artist": "Frederic Remington",
+   "date": "1907",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11867"
+  },
+  {
+   "picture": "cards/beyond:greenhorn_gunslinger",
+   "id": "beyond:greenhorn_gunslinger",
+   "title": "[Union Soldiers Sitting on Bench, Playing Cards]",
+   "artist": "Unknown",
+   "date": "1861–65",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/301937"
+  },
+  {
+   "picture": "cards/beyond:trick_shooter",
+   "id": "beyond:trick_shooter",
+   "title": "Colt Dragoon Percussion Revolver, Third Model, serial no. 13096",
+   "artist": "Samuel Colt",
+   "date": "1853",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/24794"
+  },
+  {
+   "picture": "cards/beyond:rapid_fire",
+   "id": "beyond:rapid_fire",
+   "title": "Colt Third Model Dragoon Percussion Revolver, serial no. 12406",
+   "artist": "Samuel Colt",
+   "date": "ca. 1853",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/24960"
+  },
+  {
+   "picture": "cards/beyond:dead_eye_duelist",
+   "id": "beyond:dead_eye_duelist",
+   "title": "A Mexican Vaquero",
+   "artist": "Frederic Remington (American, 1861–1909)",
+   "date": "1890",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/97907"
+  },
+  {
+   "picture": "cards/beyond:stagecoach_guard",
+   "id": "beyond:stagecoach_guard",
+   "title": "The Old Dragoons of 1850",
+   "artist": "Frederic Remington",
+   "date": "1905, cast 1907",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11866"
+  },
+  {
+   "picture": "cards/beyond:shooting_gallery",
+   "id": "beyond:shooting_gallery",
+   "title": "Fire-Works on the Night of the Fourth of July (from \"Harper's Weekly,\" Vol. XII)",
+   "artist": "Winslow Homer",
+   "date": "July 11, 1868",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/341750"
+  },
+  {
+   "picture": "cards/beyond:high_noon",
+   "id": "beyond:high_noon",
+   "title": "Coming Through the Rye",
+   "artist": "Frederic Remington",
+   "date": "1902, cast before 1939",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11863"
+  },
+  {
+   "picture": "relics/beyond:relic_silver_spurs",
+   "id": "beyond:relic_silver_spurs",
+   "title": "Colt Model 1849 Pocket Percussion Revolver, Serial no. 81015",
+   "artist": "Samuel Colt",
+   "date": "ca. 1853",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/24854"
+  },
+  {
+   "picture": "cards/beyond:wren",
+   "id": "beyond:wren",
+   "title": "An elegantly dressed woman on horseback, from a group of drawings depicting Peruvian dress",
+   "artist": "Francisco (Pancho) Fierro",
+   "date": "ca. 1848",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/819270"
+  },
+  {
+   "picture": "cards/beyond:wren_2",
+   "id": "beyond:wren_2",
+   "title": "An elegantly dressed woman on horseback, from a group of drawings depicting Peruvian dress",
+   "artist": "Francisco (Pancho) Fierro",
+   "date": "ca. 1848",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/819271"
+  },
+  {
+   "picture": "cards/beyond:wren_3",
+   "id": "beyond:wren_3",
+   "title": "The Broncho Buster",
+   "artist": "Frederic Remington",
+   "date": "1895, revised 1909, cast by November 1910",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11859"
+  },
+  {
+   "picture": "cards/beyond:unbroken_colt",
+   "id": "beyond:unbroken_colt",
+   "title": "The Wicked Pony",
+   "artist": "Frederic Remington",
+   "date": "1898, cast before 1939",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11874"
+  },
+  {
+   "picture": "cards/beyond:wild_mustang",
+   "id": "beyond:wild_mustang",
+   "title": "Study for \"The Horse Fair\"",
+   "artist": "Rosa Bonheur",
+   "date": "19th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/334339"
+  },
+  {
+   "picture": "cards/beyond:spur_on",
+   "id": "beyond:spur_on",
+   "title": "Woman on horseback",
+   "artist": "John-Lewis Brown",
+   "date": "19th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/836115"
+  },
+  {
+   "picture": "cards/beyond:longhorn_bull",
+   "id": "beyond:longhorn_bull",
+   "title": "Walking Bull",
+   "artist": "Rosa Bonheur",
+   "date": "modeled 1846",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/201411"
+  },
+  {
+   "picture": "cards/beyond:trail_boss",
+   "id": "beyond:trail_boss",
+   "title": "Englishmen Woman on Horseback",
+   "artist": "Utagawa Yoshitora",
+   "date": "1st month, 1861",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/73485"
+  },
+  {
+   "picture": "cards/beyond:horse_corral",
+   "id": "beyond:horse_corral",
+   "title": "Weaning the Calves",
+   "artist": "Rosa Bonheur",
+   "date": "1879",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/435703"
+  },
+  {
+   "picture": "cards/beyond:thundering_herd",
+   "id": "beyond:thundering_herd",
+   "title": "The Horse Fair",
+   "artist": "Rosa Bonheur",
+   "date": "1852–55",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/435702"
+  },
+  {
+   "picture": "relics/beyond:relic_braided_lasso",
+   "id": "beyond:relic_braided_lasso",
+   "title": "The Outlaw",
+   "artist": "Frederic Remington",
+   "date": "1906, cast before 1939",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11868"
+  },
+  {
+   "picture": "cards/beyond:odessa",
+   "id": "beyond:odessa",
+   "title": "A Study of the Beatrice Cenci",
+   "artist": "Julia Margaret Cameron English, 1815–1879",
+   "date": "September 1870",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/20654"
+  },
+  {
+   "picture": "cards/beyond:odessa_2",
+   "id": "beyond:odessa_2",
+   "title": "Limestone snake-charmer",
+   "artist": "",
+   "date": "1st half of the 6th century BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/242080"
+  },
+  {
+   "picture": "cards/beyond:odessa_3",
+   "id": "beyond:odessa_3",
+   "title": "Cranes and Serpents",
+   "artist": "",
+   "date": "475–221 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1938.9"
+  },
+  {
+   "picture": "cards/beyond:rattler",
+   "id": "beyond:rattler",
+   "title": "The Rattlesnake",
+   "artist": "Frederic Remington",
+   "date": "1905, revised 1908; this cast, before 1939",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11869"
+  },
+  {
+   "picture": "cards/beyond:snakebite",
+   "id": "beyond:snakebite",
+   "title": "Silver bracelet in the form of a snake",
+   "artist": "",
+   "date": "3rd century CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/246849"
+  },
+  {
+   "picture": "cards/beyond:sidewinder",
+   "id": "beyond:sidewinder",
+   "title": "The American Rattlesnake Presenting Monsieur his Ally a Dish of Frogs",
+   "artist": "Anonymous, British, 18th century",
+   "date": "November 8, 1782",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/389056"
+  },
+  {
+   "picture": "cards/beyond:charmed_cobra",
+   "id": "beyond:charmed_cobra",
+   "title": "The snake enters into an argument with the frog, from a Tuti-nama (Tales of a Parrot): Twenty-sixth Night",
+   "artist": "",
+   "date": "c. 1560",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1962.279.183.b"
+  },
+  {
+   "picture": "cards/beyond:diamondback",
+   "id": "beyond:diamondback",
+   "title": "Feathered serpent pendant",
+   "artist": "Mexica artist(s)",
+   "date": "1325–1521 CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/812477"
+  },
+  {
+   "picture": "cards/beyond:snake_pit",
+   "id": "beyond:snake_pit",
+   "title": "Basin with Feathered Serpent",
+   "artist": "",
+   "date": "400–550 CE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1965.20"
+  },
+  {
+   "picture": "cards/beyond:den_of_vipers",
+   "id": "beyond:den_of_vipers",
+   "title": "Snake bracelet",
+   "artist": "",
+   "date": "1st century CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/547711"
+  },
+  {
+   "picture": "relics/beyond:relic_charmers_flute",
+   "id": "beyond:relic_charmers_flute",
+   "title": "Flute",
+   "artist": "",
+   "date": "9th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/449449"
+  },
+  {
+   "picture": "cards/beyond:hosea",
+   "id": "beyond:hosea",
+   "title": "Tintype Photograph of Gustave Young (1827–1895)",
+   "artist": "",
+   "date": "ca. 1860",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/26898"
+  },
+  {
+   "picture": "cards/beyond:hosea_2",
+   "id": "beyond:hosea_2",
+   "title": "[Seated Young Man Resting Arm on Table Beside Daguerreotype Case]",
+   "artist": "Unknown",
+   "date": "1840s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291763"
+  },
+  {
+   "picture": "cards/beyond:hosea_3",
+   "id": "beyond:hosea_3",
+   "title": "Locomotive #133, U.S.M.R.R.",
+   "artist": "Andrew Joseph Russell",
+   "date": "1861–65",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/268079"
+  },
+  {
+   "picture": "cards/beyond:rail_worker",
+   "id": "beyond:rail_worker",
+   "title": "[Man on a Ladder]",
+   "artist": "Unknown",
+   "date": "1860s–80s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291851"
+  },
+  {
+   "picture": "cards/beyond:survey_crew",
+   "id": "beyond:survey_crew",
+   "title": "[Two Men Reviewing Plans]",
+   "artist": "Unknown",
+   "date": "1860s–70s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291861"
+  },
+  {
+   "picture": "cards/beyond:golden_spike",
+   "id": "beyond:golden_spike",
+   "title": "The Progress of the Century – The Lightning Steam Press. The Electric Telegraph. The Locomotive. The Steamboat.",
+   "artist": "Currier & Ives",
+   "date": "1876",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/659890"
+  },
+  {
+   "picture": "cards/beyond:express_car",
+   "id": "beyond:express_car",
+   "title": "[Artists' Excursion on the Baltimore & Ohio Railroad]",
+   "artist": "Unknown",
+   "date": "1858",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/266449"
+  },
+  {
+   "picture": "cards/beyond:iron_horse",
+   "id": "beyond:iron_horse",
+   "title": "La Locomotive",
+   "artist": "Félix Bracquemond",
+   "date": "1873",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/384852"
+  },
+  {
+   "picture": "cards/beyond:railway_depot",
+   "id": "beyond:railway_depot",
+   "title": "Bridge on Orange and Alexandria Rail Road, as Repaired by Army Engineers under Colonel Herman Haupt",
+   "artist": "Andrew Joseph Russell",
+   "date": "1865",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/268076"
+  },
+  {
+   "picture": "cards/beyond:transcontinental",
+   "id": "beyond:transcontinental",
+   "title": "The Railroad Yard, Winter",
+   "artist": "Alfred Stieglitz American, 1864–1946",
+   "date": "1903",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/66721"
+  },
+  {
+   "picture": "relics/beyond:relic_pocket_timetable",
+   "id": "beyond:relic_pocket_timetable",
+   "title": "[Model of a P.L.M. Locomotive]",
+   "artist": "Dominique Roman",
+   "date": "ca. 1855",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/285681"
   }
  ]
 }

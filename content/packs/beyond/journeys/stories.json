@@ -1053,6 +1053,195 @@
           "outro": "She hands the gavel to a first-year and walks out to a standing ovation."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_ezra",
+      "name": "The Journey of Ezra Thorne",
+      "champion": "beyond:champ_ezra",
+      "story": [
+        {
+          "name": "Trouble in Town",
+          "intro": "A gang has ridden out of Cinder Gulch toward {adventure}. Ezra saddles up to bring them back.",
+          "outro": "He brings back all five, and the cell has never been so crowded."
+        },
+        {
+          "name": "One Cell, One Key",
+          "intro": "In {adventure} Ezra must lock up the troublemakers one at a time.",
+          "outro": "Each one goes behind bars. Each one comes out again, eventually, a little quieter."
+        },
+        {
+          "name": "The Jailbreak",
+          "intro": "Someone in {adventure} has been breaking outlaws out of every jail on the frontier.",
+          "outro": "Ezra lets them try his. They are still in there, thinking about it."
+        },
+        {
+          "name": "Last Day on the Job",
+          "intro": "Ezra's final ride as sheriff takes him to {adventure}.",
+          "outro": "He hangs up the star at sundown. The town keeps the peace without him, because it learned how."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_grady",
+      "name": "The Journey of Grady Burke",
+      "champion": "beyond:champ_grady",
+      "story": [
+        {
+          "name": "A Stubborn Seam",
+          "intro": "There's a seam of silver under {adventure}, and a mountain in the way.",
+          "outro": "Grady moves the mountain. Most of it, anyway."
+        },
+        {
+          "name": "Mind the Fuse",
+          "intro": "In {adventure} Grady must time every blast just right.",
+          "outro": "Nobody loses an eyebrow except Grady, and he didn't have any left to lose."
+        },
+        {
+          "name": "The Rival Claim",
+          "intro": "A rival company is blasting its way through {adventure} toward Grady's mine.",
+          "outro": "Grady meets them halfway, with a bigger charge."
+        },
+        {
+          "name": "The Big One",
+          "intro": "Grady has saved one crate of powder for forty years. He opens it at {adventure}.",
+          "outro": "The whole valley hears it. When the dust settles, there's a new pass through the mountains."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_jed",
+      "name": "The Journey of Jed Cole",
+      "champion": "beyond:champ_jed",
+      "story": [
+        {
+          "name": "Gold in the Hills",
+          "intro": "An old map says there's gold in {adventure}. Jed has seen a hundred maps like it.",
+          "outro": "This one is right. Jed fills his pockets and buys the whole saloon a round."
+        },
+        {
+          "name": "Pan and Patience",
+          "intro": "In {adventure} Jed must dig steadily and spend his nuggets wisely.",
+          "outro": "One nugget at a time, the claim pays for itself, and then for everything else."
+        },
+        {
+          "name": "Claim Jumpers",
+          "intro": "Strangers in {adventure} have staked a claim on Jed's land.",
+          "outro": "Jed shows them the deed and the business end of his shovel. They find somewhere else to dig."
+        },
+        {
+          "name": "The Eleventh Strike",
+          "intro": "Jed strikes gold for the eleventh time, deep under {adventure}.",
+          "outro": "This time he doesn't spend it. He builds a school instead, and keeps digging."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_mae",
+      "name": "The Journey of Mae Holloway",
+      "champion": "beyond:champ_mae",
+      "story": [
+        {
+          "name": "A Dollar a Lesson",
+          "intro": "A greenhorn pays Mae a dollar to teach them to shoot on the road to {adventure}.",
+          "outro": "By the end of the ride they can hit a bottle. Mae calls it a good start."
+        },
+        {
+          "name": "Faster Than Thought",
+          "intro": "In {adventure} Mae must shoot first, every time something arrives.",
+          "outro": "Nobody sees her draw. They only hear it, and then it's over."
+        },
+        {
+          "name": "The Challenger",
+          "intro": "A gunslinger in {adventure} claims to be faster than Mae.",
+          "outro": "They meet at noon. He is not faster."
+        },
+        {
+          "name": "Legend of High Noon",
+          "intro": "Every gun in the Ashfall has come to {adventure} to see Mae's last showdown.",
+          "outro": "She wins it, then hangs up her pistol and opens a school for sharpshooters."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_wren",
+      "name": "The Journey of Wren Calloway",
+      "champion": "beyond:champ_wren",
+      "story": [
+        {
+          "name": "The Wild Herd",
+          "intro": "A herd of wild horses is running loose through {adventure}.",
+          "outro": "Wren runs with them until they choose to follow her home."
+        },
+        {
+          "name": "Out in Front",
+          "intro": "In {adventure} Wren must lead the charge so the herd follows.",
+          "outro": "Where Wren rides, the herd rides faster, and nothing can stand in their way."
+        },
+        {
+          "name": "The Unbreakable",
+          "intro": "There's a stallion in {adventure} that no one has ever ridden.",
+          "outro": "Wren doesn't break him. She asks him, and after three days he says yes."
+        },
+        {
+          "name": "Thunder of the Plains",
+          "intro": "The great drive crosses {adventure} with every horse on the Calloway Ranch.",
+          "outro": "The ground shakes for miles. People still tell stories about the day the plains thundered."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_odessa",
+      "name": "The Journey of Odessa Wick",
+      "champion": "beyond:champ_odessa",
+      "story": [
+        {
+          "name": "The Menagerie Rolls In",
+          "intro": "Odessa's travelling show stops in {adventure} for one night only.",
+          "outro": "The crowd loves the snakes. The pickpockets love them a great deal less."
+        },
+        {
+          "name": "A Little Venom",
+          "intro": "In {adventure} Odessa must let her snakes wear the enemy down bite by bite.",
+          "outro": "Every strike they make costs them more. By the end, they can barely lift a hand."
+        },
+        {
+          "name": "The Escaped Cobra",
+          "intro": "Odessa's prize cobra has slipped away into {adventure}.",
+          "outro": "She finds it by playing its favourite song. It comes home curled around her wrist."
+        },
+        {
+          "name": "Queen of the Den",
+          "intro": "Odessa leads every snake in the menagerie into the dark heart of {adventure}.",
+          "outro": "Nothing in there bites back for long. The den is hers now."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_hosea",
+      "name": "The Journey of Hosea Grant",
+      "champion": "beyond:champ_hosea",
+      "story": [
+        {
+          "name": "Breaking Ground",
+          "intro": "Hosea drives the first spike of his railroad at the edge of {adventure}.",
+          "outro": "The line runs one mile that day. He means to run a thousand more."
+        },
+        {
+          "name": "Cheaper by Rail",
+          "intro": "In {adventure} Hosea must lay track until even the biggest freight comes cheap.",
+          "outro": "The rails reach town, prices fall, and the Iron Horse pulls in whistling."
+        },
+        {
+          "name": "The Washed-Out Bridge",
+          "intro": "A flood in {adventure} has swept away the railroad bridge.",
+          "outro": "Hosea's crews rebuild it in a week. The first train across is carrying their pay."
+        },
+        {
+          "name": "The Golden Spike",
+          "intro": "The two halves of Hosea's railroad finally meet in {adventure}.",
+          "outro": "He drives the last spike himself, and the whole Ashfall is one ride across."
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_ezra_1",
+      "name": "Swearing In I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Jail Deputy in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:jail_deputy"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ezra"
+    },
+    {
+      "id": "beyond:star_ezra_2",
+      "name": "Iron Cuffs",
+      "rarity": "legendary",
+      "text": "When you capture an enemy, grant the captor +0|+2.",
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ezra"
+    },
+    {
+      "id": "beyond:star_ezra_3",
+      "name": "Swearing In III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Jail Deputy and an Iron Bars in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:jail_deputy"
+            },
+            {
+              "op": "create",
+              "card": "beyond:iron_bars"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ezra"
+    },
+    {
+      "id": "beyond:star_ezra_4",
+      "name": "Known to the Law",
+      "rarity": "legendary",
+      "text": "Game Start: You've already captured 1 enemy.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "units_captured",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ezra"
+    },
+    {
+      "id": "beyond:star_ezra_5",
+      "name": "Long Ride",
+      "rarity": "legendary",
+      "text": "When you capture an enemy, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ezra"
+    },
+    {
+      "id": "beyond:star_ezra_6",
+      "name": "Law of the Land",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ezra"
+    },
+    {
+      "id": "beyond:star_grady_1",
+      "name": "Short Fuse I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Powder Monkey in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:powder_monkey"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grady"
+    },
+    {
+      "id": "beyond:star_grady_2",
+      "name": "Blast Shield",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grady"
+    },
+    {
+      "id": "beyond:star_grady_3",
+      "name": "Short Fuse III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Powder Monkey and a Light the Fuse in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:powder_monkey"
+            },
+            {
+              "op": "create",
+              "card": "beyond:light_the_fuse"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grady"
+    },
+    {
+      "id": "beyond:star_grady_4",
+      "name": "Old Scars",
+      "rarity": "legendary",
+      "text": "Game Start: 1 ally has already exploded.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "blasts",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grady"
+    },
+    {
+      "id": "beyond:star_grady_5",
+      "name": "Shrapnel",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grady"
+    },
+    {
+      "id": "beyond:star_grady_6",
+      "name": "Chain Reaction",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grady"
+    },
+    {
+      "id": "beyond:star_jed_1",
+      "name": "Grubstake I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Claim Staker in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:claim_staker"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_jed"
+    },
+    {
+      "id": "beyond:star_jed_2",
+      "name": "Fool's Gold",
+      "rarity": "legendary",
+      "text": "When you play a Gold Nugget, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_jed"
+    },
+    {
+      "id": "beyond:star_jed_3",
+      "name": "Grubstake III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Claim Staker and a Gold Nugget in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:claim_staker"
+            },
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_jed"
+    },
+    {
+      "id": "beyond:star_jed_4",
+      "name": "Old Claim",
+      "rarity": "legendary",
+      "text": "Game Start: You've already dug up 1 Gold Nugget.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nuggets",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_jed"
+    },
+    {
+      "id": "beyond:star_jed_5",
+      "name": "Rich Seam",
+      "rarity": "legendary",
+      "text": "When you play a Gold Nugget, grant your strongest ally +0|+1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_jed"
+    },
+    {
+      "id": "beyond:star_jed_6",
+      "name": "Gold Fever",
+      "rarity": "legendary",
+      "text": "Round Start: Create a Gold Nugget in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_jed"
+    }
+  ]
+}

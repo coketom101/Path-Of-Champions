@@ -162,7 +162,7 @@
         "beyond:momentum"
       ],
       "abilities": [],
-      "text": "Level up: you've built 4 Momentum.",
+      "text": "Level up: you've built 4 Tempo.",
       "champion": true,
       "level_up": {
         "counter": "momentum",
@@ -201,7 +201,7 @@
           }
         }
       ],
-      "text": "When you play a card, grant me +1|+0 this round (three times a round). Level up: you've built 10 Momentum.",
+      "text": "When you play a card, grant me +1|+0 this round (three times a round). Level up: you've built 10 Tempo.",
       "champion": true,
       "token": true,
       "level_up": {

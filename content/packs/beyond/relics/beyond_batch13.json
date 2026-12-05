@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_silver_spurs",
+      "name": "Silver Spurs",
+      "rarity": "epic",
+      "text": "Mae only. When you summon a Quickdraw ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:quickdraw"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_mae"
+    },
+    {
+      "id": "beyond:relic_braided_lasso",
+      "name": "Braided Lasso",
+      "rarity": "epic",
+      "text": "Wren only. When you attack, grant your weakest attacker +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_wren"
+    },
+    {
+      "id": "beyond:relic_charmers_flute",
+      "name": "Charmer's Flute",
+      "rarity": "epic",
+      "text": "Odessa only. Round Start: Give the weakest enemy 1 Venom.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_odessa"
+    },
+    {
+      "id": "beyond:relic_pocket_timetable",
+      "name": "Pocket Timetable",
+      "rarity": "epic",
+      "text": "Hosea only. Game Start: Create an Iron Horse in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:iron_horse"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_hosea"
+    }
+  ]
+}
