@@ -15,11 +15,17 @@ extends SceneTree
 # after an hour, which the plain scenarios never showed (0.37: such a run pushed the shop's Leave button off the
 # screen). shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
-const SCENARIOS = ["menu", "champions", "roster", "constellation", "quests", "adventures", "modes", "adventure_pick",
-	"cards", "library", "deckbuilder", "tutorials", "history", "local", "settings", "settings_display",
-	"settings_accessibility", "settings_controls", "settings_gameplay", "settings_sound", "packs", "studio",
-	"studio_rules", "studio_stars", "studio_map", "studio_rewards", "studio_items", "simulation", "tournament_setup",
-	"tournament_bracket", "sandbox_setup", "relic_builds", "map", "reward", "shop", "event", "draft", "replay"]
+const SCENARIOS = ["menu", "champions", "champion_gameplan", "relic_picker", "level_rewards", "roster", "roster2", "roster3",
+	"roster_stars", "astra_roster", "astra_stars", "constellation", "quests", "cosmetics", "adventures", "adventures2",
+	"modes", "adventure_pick", "cards", "cards2", "cards3", "cards_items", "library", "library_detail", "deckbuilder",
+	"deckbuilder_edit", "tutorials", "history", "run_history", "run_recap", "local", "codex", "codex_keyword",
+	"codex_boss", "codex_beyond", "settings", "settings_display", "settings_accessibility", "settings_controls",
+	"settings_gameplay", "settings_sound", "packs", "studio", "studio_rules", "studio_stars", "studio_map",
+	"studio_rewards", "studio_items", "simulation", "simulation_all", "tournament_setup", "tournament_bracket",
+	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_crown", "random_map", "reward", "item_reward",
+	"support_reward", "midboss_reward", "shop", "event", "support_pick", "revive", "draft", "double_pick",
+	"adventure_end", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
+	"victory"]
 
 # Late-run adventure screens ("heavy"): each starts from the map scenario's run, made heavy by _heavy().
 const HEAVY = ["heavy_map", "heavy_card", "heavy_power", "heavy_relic", "heavy_item", "heavy_upgrade", "heavy_champion",
@@ -129,6 +135,7 @@ func analyse():
 	var vr = root.get_visible_rect()
 	wheel_jobs = []
 	var nodes = _all(ui, [])
+	var cuts = 0
 	for n in nodes:
 		if not (n is Control) or not n.is_visible_in_tree():
 			continue
@@ -159,11 +166,17 @@ func analyse():
 							touch_bad[_path(c)] = true
 							break
 						c = c.get_parent()
-					var nested = false   # a spot over an inner list that scrolls up and down itself first (as intended)
-					var q = hit.get_parent()
+					# a spot over an inner list that scrolls up and down itself first, or over a drawing board that is
+					# dragged about itself (the studio's star and map editors): as intended
+					var nested = false
+					var q = hit
 					while q != null and q != n:
-						if q is ScrollContainer and TouchInput.scroll_room(q).y > 0:
+						if q != hit and q is ScrollContainer and TouchInput.scroll_room(q).y > 0:
 							nested = true
+						if q.has_method("owns_drag"):
+							nested = true
+						if q is SpinBox and not q.get_line_edit().get_global_rect().has_point(pt):
+							nested = true   # a number box's arrows step while held
 						q = q.get_parent()
 					if over_v and (ix + iy) % 2 == 0 and not nested:
 						wheel_jobs.append([n, pt, _path(hit)])
@@ -178,8 +191,18 @@ func analyse():
 					clipped = true
 				p = p.get_parent()
 			if not clipped and r.size.y > 0 and (r.end.y > vr.end.y + 2 or r.end.x > vr.end.x + 2) and r.position.y < vr.end.y + 400:
-				report("CUT", "%s %s runs past the window (%s)" % [n.get_class(), _path(n), r])
+				cuts += 1
+				if cuts <= 3:
+					report("CUT", "%s %s runs past the window (%s)" % [n.get_class(), _path(n), r])
+				else:
+					problems += 1
+	if cuts > 3:
+		print("%-6s %-22s and %d more controls past the window" % ["CUT", list[at], cuts - 3])
 	_text_checks(nodes, vr)
+	# the whole screen asks for more room than the window has: name what makes it so large
+	var need = ui.screen_root.get_combined_minimum_size()
+	if need.x > vr.size.x + 2 or need.y > vr.size.y + 2:
+		report("OVER", "the screen needs %s and the window is %s: %s" % [need, vr.size, _culprit(ui.screen_root)])
 	# OVER: an adventure page that does not fit its screen (it scrolls as a whole: reachable, but it should fit)
 	for sc in ui.find_children("PageScroll", "ScrollContainer", true, false):
 		var content = _content(sc)
@@ -190,14 +213,15 @@ func analyse():
 func _culprit(node) -> String:
 	var parts = []
 	var at_node = node
-	while at_node != null and parts.size() < 9:
+	while at_node != null and parts.size() < 12:
 		var best = null
 		for c in at_node.get_children():
-			if c is Control and c.visible and (best == null or c.get_combined_minimum_size().length() > best.get_combined_minimum_size().length()):
+			if c is Control and c.visible and (best == null or c.get_combined_minimum_size().x > best.get_combined_minimum_size().x):
 				best = c
 		if best == null:
 			break
-		parts.append("%s %s" % [best.get_class() if str(best.name).begins_with("@") else str(best.name), best.get_combined_minimum_size()])
+		var words = (" \"%s\"" % str(best.text).left(30)) if (best is Label or best is Button) and str(best.text) != "" else ""
+		parts.append("%s%s %s" % [best.get_class() if str(best.name).begins_with("@") else str(best.name), words, best.get_combined_minimum_size()])
 		at_node = best
 	return " > ".join(PackedStringArray(parts))
 
@@ -207,6 +231,17 @@ static func _widest_line(font, text, fs) -> float:
 	for line in str(text).split("\n"):
 		w = max(w, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
 	return w
+
+# Text that ends in "..." by design and gives the whole of it on hover or a held finger (itself or the button it is on).
+static func _says_it_all(n) -> bool:
+	if n.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING:
+		return false
+	var p = n
+	for i in range(2):
+		if p is Control and str(p.tooltip_text) != "":
+			return true
+		p = p.get_parent()
+	return false
 
 var _told = {}
 func _tell(kind, n, text):
@@ -230,7 +265,7 @@ func _text_checks(nodes, vr):
 			var fs = n.get_theme_font_size("font_size")
 			if n.autowrap_mode == TextServer.AUTOWRAP_OFF:
 				var w = _widest_line(font, n.text, fs)
-				if w > n.size.x + 2:
+				if w > n.size.x + 2 and not _says_it_all(n):
 					_tell("TEXT", n, "\"%s\" needs %d px, has %d" % [n.text.left(40), w, n.size.x])
 			else:
 				if n.get_visible_line_count() < n.get_line_count() and (n.max_lines_visible < 0 or n.get_line_count() <= n.max_lines_visible):
@@ -246,7 +281,7 @@ func _text_checks(nodes, vr):
 			var fs = n.get_theme_font_size("font_size")
 			var box = n.get_theme_stylebox("normal")
 			var need = _widest_line(font, n.text, fs) + (box.get_minimum_size().x if box != null else 0.0)
-			if n.autowrap_mode == TextServer.AUTOWRAP_OFF and need > n.size.x + 3 and n.icon == null:
+			if n.autowrap_mode == TextServer.AUTOWRAP_OFF and need > n.size.x + 3 and n.icon == null and not _says_it_all(n):
 				_tell("TEXT", n, "button \"%s\" needs %d px, has %d" % [n.text.left(40), need, n.size.x])
 		elif n is RichTextLabel and not n.scroll_active and not n.fit_content and ui.screen != "combat":
 			if n.get_content_height() > n.size.y + 3:
@@ -260,7 +295,8 @@ func _text_checks(nodes, vr):
 					_tell("WIDE", n, "sticks out of %s sideways (%s in %s)" % [_path(p), r, p.get_global_rect()])
 				break
 			if p is Control and p.clip_contents:
-				if not p.get_global_rect().grow(2).encloses(r) and not p.has_method("focus_on"):   # the map is dragged about
+				# not the map (dragged about) nor the enemy's hand in a battle (card backs peeking over the edge)
+				if not p.get_global_rect().grow(2).encloses(r) and not p.has_method("focus_on") and ui.screen != "combat":
 					_tell("CLIP", n, "is cut by %s (%s in %s)" % [_path(p), r, p.get_global_rect()])
 				break
 			p = p.get_parent()

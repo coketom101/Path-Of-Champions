@@ -195,7 +195,7 @@ func _build_sidebar(side):
 	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	detail_scroll.custom_minimum_size.y = DETAIL_MIN_H
 	side.add_child(detail_scroll)
-	detail_label = ui._add_label(detail_scroll, "Hover over anything to see its details.", 13)
+	detail_label = ui._add_label(detail_scroll, "Hold a finger on anything to see its details." if UITheme.touch else "Hover over anything to see its details.", 13)
 	detail_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	detail_label.custom_minimum_size.x = 0
 	var run_scroll = ScrollContainer.new()
@@ -1633,6 +1633,21 @@ func show_end():
 	if tot["battles"] > 0:
 		for t in recap_stats(tot):
 			_stat_tile(grid, t[0], t[1])
+	# Rewards: currencies, relics, the cache, legend, quests, worlds and modes. They come before the best plays and
+	# the powers picked: after a long run that list fills more than a page, and what the run paid was far below
+	# it (Thomas, 0.37: "there have been times where I can not see details such as rewards").
+	var lines = result_lines(result, run().state, won)
+	var relics = run().state.get("relics_found", []).filter(func(r): return db().relics.has(r))
+	if not lines.is_empty() or not relics.is_empty():
+		var rewards = _results_panel(body, "ResultsRewards", "Rewards")
+		var flow = HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+		rewards.add_child(flow)
+		for rid in relics:
+			_result_chip(flow, "RELIC", "%s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], Color("#d8a8ff"))
+		for l in lines:
+			_result_chip(flow, l[0], l[1], l[2])
 	var best = ui.RunRecap.highlights(run().state, db())
 	if not best.is_empty():
 		var hp = _results_panel(body, "ResultsHighlights", "Best plays")
@@ -1652,19 +1667,6 @@ func show_end():
 		for pw in picked:
 			var chip_tag = pw["rarity"].to_upper() if pw["rarity"] != "" else "POWER"
 			_result_chip(pflow, chip_tag, "%s - %s" % [pw["name"], pw["text"]] if pw["text"] != "" else pw["name"], RECAP_RARITY.get(pw["rarity"], Color("#9fc6ff")))
-	# rewards: currencies, relics, the cache, legend, quests, worlds and modes
-	var lines = result_lines(result, run().state, won)
-	var relics = run().state.get("relics_found", []).filter(func(r): return db().relics.has(r))
-	if not lines.is_empty() or not relics.is_empty():
-		var rewards = _results_panel(body, "ResultsRewards", "Rewards")
-		var flow = HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 8)
-		flow.add_theme_constant_override("v_separation", 8)
-		rewards.add_child(flow)
-		for rid in relics:
-			_result_chip(flow, "RELIC", "%s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], Color("#d8a8ff"))
-		for l in lines:
-			_result_chip(flow, l[0], l[1], l[2])
 	var foot = HBoxContainer.new()
 	foot.alignment = BoxContainer.ALIGNMENT_END
 	main.add_child(foot)

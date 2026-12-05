@@ -219,6 +219,9 @@ func _entry_row(slot, id, e):
 	b.add_theme_font_size_override("font_size", 13)
 	b.custom_minimum_size = Vector2(0, 28)
 	b.clip_text = true
+	# a name longer than the row ends in "..." and the whole name shows when the pointer or a held finger rests on it
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.tooltip_text = b.text
 	if _row_boxes.is_empty():
 		_row_boxes = [UITheme.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 4), UITheme.box(Color(UITheme.GOLD, 0.12), UITheme.GOLD, 1, 4),
 			UITheme.box(Color("#14205a"), Color(0, 0, 0, 0), 0, 4)]
@@ -249,8 +252,11 @@ class AddTile extends Button:
 
 func _editor_panel(cols):
 	var scroll = ScrollContainer.new()
+	scroll.name = "EditorScroll"
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# Sideways too when a row is wider than the room (a long field on a narrow window): with sideways scrolling
+	# off, the widest row decided the whole screen's width and pushed its right-hand side off the window.
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	cols.add_child(scroll)
 	var form = VBoxContainer.new()
 	form.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -944,7 +950,10 @@ var card_picture_path = ""
 func _card_picture(form, d):
 	var pic = StudioModel.image_of(model.pack["cards"].get(selected, {}))
 	var row = _row(form, "Picture")
-	ui._add_label(row, pic if pic != "" else "(none: the emblem and hue below paint the card)", 13).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var pic_label = ui._add_label(row, pic if pic != "" else "(none: the emblem and hue below paint the card)", 13)
+	pic_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pic_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long file name wraps instead of widening the form
+	pic_label.custom_minimum_size.x = 120
 	_btn(row, "Close the art gallery" if champ.gallery_open else "Choose from game art", func(): champ.gallery_open = not champ.gallery_open; show())
 	if pic != "":
 		_btn(row, "Use the emblem instead", func():
@@ -2144,6 +2153,8 @@ func _adventure_structure_form(form, d):
 		r2.add_child(spin)
 	var grow = CheckBox.new()
 	grow.text = "Enemy stats, effects and starting mana also grow with your powers (Nightmare tuning)"
+	grow.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	grow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grow.button_pressed = sc.has("stats_from_powers")
 	grow.tooltip_text = "From %s powers held; uses AdventureRun.STATS_FROM_POWERS" % str(AdventureRun.STATS_FROM_POWERS["start"])
 	grow.toggled.connect(func(on):

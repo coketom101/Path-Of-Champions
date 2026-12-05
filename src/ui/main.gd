@@ -1830,6 +1830,8 @@ func _top_bar(box):
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.tooltip_text = title.text   # a squeezed title ends in "...": the whole name shows on hover or a held finger
+	title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_effect_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)

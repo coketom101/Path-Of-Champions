@@ -184,8 +184,16 @@ func _deck_tile(grid, side, id):
 	name.add_theme_constant_override("outline_size", 5)
 	name.autowrap_mode = TextServer.AUTOWRAP_OFF
 	name.clip_text = true
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	name.position = Vector2(10, 46)
 	name.size = Vector2(230, 22)
+	# a long deck name is written smaller so all of it shows on the tile (down to 10 px, then it ends in "...")
+	var name_font = name.get_theme_font("font")
+	var name_fs = UITheme.fs(15)
+	while name_fs > 10 and name_font != null and name_font.get_string_size(name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_fs).x > 228:
+		name_fs -= 1
+	name.add_theme_font_size_override("font_size", name_fs)
+	b.tooltip_text = str(deck.get("name", id))
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var n = 0
 	for c in deck.get("cards", {}):
