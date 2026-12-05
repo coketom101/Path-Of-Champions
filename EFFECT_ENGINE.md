@@ -207,3 +207,7 @@ so the same ally can return again later). Madame Ottilie's Seance uses both.
 - `shatter_gem {amount}`: the enemy loses mana gems, never below 1; mana above the new gem count is lost too.
   Counter `gems_shattered`. Vizier Teremun uses both.
 - Trigger `ally_refuses_death` (event_unit: the ally) fires when Deathless keeps an ally alive; counter `refused_death`.
+
+## Boss loot (2026-12-05)
+steal_card `from: "loot"` takes the boss loot card (card field `loot: true`) out of the enemy deck; nothing when there is none.
+Any stolen loot card is remembered in the thief's persist `loot_stolen`, and an adventure keeps it after a won battle.

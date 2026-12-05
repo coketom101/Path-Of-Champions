@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "base:loot_heartsblood_chalice",
+      "name": "Heartsblood Chalice",
+      "type": "equipment",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "fury",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Deal 1 to the wearer and grant it Fury.",
+      "rarity": "legendary",
+      "region": "Crimson Reach",
+      "loot": true,
+      "art": {
+        "motif": "claw",
+        "hue": 355
+      }
+    },
+    {
+      "id": "base:loot_sanguine_reaver",
+      "name": "The Sanguine Reaver",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "overwhelm",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "other_allies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Attack: Deal 1 to my other allies, then grant them +2|+0 this round.",
+      "rarity": "legendary",
+      "region": "Crimson Reach",
+      "loot": true,
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "base:loot_iron_crown_banner",
+      "name": "Banner of the Iron Crown",
+      "type": "landmark",
+      "cost": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your allies +1|+0 this round and your strongest ally +1|+1.",
+      "rarity": "legendary",
+      "region": "Iron Dominion",
+      "loot": true,
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:loot_warlords_decree",
+      "name": "Warlord's Decree",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "rally"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "round"
+        }
+      ],
+      "text": "Rally. Grant your allies +2|+1 this round.",
+      "rarity": "legendary",
+      "region": "Iron Dominion",
+      "loot": true,
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "base:loot_hoarfrost_tyrant",
+      "name": "The Hoarfrost Tyrant",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite the 2 strongest enemies. Round Start: Frostbite the strongest enemy.",
+      "rarity": "legendary",
+      "region": "Frostmere",
+      "loot": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:loot_still_sea_shard",
+      "name": "Shard of the Still Sea",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "all_enemies"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite all enemies. Draw 1.",
+      "rarity": "legendary",
+      "region": "Frostmere",
+      "loot": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "base:loot_perpetual_engine",
+      "name": "The Perpetual Engine",
+      "type": "landmark",
+      "cost": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gain 1 spell mana and reduce the cost of the costliest card in your hand by 1.",
+      "rarity": "legendary",
+      "region": "Gearhaven",
+      "loot": true,
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:loot_colossus_core",
+      "name": "Colossus Core",
+      "type": "equipment",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "tough",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "text": "A heart of brass the size of a barrel.",
+      "rarity": "legendary",
+      "region": "Gearhaven",
+      "loot": true,
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "base:loot_ashborn_phoenix",
+      "name": "The Ashborn Phoenix",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 3,
+      "keywords": [
+        "quick_attack",
+        "deathless"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "ember",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give my other allies Ember 1.",
+      "rarity": "legendary",
+      "region": "Cinderholt",
+      "loot": true,
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "base:loot_great_forge_heart",
+      "name": "Heart of the Great Forge",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "forge",
+          "target": "all_allies",
+          "amount": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "ember",
+          "amount": 1
+        }
+      ],
+      "text": "Forge your allies 2, then give them Ember 1.",
+      "rarity": "legendary",
+      "region": "Cinderholt",
+      "loot": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 18
+      }
+    },
+    {
+      "id": "base:loot_drowned_lantern",
+      "name": "The Drowned Lantern",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "countdown": 3,
+      "text": "Countdown 3: Revive your 2 most recently dead allies and grant them +1|+1.",
+      "rarity": "legendary",
+      "region": "Hollowfen",
+      "loot": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 120
+      }
+    },
+    {
+      "id": "base:loot_marsh_sovereign",
+      "name": "The Marsh Sovereign",
+      "type": "unit",
+      "cost": 6,
+      "power": 4,
+      "health": 7,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "wither",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give all enemies Wither 1.",
+      "rarity": "legendary",
+      "region": "Hollowfen",
+      "loot": true,
+      "art": {
+        "motif": "skull",
+        "hue": 120
+      }
+    },
+    {
+      "id": "base:loot_leviathan_tooth",
+      "name": "Leviathan's Tooth",
+      "type": "equipment",
+      "cost": 3,
+      "power": 3,
+      "health": 0,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When the wearer strikes the enemy Nexus, draw 1.",
+      "rarity": "legendary",
+      "region": "Saltspire",
+      "loot": true,
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:loot_stormcallers_conch",
+      "name": "Stormcaller's Conch",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to all enemies and 3 to the enemy Nexus.",
+      "rarity": "legendary",
+      "region": "Saltspire",
+      "loot": true,
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "base:loot_last_star_chart",
+      "name": "The Last Star Chart",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Foresee 3, then draw 2.",
+      "rarity": "legendary",
+      "region": "Starweald",
+      "loot": true,
+      "art": {
+        "motif": "sun",
+        "hue": 260
+      }
+    },
+    {
+      "id": "base:loot_orrery_guardian",
+      "name": "The Orrery Guardian",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, grant me +1|+1. Round Start: Gain 1 spell mana.",
+      "rarity": "legendary",
+      "region": "Starweald",
+      "loot": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "base:loot_heartwood_seed",
+      "name": "Heartwood Seed",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "bloom",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "text": "Give an ally Bloom 3 and +1|+2.",
+      "rarity": "legendary",
+      "region": "Thornwild",
+      "loot": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 95
+      }
+    },
+    {
+      "id": "base:loot_ancient_briarlord",
+      "name": "The Ancient Briarlord",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "regeneration",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant my other allies +1|+1.",
+      "rarity": "legendary",
+      "region": "Thornwild",
+      "loot": true,
+      "art": {
+        "motif": "horns",
+        "hue": 95
+      }
+    }
+  ]
+}

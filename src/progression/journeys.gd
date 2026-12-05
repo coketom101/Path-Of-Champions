@@ -13,17 +13,46 @@ func _init(card_db, progression):
 	db = card_db
 	prog = progression
 
+# A champion's own journey wins over the default. A story journey ({champion, story: [{name?, intro, outro}]},
+# tools/journey_stories.py) has no legs of its own: it tells the champion's tale over the default legs, which keep
+# their adventures, stars and rewards. Its own "legs", if any, replace them.
 func template_for(champ_id) -> Dictionary:
 	var fallback = {}
+	var own = {}
 	var ids = db.journeys.keys()
 	ids.sort()
 	for id in ids:
 		var j = db.journeys[id]
-		if str(j.get("champion", "")) == champ_id:
-			return j
+		if str(j.get("champion", "")) == champ_id and own.is_empty():
+			own = j
 		if j.get("default", false) and fallback.is_empty():
 			fallback = j
-	return fallback
+	if own.is_empty():
+		return fallback
+	if typeof(own.get("legs")) == TYPE_ARRAY and not own["legs"].is_empty():
+		return own
+	return _with_story(fallback, own)
+
+func _with_story(base, own) -> Dictionary:
+	var out = base.duplicate(true)
+	out["id"] = own.get("id", "")
+	out["name"] = own.get("name", base.get("name", ""))
+	out["champion"] = own.get("champion", "")
+	out.erase("default")
+	out["description"] = str(own.get("description", "%s. Four legs, told in the champion's own story." % str(own.get("name", ""))))
+	out["story"] = true
+	var story = own.get("story", [])
+	var legs = out.get("legs", [])
+	for i in range(min(legs.size(), story.size())):
+		var part = story[i]
+		for key in ["name", "intro", "outro"]:
+			if str(part.get(key, "")) != "":
+				legs[i][key] = str(part[key])
+	return out
+
+# True when the champion has its own hand-written story.
+func has_story(champ_id) -> bool:
+	return template_for(champ_id).get("story", false)
 
 func record(champ_id) -> Dictionary:
 	if typeof(prog.profile.get("journeys")) != TYPE_DICTIONARY:

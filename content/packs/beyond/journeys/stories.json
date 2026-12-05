@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "beyond:journey_ixa",
+      "name": "The Journey of Ixa Thrumm",
+      "champion": "beyond:champ_ixa",
+      "story": [
+        {
+          "name": "Static",
+          "intro": "Ixa's spire picked up a signal from beyond the Glass Crater, coming from {adventure}.",
+          "outro": "She builds another spire to listen better. The signal is a countdown."
+        },
+        {
+          "name": "Glass Spires",
+          "intro": "In {adventure} Ixa must build faster than the countdown falls.",
+          "outro": "Her spires ring the crater. The Starfall's scavengers call her the Listener."
+        },
+        {
+          "name": "The Sender",
+          "intro": "In {adventure} Ixa finds the sender of the signal: another survivor of the burning ship.",
+          "outro": "The sender was calling for help. Ixa answers."
+        },
+        {
+          "name": "Thrumm",
+          "intro": "Ixa and the sender build one last spire in {adventure}.",
+          "outro": "The spire calls home. Somewhere far away, something answers back."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_quorra",
+      "name": "The Journey of Quorra-Vel",
+      "champion": "beyond:champ_quorra",
+      "story": [
+        {
+          "name": "The Catalogue",
+          "intro": "Quorra-Vel's catalogue has an empty page labelled {adventure}.",
+          "outro": "She lifts the most interesting resident she can find. The page fills."
+        },
+        {
+          "name": "Specimens",
+          "intro": "In {adventure} Quorra-Vel must catalogue everything without breaking any of it.",
+          "outro": "Every specimen is safe. The Silent Hull's archive grows."
+        },
+        {
+          "name": "The Collector",
+          "intro": "In {adventure} another collector is taking specimens and keeping them.",
+          "outro": "Quorra-Vel returns every specimen the collector took. He leaves, puzzled by the waste."
+        },
+        {
+          "name": "The Complete Catalogue",
+          "intro": "Quorra-Vel's last page is {adventure}.",
+          "outro": "The catalogue is complete. Quorra-Vel reads it every night, and has started a second volume."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_nnel",
+      "name": "The Journey of Nnel the Many",
+      "champion": "beyond:champ_nnel",
+      "story": [
+        {
+          "name": "Broken Jar",
+          "intro": "Nnel has spread too far, too fast. Part of it crawled off toward {adventure}.",
+          "outro": "Nnel brings the stray part home and learns something from it."
+        },
+        {
+          "name": "Mutation",
+          "intro": "In {adventure} Nnel must change faster than the world can fight it.",
+          "outro": "Nnel is many now. It has started naming its parts."
+        },
+        {
+          "name": "The Jar-Maker",
+          "intro": "In {adventure} the ones who sealed Nnel in the jar want it back.",
+          "outro": "Nnel refuses. There is too much of it to fit in any jar."
+        },
+        {
+          "name": "The Many",
+          "intro": "Nnel goes to {adventure} to decide what kind of colony it wants to be.",
+          "outro": "Nnel decides to be kind. The Brood-Seed glows softly at night, and the crater's people leave it gifts."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_hayato",
+      "name": "The Journey of Hayato Kirisame",
+      "champion": "beyond:champ_hayato",
+      "story": [
+        {
+          "name": "The Challenger",
+          "intro": "A challenger waits at {adventure}, and he will not come to the pass. Hayato goes to him.",
+          "outro": "Hayato does not draw first. The challenger does. It ends quickly."
+        },
+        {
+          "name": "Rain",
+          "intro": "In {adventure} Hayato must wait for every opponent to strike first.",
+          "outro": "None of them land a blow. The Moonward Isles speak his name in the rain."
+        },
+        {
+          "name": "The Second Sword",
+          "intro": "In {adventure} Hayato meets the only swordsman faster than he is.",
+          "outro": "Hayato waits. The other man does not. The rain falls on one standing figure."
+        },
+        {
+          "name": "Kirisame",
+          "intro": "Hayato returns to {adventure} to stand in the rain one last time.",
+          "outro": "The pass is quiet. Travellers bow to the empty spot where he used to stand."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_chiyo",
+      "name": "The Journey of Chiyo Hanabira",
+      "champion": "beyond:champ_chiyo",
+      "story": [
+        {
+          "name": "Fallen Petals",
+          "intro": "The oldest cherry tree dropped all its petals at once. Chiyo follows them to {adventure}.",
+          "outro": "The petals fight beside her. The tree is worried about something."
+        },
+        {
+          "name": "Blossom",
+          "intro": "In {adventure} Chiyo must keep the petals falling and the tree strong.",
+          "outro": "The tree blooms again. The gardeners of Shirozakura bow to her."
+        },
+        {
+          "name": "The Woodcutter",
+          "intro": "In {adventure} a woodcutter wants the oldest tree for his lord's hall.",
+          "outro": "The petals bury his axe. He goes home empty-handed."
+        },
+        {
+          "name": "Hanabira",
+          "intro": "Chiyo plants a cutting of the old tree at {adventure}.",
+          "outro": "A new garden grows there. In spring, the petals fall in two places at once."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_kuroha",
+      "name": "The Journey of Kuroha",
+      "champion": "beyond:champ_kuroha",
+      "story": [
+        {
+          "name": "Moonless",
+          "intro": "A child of Hollow Bamboo went too far into nothing at all, all the way to {adventure}.",
+          "outro": "Kuroha brings the child back. The child says something else was hiding there too."
+        },
+        {
+          "name": "Lurking",
+          "intro": "In {adventure} Kuroha must be nothing until the right moment.",
+          "outro": "Not one enemy sees her. The village elders give her the black sash."
+        },
+        {
+          "name": "The Other Shadow",
+          "intro": "In {adventure} another shadow lurks, waiting for Kuroha.",
+          "outro": "She waits longer. The other shadow moves first, and loses."
+        },
+        {
+          "name": "Nothing at All",
+          "intro": "Kuroha goes to {adventure} on the darkest night of the year.",
+          "outro": "Hollow Bamboo is safe. On moonless nights, the children practise being nothing, and Kuroha watches over them."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_hoshi",
+      "name": "The Journey of Hoshi Amane",
+      "champion": "beyond:champ_hoshi",
+      "story": [
+        {
+          "name": "A Torn Seal",
+          "intro": "One of the seal-cards in the Academy library has torn. Whatever was in it escaped to {adventure}.",
+          "outro": "Hoshi catches it and seals it again. There are more torn cards on the shelf."
+        },
+        {
+          "name": "The Sealing Exam",
+          "intro": "In {adventure} Hoshi must seal everything she defeats.",
+          "outro": "Her card binder is full. The Academy gives her the library's master key."
+        },
+        {
+          "name": "The Seal-Breaker",
+          "intro": "In {adventure} a senior student has been tearing the seals on purpose.",
+          "outro": "Hoshi seals the senior's own shadow. He runs, quite a lot lighter."
+        },
+        {
+          "name": "Librarian",
+          "intro": "Hoshi goes to {adventure} to seal the oldest card of all.",
+          "outro": "The Sealed Library is safe. Hoshi is still a first-year, but everybody asks her before they borrow a book."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_haru",
+      "name": "The Journey of Haru Kazemiya",
+      "champion": "beyond:champ_haru",
+      "story": [
+        {
+          "name": "Late Again",
+          "intro": "Haru's best friend was taken to {adventure} while Haru was late for class.",
+          "outro": "Haru shouts his friend's name, and a whole class shows up to help."
+        },
+        {
+          "name": "Bonds",
+          "intro": "In {adventure} Haru must fight beside everyone at once.",
+          "outro": "Nobody gives up. Class 3-B's rooftop is crowded every lunchtime now."
+        },
+        {
+          "name": "The Loner",
+          "intro": "In {adventure} a student who trusts nobody has taken Haru's friend.",
+          "outro": "Haru wins, then invites the loner to lunch. The loner says no, then shows up anyway."
+        },
+        {
+          "name": "Kazemiya",
+          "intro": "Haru leads the whole class to {adventure} for the school festival.",
+          "outro": "Class 3-B wins the festival. Haru is still not the strongest, and still tells everyone so."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_kaiden",
+      "name": "The Journey of Kaiden Hoshiro",
+      "champion": "beyond:champ_kaiden",
+      "story": [
+        {
+          "name": "The Dawn Gate",
+          "intro": "The Dawn Gate on the Academy roof opened by itself. Kaiden is late, as usual, and follows it to {adventure}.",
+          "outro": "He finds a light in himself he did not know about. It grows."
+        },
+        {
+          "name": "Light Gauge",
+          "intro": "In {adventure} Kaiden must fill his light before the gate closes.",
+          "outro": "He grows giant for a moment, then shrinks back. The Academy decides not to mention it."
+        },
+        {
+          "name": "The Night Gate",
+          "intro": "In {adventure} a second gate opens, pouring darkness.",
+          "outro": "Kaiden fills it with light. It slams shut."
+        },
+        {
+          "name": "Hoshiro",
+          "intro": "Kaiden goes to {adventure} to close the Dawn Gate himself.",
+          "outro": "The gate is closed. Kaiden is late for class again. Nobody at Hikari Academy minds."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_seskra",
+      "name": "The Journey of Seskra the Seeder",
+      "champion": "beyond:champ_seskra",
+      "story": [
+        {
+          "name": "Soil",
+          "intro": "Seskra's seeds need soil, and the best soil is in {adventure}.",
+          "outro": "She plants a few. They hatch Skitterlings, who are very helpful."
+        },
+        {
+          "name": "Infestation",
+          "intro": "In {adventure} Seskra must plant faster than the enemy can weed.",
+          "outro": "Her garden covers the crater. The Seed Vaults hum."
+        },
+        {
+          "name": "The Weeder",
+          "intro": "In {adventure} a weeder wants to burn the garden.",
+          "outro": "The Skitterlings swarm him. He drops his torch and runs."
+        },
+        {
+          "name": "The Garden Returns",
+          "intro": "Seskra plants the last seed in {adventure}.",
+          "outro": "The Starfall has a garden again, alive with Skitterlings. Seskra hums as she tends it."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_tomoe",
+      "name": "The Journey of Tomoe Shirasagi",
+      "champion": "beyond:champ_tomoe",
+      "story": [
+        {
+          "name": "The First Meeting",
+          "intro": "Before the armies meet at {adventure}, two people must meet. Tomoe walks ahead.",
+          "outro": "She wins the duel. The armies go home without fighting."
+        },
+        {
+          "name": "Crane Form",
+          "intro": "In {adventure} Tomoe must win every duel she is offered.",
+          "outro": "She does. The Shirasagi dojo raises her banner over the gate."
+        },
+        {
+          "name": "The Duelist of the East",
+          "intro": "In {adventure} Tomoe meets a duelist who has never lost either.",
+          "outro": "One of them loses. It is not Tomoe."
+        },
+        {
+          "name": "Shirasagi",
+          "intro": "Tomoe walks ahead of every army in {adventure}.",
+          "outro": "No battle in the Moonward Isles starts without a duel now. Most end with one."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_rin",
+      "name": "The Journey of Rin Kagehara",
+      "champion": "beyond:champ_rin",
+      "story": [
+        {
+          "name": "The Tournament",
+          "intro": "The Academy shogi tournament has moved to {adventure}. Rin is captain.",
+          "outro": "She wins every game. One opponent leaves a note: 'Next time.'"
+        },
+        {
+          "name": "Promotion",
+          "intro": "In {adventure} Rin must promote every piece she moves.",
+          "outro": "Her pieces grow stronger with each move. The Shogi Club wins the regional cup."
+        },
+        {
+          "name": "The Grandmaster",
+          "intro": "In {adventure} the note-writer, a grandmaster, waits.",
+          "outro": "Rin wins in a hundred moves. The grandmaster bows."
+        },
+        {
+          "name": "Kagehara",
+          "intro": "Rin plays the championship game in {adventure}.",
+          "outro": "Rin has still never lost. The Shogi Club has a trophy cabinet now, and it is full."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_silas",
+      "name": "The Journey of Silas Crowe",
+      "champion": "beyond:champ_silas",
+      "story": [
+        {
+          "name": "Thirty Years",
+          "intro": "Someone faster has come to the ash plains. Silas rides out to {adventure} to meet them.",
+          "outro": "Silas fires first. The newcomer is not faster after all."
+        },
+        {
+          "name": "Six Rounds",
+          "intro": "In {adventure} Silas must make every round count.",
+          "outro": "No round is wasted. Cinderwell Crossing buys him a drink."
+        },
+        {
+          "name": "The Gang",
+          "intro": "In {adventure} the newcomer's gang waits, all six of them.",
+          "outro": "Silas brought six rounds. He rides home slowly."
+        },
+        {
+          "name": "Crowe",
+          "intro": "Silas rides to {adventure} for one last showdown.",
+          "outro": "The ash plains are quiet. Silas hangs up his gun, then takes it down again, just in case."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ada",
+      "name": "The Journey of Ada Vance",
+      "champion": "beyond:champ_ada",
+      "story": [
+        {
+          "name": "Blank Posters",
+          "intro": "Ada has a blank poster and a face in her memory. The face is in {adventure}.",
+          "outro": "She posts the bounty. Three outlaws come in before sundown."
+        },
+        {
+          "name": "The Law Arrives",
+          "intro": "In {adventure} Ada must post a bounty on every outlaw she sees.",
+          "outro": "Every one is collected. Cinderwell Crossing has a sheriff now."
+        },
+        {
+          "name": "The Most Wanted",
+          "intro": "In {adventure} the outlaw whose face she remembers waits.",
+          "outro": "Ada collects him herself. She fills in his poster at last."
+        },
+        {
+          "name": "Vance",
+          "intro": "Ada rides to {adventure} with one last blank poster.",
+          "outro": "The ash towns are lawful. Ada keeps one blank poster in her satchel, for whoever is next."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_hettie",
+      "name": "The Journey of Hettie Brine",
+      "champion": "beyond:champ_hettie",
+      "story": [
+        {
+          "name": "Forty Bottles",
+          "intro": "Hettie's wagon broke down near {adventure}. She sells tonics to get it fixed.",
+          "outro": "Some of them worked. Some of them did something else. All of them sold."
+        },
+        {
+          "name": "The Medicine Road",
+          "intro": "In {adventure} Hettie must brew a tonic for every need.",
+          "outro": "The tonics work, mostly. The towns on the Medicine Road greet her wagon with cheers."
+        },
+        {
+          "name": "The Quack",
+          "intro": "In {adventure} a rival sells tonics that do nothing at all.",
+          "outro": "Hettie makes him drink one of hers. He leaves town in a hurry."
+        },
+        {
+          "name": "Brine's Elixir",
+          "intro": "Hettie brews her greatest tonic at {adventure}.",
+          "outro": "It cures what ails you. Nobody knows what is in it. Hettie is not telling."
+        }
+      ]
+    }
+  ]
+}

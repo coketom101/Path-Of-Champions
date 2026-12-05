@@ -20,6 +20,7 @@ const CacheScreen = preload("res://src/ui/cache_screen.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
+const RelicSets = preload("res://src/content/relic_sets.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -822,8 +823,8 @@ func _champion_detail(box, id):
 		var ach = ui._add_button(crow, "Achievements %d / %d" % n, _show_champion_achievements.bind(id))
 		ach.tooltip_text = "This champion's achievements on the Quests screen"
 	var b = prog().start_bonuses(id)
-	ui._add_label(info, "Adventure bonuses: +%d Nexus  -  +%d gold  -  +%d healing  -  %d relic slot(s)" % [b["max_nexus"],
-		b["start_gold"], b["heal_bonus"], b["relic_slots"]], 12, UITheme.GOLD_DIM)
+	ui._add_label(info, "Adventure bonuses: +%d Nexus  -  +%d gold  -  +%d healing  -  %d relic slot(s)%s" % [b["max_nexus"],
+		b["start_gold"], b["heal_bonus"], b["relic_slots"], " + signature" if prog().signature_owned(id) else ""], 12, UITheme.GOLD_DIM)
 	# Tabs
 	var tabs = HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 4)
@@ -847,7 +848,7 @@ func _champion_detail(box, id):
 				var lab = ui._add_label(r, "LV %d" % int(e["level"]), 13)
 				UITheme.heading(lab, 13, UITheme.GOLD if got else UITheme.FAINT, 1, 800)
 				lab.custom_minimum_size.x = 56
-				ui._add_label(r, e.get("text", str(e["reward"])), 13, UITheme.TEXT if got else UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				ui._add_label(r, prog().reward_text(id, e), 13, UITheme.TEXT if got else UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		"deck":
 			var counts = {}
 			for cid in db().deck_list(c["starter_deck"]) + b["cards"]:
@@ -971,9 +972,10 @@ func _relic_tab(body, id):
 	var slot_row = HBoxContainer.new()
 	slot_row.add_theme_constant_override("separation", 12)
 	body.add_child(slot_row)
+	_signature_slot(slot_row, id)
 	for i in range(3):
 		var panel = PanelContainer.new()
-		panel.custom_minimum_size = Vector2(250, 120)
+		panel.custom_minimum_size = Vector2(230, 120)
 		slot_row.add_child(panel)
 		var v = VBoxContainer.new()
 		panel.add_child(v)
@@ -1009,6 +1011,7 @@ func _relic_tab(body, id):
 			var rt = ui._add_label(rrow, r["text"], 12, RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
 			rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_relic_set_lines(body, prog().equipped_relics(id))
 	_builds_section(body, id)
 	UITheme.caption(ui._add_label(body, "RELIC INVENTORY", 13))
 	if _relic_ids().is_empty():
@@ -1036,6 +1039,57 @@ func _relic_tab(body, id):
 				("\nNext: " + next["text"]) if next != null else ""] + ("\n" + why if why != "" else "")
 		else:
 			ui._add_label(line, "Max rank", 12, UITheme.GOLD_DIM)
+
+# The signature slot: holds only this champion's signature relic, fills itself once the relic is owned, and can
+# be switched off (Progression.signature_on).
+func _signature_slot(slot_row, id):
+	var panel = PanelContainer.new()
+	panel.name = "SignatureSlot"
+	panel.custom_minimum_size = Vector2(230, 120)
+	slot_row.add_child(panel)
+	var v = VBoxContainer.new()
+	panel.add_child(v)
+	UITheme.caption(ui._add_label(v, "SIGNATURE", 12))
+	var sig = prog().signature_relic(id)
+	if sig == "":
+		ui._add_label(v, "No signature relic.", 13, UITheme.FAINT)
+		return
+	var r = db().ability_source(prog().ranked_relic(sig))
+	var rrow = HBoxContainer.new()
+	rrow.add_theme_constant_override("separation", 8)
+	v.add_child(rrow)
+	var icon = ui.CardWidget.new()
+	icon.custom_minimum_size = Vector2(52, 52)
+	icon.setup({"art_only": true, "id": sig, "kind": "spell", "art_file": ArtFolder.find("relics", sig)})
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.modulate = Color(1, 1, 1, 1) if prog().signature_on(id) else Color(1, 1, 1, 0.35)
+	rrow.add_child(icon)
+	var rt = ui._add_label(rrow, "%s\n%s" % [r["name"], r["text"]], 12, RARITY_COLORS.get(r.get("rarity", "epic"), UITheme.TEXT))
+	rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not prog().signature_owned(id):
+		ui._add_label(v, prog().why_no_signature(id), 12, UITheme.FAINT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		return
+	var on = prog().signature_on(id)
+	var b = ui._add_button(v, "Switch off" if on else "Switch on", _on_signature_toggle.bind(id, not on))
+	b.name = "SignatureToggle"
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+func _on_signature_toggle(id, on):
+	prog().set_signature_on(id, on)
+	ui.saves.save(ui.PROFILE, ui.profile)
+	show_champions(id)
+
+# Relic sets (src/content/relic_sets.gd): which sets the equipped relics belong to and the bonuses they turn on.
+func _relic_set_lines(body, equipped):
+	var sets = RelicSets.progress(db(), equipped)
+	for st in sets:
+		var lines = []
+		for b in st["bonuses"]:
+			lines.append("%s(%d) %s" % ["" if b["active"] else "- ", int(b["count"]), b["text"]])
+		var l = ui._add_label(body, "SET %s  %d/%d:  %s" % [st["name"].to_upper(), int(st["have"]), int(st["size"]), "   ".join(PackedStringArray(lines))],
+			12, UITheme.GOLD if st["active"] else UITheme.DIM)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 # Saved relic builds: name the current loadout and switch between builds outside an adventure.
 func _builds_section(body, id):

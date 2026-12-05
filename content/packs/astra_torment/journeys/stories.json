@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "astra_torment:journey_torment_king",
+      "name": "The Journey of Malachar",
+      "champion": "astra_torment:champ_torment_king",
+      "story": [
+        {
+          "name": "A Crown of Thorns",
+          "intro": "A rebel has escaped Malachar's dungeons and fled to {adventure}.",
+          "outro": "Malachar's punishment is swift. The rebel's allies learn to fear him."
+        },
+        {
+          "name": "Reign",
+          "intro": "In {adventure} Malachar must punish every enemy that moves against him.",
+          "outro": "None defy him twice. His court bows lower."
+        },
+        {
+          "name": "The Rebel Lord",
+          "intro": "In {adventure} the rebel lord has raised an army against the throne.",
+          "outro": "The army breaks under Malachar's torment. The lord escapes in chains he cannot remember wearing."
+        },
+        {
+          "name": "King of Torment",
+          "intro": "Malachar marches on {adventure} to end the rebellion.",
+          "outro": "The Reign of Torment is unchallenged. Even the crows on the castle wall are quiet."
+        }
+      ]
+    }
+  ]
+}

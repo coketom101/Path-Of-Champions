@@ -73,7 +73,7 @@ const SEASON_NAMES = ["spring", "summer", "autumn", "winter"]
 const KNOT_PICKS = {"cheapest": "your two cheapest cards", "unit_and_spell": "your cheapest unit and cheapest spell"}
 const PICKS = {"cheapest": "cheapest first", "costliest": "costliest first", "random": "at random"}
 # Where a stolen card comes from (param kind "zone").
-const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at random)"}
+const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at random)", "loot": "the boss loot in the enemy deck"}
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {

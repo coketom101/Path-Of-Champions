@@ -274,6 +274,15 @@
           "text": "Your Spark cards start with Thrift Rune (Costs 1 less)"
         },
         {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "base:relic_pit_hunters_fang"
+            ]
+          },
+          "text": "Unlock the Pit Hunter's Fang relic"
+        },
+        {
           "level": 11,
           "reward": {
             "items": [
@@ -331,7 +340,8 @@
       "themes": [
         "growth"
       ],
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "signature_relic": "base:relic_pit_hunters_fang"
     },
     {
       "id": "base:champ_ysolde",

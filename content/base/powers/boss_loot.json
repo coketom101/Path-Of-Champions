@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:power_treasure_hunters_hook",
+      "name": "Treasure Hunter's Hook",
+      "rarity": "rare",
+      "universal": true,
+      "text": "Round Start from round 3: Steal the boss loot from the enemy deck, if it is there. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "loot",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+ "title": "Boss loot pictures",
+ "note": "Public-domain artworks released as CC0 by the museums that hold them.",
+ "credits": [
+  {
+   "picture": "cards/base:loot_heartsblood_chalice",
+   "id": "base:loot_heartsblood_chalice",
+   "title": "Chalice",
+   "artist": "German Possibly Saxony",
+   "date": "c. 1500–c. 1520",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/230956"
+  },
+  {
+   "picture": "cards/base:loot_sanguine_reaver",
+   "id": "base:loot_sanguine_reaver",
+   "title": "The Combat of the Giaour and Hassan",
+   "artist": "Eugène Delacroix (French, 1798–1863)",
+   "date": "1826",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/110663"
+  },
+  {
+   "picture": "cards/base:loot_iron_crown_banner",
+   "id": "base:loot_iron_crown_banner",
+   "title": "Garniture for Field and Foot Tourney at the Barriers",
+   "artist": "Northern Italian, Milan",
+   "date": "c. 1575",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/106279"
+  },
+  {
+   "picture": "cards/base:loot_warlords_decree",
+   "id": "base:loot_warlords_decree",
+   "title": "The Battle of Zama",
+   "artist": "After Cornelis Cort (Netherlandish, 1533–1578)",
+   "date": "After 1567",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/111618"
+  },
+  {
+   "picture": "cards/base:loot_hoarfrost_tyrant",
+   "id": "base:loot_hoarfrost_tyrant",
+   "title": "Valley of Aosta: Snowstorm, Avalanche, and Thunderstorm",
+   "artist": "Joseph Mallord William Turner (English, 1775–1851)",
+   "date": "1836–37",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/109938"
+  },
+  {
+   "picture": "cards/base:loot_still_sea_shard",
+   "id": "base:loot_still_sea_shard",
+   "title": "Ice-Bound Falls",
+   "artist": "Ernest Lawson (American, 1873–1939)",
+   "date": "1919",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/80475"
+  },
+  {
+   "picture": "cards/base:loot_perpetual_engine",
+   "id": "base:loot_perpetual_engine",
+   "title": "Table Clock",
+   "artist": "Case attributed to André-Charles Boulle (born France, 1642–1732) Clock made by Nicolas Gribelin (born France, 1637–1719) Paris",
+   "date": "c. 1675",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/156887"
+  },
+  {
+   "picture": "cards/base:loot_colossus_core",
+   "id": "base:loot_colossus_core",
+   "title": "Cuirass and Pauldrons for a Papal Swiss Guard",
+   "artist": "Italian, Brescia",
+   "date": "1590; decoration 1623/44",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/106380"
+  },
+  {
+   "picture": "cards/base:loot_ashborn_phoenix",
+   "id": "base:loot_ashborn_phoenix",
+   "title": "Young Woman Riding a Phoenix",
+   "artist": "Attributed to Suzuki Harunobu 鈴木 春信 Japanese, 1725 (?)–1770",
+   "date": "1765",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/44206"
+  },
+  {
+   "picture": "cards/base:loot_great_forge_heart",
+   "id": "base:loot_great_forge_heart",
+   "title": "An Iron Forge",
+   "artist": "Richard Earlom (British, 1743-1822) after Joseph Wright of Derby (British, 1734-1797)",
+   "date": "1773",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/94078"
+  },
+  {
+   "picture": "cards/base:loot_drowned_lantern",
+   "id": "base:loot_drowned_lantern",
+   "title": "Moonrise",
+   "artist": "George Inness (American, 1825–1894)",
+   "date": "1891",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/64754"
+  },
+  {
+   "picture": "cards/base:loot_marsh_sovereign",
+   "id": "base:loot_marsh_sovereign",
+   "title": "The Marsh",
+   "artist": "Charles François Daubigny (French, 1817–1878)",
+   "date": "1871",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/880"
+  },
+  {
+   "picture": "cards/base:loot_leviathan_tooth",
+   "id": "base:loot_leviathan_tooth",
+   "title": "Vessel with Killer Whales",
+   "artist": "Nazca South coast, Peru",
+   "date": "100 BCE–500 CE",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/91375"
+  },
+  {
+   "picture": "cards/base:loot_stormcallers_conch",
+   "id": "base:loot_stormcallers_conch",
+   "title": "Fishing Boats with Hucksters Bargaining for Fish",
+   "artist": "Joseph Mallord William Turner (English, 1775–1851)",
+   "date": "1837–38",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/4796"
+  },
+  {
+   "picture": "cards/base:loot_last_star_chart",
+   "id": "base:loot_last_star_chart",
+   "title": "Celestial Map of the Southern Sky (Imagines coeli meridionales)",
+   "artist": "Albrecht Dürer German, 1471-1528",
+   "date": "1515",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/106549"
+  },
+  {
+   "picture": "cards/base:loot_orrery_guardian",
+   "id": "base:loot_orrery_guardian",
+   "title": "The Angel and the Eighth Sphere, plate 48 from Planets and Spheres",
+   "artist": "Master of the E-Series Tarocchi Italian, active c. 1465",
+   "date": "c. 1465",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/122265"
+  },
+  {
+   "picture": "cards/base:loot_heartwood_seed",
+   "id": "base:loot_heartwood_seed",
+   "title": "Two Plant Specimens",
+   "artist": "William Henry Fox Talbot English, 1800–1877",
+   "date": "1839",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/38930"
+  },
+  {
+   "picture": "cards/base:loot_ancient_briarlord",
+   "id": "base:loot_ancient_briarlord",
+   "title": "Landscape at Chailly",
+   "artist": "Frédéric Bazille (French, 1841-1870)",
+   "date": "1865",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/44017"
+  },
+  {
+   "picture": "relics/base:relic_pit_hunters_fang",
+   "id": "base:relic_pit_hunters_fang",
+   "title": "Parrying Dagger with Scabbard",
+   "artist": "German; Dresden",
+   "date": "1590/1600",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/106265"
+  },
+  {
+   "picture": "powers/base:power_treasure_hunters_hook",
+   "id": "base:power_treasure_hunters_hook",
+   "title": "Coffer",
+   "artist": "Attributed to André-Charles Boulle (born France, 1642–1732) Paris",
+   "date": "c. 1700–20",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/156442"
+  }
+ ]
+}

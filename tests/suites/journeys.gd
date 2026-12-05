@@ -74,7 +74,7 @@ func test_journey_legs_and_rewards():
 	check(advs.all(func(a): return advs.count(a) == 1), "each adventure is used once")
 	check(int(db.adventures[advs[0]]["difficulty"]) <= 2, "the first leg is an easy adventure")
 	check(legs[0]["why"] == "" and legs[1]["why"] != "", "the first leg is open, the second waits")
-	check(not legs[0]["intro"].contains("{") and legs[0]["intro"].contains(db.champions[CHAMP]["name"]), "story lines name the champion")
+	check(not legs[0]["intro"].contains("{") and legs[0]["intro"].contains(db.champions[CHAMP]["name"].get_slice(",", 0)), "story lines name the champion")
 	# a win elsewhere does not count; a journey win does, once
 	check(prog.apply_run(_finished(advs[1], true, 3, {"champion": CHAMP, "leg": 0})).get("journey", {}).is_empty(), "a different adventure does not finish the leg")
 	var before = prog.currency(prog.currency_key(CHAMP, "gemstones"))

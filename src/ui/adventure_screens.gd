@@ -10,6 +10,7 @@ const NodeButton = preload("res://src/ui/node_button.gd")
 const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
+const RelicSets = preload("res://src/content/relic_sets.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -137,6 +138,12 @@ func _build_sidebar(side):
 		var copies = s["powers"].count(id)
 		var l = ui._add_label(side, "%s%s  -  %s" % [p["name"], "" if copies < 2 else " x%d" % copies, p["text"]], 12)
 		l.add_theme_color_override("font_color", {"rare": Color("#8fc0ff"), "epic": Color("#d0a0ff"), "legendary": UITheme.GOLD_BRIGHT}.get(p.get("rarity", "common"), UITheme.TEXT))
+	# Relic set bonuses that the run's relics turn on (src/content/relic_sets.gd).
+	for pw in RelicSets.bonus_powers(db(), s.get("relics", [])):
+		var sp = db().powers[pw]
+		var sl = ui._add_label(side, "Set bonus: %s  -  %s" % [sp["name"], sp["text"]], 12)
+		sl.name = "SetBonus_" + pw.replace(":", "_")
+		sl.add_theme_color_override("font_color", UITheme.GOLD)
 	side.add_child(UITheme.SectionTitle.new("Deck", str(s["deck"].size())))
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -397,12 +404,13 @@ func show_reward():
 	var offer = run().state["offer"]
 	var parts = _layout("Reward")
 	var main = parts[0]
-	var is_card = offer["kind"] == "card"
+	var is_card = offer["kind"] in ["card", "loot"]
 	var prompts = {"card": "Choose a card to add to your deck.", "power": "Choose a power for the rest of this adventure.",
 		"item": "Choose an item. It stays on that card for the rest of this adventure.",
 		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
 		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
-		"champion": "Choose a support champion. Their card and signature cards join your deck."}
+		"champion": "Choose a support champion. Their card and signature cards join your deck.",
+		"loot": "Boss loot! Take one legendary treasure. One copy joins your deck, and it stays in your Treasury for later runs."}
 	if offer["kind"] == "item" and offer.get("target", "") == "champion":
 		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
 	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
@@ -417,7 +425,7 @@ func show_reward():
 	panel.add_child(box)
 	main = box
 	var kinds = {"card": "Card reward", "power": "Power reward", "item": "Item reward", "upgrade": "Upgrade", "relic": "Relic",
-		"champion": "Support champion"}
+		"champion": "Support champion", "loot": "Boss loot"}
 	box.add_child(UITheme.SectionTitle.new(kinds.get(offer["kind"], "Reward"), "%d to choose from" % offer["options"].size()))
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 18, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -497,7 +505,9 @@ func reward_rarity(kind, id):
 		"champion":
 			return "legendary"
 		"card":
-			return "epic" if db().cards.get(id, {}).get("champion", false) else "common"
+			return "epic" if db().cards.get(id, {}).get("champion", false) else ("legendary" if db().cards.get(id, {}).get("loot", false) else "common")
+		"loot":
+			return "legendary"
 	var src = db().ability_source(id)
 	return src.get("rarity", "common") if src != null else "common"
 
@@ -763,7 +773,8 @@ func power_info(id):
 
 func power_face(id):
 	var p = db().ability_source(id)
-	return "%s\n%s power\n\n%s" % [p["name"], p.get("rarity", "common").capitalize(), p["text"]]
+	var sets = RelicSets.describe(db(), id) if db().relics.has(RelicSets.RelicRanks.base_of(id)) else ""
+	return "%s\n%s power\n\n%s%s" % [p["name"], p.get("rarity", "common").capitalize(), p["text"], ("\n\n" + sets) if sets != "" else ""]
 
 func _on_reward(i):
 	if i >= 0:
@@ -1343,6 +1354,9 @@ func result_lines(result, state, won) -> Array:
 		out.append(["REWARDS", _bundle_text(result["currencies"]), UITheme.GOLD_BRIGHT])
 	if not result.get("converted", {}).is_empty():
 		out.append(["CONVERTED", "Duplicates and spare progress: " + _bundle_text(result["converted"]), UITheme.DIM])
+	if not result.get("treasury", []).is_empty():
+		var names = result["treasury"].map(func(id): return db().cards.get(id, {}).get("name", id))
+		out.append(["TREASURY", "Boss loot claimed for good: %s. It can turn up in later card rewards." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
 	if not result.get("first_win", {}).is_empty():
 		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
 	if not result.get("journey", {}).is_empty():

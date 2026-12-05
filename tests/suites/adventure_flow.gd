@@ -116,6 +116,8 @@ func test_midboss_gives_a_champion_item_then_a_power():
 	check(run.state["position"] != "mid1" or not run.state["completed"].has("mid1"), "the stop is not done yet")
 	var powers = run.state["powers"].size()
 	run.choose_reward(0)
+	check(run.state["status"] == "reward" and run.state["offer"]["kind"] == "loot", "then the boss loot")
+	run.choose_reward(0)
 	check(run.state["powers"].size() == powers + 1 and run.state["status"] == "map", "power taken, back on the map")
 	check(run.available_nodes() == ["e1", "e2"], "the road goes on past the mid-boss")
 	# Skipping the first choice still offers the second.

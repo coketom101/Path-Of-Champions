@@ -155,6 +155,7 @@ func _ready():
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
 	progression.convert_old_duplicates()   # old saves kept extra relic copies
+	progression.move_signatures_to_slot()   # the signature relic has its own slot now
 	goals = Goals.new(db, profile, progression)
 	goals.refresh(local_now())
 	modes = Modes.new(db, profile)
@@ -251,6 +252,7 @@ func start_adventure(adventure_id, who, seed_value = -1):
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "card"))   # items on one card or every copy
 	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))
+	run.state["treasury"] = progression.treasury()   # boss loot claimed before can show up in card offers
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()
@@ -319,6 +321,7 @@ func start_mode(mode_id, who, seed_value = -1, second = ""):
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "card"))   # items on one card or every copy
 	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))
+	run.state["treasury"] = progression.treasury()   # boss loot claimed before can show up in card offers
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()
@@ -531,6 +534,7 @@ func use_profile(name):
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
 	progression.convert_old_duplicates()
+	progression.move_signatures_to_slot()
 	# Quests and modes keep their own reference to the profile: rebuild them too, or they would keep
 	# recording into the profile that was left (and read a stale content database).
 	goals = Goals.new(db, profile, progression)
