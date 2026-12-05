@@ -8,7 +8,9 @@
       "cost": 2,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "beyond:crush"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -125,7 +127,10 @@
       "art": {
         "motif": "spiral",
         "hue": 265
-      }
+      },
+      "keywords": [
+        "beyond:crush"
+      ]
     },
     {
       "id": "beyond:tidal_lurker",
@@ -135,7 +140,8 @@
       "power": 4,
       "health": 5,
       "keywords": [
-        "challenger"
+        "challenger",
+        "beyond:crush"
       ],
       "abilities": [
         {
@@ -228,7 +234,10 @@
       "art": {
         "motif": "spiral",
         "hue": 260
-      }
+      },
+      "keywords": [
+        "beyond:crush"
+      ]
     },
     {
       "id": "beyond:singularity",
@@ -286,7 +295,10 @@
       "art": {
         "motif": "spiral",
         "hue": 265
-      }
+      },
+      "keywords": [
+        "beyond:crush"
+      ]
     },
     {
       "id": "beyond:velorrun",
@@ -295,7 +307,9 @@
       "cost": 4,
       "power": 4,
       "health": 5,
-      "keywords": [],
+      "keywords": [
+        "beyond:crush"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -359,7 +373,9 @@
       "cost": 4,
       "power": 5,
       "health": 6,
-      "keywords": [],
+      "keywords": [
+        "beyond:crush"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -461,7 +477,9 @@
       "cost": 4,
       "power": 7,
       "health": 7,
-      "keywords": [],
+      "keywords": [
+        "beyond:crush"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -540,7 +558,9 @@
       "cost": 1,
       "power": 1,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "beyond:hunger"
+      ],
       "abilities": [
         {
           "trigger": "round_end",
@@ -578,7 +598,9 @@
       "cost": 3,
       "power": 3,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "beyond:hunger"
+      ],
       "abilities": [
         {
           "trigger": "round_end",
@@ -645,7 +667,9 @@
       "cost": 5,
       "power": 5,
       "health": 5,
-      "keywords": [],
+      "keywords": [
+        "beyond:hunger"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -725,7 +749,10 @@
       "art": {
         "motif": "spiral",
         "hue": 280
-      }
+      },
+      "keywords": [
+        "beyond:hunger"
+      ]
     },
     {
       "id": "beyond:devour_a_star",
@@ -760,7 +787,9 @@
       "cost": 3,
       "power": 2,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "beyond:hunger"
+      ],
       "abilities": [
         {
           "trigger": "round_end",
@@ -830,7 +859,9 @@
       "cost": 3,
       "power": 4,
       "health": 6,
-      "keywords": [],
+      "keywords": [
+        "beyond:hunger"
+      ],
       "abilities": [
         {
           "trigger": "round_end",
@@ -920,7 +951,9 @@
       "cost": 3,
       "power": 7,
       "health": 8,
-      "keywords": [],
+      "keywords": [
+        "beyond:hunger"
+      ],
       "abilities": [
         {
           "trigger": "round_end",
@@ -993,7 +1026,9 @@
       "cost": 2,
       "power": 2,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "beyond:clone"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1040,7 +1075,9 @@
       "cost": 3,
       "power": 3,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "beyond:clone"
+      ],
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1101,7 +1138,9 @@
       "cost": 5,
       "power": 5,
       "health": 5,
-      "keywords": [],
+      "keywords": [
+        "beyond:clone"
+      ],
       "abilities": [
         {
           "trigger": "on_death",
@@ -1156,7 +1195,10 @@
       "art": {
         "motif": "gear",
         "hue": 190
-      }
+      },
+      "keywords": [
+        "beyond:clone"
+      ]
     },
     {
       "id": "beyond:the_hundredfold",
@@ -1188,7 +1230,10 @@
       "art": {
         "motif": "gear",
         "hue": 190
-      }
+      },
+      "keywords": [
+        "beyond:clone"
+      ]
     },
     {
       "id": "beyond:kessa",
@@ -1197,7 +1242,9 @@
       "cost": 3,
       "power": 3,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "beyond:clone"
+      ],
       "abilities": [
         {
           "trigger": "card_played",
@@ -1248,7 +1295,9 @@
       "cost": 3,
       "power": 5,
       "health": 5,
-      "keywords": [],
+      "keywords": [
+        "beyond:clone"
+      ],
       "abilities": [
         {
           "trigger": "card_played",
@@ -1300,7 +1349,9 @@
       "cost": 3,
       "power": 6,
       "health": 6,
-      "keywords": [],
+      "keywords": [
+        "beyond:clone"
+      ],
       "abilities": [
         {
           "trigger": "card_played",

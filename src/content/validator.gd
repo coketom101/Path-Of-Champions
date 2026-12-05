@@ -9,6 +9,7 @@ var db
 var errors = []
 var where = ""
 var keyword_ids = {}
+var _extra = {}   # the pack's own entries while validate() runs (value expressions can name a pack keyword)
 
 func _init(card_db):
 	db = card_db
@@ -76,6 +77,7 @@ func _is_int(v):
 # `extra` holds entries from the pack being checked, so new entries can refer to each other.
 func validate(kind, entry, extra = {}) -> Array:
 	errors = []
+	_extra = extra
 	where = "%s %s" % [kind, str(entry.get("id", "?"))]
 	if typeof(entry) != TYPE_DICTIONARY:
 		return ["%s is not an object" % kind]
@@ -1440,7 +1442,7 @@ func _value(v, depth):
 			if not v["stat"] in ["power", "health", "cost"]:
 				_err("stat must be power, health or cost")
 		"stacks":
-			if not keyword_ids.has(v["stacks"]) and not db.keywords.has(v["stacks"]):
+			if not _is_keyword(v["stacks"], _extra):
 				_err("unknown keyword " + str(v["stacks"]))
 		"nexus":
 			if not v["nexus"] in ["own", "enemy"]:

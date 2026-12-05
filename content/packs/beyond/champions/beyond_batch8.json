@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_sumi",
+      "name": "Sumi Kurogane",
+      "card": "beyond:sumi",
+      "region": "The Moonward Isles",
+      "homeland": "Kasumi Hermitage",
+      "description": "Sumi grinds her ink before dawn and paints until the brush runs dry. Tigers, cranes and clouds step off the scroll while the ink is wet, and every new stroke she lays down makes the old ones bolder.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "swarm"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_sumi",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_ink_stone",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:brush_apprentice",
+        "beyond:flowing_stroke"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:brush_apprentice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Brush Apprentices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:ink_tiger"
+            ]
+          },
+          "text": "Add a Ink Tiger to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:flowing_stroke",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Flowing Strokes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_ink_stone"
+            ]
+          },
+          "text": "Unlock the Grinding Stone relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:scroll_painter",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Scroll Painters start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sumi",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:splash_of_ink",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Splashes of Ink start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ink_tiger",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ink Tigers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_daigo",
+      "name": "Daigo Raikō",
+      "card": "beyond:daigo",
+      "region": "The Moonward Isles",
+      "homeland": "Ikazuchi Shrine",
+      "description": "When Daigo plays the great drum on the shrine steps, the storm answers. Soldiers march to his rhythm, and when the last beat lands they hit like the thunder itself.",
+      "playstyle": "aggro",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_daigo",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_storm_drumstick",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:taiko_apprentice",
+        "beyond:rolling_thunder"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:taiko_apprentice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Taiko Apprentices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:oni_drummer"
+            ]
+          },
+          "text": "Add a Oni Drummer to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rolling_thunder",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rolling Thunders start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_storm_drumstick"
+            ]
+          },
+          "text": "Unlock the Storm Drumstick relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:festival_dancer",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Festival Dancers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:daigo",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rolling_thunder",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rolling Thunders start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:oni_drummer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Oni Drummers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_hisoka",
+      "name": "Hisoka Tsumuji",
+      "card": "beyond:hisoka",
+      "region": "The Moonward Isles",
+      "homeland": "Tsumuji Cliffs",
+      "description": "On the windward cliffs Hisoka flies kites the size of houses. One tug of the line and the sea wind takes hold of whatever stands below, soldiers and siege towers alike, and sets them down somewhere far behind their own lines.",
+      "playstyle": "tempo",
+      "themes": [
+        "evasion",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_hisoka",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_kite_line",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:paper_kite",
+        "beyond:updraft"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:paper_kite",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Paper Kites start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:wind_monk"
+            ]
+          },
+          "text": "Add a Wind Monk to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:updraft",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Updrafts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_kite_line"
+            ]
+          },
+          "text": "Unlock the Silk Kite Line relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sky_dancer",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Sky Dancers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hisoka",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:updraft",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Updrafts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:kite_runner",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Kite Runners start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_sumi",
+      "name": "The Ink Sage (starter)",
+      "champion": "beyond:sumi",
+      "format": "starter",
+      "cards": {
+        "beyond:sumi": 2,
+        "beyond:brush_apprentice": 3,
+        "beyond:flowing_stroke": 3,
+        "beyond:splash_of_ink": 3,
+        "beyond:scroll_painter": 3,
+        "beyond:ink_tiger": 2,
+        "beyond:inkstone_hermitage": 1,
+        "beyond:living_scroll": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 2
+      }
+    },
+    {
+      "id": "beyond:starter_daigo",
+      "name": "The Thunder Drummer (starter)",
+      "champion": "beyond:daigo",
+      "format": "starter",
+      "cards": {
+        "beyond:daigo": 2,
+        "beyond:taiko_apprentice": 3,
+        "beyond:festival_dancer": 3,
+        "beyond:rolling_thunder": 3,
+        "beyond:war_drum_bearer": 3,
+        "beyond:oni_drummer": 2,
+        "beyond:thunder_gate": 1,
+        "beyond:thunder_finale": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_hisoka",
+      "name": "The Kite Warden (starter)",
+      "champion": "beyond:hisoka",
+      "format": "starter",
+      "cards": {
+        "beyond:hisoka": 2,
+        "beyond:paper_kite": 3,
+        "beyond:kite_runner": 3,
+        "beyond:updraft": 3,
+        "beyond:sky_dancer": 3,
+        "beyond:wind_monk": 2,
+        "beyond:gale_shrine": 1,
+        "beyond:great_typhoon": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_tsubaki_1",
+      "name": "First Lantern I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Fox Kit in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:fox_kit"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tsubaki"
+    },
+    {
+      "id": "beyond:star_tsubaki_2",
+      "name": "Warm Lanterns",
+      "rarity": "legendary",
+      "text": "Round End: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tsubaki"
+    },
+    {
+      "id": "beyond:star_tsubaki_3",
+      "name": "First Lantern III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Fox Kit and a Will-o'-Wisp in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:fox_kit"
+            },
+            {
+              "op": "create",
+              "card": "beyond:will_o_wisp"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tsubaki"
+    },
+    {
+      "id": "beyond:star_tsubaki_4",
+      "name": "Old Rumours",
+      "rarity": "legendary",
+      "text": "Game Start: You've already lit 3 Foxfire.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "foxfire_lit",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tsubaki"
+    },
+    {
+      "id": "beyond:star_tsubaki_5",
+      "name": "Spreading Flame",
+      "rarity": "legendary",
+      "text": "When an enemy dies, Light 1 Foxfire on the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:foxfire",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "foxfire_lit",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tsubaki"
+    },
+    {
+      "id": "beyond:star_tsubaki_6",
+      "name": "Wedding Night",
+      "rarity": "legendary",
+      "text": "Round Start: Light 1 Foxfire on every enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "beyond:foxfire",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "foxfire_lit",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_tsubaki"
+    },
+    {
+      "id": "beyond:star_hanae_1",
+      "name": "First Cup I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Tea Server in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:tea_server"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hanae"
+    },
+    {
+      "id": "beyond:star_hanae_2",
+      "name": "Warm Welcome",
+      "rarity": "legendary",
+      "text": "When you summon an ally with Serenity, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:serenity"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hanae"
+    },
+    {
+      "id": "beyond:star_hanae_3",
+      "name": "First Cup III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Tea Server and a Whisked Matcha in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:tea_server"
+            },
+            {
+              "op": "create",
+              "card": "beyond:whisked_matcha"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hanae"
+    },
+    {
+      "id": "beyond:star_hanae_4",
+      "name": "Long Patience",
+      "rarity": "legendary",
+      "text": "Game Start: Your allies have already been Serene 2 times.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "serene",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hanae"
+    },
+    {
+      "id": "beyond:star_hanae_5",
+      "name": "Quiet Strength",
+      "rarity": "legendary",
+      "text": "Round End: If you didn't attack this round, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "attacks_round",
+                "value": 1
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hanae"
+    },
+    {
+      "id": "beyond:star_hanae_6",
+      "name": "Tea for Everyone",
+      "rarity": "legendary",
+      "text": "Round End: If you didn't attack this round, grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "attacks_round",
+                "value": 1
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hanae"
+    },
+    {
+      "id": "beyond:star_kenzo_1",
+      "name": "First Cut I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Seedling in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:seedling"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kenzo"
+    },
+    {
+      "id": "beyond:star_kenzo_2",
+      "name": "Strong Roots",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kenzo"
+    },
+    {
+      "id": "beyond:star_kenzo_3",
+      "name": "First Cut III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Seedling and a Careful Cut in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:seedling"
+            },
+            {
+              "op": "create",
+              "card": "beyond:careful_cut"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kenzo"
+    },
+    {
+      "id": "beyond:star_kenzo_4",
+      "name": "Sixty Years",
+      "rarity": "legendary",
+      "text": "Game Start: You've already Pruned 2 times.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pruned",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kenzo"
+    },
+    {
+      "id": "beyond:star_kenzo_5",
+      "name": "Healing Sap",
+      "rarity": "legendary",
+      "text": "When an ally survives damage, heal your Nexus 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kenzo"
+    },
+    {
+      "id": "beyond:star_kenzo_6",
+      "name": "The Garden Grows",
+      "rarity": "legendary",
+      "text": "Round Start: Prune your weakest ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_ally",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "pruned",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kenzo"
+    }
+  ]
+}

@@ -356,7 +356,10 @@
       "art": {
         "motif": "spiral",
         "hue": 225
-      }
+      },
+      "keywords": [
+        "beyond:seance"
+      ]
     },
     {
       "id": "beyond:ectoplasm",
@@ -381,7 +384,10 @@
       "art": {
         "motif": "spiral",
         "hue": 220
-      }
+      },
+      "keywords": [
+        "beyond:seance"
+      ]
     },
     {
       "id": "beyond:spirit_cabinet",
@@ -420,7 +426,10 @@
       "art": {
         "motif": "gear",
         "hue": 220
-      }
+      },
+      "keywords": [
+        "beyond:seance"
+      ]
     },
     {
       "id": "beyond:grand_seance",
@@ -450,7 +459,10 @@
       "art": {
         "motif": "spiral",
         "hue": 215
-      }
+      },
+      "keywords": [
+        "beyond:seance"
+      ]
     },
     {
       "id": "beyond:ottilie",
@@ -459,7 +471,9 @@
       "cost": 3,
       "power": 2,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "beyond:seance"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -507,7 +521,9 @@
       "cost": 3,
       "power": 3,
       "health": 6,
-      "keywords": [],
+      "keywords": [
+        "beyond:seance"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -556,7 +572,9 @@
       "cost": 3,
       "power": 5,
       "health": 7,
-      "keywords": [],
+      "keywords": [
+        "beyond:seance"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -613,7 +631,8 @@
       "power": 3,
       "health": 3,
       "keywords": [
-        "tough"
+        "tough",
+        "beyond:salvage"
       ],
       "abilities": [
         {
@@ -657,7 +676,9 @@
       "cost": 1,
       "power": 1,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "beyond:salvage"
+      ],
       "abilities": [
         {
           "trigger": "on_death",
@@ -774,7 +795,10 @@
       "art": {
         "motif": "gear",
         "hue": 125
-      }
+      },
+      "keywords": [
+        "beyond:salvage"
+      ]
     },
     {
       "id": "beyond:it_lives",
@@ -803,7 +827,9 @@
       "cost": 2,
       "power": 3,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "beyond:salvage"
+      ],
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -897,7 +923,9 @@
       "cost": 2,
       "power": 4,
       "health": 5,
-      "keywords": [],
+      "keywords": [
+        "beyond:salvage"
+      ],
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -994,7 +1022,9 @@
       "cost": 2,
       "power": 6,
       "health": 7,
-      "keywords": [],
+      "keywords": [
+        "beyond:salvage"
+      ],
       "abilities": [
         {
           "trigger": "ally_dies",

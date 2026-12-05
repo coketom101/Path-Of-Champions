@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_tsubaki",
+      "name": "The Fox Bride (starter)",
+      "champion": "beyond:tsubaki",
+      "format": "starter",
+      "cards": {
+        "beyond:tsubaki": 2,
+        "beyond:fox_kit": 3,
+        "beyond:will_o_wisp": 3,
+        "beyond:lantern_procession": 3,
+        "beyond:fox_wedding_rain": 2,
+        "beyond:nine_tailed_matron": 2,
+        "beyond:shrine_of_lanterns": 1,
+        "beyond:foxfire_bloom": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_hanae",
+      "name": "The Tea Master (starter)",
+      "champion": "beyond:hanae",
+      "format": "starter",
+      "cards": {
+        "beyond:hanae": 2,
+        "beyond:tea_server": 3,
+        "beyond:garden_sweeper": 3,
+        "beyond:whisked_matcha": 3,
+        "beyond:stone_lantern_guard": 2,
+        "beyond:still_water": 2,
+        "beyond:tea_house": 1,
+        "beyond:the_long_ceremony": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_kenzo",
+      "name": "The Bonsai Keeper (starter)",
+      "champion": "beyond:kenzo",
+      "format": "starter",
+      "cards": {
+        "beyond:kenzo": 2,
+        "beyond:seedling": 3,
+        "beyond:garden_apprentice": 3,
+        "beyond:careful_cut": 3,
+        "beyond:old_pine": 2,
+        "beyond:master_gardener": 2,
+        "beyond:moss_garden": 1,
+        "beyond:thousand_year_tree": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

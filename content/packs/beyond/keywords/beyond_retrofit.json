@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:signal",
+      "name": "Signal",
+      "text": "Ixa's call to the sky: this card advances your landmarks' countdowns, and Ixa grows when they end.",
+      "abilities": []
+    },
+    {
+      "id": "beyond:kindle",
+      "name": "Kindle",
+      "text": "Gains Light for Kaiden. At 2 Light at Round Start, Kaiden spends it to become a giant for the round.",
+      "abilities": []
+    },
+    {
+      "id": "beyond:brew",
+      "name": "Brew",
+      "text": "Create a random 1-cost Tonic in hand: Bitter (+1|+1), Sweet (heal 2 and 2), Fizzy (draw 1) or Smoky (Elusive and +1|+0 this round).",
+      "abilities": []
+    },
+    {
+      "id": "beyond:seance",
+      "name": "Seance",
+      "text": "Hold a Seance: the last ally that died returns as an Ephemeral ghost. It stays in the grave, so it can come back again.",
+      "abilities": []
+    },
+    {
+      "id": "beyond:salvage",
+      "name": "Salvage",
+      "text": "Deaths add Spare Parts. When enough pile up, Pike stitches them into a Patchwork Horror (3|3 Tough, bigger for every ally that died).",
+      "abilities": []
+    },
+    {
+      "id": "beyond:tithe",
+      "name": "Tithe",
+      "text": "A random card in the enemy's hand costs 1 more. Teremun's court also shatters enemy mana gems (they always keep at least 1).",
+      "abilities": []
+    },
+    {
+      "id": "beyond:embalm",
+      "name": "Embalm",
+      "text": "Grant Deathless: the first time this would die, it stays with 1 Health instead.",
+      "abilities": []
+    },
+    {
+      "id": "beyond:rebirth",
+      "name": "Rebirth",
+      "text": "When a Sacred Scarab dies it digs back into your deck, and every Scarab reborn makes the next ones stronger.",
+      "abilities": []
+    },
+    {
+      "id": "beyond:crush",
+      "name": "Crush",
+      "text": "The target loses 1 Power for good. A unit Crushed to 0 Power collapses and dies.",
+      "abilities": []
+    },
+    {
+      "id": "beyond:hunger",
+      "name": "Hunger",
+      "text": "Feeds on mana you leave unspent at Round End. Holding mana back is the meal.",
+      "abilities": []
+    },
+    {
+      "id": "beyond:clone",
+      "name": "Clone",
+      "text": "Makes Ephemeral copies of followers: they fight this round, then fade (unless something takes their Ephemeral away).",
+      "abilities": []
+    }
+  ]
+}

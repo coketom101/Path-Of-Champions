@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_fox_mask",
+      "name": "White Fox Mask",
+      "rarity": "epic",
+      "text": "Tsubaki only. When you summon an ally, Light 1 Foxfire on the weakest enemy (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "beyond:foxfire",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "foxfire_lit",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_tsubaki"
+    },
+    {
+      "id": "beyond:relic_tea_bowl",
+      "name": "Cracked Tea Bowl",
+      "rarity": "epic",
+      "text": "Hanae only. Round End: If you didn't attack this round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "attacks_round",
+                "value": 1
+              }
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_hanae"
+    },
+    {
+      "id": "beyond:relic_bonsai_shears",
+      "name": "Bonsai Shears",
+      "rarity": "epic",
+      "text": "Kenzo only. When an ally survives damage, grant it +1|+0 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_kenzo"
+    }
+  ]
+}

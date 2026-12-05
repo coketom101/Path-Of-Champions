@@ -1001,6 +1001,29 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   Hoefnagel plates, Cleveland and AIC drawings, an Augsburg curiosity cabinet), rows in tools/art/beyond_art.json. No AI spend.
 - Sims (Ashen Road L10, 60 runs; roster median 27): Aunee 32, Ul-Shen 28, Vrell 25. Tests: tests/suites/worlds_beyond7.gd.
 
+## Worlds Beyond keyword retrofit (2026-12-05, tools/beyond_keywords_retrofit.py)
+- Thomas asked whether every Worlds Beyond champion has its own keyword. Eleven champions had their mechanic only as
+  card text, so it is now a named pack keyword with a tooltip, printed on the champion (every form) and the cards that
+  use it: Signal (Ixa), Kindle (Kaiden), Brew (Hettie), Seance (Ottilie), Salvage (Pike), Tithe (Teremun),
+  Embalm (Nefrekka), Rebirth (Takharu), Crush (Vel-Orrun), Hunger (Oxx), Clone (Kessa-9). 85 cards.
+- They are markers (no abilities of their own): the cards keep their tuned abilities, so balance is unchanged.
+  The script edits the JSON in place and is idempotent. tests/test_beyond_keywords.py checks every Beyond champion
+  prints or plants a pack keyword.
+
+## Worlds Beyond batches 8-9: The Moonward Isles complete (2026-12-05, tools/beyond_batch8.py, beyond_batch9.py)
+- Six more Moonward Isles champions (the set now has 10), each with its own pack keyword:
+  Sumi Kurogane (Inked: grows +1|+0 when you cast a spell; spells paint Ink Sketches),
+  Daigo Raiko (Drumbeat: stacking, spent on attack or block for +1|+0 for good and +0|+1 this round each),
+  Hisoka Tsumuji (Gust: when summoned, the weakest enemy returns to its owner's hand),
+  Tsubaki (Foxfire: harmful stacking burn on enemies, 1 damage per stack at Round End, then one goes out),
+  Hanae Shizuka (Serenity: Round End, if you didn't attack this round, +0|+1), Kenzo Matsuda (Prune: deal 1 to an ally,
+  then +1|+2). Every new champion has a Journey story (also added for Ul-Shen, Vrell and Aunee).
+- Engine/validator: pack keywords may now be named in value expressions ({"stacks": "<pack>:kw"}) inside the same pack
+  (Validator._extra); Foxfire burns by its own stack count.
+- Art: 67 public-domain ukiyo-e prints, ink paintings and tea/garden objects (Met, Cleveland, AIC). No AI spend.
+- Sims (Ashen Road L10, 60 runs, main with hidden trails; reference Hayato 15, Silas 25, Quorra 26, Tomoe 28):
+  Sumi 21, Daigo 17, Hisoka 30, Tsubaki 29, Hanae 26, Kenzo 31. Tests: tests/suites/worlds_beyond8.gd, worlds_beyond9.gd.
+
 ## Boss loot, relic sets, signature relic slot and Journey stories (2026-12-05, branch claude/project-thread-1skip3)
 - Boss loot: 18 legendary boss-only cards (2 per region, tools/boss_loot_batch1.py -> content/base/cards/boss_loot.json,
   card field `loot: true`). Every boss carries one under its deck (Combat side "bottom": appended after the shuffle, so it

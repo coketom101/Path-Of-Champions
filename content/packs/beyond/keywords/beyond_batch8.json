@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:inked",
+      "name": "Inked",
+      "text": "When you cast a spell, I get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_grown",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:drumbeat",
+      "name": "Drumbeat",
+      "text": "Stacking. When I attack or block, I spend every Drumbeat I hold: +1|+0 for good and +0|+1 this round for each.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "spend_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "effects": [
+                {
+                  "op": "repeat",
+                  "times": {
+                    "spent": true
+                  },
+                  "effects": [
+                    {
+                      "op": "buff",
+                      "target": "self",
+                      "power": 1,
+                      "health": 0,
+                      "duration": "permanent"
+                    },
+                    {
+                      "op": "buff",
+                      "target": "self",
+                      "power": 0,
+                      "health": 1,
+                      "duration": "round"
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "beats_spent",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "spend_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "effects": [
+                {
+                  "op": "repeat",
+                  "times": {
+                    "spent": true
+                  },
+                  "effects": [
+                    {
+                      "op": "buff",
+                      "target": "self",
+                      "power": 1,
+                      "health": 0,
+                      "duration": "permanent"
+                    },
+                    {
+                      "op": "buff",
+                      "target": "self",
+                      "power": 0,
+                      "health": 1,
+                      "duration": "round"
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "beats_spent",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "stacking": true
+    },
+    {
+      "id": "beyond:gust",
+      "name": "Gust",
+      "text": "When summoned: the weakest enemy is blown back to its owner's hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "recall",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "gusted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
