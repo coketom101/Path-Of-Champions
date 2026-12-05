@@ -22,7 +22,9 @@ The GitHub zip stays available for anyone who prefers it.
    test from the installed package. Download the `store-msix-<version>` artifact from that workflow run (Actions
    tab, needs a PC browser signed in to GitHub).
 2. Partner Center > the app > Start/Update submission:
-   - Packages: upload the `-store.msix`.
+   - Packages: unzip the downloaded artifact first (Right-click > Extract All; dragging a file straight out of the
+     zip uploads nothing and Partner Center shows "null Bytes / Paused"), then upload the `-store.msixbundle`
+     (the artifact holds only the bundle).
    - Pricing: Free. Properties: category Games > Card & board; no data collected (the game is offline).
    - Age ratings: fill in the IARC questionnaire (fantasy violence, no online interaction, no purchases).
    - Store listing: description, at least one 1366x768 or larger screenshot (tools/screenshot.gd makes them),
