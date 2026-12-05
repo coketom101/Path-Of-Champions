@@ -288,4 +288,4 @@
   at Round Start (no "when you take a unit" trigger there), Thessilune's levelled forms deal their damage when you
   play a swap card, and level-ups count Astralab journal entries. Realmsworn keeps the original wording.
 - astralab.win's own bot never casts Ilyth's Hatch or Star-Seed spell, so Ilyth loses most bot-vs-bot simulations
-  there (1 of 20 vs Executioners). Played by a person the cards work as written.
+  there (1 of 20 vs Executioners). Not yet checked by hand in a game played by a person.
