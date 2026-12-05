@@ -8,7 +8,8 @@ The game runs on Android phones and tablets (Android 7.0 or newer, 64-bit ARM, w
    yourself, or download it straight onto the device).
 2. Open the file on the device. Android asks to allow installs from that app (Files, Drive, Chrome, ...): allow it
    for that app, go back and tap Install. Play Protect may warn that the app is from an unknown developer: tap
-   "More details" then "Install anyway". The app is debug-signed (see below), which is normal for a sideloaded test build.
+   "More details" then "Install anyway". From the release after 0.34 the APK is a release build (not debuggable),
+   which Play Protect trusts more; see docs/SECURITY_WARNINGS.md for why the warning appears and how to report it.
 3. Open "Realmsworn" from the app drawer (called "Path of Champions" before 0.35; the package id com.pathofchampions.offline and the signing key stay the same, so a new build installs over the old one and keeps your saves).
 
 Updating: install a newer APK over the old one. Every build is signed with the same key
@@ -53,6 +54,9 @@ stub adb. Point export/android/android_sdk_path at `<dir>` and build as above; a
 built this way. Prefer a real SDK (or the CI artifact) when you have one.
 
 ## Signing
-The APK is signed with a debug key (tools/android/debug.keystore, alias androiddebugkey, password android). It is
-committed on purpose so that every build installs over the last one. It is fine for sideloading; a Play Store
+build_apk.sh exports a release APK (APK_MODE=debug for a debuggable one) signed with the committed key
+(tools/android/debug.keystore, alias androiddebugkey, password android; also used as the release keystore unless
+GODOT_ANDROID_KEYSTORE_RELEASE_* name another). It is committed on purpose so that every build installs over the
+last one. Changing it breaks updates over old installs unless it is done with v3 key rotation: read
+docs/SECURITY_WARNINGS.md and ask Thomas first. It is fine for sideloading; a Play Store
 release would need a private release key, which must never be committed.

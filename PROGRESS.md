@@ -1261,3 +1261,19 @@ cosmetics, and a safe undo plus a battle speed option.
   the new folder has profiles or the marker file, never overwrites, never deletes the old folder). Android keeps its app folder
   and package id com.pathofchampions.offline with the same debug key, so updates install over old builds with saves intact.
 - Repository renamed from coketom101/Path-Of-Champions to coketom101/realmsworn; GitHub redirects old clone and web URLs.
+
+## Fewer "virus" warnings: release APK, Defender scan, provenance (2026-12-05, branch claude/project-thread-0td6lh)
+- tools/android/build_apk.sh now exports a release APK (not debuggable; same certificate SHA-256 08:0F:27:...:28:CF
+  as every earlier build, checked against 0.31, so it installs over old versions). APK_MODE=debug keeps the old
+  build. Target SDK 36 already.
+- tools/windows/defender_scan.ps1: Microsoft Defender scan with fresh signatures. Build Windows scans the game
+  folder; release.yml scans the zip and APK on a Windows runner and stops publishing on a detection
+  (allow_flagged=yes overrides), then adds SHA256SUMS.txt and a GitHub build-provenance attestation.
+- docs/SECURITY_WARNINGS.md: what each warning means, how to report false positives, and the paid/account options
+  (Microsoft Store free, Certum OSS certificate, Azure not open to UK individuals, Google developer verification).
+- Checked locally: exported exe carries FileVersion 0.34.0.0, product/company names and the icon; neither exe is
+  signed.
+- Microsoft Store (Thomas's choice, 2026-12-05): tools/windows/msix/ (make_msix_layout.py, AppxManifest template,
+  store_identity.json, build_msix.ps1) makes the Store upload and a test-signed copy; Build Windows and release.yml
+  install the test copy on a Windows runner and run the smoke test through its app execution alias. Steps for
+  Thomas in docs/MICROSOFT_STORE.md; store_identity.json waits for his Partner Center values.

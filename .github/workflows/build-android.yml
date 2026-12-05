@@ -1,6 +1,6 @@
 name: Android build
 
-# Builds the debug-signed APK (tools/android/build_apk.sh) and uploads it as the "android-apk" artifact.
+# Builds the release APK (signed with the committed key) (tools/android/build_apk.sh) and uploads it as the "android-apk" artifact.
 on:
   pull_request:
   push:

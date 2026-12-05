@@ -222,3 +222,13 @@
 - On a 1280-wide window an adventure battle with several chips (enemy effect plus Din, Gambit, Season or Cadence) clips the rightmost chips and the seed; hover the chips that show for their details.
 - tools/playtest.gd and the bug hunter run in the cloud with software rendering; nothing here was checked on a real phone or a Windows PC.
 - The Godot test suite peaks at about 13 GB of memory in the cloud container (28258 checks); running it beside other Godot jobs gets it killed for lack of memory. Run it alone.
+
+## Install warnings on Windows and Android (2026-12-05)
+- The Windows exe is not code-signed, so SmartScreen ("Windows protected your PC") and browsers still warn on every
+  new version; Smart App Control on fresh Windows 11 installs blocks it. Fixing that needs the Microsoft Store or a
+  certificate (docs/SECURITY_WARNINGS.md lists the options and costs; Thomas decides).
+- The Android signing key is committed to the public repository. Fine for sideloading, but it should become a
+  private key (with v3 key rotation, so updates keep installing) before the app is registered for Google's
+  developer verification (UK enforcement expected in 2027).
+- The Android versionCode is fixed at 30 in export_presets.cfg; equal codes still install over each other, but a
+  store listing would need it to rise with each release.
