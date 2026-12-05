@@ -10,6 +10,7 @@ var extra = 0          # spell mana for the mana row
 var tint = Color(0.4, 0.7, 1.0)
 var label = ""
 var enemy = false
+var shape = "planet"   # Nexus style (Cosmetics): planet, sun, crystal or ring
 var vertical = false
 var mana_from = []     # mana row: [mana, gems, spell mana] before the change being animated
 var mana_t = 1.0:      # 0..1 progress of that change
@@ -96,6 +97,7 @@ func _draw():
 	match kind:
 		"nexus":
 			_draw_planet(Vector2(44, size.y / 2), 34)
+			_draw_nexus_shape(Vector2(44, size.y / 2), 34)
 			var s = str(value)
 			var fs = int(40 * (1.0 + 0.4 * pop))
 			var pos = Vector2(92, size.y / 2 + font.get_ascent(fs) * 0.38)
@@ -167,6 +169,32 @@ func _draw():
 			var base_y = fs * 0.86
 			draw_string_outline(font, Vector2(0, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6 + fs / 14, Color.BLACK)
 			draw_string(font, Vector2(0, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tint)
+
+# The Nexus style drawn over the planet: a sun's corona, a crystal's facets or an orbiting ring.
+func _draw_nexus_shape(c, r):
+	match shape:
+		"sun":
+			for i in range(16):
+				var ang = TAU * i / 16.0 + pop * 0.6
+				var a = c + Vector2(cos(ang), sin(ang)) * (r + 2)
+				var b = c + Vector2(cos(ang), sin(ang)) * (r + (9 if i % 2 == 0 else 5) + 6 * pop)
+				draw_line(a, b, Color(tint.lightened(0.3), 0.75), 2.0, true)
+		"crystal":
+			var pts = PackedVector2Array()
+			for i in range(6):
+				var ang = -PI / 2 + TAU * i / 6.0
+				pts.append(c + Vector2(cos(ang), sin(ang)) * r * 0.86)
+			pts.append(pts[0])
+			draw_polyline(pts, Color(tint.lightened(0.5), 0.8), 1.6, true)
+			for i in range(0, 6, 2):
+				draw_line(c, pts[i], Color(1, 1, 1, 0.22), 1.0, true)
+			draw_colored_polygon(PackedVector2Array([c, pts[0], pts[1]]), Color(1, 1, 1, 0.10))
+		"ring":
+			var pts = PackedVector2Array()
+			for i in range(49):
+				var ang = TAU * i / 48.0
+				pts.append(c + Vector2(cos(ang) * (r + 12), sin(ang) * (r * 0.32)).rotated(-0.35))
+			draw_polyline(pts, Color(tint.lightened(0.35), 0.75), 2.2, true)
 
 # A glowing planet: halo, shaded sphere with surface bands, rim light and a health arc.
 func _draw_planet(c, r):

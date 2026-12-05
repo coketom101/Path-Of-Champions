@@ -209,3 +209,10 @@
   your Nexus) are left as they are, and hand-written card text only has the trigger's name swapped.
 - An exported studio pack installed beside the studio copy shows the same champions twice until one is disabled.
 
+
+## Run recaps, cosmetics, Take back (2026-12-05)
+- Best plays come from battle totals; they do not name the card that dealt the biggest hit.
+- Runs finished before this change have no recap and are not in Battles > Runs.
+- Take back is often unavailable against the AI: most of your moves pass priority and the enemy answers at once, and any
+  draw or random result ends it. It is meant for a misclick, not for trying lines.
+- Cosmetics come from one built-in list (assets/cosmetics/cosmetics.json); packs and the studio cannot add new ones yet.
