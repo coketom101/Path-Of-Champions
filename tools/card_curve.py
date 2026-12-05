@@ -53,8 +53,9 @@ PLAYER_FLOOR = 0.8      # a player card under 80% of the curve is too weak for t
 ENEMY_CEILING = 1.15    # an enemy-only card over 115% of the curve out-curves what the player gets
 # Enemy deck lists written into adventures, encounters, modes and stops ("enemy": {"cards": [...]}) mostly use
 # player cards, so they are held as a whole: the average ratio of their non-champion cards must stay at or under
-# ENEMY_DECK_SHARE x the average of the champions' starting decks (enemies a little weaker than you).
-ENEMY_DECK_SHARE = 0.95
+# ENEMY_DECK_MAX. That is 0.95 x the average champion starting deck when the line was set (1.10 on 2026-12-05), so
+# enemies stay a little weaker than you. It is a fixed number so that adding a champion never moves the line.
+ENEMY_DECK_MAX = 1.045
 
 # Cards allowed outside their band, with the reason (keep this short and honest).
 ALLOW = {
@@ -72,6 +73,7 @@ ALLOW = {
     "expansion1:ash_seal": "Orrin's sigil starter: the value is the Wet Ink sigil mark",
     "expansion1:wet_ink": "Orrin's sigil token: marks a sigil toward his payoffs",
     "expansion1:loaded_bone": "Wynn's Fortune token: one point toward her 21",
+    "beyond:galvanic_battery": "a Spare Parts engine: every ally death feeds the champion's resource (1 mana)",
 }
 
 # ---------------------------------------------------------------- weights
@@ -481,15 +483,14 @@ def enemy_lists(visit):
 def deck_problems(db=None):
     db = db or Db()
     sc = Scorer(db)
-    limit = ENEMY_DECK_SHARE * starter_mean(db, sc)
+    limit = ENEMY_DECK_MAX
     out = []
 
     def visit(where, ids):
         r = deck_ratio(db, sc, ids)
         if r > limit + 1e-9:
-            out.append("%s: enemy deck list averages %.3f of the curve, over %.3f (%.2f x the champions' starting "
-                       "decks). Swap a strong card for a weaker one (python tools/card_power_pass.py does it)."
-                       % (where, r, limit, ENEMY_DECK_SHARE))
+            out.append("%s: enemy deck list averages %.3f of the curve, over %.3f. Swap a strong card for a weaker "
+                       "one (python tools/card_power_pass.py does it)." % (where, r, limit))
         return False
 
     enemy_lists(visit)
@@ -542,6 +543,9 @@ def main():
             sel = [r for r in rs if r["side"] == side and r["type"] == t and r["kind"] == "card" and not r["unrated"]]
             if sel:
                 print("%-6s %-9s n=%3d median ratio %.2f" % (side, t, len(sel), statistics.median(r["ratio"] for r in sel)))
+    db = Db()
+    print("champion starting decks average %.3f of the curve; enemy deck lists must stay at or under %.3f"
+          % (starter_mean(db, Scorer(db)), ENEMY_DECK_MAX))
     shown = [r for r in rs if args.all or r["flag"]]
     try:
         sys.stdout.reconfigure(errors="replace")

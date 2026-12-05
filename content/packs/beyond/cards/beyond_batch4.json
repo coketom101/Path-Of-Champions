@@ -52,12 +52,12 @@
       "type": "spell",
       "cost": 2,
       "speed": "fast",
-      "text": "Drain 2 from a unit.",
+      "text": "Drain 3 from a unit.",
       "effects": [
         {
           "op": "drain",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         }
       ],
       "target": "any_unit",
@@ -87,8 +87,8 @@
       "id": "beyond:crimson_chalice",
       "name": "Crimson Chalice",
       "type": "landmark",
-      "cost": 2,
-      "text": "When you summon an Ephemeral ally, heal your Nexus 1 and grant it +1|+0.",
+      "cost": 1,
+      "text": "When you summon an Ephemeral ally, heal your Nexus 2 and grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -96,12 +96,12 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -656,7 +656,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 1,
+      "health": 2,
       "keywords": [],
       "abilities": [
         {
@@ -757,7 +757,7 @@
       "id": "beyond:galvanic_battery",
       "name": "Galvanic Battery",
       "type": "landmark",
-      "cost": 2,
+      "cost": 1,
       "text": "When an ally dies, add 1 more Spare Part.",
       "abilities": [
         {

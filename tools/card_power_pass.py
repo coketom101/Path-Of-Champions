@@ -10,8 +10,8 @@ Player cards under PLAYER_FLOOR x curve are raised until they reach TARGET x cur
                         numbers +1 and cost -1 once more while still under the floor
 A card whose text can't be matched to its numbers gets the cost cut instead, so text and rules never disagree.
 Enemy-only cards over ENEMY_CEILING x curve lose numbers or gain cost the same way, down to the ceiling.
-Enemy deck lists written into adventures/encounters/modes/stops that average over ENEMY_DECK_SHARE x the champions'
-starting decks swap copies of their strongest cards for more copies of their weakest ones (re-run this script
+Enemy deck lists written into adventures/encounters/modes/stops that average over ENEMY_DECK_MAX (0.95 x the champions'
+starting decks when it was set) swap copies of their strongest cards for more copies of their weakest ones (re-run this script
 after tools/adventures_batch3.py rewrites its enemy decks).
 Champion cards, levelled forms and tokens are not touched (balance them with sims).
 
@@ -267,12 +267,12 @@ MANUAL = {"base:hammerfall", "expansion1:bowline_drill"}
 
 
 def trim_enemy_lists(dry):
-    """Every inline enemy deck list over ENEMY_DECK_SHARE x the champions' starting decks swaps copies of its
+    """Every inline enemy deck list over ENEMY_DECK_MAX swaps copies of its
     strongest cards (by curve ratio) for more copies of its weakest ones until it is under the line. The list keeps
     its size, its theme and its cards; at most 3 copies of a card."""
     db = cc.Db()
     sc = cc.Scorer(db)
-    limit = cc.ENEMY_DECK_SHARE * cc.starter_mean(db, sc)
+    limit = cc.ENEMY_DECK_MAX
     log = []
 
     pool = sorted(cid for cid in db.player if cid in db.cards and cid not in db.champion_cards and cid not in db.forms
