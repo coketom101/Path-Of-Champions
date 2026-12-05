@@ -226,7 +226,9 @@ func test_shop_leave_button_is_pinned():
 		check(not in_scroll, "Leave shop is outside every scroll list")
 		var scroll = ui.screen_root.find_children("ShopScroll", "", true, false)[-1]
 		check(scroll.find_child("ShopCounter", true, false) != null and scroll.find_child("RemovalList", true, false) != null, "the wares and the removal list scroll together")
-		check(scroll.get_parent() == leave.get_parent().get_parent() and leave.get_parent().get_index() > scroll.get_index(), "and Leave sits right under them")
+		var footer = leave.get_parent().get_parent()
+		var page = ui.screen_root.find_children("PageScroll", "", true, false)[-1]
+		check(footer.name == "PageFooter" and footer.visible and footer.get_parent() == page.get_parent() and footer.get_index() > page.get_index() and page.is_ancestor_of(scroll), "and Leave sits in the page's footer, right under them")
 		check(scroll.find_child("RemovalList", true, false).get_child_count() >= 50, "however long the list is")
 		var shelf = scroll.find_child("Wares", true, false)
 		check(shelf != null and shelf.get_child_count() == ui.run.state["offer"]["items"].size(), "every ware is on the shelf")

@@ -57,7 +57,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.37"
+const VERSION = "0.38"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -1830,6 +1830,8 @@ func _top_bar(box):
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.tooltip_text = title.text   # a squeezed title ends in "...": the whole name shows on hover or a held finger
+	title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_effect_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)

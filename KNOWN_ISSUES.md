@@ -290,3 +290,17 @@
   play a swap card, and level-ups count Astralab journal entries. Realmsworn keeps the original wording.
 - astralab.win's own bot never casts Ilyth's Hatch or Star-Seed spell, so Ilyth loses most bot-vs-bot simulations
   there (1 of 20 vs Executioners). Not yet checked by hand in a game played by a person.
+
+## Screens that fit (2026-12-05, polish thread)
+- Checked at layout sizes in the cloud (Xvfb), with real touch and mouse events, not on a real phone: safe-area
+  margins (camera holes) only exist on a device. If a button is still off screen on a phone, a screenshot and the
+  phone model are needed.
+- The sweep (tools/scroll_check.gd) reads labels, buttons and card text boxes. It cannot see text that a screen draws
+  itself (map stop names, board tiles, keyword icons) or text hidden under another control.
+- Card text that is too long for a small card shrinks to a floor size and is then cut; the sweep found none at reward
+  and shop sizes, but support champion cards on a phone are small (scale about 0.8). Holding a finger on a card
+  shows it large.
+- Studio on a narrow window: a very wide form row now scrolls sideways instead of fitting. The studio's star and map
+  boards keep their own drags, so a finger drag that starts on them does not scroll the form.
+- The Large and Largest text sizes were not swept.
+

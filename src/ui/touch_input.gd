@@ -267,7 +267,12 @@ static func scroll_candidates(c, pos = Vector2.ZERO) -> Array:
 	while n != null:
 		if n is Window:
 			break
-		if n is TextEdit or n is SpinBox:
+		# A text box scrolls its own lines, and a number box's arrows step while held: those keep their drags. But
+		# a text box whose text fits, and the typing part of a number box, have nothing of their own to drag up or
+		# down, so the list under them scrolls (a form made mostly of such boxes could not be scrolled by finger).
+		if n is TextEdit and text_scrolls(n):
+			return []
+		if n is SpinBox and not n.get_line_edit().get_global_rect().has_point(pos):
 			return []
 		if n.has_method("owns_drag") and n.owns_drag(pos):
 			return []
@@ -276,12 +281,16 @@ static func scroll_candidates(c, pos = Vector2.ZERO) -> Array:
 		n = n.get_parent()
 	return out
 
+# True when a text box holds more lines than it shows (it scrolls them itself).
+static func text_scrolls(box) -> bool:
+	return box.get_total_visible_line_count() * box.get_line_height() > box.size.y + 1.0
+
 # "h" when the control under the finger drags sideways itself (a horizontal slider or scroll bar, a text box:
 # selecting text), "v" for vertical ones, else "".
 static func blocked_axis(c) -> String:
 	var n = c
 	while n != null and not (n is ScrollContainer) and not (n is Window):
-		if n is HSlider or n is HScrollBar or n is LineEdit:
+		if n is HSlider or n is HScrollBar or n is LineEdit or n is SpinBox:
 			return "h"
 		if n is VSlider or n is VScrollBar:
 			return "v"
