@@ -2030,6 +2030,9 @@ func _economy_form(form):
 	_bundle_editor(form, fw, "per_difficulty", false)
 	_section(form, "EVERY BATTLE WON")
 	_bundle_editor(form, d, "per_battle_win", false)
+	var fl = d.get("flawless", {})
+	d["flawless"] = fl
+	_int(form, "Flawless win: adventure gold", fl, "gold", 0, 1000).tooltip_text = "Paid in an adventure for each battle won without your Nexus taking damage."
 	_section(form, "ANY ADVENTURE (DEFAULT)")
 	var dflt = d.get("default_rewards", {})
 	d["default_rewards"] = dflt

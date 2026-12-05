@@ -1947,6 +1947,7 @@ func damage_nexus(p, amount):
 	players[p]["nexus"] -= dealt
 	if dealt > 0:
 		_log("P%d: Nexus took %d damage" % [p, dealt])
+		players[p]["nexus_lost"] = int(players[p].get("nexus_lost", 0)) + dealt   # a flawless win has none (UI only)
 		# Boss phases: fires once per battle, the first time the Nexus is at half health or less.
 		var pl = players[p]
 		if not pl.get("half_fired", false) and pl["nexus"] > 0 and pl["nexus"] * 2 <= pl["max_nexus"]:

@@ -1051,3 +1051,19 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   Ashen Road L10 median 27 -> 42/60; Nightmare Ashen Road L30 all stars mean 6.1 -> 7.0/10 (14/20, the target);
   Nightmare Crown 5.4 -> 6.5/10.
 - Tests: tests/suites/enemy_strength.gd.
+
+
+## Battle juice: bolts, sparks, shatters, pops and big moments (2026-12-05, branch claude/project-thread-84sejp)
+Thomas asked for the battle board to feel alive and thrilling, with whatever PoC and astralab.win have that we lacked. Studied astralab.win with Playwright (look only, nothing copied); everything is drawn in code (no pictures, no AI spend, no shaders).
+- src/ui/battle_juice.gd: plan side is pure data (BattleJuice.extra adds steps to BattleFx.plan), play side is small self-drawing Controls freed when done.
+- Attacks: a light streak behind each lunging attacker (gold for you, red for the enemy); sparks and a star flash where an attacker and its blocker meet (step "clash"). Dying units break into shards and embers (full effects).
+- Spells: a comet bolt flies from the cast card to its target, coloured by what it does (fire for damage, green heal, gold buff, violet curse, ice Frostbite, yellow stun) and bursts on arrival.
+- Pops: stat changes show a "+2|+1" chip with rising (or sinking) chevrons, and Health that comes with a buff no longer shows as healing; keywords gained pop over the unit with their icon and name; FROSTBITTEN, STUNNED and SILENCED pop with a ring.
+- Big moments: DOUBLE KILL / TRIPLE KILL / RAMPAGE when several enemies fall in one move; COMBO xN beside your hand from your second card in a round; the finishing blow slows time (0.3x for 0.7 s), shakes the screen, flashes and shatters the loser's Nexus, and VICTORY/DEFEAT waits for it (BattleJuice.hold_banner); FLAWLESS when you win without your Nexus taking damage (Combat players[p]["nexus_lost"], counted in damage_nexus). In adventures that pays economy `flawless` gold (Normal 10, Fast 15; AdventureRun.finish_combat(..., flawless_gold); Studio > Rewards edits it).
+- Low Nexus: at 5 or less (or a quarter of a bigger Nexus) the screen edges glow red and beat like a heart, faster as it nears zero (main._danger_edges, BattleJuice.danger). One draw of four gradient bands; reduced effects keep it still.
+- Sound: hits, deaths, clashes and the finishing blow after the first one now sound when they land (BattleJuice.sound_times, more["sfx"]), not all at once.
+- Nexus damage without its own strike (Overwhelm spill, Impact) now lands with the blows instead of before them.
+- Settings: everything follows Battle effects (full/reduced/off), Reduce motion (= reduced: no bolts, shards, slow motion or punches), Screen shake and Bright flashes (no sparks or screen flash); the screen flash ignores the slow motion so it never lingers.
+- Record: xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <dir> full juice (screenshot scenario "fx_juice", main.fx_demo_step 7-11).
+- Tests: tests/suites/battle_juice.gd (6 tests). Fixed on the way: tweens that used an interval then set_parallel started at once; the new code chains instead.
+

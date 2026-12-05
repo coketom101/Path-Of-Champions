@@ -829,7 +829,8 @@ func record_combat(history):
 
 # winner: 0 = player, 1 = enemy, 2 = draw (counts as a loss).
 # `persist` is the player's adventure-wide counters and uses after the battle (Combat.players[0]["persist"]).
-func finish_combat(winner, nexus_left, persist = null):
+# flawless_gold: paid on a win when your Nexus took no damage in the battle (economy "flawless", main.flawless_gold).
+func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	if state["status"] != "combat":
 		return false
 	if persist != null:
@@ -876,6 +877,10 @@ func finish_combat(winner, nexus_left, persist = null):
 		state["gold"] += gold_won
 		state["stats"]["gold_earned"] += gold_won
 		_log("Bounties paid: %d gold" % gold_won)
+	if int(flawless_gold) > 0:
+		state["gold"] += int(flawless_gold)
+		state["stats"]["gold_earned"] += int(flawless_gold)
+		_log("Flawless victory: %d gold" % int(flawless_gold))
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
 	for pw in state["powers"]:

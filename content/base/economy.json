@@ -385,6 +385,9 @@
         "max_reward_percent": 200,
         "gold_per_win_per_heat": 3,
         "partner_xp_percent": 50
+      },
+      "flawless": {
+        "gold": 10
       }
     },
     {
@@ -771,6 +774,9 @@
         "max_reward_percent": 200,
         "gold_per_win_per_heat": 3,
         "partner_xp_percent": 50
+      },
+      "flawless": {
+        "gold": 15
       }
     }
   ]
