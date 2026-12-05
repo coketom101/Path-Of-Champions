@@ -1090,3 +1090,27 @@ Thomas asked for the battle board to feel alive and thrilling, with whatever PoC
 - Record: xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <dir> full juice (screenshot scenario "fx_juice", main.fx_demo_step 7-11).
 - Tests: tests/suites/battle_juice.gd (6 tests). Fixed on the way: tweens that used an interval then set_parallel started at once; the new code chains instead.
 
+## Studio walkthrough: three champions built with the studio alone (2026-12-05, branch claude/project-thread-9lw6o7)
+Thomas asked for the studio to be tested by making three champions with nothing but the studio, and for every gap to be fixed.
+- tools/studio_drive.gd plays the studio like a player: it presses buttons, types into boxes and picks from lists found by their
+  visible labels (never the data model), takes screenshots, and plays battles with the AI choosing your moves. Steps are JSON
+  (tools/studio_drive/*.json); a step marked `gap` reports a known gap, or "now works" once it can be done.
+  `xvfb-run -a godot --path . --audio-driver Dummy -s tools/studio_drive.gd -- tools/studio_drive/tolliver.json,tools/studio_drive/ysmay.json,tools/studio_drive/quillon.json,tools/studio_drive/trials.json,tools/studio_drive/export.json <out dir>`
+- The champions (original): Tolliver Brask (Iron Dominion, equipment: levels after equipping 3 times; Patchwork Buckler,
+  Quartermaster's Pike, Supply Runner, item Oiled Straps), Ysmay Candlewright (Hollowfen, landmarks: two level-up paths,
+  Lamplighter after 2 countdowns or Ashkeeper after 4 allies die; Vigil Lantern, Candle Shrine, Lantern Wisp, item Tallow Seal),
+  Quillon Varr (Starweald, spells: counts omens, levels at 5, wins at Round End with 12; Read the Stars, Falling Omen (2 + omens
+  damage), Star-Chart Acolyte with his own keyword Omen-Touched, item Gilded Quill). Each has a champion spell, six stars, a
+  signature relic, level rewards and a starting deck, and each was playtested on the champion page and in its own Battles entry.
+  Art is borrowed from the game's own pictures (zero AI spend). The walkthrough ends by exporting them as the pack
+  "Studio Champions" and installing it on the Packs screen.
+- Gaps found and fixed (tests in tests/suites/studio_gaps.gd): id pickers show names, your entries first (StudioScreen._option);
+  unsaved items/powers/keywords are offered; new entries' ids follow their names while automatic (StudioModel.is_auto_id) and
+  undo/redo keep the entry selected; renaming a champion renames and re-ids its parts (ChampionKit.rename_changes); a new
+  champion opens on Overview; forms get a write-text button; card item rewards on any starting-deck card; the champion
+  spell takes three targets and opens in the card editor; multi-line text boxes; compare shows its sign; readable spell targets;
+  keyword chips by name; optional keyword settings start empty; NOT / any-of conditions are editable; a value builder (Count
+  of / Counter x multiplier + bonus, Advanced JSON otherwise; StudioScreen.value_parts/value_join); pictures for any card
+  (ChampionKit.set_card_picture, the gallery is shared); a Keywords tab (StudioModel.KINDS has "keywords"); Export as pack
+  (StudioModel.export_as_pack renames custom: ids, carries pictures; PackManager.import_pack/export_pack carry `images`).
+

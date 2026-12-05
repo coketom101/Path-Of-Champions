@@ -1,0 +1,311 @@
+[
+[
+"section",
+"Encounter tester: Tolliver"
+],
+[
+"press",
+"Battles",
+{
+"exact": true
+}
+],
+[
+"press",
+"Make a new entry",
+{
+"tooltip": true
+}
+],
+[
+"type",
+"Name",
+"Tolliver's trial"
+],
+[
+"type",
+"Description",
+"A test battle for Tolliver with stars and relic on."
+],
+[
+"pick",
+"Deck",
+"Tolliver's Supply Line",
+{
+"after": "YOU"
+}
+],
+[
+"spin",
+"Nexus health",
+24,
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"Stocked Satchel",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"Everyone Gets a Shield",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"Brask's Ledger",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Deck",
+"Iron",
+{
+"after": "ENEMY"
+}
+],
+[
+"pick",
+"AI style",
+"aggressive",
+{
+"after": "ENEMY"
+}
+],
+[
+"shot",
+"trial_tolliver"
+],
+[
+"press",
+"Playtest",
+{
+"exact": true
+}
+],
+[
+"play_battle",
+800
+],
+[
+"press",
+"Back to studio"
+],
+[
+"section",
+"Encounter tester: Ysmay"
+],
+[
+"press",
+"Battles",
+{
+"exact": true
+}
+],
+[
+"press",
+"Make a new entry",
+{
+"tooltip": true
+}
+],
+[
+"type",
+"Name",
+"Ysmay's trial"
+],
+[
+"type",
+"Description",
+"A test battle for Ysmay with stars and relic on."
+],
+[
+"pick",
+"Deck",
+"Ysmay's Vigil",
+{
+"after": "YOU"
+}
+],
+[
+"spin",
+"Nexus health",
+24,
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"First Flame",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"Ember Toll",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"Everburning Wick",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Deck",
+"Kael",
+{
+"after": "ENEMY"
+}
+],
+[
+"pick",
+"AI style",
+"control",
+{
+"after": "ENEMY"
+}
+],
+[
+"shot",
+"trial_ysmay"
+],
+[
+"press",
+"Playtest",
+{
+"exact": true
+}
+],
+[
+"play_battle",
+800
+],
+[
+"press",
+"Back to studio"
+],
+[
+"section",
+"Encounter tester: Quillon"
+],
+[
+"press",
+"Battles",
+{
+"exact": true
+}
+],
+[
+"press",
+"Make a new entry",
+{
+"tooltip": true
+}
+],
+[
+"type",
+"Name",
+"Quillon's trial"
+],
+[
+"type",
+"Description",
+"A test battle for Quillon with stars and relic on."
+],
+[
+"pick",
+"Deck",
+"Quillon's Orrery",
+{
+"after": "YOU"
+}
+],
+[
+"spin",
+"Nexus health",
+24,
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"Early Portents",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"The Sky Remembers",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Powers and relics",
+"Astrolabe of Varr",
+{
+"after": "YOU"
+}
+],
+[
+"pick",
+"Deck",
+"Veyra",
+{
+"after": "ENEMY"
+}
+],
+[
+"pick",
+"AI style",
+"midrange",
+{
+"after": "ENEMY"
+}
+],
+[
+"shot",
+"trial_quillon"
+],
+[
+"press",
+"Playtest",
+{
+"exact": true
+}
+],
+[
+"play_battle",
+800
+],
+[
+"press",
+"Back to studio"
+]
+]

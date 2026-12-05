@@ -238,6 +238,8 @@ static func default_condition(t):
 	var c = {"type": t}
 	for name in CONDITIONS[t]["required"]:
 		c[name] = default_param(CONDITIONS[t]["params"][name])
+	if t == "compare":
+		c["op"] = ">="   # the engine's default, written out so the rules text shows it
 	return c
 
 static func default_param(kind) -> Variant:

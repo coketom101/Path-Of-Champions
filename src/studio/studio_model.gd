@@ -2,7 +2,7 @@ extends RefCounted
 # Content studio data model: the player's own pack ("custom"), with undo/redo, duplication, search,
 # validation, saving, and import/export. No UI here, so everything is testable headlessly.
 const Validator = preload("res://src/content/validator.gd")
-const KINDS = ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests", "curses", "duos"]
+const KINDS = ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests", "curses", "duos", "keywords"]
 const PACK_ID = "custom"
 const MAX_UNDO = 100
 
@@ -98,18 +98,29 @@ func get_entry(kind, id) -> Variant:
 	return table[id] if table.has(id) else null
 
 func free_id(base_name):
-	var slug = ""
-	for ch in base_name.to_lower():
-		slug += ch if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") else "_"
-	slug = slug.strip_edges()
-	if slug == "":
-		slug = "entry"
+	var slug = slug_of(base_name)
 	var id = "%s:%s" % [PACK_ID, slug]
 	var n = 2
 	while _id_taken(id):
 		id = "%s:%s_%d" % [PACK_ID, slug, n]
 		n += 1
 	return id
+
+# True when `id` is the one free_id made from `name` (custom:<slug> or custom:<slug>_<n>), so renaming may move it.
+func is_auto_id(id, name):
+	var base = "%s:%s" % [PACK_ID, slug_of(name)]
+	if id == base:
+		return true
+	if not id.begins_with(base + "_"):
+		return false
+	return id.substr(base.length() + 1).is_valid_int()
+
+static func slug_of(base_name):
+	var slug = ""
+	for ch in str(base_name).to_lower():
+		slug += ch if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") else "_"
+	slug = slug.strip_edges()
+	return slug if slug != "" else "entry"
 
 func _id_taken(id):
 	for kind in KINDS:
@@ -132,6 +143,9 @@ static func template(kind):
 		"quests":
 			return {"name": "New Quest", "text": "Win 3 battles in adventures.", "period": "daily", "stat": "battles_won", "target": 3,
 				"reward": {"legend_xp": 50, "gemstones": 20}}
+		"keywords":
+			return {"name": "New Keyword", "text": "When I attack: Grant me +1|+0 this round.",
+				"abilities": [{"trigger": "on_attack", "effects": [{"op": "buff", "target": "self", "power": 1, "health": 0, "duration": "round"}]}]}
 		"items":
 			return {"name": "New Item", "rarity": "common", "text": "+1|+0.", "applies_to": ["unit", "champion"], "power": 1}
 		"powers":
@@ -300,6 +314,48 @@ func export_to(path, only = {}):
 	if not images.is_empty():
 		bundle["images"] = images
 	return _write(path, bundle)
+
+# Writes everything in the studio pack as a content pack of its own that the Packs screen installs: a pack id made
+# from `name`, every "custom:" id renamed to "<pack id>:", a manifest, and the pictures the cards use.
+# Returns {ok, id, error}.
+func export_as_pack(path, name, version = "1.0.0", description = ""):
+	var id = pack_id_for(name)
+	if id == "":
+		return {"ok": false, "id": "", "error": "Give the pack a name with letters or digits."}
+	var bundle = {"format": "poc-pack", "schema_version": 1, "id": id,
+		"manifest": {"id": id, "name": str(name).strip_edges(), "version": str(version), "description": str(description), "dependencies": ["base"]},
+		"content": {}}
+	var images = {}
+	for kind in KINDS:
+		var ids = pack[kind].keys()
+		ids.sort()
+		var list = []
+		for eid in ids:
+			list.append(pack[kind][eid])
+			var img = image_of(pack[kind][eid]) if kind == "cards" else ""
+			if img != "" and FileAccess.file_exists("%s/%s" % [dir(), img]):
+				images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [dir(), img]))
+		bundle["content"][kind] = list
+	var text = JSON.stringify(bundle["content"]).replace("\"%s:" % PACK_ID, "\"%s:" % id)
+	bundle["content"] = db._ints(JSON.parse_string(text))
+	if not images.is_empty():
+		bundle["images"] = images
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	if not _write(path, bundle):
+		return {"ok": false, "id": id, "error": "Could not write " + path}
+	return {"ok": true, "id": id, "error": ""}
+
+# A pack id from a pack name: lowercase letters, digits and _, never base or custom.
+static func pack_id_for(name):
+	var out = ""
+	for ch in str(name).to_lower():
+		out += ch if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") else "_"
+	while out.contains("__"):
+		out = out.replace("__", "_")
+	out = out.trim_prefix("_").trim_suffix("_").left(40)
+	if out == "" or out == "base" or out == PACK_ID:
+		return "" if out == "" else out + "_pack"
+	return out
 
 static func image_of(card):
 	var look = card.get("art", {})

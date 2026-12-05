@@ -117,6 +117,68 @@ func create(name = "New Champion", region = "Crimson Reach"):
 	model.batch(changes)
 	return ch
 
+# Renaming a champion carries over to its parts: names and texts that still say the old name get the new one, and
+# while the champion has the id made from its old name ("New Champion" -> custom:new_champion), it and its parts
+# move to ids made from the new name (references follow, see StudioModel.batch). Extends `changes`
+# ([kind, old_id, entry], the champion's own change included) so the rename is one undo step. Returns the new id.
+func rename_changes(champ_id, old_name, new_name, changes):
+	var old_short = short_name(old_name)
+	var new_short = short_name(new_name)
+	if old_short == "" or new_short == "" or old_name == new_name:
+		return champ_id
+	var old_key = champ_id.get_slice(":", 1)
+	var rekey = is_auto_key(champ_id, old_short)
+	var taken = {}
+	var new_key = ""
+	if rekey:
+		new_key = _new_id(new_short, taken).get_slice(":", 1)
+		taken.clear()
+		rekey = new_key != old_key
+	var new_champ = champ_id
+	var p = parts(champ_id)
+	for kind in p:
+		for id in p[kind]:
+			if not model.is_custom(kind, id):
+				continue
+			var entry = null
+			for ch in changes:
+				if ch[0] == kind and ch[1] == id and ch[2] != null:
+					entry = ch[2]
+					break
+			var fresh = entry == null
+			if fresh:
+				entry = model.pack[kind][id].duplicate(true)
+			var touched = false
+			for key in ["name", "text"]:
+				var v = str(entry.get(key, ""))
+				if v == "":
+					continue
+				var nv = new_name if key == "name" and v == old_name else v.replace(old_short, new_short)
+				if nv != v:
+					entry[key] = nv
+					touched = true
+			for r in entry.get("level_rewards", []):
+				if typeof(r) == TYPE_DICTIONARY and r.has("text") and str(r["text"]).contains(old_short):
+					r["text"] = str(r["text"]).replace(old_short, new_short)
+					touched = true
+			var prefix = "%s:%s" % [StudioModel.PACK_ID, old_key]
+			if rekey and (id == prefix or id.begins_with(prefix + "_")):
+				var nid = "%s:%s%s" % [StudioModel.PACK_ID, new_key, id.substr(prefix.length())]
+				if not model._id_taken(nid) and not taken.has(nid):
+					taken[nid] = true
+					entry["id"] = nid
+					touched = true
+					if id == champ_id:
+						new_champ = nid
+			if touched and fresh:
+				changes.append([kind, id, entry])
+	return new_champ
+
+# True when the champion's id is the one made from `short` (custom:<slug> or custom:<slug>_<n>).
+static func is_auto_key(champ_id, short):
+	var base = "%s:%s" % [StudioModel.PACK_ID, slug(short)]
+	return champ_id == base or (champ_id.begins_with(base + "_") and champ_id.substr(base.length() + 1).is_valid_int())
+
 func _power(id, name, champ, abilities):
 	var p = {"id": id, "name": name, "rarity": "legendary", "kind": "star_power", "champion": champ, "abilities": abilities}
 	p["text"] = Describe.entry_text(db(), p)
@@ -547,6 +609,13 @@ func set_picture(champ_id, src_path):
 	var targets = picture_cards(champ_id)
 	if targets.is_empty():
 		return "The champion card is base content: make an editable copy first."
+	return set_card_picture(targets, src_path)
+
+# Uses a picture file for the given cards of your pack (any card: followers, spells, landmarks too).
+func set_card_picture(targets, src_path):
+	targets = targets.filter(func(id): return model.is_custom("cards", id))
+	if targets.is_empty():
+		return "That card is base content: make an editable copy first."
 	var ext = str(src_path).get_extension().to_lower()
 	if not ext in ["png", "jpg", "jpeg", "webp"]:
 		return "Pick a .png, .jpg or .webp picture."
@@ -572,8 +641,13 @@ func set_picture(champ_id, src_path):
 
 # Back to the painted emblem.
 func clear_picture(champ_id):
+	return clear_card_picture(picture_cards(champ_id))
+
+func clear_card_picture(ids):
 	var changes = []
-	for id in picture_cards(champ_id):
+	for id in ids:
+		if not model.is_custom("cards", id):
+			continue
 		var e = model.pack["cards"][id].duplicate(true)
 		if typeof(e.get("art")) == TYPE_DICTIONARY and e["art"].has("image"):
 			e["art"].erase("image")

@@ -13,11 +13,12 @@ const CardView = preload("res://src/ui/card_view.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
-	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests", "curses": "Curses", "duos": "Duos"}
+	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests", "curses": "Curses", "duos": "Duos", "keywords": "Keywords"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const AdventureStructure = preload("res://src/adventure/adventure_structure.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const StudioChampion = preload("res://src/ui/studio_champion.gd")
+const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
 	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
@@ -36,11 +37,13 @@ var cost_filter = -1
 var filter = ""
 var note = ""
 var io_path = "user://exports/my_content.json"
+var pack_name = "My Content Pack"
 var graph_node = ""     # selected star or stop in the graph editors
 var link_mode = false
 var canvas = null       # the graph editor on screen (tests drive it)
 var champ = null        # the champion workshop page (src/ui/studio_champion.gd)
 var return_to = []      # [kind, id] to go back to after opening a champion's part in its own editor
+var id_moves = {}       # id -> id for renames that moved an entry (both ways), so undo/redo keep it selected
 
 func _init(main_ui):
 	ui = main_ui
@@ -53,30 +56,43 @@ func db():
 # ---------- screen ----------
 func show():
 	ui.screen = "studio"
+	_names_cache = {}
 	ui._clear_screen()
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 8)
 	ui.screen_root.add_child(page)
 	_toolbar(page)
-	var tabs = HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 2)
+	var tabs = HFlowContainer.new()   # wraps instead of pushing the page wider than the window
+	tabs.add_theme_constant_override("h_separation", 2)
 	page.add_child(tabs)
 	for k in StudioModel.KINDS:
 		UITheme.tab(_btn(tabs, KIND_LABELS[k], select_kind.bind(k)), k == kind).custom_minimum_size = Vector2(0, 38)
 	# Export/import sit on their own row so the tabs never push the page wider than the window.
-	var io = HBoxContainer.new()
-	io.alignment = BoxContainer.ALIGNMENT_END
-	io.add_theme_constant_override("separation", 6)
+	var io = HFlowContainer.new()   # wraps on narrow windows instead of widening the page
+	io.alignment = FlowContainer.ALIGNMENT_END
+	io.add_theme_constant_override("h_separation", 6)
+	io.add_theme_constant_override("v_separation", 4)
 	page.add_child(io)
 	UITheme.caption(ui._add_label(io, "PACK FILE", 11))
 	var path = LineEdit.new()
 	path.text = io_path
-	path.custom_minimum_size.x = 300
+	path.custom_minimum_size.x = 260
 	path.tooltip_text = "File used by Export and Import"
 	path.text_changed.connect(func(t): io_path = t)
 	io.add_child(path)
 	_bar(io, "Export", on_export).tooltip_text = "Write your whole pack to the file on the left"
 	_bar(io, "Import", on_import).tooltip_text = "Add entries from a pack file (they are validated first)"
+	UITheme.caption(ui._add_label(io, "PACK NAME", 11))
+	var pname = LineEdit.new()
+	pname.text = pack_name
+	pname.custom_minimum_size.x = 160
+	pname.tooltip_text = "The name your content pack gets on the Packs screen"
+	pname.text_changed.connect(func(t): pack_name = t)
+	pname.text_submitted.connect(func(t): pack_name = t)
+	io.add_child(pname)
+	var as_pack = _bar(io, "Export as pack", on_export_pack)
+	as_pack.custom_minimum_size.x = 140
+	as_pack.tooltip_text = "Write everything you made as a content pack of its own (with its pictures) that the Packs screen installs"
 	var line = ColorRect.new()
 	line.color = Color(UITheme.GOLD, 0.25)
 	line.custom_minimum_size.y = 1
@@ -257,6 +273,8 @@ func _editor_panel(cols):
 			_curse_form(form)
 		"duos":
 			_duo_form(form)
+		"keywords":
+			_keyword_form(form)
 
 func _preview_panel(cols):
 	var panel = PanelContainer.new()
@@ -326,9 +344,12 @@ func _preview_info(e):
 		info["kind"] = "champion" if e.get("champion", false) else e.get("type", "unit")
 		if e.has("art"):
 			info["art"] = e["art"]
+		var pic = champ.kit.picture_of(e.get("id", ""))
+		if pic != "":
+			info["art_file"] = pic
 		var names = []
 		for kw in e.get("keywords", []):
-			names.append(db().keywords[kw]["name"] if db().keywords.has(kw) else kw)
+			names.append(str(keyword_entry(kw).get("name", kw)))
 		info["keywords"] = names
 		if e.get("type", "") in ["unit", "equipment"]:
 			info["power"] = e.get("power", 0)
@@ -366,6 +387,8 @@ func select_entry(id):
 
 func on_new():
 	graph_node = ""
+	if kind == "champions":
+		champ.tab = "overview"   # a new champion starts on its first tab, whatever tab was open before
 	selected = champ.kit.create() if kind == "champions" else model.create(kind)
 	working = model.get_entry(kind, selected).duplicate(true)
 	note = "Created %s." % selected
@@ -409,6 +432,9 @@ func on_redo():
 	show()
 
 func _resync():
+	# Undo or redo of a rename that moved the id: follow the entry to its other id.
+	if selected != "" and model.get_entry(kind, selected) == null and id_moves.has(selected) and model.get_entry(kind, id_moves[selected]) != null:
+		selected = id_moves[selected]
 	if selected != "" and model.get_entry(kind, selected) == null:
 		selected = ""
 	if selected != "":
@@ -475,6 +501,16 @@ func on_export():
 	note = "Exported to %s." % io_path if model.export_to(io_path) else "Could not write %s." % io_path
 	show()
 
+# Everything in your pack as an installable content pack, written beside the pack file (<pack id>.json).
+func on_export_pack():
+	var id = StudioModel.pack_id_for(pack_name)
+	var path = "%s/%s.json" % [io_path.get_base_dir(), id if id != "" else "pack"]
+	var r = model.export_as_pack(path, pack_name)
+	note = ("Exported the pack %s to %s. Install it on the Packs screen (main menu, Packs)." % [pack_name, path]) if r["ok"] else r["error"]
+	if r["ok"]:
+		io_path = path
+	show()
+
 func on_import():
 	var r = model.import_from(io_path)
 	note = "Imported %d, skipped %d existing, %d problem(s)." % [r["added"], r["skipped"], r["errors"].size()]
@@ -487,13 +523,29 @@ func commit():
 	var old = selected
 	if kind == "cards":
 		_fix_card_shape(working)
+	# A new entry's id follows its name while it is still the one made from the old name ("New Unit" -> custom:new_unit).
+	if kind != "champions" and model.is_custom(kind, old) and working.get("id", old) == old:
+		var before = model.get_entry(kind, old)
+		if before != null and str(before.get("name", "")) != str(working.get("name", "")) and model.is_auto_id(old, str(before.get("name", ""))):
+			working["id"] = model.free_id(str(working.get("name", "")))
 	if kind == "champions" and model.is_custom(kind, old):
 		if not champ.commit(old):
 			return
+		selected = working.get("id", old)
+		working = model.get_entry(kind, selected).duplicate(true)   # a rename may have moved its parts' ids
+		_note_move(old, selected)
+		show()
+		return
 	elif not model.update(kind, old, working):
 		return
 	selected = working.get("id", old)
+	_note_move(old, selected)
 	show()
+
+func _note_move(old, now):
+	if old != now and old != "":
+		id_moves[old] = now
+		id_moves[now] = old
 
 # ---------- generic fields ----------
 func _btn(parent, text, callback):
@@ -512,6 +564,20 @@ func _row(form, label):
 
 func _text(form, label, d, key, multiline = false):
 	var row = _row(form, label)
+	if multiline:
+		# Card and rules texts: several lines (a new line shows as a line break on the card).
+		var box = TextEdit.new()
+		box.text = str(d.get(key, ""))
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		box.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+		box.scroll_fit_content_height = true
+		box.custom_minimum_size.y = 64
+		box.focus_exited.connect(func():
+			if str(d.get(key, "")) != box.text:
+				d[key] = box.text
+				commit())
+		row.add_child(box)
+		return box
 	var edit = LineEdit.new()
 	edit.text = str(d.get(key, ""))
 	edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -543,7 +609,46 @@ func _enum(form, label, options, d, key, none_label = ""):
 			d[key] = v
 		commit(), none_label)
 
+# Pickers of ids show names: "Name  (id)", your own entries first, then by name. Lists of plain words are left as they are.
+const NAMED_KINDS = ["cards", "items", "powers", "relics", "decks", "champions", "constellations", "encounters", "adventures", "keywords"]
+var _names_cache = {}
+func name_of_id(id) -> String:
+	if typeof(id) != TYPE_STRING or not id.contains(":"):
+		return ""
+	if _names_cache.has(id):
+		return _names_cache[id]
+	var out = ""
+	for k in NAMED_KINDS:
+		var e = model.pack.get(k, {}).get(id, null)
+		if e == null:
+			var table = db().get(k)
+			if typeof(table) == TYPE_DICTIONARY:
+				e = table.get(id, null)
+		if e != null:
+			out = str(e.get("name", ""))
+			break
+	_names_cache[id] = out
+	return out
+
+func _named_order(options):
+	var named = {}
+	for o in options:
+		var n = name_of_id(o)
+		if n != "":
+			named[o] = n
+	if named.is_empty():
+		return [options, named]
+	var sorted = options.duplicate()
+	sorted.sort_custom(func(a, b):
+		var ka = [0 if str(a) == "" else (1 if str(a).begins_with(StudioModel.PACK_ID + ":") else 2), str(named.get(a, a)).to_lower(), str(a)]
+		var kb = [0 if str(b) == "" else (1 if str(b).begins_with(StudioModel.PACK_ID + ":") else 2), str(named.get(b, b)).to_lower(), str(b)]
+		return ka < kb)
+	return [sorted, named]
+
 func _option(parent, options, current, on_pick, none_label = ""):
+	var order = _named_order(options)
+	options = order[0]
+	var named = order[1]
 	var pick = OptionButton.new()
 	pick.add_theme_font_override("font", ThemeDB.fallback_font)
 	pick.add_theme_font_size_override("font_size", 14)
@@ -555,6 +660,8 @@ func _option(parent, options, current, on_pick, none_label = ""):
 		var label = str(options[i])
 		if label == "" and none_label != "":
 			label = none_label
+		elif named.has(options[i]):
+			label = "%s  (%s)" % [named[options[i]], options[i]]
 		pick.add_item(label)
 		pick.set_item_metadata(i, options[i])
 	var at = options.find(current)
@@ -587,6 +694,18 @@ func _card_ids(unit_only = false):
 	out.sort()
 	return out
 
+# Every keyword (base, packs and your own), sorted by name.
+func keyword_ids():
+	var ids = _ids_of("keywords")
+	ids.sort_custom(func(a, b): return [str(keyword_entry(a).get("name", a)).to_lower(), a] < [str(keyword_entry(b).get("name", b)).to_lower(), b])
+	return ids
+
+func keyword_entry(kw):
+	var e = model.pack.get("keywords", {}).get(kw, null)
+	if e == null:
+		e = db().keywords.get(kw, {})
+	return e
+
 func _ids_of(table_kind):
 	var out = db().get(table_kind).keys()
 	for id in model.pack.get(table_kind, {}):
@@ -602,6 +721,8 @@ func _section(form, title):
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	return l
 
+const CARD_TARGET_LABELS = {"any_unit": "Any unit", "ally_unit": "An ally", "enemy_unit": "An enemy unit", "any_landmark": "Any landmark",
+	"ally_landmark": "Your landmark", "enemy_landmark": "An enemy landmark", "ally_countdown": "Your landmark or unit with a countdown"}
 # Up to three picks: the first is "target"; with a second or third the card also lists them all in "targets"
 # (effects then aim at chosen, chosen2, chosen3 or all_chosen).
 func _spell_targets(form, d):
@@ -614,7 +735,7 @@ func _spell_targets(form, d):
 			break
 		var row = _row(form, labels[slot])
 		var at = slot
-		_option(row, [""] + Vocab.CARD_TARGETS, picks[slot] if slot < picks.size() else "", func(v):
+		_labeled_option(row, [""] + Vocab.CARD_TARGETS, CARD_TARGET_LABELS, picks[slot] if slot < picks.size() else "", func(v):
 			var next = picks.slice(0, at)
 			if v != "":
 				next.append(v)
@@ -664,8 +785,9 @@ func _card_form(form):
 	_enum(form, "Rarity", [""] + Vocab.RARITIES, d, "rarity", "(not set)")
 	_text(form, "Region", d, "region").placeholder_text = "empty: the region of its champion"
 	_subtypes(form, d)
+	_card_picture(form, d)
 	_art(form, d)
-	_text(form, "Card text", d, "text")
+	_text(form, "Card text", d, "text", true)
 	_text(form, "Flavour text", d, "flavor").placeholder_text = "optional, shown in the card details"
 	var gen = _btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit())
 	gen.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -704,6 +826,41 @@ func _fix_card_shape(d):
 		d.erase("champion")
 		d.erase("level_up")
 		d.erase("level_paths")
+
+# A picture for any card of your pack: borrowed from the game's art, or a file on this computer (copied into the pack).
+var card_picture_path = ""
+func _card_picture(form, d):
+	var pic = StudioModel.image_of(model.pack["cards"].get(selected, {}))
+	var row = _row(form, "Picture")
+	ui._add_label(row, pic if pic != "" else "(none: the emblem and hue below paint the card)", 13).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_btn(row, "Close the art gallery" if champ.gallery_open else "Choose from game art", func(): champ.gallery_open = not champ.gallery_open; show())
+	if pic != "":
+		_btn(row, "Use the emblem instead", func():
+			champ.kit.clear_card_picture([selected])
+			_resync()
+			note = "Picture removed."
+			show())
+	if champ.gallery_open:
+		champ._gallery(form, use_card_picture)
+	var frow = _row(form, "Picture file")
+	var path = LineEdit.new()
+	path.text = card_picture_path
+	path.placeholder_text = "a .png, .jpg or .webp on this computer"
+	path.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	path.text_changed.connect(func(t): card_picture_path = t)
+	path.text_submitted.connect(func(t): card_picture_path = t; use_card_picture(t))
+	frow.add_child(path)
+	_btn(frow, "Use", func(): use_card_picture(card_picture_path))
+
+func use_card_picture(path):
+	var err = champ.kit.set_card_picture([selected], path)
+	load("res://src/ui/card_widget.gd")._textures.erase(champ.kit.picture_of(selected))
+	_resync()
+	note = "Picture set." if err == "" else err
+	if err == "":
+		champ.gallery_open = false
+	show()
+	return err
 
 # Card art: an emblem and a hue for the painted scene (no image files needed).
 func _art(form, d):
@@ -772,13 +929,12 @@ func _keywords(form, d):
 	flow.add_theme_constant_override("h_separation", 6)
 	flow.add_theme_constant_override("v_separation", 6)
 	form.add_child(flow)
-	var ids = db().keywords.keys()
-	ids.sort()
-	for kw in ids:
+	for kw in keyword_ids():
+		var k = keyword_entry(kw)
 		var box = Button.new()
 		box.toggle_mode = true
-		box.text = db().keywords[kw]["name"]
-		box.tooltip_text = db().keywords[kw]["text"]
+		box.text = str(k.get("name", kw))
+		box.tooltip_text = str(k.get("text", ""))
 		box.button_pressed = d.get("keywords", []).has(kw)
 		UITheme.chip(box, box.button_pressed)
 		box.toggled.connect(func(on):
@@ -849,13 +1005,37 @@ func _first_form(d):
 	var ids = _card_ids(true)
 	return ids[0] if not ids.is_empty() else ""
 
+# Your own keywords: a name, rules text and the abilities every unit with the keyword has ("me" is that unit).
+func _keyword_form(form):
+	var d = working
+	_section(form, "KEYWORD")
+	_text(form, "Id", d, "id")
+	_text(form, "Name", d, "name")
+	_text(form, "Rules text", d, "text", true)
+	_btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_bool(form, "Stacks (shows a count)", d, "stacking")
+	_bool(form, "Harmful (Cleanse removes it)", d, "harmful")
+	_int_signed(form, "AI likes it (per stack)", d, "ai_value")
+	if d.get("stacking", false):
+		var per = d.get("stat_per_stack", {})
+		d["stat_per_stack"] = per
+		_int_signed(form, "Power per stack", per, "power")
+		_int_signed(form, "Health per stack", per, "health")
+		if per.is_empty():
+			d.erase("stat_per_stack")
+	else:
+		d.erase("stat_per_stack")
+	_enum(form, "Board look", [""] + KeywordFx.ORDER, d, "board_fx", "(none)")
+	ui._add_label(form, "Every unit with this keyword has the abilities below; \"me\" is that unit. Give the keyword to cards on the Cards tab.", 12, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_abilities_editor(form, d)
+
 func _power_form(form):
 	var d = working
 	_section(form, "RELIC" if kind == "relics" else "POWER")
 	_text(form, "Id", d, "id")
 	_text(form, "Name", d, "name")
 	_enum(form, "Rarity", Vocab.RARITIES, d, "rarity")
-	_text(form, "Text", d, "text")
+	_text(form, "Text", d, "text", true)
 	_btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if kind == "relics":
 		_enum(form, "Only for champion", [""] + _ids_of("champions"), d, "champion", "(any champion)")
@@ -868,7 +1048,7 @@ func _item_form(form):
 	_text(form, "Id", d, "id")
 	_text(form, "Name", d, "name")
 	_enum(form, "Rarity", Vocab.RARITIES, d, "rarity")
-	_text(form, "Text", d, "text")
+	_text(form, "Text", d, "text", true)
 	_btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_section(form, "GOES ON")
 	var slots = d.get("applies_to", [])
@@ -1138,24 +1318,28 @@ func _effects_editor(form, owner, key, depth):
 		_conditions_editor(v, e, "conditions", depth)
 	_btn(box, "+ Add effect", func(): list.append({"op": "draw", "amount": 1}); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 
-func _conditions_editor(form, owner, key, depth):
+# A drop-down of condition kinds, written as their rules text.
+func _condition_kind(row, current, on_pick):
+	var labels = {}
+	for t in Vocab.CONDITIONS:
+		labels[t] = Vocab.CONDITIONS[t]["text"].replace("{", "<").replace("}", ">")
+	return _labeled_option(row, Vocab.CONDITIONS.keys(), labels, current, on_pick)
+
+func _conditions_editor(form, owner, key, depth, title = "Only if", drop_when_empty = true):
 	var list = owner.get(key, [])
-	var row = _row(form, "Only if")
+	var row = _row(form, title)
 	if list.is_empty():
-		ui._add_label(row, "(always)", 12, UITheme.DIM)
+		ui._add_label(row, "(always)" if drop_when_empty else "(none yet)", 12, UITheme.DIM)
 	for i in range(list.size()):
 		var c = list[i]
 		var line = _row(form, "  condition")
-		var labels = {}
-		for t in Vocab.CONDITIONS:
-			labels[t] = Vocab.CONDITIONS[t]["text"].replace("{", "<").replace("}", ">")
-		_labeled_option(line, Vocab.CONDITIONS.keys(), labels, c.get("type", ""), func(t):
+		_condition_kind(line, c.get("type", ""), func(t):
 			if t != c.get("type", ""):
 				list[i] = Vocab.default_condition(t)
 				commit())
 		_btn(line, "Remove", func():
 			list.remove_at(i)
-			if list.is_empty():
+			if list.is_empty() and drop_when_empty:
 				owner.erase(key)
 			commit())
 		var spec = Vocab.CONDITIONS.get(c.get("type", ""), {"params": {}})
@@ -1180,9 +1364,14 @@ func _param_editor(form, d, name, kind_name, depth, required):
 		"target":
 			_labeled_option(row, Vocab.TARGETS.keys(), Vocab.TARGETS, d.get(name, ""), func(t): d[name] = t; commit())
 		"keyword":
-			var ids = db().keywords.keys()
-			ids.sort()
-			_option(row, ids, d.get(name, ""), func(k): d[name] = k; commit())
+			# optional keyword settings (such as "with keyword") start empty instead of showing the first keyword
+			var kws = keyword_ids() if required else [""] + keyword_ids()
+			_option(row, kws, d.get(name, ""), func(k):
+				if k == "":
+					d.erase(name)
+				else:
+					d[name] = k
+				commit(), "(none)")
 		"card", "unit_card":
 			var ids = _card_ids(kind_name == "unit_card")
 			if not required:
@@ -1224,9 +1413,7 @@ func _param_editor(form, d, name, kind_name, depth, required):
 		"summon_side":
 			_labeled_option(row, Vocab.SUMMON_SIDES.keys(), Vocab.SUMMON_SIDES, d.get(name, "own"), func(x): d[name] = x; commit())
 		"item":
-			var item_ids = db().items.keys()
-			item_ids.sort()
-			_option(row, item_ids, d.get(name, ""), func(x): d[name] = x; commit())
+			_option(row, _ids_of("items"), d.get(name, ""), func(x): d[name] = x; commit())
 		"compare":
 			_option(row, Vocab.COMPARE_OPS, d.get(name, ">="), func(x): d[name] = x; commit())
 		"bool":
@@ -1240,9 +1427,7 @@ func _param_editor(form, d, name, kind_name, depth, required):
 				commit())
 			row.add_child(box)
 		"power":
-			var pids = db().powers.keys() + db().relics.keys()
-			pids.sort()
-			_option(row, pids, d.get(name, ""), func(x): d[name] = x; commit())
+			_option(row, _ids_of("powers") + _ids_of("relics"), d.get(name, ""), func(x): d[name] = x; commit())
 		"counter", "string":
 			var edit = LineEdit.new()
 			edit.text = str(d.get(name, ""))
@@ -1270,41 +1455,149 @@ func _param_editor(form, d, name, kind_name, depth, required):
 					_effects_editor(form, holder, "effects", depth + 1)
 				_btn(row, "+ Option", func(): options.append([{"op": "draw", "amount": 1}]); commit())
 		"condition":
-			var holder = {"conditions": [d.get(name, {"type": "event_unit_is_champion"})]}
-			ui._add_label(row, Describe.condition(db(), d.get(name, {})), 12)
+			# "not": one condition, edited in place (its kind, then its own settings)
+			if depth >= MAX_UI_DEPTH:
+				ui._add_label(row, Describe.condition(db(), d.get(name, {})), 12)
+			else:
+				var inner = d.get(name, {"type": "event_unit_is_champion"})
+				d[name] = inner
+				_condition_kind(row, inner.get("type", ""), func(t):
+					if t != inner.get("type", ""):
+						d[name] = Vocab.default_condition(t)
+						commit())
+				var spec = Vocab.CONDITIONS.get(inner.get("type", ""), {"params": {}})
+				for pname in spec["params"]:
+					_param_editor(form, inner, pname, spec["params"][pname], depth + 1, pname in spec.get("required", []))
 		"conditions":
-			ui._add_label(row, "%d condition(s)" % d.get(name, []).size(), 12)
+			# "any of": a list of conditions, any one of which is enough
+			if depth >= MAX_UI_DEPTH:
+				ui._add_label(row, "%d condition(s)" % d.get(name, []).size(), 12)
+			else:
+				ui._add_label(row, "(any one of the conditions below)", 12, UITheme.DIM)
+				if typeof(d.get(name)) != TYPE_ARRAY:
+					d[name] = []
+				_conditions_editor(form, d, name, depth + 1, "    any of", false)
 
-# A value is a number, or (Expression mode) a JSON value expression such as {"count":"allies"}.
+# A value: a number, or a number that scales: the count of something (allies, cards in hand...) or a counter
+# (your own, raised by Add to counter effects), times a multiplier, plus a bonus. Anything else (min, max...)
+# stays editable as an expression typed in the box ("Advanced").
+const COUNT_LABELS = {"allies": "your allies", "enemies": "enemy units", "hand": "cards in your hand", "deck": "cards in your deck",
+	"enemy_deck": "cards in the enemy deck", "landmarks": "your landmarks", "equipped_allies": "your equipped allies",
+	"dead_allies": "allies that died this battle", "spell_mana": "your spell mana", "mana": "your mana", "gems": "your mana gems",
+	"levelups": "level-ups this battle", "fine_items": "fine items on your allies", "din": "the Din", "masks": "your Masks", "season": "the season"}
+const VALUE_MODES = {"number": "Number", "count": "Count of...", "counter": "Counter...", "advanced": "Advanced"}
+
+# Splits a value into [mode, base, times, plus]; mode "advanced" when it is not one of the simple shapes.
+static func value_parts(v) -> Array:
+	if typeof(v) != TYPE_DICTIONARY:
+		return ["number", int(v) if v != null else 0, 1, 0]
+	var plus = 0
+	var inner = v
+	if v.size() == 1 and v.has("add") and typeof(v["add"]) == TYPE_ARRAY and v["add"].size() == 2 and typeof(v["add"][1]) in [TYPE_INT, TYPE_FLOAT]:
+		inner = v["add"][0]
+		plus = int(v["add"][1])
+	var times = 1
+	if typeof(inner) == TYPE_DICTIONARY and inner.size() == 1 and inner.has("mul") and typeof(inner["mul"]) == TYPE_ARRAY and inner["mul"].size() == 2 and typeof(inner["mul"][1]) in [TYPE_INT, TYPE_FLOAT]:
+		times = int(inner["mul"][1])
+		inner = inner["mul"][0]
+	if typeof(inner) == TYPE_DICTIONARY and inner.size() == 1 and inner.has("count") and COUNT_LABELS.has(str(inner["count"])):
+		return ["count", inner, times, plus]
+	if typeof(inner) == TYPE_DICTIONARY and inner.has("counter") and inner.size() <= 2 and (inner.size() == 1 or inner.has("scope")):
+		return ["counter", inner, times, plus]
+	return ["advanced", v, 1, 0]
+
+static func value_join(base, times, plus):
+	var v = base
+	if times != 1:
+		v = {"mul": [v, times]}
+	if plus != 0:
+		v = {"add": [v, plus]}
+	return v
+
 func _value_editor(row, d, name, required):
-	var v = d.get(name, null)
-	var is_expr = typeof(v) == TYPE_DICTIONARY
-	if is_expr:
-		var edit = LineEdit.new()
-		edit.text = JSON.stringify(v)
-		edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		edit.tooltip_text = "Examples: {\"count\":\"allies\"}  {\"counter\":\"kills\"}  {\"add\":[1,{\"round\":true}]}  {\"stacks\":\"sunder\"}  {\"spent\":true}"
-		var apply = func(t):
-			var parsed = JSON.parse_string(t)
-			if parsed == null:
-				note = "That expression is not valid JSON."
-				show()
-				return
-			d[name] = ui.db._ints(parsed)
-			commit()
-		edit.text_submitted.connect(apply)
-		row.add_child(edit)
-		_btn(row, "Number", func(): d[name] = 1; commit())
+	var parts = value_parts(d.get(name, null))
+	var mode = parts[0]
+	_labeled_option(row, VALUE_MODES.keys(), VALUE_MODES, mode, func(m):
+		if m == mode:
+			return
+		match m:
+			"number":
+				d[name] = 1
+			"count":
+				d[name] = {"count": "allies"}
+			"counter":
+				d[name] = {"counter": "my_counter"}
+			"advanced":
+				d[name] = {"add": [1, {"count": "allies"}]}
+		commit()).custom_minimum_size.x = 110
+	match mode:
+		"number":
+			var spin = SpinBox.new()
+			spin.min_value = -99
+			spin.max_value = 99
+			spin.value = int(parts[1]) if d.get(name, null) != null else 0
+			spin.value_changed.connect(func(x): d[name] = int(x); commit())
+			row.add_child(spin)
+			if not required and d.get(name, null) != null:
+				_btn(row, "Clear", func(): d.erase(name); commit())
+			return
+		"advanced":
+			var edit = LineEdit.new()
+			edit.text = JSON.stringify(d[name])
+			edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			edit.tooltip_text = "Examples: {\"count\":\"allies\"}  {\"counter\":\"kills\"}  {\"add\":[1,{\"round\":true}]}  {\"stacks\":\"sunder\"}  {\"spent\":true}"
+			var apply = func(t):
+				var parsed = JSON.parse_string(t)
+				if parsed == null:
+					note = "That expression is not valid JSON."
+					show()
+					return
+				d[name] = ui.db._ints(parsed)
+				commit()
+			edit.text_submitted.connect(apply)
+			row.add_child(edit)
+			return
+	var base = parts[1]
+	var write = func(new_base, times, plus): d[name] = value_join(new_base, times, plus); commit()
+	if mode == "count":
+		_labeled_option(row, COUNT_LABELS.keys(), COUNT_LABELS, str(base["count"]), func(c): write.call({"count": c}, parts[2], parts[3]))
 	else:
-		var spin = SpinBox.new()
-		spin.min_value = -99
-		spin.max_value = 99
-		spin.value = int(v) if v != null else 0
-		spin.value_changed.connect(func(x): d[name] = int(x); commit())
-		row.add_child(spin)
-		_btn(row, "Expression", func(): d[name] = {"count": "allies"}; commit())
-		if not required and v != null:
-			_btn(row, "Clear", func(): d.erase(name); commit())
+		var edit = LineEdit.new()
+		edit.text = str(base["counter"])
+		edit.placeholder_text = "counter name"
+		edit.custom_minimum_size.x = 110
+		edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var apply = func(t):
+			var c = base.duplicate()
+			c["counter"] = t.strip_edges()
+			if t.strip_edges() != "" and c != base:
+				write.call(c, parts[2], parts[3])
+		edit.text_submitted.connect(apply)
+		edit.focus_exited.connect(func(): apply.call(edit.text))
+		row.add_child(edit)
+		_labeled_option(row, ["game", "adventure"], {"game": "this battle", "adventure": "whole adventure"}, str(base.get("scope", "game")), func(sc):
+			var c = base.duplicate()
+			if sc == "game":
+				c.erase("scope")
+			else:
+				c["scope"] = sc
+			write.call(c, parts[2], parts[3])).custom_minimum_size.x = 110
+	ui._add_label(row, "x", 13, UITheme.DIM)
+	var times = SpinBox.new()
+	times.min_value = -20
+	times.max_value = 20
+	times.value = parts[2]
+	times.tooltip_text = "times"
+	times.value_changed.connect(func(x): write.call(base, int(x), parts[3]))
+	row.add_child(times)
+	ui._add_label(row, "+", 13, UITheme.DIM)
+	var plus = SpinBox.new()
+	plus.min_value = -99
+	plus.max_value = 99
+	plus.value = parts[3]
+	plus.tooltip_text = "plus"
+	plus.value_changed.connect(func(x): write.call(base, parts[2], int(x)))
+	row.add_child(plus)
 
 # ---------- graph editors (constellations and adventure maps) ----------
 # Draws the drag-and-drop canvas with its toolbar. `link_key` is "requires" (constellations: an arrow from a

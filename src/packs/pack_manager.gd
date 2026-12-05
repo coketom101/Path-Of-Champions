@@ -230,6 +230,14 @@ func export_pack(id, path):
 	var ov = _read("%s/overrides.json" % pack_dir(id))
 	if typeof(ov) == TYPE_DICTIONARY:
 		bundle["overrides"] = ov
+	var images = {}
+	for card in bundle["content"].get("cards", []):
+		var look = card.get("art", {}) if typeof(card) == TYPE_DICTIONARY else {}
+		var img = str(look.get("image", "")) if typeof(look) == TYPE_DICTIONARY else ""
+		if img != "" and Validator.valid_image_path(img) and FileAccess.file_exists("%s/%s" % [pack_dir(id), img]):
+			images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [pack_dir(id), img]))
+	if not images.is_empty():
+		bundle["images"] = images
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	return _write(path, bundle)
 
@@ -262,7 +270,26 @@ func import_pack(path, replace = false):
 		_write("%s/%s.json" % [own_dir(id), kind], {"schema_version": 1, kind: list if typeof(list) == TYPE_ARRAY else []})
 	if typeof(data.get("overrides")) == TYPE_DICTIONARY:
 		_write("%s/overrides.json" % own_dir(id), data["overrides"])
+	_write_images(id, data.get("images", {}))
 	return {"ok": true, "id": id, "error": ""}
+
+# Pictures carried in a pack file (base64, see StudioModel.export_as_pack): only images/<name>.png|jpg|jpeg|webp
+# paths, at most 8 MB, and only bytes that really decode as a picture are written.
+func _write_images(id, images):
+	if typeof(images) != TYPE_DICTIONARY:
+		return
+	var StudioModel = load("res://src/studio/studio_model.gd")
+	for path in images:
+		if not Validator.valid_image_path(path) or typeof(images[path]) != TYPE_STRING:
+			continue
+		var bytes = Marshalls.base64_to_raw(images[path])
+		if bytes.is_empty() or bytes.size() > StudioModel.MAX_IMAGE_BYTES or not StudioModel._is_picture(bytes, str(path).get_extension()):
+			continue
+		DirAccess.make_dir_recursive_absolute("%s/images" % own_dir(id))
+		var f = FileAccess.open("%s/%s" % [own_dir(id), path], FileAccess.WRITE)
+		if f != null:
+			f.store_buffer(bytes)
+			f.close()
 
 # Copies a pack under a new id, renaming its own ids ("old:x" -> "new:x").
 func duplicate_pack(id, new_id):

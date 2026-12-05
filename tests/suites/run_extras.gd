@@ -307,9 +307,10 @@ func test_studio_edits_curses_and_duos():
 		var before = s.model.get_entry(k, id).duplicate(true)
 		s.working["name"] = "Edited " + k
 		s.commit()
-		check(s.model.get_entry(k, id)["name"] == "Edited " + k, "the %s form edits and commits" % k)
+		# a new entry's automatic id follows its name, so read it back from the selection
+		check(s.model.get_entry(k, s.selected)["name"] == "Edited " + k, "the %s form edits and commits" % k)
 		s.on_undo()
-		check(s.model.get_entry(k, id)["name"] == before["name"], "undo works for %s" % k)
+		check(s.model.get_entry(k, s.selected)["name"] == before["name"], "undo works for %s" % k)
 	s.select_kind("curses")
 	s.select_entry("base:curse_early_embers")
 	s.on_duplicate()
