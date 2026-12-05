@@ -44,8 +44,10 @@ func choose(c, p):
 	if c.phase == "mulligan":
 		return {"type": "mulligan", "player": p, "indices": _mulligan(c, p)}
 	if difficulty == "easy" and _slip(c, 3):
+		# A slip on defence is a sloppy block (only blocks its blocker survives), never a free hit for the player:
+		# an AI that lets every attack through feels broken (Thomas, 0.35 playtest).
 		if _defending(c, p):
-			return {"type": "block", "player": p, "blocks": {}}
+			return {"type": "block", "player": p, "blocks": _block_plan(c, p, "safe")}
 		return {"type": "pass", "player": p}
 	if difficulty == "hard":
 		var deep = _choose_hard(c, p)

@@ -277,3 +277,9 @@
 ## Star powers and max-star difficulty (2026-12-05, star uniqueness thread)
 - At level 30 with every star, base champions win 10/10 even on Nightmare: Crown of Ash (enemy strength "weaker"), on main before and after the star pass. Max-star Nightmares are close to auto-wins; the enemy scaling (enemy_scaling.stats_from_powers) needs a retune for that.
 - Still weak at max stars on Nightmare Ashen Road (30 runs): Kaiden 2, Hoshi 3, Kessa 6, Ada 7, Agathe 7 (were as weak before the pass); Eternus 0/10 by design.
+
+## Enemy blocks and Challenger picks (2026-12-05)
+- The Easy AI still chump-blocks only when it is in danger, so a big attacker against a small enemy board often goes
+  through; that is on purpose (Thomas wants to feel powerful). Normal and Hard block as before.
+- The block pause only shows when Auto pass would otherwise resolve the fight at once; with a playable Fast spell
+  you already see the blocks while you decide.

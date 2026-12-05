@@ -1530,3 +1530,24 @@ Thomas, playing Takumi: his 6-star only made another Training Frame, which his 1
 - Engine: Combat broadcasts ally_kills with the killed card; new counts `attackers` (your units in the current attack) and `enemy_hand` (size only).
 - Tests: tests/suites/star_uniqueness.gd (15 tests), six_star.gd follows the new Orla/Hollis/Skarn/Anselm stars.
 - Sims (Nightmare Ashen Road, level 30, all stars, enemy weaker, 10 runs each, before -> after): base 384 -> 384 of 400 (unchanged), Expansion 1 172 -> 211 of 270, Worlds Beyond 138 -> 353 of 600 (median 1 -> 6.5 of 10), Astralab 17 -> 18 of 30. Abaket re-checked at 30 runs: 9 -> 19.
+
+## Enemy blocks and picking a Challenger's target (2026-12-05, thread "Fix enemy blocking and Challenger")
+Thomas (0.35 playtest): "the enemy does not block" and "no way to pick who my Challenger challenges".
+- Why the enemy seemed never to block: the Easy AI (the default) skipped every block on a third of its decisions
+  (its deterministic slip returned no blocks), and with Auto pass on the fight resolved in the same moment the
+  enemy declared its blocks, so a block never stood on screen. Measured over every base champion's adventure with
+  the player attacking with everything (Story, enemies weaker): Easy blocked in 52% of the attacks it could block,
+  57% of those where a blocker survives; now 68% and 94%. Normal is unchanged. Player win rates did not move
+  (80/80 Story, 61 vs 62 of 80 at Normal power), so the game is as beatable as before.
+- AIPlayer: an Easy slip on defence now takes the "safe" block plan (only blocks its blocker survives) instead of
+  none. main.gd: when the enemy has blocked and Auto pass would resolve the fight at once, the blockers stand in the
+  lanes for BLOCK_PAUSE (0.9 s / battle speed) first (block_pause_due, _after_block_pause; not with effects off,
+  Skip or outside the scene tree).
+- Challenger: a unit that can pull an enemy in (Challenger, or any unit against a Vulnerable enemy; never a Titanic
+  one: main.can_pull / challenge_targets) stays picked after you drop or tap it into the attack, with a prompt, the
+  targeting arrow and the pullable enemies marked; tap an enemy to challenge it (tap it again to let it go). Tapping
+  an attacker that is not picked picks it again instead of removing it (a second tap removes it). While you drag
+  it, the enemies it can challenge glow red and the lane says "or on a glowing enemy to challenge it"; dropping on
+  an enemy still challenges it. The open place across from it says "Tap here to challenge an enemy" and picks it.
+- Tests: tests/suites/enemy_blocks_challenge.gd; tools/drag_check.gd now also drags a Challenger and taps/drops onto
+  enemies with real mouse and touch events (0 failures, mouse and touch, 1280x800 and 1778x800).
