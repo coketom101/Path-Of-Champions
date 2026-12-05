@@ -975,7 +975,7 @@ func _relic_tab(body, id):
 	_signature_slot(slot_row, id)
 	for i in range(3):
 		var panel = PanelContainer.new()
-		panel.custom_minimum_size = Vector2(230, 120)
+		panel.custom_minimum_size = Vector2(205, 120)
 		slot_row.add_child(panel)
 		var v = VBoxContainer.new()
 		panel.add_child(v)
@@ -1045,7 +1045,7 @@ func _relic_tab(body, id):
 func _signature_slot(slot_row, id):
 	var panel = PanelContainer.new()
 	panel.name = "SignatureSlot"
-	panel.custom_minimum_size = Vector2(230, 120)
+	panel.custom_minimum_size = Vector2(205, 120)
 	slot_row.add_child(panel)
 	var v = VBoxContainer.new()
 	panel.add_child(v)

@@ -60,7 +60,10 @@ func test_boss_fights_with_its_treasure_and_drops_it():
 	check(db.cards[own]["region"] == "Frostmere", "it favours the adventure's region: " + db.cards[own]["region"])
 	check(run.boss_loot_card(run.current_node()) == own, "the pick is stable")
 	var cfg = run.encounter_config()
-	check(cfg["enemy"].has("cards") and cfg["enemy"]["cards"].has(own), "the treasure is shuffled into the boss's deck")
+	check(cfg["enemy"].get("bottom", []) == [own], "the boss guards its treasure under its deck")
+	var gb = Combat.new(db, 3)
+	gb.setup(cfg)
+	check(gb.players[1]["deck"].back() == own, "at the very bottom")
 	# an ordinary battle carries none
 	var other = AdventureRun.new(db)
 	other.start(ADV, "base:champ_kael", 5)

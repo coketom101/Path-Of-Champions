@@ -595,13 +595,10 @@ func encounter_config():
 		enemy["cards"] = foe["cards"].duplicate()
 	else:
 		enemy["deck"] = foe["deck"]
-	# Boss loot: the boss fights with its legendary treasure shuffled into its deck (steal it, or win it after).
+	# Boss loot: the boss guards its legendary treasure at the bottom of its deck (steal it, or win it after).
 	var loot = boss_loot_card(n) if typeof(fight) != TYPE_DICTIONARY or not fight.has("enemy") else ""
 	if loot != "":
-		if not enemy.has("cards"):
-			enemy["cards"] = db.deck_list(enemy["deck"])
-			enemy.erase("deck")
-		enemy["cards"].append(loot)
+		enemy["bottom"] = [loot]
 	# Encounter starting state: mana gems, spell mana, a fixed hand and a starting board.
 	if foe.has("ai_level") or mut.has("ai_level"):
 		enemy["ai_level"] = foe.get("ai_level", mut.get("ai_level", "normal"))

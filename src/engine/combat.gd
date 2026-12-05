@@ -79,6 +79,8 @@ func setup(config):
 		deck = _with_items(db.materialize_all(deck), s.get("items", []))
 		if not s.get("no_shuffle", false):
 			rng.shuffle(deck)
+		# "bottom": cards placed under the shuffled deck (a boss guards its loot there; steal_card "loot" finds it).
+		deck.append_array(db.materialize_all(s.get("bottom", [])))
 		var pf = PowerFantasy.side(db, config.get("power_fantasy", ""), side, s.get("power", {}), s.get("power_mult", {}))
 		players.append({"nexus": PowerFantasy.scale(int(s.get("nexus", 20)), pf["nexus"]),
 			"max_nexus": PowerFantasy.scale(int(s.get("max_nexus", s.get("nexus", 20))), pf["nexus"]), "pf": pf,
