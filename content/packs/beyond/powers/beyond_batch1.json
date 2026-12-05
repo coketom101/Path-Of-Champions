@@ -701,8 +701,17 @@
       "id": "beyond:star_hayato_2",
       "name": "Patient Guard",
       "rarity": "legendary",
-      "text": "When an ally blocks, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally blocks, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_blocks",
           "effects": [
@@ -762,18 +771,19 @@
     },
     {
       "id": "beyond:star_hayato_5",
-      "name": "Mirror Stance",
+      "name": "Still Water",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally Iai.",
+      "text": "Round Start: Grant your allies +0|+2 this round.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "strongest_ally",
-              "keyword": "beyond:iai",
-              "duration": "permanent"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
             }
           ]
         }
@@ -783,9 +793,9 @@
     },
     {
       "id": "beyond:star_hayato_6",
-      "name": "The Last Downpour",
+      "name": "Iaijutsu",
       "rarity": "legendary",
-      "text": "When an ally blocks, grant it +2|+2.",
+      "text": "When an ally blocks, grant it Quick Attack and +2|+2 this round: it always cuts first.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -795,7 +805,13 @@
               "target": "event_unit",
               "power": 2,
               "health": 2,
-              "duration": "permanent"
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "round"
             }
           ]
         }
@@ -826,8 +842,17 @@
       "id": "beyond:star_chiyo_2",
       "name": "Petal Rain",
       "rarity": "legendary",
-      "text": "When an ally with Blossom dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally with Blossom dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
@@ -873,17 +898,27 @@
     },
     {
       "id": "beyond:star_chiyo_4",
-      "name": "Spring Wind",
+      "name": "Hanami",
       "rarity": "legendary",
-      "text": "Round Start: Summon a Petal Spirit.",
+      "text": "When you summon an ally, grant it Blossom (when it dies, a petal hits the enemy Nexus).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:petal_spirit",
-              "count": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:blossom",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:blossom"
+              }
             }
           ]
         }
@@ -919,20 +954,34 @@
     },
     {
       "id": "beyond:star_chiyo_6",
-      "name": "Hanami",
+      "name": "Thousand Petals",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies Blossom.",
+      "text": "When an ally with Blossom dies, a Petal Spirit blooms in its place and your allies get +1|+0 this round (three times a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "grant_keyword",
+              "op": "summon",
+              "card": "beyond:petal_spirit"
+            },
+            {
+              "op": "buff",
               "target": "all_allies",
-              "keyword": "beyond:blossom",
-              "duration": "permanent"
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",
@@ -961,8 +1010,17 @@
       "id": "beyond:star_kuroha_2",
       "name": "Patient Shadows",
       "rarity": "legendary",
-      "text": "Round Start: Grant the units in your hand +1|+0.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant the units in your hand +1|+0.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -1057,15 +1115,23 @@
       "id": "beyond:star_kuroha_6",
       "name": "Killing Moon",
       "rarity": "legendary",
-      "text": "When you summon an ally with Ambush, deal 1 to the weakest enemy.",
+      "text": "Ambush reaches the throne: when you summon an ally with Ambush, it also deals 1 to the enemy Nexus for every 2 Power it has.",
       "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
             {
               "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "target": "enemy_nexus",
+              "amount": {
+                "div": [
+                  {
+                    "stat": "power",
+                    "of": "event_unit"
+                  },
+                  2
+                ]
+              }
             }
           ],
           "conditions": [

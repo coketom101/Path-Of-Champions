@@ -24,8 +24,17 @@
       "id": "beyond:star_tsubaki_2",
       "name": "Warm Lanterns",
       "rarity": "legendary",
-      "text": "Round End: Heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round End: Heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_end",
           "effects": [
@@ -65,19 +74,32 @@
     },
     {
       "id": "beyond:star_tsubaki_4",
-      "name": "Old Rumours",
+      "name": "Fox Feast",
       "rarity": "legendary",
-      "text": "Game Start: You've already lit 3 Foxfire.",
+      "text": "When an enemy with Foxfire dies, heal your Nexus 2 and draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "foxfire_lit",
-              "amount": 3
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:foxfire"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -121,30 +143,28 @@
     },
     {
       "id": "beyond:star_tsubaki_6",
-      "name": "Wedding Night",
+      "name": "Kitsune Pyre",
       "rarity": "legendary",
-      "text": "Round Start: Light 1 Foxfire on every enemy.",
+      "text": "Round End: The strongest enemy's Foxfire bursts: deal damage equal to its Foxfire to every enemy.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_stacks",
+              "op": "damage",
               "target": "all_enemies",
-              "keyword": "beyond:foxfire",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "foxfire_lit",
-              "amount": 1
+              "amount": {
+                "stacks": "beyond:foxfire",
+                "of": "strongest_enemy"
+              }
             }
           ],
           "conditions": [
             {
               "type": "compare",
               "left": {
-                "count": "enemies"
+                "stacks": "beyond:foxfire",
+                "of": "strongest_enemy"
               },
               "op": ">=",
               "right": 1
@@ -178,8 +198,17 @@
       "id": "beyond:star_hanae_2",
       "name": "Warm Welcome",
       "rarity": "legendary",
-      "text": "When you summon an ally with Serenity, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Serenity, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -227,17 +256,26 @@
     },
     {
       "id": "beyond:star_hanae_4",
-      "name": "Long Patience",
+      "name": "Second Cup",
       "rarity": "legendary",
-      "text": "Game Start: Your allies have already been Serene 2 times.",
+      "text": "Round End: If you didn't attack this round, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "serene",
-              "amount": 2
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "attacks_round",
+                "value": 1
+              }
             }
           ]
         }
@@ -277,19 +315,17 @@
     },
     {
       "id": "beyond:star_hanae_6",
-      "name": "Tea for Everyone",
+      "name": "The Long Ceremony",
       "rarity": "legendary",
-      "text": "Round End: If you didn't attack this round, grant your allies +1|+0.",
+      "text": "Each round you don't attack adds 1 Calm; attacking pours it out. At 5 Calm, the ceremony is complete and your opponent bows out: you win.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "add_counter",
+              "counter": "calm",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -300,6 +336,46 @@
                 "counter": "attacks_round",
                 "value": 1
               }
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "calm",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "calm"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "attacks_round",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the long ceremony"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "calm",
+              "value": 5
             }
           ]
         }
@@ -373,17 +449,40 @@
     },
     {
       "id": "beyond:star_kenzo_4",
-      "name": "Sixty Years",
+      "name": "Graft the Cutting",
       "rarity": "legendary",
-      "text": "Game Start: You've already Pruned 2 times.",
+      "text": "When you summon an ally with 2 or more Health, Prune it (deal 1 to it, then grant it +1|+2).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            },
             {
               "op": "add_counter",
               "counter": "pruned",
-              "amount": 2
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
@@ -416,31 +515,30 @@
     },
     {
       "id": "beyond:star_kenzo_6",
-      "name": "The Garden Grows",
+      "name": "Thousand-Year Tree",
       "rarity": "legendary",
-      "text": "Round Start: Prune your weakest ally.",
+      "text": "When an ally survives damage, grant it +2|+2 and Regeneration (three times a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_survives_damage",
           "effects": [
             {
-              "op": "damage",
-              "target": "weakest_ally",
-              "amount": 1
-            },
-            {
               "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
+              "target": "event_unit",
+              "power": 2,
               "health": 2,
               "duration": "permanent"
             },
             {
-              "op": "add_counter",
-              "counter": "pruned",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "regeneration",
+              "duration": "permanent"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",

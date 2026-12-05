@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Practised Hand",
+          "name": "4 Stars: Bleeding Ink",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Long Practice",
+          "name": "4 Stars: The Band Plays On",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -333,7 +333,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Festival of Storms",
+          "name": "6 Stars: Storm Festival",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Known Winds",
+          "name": "4 Stars: Sky Roads",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Gale Season",
+          "name": "6 Stars: Divine Wind",
           "kind": "star",
           "star": 6,
           "x": 5,

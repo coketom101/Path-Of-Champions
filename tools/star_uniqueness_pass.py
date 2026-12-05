@@ -342,6 +342,88 @@ star("beyond:star_seskra_6", "Spore Burst", "When an infested enemy dies, it bur
      "a round). Plagues spread.", [ab("enemy_dies", [dmg("all_enemies", 1)], [has_kw("beyond:infest")], per_round=3)])
 
 
+# ========================================================================================= The Moonward Isles
+NO_ATTACK = not_(at_least("attacks_round", 1))
+
+# Hayato Kirisame (Iai: blocks)
+star("beyond:star_hayato_2", "Patient Guard", "Game Start: Gain 1 mana gem. When an ally blocks, heal your Nexus 1.",
+     [gem_game_start(), ab("ally_blocks", [heal("own_nexus", 1)])])
+star("beyond:star_hayato_5", "Still Water", "Round Start: Grant your allies +0|+2 this round.",
+     [ab("round_start", [temp("all_allies", 0, 2)])])
+star("beyond:star_hayato_6", "Iaijutsu", "When an ally blocks, grant it Quick Attack and +2|+2 this round: it always "
+     "cuts first.", [ab("ally_blocks", [temp("event_unit", 2, 2), grant("event_unit", "quick_attack", "round")])])
+# Chiyo Hanabira (Blossom petals)
+star("beyond:star_chiyo_2", "Petal Rain", "Game Start: Gain 1 mana gem. When an ally with Blossom dies, heal your "
+     "Nexus 1.", [gem_game_start(), ab("ally_dies", [heal("own_nexus", 1)], [has_kw("beyond:blossom")])])
+star("beyond:star_chiyo_4", "Hanami", "When you summon an ally, grant it Blossom (when it dies, a petal hits the "
+     "enemy Nexus).", [ab("ally_summoned", [grant("event_unit", "beyond:blossom")], [not_(has_kw("beyond:blossom"))])])
+star("beyond:star_chiyo_6", "Thousand Petals", "When an ally with Blossom dies, a Petal Spirit blooms in its place and "
+     "your allies get +1|+0 this round (three times a round).",
+     [ab("ally_dies", [summon("beyond:petal_spirit"), temp("all_allies", 1, 0)], [has_kw("beyond:blossom")], per_round=3)])
+# Kuroha (Lurk + Ambush)
+star("beyond:star_kuroha_2", "Patient Shadows", "Game Start: Gain 1 mana gem. Round Start: Grant the units in your hand "
+     "+1|+0.", [gem_game_start(), ab("round_start", [op("buff_hand", cards="hand_units", power=1, health=0)])])
+star("beyond:star_kuroha_6", "Killing Moon", "Ambush reaches the throne: when you summon an ally with Ambush, it also "
+     "deals 1 to the enemy Nexus for every 2 Power it has.",
+     [ab("ally_summoned", [dmg("enemy_nexus", {"div": [{"stat": "power", "of": "event_unit"}, 2]})],
+         [has_kw("beyond:ambush")])])
+# Tomoe Shirasagi (Duel)
+star("beyond:star_tomoe_2", "Honoured Victor", "Game Start: Gain 1 mana gem. When an ally wins a duel, heal your Nexus 1.",
+     [gem_game_start(), ab("ally_wins_duel", [heal("own_nexus", 1)])])
+star("beyond:star_tomoe_6", "The Thousand Duels", "When an ally wins a duel, it bows and challenges the next one: it "
+     "duels the weakest enemy (twice a round).",
+     [ab("ally_wins_duel", [op("duel", target="weakest_enemy", fighter="event_unit")], [cmp(N("enemies"), ">=", 1)],
+         per_round=2)])
+# Sumi Kurogane (Inked, Ink Sketches)
+star("beyond:star_sumi_2", "Wet Ink", "Game Start: Gain 1 mana gem. When you summon an Ink Sketch, grant it +1|+0.",
+     [gem_game_start(), ab("ally_summoned", [buff("event_unit", 1, 0)], [card_is("beyond:ink_sketch")])])
+star("beyond:star_sumi_4", "Bleeding Ink", "When you summon an ally, grant it Inked (it grows +1|+0 whenever you cast "
+     "a spell).", [ab("ally_summoned", [grant("event_unit", "beyond:inked")], [not_(has_kw("beyond:inked"))])])
+star("beyond:star_sumi_6", "Masterwork", "Sumi's sketches come alive: when you summon an Ink Sketch, it becomes an Ink "
+     "Tiger (twice a round).", [ab("ally_summoned", [op("transform", target="event_unit", card="beyond:ink_tiger")],
+                                   [card_is("beyond:ink_sketch")], per_round=2)])
+# Daigo Raiko (Drumbeat)
+star("beyond:star_daigo_2", "Steady Rhythm", "Game Start: Gain 1 mana gem. When you summon an ally, Beat 1 on it.",
+     [gem_game_start(), ab("ally_summoned", [stacks("event_unit", "beyond:drumbeat", 1)])])
+star("beyond:star_daigo_4", "The Band Plays On", "When an ally attacks, Beat 1 on every ally (once a round).",
+     [ab("ally_attacks", [stacks("all_allies", "beyond:drumbeat", 1)], per_round=1)])
+star("beyond:star_daigo_6", "Storm Festival", "Round Start: If you have 3 or more allies, the festival marches: Rally "
+     "(you may attack again).", [ab("round_start", [op("rally")], [cmp(N("allies"), ">=", 3)])])
+# Hisoka Tsumuji (Gust)
+star("beyond:star_hisoka_2", "Tailwind", "Game Start: Gain 1 mana gem. When you summon an Elusive ally, grant it +1|+0.",
+     [gem_game_start(), ab("ally_summoned", [buff("event_unit", 1, 0)], [has_kw("elusive")])])
+star("beyond:star_hisoka_4", "Sky Roads", "When you summon an Elusive ally, draw 1 (once a round).",
+     [ab("ally_summoned", [draw(1)], [has_kw("elusive")], per_round=1)])
+star("beyond:star_hisoka_6", "Divine Wind", "Round Start: Gust the strongest enemy too (it's blown back to its owner's "
+     "hand).", [ab("round_start", [op("recall", target="strongest_enemy"), counter("gusted", 1)],
+                   [cmp(N("enemies"), ">=", 1)])])
+# Tsubaki (Foxfire)
+star("beyond:star_tsubaki_2", "Warm Lanterns", "Game Start: Gain 1 mana gem. Round End: Heal your Nexus 1.",
+     [gem_game_start(), ab("round_end", [heal("own_nexus", 1)])])
+star("beyond:star_tsubaki_4", "Fox Feast", "When an enemy with Foxfire dies, heal your Nexus 2 and draw 1 (once a round).",
+     [ab("enemy_dies", [heal("own_nexus", 2), draw(1)], [has_kw("beyond:foxfire")], per_round=1)])
+star("beyond:star_tsubaki_6", "Kitsune Pyre", "Round End: The strongest enemy's Foxfire bursts: deal damage equal to its "
+     "Foxfire to every enemy.", [ab("round_end", [dmg("all_enemies", {"stacks": "beyond:foxfire", "of": "strongest_enemy"})],
+                                    [cmp({"stacks": "beyond:foxfire", "of": "strongest_enemy"}, ">=", 1)])])
+# Hanae Shizuka (Serenity)
+star("beyond:star_hanae_2", "Warm Welcome", "Game Start: Gain 1 mana gem. When you summon an ally with Serenity, grant "
+     "it +0|+1.", [gem_game_start(), ab("ally_summoned", [buff("event_unit", 0, 1)], [has_kw("beyond:serenity")])])
+star("beyond:star_hanae_4", "Second Cup", "Round End: If you didn't attack this round, draw 1.",
+     [ab("round_end", [draw(1)], [NO_ATTACK])])
+star("beyond:star_hanae_6", "The Long Ceremony", "Each round you don't attack adds 1 Calm; attacking pours it out. At 5 "
+     "Calm, the ceremony is complete and your opponent bows out: you win.",
+     [ab("round_end", [counter("calm", 1)], [NO_ATTACK]),
+      ab("round_end", [counter("calm", {"sub": [0, C("calm")]})], [at_least("attacks_round", 1)]),
+      ab("round_end", [op("win_game", reason="the long ceremony")], [at_least("calm", 5)])])
+# Kenzo Matsuda (Prune)
+star("beyond:star_kenzo_4", "Graft the Cutting", "When you summon an ally with 2 or more Health, Prune it (deal 1 to it, "
+     "then grant it +1|+2).", [ab("ally_summoned", [dmg("event_unit", 1), buff("event_unit", 1, 2), counter("pruned", 1)],
+                                  [cmp({"stat": "health", "of": "event_unit"}, ">=", 2)])])
+star("beyond:star_kenzo_6", "Thousand-Year Tree", "When an ally survives damage, grant it +2|+2 and Regeneration (three "
+     "times a round).", [ab("ally_survives_damage", [buff("event_unit", 2, 2), grant("event_unit", "regeneration")],
+                            per_round=3)])
+
+
 # ------------------------------------------------------------------------------------------------- apply
 def _files(kind):
     out = []

@@ -177,8 +177,17 @@
       "id": "beyond:star_tomoe_2",
       "name": "Honoured Victor",
       "rarity": "legendary",
-      "text": "When an ally wins a duel, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally wins a duel, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_wins_duel",
           "effects": [
@@ -260,21 +269,32 @@
     },
     {
       "id": "beyond:star_tomoe_6",
-      "name": "The Crane's Lesson",
+      "name": "The Thousand Duels",
       "rarity": "legendary",
-      "text": "When an ally wins a duel, grant your other allies +1|+0.",
+      "text": "When an ally wins a duel, it bows and challenges the next one: it duels the weakest enemy (twice a round).",
       "abilities": [
         {
           "trigger": "ally_wins_duel",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "duel",
+              "target": "weakest_enemy",
+              "fighter": "event_unit"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",

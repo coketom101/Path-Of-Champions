@@ -744,7 +744,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Mirror Stance",
+          "name": "5 Stars: Still Water",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -767,7 +767,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Last Downpour",
+          "name": "6 Stars: Iaijutsu",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -935,7 +935,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Spring Wind",
+          "name": "4 Stars: Hanami",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -984,7 +984,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Hanami",
+          "name": "6 Stars: Thousand Petals",
           "kind": "star",
           "star": 6,
           "x": 5,
