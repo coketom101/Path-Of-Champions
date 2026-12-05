@@ -1116,7 +1116,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_tibbet",
+            "deck": "base:foe_starter_tibbet",
             "nexus": 13,
             "personality": "midrange",
             "powers": [
@@ -4956,7 +4956,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_caius",
+            "deck": "base:foe_starter_caius",
             "nexus": 18,
             "personality": "combo",
             "powers": [
@@ -6296,7 +6296,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_sorvane",
+            "deck": "base:foe_starter_sorvane",
             "nexus": 18,
             "personality": "aggressive",
             "powers": [
@@ -8840,7 +8840,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_grask",
+            "deck": "base:foe_starter_grask",
             "nexus": 22,
             "personality": "aggressive",
             "powers": [
@@ -11585,7 +11585,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_oren",
+            "deck": "base:foe_starter_oren",
             "nexus": 22,
             "personality": "boss",
             "powers": [

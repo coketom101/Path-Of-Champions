@@ -1011,7 +1011,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_varek",
+            "deck": "base:foe_starter_varek",
             "nexus": 18,
             "personality": "aggressive",
             "powers": [
@@ -7129,7 +7129,7 @@
           },
           "secret_boss": true,
           "enemy": {
-            "deck": "base:starter_varek",
+            "deck": "base:foe_starter_varek",
             "nexus": 18,
             "personality": "boss",
             "powers": [

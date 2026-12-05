@@ -273,6 +273,25 @@
       }
     },
     {
+      "id": "base:foe_starter_tibbet",
+      "name": "Moorwhistle (enemy)",
+      "champion": "base:tibbet",
+      "format": "enemy",
+      "cards": {
+        "base:tibbet": 2,
+        "base:burrow_scout": 1,
+        "base:whistle_up": 3,
+        "base:burrow_warren": 2,
+        "base:thicket_elder": 2,
+        "base:swarming_bite": 2,
+        "base:forward_march": 2,
+        "base:bramble_shrew": 3,
+        "base:warren_matriarch": 2,
+        "base:shared_supper": 3,
+        "base:hedge_wisp": 3
+      }
+    },
+    {
       "id": "base:foe_starter_tova",
       "name": "Reedmarsh (enemy)",
       "champion": "base:tova",
