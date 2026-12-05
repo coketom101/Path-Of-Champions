@@ -92,6 +92,8 @@ def write_logos(assets_dir, icon=ROOT / "assets/logo/emblem_512.png", small_icon
 	"""Tile logos from the Realmsworn emblem (tools/art/logo/make_logo.py); the small tiles use its simpler drawing."""
 	from PIL import Image
 	assets_dir.mkdir(parents=True, exist_ok=True)
+	if not Path(icon).is_file():
+		icon = ROOT / "assets/icon.png"
 	src = Image.open(icon).convert("RGBA")
 	small = Image.open(small_icon).convert("RGBA") if Path(small_icon).is_file() else src
 	for name, (w, h) in LOGOS.items():
