@@ -24,8 +24,17 @@
       "id": "beyond:star_mae_2",
       "name": "Steady Hand",
       "rarity": "legendary",
-      "text": "When you summon a Quickdraw ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon a Quickdraw ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -73,17 +82,23 @@
     },
     {
       "id": "beyond:star_mae_4",
-      "name": "Notched Grip",
+      "name": "Trick Shot",
       "rarity": "legendary",
-      "text": "Game Start: Quickdraw has already fired 2 times.",
+      "text": "When you summon a Quickdraw ally, it also fires at the enemy Nexus (deal 1).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "shots",
-              "amount": 2
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:quickdraw"
             }
           ]
         }
@@ -113,24 +128,27 @@
     },
     {
       "id": "beyond:star_mae_6",
-      "name": "Six Chambers",
+      "name": "Itchy Trigger Finger",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the weakest enemy twice.",
+      "text": "When your opponent plays a card, Mae fires: deal 2 to the weakest enemy and 1 to the enemy Nexus (three times a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "enemy_plays",
           "effects": [
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "damage",
-              "target": "weakest_enemy",
+              "target": "enemy_nexus",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",
@@ -202,19 +220,31 @@
     },
     {
       "id": "beyond:star_wren_4",
-      "name": "Broken In",
+      "name": "Cattle Drive",
       "rarity": "legendary",
-      "text": "Game Start: Stampede has already charged 1 time.",
+      "text": "When you attack with 3 or more allies, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "stampedes",
+              "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attackers"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -244,19 +274,29 @@
     },
     {
       "id": "beyond:star_wren_6",
-      "name": "Dust Cloud",
+      "name": "Thunder of the Plains",
       "rarity": "legendary",
-      "text": "When you attack, grant your attackers +1|+0 this round.",
+      "text": "When you attack, your attackers get Overwhelm this round. The first time an ally strikes the enemy Nexus each round, Rally.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "buff",
+              "op": "grant_keyword",
               "target": "attacking_allies",
-              "power": 1,
-              "health": 0,
+              "keyword": "overwhelm",
               "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "rally"
             }
           ],
           "restriction": {
@@ -290,8 +330,17 @@
       "id": "beyond:star_odessa_2",
       "name": "Antivenom",
       "rarity": "legendary",
-      "text": "Round Start: Heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -331,19 +380,32 @@
     },
     {
       "id": "beyond:star_odessa_4",
-      "name": "Old Bites",
+      "name": "Milking the Fangs",
       "rarity": "legendary",
-      "text": "Game Start: You've already given 2 Venom.",
+      "text": "When an enemy with Venom dies, draw 1 and heal your Nexus 2 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "envenomed",
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 2
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:venom"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -380,23 +442,38 @@
     },
     {
       "id": "beyond:star_odessa_6",
-      "name": "Nest",
+      "name": "Paralysing Venom",
       "rarity": "legendary",
-      "text": "Round Start: Give all enemies 1 Venom.",
+      "text": "Round Start: If the strongest enemy has 2 or more Venom, it's paralysed: Stun it and give it 2 more Venom.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
               "op": "add_stacks",
-              "target": "all_enemies",
+              "target": "strongest_enemy",
               "keyword": "beyond:venom",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_counter",
-              "counter": "envenomed",
-              "amount": 1
+              "counter": "venom_given",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "beyond:venom",
+                "of": "strongest_enemy"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
@@ -427,8 +504,17 @@
       "id": "beyond:star_hosea_2",
       "name": "Company Town",
       "rarity": "legendary",
-      "text": "Round Start: Heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -468,17 +554,27 @@
     },
     {
       "id": "beyond:star_hosea_4",
-      "name": "Surveyed Route",
+      "name": "Express Line",
       "rarity": "legendary",
-      "text": "Game Start: You've already laid 1 track.",
+      "text": "When you play a unit that costs 5 or more, draw 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "track",
+              "op": "draw",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 5
             }
           ]
         }
@@ -488,31 +584,6 @@
     },
     {
       "id": "beyond:star_hosea_5",
-      "name": "Freight Line",
-      "rarity": "legendary",
-      "text": "Round Start: The costliest card in your hand costs 1 less.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "reduce_cost",
-              "cards": "costliest_hand_card",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "track",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "beyond:champ_hosea"
-    },
-    {
-      "id": "beyond:star_hosea_6",
       "name": "Full Steam",
       "rarity": "legendary",
       "text": "When you summon a unit that costs 5 or more, grant it +2|+2.",
@@ -537,6 +608,48 @@
               },
               "op": ">=",
               "right": 5
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hosea"
+    },
+    {
+      "id": "beyond:star_hosea_6",
+      "name": "Runaway Train",
+      "rarity": "legendary",
+      "text": "When you summon a unit that costs 6 or more, it smashes through: deal damage equal to its Power to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "event_unit"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 6
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

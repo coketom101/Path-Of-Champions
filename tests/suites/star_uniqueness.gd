@@ -154,3 +154,51 @@ func test_stars_velorrun_black_hole_chains():
 	check(gm.players[1]["nexus"] <= nexus - 2, "6-star: a collapse hits the enemy Nexus")
 	check(gm.find_unit(b["uid"]) == null, "and Crushes the next enemy into collapse too")
 	completed = true
+
+func test_stars_ashfall_capstones():
+	var d = runner.bundled_db()
+	# Grady: every follower you summon gets a bomb.
+	var gm = game(d, ["beyond:star_grady_6"])
+	check(play(gm, "base:recruit"), "recruit played")
+	gm._settle()
+	var u = gm.players[0]["board"][0]
+	check(gm.stacks_of(u, "beyond:fuse") == 3, "6-star: Fuse 3 strapped on: " + str(gm.stacks_of(u, "beyond:fuse")))
+	# Hosea: a 6-cost unit smashes the strongest enemy.
+	gm = game(d, ["beyond:star_hosea_6"])
+	var foe = put(gm, 1, "base:recruit")
+	check(play(gm, "beyond:iron_horse"), "Iron Horse played")
+	gm._settle()
+	check(gm.find_unit(foe["uid"]) == null, "6-star: the train runs the enemy over")
+	# Hettie: the third Tonic in a round powers everyone up.
+	gm = game(d, ["beyond:star_hettie_6"])
+	var ally = put(gm, 0, "base:recruit")
+	var p0 = gm.power_of(ally)
+	var tonics = d.cards.values().filter(func(c): return c.get("subtypes", []).has("tonic") and c.get("target", null) == null)
+	check(tonics.size() >= 1, "a Tonic with no target: " + str(tonics.size()))
+	for i in range(3):
+		check(play(gm, tonics[0]["id"]), "Tonic %d" % (i + 1))
+		gm._settle()
+	check(gm.power_of(ally) >= p0 + 2 and gm.has_kw(ally, "quick_attack"), "6-star: +2|+2 and Quick Attack after 3 Tonics")
+	# Odessa: a Venomous strongest enemy is Stunned at Round Start.
+	gm = game(d, ["beyond:star_odessa_6"])
+	var snake = put(gm, 1, "base:duelist")
+	gm.add_stacks(snake, "beyond:venom", 2)
+	runner.end_round(gm)
+	gm._settle()
+	check(snake.get("stunned", false), "6-star: paralysed")
+	check(gm.stacks_of(snake, "beyond:venom") == 4, "and 2 more Venom: " + str(gm.stacks_of(snake, "beyond:venom")))
+	completed = true
+
+func test_stars_wren_counts_attackers():
+	var d = runner.bundled_db()
+	var gm = game(d, ["beyond:star_wren_4"])
+	var a = put(gm, 0, "base:recruit")
+	var b = put(gm, 0, "base:recruit")
+	var c = put(gm, 0, "base:recruit")
+	gm.priority = 0
+	gm.players[0]["attack_token"] = true
+	var hand = gm.players[0]["hand"].size()
+	check(gm.apply({"type": "attack", "player": 0, "attackers": [{"attacker": a["uid"]}, {"attacker": b["uid"]}, {"attacker": c["uid"]}]}), "three attack")
+	gm._settle()
+	check(gm.players[0]["hand"].size() == hand + 1, "4-star: attacking with 3 draws 1")
+	completed = true

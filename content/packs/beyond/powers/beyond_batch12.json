@@ -24,8 +24,17 @@
       "id": "beyond:star_ezra_2",
       "name": "Iron Cuffs",
       "rarity": "legendary",
-      "text": "When you capture an enemy, grant the captor +0|+2.",
+      "text": "Game Start: Gain 1 mana gem. When you capture an enemy, grant the captor +0|+2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "you_capture",
           "effects": [
@@ -67,19 +76,32 @@
     },
     {
       "id": "beyond:star_ezra_4",
-      "name": "Known to the Law",
+      "name": "Bail Money",
       "rarity": "legendary",
-      "text": "Game Start: You've already captured 1 enemy.",
+      "text": "When you capture an enemy, grant the captor Tough and gain 1 adventure gold (up to 5 a battle).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "you_capture",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "units_captured",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_game": 5
+          }
         }
       ],
       "kind": "star_power",
@@ -109,19 +131,35 @@
     },
     {
       "id": "beyond:star_ezra_6",
-      "name": "Law of the Land",
+      "name": "Martial Law",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "text": "Round Start: Your strongest ally captures the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "capture",
+              "target": "strongest_enemy",
+              "holder": "strongest_ally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -195,17 +233,25 @@
     },
     {
       "id": "beyond:star_grady_4",
-      "name": "Old Scars",
+      "name": "Short Fuse",
       "rarity": "legendary",
-      "text": "Game Start: 1 ally has already exploded.",
+      "text": "When you summon an ally with Fuse, grant it +2|+0 (bigger bangs).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "blasts",
-              "amount": 1
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:fuse"
             }
           ]
         }
@@ -235,17 +281,40 @@
     },
     {
       "id": "beyond:star_grady_6",
-      "name": "Chain Reaction",
+      "name": "Everything Explodes",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to all enemies.",
+      "text": "When you summon a follower without Fuse, strap a bomb to it: give it Fuse 3 and +1|+0. In three rounds it explodes for its Power on the strongest enemy and the enemy Nexus.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "damage",
-              "target": "all_enemies",
-              "amount": 1
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:fuse",
+              "amount": 3
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:fuse"
+              }
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_champion"
+              }
             }
           ]
         }
@@ -276,10 +345,19 @@
       "id": "beyond:star_jed_2",
       "name": "Fool's Gold",
       "rarity": "legendary",
-      "text": "When you play a Gold Nugget, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When you play a Gold Nugget, heal your Nexus 1.",
       "abilities": [
         {
-          "trigger": "card_played",
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
           "effects": [
             {
               "op": "heal",
@@ -323,19 +401,45 @@
     },
     {
       "id": "beyond:star_jed_4",
-      "name": "Old Claim",
+      "name": "Boomtown",
       "rarity": "legendary",
-      "text": "Game Start: You've already dug up 1 Gold Nugget.",
+      "text": "When you play a Gold Nugget, draw 1 (once a round) and gain 1 adventure gold (up to 5 a battle).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "nuggets",
+              "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ],
+          "restriction": {
+            "per_game": 5
+          }
         }
       ],
       "kind": "star_power",
@@ -373,14 +477,41 @@
       "id": "beyond:star_jed_6",
       "name": "Gold Fever",
       "rarity": "legendary",
-      "text": "Round Start: Create a Gold Nugget in hand.",
+      "text": "When you play a Gold Nugget, deal 1 to the enemy Nexus. When you've dug up 20 Gold Nuggets in a battle, you buy out the whole frontier: you win.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "create",
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
               "card": "beyond:gold_nugget"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "you bought the frontier"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "nuggets",
+              "value": 20
             }
           ]
         }

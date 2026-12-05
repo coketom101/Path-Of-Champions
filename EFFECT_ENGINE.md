@@ -79,7 +79,7 @@ Anywhere a number is expected (amount, power, health, count, times, compare side
 5
 {"counter": "vow_kills"}                      // this battle; built-in counters: cards_played, cards_played_round, enemy_cards_played, enemy_cards_played_round (the _round ones reset at Round Start; 0.23), ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks
 {"counter": "blood_tithes", "scope": "adventure"}   // kept across battles in an adventure (also: encounters_won)
-{"count": "allies"}                           // allies, enemies, hand, deck, enemy_deck, landmarks, equipped_allies, dead_allies, spell_mana, mana, gems
+{"count": "allies"}                           // allies, enemies, hand, deck, enemy_deck, landmarks, equipped_allies, dead_allies, spell_mana, mana, gems, attackers (your units in the current attack)
 {"stat": "health", "of": "chosen"}            // power or health of a target
 {"round": true}   {"nexus": "own"}   {"random": [1, 3]}
 {"event_cost": true}                          // cost of the event card (discarded, played, cast or created card); 0 without one

@@ -424,6 +424,98 @@ star("beyond:star_kenzo_6", "Thousand-Year Tree", "When an ally survives damage,
                             per_round=3)])
 
 
+# ======================================================================================= The Ashfall Frontier
+TONIC = {"type": "event_card_subtype", "subtype": "tonic"}
+NUGGET = card_is("beyond:gold_nugget")
+FIRE_ROUNDS = op("spend_stacks", target="all_allies", keyword="beyond:rounds", effects=[
+    op("repeat", times={"spent": True}, effects=[dmg("random_enemy", 1), counter("shots_fired", 1)])])
+
+# Silas Crowe (Rounds)
+star("beyond:star_silas_2", "Steady Aim", "Game Start: Gain 1 mana gem. Round Start: Load 1 on your strongest ally.",
+     [gem_game_start(), ab("round_start", [stacks("strongest_ally", "beyond:rounds", 1)])])
+star("beyond:star_silas_6", "Six-Shooter Sunset", "Round End: Your allies fire every Round they hold (each deals 1 to a "
+     "random enemy).", [ab("round_end", [FIRE_ROUNDS], [cmp(N("enemies"), ">=", 1)])])
+# Ada Vance (Bounty)
+star("beyond:star_ada_2", "Reward Money", "Game Start: Gain 1 mana gem. When a Bounty enemy dies, gain 1 adventure gold.",
+     [gem_game_start(), ab("enemy_dies", [op("gain_gold", amount=1)], [has_kw("beyond:bounty")])])
+star("beyond:star_ada_6", "The Posse Rides Again", "When a Bounty enemy dies, post a Bounty on the strongest enemy and "
+     "Rally (once a round).", [ab("enemy_dies", [grant("strongest_enemy", "beyond:bounty"), grant("strongest_enemy", "vulnerable"),
+                                                 op("rally")], [has_kw("beyond:bounty")], per_round=1)])
+# Hettie Brine (Tonics)
+star("beyond:star_hettie_2", "Repeat Customer", "Game Start: Gain 1 mana gem. When you drink a Tonic, grant your "
+     "strongest ally +1|+0.", [gem_game_start(), ab("spell_cast", [buff("strongest_ally", 1, 0)], [TONIC])])
+star("beyond:star_hettie_4", "Snake Oil Discount", "When you Brew a Tonic, it costs 0.",
+     [ab("card_created", [op("reduce_cost", cards="newest_hand_card", amount=1)], [TONIC])])
+star("beyond:star_hettie_6", "Bottled Lightning", "When you drink your third Tonic in a round, your allies get +2|+2, "
+     "Overwhelm and Quick Attack this round.",
+     [ab("round_start", [counter("tonics_round", {"sub": [0, C("tonics_round")]})]),
+      ab("spell_cast", [counter("tonics_round", 1)], [TONIC]),
+      ab("spell_cast", [temp("all_allies", 2, 2), grant("all_allies", "overwhelm", "round"),
+                        grant("all_allies", "quick_attack", "round")], [TONIC, cmp(C("tonics_round"), "==", 3)])])
+# Ezra Thorne (Lockup: capture)
+star("beyond:star_ezra_2", "Iron Cuffs", "Game Start: Gain 1 mana gem. When you capture an enemy, grant the captor "
+     "+0|+2.", [gem_game_start(), ab("you_capture", [buff("event_unit", 0, 2)])])
+star("beyond:star_ezra_4", "Bail Money", "When you capture an enemy, grant the captor Tough and gain 1 adventure gold "
+     "(up to 5 a battle).", [ab("you_capture", [grant("event_unit", "tough")]),
+                             ab("you_capture", [op("gain_gold", amount=1)], per_game=5)])
+star("beyond:star_ezra_6", "Martial Law", "Round Start: Your strongest ally captures the strongest enemy.",
+     [ab("round_start", [op("capture", target="strongest_enemy", holder="strongest_ally")],
+         [cmp(N("enemies"), ">=", 1), cmp(N("allies"), ">=", 1)])])
+# Grady Burke (Fuse)
+star("beyond:star_grady_4", "Short Fuse", "When you summon an ally with Fuse, grant it +2|+0 (bigger bangs).",
+     [ab("ally_summoned", [buff("event_unit", 2, 0)], [has_kw("beyond:fuse")])])
+star("beyond:star_grady_6", "Everything Explodes", "When you summon a follower without Fuse, strap a bomb to it: give it "
+     "Fuse 3 and +1|+0. In three rounds it explodes for its Power on the strongest enemy and the enemy Nexus.",
+     [ab("ally_summoned", [stacks("event_unit", "beyond:fuse", 3), buff("event_unit", 1, 0)],
+         [not_(has_kw("beyond:fuse")), not_({"type": "event_unit_is_champion"})])])
+# Jed Cole (Prospect: Gold Nuggets)
+star("beyond:star_jed_2", "Fool's Gold", "Game Start: Gain 1 mana gem. When you play a Gold Nugget, heal your Nexus 1.",
+     [gem_game_start(), ab("spell_cast", [heal("own_nexus", 1)], [NUGGET])])
+star("beyond:star_jed_4", "Boomtown", "When you play a Gold Nugget, draw 1 (once a round) and gain 1 adventure gold (up "
+     "to 5 a battle).", [ab("spell_cast", [draw(1)], [NUGGET], per_round=1),
+                         ab("spell_cast", [op("gain_gold", amount=1)], [NUGGET], per_game=5)])
+star("beyond:star_jed_6", "Gold Fever", "When you play a Gold Nugget, deal 1 to the enemy Nexus. When you've dug up 20 "
+     "Gold Nuggets in a battle, you buy out the whole frontier: you win.",
+     [ab("spell_cast", [dmg("enemy_nexus", 1)], [NUGGET]),
+      ab("spell_cast", [op("win_game", reason="you bought the frontier")], [NUGGET, at_least("nuggets", 20)])])
+# Mae Holloway (Quickdraw)
+star("beyond:star_mae_2", "Steady Hand", "Game Start: Gain 1 mana gem. When you summon a Quickdraw ally, grant it +0|+1.",
+     [gem_game_start(), ab("ally_summoned", [buff("event_unit", 0, 1)], [has_kw("beyond:quickdraw")])])
+star("beyond:star_mae_4", "Trick Shot", "When you summon a Quickdraw ally, it also fires at the enemy Nexus (deal 1).",
+     [ab("ally_summoned", [dmg("enemy_nexus", 1)], [has_kw("beyond:quickdraw")])])
+star("beyond:star_mae_6", "Itchy Trigger Finger", "When your opponent plays a card, Mae fires: deal 2 to the weakest "
+     "enemy and 1 to the enemy Nexus (three times a round).",
+     [ab("enemy_plays", [dmg("weakest_enemy", 2), dmg("enemy_nexus", 1)], per_round=3)])
+# Wren Calloway (Stampede)
+star("beyond:star_wren_4", "Cattle Drive", "When you attack with 3 or more allies, draw 1.",
+     [ab("ally_attacks", [draw(1)], [cmp({"count": "attackers"}, ">=", 3)], per_round=1)])
+star("beyond:star_wren_6", "Thunder of the Plains", "When you attack, your attackers get Overwhelm this round. The first "
+     "time an ally strikes the enemy Nexus each round, Rally.",
+     [ab("ally_attacks", [grant("attacking_allies", "overwhelm", "round")], per_round=1),
+      ab("ally_strikes_nexus", [op("rally")], per_round=1)])
+# Odessa Wick (Venom)
+star("beyond:star_odessa_2", "Antivenom", "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
+     [gem_game_start(), ab("round_start", [heal("own_nexus", 1)])])
+star("beyond:star_odessa_4", "Milking the Fangs", "When an enemy with Venom dies, draw 1 and heal your Nexus 2 (once a "
+     "round).", [ab("enemy_dies", [draw(1), heal("own_nexus", 2)], [has_kw("beyond:venom")], per_round=1)])
+star("beyond:star_odessa_6", "Paralysing Venom", "Round Start: If the strongest enemy has 2 or more Venom, it's "
+     "paralysed: Stun it and give it 2 more Venom.",
+     [ab("round_start", [op("stun", target="strongest_enemy"), stacks("strongest_enemy", "beyond:venom", 2),
+                         counter("venom_given", 2)],
+         [cmp({"stacks": "beyond:venom", "of": "strongest_enemy"}, ">=", 2)])])
+# Hosea Grant (Rails)
+star("beyond:star_hosea_2", "Company Town", "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
+     [gem_game_start(), ab("round_start", [heal("own_nexus", 1)])])
+star("beyond:star_hosea_4", "Express Line", "When you play a unit that costs 5 or more, draw 1.",
+     [ab("ally_summoned", [draw(1)], [cmp({"stat": "cost", "of": "event_unit"}, ">=", 5)])])
+star("beyond:star_hosea_5", "Full Steam", "When you summon a unit that costs 5 or more, grant it +2|+2.",
+     [ab("ally_summoned", [buff("event_unit", 2, 2)], [cmp({"stat": "cost", "of": "event_unit"}, ">=", 5)])])
+star("beyond:star_hosea_6", "Runaway Train", "When you summon a unit that costs 6 or more, it smashes through: deal "
+     "damage equal to its Power to the strongest enemy.",
+     [ab("ally_summoned", [dmg("strongest_enemy", {"stat": "power", "of": "event_unit"})],
+         [cmp({"stat": "cost", "of": "event_unit"}, ">=", 6), cmp(N("enemies"), ">=", 1)])])
+
+
 # ------------------------------------------------------------------------------------------------- apply
 def _files(kind):
     out = []

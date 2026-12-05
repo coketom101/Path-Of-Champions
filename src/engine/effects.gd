@@ -95,6 +95,7 @@ static func count(c, what, p):
 		"din": return max(0, c.din)
 		"season": return c.season
 		"masks": return c.players[p]["board"].filter(func(u): return u.has("mask_of")).size()
+		"attackers": return c.attacks.size() if c.attacking_player == p else 0
 	c.fail("Unknown count: " + str(what))
 	return 0
 

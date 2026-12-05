@@ -116,7 +116,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: High Noon",
+          "name": "6 Stars: Six-Shooter Sunset",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -333,7 +333,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Justice Rides",
+          "name": "6 Stars: The Posse Rides Again",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Secret Recipe",
+          "name": "4 Stars: Snake Oil Discount",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Elixir of Ash",
+          "name": "6 Stars: Bottled Lightning",
           "kind": "star",
           "star": 6,
           "x": 5,
