@@ -98,6 +98,8 @@ BEYOND = {
     "rin": ("tempo", ["evasion", "growth"], "expert"),
     "silas": ("aggro", ["removal", "engine"], "intermediate"), "ada": ("midrange", ["removal", "growth"], "beginner"),
     "hettie": ("combo", ["spells", "growth"], "expert"),
+    "morwen": ("midrange", ["removal", "swarm"], "intermediate"), "ottilie": ("control", ["death", "swarm"], "intermediate"),
+    "pike": ("combo", ["death", "growth"], "expert"),
 }
 for _key, (_style, _themes, _level) in BEYOND.items():
     PLAYSTYLE[_style].append("beyond:champ_" + _key)

@@ -1,0 +1,1097 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:bat_swarm",
+      "name": "Bat Swarm",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive",
+        "lifesteal"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "moon",
+        "hue": 350
+      }
+    },
+    {
+      "id": "beyond:nightborn_courtier",
+      "name": "Nightborn Courtier",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "art": {
+        "motif": "moon",
+        "hue": 345
+      }
+    },
+    {
+      "id": "beyond:velvet_kiss",
+      "name": "Velvet Kiss",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Drain 2 from a unit.",
+      "effects": [
+        {
+          "op": "drain",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "target": "any_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 350
+      }
+    },
+    {
+      "id": "beyond:crimson_seneschal",
+      "name": "Crimson Seneschal",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:embrace",
+        "lifesteal"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "moon",
+        "hue": 340
+      }
+    },
+    {
+      "id": "beyond:crimson_chalice",
+      "name": "Crimson Chalice",
+      "type": "landmark",
+      "cost": 2,
+      "text": "When you summon an Ephemeral ally, heal your Nexus 1 and grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 355
+      }
+    },
+    {
+      "id": "beyond:the_long_night",
+      "name": "The Long Night",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Deal 1 to every enemy. Grant your allies Embrace this round.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "beyond:embrace",
+          "duration": "round"
+        }
+      ],
+      "champion_spell_of": "beyond:morwen",
+      "art": {
+        "motif": "moon",
+        "hue": 345
+      }
+    },
+    {
+      "id": "beyond:morwen",
+      "name": "Morwen Ashgrave",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:embrace"
+      ],
+      "abilities": [],
+      "text": "Level up: you've raised 4 thralls.",
+      "champion": true,
+      "level_up": {
+        "counter": "thralls",
+        "at_least": 4,
+        "into": "beyond:morwen_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 350
+      }
+    },
+    {
+      "id": "beyond:morwen_2",
+      "name": "Morwen, Hostess of the Endless Ball",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:embrace",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon an Ephemeral ally, grant it +1|+1. Level up: you've raised 7 thralls.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "thralls",
+        "at_least": 7,
+        "into": "beyond:morwen_3"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 350
+      }
+    },
+    {
+      "id": "beyond:morwen_3",
+      "name": "Morwen, the Eternal Countess",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "beyond:embrace",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "remove_keyword",
+              "target": "event_unit",
+              "keyword": "ephemeral"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon an Ephemeral ally, it loses Ephemeral and gets +1|+1: thralls stay forever.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 350
+      }
+    },
+    {
+      "id": "beyond:veiled_mourner",
+      "name": "Veiled Mourner",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I die, draw 1.",
+      "art": {
+        "motif": "moon",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:candle_widow",
+      "name": "Candle Widow",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I die, deal 1 to the enemy Nexus and to the weakest enemy.",
+      "art": {
+        "motif": "moon",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:planchette",
+      "name": "Planchette",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Draw 1. If an ally has died this game, hold a Seance.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true,
+              "keep": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "ghosts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 225
+      }
+    },
+    {
+      "id": "beyond:ectoplasm",
+      "name": "Ectoplasm",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Hold two Seances.",
+      "effects": [
+        {
+          "op": "revive",
+          "count": 2,
+          "ephemeral": true,
+          "keep": true
+        },
+        {
+          "op": "add_counter",
+          "counter": "ghosts",
+          "amount": 2
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:spirit_cabinet",
+      "name": "Spirit Cabinet",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Hold a Seance.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true,
+              "keep": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "ghosts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:grand_seance",
+      "name": "The Grand Seance",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Hold three Seances. Draw 1.",
+      "effects": [
+        {
+          "op": "revive",
+          "count": 3,
+          "ephemeral": true,
+          "keep": true
+        },
+        {
+          "op": "add_counter",
+          "counter": "ghosts",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:ottilie",
+      "art": {
+        "motif": "spiral",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:ottilie",
+      "name": "Madame Ottilie Grisewood",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true,
+              "keep": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "ghosts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: hold a Seance: the last ally that died returns as an Ephemeral ghost (it stays dead, so it can come back again). Level up: 4 ghosts have come back.",
+      "champion": true,
+      "level_up": {
+        "counter": "ghosts",
+        "at_least": 4,
+        "into": "beyond:ottilie_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:ottilie_2",
+      "name": "Ottilie, Voice of the Departed",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2,
+              "ephemeral": true,
+              "keep": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "ghosts",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Hold two Seances. Level up: 10 ghosts have come back.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "ghosts",
+        "at_least": 10,
+        "into": "beyond:ottilie_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:ottilie_3",
+      "name": "Ottilie, the Open Door",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 3,
+              "ephemeral": true,
+              "keep": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "ghosts",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Hold three Seances. When an ally dies, draw 1 (once a round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:patchwork_horror",
+      "name": "Patchwork Horror",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "count": "dead_allies"
+                  },
+                  6
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "count": "dead_allies"
+                  },
+                  6
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: I get +1|+1 for each ally that has died this game (up to +6|+6).",
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 120
+      }
+    },
+    {
+      "id": "beyond:lab_assistant",
+      "name": "Lab Assistant",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I die, add 2 Spare Parts.",
+      "art": {
+        "motif": "gear",
+        "hue": 120
+      }
+    },
+    {
+      "id": "beyond:grave_robber",
+      "name": "Grave Robber",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally dies, grant me +1|+0 (once a round).",
+      "art": {
+        "motif": "moon",
+        "hue": 115
+      }
+    },
+    {
+      "id": "beyond:lightning_rod",
+      "name": "Lightning Rod",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1, and +1|+1 more for every 2 allies that have died this game.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "add": [
+              1,
+              {
+                "div": [
+                  {
+                    "count": "dead_allies"
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "health": {
+            "add": [
+              1,
+              {
+                "div": [
+                  {
+                    "count": "dead_allies"
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "gear",
+        "hue": 125
+      }
+    },
+    {
+      "id": "beyond:galvanic_battery",
+      "name": "Galvanic Battery",
+      "type": "landmark",
+      "cost": 2,
+      "text": "When an ally dies, add 1 more Spare Part.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 125
+      }
+    },
+    {
+      "id": "beyond:it_lives",
+      "name": "It Lives!",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Summon a Patchwork Horror.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:patchwork_horror",
+          "count": 1
+        }
+      ],
+      "champion_spell_of": "beyond:pike",
+      "art": {
+        "motif": "maw",
+        "hue": 120
+      }
+    },
+    {
+      "id": "beyond:pike",
+      "name": "Dr. Ignatius Pike",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": -2
+            },
+            {
+              "op": "add_counter",
+              "counter": "horrors",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:patchwork_horror"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spare_parts",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": -2
+            },
+            {
+              "op": "add_counter",
+              "counter": "horrors",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:patchwork_horror"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spare_parts",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "text": "When a unit dies, add a Spare Part. At 2 Spare Parts, spend them to create a Patchwork Horror in hand. Level up: you've stitched 2 Horrors.",
+      "champion": true,
+      "level_up": {
+        "counter": "horrors",
+        "at_least": 2,
+        "into": "beyond:pike_2"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 120
+      }
+    },
+    {
+      "id": "beyond:pike_2",
+      "name": "Pike, Master of the Slab",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": -3
+            },
+            {
+              "op": "add_counter",
+              "counter": "horrors",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "beyond:patchwork_horror",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spare_parts",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": -3
+            },
+            {
+              "op": "add_counter",
+              "counter": "horrors",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "beyond:patchwork_horror",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spare_parts",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "When a unit dies, add a Spare Part. At 3 Spare Parts, spend them to summon a Patchwork Horror. Level up: you've stitched 5 Horrors.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "horrors",
+        "at_least": 5,
+        "into": "beyond:pike_3"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 120
+      }
+    },
+    {
+      "id": "beyond:pike_3",
+      "name": "Pike, Who Defied the Grave",
+      "type": "unit",
+      "cost": 2,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": -3
+            },
+            {
+              "op": "add_counter",
+              "counter": "horrors",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "beyond:patchwork_horror",
+              "count": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spare_parts",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": -3
+            },
+            {
+              "op": "add_counter",
+              "counter": "horrors",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "beyond:patchwork_horror",
+              "count": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spare_parts",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "When a unit dies, add a Spare Part. At 3 Spare Parts, spend them to summon a Patchwork Horror and grant your allies +1|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 120
+      }
+    }
+  ]
+}

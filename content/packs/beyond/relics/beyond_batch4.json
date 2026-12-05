@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_garnet_cameo",
+      "name": "Garnet Cameo",
+      "rarity": "epic",
+      "text": "Morwen only. When you summon an Ephemeral ally, grant it Lifesteal.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_morwen"
+    },
+    {
+      "id": "beyond:relic_mourning_locket",
+      "name": "Mourning Locket",
+      "rarity": "epic",
+      "text": "Ottilie only. When an ally dies, grant your weakest ally +1|+0 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_ottilie"
+    },
+    {
+      "id": "beyond:relic_cracked_galvanometer",
+      "name": "Cracked Galvanometer",
+      "rarity": "epic",
+      "text": "Pike only. Game Start: Add 2 Spare Parts.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_pike"
+    }
+  ]
+}

@@ -1701,6 +1701,306 @@
    "source": "The Metropolitan Museum of Art",
    "license": "CC0 1.0 (Open Access)",
    "page": "https://www.metmuseum.org/art/collection/search/449502"
+  },
+  {
+   "picture": "cards/beyond:morwen",
+   "id": "beyond:morwen",
+   "title": "Young Woman from Valence",
+   "artist": "Gustave Doré (French, 1832–1883)",
+   "date": "c. 1862",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2019.64"
+  },
+  {
+   "picture": "cards/beyond:morwen_2",
+   "id": "beyond:morwen_2",
+   "title": "The Vampire II",
+   "artist": "Edvard Munch Norwegian, 1863-1944",
+   "date": "1895/1902",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/43301"
+  },
+  {
+   "picture": "cards/beyond:morwen_3",
+   "id": "beyond:morwen_3",
+   "title": "The Princess is Held Captive",
+   "artist": "Gustave Doré French, 1832-1883",
+   "date": "c. 1879",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/16447"
+  },
+  {
+   "picture": "cards/beyond:bat_swarm",
+   "id": "beyond:bat_swarm",
+   "title": "The Sleep of Reason Produces Monsters, plate 43 from Los Caprichos",
+   "artist": "Francisco José de Goya y Lucientes Spanish, 1746-1828",
+   "date": "1797/99",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/44743"
+  },
+  {
+   "picture": "cards/beyond:nightborn_courtier",
+   "id": "beyond:nightborn_courtier",
+   "title": "Portrait of Isidoro Máiquez",
+   "artist": "Francisco José de Goya y Lucientes (Spanish, 1746–1828)",
+   "date": "c. 1807",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/16367"
+  },
+  {
+   "picture": "cards/beyond:velvet_kiss",
+   "id": "beyond:velvet_kiss",
+   "title": "When Day Breaks We Will Be Off, Plate 71",
+   "artist": "Francisco de Goya (Spanish, 1746–1828)",
+   "date": "1799",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1956.274"
+  },
+  {
+   "picture": "cards/beyond:crimson_seneschal",
+   "id": "beyond:crimson_seneschal",
+   "title": "Portrait of Don Juan Antonio Cuervo",
+   "artist": "Francisco de Goya (Spanish, 1746–1828)",
+   "date": "1819",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1943.90"
+  },
+  {
+   "picture": "cards/beyond:crimson_chalice",
+   "id": "beyond:crimson_chalice",
+   "title": "Design for a Church Wall Lantern, Front and Side Elevations",
+   "artist": "Richardson Ellson & Co.",
+   "date": "ca. 1880",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/386657"
+  },
+  {
+   "picture": "cards/beyond:the_long_night",
+   "id": "beyond:the_long_night",
+   "title": "Twilight in the Wilderness",
+   "artist": "Frederic Edwin Church (American, 1826–1900)",
+   "date": "1860",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1965.233"
+  },
+  {
+   "picture": "cards/beyond:ottilie",
+   "id": "beyond:ottilie",
+   "title": "Milton Dictating to His Daughter",
+   "artist": "Henry Fuseli (Swiss, active in England, 1741–1825)",
+   "date": "1794",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/44739"
+  },
+  {
+   "picture": "cards/beyond:ottilie_2",
+   "id": "beyond:ottilie_2",
+   "title": "La Rue de la Vieille Lanterne: The Suicide of Gérard de Nerval",
+   "artist": "Gustave Doré French, 1832-1883",
+   "date": "1855",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/105494"
+  },
+  {
+   "picture": "cards/beyond:ottilie_3",
+   "id": "beyond:ottilie_3",
+   "title": "The Calling of Samuel",
+   "artist": "Gustave Doré French, 1832-1883",
+   "date": "1877",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/81303"
+  },
+  {
+   "picture": "cards/beyond:veiled_mourner",
+   "id": "beyond:veiled_mourner",
+   "title": "Here Comes the Bogeyman, plate three from Los Caprichos",
+   "artist": "Francisco José de Goya y Lucientes Spanish, 1746-1828",
+   "date": "1797/99",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/123764"
+  },
+  {
+   "picture": "cards/beyond:candle_widow",
+   "id": "beyond:candle_widow",
+   "title": "They Spin Finely, Plate 44",
+   "artist": "Francisco de Goya (Spanish, 1746–1828)",
+   "date": "1799",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2014.15"
+  },
+  {
+   "picture": "cards/beyond:planchette",
+   "id": "beyond:planchette",
+   "title": "There Were Also Embryonic Beings",
+   "artist": "Odilon Redon (French, 1840–1916); Lemercier & Cie.",
+   "date": "1885",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1927.344.4"
+  },
+  {
+   "picture": "cards/beyond:ectoplasm",
+   "id": "beyond:ectoplasm",
+   "title": "Dante Swoons before the Soaring Souls of Paolo and Francesca, Virgil at his Side",
+   "artist": "Henry Fuseli Swiss, active in England, 1741-1825",
+   "date": "c. 1818",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/117603"
+  },
+  {
+   "picture": "cards/beyond:spirit_cabinet",
+   "id": "beyond:spirit_cabinet",
+   "title": "Interior of a Gothic Church at Night",
+   "artist": "Pieter Neeffs the Elder",
+   "date": "probably ca. 1635–40",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/437188"
+  },
+  {
+   "picture": "cards/beyond:grand_seance",
+   "id": "beyond:grand_seance",
+   "title": "Sketch for \"Oath on the Rütli\" (recto), Female Figure (verso)",
+   "artist": "Henry Fuseli (Swiss, active in England, 1741–1825)",
+   "date": "1779–81 (recto); 1785–90 (verso)",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/59989"
+  },
+  {
+   "picture": "cards/beyond:pike",
+   "id": "beyond:pike",
+   "title": "Ugolino and His Sons Starving to Death in the Tower",
+   "artist": "Henry Fuseli Swiss, active in England, 1741-1825",
+   "date": "1806",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/7566"
+  },
+  {
+   "picture": "cards/beyond:pike_2",
+   "id": "beyond:pike_2",
+   "title": "Liberty",
+   "artist": "Gustave Doré (French, 1832–1883)",
+   "date": "c. 1865–75",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2008.383"
+  },
+  {
+   "picture": "cards/beyond:pike_3",
+   "id": "beyond:pike_3",
+   "title": "In My Dream I Saw in the Sky a Face of Mystery",
+   "artist": "Odilon Redon (French, 1840–1916); Lemercier & Cie.",
+   "date": "1885",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1927.344.1"
+  },
+  {
+   "picture": "cards/beyond:patchwork_horror",
+   "id": "beyond:patchwork_horror",
+   "title": "Two Heads of Damned Souls from Dante's \"Inferno\" (recto and verso)",
+   "artist": "Henry Fuseli (Swiss, active in England, 1741–1825)",
+   "date": "1770–78",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/116101"
+  },
+  {
+   "picture": "cards/beyond:lab_assistant",
+   "id": "beyond:lab_assistant",
+   "title": "Portrait of a Woman (Martha Hess)",
+   "artist": "Henry Fuseli Swiss, active in England, 1741-1825",
+   "date": "1781",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/36126"
+  },
+  {
+   "picture": "cards/beyond:grave_robber",
+   "id": "beyond:grave_robber",
+   "title": "Friar Pedro Binds El Maragato with a Rope",
+   "artist": "Francisco José de Goya y Lucientes (Spanish, 1746–1828)",
+   "date": "c. 1806",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/16365"
+  },
+  {
+   "picture": "cards/beyond:lightning_rod",
+   "id": "beyond:lightning_rod",
+   "title": "Sir Lancelot Approaching the Castle of Astolat",
+   "artist": "Gustave Doré French, 1832-1883",
+   "date": "n.d.",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/43672"
+  },
+  {
+   "picture": "cards/beyond:galvanic_battery",
+   "id": "beyond:galvanic_battery",
+   "title": "The Abbot's Kitchen, Glastonbury Abbey",
+   "artist": "Anonymous, British, 19th century",
+   "date": "19th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/363387"
+  },
+  {
+   "picture": "cards/beyond:it_lives",
+   "id": "beyond:it_lives",
+   "title": "A Madman in a Dismal Landscape",
+   "artist": "Odilon Redon (French, 1840–1916); Lemercier & Cie.",
+   "date": "1885",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1927.344.3"
+  },
+  {
+   "picture": "relics/beyond:relic_garnet_cameo",
+   "id": "beyond:relic_garnet_cameo",
+   "title": "Cameo: Head of Diana",
+   "artist": "",
+   "date": "25 BCE - 100 CE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1965.465"
+  },
+  {
+   "picture": "relics/beyond:relic_mourning_locket",
+   "id": "beyond:relic_mourning_locket",
+   "title": "Brooch",
+   "artist": "",
+   "date": "ca. 1850",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/16806"
+  },
+  {
+   "picture": "relics/beyond:relic_cracked_galvanometer",
+   "id": "beyond:relic_cracked_galvanometer",
+   "title": "Butterfield Sundial",
+   "artist": "",
+   "date": "1700s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1942.490"
   }
  ]
 }

@@ -196,3 +196,7 @@ Last Breath counts hatchings for the player who planted it.
 ## Cadence and Seasons (expansion 1 batch 8)
 - Cadence: each player's song is the list of card types played this round (players[p]["song"]); at Round Start it becomes `song_last`. A played card is On the Beat when its type matches the type at the same place in last round's song, or when counter `beat_wild` > 0 (used up one per card). Combat._cadence runs right after the card is paid for: it sets players[p]["on_beat"] (condition `on_beat`, true while that card's effects resolve), counts `beats` and `beats_round`, fires `on_beat` (event_card) and, on the third Beat of a round, counts `drumrolls` and fires `drumroll`. Combat.would_be_on_beat(p, card) lets the UI and AI check first.
 - Seasons: Combat.season is -1 until op `season` starts the Wheel (Spring, firing `season_turns`); after that Round Start turns it one step (Spring, Summer, Autumn, Winter, shared by both players), counting `seasons_turned` and firing `season_turns` for each player. Op `season {amount}` starts the Wheel, or turns it `amount` steps when it is already running. Condition `season_is {season}`, count `season` (0-3, -1 not started). season is in CLONE_FIELDS.
+
+## Ghost revives (Worlds Beyond batch 4)
+revive takes `ephemeral: true` (the allies come back Ephemeral) and `keep: true` (a ghost: the dead card stays in the grave,
+so the same ally can return again later). Madame Ottilie's Seance uses both.

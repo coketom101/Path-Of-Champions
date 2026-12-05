@@ -187,4 +187,5 @@
 - Mutations pick from Tough, Quick Attack, Overwhelm, Lifesteal, Regeneration, SpellShield and Challenger; a repeat roll of a keyword the unit already has is wasted.
 - Kaiden's giant forms are champion cards outside the level chain: he levels when he shrinks back (his giant form has no level-up of its own).
 - Iai only fires when the unit blocks, so Hayato depends on the enemy attacking; sims put him at 19/60, at the low end of mid-roster.
+- Ottilie's seance ghosts are Ephemeral and go back to the grave when they vanish, so a dead ally can be counted again in "allies that died" (it reads as the same ghost haunting again).
 - The pack's art is found art (old prints and paintings), so it looks different from the generated base art by design. Pack keywords have no icons yet (base keyword icons are only required for base keywords).

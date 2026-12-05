@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_morwen",
+      "name": "Morwen Ashgrave",
+      "card": "beyond:morwen",
+      "region": "The Gaslit Veil",
+      "homeland": "Ashgrave Manor",
+      "description": "The Countess hosts a ball every night of the year, and the guest list never gets shorter. Those who fall in her ballroom simply change sides of the dance floor. She considers this good manners.",
+      "playstyle": "midrange",
+      "themes": [
+        "removal",
+        "swarm"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_morwen",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_garnet_cameo",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:nightborn_courtier",
+        "beyond:velvet_kiss"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:nightborn_courtier",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Nightborn Courtiers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:crimson_seneschal"
+            ]
+          },
+          "text": "Add a Crimson Seneschal to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:velvet_kiss",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Velvet Kisses start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_garnet_cameo"
+            ]
+          },
+          "text": "Unlock the Garnet Cameo relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:bat_swarm",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Bat Swarms start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:morwen",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:velvet_kiss",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Velvet Kisses start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:crimson_seneschal",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Crimson Seneschals start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_ottilie",
+      "name": "Madame Ottilie Grisewood",
+      "card": "beyond:ottilie",
+      "region": "The Gaslit Veil",
+      "homeland": "Number Nine, Lantern Row",
+      "description": "Madame Grisewood charges a shilling to speak with the departed and gives refunds to nobody, because nobody has ever asked. The dead are always happy to come back for a little while. It is staying away that they find difficult.",
+      "playstyle": "control",
+      "themes": [
+        "death",
+        "swarm"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_ottilie",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_mourning_locket",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:veiled_mourner",
+        "beyond:planchette"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:veiled_mourner",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Veiled Mourners start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:candle_widow"
+            ]
+          },
+          "text": "Add a Candle Widow to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:planchette",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Planchettes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_mourning_locket"
+            ]
+          },
+          "text": "Unlock the Mourning Locket relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:candle_widow",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Candle Widows start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ottilie",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:planchette",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Planchettes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:candle_widow",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Candle Widows start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_pike",
+      "name": "Dr. Ignatius Pike",
+      "card": "beyond:pike",
+      "region": "The Gaslit Veil",
+      "homeland": "The Pike Institute",
+      "description": "The Institute's board of governors asked Dr. Pike to stop requisitioning cadavers. He stopped. He now grows his own supply, very efficiently, on the battlefield, and every one of his creations is a little bigger than the last.",
+      "playstyle": "combo",
+      "themes": [
+        "death",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_pike",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_cracked_galvanometer",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:lab_assistant",
+        "beyond:lightning_rod"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lab_assistant",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Lab Assistants start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:it_lives"
+            ]
+          },
+          "text": "Add a It Lives! to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lightning_rod",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Lightning Rods start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_cracked_galvanometer"
+            ]
+          },
+          "text": "Unlock the Cracked Galvanometer relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:grave_robber",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Grave Robbers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:pike",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lightning_rod",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Lightning Rods start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:grave_robber",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Grave Robbers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

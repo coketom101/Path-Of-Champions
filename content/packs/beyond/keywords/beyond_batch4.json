@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:embrace",
+      "name": "Embrace",
+      "text": "When an enemy follower dies, raise it on your side as an Ephemeral thrall (once a round for each unit with Embrace).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "thralls",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    }
+  ]
+}
