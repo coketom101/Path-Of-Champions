@@ -1,0 +1,1347 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:graviton_sentry",
+      "name": "Graviton Sentry",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "strongest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Crush the strongest enemy.",
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:orbiting_debris",
+      "name": "Orbiting Debris",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "moon",
+        "hue": 255
+      }
+    },
+    {
+      "id": "beyond:event_horizon",
+      "name": "Event Horizon",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Crush an enemy twice (it loses 2 Power for good).",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -2,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "crushed",
+          "amount": 1
+        },
+        {
+          "op": "sequence",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "chosen"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ],
+          "effects": [
+            {
+              "op": "kill",
+              "target": "chosen"
+            },
+            {
+              "op": "add_counter",
+              "counter": "collapsed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 265
+      }
+    },
+    {
+      "id": "beyond:tidal_lurker",
+      "name": "Tidal Lurker",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "event_unit"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "event_unit"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When I block, Crush the unit I block.",
+      "art": {
+        "motif": "moon",
+        "hue": 250
+      }
+    },
+    {
+      "id": "beyond:accretion_ring",
+      "name": "Accretion Ring",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: If the weakest enemy has 0 Power, it collapses and dies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:singularity",
+      "name": "Singularity",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "text": "Every enemy loses 1 Power for good. Then up to three enemies with 0 Power collapse and die.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_enemies",
+          "power": -1,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "crushed",
+          "amount": 1
+        },
+        {
+          "op": "repeat",
+          "times": 3,
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champion_spell_of": "beyond:velorrun",
+      "art": {
+        "motif": "spiral",
+        "hue": 265
+      }
+    },
+    {
+      "id": "beyond:velorrun",
+      "name": "Vel-Orrun",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "strongest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Crush the strongest enemy (it loses 1 Power for good; at 0 Power it collapses and dies). Level up: you've Crushed 5 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "crushed",
+        "at_least": 5,
+        "into": "beyond:velorrun_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:velorrun_2",
+      "name": "Vel-Orrun, Hungry Horizon",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "strongest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Crush the strongest and the weakest enemy. Level up: 3 enemies have collapsed.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "collapsed",
+        "at_least": 3,
+        "into": "beyond:velorrun_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:velorrun_3",
+      "name": "Vel-Orrun, the Folded Sky",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "collapsed",
+              "value": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Every enemy loses 1 Power for good, then the weakest enemy collapses if it has 0 Power. When an enemy collapses, draw 1 (once a round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:void_larva",
+      "name": "Void Larva",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you have unspent mana, grant me +1|+1.",
+      "art": {
+        "motif": "maw",
+        "hue": 285
+      }
+    },
+    {
+      "id": "beyond:cosmic_grazer",
+      "name": "Cosmic Grazer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  2
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant me +1|+0 for each unspent mana (up to 2).",
+      "art": {
+        "motif": "maw",
+        "hue": 280
+      }
+    },
+    {
+      "id": "beyond:hold_the_feast",
+      "name": "Hold the Feast",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Draw 1. Refill 1 mana.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "refill_mana",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 285
+      }
+    },
+    {
+      "id": "beyond:starving_maw",
+      "name": "Starving Maw",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+1 for each unspent mana you have (up to 3).",
+      "art": {
+        "motif": "maw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "beyond:dying_star",
+      "name": "Dying Star",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round End: Heal your Nexus 1 for each unspent mana (up to 2).",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  2
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 280
+      }
+    },
+    {
+      "id": "beyond:devour_a_star",
+      "name": "Devour a Star",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Gain a mana gem. Grant every ally +1|+1.",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:oxx",
+      "art": {
+        "motif": "maw",
+        "hue": 280
+      }
+    },
+    {
+      "id": "beyond:oxx",
+      "name": "Oxx",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hunger",
+              "amount": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: I feed on unspent mana: +1|+1 for each (up to 3). Level up: I've eaten 6 mana.",
+      "champion": true,
+      "level_up": {
+        "counter": "hunger",
+        "at_least": 6,
+        "into": "beyond:oxx_2"
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 280
+      }
+    },
+    {
+      "id": "beyond:oxx_2",
+      "name": "Oxx, Swallower of Suns",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hunger",
+              "amount": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round End: I feed on unspent mana: +1|+1 for each (up to 3) and gain a mana gem if I ate 2 or more. Level up: I've eaten 15 mana.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "hunger",
+        "at_least": 15,
+        "into": "beyond:oxx_3"
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 280
+      }
+    },
+    {
+      "id": "beyond:oxx_3",
+      "name": "Oxx, the Endless Appetite",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 8,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hunger",
+              "amount": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: I feed on unspent mana: +1|+1 for each (up to 3), and every ally gets +1|+0 if I ate anything.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 280
+      }
+    },
+    {
+      "id": "beyond:vat_tender",
+      "name": "Vat Tender",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:vat_tender_clone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "clones",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon an Ephemeral copy of me.",
+      "art": {
+        "motif": "gear",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:vat_tender_clone",
+      "name": "Vat Tender Clone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "ephemeral"
+      ],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:gene_sculptor",
+      "name": "Gene Sculptor",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon an Ephemeral ally, grant it +1|+0.",
+      "art": {
+        "motif": "gear",
+        "hue": 195
+      }
+    },
+    {
+      "id": "beyond:growth_serum",
+      "name": "Growth Serum",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +2|+2. If it's Ephemeral, it loses Ephemeral.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "remove_keyword",
+          "target": "chosen",
+          "keyword": "ephemeral"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:prime_specimen",
+      "name": "Prime Specimen",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:prime_specimen_clone"
+            }
+          ]
+        }
+      ],
+      "text": "When I die, summon an Ephemeral copy of me (it doesn't come back again).",
+      "art": {
+        "motif": "gear",
+        "hue": 185
+      }
+    },
+    {
+      "id": "beyond:prime_specimen_clone",
+      "name": "Prime Specimen Clone",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "ephemeral"
+      ],
+      "abilities": [],
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 185
+      }
+    },
+    {
+      "id": "beyond:cloning_vats",
+      "name": "Cloning Vats",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Create a copy of your strongest ally in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "strongest_ally"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:the_hundredfold",
+      "name": "The Hundredfold",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Summon two Vat Tender Clones and a Prime Specimen Clone. Grant your allies +1|+1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:vat_tender_clone",
+          "count": 2
+        },
+        {
+          "op": "summon",
+          "card": "beyond:prime_specimen_clone",
+          "count": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:kessa",
+      "art": {
+        "motif": "gear",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:kessa",
+      "name": "Kessa-9",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "clones",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you play your first follower each round, summon an Ephemeral clone of it. Level up: you've made 4 clones.",
+      "champion": true,
+      "level_up": {
+        "counter": "clones",
+        "at_least": 4,
+        "into": "beyond:kessa_2"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:kessa_2",
+      "name": "Kessa-9, Mother of Multitudes",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "clones",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "text": "When you play a follower, summon an Ephemeral clone of it (twice a round). Level up: you've made 12 clones.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "clones",
+        "at_least": 12,
+        "into": "beyond:kessa_3"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:kessa_3",
+      "name": "Kessa-9, the Thousandth",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "clones",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "remove_keyword",
+              "target": "strongest_ally",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a follower, summon an Ephemeral clone of it (twice a round). Round End: your strongest ally loses Ephemeral.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 190
+      }
+    }
+  ]
+}

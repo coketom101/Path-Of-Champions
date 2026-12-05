@@ -102,6 +102,8 @@ BEYOND = {
     "pike": ("combo", ["death", "growth"], "expert"),
     "teremun": ("control", ["removal", "engine"], "intermediate"), "nefrekka": ("midrange", ["defence", "death"], "intermediate"),
     "takharu": ("tempo", ["swarm", "growth"], "beginner"),
+    "velorrun": ("control", ["removal"], "intermediate"), "oxx": ("ramp", ["growth"], "expert"),
+    "kessa": ("midrange", ["swarm", "growth"], "beginner"),
 }
 for _key, (_style, _themes, _level) in BEYOND.items():
     PLAYSTYLE[_style].append("beyond:champ_" + _key)

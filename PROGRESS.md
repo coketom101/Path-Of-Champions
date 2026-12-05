@@ -981,3 +981,13 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   5.6 -> 5.6. Win rates hardly move because most adventure enemies play champion starting decks, which share the lifted
   cards; the enemy-only lists got weaker. Nightmares stay as hard as before.
 - Tests: tests/test_card_curve.py (pytest); 12 Godot checks updated for the new card numbers.
+
+## Worlds Beyond batch 6: The Starfall grows (2026-12-05, tools/beyond_batch6.py)
+- Thomas asked for each of the first four Worlds Beyond sets to reach 10 champions. Three more for The Starfall (now 7):
+  Vel-Orrun, the Gravity Well (Crush: enemies lose Power for good and collapse at 0 Power),
+  Oxx, the Star-Eater (Hunger: unspent mana at Round End feeds him; holding mana back is the decision),
+  Kessa-9, Clonemother (the first follower you play each round gets an Ephemeral clone). No engine changes.
+- Art: 32 public-domain pictures (19th-century moon and eclipse photographs, NASA Lunar Orbiter frames, Klinger and Redon
+  prints, Met orreries, microscopes and astrolabes), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
+- Sims (Ashen Road L10, 60 runs; roster median 27): Kessa 27, Oxx 25, Vel-Orrun 22. Tests: tests/suites/worlds_beyond6.gd.
+
