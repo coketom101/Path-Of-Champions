@@ -1275,10 +1275,10 @@
       "id": "beyond:star_hoshi_6",
       "name": "Grand Seal",
       "rarity": "legendary",
-      "text": "When an ally with Seal kills a unit, the sealed copy costs 0 and gets +1|+1.",
+      "text": "When you create a unit card (like a sealed copy), it costs 0 and gets +1|+1 (twice a round).",
       "abilities": [
         {
-          "trigger": "ally_kills",
+          "trigger": "card_created",
           "effects": [
             {
               "op": "reduce_cost",
@@ -1294,10 +1294,13 @@
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:seal"
+              "type": "event_card_type",
+              "card_type": "unit"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",

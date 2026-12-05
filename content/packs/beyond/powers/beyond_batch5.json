@@ -24,8 +24,17 @@
       "id": "beyond:star_teremun_2",
       "name": "Interest",
       "rarity": "legendary",
-      "text": "Round Start: Tithe (a random card in the enemy's hand costs 1 more).",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Tithe (a random card in the enemy's hand costs 1 more).",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -114,7 +123,7 @@
       "id": "beyond:star_teremun_6",
       "name": "Debts Come Due",
       "rarity": "legendary",
-      "text": "Round End: Deal 1 to the enemy Nexus for every 5 cards you've tithed.",
+      "text": "Round End: Once you've tithed 3 cards, the enemy pays interest: deal 1 to the enemy Nexus for each card left in their hand (up to 4).",
       "abilities": [
         {
           "trigger": "round_end",
@@ -123,13 +132,28 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": {
-                "div": [
+                "min": [
                   {
-                    "counter": "tithed"
+                    "count": "enemy_hand"
                   },
-                  5
+                  4
                 ]
               }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "tithed",
+              "value": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_hand"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -160,8 +184,17 @@
       "id": "beyond:star_nefrekka_2",
       "name": "Sweet Myrrh",
       "rarity": "legendary",
-      "text": "When an ally refuses to die, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally refuses to die, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_refuses_death",
           "effects": [
@@ -244,11 +277,17 @@
       "id": "beyond:star_nefrekka_6",
       "name": "Dynasty Without End",
       "rarity": "legendary",
-      "text": "When an ally refuses to die, grant it +1|+1.",
+      "text": "When an ally refuses to die, it is wrapped again: it gets Deathless back and +1|+1 (twice a round). Your dead just won't stay dead.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
           "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "deathless",
+              "duration": "permanent"
+            },
             {
               "op": "buff",
               "target": "event_unit",
@@ -256,7 +295,10 @@
               "health": 1,
               "duration": "permanent"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -285,8 +327,17 @@
       "id": "beyond:star_takharu_2",
       "name": "Warm Sand",
       "rarity": "legendary",
-      "text": "When a Sacred Scarab dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When a Sacred Scarab dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
@@ -332,17 +383,23 @@
     },
     {
       "id": "beyond:star_takharu_4",
-      "name": "Old Burrows",
+      "name": "Burning Wings",
       "rarity": "legendary",
-      "text": "Game Start: 2 Scarabs have been reborn.",
+      "text": "When a Sacred Scarab dies, it bursts into sparks: deal 1 to the enemy Nexus.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "scarabs_reborn",
-              "amount": 2
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
             }
           ]
         }
@@ -382,17 +439,32 @@
       "id": "beyond:star_takharu_6",
       "name": "The Sun Always Rises",
       "rarity": "legendary",
-      "text": "Round Start: Summon a Sacred Scarab.",
+      "text": "When a Sacred Scarab dies, a new one hatches at once with +1|+1 (summon a Sacred Scarab, twice a round). The dawn never ends.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_dies",
           "effects": [
             {
               "op": "summon",
-              "card": "beyond:sacred_scarab",
-              "count": 1
+              "card": "beyond:sacred_scarab"
+            },
+            {
+              "op": "buff",
+              "target": "summoned",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",

@@ -179,9 +179,11 @@ star("beyond:star_haru_6", "Power of Friendship", "Round Start: Grant your champ
 star("beyond:star_hoshi_4", "Study Hall", "When you summon an ally, grant it Seal (when it kills a unit, a copy of "
      "that unit goes to your hand).", [ab("ally_summoned", [grant("event_unit", "beyond:seal")],
                                           [not_(has_kw("beyond:seal"))])])
-star("beyond:star_hoshi_6", "Grand Seal", "When an ally with Seal kills a unit, the sealed copy costs 0 and gets +1|+1.",
-     [ab("ally_kills", [op("reduce_cost", cards="newest_hand_card", amount=9),
-                        op("buff_hand", cards="newest_hand_card", power=1, health=1)], [has_kw("beyond:seal")])])
+star("beyond:star_hoshi_6", "Grand Seal", "When you create a unit card (like a sealed copy), it costs 0 and gets "
+     "+1|+1 (twice a round).",
+     [ab("card_created", [op("reduce_cost", cards="newest_hand_card", amount=9),
+                          op("buff_hand", cards="newest_hand_card", power=1, health=1)],
+         [{"type": "event_card_type", "card_type": "unit"}], per_round=2)])
 star("beyond:star_hoshi_2", "Bookmark", "Game Start: Gain 1 mana gem. When you create a card, heal your Nexus 1 (once "
      "a round).", [gem_game_start(), ab("card_created", [heal("own_nexus", 1)], per_round=1)])
 
@@ -590,6 +592,84 @@ for _key, _name in (("linnet", "Stitched Together"), ("thale", "Keen Eye"), ("ed
          [gem_game_start(), ab("ally_summoned", [buff("event_unit", 0, 1)])])
 
 
+# ======================================================================================== The Gilded Necropolis
+# Vizier Teremun (Tithe: enemy cards cost more, shattered gems)
+star("beyond:star_teremun_6", "Debts Come Due", "Round End: Once you've tithed 3 cards, the enemy pays interest: deal 1 "
+     "to the enemy Nexus for each card left in their hand (up to 4).",
+     [ab("round_end", [dmg("enemy_nexus", {"min": [N("enemy_hand"), 4]})],
+         [at_least("tithed", 3), cmp(N("enemy_hand"), ">=", 1)])])
+# Queen Nefrekka (Deathless, Embalm)
+star("beyond:star_nefrekka_6", "Dynasty Without End", "When an ally refuses to die, it is wrapped again: it gets "
+     "Deathless back and +1|+1 (twice a round). Your dead just won't stay dead.",
+     [ab("ally_refuses_death", [grant("event_unit", "deathless"), buff("event_unit", 1, 1)], per_round=2)])
+# Takharu (Sacred Scarabs reborn into the deck)
+star("beyond:star_takharu_4", "Burning Wings", "When a Sacred Scarab dies, it bursts into sparks: deal 1 to the enemy "
+     "Nexus.", [ab("ally_dies", [dmg("enemy_nexus", 1)], [card_is("beyond:sacred_scarab")])])
+star("beyond:star_takharu_6", "The Sun Always Rises", "When a Sacred Scarab dies, a new one hatches at once with "
+     "+1|+1 (summon a Sacred Scarab, twice a round). The dawn never ends.",
+     [ab("ally_dies", [summon("beyond:sacred_scarab"), buff("summoned", 1, 1)], [card_is("beyond:sacred_scarab")],
+         per_round=2)])
+# Mereku (Canopic jars)
+star("beyond:star_mereku_4", "Every Tomb Has a Jar", "When you summon an ally, grant it Canopic (when it dies, create a "
+     "Canopic Jar in hand).", [ab("ally_summoned", [grant("event_unit", "beyond:canopic")],
+                                   [not_(has_kw("beyond:canopic"))])])
+star("beyond:star_mereku_6", "The Weighing of the Heart", "When you open a Canopic Jar, its blessing spreads: grant all "
+     "your allies +1|+1.", [ab("card_played", [buff("all_allies", 1, 1)], [card_is("beyond:canopic_jar")])])
+# Ashenti (Shroud: the strongest enemy gets -2|-0)
+star("beyond:star_ashenti_4", "Sandstorm", "When you summon an ally with Shroud, the weakest enemy gets -2|-0 too.",
+     [ab("ally_summoned", [buff("weakest_enemy", -2, 0)], [has_kw("beyond:shroud"), cmp(N("enemies"), ">=", 1)])])
+star("beyond:star_ashenti_6", "Buried Alive", "Round End: The sand swallows every enemy with 0 Power (kill up to 3).",
+     [ab("round_end", [op("repeat", times=3, effects=[
+         when(op("kill", target="weakest_enemy"),
+              [cmp(N("enemies"), ">=", 1), cmp({"stat": "power", "of": "weakest_enemy"}, "<=", 0)])])])])
+# Nebkhet (Monument)
+star("beyond:star_nebkhet_4", "Scaffolding", "When you summon an ally with Monument, the work starts at once: grant your "
+     "strongest other ally +1|+1.", [ab("ally_summoned", [buff("strongest_other_ally", 1, 1), counter("monuments", 1)],
+                                        [has_kw("beyond:monument")])])
+star("beyond:star_nebkhet_6", "A City of Stone", "When you summon an ally, its Power rises to match its Health. Statues "
+     "and walls march to war.",
+     [ab("ally_summoned", [op("set_stats", target="event_unit", power={"stat": "health", "of": "event_unit"})],
+         [cmp({"stat": "health", "of": "event_unit"}, ">", {"stat": "power", "of": "event_unit"})])])
+# Saphiri (Solar, spells)
+star("beyond:star_saphiri_4", "Burning Prayer", "When you cast a spell, deal 1 to the weakest enemy (twice a round).",
+     [ab("spell_cast", [dmg("weakest_enemy", 1)], [cmp(N("enemies"), ">=", 1)], per_round=2)])
+star("beyond:star_saphiri_6", "High Noon", "The first spell you cast each round is cast twice.",
+     [ab("spell_cast", [op("copy_spell")], per_round=1)])
+# Hekau (Riddle, Foresee, Stun)
+star("beyond:star_hekau_4", "Riddle of the Sphinx", "When you summon an ally with Riddle, Stun the weakest enemy (once a "
+     "round). It can't answer.", [ab("ally_summoned", [op("stun", target="weakest_enemy")],
+                                     [has_kw("beyond:riddle"), cmp(N("enemies"), ">=", 1)], per_round=1)])
+star("beyond:star_hekau_6", "Turned to Stone", "When you attack, every Stunned enemy turns to stone: kill it.",
+     [ab("ally_attacks", [op("kill", target="stunned_enemies")], per_round=1)])
+# Ourin (Sandglass)
+star("beyond:star_ourin_4", "Quickened Hours", "When you summon an ally, give it 1 Sandglass.",
+     [ab("ally_summoned", [stacks("event_unit", "beyond:sandglass", 1)])])
+star("beyond:star_ourin_6", "Midnight", "When an ally attacks, the hour tolls: deal 1 to the enemy Nexus, and the "
+     "ally turns its glass (it gains 2 Sandglass for its next attack).",
+     [ab("ally_attacks", [dmg("enemy_nexus", 1), stacks("event_unit", "beyond:sandglass", 2)])])
+# Abaket (Pounce)
+star("beyond:star_abaket_4", "Pack Hunters", "When you summon an ally, grant it Pounce.",
+     [ab("ally_summoned", [grant("event_unit", "beyond:pounce")], [not_(has_kw("beyond:pounce"))])])
+star("beyond:star_abaket_5", "Sharp Claws", "When an ally with Pounce attacks, it pounces twice: deal 1 more to the "
+     "weakest enemy.", [ab("ally_attacks", [dmg("weakest_enemy", 1)], [has_kw("beyond:pounce"), cmp(N("enemies"), ">=", 1)])])
+star("beyond:star_abaket_6", "Hunting Season", "When an ally with Pounce attacks, it pounces on the enemy Nexus too "
+     "(deal 1) and gets Overwhelm this round.",
+     [ab("ally_attacks", [dmg("enemy_nexus", 1), grant("event_unit", "overwhelm", "round")], [has_kw("beyond:pounce")])])
+
+# ============================================================================== Hikari Academy: Rin Kagehara
+star("beyond:star_rin_4", "Castling", "When you summon an ally, grant it Promote (once a round).",
+     [ab("ally_summoned", [grant("event_unit", "beyond:promote")], [not_(has_kw("beyond:promote"))], per_round=1)])
+star("beyond:star_rin_6", "Checkmate", "When an ally strikes the enemy Nexus, deal 1 more to it. Once your units have "
+     "promoted 12 times, you win.",
+     [ab("ally_strikes_nexus", [dmg("enemy_nexus", 1)]),
+      ab("round_end", [op("win_game", reason="checkmate")], [at_least("promotions", 12)])])
+
+# The 2-star mana gem for every champion whose 2-star lacks it (the base rework gave every base champion one). Their
+# themed perk stays; apply() puts "Game Start: Gain 1 mana gem." in front.
+ADD_GEM = ["beyond:star_%s_2" % k for k in ("kenzo", "teremun", "nefrekka", "takharu", "mereku", "ashenti", "nebkhet",
+                                             "saphiri", "wren", "rin", "grady", "hekau", "ourin", "abaket")]
+
+
 # ------------------------------------------------------------------------------------------------- apply
 def _files(kind):
     out = []
@@ -617,6 +697,13 @@ def apply(check=False):
             data = json.load(f)
         changed = False
         for p in data.get("powers", []):
+            if p["id"] in ADD_GEM:
+                found.add(p["id"])
+                if "gain_gem" not in json.dumps(p.get("abilities", [])):
+                    differ.append(p["id"])
+                    p["abilities"] = [gem_game_start()] + p.get("abilities", [])
+                    p["text"] = "Game Start: Gain 1 mana gem. " + p.get("text", "")
+                    changed = True
             if p["id"] in CHANGES:
                 name, text, abilities = CHANGES[p["id"]]
                 found.add(p["id"])
@@ -641,7 +728,7 @@ def apply(check=False):
                         changed = True
         if changed and not check:
             _write(path, data)
-    missing = sorted(set(CHANGES) - found)
+    missing = sorted((set(CHANGES) | set(ADD_GEM)) - found)
     if missing:
         print("Unknown star powers:", ", ".join(missing))
         return 1
@@ -649,7 +736,7 @@ def apply(check=False):
         if differ:
             print("Differ from tools/star_uniqueness_pass.py:", ", ".join(differ))
             return 1
-        print("All %d star powers match." % len(CHANGES))
+        print("All %d star powers match." % (len(CHANGES) + len(ADD_GEM)))
         return 0
     print("Rewrote %d of %d star powers and node names." % (len(differ), len(CHANGES)))
     return 0

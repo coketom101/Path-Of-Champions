@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Kings",
+          "name": "4 Stars: Every Tomb Has a Jar",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -116,7 +116,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Weighing",
+          "name": "6 Stars: The Weighing of the Heart",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Storms",
+          "name": "4 Stars: Sandstorm",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Plans",
+          "name": "4 Stars: Scaffolding",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -718,7 +718,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Prayers",
+          "name": "4 Stars: Burning Prayer",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -767,7 +767,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Eye of the Sun",
+          "name": "6 Stars: High Noon",
           "kind": "star",
           "star": 6,
           "x": 5,

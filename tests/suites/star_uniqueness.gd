@@ -58,19 +58,24 @@ func test_stars_takumi_pilot_licence_and_squadron():
 	check(gm.has_kw(a, "overwhelm") and gm.has_kw(b, "overwhelm"), "6-star: the squadron has Overwhelm")
 	completed = true
 
-func test_stars_hoshi_grand_seal_summons_the_kill():
+func test_stars_hoshi_grand_seal_makes_the_copy_free():
 	var d = runner.bundled_db()
 	var gm = game(d, ["beyond:star_hoshi_6"])
 	var mine = put(gm, 0, "base:duelist")
+	mine["keywords"].append("beyond:seal")
 	var foe = put(gm, 1, "base:recruit")
-	var before = gm.players[0]["board"].size()
 	gm.priority = 0
 	gm.players[0]["attack_token"] = true
 	runner.fight(gm, mine, foe)
 	gm._settle()
 	check(gm.find_unit(foe["uid"]) == null, "the enemy died")
-	var copies = gm.players[0]["board"].filter(func(u): return gm.db.base_of(u["card"]) == "base:recruit")
-	check(copies.size() == 1, "6-star: a copy of the killed unit fights for you: " + str(gm.players[0]["board"].size() - before))
+	var copies = gm.players[0]["hand"].filter(func(c): return gm.db.base_of(c) == "base:recruit")
+	check(copies.size() == 1, "Seal: a copy of the killed unit in hand: " + str(gm.players[0]["hand"]))
+	if copies.size() == 1:
+		gm.db.materialize(copies[0])
+		var info = gm.db.cards[copies[0]]
+		check(int(info["cost"]) == 0, "6-star: the sealed copy costs 0: " + str(info["cost"]))
+		check(int(info["power"]) == int(d.cards["base:recruit"]["power"]) + 1, "6-star: and has +1|+1")
 	completed = true
 
 func test_stars_koharu_first_card_counts_twice():
@@ -201,4 +206,103 @@ func test_stars_wren_counts_attackers():
 	check(gm.apply({"type": "attack", "player": 0, "attackers": [{"attacker": a["uid"]}, {"attacker": b["uid"]}, {"attacker": c["uid"]}]}), "three attack")
 	gm._settle()
 	check(gm.players[0]["hand"].size() == hand + 1, "4-star: attacking with 3 draws 1")
+	completed = true
+
+func test_stars_necropolis_capstones():
+	var d = runner.bundled_db()
+	# Teremun: Round End interest on every card the enemy holds, once 3 cards are tithed.
+	var gm = game(d, ["beyond:star_teremun_6"])
+	gm.players[1]["hand"] = ["base:recruit", "base:recruit", "base:recruit"]
+	gm._count(0, "tithed", 3)
+	var nx = gm.players[1]["nexus"]
+	runner.end_round(gm)
+	gm._settle()
+	check(gm.players[1]["nexus"] <= nx - 3, "6-star: 3 cards in hand, 3 interest: " + str(nx - gm.players[1]["nexus"]))
+	# Nefrekka: a refusal re-wraps the ally.
+	gm = game(d, ["beyond:star_nefrekka_6"])
+	var mummy = put(gm, 0, "base:recruit")
+	mummy["keywords"].append("deathless")
+	mummy["damage"] = 99
+	gm._settle()
+	check(gm.find_unit(mummy["uid"]) != null, "it refused to die")
+	check(gm.has_kw(mummy, "deathless"), "6-star: Deathless again")
+	# Nebkhet: a wall marches to war.
+	gm = game(d, ["beyond:star_nebkhet_6"])
+	check(play(gm, "beyond:guardian_statue"), "Guardian Statue played")
+	gm._settle()
+	var st = gm.players[0]["board"][0]
+	check(gm.power_of(st) == 7, "6-star: Power rises to Health 7: " + str(gm.power_of(st)))
+	# Ashenti: enemies at 0 Power are buried at Round End.
+	gm = game(d, ["beyond:star_ashenti_6"])
+	var weak = put(gm, 1, "base:recruit")
+	var strong = put(gm, 1, "base:duelist")
+	weak["power"] = 0
+	runner.end_round(gm)
+	gm._settle()
+	check(gm.find_unit(weak["uid"]) == null, "6-star: the 0-Power enemy is buried")
+	check(gm.find_unit(strong["uid"]) != null, "the armed one is not")
+	# Hekau: Stunned enemies turn to stone when you attack.
+	gm = game(d, ["beyond:star_hekau_6"])
+	var me = put(gm, 0, "base:duelist")
+	var foe = put(gm, 1, "base:recruit")
+	foe["stunned"] = true
+	gm.priority = 0
+	gm.players[0]["attack_token"] = true
+	check(gm.apply({"type": "attack", "player": 0, "attackers": [{"attacker": me["uid"]}]}), "attack")
+	gm._settle()
+	check(gm.find_unit(foe["uid"]) == null, "6-star: the Stunned enemy turned to stone")
+	# Ourin: attacking turns the glass.
+	gm = game(d, ["beyond:star_ourin_6"])
+	var keeper = put(gm, 0, "base:duelist")
+	nx = gm.players[1]["nexus"]
+	gm.priority = 0
+	gm.players[0]["attack_token"] = true
+	check(gm.apply({"type": "attack", "player": 0, "attackers": [{"attacker": keeper["uid"]}]}), "attack")
+	gm._settle()
+	check(gm.stacks_of(keeper, "beyond:sandglass") == 2, "6-star: 2 Sandglass gained: " + str(gm.stacks_of(keeper, "beyond:sandglass")))
+	check(gm.players[1]["nexus"] == nx - 1, "6-star: the hour tolls on the enemy Nexus")
+	# Abaket: Pounce hits the enemy Nexus too.
+	gm = game(d, ["beyond:star_abaket_6"])
+	var cat = put(gm, 0, "beyond:temple_kitten")
+	nx = gm.players[1]["nexus"]
+	gm.priority = 0
+	gm.players[0]["attack_token"] = true
+	check(gm.apply({"type": "attack", "player": 0, "attackers": [{"attacker": cat["uid"]}]}), "attack")
+	gm._settle()
+	check(gm.has_kw(cat, "overwhelm"), "6-star: Overwhelm this round")
+	check(gm.players[1]["nexus"] == nx - 1, "6-star: the kitten pounces on the enemy Nexus: " + str(nx - gm.players[1]["nexus"]))
+	# Takharu: a dead Scarab hatches a new one.
+	gm = game(d, ["beyond:star_takharu_6"])
+	var scarab = put(gm, 0, "beyond:sacred_scarab")
+	scarab["damage"] = 9
+	gm._settle()
+	var scarabs = gm.players[0]["board"].filter(func(u): return gm.db.base_of(u["card"]) == "beyond:sacred_scarab")
+	check(scarabs.size() == 1 and scarabs[0]["uid"] != scarab["uid"], "6-star: a new Scarab hatched")
+	if scarabs.size() == 1:
+		check(gm.power_of(scarabs[0]) >= 3, "6-star: with +1|+1: " + str(gm.power_of(scarabs[0])))
+	# Mereku: opening a jar blesses everyone.
+	gm = game(d, ["beyond:star_mereku_6"])
+	var x = put(gm, 0, "base:recruit")
+	var y = put(gm, 0, "base:recruit")
+	var py = gm.power_of(y)
+	check(play(gm, "beyond:canopic_jar", x["uid"]), "jar opened")
+	gm._settle()
+	check(gm.power_of(y) == py + 1, "6-star: the other ally got +1|+1 too")
+	# Saphiri: the first spell each round is cast twice.
+	gm = game(d, ["beyond:star_saphiri_6"])
+	var target = put(gm, 1, "base:duelist")
+	check(play(gm, "beyond:sunbeam", target["uid"]), "Sunbeam cast")
+	if not gm.stack.is_empty():
+		gm.apply({"type": "pass", "player": 1})
+	gm._settle()
+	check(gm.find_unit(target["uid"]) == null or target["damage"] >= 4, "6-star: two Sunbeams")
+	completed = true
+
+func test_stars_rin_checkmate():
+	var d = runner.bundled_db()
+	var gm = game(d, ["beyond:star_rin_6"])
+	gm._count(0, "promotions", 12)
+	runner.end_round(gm)
+	gm._settle()
+	check(gm.winner == 0, "6-star: 12 promotions is checkmate")
 	completed = true

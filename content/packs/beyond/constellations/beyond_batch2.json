@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Pawn Storm",
+          "name": "4 Stars: Castling",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Promotion Square",
+          "name": "6 Stars: Checkmate",
           "kind": "star",
           "star": 6,
           "x": 5,

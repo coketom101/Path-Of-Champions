@@ -323,8 +323,17 @@
       "id": "beyond:star_rin_2",
       "name": "Tempo",
       "rarity": "legendary",
-      "text": "When an ally strikes the enemy Nexus, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally strikes the enemy Nexus, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_strikes_nexus",
           "effects": [
@@ -364,20 +373,32 @@
     },
     {
       "id": "beyond:star_rin_4",
-      "name": "Pawn Storm",
+      "name": "Castling",
       "rarity": "legendary",
-      "text": "Round Start: Grant your weakest ally Promote.",
+      "text": "When you summon an ally, grant it Promote (once a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "weakest_ally",
+              "target": "event_unit",
               "keyword": "beyond:promote",
               "duration": "permanent"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:promote"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -407,19 +428,33 @@
     },
     {
       "id": "beyond:star_rin_6",
-      "name": "Promotion Square",
+      "name": "Checkmate",
       "rarity": "legendary",
-      "text": "When an ally strikes the enemy Nexus, grant it +1|+1.",
+      "text": "When an ally strikes the enemy Nexus, deal 1 more to it. Once your units have promoted 12 times, you win.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "checkmate"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "promotions",
+              "value": 12
             }
           ]
         }

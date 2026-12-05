@@ -84,6 +84,7 @@ static func count(c, what, p):
 		"hand": return c.players[p]["hand"].size()
 		"deck": return c.players[p]["deck"].size()
 		"enemy_deck": return c.players[1 - p]["deck"].size()
+		"enemy_hand": return c.players[1 - p]["hand"].size()
 		"landmarks": return c.players[p]["landmarks"].size()
 		"equipped_allies": return c.equipped_ids(p).size()
 		"dead_allies": return c.players[p]["dead"].size()

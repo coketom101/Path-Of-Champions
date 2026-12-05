@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Answers",
+          "name": "4 Stars: Riddle of the Sphinx",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Nights",
+          "name": "4 Stars: Quickened Hours",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Hunts",
+          "name": "4 Stars: Pack Hunters",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: A Hundred Cats",
+          "name": "6 Stars: Hunting Season",
           "kind": "star",
           "star": 6,
           "x": 5,
