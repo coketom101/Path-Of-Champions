@@ -206,3 +206,34 @@ Pictures are cropped, resized and lightly toned by tools/art/beyond_art.py.
 | relics/beyond--relic_garnet_cameo | [Cameo: Head of Diana](https://clevelandart.org/art/1965.465) |  | 25 BCE - 100 CE | Cleveland Museum of Art | CC0 1.0 |
 | relics/beyond--relic_mourning_locket | [Brooch](https://www.metmuseum.org/art/collection/search/16806) |  | ca. 1850 | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
 | relics/beyond--relic_cracked_galvanometer | [Butterfield Sundial](https://clevelandart.org/art/1942.490) |  | 1700s | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--teremun | [Statue of a scribe with a baboon](https://www.metmuseum.org/art/collection/search/544748) |  | ca. 1300–1080 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--teremun_2 | [Relief of Nyankhnesut Seated](https://clevelandart.org/art/1930.735) |  | c. 2311–2281 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--teremun_3 | [Relief of a King](https://clevelandart.org/art/1920.1979) |  | 664–525 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--tax_collector | [Statue of Seated Imhotep](https://www.metmuseum.org/art/collection/search/548300) |  | 332–30 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--temple_scribe | [Tomb Relief of the Chief Physician Amenhotep and Family](https://clevelandart.org/art/1963.100) |  | c. 1279–1257 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--royal_decree | [Wild Bull Hunt Scarab of Amenhotep III](https://clevelandart.org/art/1984.36) |  | c. 1391–1353 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--seize_the_granary | [Box Coffin and Rope](https://www.metmuseum.org/art/collection/search/551049) |  | ca. 2649–2465 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--falcon_warden | [Statue of Horus as a falcon protecting King Nectanebo II](https://www.metmuseum.org/art/collection/search/544887) |  | 360–343 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--counting_house | [Egypt and Nubia, Volume I: The Great Temple of Aboo-Simble, Nubia](https://clevelandart.org/art/2012.256) | Louis Haghe (British, 1806–1885); F. G. Moon (British, 1797–1871); David Roberts (Scottish, 1796–1864) | 1846 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--the_great_levy | [Egypt and Nubia, Volume II: Statues of Memnon at Thebes, during the Inundation](https://clevelandart.org/art/2012.252) | Louis Haghe (British, 1806–1885); F. G. Moon (British, 1797–1871); David Roberts (Scottish, 1796–1864) | 1848 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--nefrekka | [Mummy Mask of Senbi](https://clevelandart.org/art/1914.731) |  | 1980–1801 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--nefrekka_2 | [Inner Coffin of Nephthys](https://www.metmuseum.org/art/collection/search/558155) |  | ca. 1961–1878 B.C. | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--nefrekka_3 | [Outer Coffin of Khonsu](https://www.metmuseum.org/art/collection/search/544704) |  | ca. 1290–1224 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--tomb_sphinx | [Sphinx of Hatshepsut](https://www.metmuseum.org/art/collection/search/544442) |  | ca. 1473–1458 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--shabti_servant | [Shabti](https://www.metmuseum.org/art/collection/search/553303) |  | 664–343 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--linen_wrappings | [Lid of Coffin](https://www.metmuseum.org/art/collection/search/544872) |  | ca. 1580–1479 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--sarcophagus_bearer | [Large Kneeling Statue of Hatshepsut](https://www.metmuseum.org/art/collection/search/544449) |  | ca. 1473–1458 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--canopic_shrine | [Canopic jar](https://www.metmuseum.org/art/collection/search/555729) |  | ca. 1859–1640 B.C. | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--rite_of_the_open_mouth | [Coffin of Ameny](https://www.metmuseum.org/art/collection/search/557549) |  | ca. 1981–1802 B.C. | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--takharu | [Votive Relief of a King](https://clevelandart.org/art/1914.665) |  | 305–246 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--takharu_2 | [Double-Sided Votive Relief](https://clevelandart.org/art/1914.666.a) |  | 305–30 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--takharu_3 | [Egypt and Nubia, Volume III: Approach of the Simoon-Desert at Gizeh](https://clevelandart.org/art/2012.263) | Louis Haghe (British, 1806–1885); F. G. Moon (British, 1797–1871); David Roberts (Scottish, 1796–1864) | 1849 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--sacred_scarab | [Scarab](https://clevelandart.org/art/1914.775) |  | 1900–1914 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--beetle_priest | [Shabti](https://www.metmuseum.org/art/collection/search/553100) |  | 664–343 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--dawn_of_wings | [Winged Pectoral Scarab](https://clevelandart.org/art/1914.766) |  | 664–525 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--dune_matron | [Limestone statue of a god](https://www.metmuseum.org/art/collection/search/242298) |  | 3rd century BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--sunrise_burrow | [Scarab](https://clevelandart.org/art/1914.770) |  | 1900–1914 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--the_great_swarm | [Scarab](https://clevelandart.org/art/1914.774) |  | 1648–1540 BCE | Cleveland Museum of Art | CC0 1.0 |
+| relics/beyond--relic_ledger_of_debts | [Coffin fragment of Pakherenkhonsu](https://www.metmuseum.org/art/collection/search/550799) |  | ca. 721–664 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| relics/beyond--relic_scarab_of_the_heart | [Heart Scarab of Nefer](https://clevelandart.org/art/1921.1030) |  | 1540–1296 BCE | Cleveland Museum of Art | CC0 1.0 |
+| relics/beyond--relic_winged_scarab | [Scarab](https://clevelandart.org/art/1914.776) |  | 1648–1540 BCE | Cleveland Museum of Art | CC0 1.0 |

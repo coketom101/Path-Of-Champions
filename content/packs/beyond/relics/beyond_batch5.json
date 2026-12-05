@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_ledger_of_debts",
+      "name": "Ledger of Debts",
+      "rarity": "epic",
+      "text": "Teremun only. Game Start: Every card in the enemy's hand costs 1 more.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "hand",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_teremun"
+    },
+    {
+      "id": "beyond:relic_scarab_of_the_heart",
+      "name": "Scarab of the Heart",
+      "rarity": "epic",
+      "text": "Nefrekka only. The first ally you summon each round gets Deathless.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_nefrekka"
+    },
+    {
+      "id": "beyond:relic_winged_scarab",
+      "name": "Winged Scarab",
+      "rarity": "epic",
+      "text": "Takharu only. When a Sacred Scarab dies, deal 1 to the enemy Nexus (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_takharu"
+    }
+  ]
+}

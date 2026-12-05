@@ -1,0 +1,913 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:tax_collector",
+      "name": "Tax Collector",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Tithe (a random card in the enemy's hand costs 1 more).",
+      "art": {
+        "motif": "spiral",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:temple_scribe",
+      "name": "Temple Scribe",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "tithed",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you've tithed 3 or more cards this game, draw 1.",
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:royal_decree",
+      "name": "Royal Decree",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Every card in the enemy's hand costs 1 more. Draw 1.",
+      "effects": [
+        {
+          "op": "tax",
+          "cards": "hand",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:seize_the_granary",
+      "name": "Seize the Granary",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Shatter an enemy mana gem (they keep at least 1). Draw 1.",
+      "effects": [
+        {
+          "op": "shatter_gem",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:falcon_warden",
+      "name": "Falcon Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "shatter_gem",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When I strike the enemy Nexus, shatter an enemy mana gem (once a round).",
+      "art": {
+        "motif": "moon",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:counting_house",
+      "name": "Counting House",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Tithe (a random card in the enemy's hand costs 1 more).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:the_great_levy",
+      "name": "The Great Levy",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "text": "Every card in the enemy's hand costs 1 more. Shatter an enemy mana gem. Draw 1.",
+      "effects": [
+        {
+          "op": "tax",
+          "cards": "hand",
+          "amount": 1
+        },
+        {
+          "op": "shatter_gem",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:teremun",
+      "art": {
+        "motif": "spiral",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:teremun",
+      "name": "Vizier Teremun",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and at Round Start: Tithe (a random card in the enemy's hand costs 1 more). Level up: you've tithed 5 cards.",
+      "champion": true,
+      "level_up": {
+        "counter": "tithed",
+        "at_least": 5,
+        "into": "beyond:teremun_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:teremun_2",
+      "name": "Teremun, Voice of the Treasury",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "shatter_gem",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Tithe twice. When I strike the enemy Nexus, shatter an enemy mana gem (once a round). Level up: you've tithed 14 cards.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "tithed",
+        "at_least": 14,
+        "into": "beyond:teremun_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:teremun_3",
+      "name": "Teremun, Lord of All Debts",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "hand",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "shatter_gem",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Every card in the enemy's hand costs 1 more. When I strike the enemy Nexus, shatter an enemy mana gem (once a round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:tomb_sphinx",
+      "name": "Tomb Sphinx",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "deathless"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "moon",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:shabti_servant",
+      "name": "Shabti Servant",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I die, grant the strongest ally Deathless.",
+      "art": {
+        "motif": "spiral",
+        "hue": 150
+      }
+    },
+    {
+      "id": "beyond:linen_wrappings",
+      "name": "Linen Wrappings",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Deathless.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "deathless",
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:sarcophagus_bearer",
+      "name": "Sarcophagus Bearer",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "deathless"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally refuses to die, grant it +1|+1.",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:canopic_shrine",
+      "name": "Canopic Shrine",
+      "type": "landmark",
+      "cost": 2,
+      "text": "When an ally refuses to die, heal it 2 and draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:rite_of_the_open_mouth",
+      "name": "Rite of the Open Mouth",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Grant every ally Deathless and +1|+1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "deathless",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:nefrekka",
+      "art": {
+        "motif": "spiral",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:nefrekka",
+      "name": "Queen Nefrekka",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "deathless"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Embalm your strongest other ally (grant it Deathless: the first time it would die, it stays with 1 Health). Level up: allies have refused to die 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "refused_death",
+        "at_least": 3,
+        "into": "beyond:nefrekka_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:nefrekka_2",
+      "name": "Nefrekka, Queen of the Wrapped",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "deathless"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "deathless",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Embalm your strongest and weakest other allies. When an ally refuses to die, grant it +1|+1. Level up: allies have refused to die 7 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "refused_death",
+        "at_least": 7,
+        "into": "beyond:nefrekka_3"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:nefrekka_3",
+      "name": "Nefrekka, the Undying Dynasty",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "deathless"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "deathless",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Embalm your strongest and weakest other allies. When an ally refuses to die, grant it +2|+2 and deal 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:sacred_scarab",
+      "name": "Sacred Scarab",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "scarabs_reborn"
+                      },
+                      2
+                    ]
+                  },
+                  5
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:sacred_scarab"
+            },
+            {
+              "op": "add_counter",
+              "counter": "scarabs_reborn",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: I get +1|+0 for every 2 Scarabs reborn this game (up to +5). When I die, I dig back into your deck (a Scarab is reborn).",
+      "art": {
+        "motif": "moon",
+        "hue": 175
+      }
+    },
+    {
+      "id": "beyond:beetle_priest",
+      "name": "Beetle Priest",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Sacred Scarab.",
+      "art": {
+        "motif": "spiral",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:dawn_of_wings",
+      "name": "Dawn of Wings",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Summon two Sacred Scarabs.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:sacred_scarab",
+          "count": 2
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 170
+      }
+    },
+    {
+      "id": "beyond:dune_matron",
+      "name": "Dune Matron",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When a Sacred Scarab dies, grant me +1|+1 (once a round).",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:sunrise_burrow",
+      "name": "Sunrise Burrow",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Summon a Sacred Scarab.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:the_great_swarm",
+      "name": "The Great Swarm",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Summon four Sacred Scarabs. Grant your allies +1|+0.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:sacred_scarab",
+          "count": 4
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:takharu",
+      "art": {
+        "motif": "moon",
+        "hue": 170
+      }
+    },
+    {
+      "id": "beyond:takharu",
+      "name": "Takharu",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Sacred Scarab. Level up: 4 Scarabs have been reborn.",
+      "champion": true,
+      "level_up": {
+        "counter": "scarabs_reborn",
+        "at_least": 4,
+        "into": "beyond:takharu_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:takharu_2",
+      "name": "Takharu, Herald of the Dawn",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon two Sacred Scarabs. Level up: 10 Scarabs have been reborn.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "scarabs_reborn",
+        "at_least": 10,
+        "into": "beyond:takharu_3"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:takharu_3",
+      "name": "Takharu, the Sun Reborn",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon two Sacred Scarabs. When you summon a Sacred Scarab, grant it +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 40
+      }
+    }
+  ]
+}

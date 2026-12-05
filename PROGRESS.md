@@ -964,3 +964,17 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
 - Art: 30 public-domain museum pictures (Goya, Fuseli, Doré, Redon, Munch, Church; a Roman cameo, a hair-work mourning brooch,
   an 18th-century sundial), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
 - Sims (Ashen Road L10, 60 runs; roster median 27): Morwen 33, Pike 26, Ottilie 24. Tests: tests/suites/worlds_beyond4.gd.
+
+## Worlds Beyond batch 5: The Gilded Necropolis (2026-12-05, tools/beyond_batch5.py)
+- A sixth themed set (region "The Gilded Necropolis": a desert kingdom of tombs, tithes and scarabs; invented names only,
+  no real gods or pharaohs), three original champions with two level-ups, champion spell, six star powers, signature relic
+  and support cards each:
+  Vizier Teremun (Tithe: enemy hand cards cost more; shatters enemy mana gems; Thomas asked for a mana-tax champion),
+  Queen Nefrekka (Embalm: grants allies Deathless and grows them when they refuse to die),
+  Takharu, Scarab Warden (Sacred Scarabs dig back into the deck when they die and return stronger).
+- Engine: ops `tax` and `shatter_gem` (enemy keeps at least 1 gem), trigger `ally_refuses_death` (counter refused_death);
+  AI scores both ops. Schema, vocabulary and EFFECT_ENGINE.md updated.
+- Art: 31 public-domain museum pictures (Met and Cleveland Egyptian collections: statues, coffins, canopic jars, scarabs,
+  reliefs; Louis Haghe lithographs of the Nile), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
+- Sims (Ashen Road L10, 60 runs; roster median 27): Nefrekka 35, Takharu 32, Teremun 24. Tests: tests/suites/worlds_beyond5.gd.
+

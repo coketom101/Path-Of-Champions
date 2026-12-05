@@ -1969,6 +1969,8 @@ func _check_deaths():
 					u["spent"] = false
 					u["damage"] = max(0, u["damage"] - (1 - health_of(u)))
 					_log("%s refuses to die" % card(u["card"])["name"])
+					_count(p, "refused_death", 1)
+					_broadcast(p, "ally_refuses_death", {"event_unit": u["uid"], "event_card": u["card"]})
 					continue
 				_queue_unit(u, "on_death", {"source_stacks": stack_counts(u), "event_card": u["card"]}, p)
 				players[p]["board"].erase(u)

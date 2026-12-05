@@ -923,6 +923,12 @@ func _score_op(c, p, e, target, depth, source):
 			return 0.4 * _amount(c, p, e, target) * float(w["spells"])
 		"gain_gem":
 			return 1.2 * max(1, _amount(c, p, e, target)) if c.players[p]["gems"] < c.MAX_GEMS else 0.0
+		"tax":
+			var taxed = c.players[1 - p]["hand"].size()
+			var many = e.get("cards", "random_hand_card") in ["hand", "hand_units", "hand_spells"]
+			return 0.5 * max(1, _amount(c, p, e, target)) * (min(taxed, 4) if many else min(taxed, 1))
+		"shatter_gem":
+			return 1.6 * max(1, _amount(c, p, e, target)) if c.players[1 - p]["gems"] > 1 else 0.0
 		"refill_mana":
 			return 0.5
 		"add_counter":

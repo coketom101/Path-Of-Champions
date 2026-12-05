@@ -200,3 +200,10 @@ Last Breath counts hatchings for the player who planted it.
 ## Ghost revives (Worlds Beyond batch 4)
 revive takes `ephemeral: true` (the allies come back Ephemeral) and `keep: true` (a ghost: the dead card stays in the grave,
 so the same ally can return again later). Madame Ottilie's Seance uses both.
+
+## Tithe, shattered gems and refusing death (Worlds Beyond batch 5)
+- `tax {cards, amount}`: cards in the enemy's hand (a hand selector read on the enemy side: hand, hand_units, hand_spells,
+  random_hand_card, newest_hand_card, costliest_hand_card) cost `amount` more for this battle. Counter `tithed` counts the cards.
+- `shatter_gem {amount}`: the enemy loses mana gems, never below 1; mana above the new gem count is lost too.
+  Counter `gems_shattered`. Vizier Teremun uses both.
+- Trigger `ally_refuses_death` (event_unit: the ally) fires when Deathless keeps an ally alive; counter `refused_death`.
