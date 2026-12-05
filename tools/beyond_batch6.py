@@ -114,8 +114,9 @@ CARDS.extend([
               [draw(1), {"op": "refill_mana", "amount": 1}]), "moon", 285),
     art(unit("starving_maw", "Starving Maw", 5, 5, 5, "When summoned: Grant me +1|+1 for each unspent mana you have (up to 3).",
              abilities=[ab("on_summon", [perm("self", HUNGER, HUNGER)])]), "maw", 275),
-    art(landmark("dying_star", "Dying Star", 2, "Round End: Heal your Nexus 1 for each unspent mana (up to 2).",
-                 [ab("round_end", [heal("own_nexus", {"min": [{"count": "mana"}, 2]})], conditions=[HAS_MANA])]), "spiral", 280),
+    art(landmark("dying_star", "Dying Star", 1, "Round End: If you have unspent mana, heal your Nexus 1 for each (up to 3) and "
+                 "grant your weakest ally +1|+1.",
+                 [ab("round_end", [heal("own_nexus", HUNGER), perm("weakest_ally", 1, 1)], conditions=[HAS_MANA])]), "spiral", 280),
     art(spell("devour_a_star", "Devour a Star", 4, "slow", "Gain a mana gem. Grant every ally +1|+1.",
               [{"op": "gain_gem", "amount": 1}, perm("all_allies", 1, 1)], champion_spell_of="base:oxx"), "maw", 280),
 ])

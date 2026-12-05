@@ -684,8 +684,8 @@
       "id": "beyond:dying_star",
       "name": "Dying Star",
       "type": "landmark",
-      "cost": 2,
-      "text": "Round End: Heal your Nexus 1 for each unspent mana (up to 2).",
+      "cost": 1,
+      "text": "Round End: If you have unspent mana, heal your Nexus 1 for each (up to 3) and grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -698,9 +698,16 @@
                   {
                     "count": "mana"
                   },
-                  2
+                  3
                 ]
               }
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
           "conditions": [
