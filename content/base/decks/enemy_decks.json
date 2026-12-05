@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "base:foe_starter_aldous",
+      "name": "Toll-Keeper (enemy)",
+      "champion": "base:aldous",
+      "format": "enemy",
+      "cards": {
+        "base:aldous": 2,
+        "base:greyward_pilgrim": 3,
+        "base:duskmarrow_collector": 1,
+        "base:bathhouse_orderly": 2,
+        "base:ledger_of_years": 3,
+        "base:last_coin": 3,
+        "base:mourning_knight": 3,
+        "base:leech": 3,
+        "base:gloomsworn_reaver": 3,
+        "base:bleed_them_dry": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_anselm",
+      "name": "Harbourmaster (enemy)",
+      "champion": "base:anselm",
+      "format": "enemy",
+      "cards": {
+        "base:anselm": 2,
+        "base:dockside_recruiter": 3,
+        "base:tide_pilot": 3,
+        "base:salt_cache": 3,
+        "base:homecoming_feast": 2,
+        "base:homeward": 3,
+        "base:scribe": 3,
+        "base:lantern_ghost": 2,
+        "base:pearl_diver": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_caius",
+      "name": "Prismhand (enemy)",
+      "champion": "base:caius",
+      "format": "enemy",
+      "cards": {
+        "base:caius": 2,
+        "base:lens_adept": 3,
+        "base:glassblower": 2,
+        "base:shatterlight": 2,
+        "base:facet_ward": 3,
+        "base:chant_of_echoes": 2,
+        "base:bolt": 2,
+        "base:spark": 3,
+        "base:mirror_sprite": 3,
+        "base:read_the_heavens": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_garrow",
+      "name": "Last Sentinel (enemy)",
+      "champion": "base:garrow",
+      "format": "enemy",
+      "cards": {
+        "base:garrow": 3,
+        "base:summit_horn": 3,
+        "base:cairn_oath": 2,
+        "base:chill": 1,
+        "base:sentinels_ward": 3,
+        "base:unbroken_promise": 3,
+        "base:watchfire_cairn": 3,
+        "base:cairn_echo": 3,
+        "base:bolt": 3,
+        "base:stand_together": 3,
+        "base:oath_of_the_pass": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_gorm",
+      "name": "Devourer (enemy)",
+      "champion": "base:gorm",
+      "format": "enemy",
+      "cards": {
+        "base:gorm": 2,
+        "base:gluttonous_grub": 1,
+        "base:bathhouse_orderly": 1,
+        "base:feast": 3,
+        "base:leech": 3,
+        "base:bolt": 3,
+        "base:wisp_caller": 3,
+        "base:barrow_wight": 3,
+        "base:rot_hound": 3,
+        "base:witherroot_crawler": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_grask",
+      "name": "Berserker (enemy)",
+      "champion": "base:grask",
+      "format": "enemy",
+      "cards": {
+        "base:grask": 2,
+        "base:steppe_hound": 3,
+        "base:scarred_veteran": 3,
+        "base:war_howl": 3,
+        "base:trial_pit": 1,
+        "base:brute": 3,
+        "base:blood_tithe": 3,
+        "base:veincut_initiate": 2,
+        "base:bloodmad_thrall": 3,
+        "base:scabmail_knight": 2
+      }
+    },
+    {
+      "id": "base:foe_starter_hesper",
+      "name": "Lamplighter (enemy)",
+      "champion": "base:hesper",
+      "format": "enemy",
+      "cards": {
+        "base:hesper": 2,
+        "base:open_the_lamp": 1,
+        "base:catch_the_bolt": 3,
+        "base:storm_kite": 3,
+        "base:copper_rod": 2,
+        "base:lamp_warden": 2,
+        "base:shieldbearer": 3,
+        "base:troll": 3,
+        "base:oathstone_golem": 2,
+        "base:chill": 3,
+        "base:ward": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_ilse",
+      "name": "First Light (enemy)",
+      "champion": "base:ilse",
+      "format": "enemy",
+      "cards": {
+        "base:ilse": 2,
+        "base:sunrise_charge": 3,
+        "base:bellrope_acolyte": 3,
+        "base:long_shadow": 3,
+        "base:sunrise_vigil": 2,
+        "base:duelist": 3,
+        "base:forward_march": 3,
+        "base:guiding_star": 3,
+        "base:constellation_seer": 2,
+        "base:star_touched_acolyte": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_kael",
+      "name": "Pit Hunt (enemy)",
+      "champion": "base:kael",
+      "format": "enemy",
+      "cards": {
+        "base:kael": 2,
+        "base:duelist": 3,
+        "base:leech": 2,
+        "base:warcry": 2,
+        "base:bolt": 2,
+        "base:spark": 3,
+        "base:pit_cur": 3,
+        "base:bloodsworn_duelist": 3,
+        "base:sandpit_veteran": 2,
+        "base:red_oath": 1,
+        "base:grudgeholder": 2
+      }
+    },
+    {
+      "id": "base:foe_starter_mirela",
+      "name": "Ninth Star (enemy)",
+      "champion": "base:mirela",
+      "format": "enemy",
+      "cards": {
+        "base:mirela": 2,
+        "base:omen_reader": 3,
+        "base:star_chart": 2,
+        "base:wild_conjuring": 3,
+        "base:star_touched_acolyte": 3,
+        "base:read_the_heavens": 3,
+        "base:celestial_cartographer": 3,
+        "base:constellation_seer": 3,
+        "base:guiding_star": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_mordaunt",
+      "name": "Dread Shepherd (enemy)",
+      "champion": "base:mordaunt",
+      "format": "enemy",
+      "cards": {
+        "base:mordaunt": 2,
+        "base:fog_lamb": 3,
+        "base:fog_lullaby": 1,
+        "base:unbroken_promise": 3,
+        "base:troll": 3,
+        "base:chill": 3,
+        "base:nightmare_foal": 3,
+        "base:barrow_wight": 3,
+        "base:spectral_hound": 3,
+        "base:mire_lurker": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_nerra",
+      "name": "Tidecaller (enemy)",
+      "champion": "base:nerra",
+      "format": "enemy",
+      "cards": {
+        "base:nerra": 2,
+        "base:powder_imp": 3,
+        "base:broadside": 2,
+        "base:riptide": 3,
+        "base:bolt": 3,
+        "base:troll": 1,
+        "base:gull_thief": 3,
+        "base:brine_swimmer": 2,
+        "base:deckhand_cutthroat": 3,
+        "base:smugglers_cove": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_oren",
+      "name": "Ashmask (enemy)",
+      "champion": "base:oren",
+      "format": "enemy",
+      "cards": {
+        "base:oren": 2,
+        "base:mask_carver": 3,
+        "base:spirit_call": 3,
+        "base:thornwild_elk": 3,
+        "base:hedgerow_archer": 1,
+        "base:stonewright": 1,
+        "base:thornback_boar": 3,
+        "base:overgrowth": 3,
+        "base:herbwife": 3,
+        "base:bramble_snare": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_oswin",
+      "name": "Bell-Warden (enemy)",
+      "champion": "base:oswin",
+      "format": "enemy",
+      "cards": {
+        "base:oswin": 2,
+        "base:tidecell_novice": 3,
+        "base:drowned_choir": 3,
+        "base:sunken_toll": 3,
+        "base:barnacled_abbot": 2,
+        "base:abyss_lurker": 3,
+        "base:clear_the_clutter": 3,
+        "base:abyssal_diver": 3,
+        "base:barnacle_brute": 3,
+        "base:salvage_the_wreck": 2
+      }
+    },
+    {
+      "id": "base:foe_starter_sorvane",
+      "name": "Tyrant Empress (enemy)",
+      "champion": "base:sorvane",
+      "format": "enemy",
+      "cards": {
+        "base:sorvane": 2,
+        "base:dominion_recruiter": 3,
+        "base:spend_the_ranks": 3,
+        "base:legion_muster": 1,
+        "base:war_camp": 3,
+        "base:mourner": 3,
+        "base:bolt": 3,
+        "base:sworn_second": 3,
+        "base:shieldwall_recruit": 3,
+        "base:legion_tribune": 1
+      }
+    },
+    {
+      "id": "base:foe_starter_tibbet",
+      "name": "Moorwhistle (enemy)",
+      "champion": "base:tibbet",
+      "format": "enemy",
+      "cards": {
+        "base:tibbet": 2,
+        "base:burrow_scout": 1,
+        "base:whistle_up": 3,
+        "base:burrow_warren": 2,
+        "base:thicket_elder": 2,
+        "base:swarming_bite": 2,
+        "base:forward_march": 2,
+        "base:bramble_shrew": 3,
+        "base:warren_matriarch": 2,
+        "base:shared_supper": 3,
+        "base:hedge_wisp": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_tova",
+      "name": "Reedmarsh (enemy)",
+      "champion": "base:tova",
+      "format": "enemy",
+      "cards": {
+        "base:tova": 2,
+        "base:drill_sergeant": 3,
+        "base:forward_march": 3,
+        "base:tavern_brawler": 3,
+        "base:ward": 3,
+        "base:dominion_drummer": 3,
+        "base:shieldwall_recruit": 2,
+        "base:banner_captain": 3,
+        "base:line_captain": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_varek",
+      "name": "Ashen Duelist (enemy)",
+      "champion": "base:varek",
+      "format": "enemy",
+      "cards": {
+        "base:varek": 2,
+        "base:ash_guard": 3,
+        "base:prideful_strike": 3,
+        "base:rivals_call": 2,
+        "base:ashen_lance": 1,
+        "base:bolt": 2,
+        "base:iron_edge": 3,
+        "base:pikeline_lancer": 3,
+        "base:gauntlet_thrown": 2,
+        "base:duel_marshal": 2,
+        "base:honor_guard": 2
+      }
+    },
+    {
+      "id": "base:foe_starter_velzhar",
+      "name": "Rift-born (enemy)",
+      "champion": "base:velzhar",
+      "format": "enemy",
+      "cards": {
+        "base:velzhar": 2,
+        "base:rift_fiend": 3,
+        "base:rift_touch": 3,
+        "base:rift_gate": 3,
+        "base:static_burst": 2,
+        "base:troll": 3,
+        "base:blight_leech": 3,
+        "base:gibbet_lantern": 3,
+        "base:night_terrors": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_vesna",
+      "name": "Charwick (enemy)",
+      "champion": "base:vesna",
+      "format": "enemy",
+      "cards": {
+        "base:vesna": 2,
+        "base:burn_the_notes": 3,
+        "base:ashreader": 3,
+        "base:kindled_script": 2,
+        "base:cinder_hound": 3,
+        "base:feed_the_flame": 3,
+        "base:ash_scrounger": 3,
+        "base:rubble_golem": 3,
+        "base:cinder_scholar": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_veyra",
+      "name": "Red Vow (enemy)",
+      "champion": "base:veyra",
+      "format": "enemy",
+      "cards": {
+        "base:veyra": 2,
+        "base:leech": 3,
+        "base:mourner": 3,
+        "base:bolt": 3,
+        "base:siphon": 1,
+        "base:veincut_initiate": 3,
+        "base:scabmail_knight": 3,
+        "base:marrow_drinker": 2,
+        "base:lash_matron": 2,
+        "base:open_vein": 3
+      }
+    },
+    {
+      "id": "base:foe_starter_ysolde",
+      "name": "Rime Oracle (enemy)",
+      "champion": "base:ysolde",
+      "format": "enemy",
+      "cards": {
+        "base:ysolde": 2,
+        "base:frost_obelisk": 3,
+        "base:rime_lance": 3,
+        "base:snowbound_seer": 3,
+        "base:chill": 3,
+        "base:troll": 2,
+        "base:scribe": 3,
+        "base:rimeling": 3,
+        "base:rime_idol": 3
+      }
+    }
+  ]
+}

@@ -18,6 +18,22 @@ const DEFAULT_AI = "easy"
 const NUMBERS = {"unit_stats": 1.0, "champion_stats": 1.0, "effects": 1.0, "power_effects": 1.0, "nexus": 1.0,
 	"level_up_needed": 1.0}
 const LIMITS = [0.1, 10.0]   # every multiplier is clamped to this range
+# Enemy strength (setting "enemy_strength", Thomas 2026-12-05: enemy cards weaker): a modifier on the enemy side's
+# unit and champion stats and effect numbers, on top of the Power Fantasy level. Combat config "enemy_strength".
+const ENEMY_STRENGTH = {"much_weaker": 0.7, "weaker": 0.85, "printed": 1.0}
+const ENEMY_STRENGTH_DEFAULT = "weaker"
+
+static func enemy_strength(key) -> float:
+	return float(ENEMY_STRENGTH.get(str(key), ENEMY_STRENGTH[ENEMY_STRENGTH_DEFAULT]))
+
+# A side's power_mult with the enemy strength folded in (stats and effects; Nexus and level-ups are left alone).
+static func with_strength(mult, strength: float) -> Dictionary:
+	var out = mult.duplicate() if typeof(mult) == TYPE_DICTIONARY else {}
+	if is_equal_approx(strength, 1.0):
+		return out
+	for k in ["unit_stats", "champion_stats", "effects"]:
+		out[k] = float(out.get(k, 1.0)) * strength
+	return out
 
 # The resolved block for one side ("player" or "enemy"): every number present, plus the level id.
 static func side(db, level_id, side_name, override = {}, mult = {}) -> Dictionary:

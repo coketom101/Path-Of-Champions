@@ -327,6 +327,109 @@ def trim_enemy_lists(dry):
     print("\n".join(log))
     print("%d enemy deck swaps in %d files" % (len(log), len(changed)))
 
+    # Decks named under "enemy" keys. A deck only enemies use is trimmed in place; a deck the player also uses (a
+    # champion's starting deck) gets a foe's copy, "<pack>:foe_<name>", with format "enemy", in
+    # content/<pack>/decks/enemy_decks.json, and the enemy references move to it. Foe copies are rebuilt from their
+    # source deck on every run, so they follow later changes to it.
+    starters = {ch.get("starter_deck") for ch in db.champions.values()}
+    player_decks = set(starters)
+
+    def walk_player(x, side):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                s = "enemy" if "enemy" in k else side
+                if s == "player" and isinstance(v, str) and v in db.decks:
+                    player_decks.add(v)
+                walk_player(v, s)
+        elif isinstance(x, list):
+            for v in x:
+                walk_player(v, side)
+
+    for kind in ("adventures", "encounters", "modes", "stops", "journeys", "tutorials"):
+        for _, e in cc.entries(kind):
+            walk_player(e, "player")
+
+    def source_of(deck_id):
+        pack, name = deck_id.split(":", 1)
+        return pack + ":" + name[4:] if name.startswith("foe_") else deck_id
+
+    def ratio_of(deck):
+        return cc.deck_ratio(db, sc, [cid for cid, n in deck["cards"].items() for _ in range(n)])
+
+    foes = {}          # foe id -> deck
+    trimmed = {}       # enemy-only deck id -> deck
+    dlog = []
+
+    def visit_deck(where, holder):
+        src = source_of(holder["deck"])
+        deck = db.decks.get(src)
+        if deck is None:
+            return False
+        if ratio_of(deck) <= limit:
+            if holder["deck"] != src:       # the source is under the line again: play it as it is
+                holder["deck"] = src
+                return True
+            return False
+        if src not in player_decks and holder["deck"] == src:
+            if src not in trimmed:
+                ids = [cid for cid, n in deck["cards"].items() for _ in range(n)]
+                visit(src, ids)
+                trimmed[src] = dict(deck, cards=to_counts(ids))
+            return False
+        pack, name = src.split(":", 1)
+        foe_id = pack + ":foe_" + name
+        if foe_id not in foes:
+            ids = [cid for cid, n in deck["cards"].items() for _ in range(n)]
+            visit(foe_id, ids)
+            foe = {"id": foe_id, "name": deck.get("name", name).replace(" (starter)", "") + " (enemy)", "format": "enemy",
+                   "cards": to_counts(ids)}
+            if deck.get("champion"):
+                foe = {"id": foe_id, "name": foe["name"], "champion": deck["champion"], "format": "enemy",
+                       "cards": foe["cards"]}
+            foes[foe_id] = foe
+            dlog.append("%s -> %s: %.3f -> %.3f" % (src, foe_id, ratio_of(deck), ratio_of(foe)))
+        if holder["deck"] != foe_id:
+            holder["deck"] = foe_id
+            return True
+        return False
+
+    changed = cc.enemy_deck_refs(visit_deck)
+    print("\n".join(dlog))
+    print("%d foe deck copies, %d enemy-only decks trimmed, %d files repointed" % (len(foes), len(trimmed), len(changed)))
+    if dry:
+        return
+    for path, data in changed:
+        write_json(path, data)
+    by_pack = {}
+    for foe_id, foe in sorted(foes.items()):
+        by_pack.setdefault(foe_id.split(":")[0], []).append(foe)
+    for pack, decks in by_pack.items():
+        root = os.path.join(ROOT, "content", "base" if pack == "base" else os.path.join("packs", pack))
+        path = os.path.join(root, "decks", "enemy_decks.json")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"schema_version": 1, "decks": decks}, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+    for src, deck in trimmed.items():
+        for path in cc.files(os.path.join(ROOT, "content", "base"), "decks") + [
+                p for r in cc.roots()[1:] for p in cc.files(r, "decks")]:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            hit = False
+            for d in data["decks"]:
+                if d["id"] == src:
+                    d["cards"] = deck["cards"]
+                    hit = True
+            if hit:
+                write_json(path, data)
+
+
+def to_counts(ids):
+    out = {}
+    for cid in ids:
+        out[cid] = out.get(cid, 0) + 1
+    return out
+
 
 def main():
     dry = "--dry" in sys.argv

@@ -1024,3 +1024,20 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
 - Studio: Curses and Duos tabs (forms, undo, duplicate, validation). Validators: tools/validate_content.py and src/content/validator.gd know both kinds and the new secret keys.
 - Engine: src/adventure/run_extras.gd; AdventureRun (curse rules, duo bonus, run_mutators, new secret conditions, flawless/elite/boss counts), Progression.apply_run (heat bonus, partner XP, secret and heat records), Modes (score table), MapGenerator (hidden path). Content script: tools/run_extras_batch1.py. Sims: tools/simulate_adventure.gd takes curses=..., duo=... and secrets.
 - No new art: curses, duos and secret stops reuse existing pictures and map icons. Tests: tests/suites/run_extras.gd.
+
+## Weaker enemies: foe deck copies and the Enemy strength setting (2026-12-05, branch claude/project-thread-y61kqm)
+- Thomas asked for enemy cards to be weaker, "like a power modifier". Two parts:
+  - Settings > Gameplay > Enemy strength (settings "enemy_strength": much_weaker 70%, weaker 85% (default),
+    printed 100%). It multiplies the enemy side's unit and champion stats and effect numbers on top of the Power Fantasy
+    level (PowerFantasy.with_strength, Combat config "enemy_strength"); Nexus health and level-ups are untouched. It is
+    frozen per battle like the Power Fantasy level (run.state.combat.enemy_strength, encounters in main.start_game).
+    tools/simulate_adventure.gd takes enemy=weaker|0.85.
+  - Foe deck copies: champion starting decks that enemies play and that average over the enemy deck line get an enemy
+    copy (base:foe_starter_<name>, format "enemy", content/base/decks/enemy_decks.json), with strong cards swapped for
+    weaker ones; enemy references point at the copy. tools/card_power_pass.py rebuilds the copies from their source
+    decks on every run; card_curve.py also checks decks named under "enemy" keys. Play local and Simulation hide
+    "enemy" decks unless "Show all decks" is on.
+- Sims (88 champions, enemy=weaker plus foe decks; before = current main at Normal):
+  Ashen Road L10 median 27 -> 42/60; Nightmare Ashen Road L30 all stars mean 6.1 -> 7.0/10 (14/20, the target);
+  Nightmare Crown 5.4 -> 6.5/10.
+- Tests: tests/suites/enemy_strength.gd.

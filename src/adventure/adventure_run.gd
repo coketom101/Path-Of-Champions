@@ -701,7 +701,9 @@ func encounter_config():
 			player_powers.append(pw)
 	# Power Fantasy: the level frozen into this battle when it started (main.start_run_battle), else the run's.
 	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
-	return {"name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
+	# Enemy strength: frozen per battle the same way (main.start_run_battle); 1.0 = as printed.
+	var strength = float(state.get("combat", {}).get("enemy_strength", state.get("enemy_strength", 1.0)))
+	return {"enemy_strength": strength, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers,

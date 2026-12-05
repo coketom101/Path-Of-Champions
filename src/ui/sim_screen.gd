@@ -32,7 +32,7 @@ func deck_ids():
 	var any = []
 	for id in ui.db.decks:
 		var deck = ui.db.decks[id]
-		if deck.get("cards", {}).is_empty():
+		if deck.get("cards", {}).is_empty() or deck.get("format", "") == "enemy":   # foes' weaker deck copies
 			continue
 		any.append(id)
 		for c in deck["cards"]:

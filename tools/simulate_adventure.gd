@@ -6,6 +6,7 @@ extends SceneTree
 # stars=N adds only the main stars 1..N of the active constellation (no bonus stars), to compare star levels (e.g. 5 vs 6).
 # The packs that ship with the game (content/packs) are loaded too; "nopacks" leaves them out.
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
+# enemy=weaker (or 0.85, much_weaker, printed) applies the enemy strength modifier; the default is as printed.
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
@@ -40,6 +41,12 @@ func _initialize():
 				printerr("Unknown Power Fantasy level: " + power)
 				quit(1)
 				return
+	# enemy=0.85 (or much_weaker/weaker/printed) plays with that enemy strength modifier (settings "enemy_strength").
+	var enemy_strength = 1.0
+	for a in args:
+		if a.begins_with("enemy="):
+			var ev = a.substr(6)
+			enemy_strength = float(ev) if ev.is_valid_float() else load("res://src/engine/power_fantasy.gd").enemy_strength(ev)
 	var adv_id = args[1] if args.size() > 1 and args[1].contains(":") else db.adventures.keys()[0]
 	var level = 1
 	for a in args:
@@ -134,6 +141,7 @@ func _initialize():
 			if seed_value == 1 and run.heat() > 0 and deck == champs[0]:
 				print("curses taken: %s (heat %d)" % [str(run.state["curses"]), run.heat()])
 			run.state["power_fantasy"] = power
+			run.state["enemy_strength"] = enemy_strength
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 60):
 				guard += 1

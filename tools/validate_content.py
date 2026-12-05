@@ -108,7 +108,7 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
     for d in decks:
         deck_ids.add(d["id"])
         size = sum(d["cards"].values())
-        if d.get("format") == "starter":
+        if d.get("format") in ("starter", "enemy"):   # "enemy": a foe's copy of a starting deck (tools/card_power_pass.py)
             if not STARTER_MIN <= size <= STARTER_MAX:
                 errors.append(f"{d['id']}: starter deck must contain {STARTER_MIN}-{STARTER_MAX} cards")
         elif size != DECK_SIZE:
