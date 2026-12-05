@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_hekau_1",
+      "name": "First Question I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Novice of Riddles in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:riddle_novice"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau"
+    },
+    {
+      "id": "beyond:star_hekau_2",
+      "name": "Patient Stone",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau"
+    },
+    {
+      "id": "beyond:star_hekau_3",
+      "name": "First Question III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Novice of Riddles and an Answer Wrongly in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:riddle_novice"
+            },
+            {
+              "op": "create",
+              "card": "beyond:answer_wrongly"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau"
+    },
+    {
+      "id": "beyond:star_hekau_4",
+      "name": "Old Answers",
+      "rarity": "legendary",
+      "text": "Game Start: You've already Foreseen 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "foresees",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau"
+    },
+    {
+      "id": "beyond:star_hekau_5",
+      "name": "Knowing Gaze",
+      "rarity": "legendary",
+      "text": "Round Start: Foresee 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau"
+    },
+    {
+      "id": "beyond:star_hekau_6",
+      "name": "Turned to Stone",
+      "rarity": "legendary",
+      "text": "Round Start: The strongest enemy gets -1|-0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hekau"
+    },
+    {
+      "id": "beyond:star_ourin_1",
+      "name": "First Hour I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Watcher of the Hours in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hour_watcher"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin"
+    },
+    {
+      "id": "beyond:star_ourin_2",
+      "name": "Patient Watch",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin"
+    },
+    {
+      "id": "beyond:star_ourin_3",
+      "name": "First Hour III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Watcher of the Hours and a Turn the Glass in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hour_watcher"
+            },
+            {
+              "op": "create",
+              "card": "beyond:turn_the_glass"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin"
+    },
+    {
+      "id": "beyond:star_ourin_4",
+      "name": "Old Nights",
+      "rarity": "legendary",
+      "text": "Game Start: Your Sandglass has already struck 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hours",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin"
+    },
+    {
+      "id": "beyond:star_ourin_5",
+      "name": "Falling Sand",
+      "rarity": "legendary",
+      "text": "Round Start: Give your strongest ally 1 Sandglass.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin"
+    },
+    {
+      "id": "beyond:star_ourin_6",
+      "name": "Midnight",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ourin"
+    },
+    {
+      "id": "beyond:star_abaket_1",
+      "name": "First Hunt I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Temple Kitten in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:temple_kitten"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket"
+    },
+    {
+      "id": "beyond:star_abaket_2",
+      "name": "Soft Paws",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket"
+    },
+    {
+      "id": "beyond:star_abaket_3",
+      "name": "First Hunt III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Temple Kitten and a Nine Lives in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:temple_kitten"
+            },
+            {
+              "op": "create",
+              "card": "beyond:nine_lives"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket"
+    },
+    {
+      "id": "beyond:star_abaket_4",
+      "name": "Old Hunts",
+      "rarity": "legendary",
+      "text": "Game Start: Your allies have already Pounced 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pounces",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket"
+    },
+    {
+      "id": "beyond:star_abaket_5",
+      "name": "Sharp Claws",
+      "rarity": "legendary",
+      "text": "When an ally attacks, grant it +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket"
+    },
+    {
+      "id": "beyond:star_abaket_6",
+      "name": "A Hundred Cats",
+      "rarity": "legendary",
+      "text": "Round Start: Summon a Temple Kitten.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:temple_kitten",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_abaket"
+    }
+  ]
+}

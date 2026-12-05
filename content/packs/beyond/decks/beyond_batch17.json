@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_hekau",
+      "name": "the Riddling Sphinx (starter)",
+      "champion": "beyond:hekau",
+      "format": "starter",
+      "cards": {
+        "beyond:hekau": 2,
+        "beyond:riddle_novice": 3,
+        "beyond:stone_sphinx": 3,
+        "beyond:answer_wrongly": 3,
+        "beyond:temple_oracle": 3,
+        "beyond:great_sphinx": 2,
+        "beyond:hall_of_riddles": 1,
+        "beyond:the_last_riddle": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_ourin",
+      "name": "Keeper of the Hours (starter)",
+      "champion": "beyond:ourin",
+      "format": "starter",
+      "cards": {
+        "beyond:ourin": 2,
+        "beyond:hour_watcher": 3,
+        "beyond:water_clock_keeper": 3,
+        "beyond:turn_the_glass": 3,
+        "beyond:night_priest": 3,
+        "beyond:star_barge_rower": 2,
+        "beyond:hall_of_hours": 1,
+        "beyond:the_twelfth_hour": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_abaket",
+      "name": "the Cat-Priestess (starter)",
+      "champion": "beyond:abaket",
+      "format": "starter",
+      "cards": {
+        "beyond:abaket": 2,
+        "beyond:temple_kitten": 3,
+        "beyond:sand_cat": 3,
+        "beyond:nine_lives": 3,
+        "beyond:bronze_cat": 3,
+        "beyond:great_lioness": 2,
+        "beyond:cat_shrine": 1,
+        "beyond:the_night_hunt": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

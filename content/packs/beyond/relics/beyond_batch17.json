@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_riddle_tablet",
+      "name": "Riddle Tablet",
+      "rarity": "epic",
+      "text": "Hekau only. Game Start: Foresee 3 and draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 3
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_hekau"
+    },
+    {
+      "id": "beyond:relic_water_clock",
+      "name": "Little Water Clock",
+      "rarity": "epic",
+      "text": "Ourin only. Game Start: Your Sandglass has already struck 2 times.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hours",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_ourin"
+    },
+    {
+      "id": "beyond:relic_cat_collar",
+      "name": "Jewelled Cat Collar",
+      "rarity": "epic",
+      "text": "Abaket only. When an ally Pounces, heal your Nexus 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:pounce"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_abaket"
+    }
+  ]
+}

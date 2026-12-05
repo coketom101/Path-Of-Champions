@@ -1069,6 +1069,22 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
 - Sims (Ashen Road L10, 60 runs): Linnet 31, Thale 19, Edmund 28, Aisling 29, Lucan 24, Nell 31, Grimwald 21.
   Tests: tests/suites/worlds_beyond14.gd, worlds_beyond15.gd.
 
+## Worlds Beyond batches 16-17: The Gilded Necropolis complete (2026-12-05, tools/beyond_batch16.py, beyond_batch17.py)
+- Seven more Gilded Necropolis champions (the set now has 10, so all six Worlds Beyond sets are at 10), each with its own
+  pack keyword and invented names only: Mereku the Jar-Keeper (Canopic: when I die, create a Canopic Jar, a 0-cost spell
+  that grants +2|+1; she levels on jars opened), Ashenti the Sand Witch (Shroud: when summoned, the strongest enemy gets
+  -2|-0 for good), Nebkhet the Architect (Monument: Round Start, grant your strongest other ally +1|+1; statues with big
+  health), Saphiri the Sun-Priestess (Solar: Round Start, gain 1 spell mana; levels on spells cast), Hekau the Riddling
+  Sphinx (Riddle: when summoned, Foresee 2; levels on Foresees), Ourin Keeper of the Hours (Sandglass: stacking, +1 each
+  Round Start, spent on attack for 1 damage each to the strongest enemy) and Abaket the Cat-Priestess (Pounce: when I
+  attack, deal 1 to the weakest enemy and get +1|+0 this round). No engine changes.
+- Art: 78 public-domain pictures (Met, Cleveland, AIC): canopic jars and mummy masks, veiled-woman sculptures, Hubert
+  Robert ruins, obelisk and sphinx photographs, solar-hymn statues, water clocks and hourglasses, Egyptian cat bronzes.
+  No AI spend. Pictures of human remains were left out.
+- Sims (Ashen Road L10, 60 runs): Mereku 28, Ashenti 19, Nebkhet 28, Saphiri 20, Hekau 18, Ourin 21, Abaket 30.
+  Tests: tests/suites/worlds_beyond16.gd, worlds_beyond17.gd. Gotcha: the champion() level-5 card and the fourth
+  extra_items card must be units (they get unit items).
+
 ## Boss loot, relic sets, signature relic slot and Journey stories (2026-12-05, branch claude/project-thread-1skip3)
 - Boss loot: 18 legendary boss-only cards (2 per region, tools/boss_loot_batch1.py -> content/base/cards/boss_loot.json,
   card field `loot: true`). Every boss carries one under its deck (Combat side "bottom": appended after the shuffle, so it

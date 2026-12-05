@@ -4131,7 +4131,8 @@ func test_cards_screen():
 	check(ui.screen == "cards" and not cs.shown_ids.is_empty(), "the library opens with cards")
 	var before = cs.shown_ids.size()
 	cs.toggle("kinds", "spell")
-	check(cs.shown_ids.size() < before and cs.shown_ids.all(func(id): return ui.db.cards[id]["type"] == "spell"), "type chip filters")
+	# The list shows at most MAX_SHOWN cards, so with a big library the filtered list can be just as long.
+	check((cs.shown_ids.size() < before or before >= cs.MAX_SHOWN) and cs.shown_ids.all(func(id): return ui.db.cards[id]["type"] == "spell"), "type chip filters")
 	cs.toggle("kinds", "spell")
 	check(cs.shown_ids.size() == before, "a second click removes it")
 	cs.set_text("zzzz no such card")

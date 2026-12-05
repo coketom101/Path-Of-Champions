@@ -122,6 +122,10 @@ BEYOND = {
     "edmund": ("midrange", ["growth", "sacrifice"], "intermediate"),
     "aisling": ("aggro", ["death", "sacrifice"], "intermediate"), "lucan": ("control", ["removal", "defence"], "beginner"),
     "nell": ("tempo", ["growth", "removal"], "intermediate"), "grimwald": ("control", ["defence", "growth"], "beginner"),
+    "mereku": ("midrange", ["death", "growth"], "intermediate"), "ashenti": ("control", ["removal"], "intermediate"),
+    "nebkhet": ("midrange", ["defence", "growth"], "beginner"), "saphiri": ("combo", ["spells"], "expert"),
+    "hekau": ("control", ["engine", "defence"], "expert"), "ourin": ("midrange", ["growth", "removal"], "intermediate"),
+    "abaket": ("aggro", ["removal", "swarm"], "beginner"),
 }
 for _key, (_style, _themes, _level) in BEYOND.items():
     PLAYSTYLE[_style].append("beyond:champ_" + _key)

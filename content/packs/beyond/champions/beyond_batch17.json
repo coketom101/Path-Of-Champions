@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_hekau",
+      "name": "Hekau",
+      "card": "beyond:hekau",
+      "region": "The Gilded Necropolis",
+      "homeland": "The Gate of Questions",
+      "description": "Hekau has guarded the gate of the necropolis since before the first king was buried. She asks every traveller one riddle. Those who answer may pass, and those who don't are still standing there, very still, in stone.",
+      "playstyle": "control",
+      "themes": [
+        "engine",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_hekau",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_riddle_tablet",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:riddle_novice",
+        "beyond:answer_wrongly"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:riddle_novice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Novices of Riddles start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:great_sphinx"
+            ]
+          },
+          "text": "Add a Great Sphinx to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:answer_wrongly",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Answer Wronglys start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_riddle_tablet"
+            ]
+          },
+          "text": "Unlock the Riddle Tablet relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:stone_sphinx",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Stone Sphinxes start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hekau",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:answer_wrongly",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Answer Wronglys start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:temple_oracle",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Temple Oracles start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_ourin",
+      "name": "Ourin",
+      "card": "beyond:ourin",
+      "region": "The Gilded Necropolis",
+      "homeland": "The Temple of the Water Clock",
+      "description": "Ourin counts the hours of the night so the dead know when to wake. Every grain of sand that falls through his glass is saved for something, and when he finally lets them go, they fall all at once.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_ourin",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_water_clock",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:hour_watcher",
+        "beyond:turn_the_glass"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hour_watcher",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Watchers of the Hours start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:star_barge_rower"
+            ]
+          },
+          "text": "Add a Rower of the Star Barge to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:turn_the_glass",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Turn the Glasses start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_water_clock"
+            ]
+          },
+          "text": "Unlock the Little Water Clock relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:water_clock_keeper",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Water-Clock Keepers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ourin",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:turn_the_glass",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Turn the Glasses start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:night_priest",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Priests of the Night Hours start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_abaket",
+      "name": "Abaket",
+      "card": "beyond:abaket",
+      "region": "The Gilded Necropolis",
+      "homeland": "The Temple of a Hundred Cats",
+      "description": "Abaket feeds a hundred temple cats every morning, and every night they go hunting for her. Rats, thieves and tomb robbers learn quickly that the necropolis has more eyes in the dark than it seems.",
+      "playstyle": "aggro",
+      "themes": [
+        "removal",
+        "swarm"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_abaket",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_cat_collar",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:temple_kitten",
+        "beyond:nine_lives"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:temple_kitten",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Temple Kittens start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:great_lioness"
+            ]
+          },
+          "text": "Add a Great Lioness to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:nine_lives",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Nine Lives start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_cat_collar"
+            ]
+          },
+          "text": "Unlock the Jewelled Cat Collar relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sand_cat",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Sand Cats start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:abaket",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:nine_lives",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Nine Lives start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:bronze_cat",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bronze Temple Cats start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}
