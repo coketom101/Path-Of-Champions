@@ -28,7 +28,7 @@ Researched 2026-12-05; prices and rules change, so check the linked pages before
   artifact.
 - **Checksums and provenance.** Each GitHub Release gets SHA256SUMS.txt and a GitHub build-provenance attestation
   (signed by GitHub, proves the files were built from this repository by release.yml). Check a download with
-  `gh attestation verify <file> -R coketom101/Path-Of-Champions`. Attach both to false-positive reports.
+  `gh attestation verify <file> -R coketom101/realmsworn`. Attach both to false-positive reports.
 - **Exe details.** The Windows exe carries a product name, description, icon and version (from project.godot
   config/version). The rename thread updates the names in export_presets.cfg (`application/company_name`,
   `product_name`, `file_description`) and the Android `package/name`; never change `package/unique_name`
@@ -54,7 +54,7 @@ Windows:
 1. **Microsoft Store (free). Chosen by Thomas on 2026-12-05; steps in docs/MICROSOFT_STORE.md.** Individual developer accounts cost nothing (ID and selfie check). Store apps are
    MSIX packages that Microsoft re-signs, so they install with no SmartScreen or virus warning and update by
    themselves. Needs: an MSIX package built in CI (makeappx on a windows runner), Store listing text, an age rating
-   questionnaire, and the new game name (a name close to "Path of Champions" would likely be refused).
+   questionnaire and the reserved name (Realmsworn).
 2. **Certum Open Source Code Signing certificate (about EUR 49-69 the first year, then renewal).** A certificate in
    Thomas's name for the zip download. The repository would need an open-source licence. SmartScreen still warns
    until enough people run each signed build (since 2024 even EV certificates no longer skip that).
