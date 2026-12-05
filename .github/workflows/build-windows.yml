@@ -3,7 +3,8 @@ name: Build Windows
 # Builds the Windows game folder (Realmsworn.exe + .pck + art/) and uploads it as a zip artifact.
 # Runs on demand (Actions > Build Windows > Run workflow), on version tags (v0.31, v1.0.0, ...) and on pull requests
 # that change the build itself.
-# A second job starts the built .exe on a real Windows runner (headless) and runs its --smoke-test.
+# A second job scans the folder with Microsoft Defender (latest signatures; a false "virus" flag fails the job, see
+# docs/SECURITY_WARNINGS.md), then starts the built .exe on a real Windows runner (headless) and runs its --smoke-test.
 
 on:
   workflow_dispatch:
@@ -72,10 +73,19 @@ jobs:
     needs: export
     runs-on: windows-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/windows
+          path: repo
       - uses: actions/download-artifact@v4
         with:
           name: ${{ needs.export.outputs.name }}
           path: game
+      - name: Scan the game with Microsoft Defender
+        shell: pwsh
+        run: |
+          & repo/tools/windows/defender_scan.ps1 -Path game -Report defender_report.txt
+          if ($LASTEXITCODE -ne 0) { Write-Error "Defender scan did not come back clean (exit $LASTEXITCODE)"; exit 1 }
       - name: Run the exported game headless with --smoke-test
         shell: pwsh
         run: |
@@ -90,4 +100,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows_smoke_output
-          path: game/smoke_output.txt
+          path: |
+            game/smoke_output.txt
+            defender_report.txt

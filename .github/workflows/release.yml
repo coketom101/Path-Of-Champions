@@ -6,6 +6,11 @@ name: Release
 #   version  the version to publish, e.g. 0.31 (must match main.gd VERSION at that ref; notes come from
 #            docs/releases/<version>.md)
 #   ref      the commit or branch to build (default main)
+#   allow_flagged  "yes" publishes even if Microsoft Defender flags a file (default "no": the release stops so the
+#            false positive can be reported first, see docs/SECURITY_WARNINGS.md)
+# Before publishing, a Windows runner scans both downloads with Microsoft Defender (latest signatures). The release
+# also gets SHA256SUMS.txt and a signed build-provenance attestation (GitHub artifact attestations), which prove the
+# files were built from this repository by this workflow; attach them to false-positive reports.
 # The build scripts come from this workflow's own commit, so a fix to them also applies to older refs.
 # Thomas chose GitHub Releases plus small APKs for phone downloads (2026-12-04).
 
@@ -19,9 +24,15 @@ on:
         description: "Commit or branch to build"
         required: false
         default: main
+      allow_flagged:
+        description: "Publish even if Defender flags a file (yes/no)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
+  id-token: write       # build-provenance attestations
+  attestations: write
 
 concurrency:
   group: release-${{ inputs.version }}
@@ -132,9 +143,44 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+  scan:
+    name: Defender scan
+    needs: [windows, android]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/windows
+          path: repo
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: release-*
+          merge-multiple: true
+      - name: Unpack the Windows zip
+        shell: pwsh
+        run: Get-ChildItem dist -Filter *.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath dist/unzipped }
+      - name: Scan with Microsoft Defender
+        shell: pwsh
+        env:
+          ALLOW_FLAGGED: ${{ inputs.allow_flagged }}
+        run: |
+          & repo/tools/windows/defender_scan.ps1 -Path dist -Report defender_report.txt
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            if ($env:ALLOW_FLAGGED -eq "yes") { Write-Warning "Defender exit $code; publishing anyway (allow_flagged=yes)" }
+            else { Write-Error "Defender did not come back clean (exit $code). Report the false positive (docs/SECURITY_WARNINGS.md), then re-run with allow_flagged=yes or after Microsoft clears it."; exit 1 }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: defender-report
+          path: defender_report.txt
+          retention-days: 30
+
   publish:
     name: Publish the release
-    needs: [windows, android]
+    needs: [windows, android, scan]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -143,7 +189,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: dist
+          pattern: release-*
           merge-multiple: true
+      - name: Checksums
+        run: |
+          (cd dist && sha256sum path-of-champions-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+      - name: Build-provenance attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/path-of-champions-*
       - name: Create or update the release
         env:
           GH_TOKEN: ${{ github.token }}
