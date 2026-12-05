@@ -397,31 +397,25 @@
     },
     {
       "id": "beyond:star_abaket_5",
-      "name": "Sharp Claws",
+      "name": "Big Cats",
       "rarity": "legendary",
-      "text": "When an ally with Pounce attacks, it pounces twice: deal 1 more to the weakest enemy.",
+      "text": "When you summon an ally with Pounce, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "ally_attacks",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:pounce"
-            },
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
             }
           ]
         }

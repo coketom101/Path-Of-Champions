@@ -650,8 +650,8 @@ star("beyond:star_ourin_6", "Midnight", "When an ally attacks, the hour tolls: d
 # Abaket (Pounce)
 star("beyond:star_abaket_4", "Pack Hunters", "When you summon an ally, grant it Pounce.",
      [ab("ally_summoned", [grant("event_unit", "beyond:pounce")], [not_(has_kw("beyond:pounce"))])])
-star("beyond:star_abaket_5", "Sharp Claws", "When an ally with Pounce attacks, it pounces twice: deal 1 more to the "
-     "weakest enemy.", [ab("ally_attacks", [dmg("weakest_enemy", 1)], [has_kw("beyond:pounce"), cmp(N("enemies"), ">=", 1)])])
+star("beyond:star_abaket_5", "Big Cats", "When you summon an ally with Pounce, grant it +1|+1.",
+     [ab("ally_summoned", [buff("event_unit", 1, 1)], [has_kw("beyond:pounce")])])
 star("beyond:star_abaket_6", "Hunting Season", "When an ally with Pounce attacks, it pounces on the enemy Nexus too "
      "(deal 1) and gets Overwhelm this round.",
      [ab("ally_attacks", [dmg("enemy_nexus", 1), grant("event_unit", "overwhelm", "round")], [has_kw("beyond:pounce")])])
