@@ -243,3 +243,8 @@
 - tests/run_tests.gd runs every test inside _initialize, so nodes queued for deletion are never freed: the run holds
   about 9-10 GB by the end (16 GB machines only just fit it). Anything that adds nodes per list row to off-screen
   UIs can get the run killed with no summary line (exit 137).
+
+## Full-art lane cards (2026-12-05)
+- The automatic picture cut (CardWidget.art_focus) is a heuristic: on museum pictures with a lot of paper margin or
+  text, or busy scenes, it can pick a band without the face. There is no per-card override yet.
+- Not felt on a real phone yet; checked at 1280x800 and the 1778x800 touch layout in screenshots only.

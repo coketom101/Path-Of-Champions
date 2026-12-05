@@ -98,7 +98,7 @@ func test_board_tiles_on_the_table():
 	var wm = ui.unit_widgets[mine["uid"]]
 	var wt = ui.unit_widgets[theirs["uid"]]
 	check(wm.tile and wt.tile, "board units are drawn as tiles")
-	check(ui.BOARD_CARD.x > ui.BOARD_CARD.y, "board tiles are landscape")
+	check(ui.LANE_CARD.x > ui.LANE_CARD.y * 1.4, "fighting units are wide landscape cards")
 	check(wm.info["stats_edge"] == "top" and wt.info["stats_edge"] == "bottom", "stats sit on the edge that faces the centre line")
 	check(wm.fx_styles.has("mist") and wm.fx_styles.has("gilded"), "my Elusive, Tough unit shows mist and a gold rim")
 	check(wt.fx_styles == ["frost"], "the frozen enemy shows frost")

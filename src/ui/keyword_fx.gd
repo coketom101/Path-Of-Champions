@@ -101,7 +101,8 @@ static func draw(ci, rect: Rect2, styles: Array, layer: String, t: float, sd: in
 		return
 	if level != "full":
 		t = 1.3
-	var s = clamp(rect.size.x / 130.0, 0.5, 2.0)
+	# a look is sized for the tile's shorter side, so it is no heavier on the wide lane card
+	var s = clamp(min(rect.size.x / 130.0, rect.size.y / 96.0), 0.5, 2.0)
 	for style in styles:
 		if not in_layer(style, layer):
 			continue

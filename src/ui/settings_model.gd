@@ -28,7 +28,7 @@ const DEFAULTS = {
 	"window_mode": "windowed", "window_size": "1280x800", "vsync": true, "max_fps": 0,
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
-	"auto_pass": true, "auto_continue": true,
+	"auto_pass": true, "auto_continue": true, "lane_text": false,
 }
 
 # Windowed sizes offered on desktop (the layout is drawn for 1280x800 and stretches to any of them).
@@ -48,7 +48,7 @@ const TAB_KEYS = {
 	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text"],
 }
 
 static func default_of(key) -> Variant:

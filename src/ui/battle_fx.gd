@@ -541,7 +541,7 @@ static func _old_face(w, s, make_card):
 		return
 	var new_info = w.info
 	var old_info = new_info.duplicate()
-	for k in ["id", "name", "art", "art_file", "keywords", "keyword_ids", "text", "kind", "subtitle", "items"]:
+	for k in ["id", "name", "art", "art_file", "keywords", "keyword_ids", "text", "kind", "subtitle", "items", "level"]:
 		if old_card.info.has(k):
 			old_info[k] = old_card.info[k]
 		else:
