@@ -3,9 +3,8 @@
 #   pwsh tools/windows/msix/build_msix.ps1 -GameDir <folder with the .exe> -OutDir <out> [-Version 0.35] [-TestInstall]
 # (-Version: the game version; default VERSION in src/ui/main.gd)
 # Writes:
-#   <out>/<Name>-<version>-store.msix  unsigned Store package (only when store_identity.json is filled in; the
-#                                      Store signs it)
-#   <out>/<Name>-<version>-store.msixbundle  the same package as a bundle: upload this one to Partner Center
+#   <out>/<Name>-<version>-store.msix  unsigned, for upload to Partner Center (only when store_identity.json is
+#                                      filled in; the Store signs it)
 #   <out>/<Name>-<version>-test.msix   test identity, signed with a throwaway certificate
 # -TestInstall installs the test package, runs the installed game headless with --smoke-test through its app
 # execution alias, checks "SMOKE RESULT: n passed, 0 failed", then uninstalls it. Needs an elevated shell (CI is).
@@ -53,17 +52,6 @@ if ($identity.identity_name -and $identity.publisher -and $identity.publisher_di
   $store = Make-Package @() "store"
 } else {
   Write-Host "store_identity.json is not filled in yet: no Store package, test package only"
-}
-if ($store) {
-  # Partner Center prefers a bundle (.msixbundle) even with one architecture; upload this one.
-  $bundleIn = Join-Path $OutDir "bundle_in"
-  New-Item -ItemType Directory -Force -Path $bundleIn | Out-Null
-  Copy-Item $store.Path $bundleIn
-  $bundle = [IO.Path]::ChangeExtension($store.Path, ".msixbundle")
-  & $makeappx bundle /d $bundleIn /p $bundle /bv $store.Info.version /o | Out-Host
-  if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed" }
-  Remove-Item -Recurse -Force $bundleIn
-  Write-Host "Bundled $bundle ($([math]::Round((Get-Item $bundle).Length / 1MB)) MB)"
 }
 $test = Make-Package @("--test") "test"
 

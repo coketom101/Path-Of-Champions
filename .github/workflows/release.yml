@@ -177,7 +177,7 @@ jobs:
         with:
           name: store-msix-${{ inputs.version }}
           path: |
-            msix/*-store.msixbundle
+            msix/*-store.msix
             msix/msix_smoke_output.txt
           if-no-files-found: warn
           retention-days: 30

@@ -133,6 +133,6 @@ jobs:
         with:
           name: store-msix
           path: |
-            msix/*-store.msixbundle
+            msix/*-store.msix
             msix/msix_smoke_output.txt
           if-no-files-found: warn
