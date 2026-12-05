@@ -415,8 +415,8 @@
       "id": "beyond:canopic_shrine",
       "name": "Canopic Shrine",
       "type": "landmark",
-      "cost": 2,
-      "text": "When an ally refuses to die, heal it 2 and draw 1 (once a round).",
+      "cost": 1,
+      "text": "When an ally refuses to die, heal it 3 and draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -424,7 +424,7 @@
             {
               "op": "heal",
               "target": "event_unit",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "draw",

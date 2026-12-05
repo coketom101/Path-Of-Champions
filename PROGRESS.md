@@ -971,7 +971,7 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   which cards the player can get and which only enemies use. The validator (and so CI) runs it: player cards must reach
   0.8 x curve, enemy-only cards stay under 1.15 x, and each inline enemy deck list must average at most 0.95 x the
   champions' starting decks. `python tools/card_curve.py` lists flagged cards; `--card <id>` explains one score.
-- tools/card_power_pass.py lifted the 138 player cards under the floor (134, then 4 from Worlds Beyond batch 4 after the rebase) to about 0.88 (units +1 to +3 stats, spells and
+- tools/card_power_pass.py lifted the 139 player cards under the floor (134, then 5 from Worlds Beyond batches 4 and 5 after rebases) to about 0.88 (units +1 to +3 stats, spells and
   landmarks +1 on their numbers with the text rewritten, faster countdowns, or cost -1) and swapped 332 copies in 52 enemy
   deck lists toward weaker cards of the same list, or of the same region, type and cost. Change list:
   docs/balance/card_power_pass_2026-12-05.md. The enemy-only Beacon Pyre and the engine test cards (Ashen Recruit, Spark,
