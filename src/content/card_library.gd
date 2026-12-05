@@ -10,6 +10,7 @@ const NEUTRAL = "Neutral"
 
 var db
 var _regions = {}    # card id -> region name, built once per database
+var _sorted = []     # all_ids(), made once (a library is made for one database)
 
 func _init(card_db):
 	db = card_db
@@ -85,9 +86,14 @@ func cost_bucket(id):
 	return min(int(db.cards.get(id, {}).get("cost", 0)), 7)
 
 func all_ids():
-	var ids = db.content_card_ids()
-	ids.sort_custom(func(a, b): return _sort_key(a) < _sort_key(b))
-	return ids
+	if _sorted.is_empty():
+		# each card's sort key made once (building it inside the comparison made opening the library slow)
+		var keys = {}
+		for id in db.content_card_ids():
+			keys[id] = _sort_key(id)
+		_sorted = keys.keys()
+		_sorted.sort_custom(func(a, b): return keys[a] < keys[b])
+	return _sorted.duplicate()
 
 func _sort_key(id):
 	var c = db.cards[id]

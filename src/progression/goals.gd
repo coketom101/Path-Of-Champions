@@ -22,6 +22,8 @@ var profile
 var prog   # Progression, for currencies, levels, stars and relics
 var _all = {}
 var _built_for = null
+var _ach_lists = {}       # achievements(group) results, kept until the quest list is rebuilt
+var _state_cache = null   # state_value results during one claimable() pass (the profile does not change meanwhile)
 
 func _init(card_db, profile_data, progression):
 	db = card_db
@@ -55,6 +57,7 @@ func all_quests():
 		return _all
 	_built_for = db
 	_all = {}
+	_ach_lists = {}
 	var explicit = {}
 	var templates = []
 	for id in db.quests:
@@ -386,11 +389,23 @@ func state_value(q):
 		"champion_level":
 			if champ != "":
 				return prog.level(champ)
+			if _state_cache != null and _state_cache.has("champion_level"):
+				return _state_cache["champion_level"]
 			var best = 0
 			for c in db.champions:
 				best = max(best, prog.level(c))
+			if _state_cache != null:
+				_state_cache["champion_level"] = best
 			return best
 		"stars_unlocked":
+			if champ == "" and _state_cache != null:
+				# every champion's stars, asked by many achievements in one pass: count once
+				if not _state_cache.has("stars_unlocked"):
+					var sum = 0
+					for c in db.champions:
+						sum += bought_stars(c)
+					_state_cache["stars_unlocked"] = sum
+				return _state_cache["stars_unlocked"]
 			if champ != "":
 				return bought_stars(champ)
 			var total = 0
@@ -450,31 +465,45 @@ func is_visible(quest_id):
 	return champ == "" or (db.champions.has(champ) and prog.is_unlocked(champ))
 
 func can_claim(quest_id):
-	if not has_quest(quest_id) or is_claimed(quest_id) or not is_done(quest_id):
+	if not has_quest(quest_id) or is_claimed(quest_id):
 		return false
 	var q = all_quests()[quest_id]
 	if q["period"] == "achievement":
-		return is_visible(quest_id)
-	return active(q["period"]).has(quest_id)
+		return is_visible(quest_id) and is_done(quest_id)
+	return is_done(quest_id) and active(q["period"]).has(quest_id)
 
 func claimable():
-	var out = []
-	for period in PERIODS:
-		for id in active(period):
+	return batch(func():
+		var out = []
+		for period in PERIODS:
+			for id in active(period):
+				if can_claim(id):
+					out.append(id)
+		for id in achievements():
 			if can_claim(id):
 				out.append(id)
-	for id in achievements():
-		if can_claim(id):
-			out.append(id)
-	return out
+		return out)
+
+# Runs f while stats shared by many quests (every champion's stars, the best level) are counted once: for
+# screens and checks that ask about hundreds of quests while the profile does not change.
+func batch(f: Callable):
+	var outer = _state_cache == null
+	if outer:
+		_state_cache = {}
+	var result = f.call()
+	if outer:
+		_state_cache = null
+	return result
 
 func claimable_count():
 	return claimable().size()
 
 # Achievements in display order. group: "" (all), "account" (no champion) or a champion id.
 func achievements(group = ""):
-	var out = []
 	var all = all_quests()
+	if _ach_lists.has(group):
+		return _ach_lists[group].duplicate()
+	var out = []
 	for id in all:
 		var q = all[id]
 		if q.get("period", "") != "achievement":
@@ -484,6 +513,7 @@ func achievements(group = ""):
 			continue
 		out.append(id)
 	out.sort_custom(func(a, b): return [int(all[a].get("order", 0)), a] < [int(all[b].get("order", 0)), b])
+	_ach_lists[group] = out.duplicate()
 	return out
 
 # [claimed, total] for an achievement group.

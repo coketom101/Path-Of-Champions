@@ -34,9 +34,10 @@ func max_level(champ_id):
 # Level reached with the given total XP. Level 1 needs 0 XP.
 func level_for_xp(champ_id, xp):
 	var steps = template(champ_id)["xp_to_next"]
+	var top = max_level(champ_id)
 	var level = 1
 	var need = 0
-	while level < max_level(champ_id) and level - 1 < steps.size():
+	while level < top and level - 1 < steps.size():
 		need += int(steps[level - 1])
 		if xp < need:
 			break
@@ -154,12 +155,24 @@ func economy():
 
 # ---------- constellations ----------
 func constellations_for(champ_id):
-	var out = []
-	for id in db.constellations:
-		if db.constellations[id]["champion"] == champ_id:
-			out.append(id)
-	out.sort()
-	return out
+	# an index by champion, rebuilt when the content (or its number of constellations) changes: walking every
+	# constellation for each champion made screens and quest checks that visit all champions slow
+	if not is_same(_by_champ_db, db) or _by_champ_n != db.constellations.size():
+		_by_champ_db = db
+		_by_champ_n = db.constellations.size()
+		_by_champ = {}
+		for id in db.constellations:
+			var c = db.constellations[id]["champion"]
+			if not _by_champ.has(c):
+				_by_champ[c] = []
+			_by_champ[c].append(id)
+		for c in _by_champ:
+			_by_champ[c].sort()
+	return _by_champ.get(champ_id, []).duplicate()
+
+var _by_champ = {}
+var _by_champ_db = null
+var _by_champ_n = -1
 
 func active_constellation(champ_id):
 	var chosen = profile["active_constellation"].get(champ_id, "")

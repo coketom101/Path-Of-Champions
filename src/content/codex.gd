@@ -25,6 +25,8 @@ var lore = {}
 var _entries = {}     # kind -> [entry]
 var _refs = {}        # id -> [source]; a source is {kind, id, field} (adventure stops: kind "node", adv, node)
 var _deck_users = {}  # deck id -> [source] of the adventure stops that field it
+var _ref_keys = {}    # sources already in _refs/_deck_users (see _add_ref)
+var _kw_cards = null  # keyword id -> card ids that print it, made on first use
 var _bosses = {}      # boss entry id ("<adventure id>/<stop id>") -> [adventure, stop]
 var _all = []         # every content card id, sorted (CardLibrary.all_ids)
 var _owner = {}       # champion card or levelled form -> champion id
@@ -68,7 +70,21 @@ func entry(kind, id) -> Dictionary:
 			return e
 	return {}
 
+# The tab counts, without building every tab's entries when the Codex opens.
 func count(kind) -> int:
+	if _entries.has(kind):
+		return _entries[kind].size()
+	match kind:
+		"cards":
+			return _all.size()
+		"champions":
+			return db.champions.size()
+		"keywords":
+			return db.keywords.size()
+		"relics":
+			return db.relics.keys().filter(func(id): return not str(id).contains("+")).size()
+		"powers":
+			return db.powers.values().filter(func(p): return not p.get("token", false)).size()
 	return entries(kind).size()
 
 # filters: {text, sets: [], regions: [], rarities: []}; every word of the text must appear somewhere.
@@ -265,11 +281,14 @@ func _scan(v, src, ids, own = ""):
 				_scan(x, src, ids, own)
 
 func _add_ref(table, id, src):
+	# one key per (table, id, source) instead of comparing with every source the id already has (popular cards
+	# have hundreds, which made building the index slow)
+	var key = "%d|%s|%s|%s|%s|%s" % [0 if table == _refs else 1, id, src["kind"], src["id"], src.get("node", ""), src["field"]]
+	if _ref_keys.has(key):
+		return
+	_ref_keys[key] = true
 	if not table.has(id):
 		table[id] = []
-	for s in table[id]:
-		if s["kind"] == src["kind"] and s["id"] == src["id"] and s.get("node", "") == src.get("node", "") and s["field"] == src["field"]:
-			return
 	table[id].append(src)
 
 func refs(id) -> Array:
@@ -543,11 +562,15 @@ func _card_related(id) -> Array:
 	return out
 
 func _keyword_cards(id) -> Array:
-	var out = []
-	for cid in _all:
-		if db.cards[cid].get("keywords", []).has(id):
-			out.append(cid)
-	return out
+	if _kw_cards == null:
+		_kw_cards = {}
+		for cid in _all:
+			for k in db.cards[cid].get("keywords", []):
+				if not _kw_cards.has(k):
+					_kw_cards[k] = []
+				if not _kw_cards[k].has(cid):
+					_kw_cards[k].append(cid)
+	return _kw_cards.get(id, []).duplicate()
 
 func _keyword_detail(id) -> Dictionary:
 	var cards = _keyword_cards(id)

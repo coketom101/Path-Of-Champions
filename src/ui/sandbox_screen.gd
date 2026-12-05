@@ -260,9 +260,16 @@ func _list(v, label, s, key, ids, name_of, limit):
 	pick.add_theme_font_override("font", ThemeDB.fallback_font)
 	pick.add_item("(add one)")
 	pick.set_item_metadata(0, "")
-	for id in ids:
-		pick.add_item(name_of.call(id))
-		pick.set_item_metadata(pick.item_count - 1, id)
+	# The choices (every card, or every power and relic: over a thousand) are added when the list first opens:
+	# six such lists filled at once made the Battle lab slow to open.
+	var fill = func():
+		if pick.item_count > 1:
+			return
+		for id in ids:
+			pick.add_item(name_of.call(id))
+			pick.set_item_metadata(pick.item_count - 1, id)
+	pick.get_popup().about_to_popup.connect(fill)
+	pick.set_meta("fill", fill)   # tools that pick by index fill it first
 	pick.item_selected.connect(func(i):
 		var id = pick.get_item_metadata(i)
 		if id != "" and list.size() < limit:

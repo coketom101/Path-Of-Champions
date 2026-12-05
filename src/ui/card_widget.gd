@@ -123,6 +123,11 @@ func _update_fx():
 	_fx_seed = hash(str(info.get("uid", info.get("id", ""))))
 	set_process(KeywordFx.animated(fx_styles))
 
+# Godot turns processing on when the card enters the tree (because of _process below), which made every card
+# (backs, hand cards, still tiles) redraw 30 times a second for nothing: only moving keyword looks need it.
+func _ready():
+	set_process(KeywordFx.animated(fx_styles))
+
 func _process(delta):
 	fx_time += delta
 	_fx_wait -= delta

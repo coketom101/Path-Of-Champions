@@ -119,6 +119,8 @@ func _act():
 	idle = 0
 	var b = buttons[rng.randi_range(0, buttons.size() - 1)]
 	if b is OptionButton:
+		if b.has_meta("fill"):
+			b.get_meta("fill").call()   # lists filled when they first open (sandbox_screen.gd)
 		if b.item_count > 0:
 			var i = rng.randi_range(0, b.item_count - 1)
 			_note("choose '%s' in option %s" % [b.get_item_text(i), _label(b)])

@@ -1368,3 +1368,43 @@ and icons; nothing copied.
   landscape check now looks at the lane card.
 - Look at it: xvfb-run -a godot --path . --audio-driver Dummy -s tools/lane_shot.gd -- out.png [W H] [touch]
   [mix|six|block] [text]. Screenshots for Thomas: /mnt/project-files/screenshots/full-art-lanes/.
+
+## Start-up and battle speed sweep (2026-12-05, branch claude/project-thread-kft758, second PR)
+- Thomas: "Can you do sweep optimisation throughout the game". Profiled with tools/game_perf.gd and
+  tools/list_perf.gd (headless desktop CPU), then fixed the biggest costs found:
+- Battle redraws (main._refresh rebuilds the whole table on every move): the old screen used to be kept for the
+  animations by moving every one of its nodes to another parent, which made each node leave and re-enter the tree
+  (about a third of each redraw). main._swap_screen_root now hands the old screen_root itself over as the stale
+  layer (z 30, mouse_behavior_recursive disabled) and puts a fresh MarginContainer with the same margins in its place.
+- Symbols font: texts holding a character the fonts lack (the ◆ between a card's keywords, ★, ⚔ on "Attack with
+  all") made Godot search the device's system fonts every time the text was measured, about 1 ms each (the attack
+  lane hint alone cost 10-20 ms per redraw). assets/fonts/DejaVuSans.ttf (DejaVu/Bitstream Vera licence,
+  assets/fonts/DejaVu-LICENSE.txt, named on the Credits screen) is the fallback of the display font and of the
+  engine's text font (UITheme.symbols, UITheme._with_symbols in UITheme.build). Symbols also look the same on
+  every device now.
+- Cards redrew 30 times a second while still: Godot switches processing on when a node with _process enters the
+  tree, so card backs, hand cards and still tiles all redrew. CardWidget._ready now sets processing from the
+  card's keyword looks (only moving looks animate). Card draws in a test battle: 4,400 -> 1,100.
+- Start-up ("Start-up"): main.gd and menu_screens.gd load the studio, sandbox, packs, Cards, Codex, settings,
+  tournament, simulation, history, cosmetics and cache screens and the smoke test with load() when first opened
+  instead of preload (constants STUDIO_SCREEN etc.; main._smoke_test_wanted checks the switch without loading the
+  smoke test). main.base_db (base content only, for the studio) is built on first use instead of reading the base
+  pack twice on every content reload.
+- Quests and the menu's quest count: Goals.batch(f) counts stats shared by many achievements once (every
+  champion's stars, the best level), Goals.achievements(group) keeps its sorted list until the quest list is
+  rebuilt, can_claim checks visibility before progress, and Progression.constellations_for uses an index by
+  champion (it walked every constellation for each champion). The Quests sort computes each key once.
+- Cards library: CardLibrary.all_ids makes each sort key once and keeps the order; the Cards screen keeps its
+  library while the content stays the same (a search keystroke no longer re-sorts every card).
+- Codex: tab counts no longer build every tab (Codex.count), keyword cards come from one index, and the reverse
+  index checks repeats with a key set instead of comparing with every earlier source.
+- Battle lab: the three add-a-card/power lists per side (over a thousand entries each) fill when first opened
+  (popup about_to_popup; meta "fill" for tools; tools/monkey.gd calls it).
+- Before -> after (desktop CPU, headless): start-up scripts + content about 1.9 -> 1.4 s; one battle move with
+  its redraw median 15 -> 11-12 ms, frames over 33 ms in a bot battle 17-25 -> 6-10 of ~700; main menu 70-80 ->
+  30 ms; Battle lab 230 -> 100 ms; Quests 230 -> 100 ms; Cards library 240 -> 175 ms; first Codex visit
+  850 -> 380 ms. Still not timed on a phone.
+- Tests: tests/suites/game_speed.gd (each shortcut against the slow way: Codex counts and indexes, card order,
+  constellation index, claimable quests, symbols font, still cards, lazy screens, the screen swap, base content on
+  demand, Battle lab lists).
+

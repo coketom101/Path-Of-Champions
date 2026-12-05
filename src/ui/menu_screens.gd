@@ -7,27 +7,28 @@ const GameInfo = preload("res://src/game_info.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
+# Screens loaded the first time they open, so start-up does not compile them (see main.gd STUDIO_SCREEN).
+const SIM_SCREEN = "res://src/ui/sim_screen.gd"
+const TOURNAMENT_SCREEN = "res://src/ui/tournament_screen.gd"
+const CODEX_SCREEN = "res://src/ui/codex_screen.gd"
+const HISTORY_SCREEN = "res://src/ui/history_screen.gd"
+const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
+const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
+const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
+const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
-const SimScreen = preload("res://src/ui/sim_screen.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
-const HistoryScreen = preload("res://src/ui/history_screen.gd")
-const RunHistoryScreen = preload("res://src/ui/run_history_screen.gd")
-const CosmeticsScreen = preload("res://src/ui/cosmetics_screen.gd")
-const TournamentScreen = preload("res://src/ui/tournament_screen.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
-const SettingsScreen = preload("res://src/ui/settings_screen.gd")
-const CacheScreen = preload("res://src/ui/cache_screen.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
-const CodexScreen = preload("res://src/ui/codex_screen.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -258,7 +259,7 @@ var codex_screen = null
 
 func show_codex():
 	if codex_screen == null:
-		codex_screen = CodexScreen.new(ui)
+		codex_screen = load(CODEX_SCREEN).new(ui)
 	codex_screen.show()
 
 # ---------- weekly cache ----------
@@ -266,7 +267,7 @@ var cache_screen = null
 
 func show_cache():
 	if cache_screen == null:
-		cache_screen = CacheScreen.new(ui, self)
+		cache_screen = load(CACHE_SCREEN).new(ui, self)
 	cache_screen.show()
 
 func _cache_caption():
@@ -1499,8 +1500,12 @@ func show_quests():
 	if quest_filter == "open":
 		list = list.filter(func(id): return not g.is_claimed(id))
 	# Ready to claim first, then the closest to done.
-	var key = func(id): return [not g.can_claim(id), -float(g.progress(id)) / max(1, int(g.quest(id)["target"]))]
-	list.sort_custom(func(a, b): return key.call(a) < key.call(b))
+	var keys = g.batch(func():
+		var k = {}
+		for id in list:
+			k[id] = [not g.can_claim(id), -float(g.progress(id)) / max(1, int(g.quest(id)["target"]))]
+		return k)
+	list.sort_custom(func(a, b): return keys[a] < keys[b])
 	for id in list:
 		# Cells build as they scroll into view (LazyList); a built cell grows to fit its text.
 		LazyList.slot(grid, Vector2(390, 96), func(slot): _quest_row(_panel(slot, Vector2(390, 0)), id, now), true)
@@ -1640,7 +1645,7 @@ func show_cosmetics():
 	ui.screen = "cosmetics"
 	var page = _header("Cosmetics", true, show_quests)
 	if cosmetics_screen == null:
-		cosmetics_screen = CosmeticsScreen.new(ui)
+		cosmetics_screen = load(COSMETICS_SCREEN).new(ui)
 	cosmetics_screen.show(page)
 	ui.message = ""
 	ui.render_count += 1
@@ -1654,7 +1659,7 @@ var tournament_screen = null
 
 func tournament():
 	if tournament_screen == null:
-		tournament_screen = TournamentScreen.new(ui)
+		tournament_screen = load(TOURNAMENT_SCREEN).new(ui)
 	return tournament_screen
 
 func show_battles():
@@ -1672,13 +1677,13 @@ func show_battles():
 		return
 	if battles_tab == "history":
 		if history_screen == null:
-			history_screen = HistoryScreen.new(ui)
+			history_screen = load(HISTORY_SCREEN).new(ui)
 		history_screen.show(page)
 		ui.render_count += 1
 		return
 	if battles_tab == "runs":
 		if run_history_screen == null:
-			run_history_screen = RunHistoryScreen.new(ui)
+			run_history_screen = load(RUN_HISTORY_SCREEN).new(ui)
 		run_history_screen.show(page)
 		ui.render_count += 1
 		return
@@ -1688,7 +1693,7 @@ func show_battles():
 		return
 	if battles_tab == "sim":
 		if sim_screen == null:
-			sim_screen = SimScreen.new(ui)
+			sim_screen = load(SIM_SCREEN).new(ui)
 		sim_screen.show(page)
 		ui.render_count += 1
 		return
@@ -1939,7 +1944,7 @@ var settings_screen = null
 
 func show_settings():
 	if settings_screen == null:
-		settings_screen = SettingsScreen.new(self)
+		settings_screen = load(SETTINGS_SCREEN).new(self)
 	settings_screen.show()
 
 # ---------- credits ----------
@@ -1975,7 +1980,7 @@ func show_credits():
 		ui._add_label(row, line[0], 15, UITheme.TEXT)
 		ui._add_label(row, line[1], 12, UITheme.DIM)
 	UITheme.caption(ui._add_label(v, "ART", 13))
-	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game, except the found artworks listed below. Font: Cinzel, SIL Open Font License.", 12, UITheme.DIM)
+	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game, except the found artworks listed below. Fonts: Cinzel, SIL Open Font License; DejaVu Sans (symbols), DejaVu Fonts licence.", 12, UITheme.DIM)
 	for line in art_credit_lines():
 		var row = VBoxContainer.new()
 		row.add_theme_constant_override("separation", 0)
@@ -2076,7 +2081,7 @@ func reload_art():
 func capture_key(id):
 	ui.key_capture = id
 	if settings_screen == null:
-		settings_screen = SettingsScreen.new(self)
+		settings_screen = load(SETTINGS_SCREEN).new(self)
 	settings_screen.tab = "controls"
 	show_settings()
 
