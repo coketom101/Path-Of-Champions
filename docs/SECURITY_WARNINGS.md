@@ -28,7 +28,7 @@ Researched 2026-12-05; prices and rules change, so check the linked pages before
   artifact.
 - **Checksums and provenance.** Each GitHub Release gets SHA256SUMS.txt and a GitHub build-provenance attestation
   (signed by GitHub, proves the files were built from this repository by release.yml). Check a download with
-  `gh attestation verify <file> -R coketom101/realmsworn`. Attach both to false-positive reports.
+  `gh attestation verify <file> -R coketom101/Realmsworn`. Attach both to false-positive reports.
 - **Exe details.** The Windows exe carries a product name, description, icon and version (from project.godot
   config/version). The rename thread updates the names in export_presets.cfg (`application/company_name`,
   `product_name`, `file_description`) and the Android `package/name`; never change `package/unique_name`
