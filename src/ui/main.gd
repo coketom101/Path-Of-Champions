@@ -3961,6 +3961,20 @@ func fx_demo_step(n):
 			_refresh()
 		11:
 			_do({"type": "pass", "player": ME})
+		12, 14:
+			# "fx_juice" + volley: a Volley spell (12; the blades fly once both sides pass, 13), then a spell that
+			# burns every enemy (14: a bolt to each)
+			game.players[ME]["hand"] = ["base:storm_of_edges" if n == 12 else "base:static_burst"]
+			game.players[ME]["mana"] = 10
+			game.priority = ME
+			game.players[FOE]["nexus"] = 20
+			_do({"type": "play", "player": ME, "index": 0})
+			if not game.stack.is_empty() and game.priority == FOE:
+				_do({"type": "pass", "player": FOE})
+		13:
+			if game.phase == "block" and game.priority == FOE:
+				game.apply({"type": "block", "player": FOE, "blocks": {}})
+			_do({"type": "pass", "player": ME})
 	profile["settings"]["enemy_pace"] = pace
 
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.

@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: records the battle animations as numbered PNG frames.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley]
 # Sets up the "fx_combat" scenario, then plays a combat, a spell and a summon (main.fx_demo_step), capturing
 # frames in slowed time. frames.txt lists each frame's game-time in ms, for building a GIF at true speed.
 const SLOW = 0.25
@@ -32,6 +32,11 @@ func _initialize():
 		scenario = "fx_juice"
 		triggers = {12: 7, 45: 8, 80: 9, 120: 10, 135: 11}
 		last = 330
+	if args.size() > 2 and args[2] == "volley":
+		# a Volley's blades flying into the enemy Nexus, then a spell's bolts to every enemy
+		scenario = "fx_juice"
+		triggers = {12: 12, 40: 13, 110: 14}
+		last = 200
 	DirAccess.make_dir_recursive_absolute(out)
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://shot_profiles"

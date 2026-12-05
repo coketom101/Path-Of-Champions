@@ -1026,7 +1026,8 @@ func _strike_attacker(a, defender):
 		if strike_power(att) <= 0:
 			return
 		var dealt = damage_nexus(defender, strike_power(att))
-		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"]})
+		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
+			"card": att["card"], "blade": att.get("volley", false)})
 		_lifesteal(att, dealt)
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1)
@@ -1047,7 +1048,8 @@ func _strike(source, target, amount = -1):
 	if rival_of(source) == target:
 		amount *= 2
 	var dealt = damage_unit(target, amount, false)
-	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target)})
+	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target),
+		"card": source["card"], "blade": source.get("volley", false)})
 	_lifesteal(source, dealt)
 	_queue_unit(source, "on_strike", {})
 	_queue_unit(target, "on_struck", {"event_unit": source["uid"]})
@@ -1902,6 +1904,7 @@ func volley(p, card_id, count, bonus = 0):
 		if not has_kw(u, "ephemeral"):
 			u["keywords"].append("ephemeral")
 		u["power"] += bonus
+		u["volley"] = true   # UI only: its strikes fly as blades (battle_fx.gd)
 		made.append(u["uid"])
 	if made.is_empty():
 		return

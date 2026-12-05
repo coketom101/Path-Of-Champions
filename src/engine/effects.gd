@@ -660,6 +660,8 @@ static func _on_target(c, effect, t, ctx, amount):
 			return
 	if typeof(t) == TYPE_STRING:
 		var side = 0 if t == "nexus0" else 1
+		if effect["op"] in ["damage", "drain"] and amount > 0:
+			c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "nexus": side, "amount": amount})   # UI only (battle_fx.gd)
 		match effect["op"]:
 			"damage":
 				c.damage_nexus(side, amount)
@@ -680,6 +682,8 @@ static func _on_target(c, effect, t, ctx, amount):
 	var u = c.find_unit(t)
 	if u == null:
 		return
+	if effect["op"] in ["damage", "drain"] and amount > 0:
+		c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "amount": amount})   # UI only (battle_fx.gd)
 	match effect["op"]:
 		"damage":
 			c.damage_unit(u, amount, true)
@@ -762,14 +766,14 @@ static func _on_target(c, effect, t, ctx, amount):
 			var f = c.find_unit(fs[0]) if not fs.is_empty() else null
 			if f == null or f["doomed"] or f["uid"] == u["uid"]:
 				return
-			c.damage_unit(u, c.power_of(f), true)
+			c.fx.append({"t": "strike", "src": f["uid"], "dst": u["uid"], "amount": c.damage_unit(u, c.power_of(f), true), "hp": c.health_of(u), "card": f["card"]})
 			if u["doomed"] or c.health_of(u) <= 0:
 				var wctx = ctx.duplicate()
 				wctx["event_unit"] = f["uid"]
 				run_list(c, effect.get("on_win", []), wctx, 1)
 				c.won_duel(p, f["uid"])
 			elif c.power_of(u) > 0:
-				c.damage_unit(f, c.power_of(u), true)
+				c.fx.append({"t": "strike", "src": u["uid"], "dst": f["uid"], "amount": c.damage_unit(f, c.power_of(u), true), "hp": c.health_of(f), "card": u["card"]})
 		"capture":
 			# holder (default: the unit with this ability) keeps the target until it leaves play
 			var held = targets(c, effect.get("holder", "self"), ctx)

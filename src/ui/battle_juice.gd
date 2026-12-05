@@ -150,7 +150,7 @@ static func bolt_kind(steps, uid) -> String:
 	return kind
 
 static func duration_of(anim) -> float:
-	return {"finisher": 1.7, "flawless": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5}.get(anim, 0.5)
+	return {"finisher": 1.7, "flawless": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5}.get(anim, 0.5)
 
 # ---------- play side ----------
 
@@ -201,7 +201,7 @@ class Streak extends Control:
 		draw_circle(end, 5.0, Color(1, 1, 1, 0.8))
 
 # A spell flying from its card in the middle of the table to its target, bursting where it lands.
-static func bolt(layer, from, to, at, color):
+static func bolt(layer, from, to, at, color, flight = BOLT_TIME):
 	var b = Bolt.new()
 	b.a = _local(layer, from)
 	b.b = _local(layer, to)
@@ -212,10 +212,69 @@ static func bolt(layer, from, to, at, color):
 	var t = _tw(b)
 	t.tween_interval(at)
 	t.tween_property(b, "modulate:a", 1.0, 0.03)
-	t.tween_property(b, "t", 1.0, BOLT_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_property(b, "t", 1.0, flight).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	t.tween_property(b, "modulate:a", 0.0, 0.08)
 	t.tween_callback(b.queue_free)
-	ring(layer, to, color, at + BOLT_TIME, 1.1)
+	ring(layer, to, color, at + flight, 1.1)
+
+# A Volley's Spectral Blade: a sword of light that flies point first from its card into its target in `flight`
+# seconds, leaves a fading wake, and cuts a bright slash where it lands. One self-drawing Control and one ring.
+static func blade(layer, from, to, at, flight, color):
+	var b = Blade.new()
+	b.a = _local(layer, from)
+	b.b = _local(layer, to)
+	b.color = color
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.modulate.a = 0.0
+	layer.add_child(b)
+	var t = _tw(b)
+	t.tween_interval(at)
+	t.tween_property(b, "modulate:a", 1.0, 0.02)
+	t.tween_property(b, "t", 1.0, flight).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property(b, "cut", 1.0, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "modulate:a", 0.0, 0.22)
+	t.tween_callback(b.queue_free)
+	ring(layer, to, color, at + flight, 0.9)
+
+class Blade extends Control:
+	var a = Vector2.ZERO
+	var b = Vector2.ZERO
+	var color = Color.WHITE
+	var t = 0.0:
+		set(v):
+			t = v
+			queue_redraw()
+	var cut = 0.0:      # the slash where it lands, opening once the blade arrives
+		set(v):
+			cut = v
+			queue_redraw()
+
+	func _draw():
+		var dir = b - a
+		if dir.length() < 2.0:
+			return
+		var d = dir.normalized()
+		var n = d.orthogonal()
+		var head = a.lerp(b, t)
+		# the wake: a tapering wedge of light from where it was launched to the blade's hilt
+		var tail = a.lerp(head, 0.35)
+		draw_colored_polygon(PackedVector2Array([tail, head - d * 20.0 + n * 6.0, head - d * 20.0 - n * 6.0]), Color(color, 0.25))
+		draw_colored_polygon(PackedVector2Array([a.lerp(head, 0.7), head - d * 20.0 + n * 2.5, head - d * 20.0 - n * 2.5]), Color(1, 1, 1, 0.45))
+		if cut < 1.0:
+			# the sword: a glowing blade (point first), a crossguard and a short grip
+			var tip = head + d * 26.0
+			var base = head - d * 18.0
+			draw_colored_polygon(PackedVector2Array([tip, base + n * 9.0, base - n * 9.0]), Color(color, 0.3))
+			draw_colored_polygon(PackedVector2Array([tip, base + n * 4.5, base - n * 4.5]), Color(color.lightened(0.35), 0.95))
+			draw_line(base + d * 2.0, tip - d * 4.0, Color(1, 1, 1, 0.95), 1.6)
+			draw_line(base + n * 9.0, base - n * 9.0, Color(color.lightened(0.5), 0.95), 3.0)
+			draw_line(base, base - d * 9.0, Color(color.darkened(0.2), 0.95), 3.0)
+		if cut > 0.0:
+			# two crossing cuts of light at the target, growing from the middle
+			for k in [-1.0, 1.0]:
+				var arm = (d + n * 0.85 * k).normalized() * 34.0 * cut
+				draw_line(b - arm, b + arm, Color(color, 0.5), 7.0)
+				draw_line(b - arm, b + arm, Color(1, 1, 1, 0.95), 2.5)
 
 class Bolt extends Control:
 	var a = Vector2.ZERO
