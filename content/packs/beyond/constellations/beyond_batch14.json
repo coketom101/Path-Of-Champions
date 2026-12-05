@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Grudges",
+          "name": "4 Stars: Porcelain Smile",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Cold Case",
+          "name": "4 Stars: Interrogation",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -333,7 +333,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Usual Suspects",
+          "name": "6 Stars: The Culprit Is...",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Scars",
+          "name": "4 Stars: Blood Frenzy",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: The Hunt Begins",
+          "name": "6 Stars: Night of the Wolf",
           "kind": "star",
           "star": 6,
           "x": 5,

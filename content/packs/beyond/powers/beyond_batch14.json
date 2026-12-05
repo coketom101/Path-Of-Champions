@@ -24,8 +24,17 @@
       "id": "beyond:star_linnet_2",
       "name": "Stitched Together",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -67,19 +76,27 @@
     },
     {
       "id": "beyond:star_linnet_4",
-      "name": "Old Grudges",
+      "name": "Porcelain Smile",
       "rarity": "legendary",
-      "text": "Game Start: Cursed has already struck 1 time.",
+      "text": "When an enemy Cursed Doll dies, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "curses",
+              "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:cursed_doll"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -115,21 +132,38 @@
       "id": "beyond:star_linnet_6",
       "name": "A Doll for Every Bed",
       "rarity": "legendary",
-      "text": "Game Start: Give the enemy a Cursed Doll.",
+      "text": "Round Start: Give the enemy Cursed Dolls until they have 4 units.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "summon",
               "card": "beyond:cursed_doll",
-              "count": 1,
+              "count": {
+                "sub": [
+                  4,
+                  {
+                    "count": "enemies"
+                  }
+                ]
+              },
               "side": "enemy"
             },
             {
               "op": "add_counter",
               "counter": "dolls_gifted",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": "<",
+              "right": 4
             }
           ]
         }
@@ -160,8 +194,17 @@
       "id": "beyond:star_thale_2",
       "name": "Keen Eye",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -203,19 +246,27 @@
     },
     {
       "id": "beyond:star_thale_4",
-      "name": "Cold Case",
+      "name": "Interrogation",
       "rarity": "legendary",
-      "text": "Game Start: You've already gathered 1 Clue.",
+      "text": "When an ally with Clue strikes the enemy Nexus, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_strikes_nexus",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "clues",
+              "op": "draw",
               "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:clue"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -243,17 +294,51 @@
     },
     {
       "id": "beyond:star_thale_6",
-      "name": "The Usual Suspects",
+      "name": "The Culprit Is...",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the strongest enemy.",
+      "text": "Round End: For every 5 Clues you gather, Thale names a culprit: kill the strongest enemy.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "damage",
-              "target": "strongest_enemy",
+              "op": "kill",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "culprits",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "clues"
+              },
+              "op": ">=",
+              "right": {
+                "add": [
+                  {
+                    "mul": [
+                      {
+                        "counter": "culprits"
+                      },
+                      5
+                    ]
+                  },
+                  5
+                ]
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -284,8 +369,17 @@
       "id": "beyond:star_edmund_2",
       "name": "Thick Hide",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -327,17 +421,32 @@
     },
     {
       "id": "beyond:star_edmund_4",
-      "name": "Old Scars",
+      "name": "Blood Frenzy",
       "rarity": "legendary",
-      "text": "Game Start: Feral allies have already grown 1 time.",
+      "text": "When an ally with Feral attacks, deal 1 to it (it survives and grows).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "frenzy",
+              "op": "damage",
+              "target": "event_unit",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:feral"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
@@ -369,19 +478,17 @@
     },
     {
       "id": "beyond:star_edmund_6",
-      "name": "The Hunt Begins",
+      "name": "Night of the Wolf",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies +1|+0 this round.",
+      "text": "Round Start: The moon bites everyone: deal 1 to every unit. Your Feral survivors grow; theirs just bleed.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
+              "op": "damage",
+              "target": "all_units",
+              "amount": 1
             }
           ]
         }

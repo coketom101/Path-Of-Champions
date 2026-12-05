@@ -179,9 +179,9 @@ star("beyond:star_haru_6", "Power of Friendship", "Round Start: Grant your champ
 star("beyond:star_hoshi_4", "Study Hall", "When you summon an ally, grant it Seal (when it kills a unit, a copy of "
      "that unit goes to your hand).", [ab("ally_summoned", [grant("event_unit", "beyond:seal")],
                                           [not_(has_kw("beyond:seal"))])])
-star("beyond:star_hoshi_6", "Grand Seal", "When an ally kills a follower, the sealed spirit fights for you: summon a "
-     "copy of it (once a round).", [ab("ally_kills", [op("summon_copy")],
-                                       [not_({"type": "event_card_is_champion"})], per_round=1)])
+star("beyond:star_hoshi_6", "Grand Seal", "When an ally with Seal kills a unit, the sealed copy costs 0 and gets +1|+1.",
+     [ab("ally_kills", [op("reduce_cost", cards="newest_hand_card", amount=9),
+                        op("buff_hand", cards="newest_hand_card", power=1, health=1)], [has_kw("beyond:seal")])])
 star("beyond:star_hoshi_2", "Bookmark", "Game Start: Gain 1 mana gem. When you create a card, heal your Nexus 1 (once "
      "a round).", [gem_game_start(), ab("card_created", [heal("own_nexus", 1)], per_round=1)])
 
@@ -514,6 +514,80 @@ star("beyond:star_hosea_6", "Runaway Train", "When you summon a unit that costs 
      "damage equal to its Power to the strongest enemy.",
      [ab("ally_summoned", [dmg("strongest_enemy", {"stat": "power", "of": "event_unit"})],
          [cmp({"stat": "cost", "of": "event_unit"}, ">=", 6), cmp(N("enemies"), ">=", 1)])])
+
+
+# ============================================================================================ The Gaslit Veil
+EPH = has_kw("ephemeral")
+
+# Morwen Ashgrave (Embrace)
+star("beyond:star_morwen_2", "Sanguine Toast", "Game Start: Gain 1 mana gem. When you summon an Ephemeral ally, heal "
+     "your Nexus 1.", [gem_game_start(), ab("ally_summoned", [heal("own_nexus", 1)], [EPH])])
+star("beyond:star_morwen_4", "The Invitation", "When you summon an ally, grant it Embrace (enemy followers that die rise "
+     "on your side as thralls).", [ab("ally_summoned", [grant("event_unit", "beyond:embrace")], [not_(has_kw("beyond:embrace"))])])
+star("beyond:star_morwen_6", "The Ball Never Ends", "When an enemy follower dies, it rises on your side for good, not as "
+     "a thrall (once a round).", [ab("enemy_dies", [op("summon_copy"), counter("thralls", 1)],
+                                     [not_({"type": "event_card_is_champion"})], per_round=1)])
+# Madame Ottilie Grisewood (Seance)
+star("beyond:star_ottilie_2", "Kind Spirits", "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1.",
+     [gem_game_start(), ab("ally_dies", [heal("own_nexus", 1)])])
+star("beyond:star_ottilie_4", "Spirit Guide", "When you summon an Ephemeral ally, draw 1 (once a round).",
+     [ab("ally_summoned", [draw(1)], [EPH], per_round=1)])
+star("beyond:star_ottilie_6", "Possession", "When a ghost (an Ephemeral ally) fades or dies, it possesses the weakest "
+     "enemy: take control of it (once a round).",
+     [ab("ally_dies", [op("steal_unit", target="weakest_enemy")], [EPH, cmp(N("enemies"), ">=", 1)], per_round=1)])
+# Dr. Ignatius Pike (Spare Parts, Patchwork Horrors)
+star("beyond:star_pike_2", "Bedside Manner", "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1.",
+     [gem_game_start(), ab("ally_dies", [heal("own_nexus", 1)])])
+star("beyond:star_pike_4", "Bigger Stitches", "When you summon a Patchwork Horror, grant it +2|+2.",
+     [ab("ally_summoned", [buff("event_unit", 2, 2)], [card_is("beyond:patchwork_horror")])])
+star("beyond:star_pike_6", "It Lives! Again!", "Every unit that dies adds 1 more Spare Part. When a Patchwork Horror "
+     "dies, Pike stitches it back together (revive it, once a round).",
+     [ab("ally_dies", [counter("spare_parts", 1)]), ab("enemy_dies", [counter("spare_parts", 1)]),
+      ab("ally_dies", [op("revive", count=1)], [card_is("beyond:patchwork_horror")], per_round=1)])
+# Linnet Hargreave (Gift: Cursed Dolls)
+star("beyond:star_linnet_4", "Porcelain Smile", "When an enemy Cursed Doll dies, draw 1 (once a round).",
+     [ab("enemy_dies", [draw(1)], [card_is("beyond:cursed_doll")], per_round=1)])
+star("beyond:star_linnet_6", "A Doll for Every Bed", "Round Start: Give the enemy Cursed Dolls until they have 4 units.",
+     [ab("round_start", [op("summon", card="beyond:cursed_doll", count={"sub": [4, N("enemies")]}, side="enemy"),
+                         counter("dolls_gifted", 1)], [cmp(N("enemies"), "<", 4)])])
+# Ambrose Thale (Clue)
+star("beyond:star_thale_4", "Interrogation", "When an ally with Clue strikes the enemy Nexus, draw 1 (once a round).",
+     [ab("ally_strikes_nexus", [draw(1)], [has_kw("beyond:clue")], per_round=1)])
+star("beyond:star_thale_6", "The Culprit Is...", "Round End: For every 5 Clues you gather, Thale names a culprit: kill "
+     "the strongest enemy.",
+     [ab("round_end", [op("kill", target="strongest_enemy"), counter("culprits", 1)],
+         [cmp(C("clues"), ">=", {"add": [{"mul": [C("culprits"), 5]}, 5]}), cmp(N("enemies"), ">=", 1)])])
+# Edmund Gray (Feral)
+star("beyond:star_edmund_4", "Blood Frenzy", "When an ally with Feral attacks, deal 1 to it (it survives and grows).",
+     [ab("ally_attacks", [dmg("event_unit", 1)], [has_kw("beyond:feral"), cmp({"stat": "health", "of": "event_unit"}, ">=", 2)])])
+star("beyond:star_edmund_6", "Night of the Wolf", "Round Start: The moon bites everyone: deal 1 to every unit. Your "
+     "Feral survivors grow; theirs just bleed.", [ab("round_start", [dmg("all_units", 1)])])
+# Aisling (Wail)
+star("beyond:star_aisling_4", "Keening", "When a Wail ally dies, draw 1 (once a round).",
+     [ab("ally_dies", [draw(1)], [has_kw("beyond:wail")], per_round=1)])
+star("beyond:star_aisling_6", "Chorus of the Lost", "Every Wail echoes: when a Wail ally dies, deal 1 to all enemies and "
+     "the enemy Nexus again.", [ab("ally_dies", [dmg("all_enemies", 1), dmg("enemy_nexus", 1)], [has_kw("beyond:wail")])])
+# Lucan Ashby (Sanctify: Silence)
+star("beyond:star_lucan_4", "Exorcist's Aim", "When you summon an ally with Sanctify, deal 2 to the weakest enemy too.",
+     [ab("ally_summoned", [dmg("weakest_enemy", 2)], [has_kw("beyond:sanctify"), cmp(N("enemies"), ">=", 1)])])
+star("beyond:star_lucan_6", "Banishing Light", "Round Start: Silence every enemy.",
+     [ab("round_start", [op("silence", target="all_enemies"), counter("sanctified", 1)], [cmp(N("enemies"), ">=", 1)])])
+# Nell Blackwing (Carrion)
+star("beyond:star_nell_4", "Murder of Crows", "When an enemy dies, a Carrion Crow comes for the scraps (summon one, once "
+     "a round).", [ab("enemy_dies", [summon("beyond:carrion_crow")], per_round=1)])
+star("beyond:star_nell_6", "Pecking Order", "Round Start: The flock dives: deal 1 to the weakest enemy for each ally you "
+     "have.", [ab("round_start", [dmg("weakest_enemy", N("allies"))], [cmp(N("enemies"), ">=", 1)])])
+# Grimwald (Vigil)
+star("beyond:star_grimwald_4", "Stone Skin", "When you summon an ally with Vigil, grant it Tough.",
+     [ab("ally_summoned", [grant("event_unit", "tough")], [has_kw("beyond:vigil")])])
+star("beyond:star_grimwald_6", "Six Hundred Years", "When an ally blocks, the whole cathedral stirs: grant your allies "
+     "+1|+1.", [ab("ally_blocks", [buff("all_allies", 1, 1)])])
+# The 2-star mana gem for the five whose 2-star was "+0|+1 on summon".
+for _key, _name in (("linnet", "Stitched Together"), ("thale", "Keen Eye"), ("edmund", "Thick Hide"),
+                    ("aisling", "Echoes"), ("lucan", "Blessed Bread"), ("nell", "Nest Lining"),
+                    ("grimwald", "Weathered")):
+    star("beyond:star_%s_2" % _key, _name, "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
+         [gem_game_start(), ab("ally_summoned", [buff("event_unit", 0, 1)])])
 
 
 # ------------------------------------------------------------------------------------------------- apply

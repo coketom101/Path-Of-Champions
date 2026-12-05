@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Sorrow",
+          "name": "4 Stars: Keening",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Rites",
+          "name": "4 Stars: Exorcist's Aim",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Feasts",
+          "name": "4 Stars: Murder of Crows",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Black Wings",
+          "name": "6 Stars: Pecking Order",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -718,7 +718,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Long Watch",
+          "name": "4 Stars: Stone Skin",
           "kind": "star",
           "star": 4,
           "x": 3,
