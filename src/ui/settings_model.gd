@@ -17,6 +17,7 @@ const CHOICES = {
 	"touch_layout": [["auto", "Automatic"], ["on", "Always"], ["off", "Never"]],
 	"long_press": [["short", "Short"], ["normal", "Normal"], ["long", "Long"]],
 	"edge_margin": [["auto", "Automatic"], ["off", "None"], ["small", "Small"], ["medium", "Medium"], ["large", "Large"]],
+	"enemy_strength": [["much_weaker", "Much weaker (70%)"], ["weaker", "Weaker (85%)"], ["printed", "As printed"]],
 }
 
 const DEFAULTS = {
@@ -25,7 +26,7 @@ const DEFAULTS = {
 	"screen_shake": true, "flashes": true, "anim_speed": "normal",
 	"window_mode": "windowed", "window_size": "1280x800", "vsync": true, "max_fps": 0,
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
-	"edge_margin": "auto",
+	"edge_margin": "auto", "enemy_strength": "weaker",
 }
 
 # Windowed sizes offered on desktop (the layout is drawn for 1280x800 and stretches to any of them).
@@ -42,7 +43,7 @@ const TAB_KEYS = {
 	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "undo_in_runs"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "undo_in_runs", "enemy_strength"],
 }
 
 static func default_of(key) -> Variant:

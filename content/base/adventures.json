@@ -1997,7 +1997,7 @@
           "name": "The Frost Herald",
           "description": "Mid-boss: the Matron's herald tests every traveller. Beat it for a champion item and a power.",
           "enemy": {
-            "deck": "base:starter_tova",
+            "deck": "base:foe_starter_tova",
             "nexus": 8,
             "personality": "control"
           },
@@ -2195,7 +2195,7 @@
           "y": 1,
           "next": [],
           "enemy": {
-            "deck": "base:starter_ysolde",
+            "deck": "base:foe_starter_ysolde",
             "nexus": 14,
             "powers": [
               "base:boss_rime_matron"
@@ -2225,7 +2225,7 @@
             "elites": 2
           },
           "enemy": {
-            "deck": "base:starter_nerra",
+            "deck": "base:foe_starter_nerra",
             "nexus": 18,
             "powers": [
               "base:boss_rime_matron"
@@ -4534,7 +4534,7 @@
             "hidden_cache"
           ],
           "enemy": {
-            "deck": "base:starter_mirela",
+            "deck": "base:foe_starter_mirela",
             "nexus": 12,
             "powers": [
               "base:boss_gatekeeper"
@@ -4642,7 +4642,7 @@
           "y": 1,
           "next": [],
           "enemy": {
-            "deck": "base:starter_velzhar",
+            "deck": "base:foe_starter_velzhar",
             "nexus": 18,
             "powers": [
               "base:boss_hollow_king"
@@ -5669,7 +5669,7 @@
             "hidden_cache"
           ],
           "enemy": {
-            "deck": "base:starter_varek",
+            "deck": "base:foe_starter_varek",
             "nexus": 13,
             "powers": [],
             "personality": "aggressive"
@@ -5827,7 +5827,7 @@
             "h2"
           ],
           "enemy": {
-            "deck": "base:starter_gorm",
+            "deck": "base:foe_starter_gorm",
             "nexus": 13,
             "powers": [
               "base:boss_gatekeeper"
@@ -5933,7 +5933,7 @@
           "y": 1,
           "next": [],
           "enemy": {
-            "deck": "base:starter_grask",
+            "deck": "base:foe_starter_grask",
             "nexus": 20,
             "powers": [
               "base:boss_ash_tyrant"
@@ -8031,7 +8031,7 @@
             "hidden_cache"
           ],
           "enemy": {
-            "deck": "base:starter_varek",
+            "deck": "base:foe_starter_varek",
             "nexus": 13,
             "powers": [],
             "personality": "aggressive"
@@ -8189,7 +8189,7 @@
             "h2"
           ],
           "enemy": {
-            "deck": "base:starter_gorm",
+            "deck": "base:foe_starter_gorm",
             "nexus": 13,
             "powers": [
               "base:boss_gatekeeper"
@@ -8295,7 +8295,7 @@
           "y": 1,
           "next": [],
           "enemy": {
-            "deck": "base:starter_grask",
+            "deck": "base:foe_starter_grask",
             "nexus": 20,
             "powers": [
               "base:boss_ash_tyrant"

@@ -51,7 +51,7 @@ CURVE = {
 }
 PLAYER_FLOOR = 0.8      # a player card under 80% of the curve is too weak for the power fantasy
 ENEMY_CEILING = 1.15    # an enemy-only card over 115% of the curve out-curves what the player gets
-# Enemy deck lists written into adventures, encounters, modes and stops ("enemy": {"cards": [...]}) mostly use
+# Enemy decks (decks named under an "enemy" key, and lists written in place: "enemy": {"cards": [...]}) mostly use
 # player cards, so they are held as a whole: the average ratio of their non-champion cards must stay at or under
 # ENEMY_DECK_MAX. That is 0.95 x the average champion starting deck when the line was set (1.10 on 2026-12-05), so
 # enemies stay a little weaker than you. It is a fixed number so that adding a champion never moves the line.
@@ -480,6 +480,35 @@ def enemy_lists(visit):
     return changed
 
 
+def enemy_deck_refs(visit):
+    """Calls visit(where, holder) for every dict that names a deck under an "enemy" key ({"deck": id, ...});
+    the visitor may change holder["deck"]. Returns (path, data) of files whose references changed."""
+    changed = []
+    for kind in ("adventures", "encounters", "modes", "stops"):
+        for r in roots():
+            for path in files(r, kind):
+                with open(path, encoding="utf-8") as f:
+                    data = json.load(f)
+                hit = [False]
+
+                def walk(x, side, where):
+                    if isinstance(x, dict):
+                        here = where + "/" + str(x["id"]) if isinstance(x.get("id"), str) else where
+                        if side == "enemy" and isinstance(x.get("deck"), str):
+                            if visit(here, x):
+                                hit[0] = True
+                        for k, v in x.items():
+                            walk(v, "enemy" if "enemy" in k else side, here)
+                    elif isinstance(x, list):
+                        for v in x:
+                            walk(v, side, where)
+
+                walk(data, "player", os.path.relpath(path, ROOT))
+                if hit[0]:
+                    changed.append((path, data))
+    return changed
+
+
 def deck_problems(db=None):
     db = db or Db()
     sc = Scorer(db)
@@ -494,6 +523,19 @@ def deck_problems(db=None):
         return False
 
     enemy_lists(visit)
+    seen = set()
+
+    def visit_deck(where, holder):
+        d = db.decks.get(holder["deck"])
+        if d and holder["deck"] not in seen:
+            seen.add(holder["deck"])
+            r = deck_ratio(db, sc, [cid for cid, n in d["cards"].items() for _ in range(n)])
+            if r > limit + 1e-9:
+                out.append("%s: enemy deck %s averages %.3f of the curve, over %.3f. Give the enemy a weaker copy "
+                           "(python tools/card_power_pass.py makes one)." % (where, holder["deck"], r, limit))
+        return False
+
+    enemy_deck_refs(visit_deck)
     return out
 
 

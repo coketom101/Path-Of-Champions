@@ -2152,7 +2152,7 @@
             "nexus": 8,
             "powers": [],
             "personality": "midrange",
-            "deck": "base:starter_anselm"
+            "deck": "base:foe_starter_anselm"
           },
           "reward": {
             "gold": 25,
@@ -2348,7 +2348,7 @@
               "base:boss_drowned_bell"
             ],
             "personality": "boss",
-            "deck": "base:starter_oswin"
+            "deck": "base:foe_starter_oswin"
           },
           "reward": {
             "gold": 50,
@@ -2372,7 +2372,7 @@
               "base:boss_storm_lantern"
             ],
             "personality": "aggressive",
-            "deck": "base:starter_hesper"
+            "deck": "base:foe_starter_hesper"
           },
           "reward": {
             "gold": 80,
@@ -3526,7 +3526,7 @@
               "base:boss_moor_shepherd"
             ],
             "personality": "boss",
-            "deck": "base:starter_mordaunt"
+            "deck": "base:foe_starter_mordaunt"
           },
           "reward": {
             "gold": 60,
@@ -4630,7 +4630,7 @@
               "base:boss_glass_adept"
             ],
             "personality": "combo",
-            "deck": "base:starter_caius"
+            "deck": "base:foe_starter_caius"
           },
           "reward": {
             "gold": 25,
@@ -4830,7 +4830,7 @@
               "base:boss_star_reader"
             ],
             "personality": "boss",
-            "deck": "base:starter_ilse"
+            "deck": "base:foe_starter_ilse"
           },
           "reward": {
             "gold": 70,
@@ -5876,7 +5876,7 @@
               "base:boss_legion_prefect"
             ],
             "personality": "midrange",
-            "deck": "base:starter_sorvane"
+            "deck": "base:foe_starter_sorvane"
           },
           "reward": {
             "gold": 30,
@@ -6039,7 +6039,7 @@
               "base:boss_gatekeeper"
             ],
             "personality": "aggressive",
-            "deck": "base:starter_varek"
+            "deck": "base:foe_starter_varek"
           },
           "reward": {
             "gold": 40,
@@ -6149,7 +6149,7 @@
               "base:boss_iron_chancellor"
             ],
             "personality": "boss",
-            "deck": "base:starter_tova"
+            "deck": "base:foe_starter_tova"
           },
           "reward": {
             "gold": 90,
@@ -7324,7 +7324,7 @@
               "base:boss_gatekeeper"
             ],
             "personality": "combo",
-            "deck": "base:starter_vesna"
+            "deck": "base:foe_starter_vesna"
           },
           "reward": {
             "gold": 35,
@@ -8446,7 +8446,7 @@
             "nexus": 12,
             "powers": [],
             "personality": "aggressive",
-            "deck": "base:starter_veyra"
+            "deck": "base:foe_starter_veyra"
           },
           "reward": {
             "gold": 35,
@@ -8608,7 +8608,7 @@
               "base:boss_ash_ferryman"
             ],
             "personality": "control",
-            "deck": "base:starter_aldous"
+            "deck": "base:foe_starter_aldous"
           },
           "reward": {
             "gold": 45,
@@ -8702,7 +8702,7 @@
               "base:boss_crimson_champion"
             ],
             "personality": "boss",
-            "deck": "base:starter_kael",
+            "deck": "base:foe_starter_kael",
             "gems": 4
           },
           "reward": {
@@ -10000,7 +10000,7 @@
               "base:power_thick_hide"
             ],
             "personality": "boss",
-            "deck": "base:starter_mordaunt",
+            "deck": "base:foe_starter_mordaunt",
             "gems": 3
           },
           "reward": {
@@ -11089,7 +11089,7 @@
               "base:boss_pass_warden"
             ],
             "personality": "defensive",
-            "deck": "base:starter_garrow"
+            "deck": "base:foe_starter_garrow"
           },
           "reward": {
             "gold": 35,
@@ -11449,7 +11449,7 @@
               "base:boss_ninefold_herald"
             ],
             "personality": "boss",
-            "deck": "base:starter_oren",
+            "deck": "base:foe_starter_oren",
             "gems": 4
           },
           "reward": {

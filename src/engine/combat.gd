@@ -81,7 +81,10 @@ func setup(config):
 			rng.shuffle(deck)
 		# "bottom": cards placed under the shuffled deck (a boss guards its loot there; steal_card "loot" finds it).
 		deck.append_array(db.materialize_all(s.get("bottom", [])))
-		var pf = PowerFantasy.side(db, config.get("power_fantasy", ""), side, s.get("power", {}), s.get("power_mult", {}))
+		var mult = s.get("power_mult", {})
+		if side == "enemy":   # config "enemy_strength": 0.85 = enemy stats and effects at 85% (power_fantasy.gd)
+			mult = PowerFantasy.with_strength(mult, float(config.get("enemy_strength", 1.0)))
+		var pf = PowerFantasy.side(db, config.get("power_fantasy", ""), side, s.get("power", {}), mult)
 		players.append({"nexus": PowerFantasy.scale(int(s.get("nexus", 20)), pf["nexus"]),
 			"max_nexus": PowerFantasy.scale(int(s.get("max_nexus", s.get("nexus", 20))), pf["nexus"]), "pf": pf,
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,

@@ -203,7 +203,7 @@ func deck_ids(text = ""):
 		var deck = ui.db.decks[id]
 		if deck.get("cards", {}).is_empty():
 			continue
-		if not show_all and champions_in(id).is_empty():
+		if not show_all and (champions_in(id).is_empty() or deck.get("format", "") == "enemy"):
 			continue
 		if want != "" and not str(deck.get("name", id)).to_lower().contains(want):
 			continue

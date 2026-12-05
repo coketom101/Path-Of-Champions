@@ -443,6 +443,8 @@ func start_run_battle():
 	# The Power Fantasy level is fixed per battle, so resuming and undo replay with the same numbers.
 	if not run.state["combat"].has("power_fantasy"):
 		run.state["combat"]["power_fantasy"] = power_fantasy()
+	if not run.state["combat"].has("enemy_strength"):
+		run.state["combat"]["enemy_strength"] = enemy_strength()
 	var cfg = run.encounter_config()
 	game = Combat.new(db, run.state["combat"]["seed"])
 	game.setup(cfg)
@@ -507,6 +509,8 @@ func start_game(id, seed_value = -1):
 	var enc = db.encounters[id].duplicate(true)
 	if not enc.has("power_fantasy"):
 		enc["power_fantasy"] = power_fantasy()
+	if not enc.has("enemy_strength"):
+		enc["enemy_strength"] = enemy_strength()
 	start_config(enc, seed_value)
 	encounter_id = id
 
@@ -949,6 +953,10 @@ func power_fantasy():
 	if db.power_levels.has(v):
 		return v
 	return PowerFantasy.DEFAULT if db.power_levels.has(PowerFantasy.DEFAULT) else PowerFantasy.NORMAL
+
+# The enemy strength modifier from the settings (0.85 = enemy stats and effects at 85%; power_fantasy.gd).
+func enemy_strength() -> float:
+	return PowerFantasy.enemy_strength(SettingsModel.value(profile.get("settings", {}), "enemy_strength"))
 
 func sound_on():
 	return not profile.get("settings", {}).get("muted", false)
