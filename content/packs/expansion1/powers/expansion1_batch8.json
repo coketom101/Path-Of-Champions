@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_kesh_1",
+      "name": "Opening Beat I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Change of Tempo in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:change_of_tempo"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_kesh"
+    },
+    {
+      "id": "expansion1:star_kesh_2",
+      "name": "Steady Rhythm",
+      "rarity": "legendary",
+      "text": "When you play a card On the Beat, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_kesh"
+    },
+    {
+      "id": "expansion1:star_kesh_3",
+      "name": "Opening Beat III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Change of Tempo and a Warband Drummer in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:change_of_tempo"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:warband_drummer"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_kesh"
+    },
+    {
+      "id": "expansion1:star_kesh_4",
+      "name": "Encore",
+      "rarity": "legendary",
+      "text": "Drumroll: Draw 2.",
+      "abilities": [
+        {
+          "trigger": "drumroll",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_kesh"
+    },
+    {
+      "id": "expansion1:star_kesh_5",
+      "name": "Pounding Hearts",
+      "rarity": "legendary",
+      "text": "When you play a card On the Beat, grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_kesh"
+    },
+    {
+      "id": "expansion1:star_kesh_6",
+      "name": "Endless Song",
+      "rarity": "legendary",
+      "text": "Drumroll: Your next 3 cards are On the Beat.",
+      "abilities": [
+        {
+          "trigger": "drumroll",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "beat_wild",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_kesh"
+    },
+    {
+      "id": "expansion1:star_almer_1",
+      "name": "Almanac I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Turn of the Year in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:turn_of_the_year"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_almer"
+    },
+    {
+      "id": "expansion1:star_almer_2",
+      "name": "Mild Weather",
+      "rarity": "legendary",
+      "text": "When the Wheel turns, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_almer"
+    },
+    {
+      "id": "expansion1:star_almer_3",
+      "name": "Almanac III",
+      "rarity": "legendary",
+      "text": "Game Start: Start the Wheel and create a Turn of the Year in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "season"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:turn_of_the_year"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_almer"
+    },
+    {
+      "id": "expansion1:star_almer_4",
+      "name": "Bountiful",
+      "rarity": "legendary",
+      "text": "Round Start: Autumn: draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "autumn"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_almer"
+    },
+    {
+      "id": "expansion1:star_almer_5",
+      "name": "Deep Winter",
+      "rarity": "legendary",
+      "text": "Round Start: Winter: Frostbite every enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "winter"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_almer"
+    },
+    {
+      "id": "expansion1:star_almer_6",
+      "name": "Year-Keeper",
+      "rarity": "legendary",
+      "text": "When the Wheel turns to Spring, grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "spring"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "expansion1:champ_almer"
+    }
+  ]
+}

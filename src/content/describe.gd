@@ -73,6 +73,8 @@ static func effect(db, e) -> String:
 				shown = Vocab.ZONES.get(v if v != null else "deck", "?")
 			"rarity":
 				shown = str(v if v != null else "common")
+			"season":
+				shown = str(v if v != null else "spring").capitalize()
 			"knot_pick":
 				shown = Vocab.KNOT_PICKS.get(v if v != null else "cheapest", "?")
 			"summon_side":

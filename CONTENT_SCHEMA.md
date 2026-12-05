@@ -190,3 +190,6 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - economy.json `item_scope`: "card" (default: an item found in an adventure goes on one copy) or "all_copies" (every copy of that card). Studio > Rewards has the switch; main copies it into the run state.
 - `marks.json` (base only): Champion Marks {id, name, power (a power id), stars (the champion stars needed to bind it), cost (currencies), text}. Profile `marks` {owned: [ids], bound: {champion: id}}. A bound mark adds its power to Progression.start_bonuses (not in trials with fixed stars).
 - economy.json `revive_full_health` (default true in the base profiles): a revive restarts the battle at full Nexus health instead of the health you had before it.
+
+## Cadence and Seasons fields (expansion 1 batch 8)
+- Op `season {amount}` (start the Wheel, or turn it `amount` seasons). Conditions `on_beat`, `season_is {season: spring | summer | autumn | winter}`. Count `season`. Triggers `on_beat`, `drumroll`, `season_turns`. Counters `beats`, `beats_round`, `drumrolls`, `beat_wild` (next N cards are On the Beat), `seasons_turned`.

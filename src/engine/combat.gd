@@ -48,6 +48,8 @@ const DIN_WAKE = 20      # Din: the sleeping Wyrm wakes when the Din reaches thi
 const WYRM_BITE = 6      # ...and deals this much to the Nexus of the player whose card woke it
 const GAMBIT_CALLS = ["base:call_attack", "base:call_spell", "base:call_unit", "base:call_quiet"]
 var din = -1   # the shared Din meter (Wenna); -1 while the Wyrm has not stirred this battle
+var season = -1   # the Wheel of seasons (Almer): -1 until started, then 0 Spring, 1 Summer, 2 Autumn, 3 Winter
+const SEASONS = ["Spring", "Summer", "Autumn", "Winter"]
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -57,7 +59,7 @@ func _init(card_db, seed_value = 1):
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din"]
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -673,6 +675,7 @@ func _play(p, index, target, targets = [], replace = -1):
 			_log("%s is obliterated" % card(l["card"])["name"])
 	_pay(p, c)
 	players[p]["hand"].remove_at(index)
+	_cadence(p, c)
 	# Hand changes end here: a unit keeps its stat changes (see summon); other cards go back to plain.
 	if c["type"] != "unit":
 		id = db.strip_mods(id)
@@ -1592,6 +1595,57 @@ func knot_hand(p, pick = "cheapest"):
 	_count(p, "knots_tied", 1)
 	_log("P%d: ties a Knot" % p)
 
+# ---------- Cadence (Kesh) ----------
+# Each card you play is compared with the card you played in the same place last round (first with first...). Same card
+# type: it is On the Beat (players[p]["on_beat"] is true while it resolves; condition on_beat). Counter beat_wild > 0 makes
+# the next card On the Beat whatever its type. Three On the Beat in one round: a Drumroll (trigger drumroll).
+# Would this card be On the Beat if played now? (The AI checks this.)
+func would_be_on_beat(p, c):
+	var pl = players[p]
+	var i = pl.get("song", []).size()
+	var last = pl.get("song_last", [])
+	return int(pl["counters"].get("beat_wild", 0)) > 0 or (i < last.size() and last[i] == c["type"])
+
+func _cadence(p, c):
+	var pl = players[p]
+	var song = pl.get("song", [])
+	var last = pl.get("song_last", [])
+	var i = song.size()
+	var wild = int(pl["counters"].get("beat_wild", 0)) > 0
+	var beat = wild or (i < last.size() and last[i] == c["type"])
+	if wild:
+		pl["counters"]["beat_wild"] = int(pl["counters"]["beat_wild"]) - 1
+	song.append(c["type"])
+	pl["song"] = song
+	pl["on_beat"] = beat
+	if not beat:
+		return
+	_count(p, "beats", 1)
+	_count(p, "beats_round", 1)
+	_log("P%d: On the Beat" % p)
+	_broadcast(p, "on_beat", {"event_card": c["id"]})
+	if int(pl["counters"].get("beats_round", 0)) == 3:
+		_count(p, "drumrolls", 1)
+		_log("P%d: Drumroll!" % p)
+		_broadcast(p, "drumroll", {})
+
+# ---------- Seasons (Almer) ----------
+func start_season():
+	if season < 0:
+		season = 0
+		_log("The Wheel starts: Spring")
+		for p in range(2):
+			_broadcast(p, "season_turns", {})
+
+func turn_season(steps = 1):
+	if season < 0:
+		return
+	season = (season + steps) % 4
+	_log("The Wheel turns: " + SEASONS[season])
+	for p in range(2):
+		_count(p, "seasons_turned", 1)
+		_broadcast(p, "season_turns", {})
+
 # ---------- Din (Wenna) ----------
 # How much Din a played card adds: its cost plus Clamour (card field "clamour"); Hushed cards add none.
 func din_of(card_id):
@@ -2279,8 +2333,11 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round"]:
+		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round"]:
 			pl["counters"].erase(key)
+		pl["song_last"] = pl.get("song", [])
+		pl["song"] = []
+		pl["on_beat"] = false
 		for u in pl["board"]:
 			if has_kw(u, "regeneration"):
 				u["damage"] = 0
@@ -2299,6 +2356,8 @@ func _start_round():
 			if has_kw(u, "rivalry") and rival_of(u) == null:
 				mark_rival(u)
 	_fickle_drift()
+	if season >= 0:
+		turn_season(1)
 	_check_deaths()
 	_round_starting = true
 	for p in [attacker, 1 - attacker]:

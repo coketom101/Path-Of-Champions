@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_kesh",
+      "name": "Kesh Thrumhollow",
+      "card": "expansion1:kesh",
+      "region": "Crimson Reach",
+      "homeland": "the Thrum Pits",
+      "description": "Kesh beats the war drum in the fighting pits, and the crowd fights to the rhythm. Miss the beat and the whole pit stumbles; hit it three times running and nothing can stop them.",
+      "playstyle": "aggro",
+      "themes": [
+        "engine",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_kesh",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_pit_drum",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:warband_drummer",
+        "expansion1:change_of_tempo"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:warband_drummer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Warband Drummers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:pit_brawler"
+            ]
+          },
+          "text": "Add a Pit Brawler to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_pit_drum"
+            ]
+          },
+          "text": "Unlock the Pit Drum relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:kesh",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hammer_the_skins",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hammer the Skins start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:pit_brawler",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Pit Brawlers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "expansion1:champ_almer",
+      "name": "Almer Turnwheel",
+      "card": "expansion1:almer",
+      "region": "Thornwild",
+      "homeland": "Turnwheel Hollow",
+      "description": "Almer's almanac doesn't predict the seasons. It sets them. Farmers plant by his page-turns, and armies that cross him find winter arriving a little early.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_almer",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_pressed_leaf",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:turn_of_the_year",
+        "expansion1:midsummer_reveller"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:spring_sower",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Spring Sowers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:spring_sower"
+            ]
+          },
+          "text": "Add a Spring Sower to the starting deck"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_pressed_leaf"
+            ]
+          },
+          "text": "Unlock the Pressed Leaf relic"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:almer",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "base:bolt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Cinder Bolts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "base:duelist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn Duelists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:turn_of_the_year",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Turns of the Year start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:midsummer_reveller",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Midsummer Revellers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

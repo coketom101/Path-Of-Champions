@@ -1514,6 +1514,8 @@ func _top_bar(box):
 	_effect_chip(bar)
 	_din_chip(bar)
 	_gambit_chip(bar)
+	_season_chip(bar)
+	_song_chip(bar)
 	var seed_label = _add_label(bar, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
 	seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	seed_label.custom_minimum_size.x = 130
@@ -1535,6 +1537,44 @@ func _din_chip(bar) -> Variant:
 	chip.name = "DinChip"
 	bar.add_child(chip)
 	return chip
+
+# Seasons (Almer): the Wheel's current season, once it has started.
+func _season_chip(bar) -> Variant:
+	if game == null or game.season < 0:
+		return null
+	var chip = Button.new()
+	chip.text = game.SEASONS[game.season].to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", [Color(0.6, 1.0, 0.6), Color(1.0, 0.85, 0.4), Color(1.0, 0.6, 0.3), Color(0.7, 0.9, 1.0)][game.season])
+	chip.tooltip_text = "The Wheel of seasons turns one step at each Round Start: Spring, Summer, Autumn, Winter."
+	chip.name = "SeasonChip"
+	bar.add_child(chip)
+	return chip
+
+# Cadence (Kesh): last round's song, so you can see which card type is On the Beat next.
+func _song_chip(bar) -> Variant:
+	if game == null or not game.players[ME]["counters"].has("beats") and not _deck_has_cadence():
+		return null
+	var last = game.players[ME].get("song_last", [])
+	var i = game.players[ME].get("song", []).size()
+	if i >= last.size():
+		return null
+	var chip = Button.new()
+	chip.text = "NEXT BEAT: " + str(last[i]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(1.0, 0.55, 0.45))
+	chip.tooltip_text = "Cadence: a card of this type is On the Beat (it matches the card you played in this place last round)."
+	chip.name = "SongChip"
+	bar.add_child(chip)
+	return chip
+
+func _deck_has_cadence():
+	for id in game.players[ME]["hand"]:
+		if game.db.cards.has(id) and str(game.card(id).get("text", "")).contains("On the Beat"):
+			return true
+	return false
 
 # Your own secret Gambit calls this round (the enemy's stay hidden).
 func _gambit_chip(bar) -> Variant:

@@ -944,3 +944,13 @@ The last two of the eight pipeline-3 champions Thomas picked.
 - Art: 34 public-domain museum pictures (Remington bronzes and paintings, 19th-century tintypes and daguerreotypes,
   Met Colt revolvers, apothecary bottles and jars), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
 - Sims (Ashen Road L10, 60 runs; roster median 27): Silas 33, Ada 26, Hettie 22. Tests: tests/suites/worlds_beyond3.gd.
+
+
+## Expansion 1 batch 8: Kesh and Almer (2026-12-04, branch claude/project-thread-tolslr)
+The two extra pipeline-3 champions Thomas asked for if art credit remained.
+- Kesh Thrumhollow (Crimson Reach, the Thrum Pits): Cadence. A card is On the Beat when it is the same type as the card you played in that place last round; Beat: clauses hit harder, Kesh grows +1|+1 per Beat, and three Beats in a round make a Drumroll (Rally). Change of Tempo makes the next card On the Beat. Levels at 5 and 14 Beats.
+- Almer Turnwheel (Thornwild, Turnwheel Hollow): Seasons. Summoning him starts the Wheel; it turns Spring, Summer, Autumn, Winter each Round Start for both players. Almer grows each turn and gets a gift per season (Sprouts, an army buff, draw, Frostbite); his supports have season bonuses on a plain baseline. Levels at 3 and 7 turns.
+- Engine: Combat._cadence/would_be_on_beat, start_season/turn_season (season in CLONE_FIELDS); op season; conditions on_beat, season_is; count season; triggers on_beat, drumroll, season_turns. UI chips show your song and the season. AI: small bonus for plays that land On the Beat, scoring for the season op.
+- Content: tools/expansion1_batch8.py -> content/packs/expansion1/<kind>/expansion1_batch8.json. Art: 31 OpenAI pictures ($0.93).
+- Balance (Ashen Road level 10, 60 runs): Kesh 20, Almer 17 (first runs 16 and 8: Kesh +1|+1 per Beat and levels at 5; Almer 3|4, grows when the Wheel turns, levels at 3/7 turns, supports got a baseline).
+- Tests: tests/suites/expansion1_batch8.gd (9 tests).

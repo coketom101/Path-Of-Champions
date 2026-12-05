@@ -93,6 +93,7 @@ static func count(c, what, p):
 		"levelups": return int(c.players[p]["counters"].get("champion_levelups", 0))
 		"fine_items": return ItemRarity.fine_items(c, p)
 		"din": return max(0, c.din)
+		"season": return c.season
 		"masks": return c.players[p]["board"].filter(func(u): return u.has("mask_of")).size()
 	c.fail("Unknown count: " + str(what))
 	return 0
@@ -161,6 +162,11 @@ static func condition(c, cond, ctx):
 				"==": return a == b
 				"!=": return a != b
 			return false
+		"on_beat":
+			# Cadence: the card being played is On the Beat (Combat._cadence).
+			return c.players[p].get("on_beat", false)
+		"season_is":
+			return c.season >= 0 and c.SEASONS[c.season].to_lower() == str(cond.get("season", "")).to_lower()
 		"counter_at_least":
 			return value(c, {"counter": cond["counter"], "scope": cond.get("scope", "game")}, ctx) >= value(c, cond["value"], ctx)
 		"round_at_least":
@@ -515,6 +521,12 @@ static func run(c, effect, ctx, depth = 0):
 		"din":
 			# Stirs the Wyrm (Wenna): the Din starts (at least `at_least`) and moves by amount (effects never wake it).
 			c.stir_din(value(c, effect.get("amount", 0), ctx), value(c, effect.get("at_least", 0), ctx))
+		"season":
+			# Almer: starts the Wheel (Spring) or turns it `amount` seasons on.
+			if c.season < 0:
+				c.start_season()
+			elif value(c, effect.get("amount", 0), ctx) > 0:
+				c.turn_season(value(c, effect.get("amount", 1), ctx))
 		"masquerade":
 			# Sabine: each target unit summons `count` Masks of itself (Combat.masquerade).
 			for t in targets(c, effect.get("target", "self"), ctx):

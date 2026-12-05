@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_kesh",
+      "name": "Pit Drummer (starter)",
+      "champion": "expansion1:kesh",
+      "format": "starter",
+      "cards": {
+        "expansion1:kesh": 2,
+        "expansion1:warband_drummer": 3,
+        "expansion1:hammer_the_skins": 3,
+        "expansion1:change_of_tempo": 2,
+        "expansion1:pit_brawler": 3,
+        "expansion1:crowds_roar": 2,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 3,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "expansion1:starter_almer",
+      "name": "Keeper of the Almanac (starter)",
+      "champion": "expansion1:almer",
+      "format": "starter",
+      "cards": {
+        "expansion1:almer": 2,
+        "expansion1:midsummer_reveller": 3,
+        "expansion1:hoarfrost_shepherd": 3,
+        "expansion1:turn_of_the_year": 3,
+        "expansion1:spring_sower": 3,
+        "expansion1:harvest_feast": 2,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

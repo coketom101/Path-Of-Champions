@@ -122,7 +122,9 @@
             "event_unit_has_stacks",
             "took_path",
             "event_card_is_champion",
-            "event_rarity_at_least"
+            "event_rarity_at_least",
+            "on_beat",
+            "season_is"
           ]
         },
         "keyword": {
@@ -195,6 +197,14 @@
             "rare",
             "epic",
             "legendary"
+          ]
+        },
+        "season": {
+          "enum": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
           ]
         }
       },
@@ -460,7 +470,8 @@
             "gambit",
             "masquerade",
             "knot",
-            "duel"
+            "duel",
+            "season"
           ]
         },
         "target": {
@@ -1024,7 +1035,10 @@
             "gambit_pays",
             "mask_shatters",
             "knot_played",
-            "ally_wins_duel"
+            "ally_wins_duel",
+            "on_beat",
+            "drumroll",
+            "season_turns"
           ]
         },
         "conditions": {
