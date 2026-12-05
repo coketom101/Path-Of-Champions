@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:curse_early_embers",
+      "name": "Curse: Early Embers",
+      "rarity": "rare",
+      "text": "Curse. Game Start: Gain 1 mana gem.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:curse_blazing_start",
+      "name": "Curse: Blazing Start",
+      "rarity": "epic",
+      "text": "Curse. Game Start: Gain 2 mana gems.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:curse_war_paint",
+      "name": "Curse: War Paint",
+      "rarity": "rare",
+      "text": "Curse. When you summon an ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:curse_quick_hands",
+      "name": "Curse: Quick Hands",
+      "rarity": "common",
+      "text": "Curse. Game Start: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:curse_restless_dead",
+      "name": "Curse: Restless Dead",
+      "rarity": "rare",
+      "text": "Curse. Round Start from round 3: Summon a Wisp.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:curse_ember_rain",
+      "name": "Curse: Ember Rain",
+      "rarity": "rare",
+      "text": "Curse. Round Start from round 5: Deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:curse_warded_champions",
+      "name": "Curse: Warded Champions",
+      "rarity": "rare",
+      "text": "Curse. When you summon a champion, grant it Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:curse_iron_skin",
+      "name": "Curse: Iron Skin",
+      "rarity": "epic",
+      "text": "Curse. Round Start: Grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_two_banners",
+      "name": "Duo: Two Banners",
+      "rarity": "common",
+      "text": "Duo. Game Start: Heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_kindred_oath",
+      "name": "Duo: Kindred Oath",
+      "rarity": "rare",
+      "text": "Duo. Game Start: Grant the champions in your hand +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_champions",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_sword_and_shield",
+      "name": "Duo: Sword and Shield",
+      "rarity": "rare",
+      "text": "Duo. When you summon a champion, grant it Tough.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_quick_and_steady",
+      "name": "Duo: Quick and Steady",
+      "rarity": "rare",
+      "text": "Duo. Round Start: Gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_winters_wall",
+      "name": "Duo: Winter's Wall",
+      "rarity": "epic",
+      "text": "Duo. Round Start from round 3: Frostbite the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_twin_anvils",
+      "name": "Duo: Twin Anvils",
+      "rarity": "epic",
+      "text": "Duo. When you equip an ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_blood_rivals",
+      "name": "Duo: Blood Rivals",
+      "rarity": "epic",
+      "text": "Duo. When an ally kills a unit, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_lantern_and_grave",
+      "name": "Duo: Lantern and Grave",
+      "rarity": "epic",
+      "text": "Duo. The first time an ally dies each round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_clockwork_echo",
+      "name": "Duo: Clockwork Echo",
+      "rarity": "epic",
+      "text": "Duo. The first two times you cast a spell each round, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_iron_ranks",
+      "name": "Duo: Iron Ranks",
+      "rarity": "epic",
+      "text": "Duo. When an ally attacks, grant it +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_moor_and_marsh",
+      "name": "Duo: Moor and Marsh",
+      "rarity": "rare",
+      "text": "Duo. When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_star_archive",
+      "name": "Duo: Star Archive",
+      "rarity": "epic",
+      "text": "Duo. Round Start from round 4: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_mountain_discipline",
+      "name": "Duo: Mountain Discipline",
+      "rarity": "epic",
+      "text": "Duo. Round End: Grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_hearth_and_home",
+      "name": "Duo: Hearth and Home",
+      "rarity": "rare",
+      "text": "Duo. Round End: Heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_tide_pilots",
+      "name": "Duo: Tide Pilots",
+      "rarity": "epic",
+      "text": "Duo. The first time an ally strikes the enemy Nexus each round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_red_covenant",
+      "name": "Duo: Red Covenant",
+      "rarity": "epic",
+      "text": "Duo. When an ally survives damage, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_night_terrors",
+      "name": "Duo: Night Terrors",
+      "rarity": "epic",
+      "text": "Duo. Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_stone_and_shell",
+      "name": "Duo: Stone and Shell",
+      "rarity": "epic",
+      "text": "Duo. Game Start: Gain 1 mana gem.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_lightglass",
+      "name": "Duo: Lightglass",
+      "rarity": "rare",
+      "text": "Duo. Game Start: Gain 3 spell mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:duo_scrapfire",
+      "name": "Duo: Scrapfire",
+      "rarity": "epic",
+      "text": "Duo. The first three times you discard a card each round, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:secret_hollow_crown",
+      "name": "Hollow Crown",
+      "rarity": "legendary",
+      "text": "Secret boss. Round Start: Grant your strongest ally +1|+1. At half Nexus health: Revive your two most recently dead allies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:secret_thorn_regent",
+      "name": "Thorn Regent",
+      "rarity": "legendary",
+      "text": "Secret boss. When you summon an ally, grant it +1|+1. At half Nexus health: Heal your Nexus 6.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:secret_glass_choir",
+      "name": "Glass Choir",
+      "rarity": "legendary",
+      "text": "Secret boss. Round Start: Gain 1 spell mana and deal 1 to the enemy Nexus. At half Nexus health: Draw 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:secret_old_tide",
+      "name": "The Old Tide",
+      "rarity": "legendary",
+      "text": "Secret boss. Round Start: Frostbite the strongest enemy. At half Nexus health: Grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:secret_ember_court",
+      "name": "Ember Court",
+      "rarity": "legendary",
+      "text": "Secret boss. Game Start: Gain 1 mana gem. Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    },
+    {
+      "id": "base:secret_trail_warden",
+      "name": "Trail Warden",
+      "rarity": "epic",
+      "text": "Hidden trail guard. Round Start: Grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "weight": 0
+    }
+  ]
+}

@@ -9,6 +9,7 @@ const World = preload("res://src/adventure/world.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
+const RunExtras = preload("res://src/adventure/run_extras.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -73,6 +74,8 @@ func claim_comeback() -> bool:
 # `adventure_id` can also be a generated adventure Dictionary (random maps and modes); it is kept in the save.
 # `mode` names the game mode ("" for a normal adventure); `mode_opts` are the generator options for endless floors,
 # plus "second" (double champion: the second champion) and "picks"/"champion_copies" (draft).
+# Any run (a mode or a normal adventure) can take "second" (a partner champion: duo bonus, src/adventure/run_extras.gd)
+# and "curses" (curse ids picked before the run; their heat raises the rewards).
 func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", mode_opts = {}):
 	var generated = null
 	if typeof(adventure_id) == TYPE_DICTIONARY:
@@ -86,8 +89,9 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	var nexus = max(1, int(begin.get("nexus", 20)) + int(bonuses.get("max_nexus", 0)))
 	var deck = db.deck_list(deck_id)
 	var champ_card = db.decks[deck_id].get("champion", "")
-	if mode == "double":
-		deck = _double_deck(deck, champion_id, mode_opts.get("second", ""))
+	var partner = str(mode_opts.get("second", ""))
+	if mode == "double" or (partner != "" and db.champions.has(partner) and partner != champion_id):
+		deck = _double_deck(deck, champion_id, partner)
 	elif mode == "draft":
 		deck = []
 		for i in range(int(mode_opts.get("champion_copies", 3))):
@@ -124,9 +128,11 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	if mode == "world" and typeof(mode_opts.get("world")) == TYPE_DICTIONARY:
 		state["world"] = mode_opts["world"].duplicate(true)
 		state["mode_opts"].erase("world")
-	if mode == "double" and db.champions.has(mode_opts.get("second", "")) and mode_opts["second"] != champion_id:
-		state["second_champion"] = mode_opts["second"]
-		state["supports"] = [mode_opts["second"]]
+	if db.champions.has(partner) and partner != champion_id and champion_id != "":
+		state["second_champion"] = partner
+		state["supports"] = [partner]
+		_apply_duo()
+	_apply_curses(mode_opts.get("curses", []))
 	if mode == "draft":
 		state["status"] = "draft"
 		state["draft"] = {"left": int(mode_opts.get("picks", 20)), "options": [], "picked": 0}
@@ -152,6 +158,58 @@ func _relic_start_bonuses():
 # ---------- double champion ----------
 # The first champion's starter deck makes room for the second champion: 3 copies of its card and two copies of
 # each of its support cards replace the most common other cards, so the deck keeps its size.
+# ---------- duos and curses (src/adventure/run_extras.gd) ----------
+# The duo bonus of the run's two champions: its powers and start changes.
+func _apply_duo():
+	var d = RunExtras.duo_for(db, state.get("champion_id", ""), state.get("second_champion", ""))
+	if d == null:
+		return
+	state["duo"] = d["id"]
+	for pw in d.get("powers", []):
+		if db.ability_source(pw) != null and not state["powers"].has(pw):
+			state["powers"].append(pw)
+	_start_changes(d.get("start", {}))
+	_log("Duo bonus: " + str(d.get("name", d["id"])))
+
+func _apply_curses(ids):
+	var valid = RunExtras.valid_curses(db, ids)
+	if valid.is_empty():
+		return
+	var rules = RunExtras.curse_rules(db, valid)
+	state["curses"] = valid
+	state["heat"] = RunExtras.heat(db, valid)
+	state["curse_rules"] = {"mutators": rules["mutators"], "run": rules["run"]}
+	state["curse_gold"] = RunExtras.gold_per_win(state["heat"])
+	_start_changes(rules["start"])
+	_log("Curses taken: %d (heat %d)" % [valid.size(), state["heat"]])
+
+func _start_changes(start):
+	for k in start:
+		match k:
+			"nexus":
+				state["max_nexus"] = max(1, int(state["max_nexus"]) + int(start[k]))
+				state["nexus"] = clamp(int(state["nexus"]) + int(start[k]), 1, state["max_nexus"])
+			"gold", "rerolls", "revives":
+				state[k] = max(0, int(state.get(k, 0)) + int(start[k]))
+
+# The run's heat (0 without curses) and a curse rule for shops, healers and reward choices (0 when none).
+func heat():
+	return int(state.get("heat", 0))
+
+func curse_run(key):
+	return int(state.get("curse_rules", {}).get("run", {}).get(key, 0))
+
+func curse_price_factor() -> float:
+	return max(0.1, 1.0 + curse_run("price_percent") / 100.0)
+
+# Mutators for every battle: the adventure's own (Nightmares, modes) plus the curses'.
+func run_mutators():
+	var mut = adventure().get("mutators", {})
+	var extra = state.get("curse_rules", {}).get("mutators", {})
+	if typeof(extra) != TYPE_DICTIONARY or extra.is_empty():
+		return mut
+	return RunExtras.merge_mutators(mut, extra)
+
 func _double_deck(deck, first_id, second_id):
 	if not db.champions.has(second_id) or second_id == first_id:
 		return deck
@@ -319,7 +377,9 @@ func available_nodes():
 
 # ---------- secret stops ----------
 # A node with "secret": {conditions} stays hidden (not drawn, not reachable) until every condition holds:
-# "elites" elite battles won, "gold" gold in hand, "powers" powers held, "nexus" Nexus health, "visited" node ids done.
+# "elites" elite battles won, "gold" gold in hand, "powers" powers held, "nexus" Nexus health, "visited" node ids done,
+# "flags" set by event options, "wins" battles won, "flawless" battles won without losing Nexus health,
+# "heat" curse heat of the run, "duo" (1) a partner champion. A node with "secret_boss" marks a secret boss.
 func is_hidden(n):
 	return n.has("secret") and not secret_open(n)
 
@@ -347,6 +407,14 @@ func secret_open(n):
 	for f in cond.get("flags", []):
 		if not state.get("flags", []).has(str(f)):
 			return false
+	if cond.has("wins") and int(state.get("stats", {}).get("wins", 0)) < int(cond["wins"]):
+		return false
+	if cond.has("flawless") and int(state.get("stats", {}).get("flawless", 0)) < int(cond["flawless"]):
+		return false
+	if cond.has("heat") and heat() < int(cond["heat"]):
+		return false
+	if int(cond.get("duo", 0)) > 0 and not state.has("second_champion"):
+		return false
 	return true
 
 # The reason a secret stop is still hidden, for hints ("" when it is open).
@@ -367,6 +435,14 @@ func secret_hint(n):
 		bits.append("visit certain stops")
 	if not cond.get("flags", []).is_empty():
 		bits.append(str(cond.get("hint", "make a certain choice on the road")))
+	if cond.has("wins"):
+		bits.append("win %d battles" % int(cond["wins"]))
+	if cond.has("flawless"):
+		bits.append("win %d battle%s without losing Nexus health" % [int(cond["flawless"]), "" if int(cond["flawless"]) == 1 else "s"])
+	if cond.has("heat"):
+		bits.append("travel under curses of heat %d or more" % int(cond["heat"]))
+	if int(cond.get("duo", 0)) > 0:
+		bits.append("travel with a partner champion")
 	return " and ".join(PackedStringArray(bits))
 
 func _sync_rng():
@@ -438,10 +514,13 @@ func _grant(reward):
 	if choose != "":
 		var target = reward.get("target", "")
 		_versions = int(reward.get("versions", UPGRADE_VERSIONS))
-		var options = _roll_choices(choose, int(reward.get("count", 3)), reward.get("pool", ""), [], reward.get("min_rarity", ""), target)
+		var count = int(reward.get("count", 3))
+		if curse_run("reward_options") != 0 and count >= 2:
+			count = max(2, count + curse_run("reward_options"))   # curse Narrow Roads
+		var options = _roll_choices(choose, count, reward.get("pool", ""), [], reward.get("min_rarity", ""), target)
 		if not options.is_empty():
 			state["status"] = "reward"
-			state["offer"] = {"kind": choose, "options": options, "count": int(reward.get("count", 3)),
+			state["offer"] = {"kind": choose, "options": options, "count": count,
 				"pool": reward.get("pool", ""), "copies": int(reward.get("copies", 2))}
 			if reward.has("min_rarity"):
 				state["offer"]["min_rarity"] = reward["min_rarity"]
@@ -578,7 +657,7 @@ func encounter_config():
 	var foe = fight["enemy"] if typeof(fight) == TYPE_DICTIONARY and fight.has("enemy") else n["enemy"]
 	var adv = adventure()
 	# Adventure mutators (Nightmare and others): extra enemy powers, Nexus and card items; player curses.
-	var mut = adv.get("mutators", {})
+	var mut = run_mutators()
 	var enemy_powers = foe.get("powers", []).duplicate()
 	for pw in adv.get("enemy_powers", []) + mut.get("enemy_powers", []):
 		if not enemy_powers.has(pw):
@@ -770,8 +849,24 @@ func finish_combat(winner, nexus_left, persist = null):
 		_log("Defeated at " + current_node().get("name", "a battle"))
 		return true
 	state["stats"]["damage_taken"] += max(0, state["nexus"] - nexus_left)
+	# Flawless: won without the Nexus ending lower than it started (secret conditions and scores count these).
+	if nexus_left >= int(state["nexus"]):
+		state["stats"]["flawless"] = int(state["stats"].get("flawless", 0)) + 1
+	var won_node = current_node()
+	if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY:
+		match won_node.get("type", ""):
+			"elite":
+				state["stats"]["elites_won"] = int(state["stats"].get("elites_won", 0)) + 1
+			"boss":
+				state["stats"]["bosses_won"] = int(state["stats"].get("bosses_won", 0)) + 1
+				if won_node.has("secret"):
+					state["secret_bosses"] = state.get("secret_bosses", []) + [won_node["id"]]
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
+	# Curses pay extra gold for every battle won (economy "curses" gold_per_win_per_heat; main sets it).
+	if int(state.get("curse_gold", 0)) > 0:
+		state["gold"] += int(state["curse_gold"])
+		state["stats"]["gold_earned"] += int(state["curse_gold"])
 	var counters = state["persist"]["counters"]
 	counters["encounters_won"] = int(counters.get("encounters_won", 0)) + 1
 	state["xp"] += int(adventure().get("xp", {}).get("per_win", 0))
@@ -1533,7 +1628,9 @@ func heal_amount():
 	var n = current_node()
 	if n == null:
 		return 0
-	return int(n.get("heal", adventure().get("healer_amount", 8))) + int(state.get("heal_bonus", 0)) + wayfarers().heal_bonus(n)
+	var amount = int(n.get("heal", adventure().get("healer_amount", 8))) + int(state.get("heal_bonus", 0)) + wayfarers().heal_bonus(n)
+	# Curse "heal_percent" (Cold Hearths): healers heal less.
+	return max(0, int(round(amount * max(0.0, 1.0 + curse_run("heal_percent") / 100.0))))
 
 func heal_nexus(amount):
 	var before = state["nexus"]

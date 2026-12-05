@@ -3375,7 +3375,7 @@ func test_map_generator_makes_valid_maps():
 					problems.append([difficulty, s, rush, errs.slice(0, 2)])
 				for n in adv["nodes"]:
 					types[n["type"]] = true
-				var last = adv["nodes"].filter(func(n): return n["next"].is_empty())
+				var last = adv["nodes"].filter(func(n): return n["next"].is_empty() and not n.has("secret"))   # a secret boss is an extra ending
 				check(last.size() == 1 and last[0]["type"] == "boss", "one final boss")
 				if rush:
 					check(adv["nodes"].filter(func(n): return n["type"] in ["encounter", "elite"]).is_empty(), "boss rush has only bosses")

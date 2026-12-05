@@ -125,6 +125,22 @@ func _build_sidebar(side):
 	side.add_child(UITheme.SectionTitle.new("Details"))
 	detail_label = ui._add_label(side, "Hover over anything to see its details.", 13)
 	detail_label.custom_minimum_size.y = 96
+	# Duo partner and curses taken for this run (src/adventure/run_extras.gd).
+	if db().champions.has(s.get("second_champion", "")):
+		var duo = db().duos.get(s.get("duo", ""), {})
+		var dl = ui._add_label(side, "Duo with %s%s" % [db().champions[s["second_champion"]]["name"], ("  -  " + duo["name"]) if duo.has("name") else ""], 13, UITheme.GOLD_BRIGHT)
+		dl.name = "RunDuo"
+		_hover(dl, str(duo.get("text", "Two champions travel together.")))
+	if not s.get("curses", []).is_empty():
+		var names = []
+		for id in s["curses"]:
+			names.append(db().curses.get(id, {}).get("name", id))
+		var cl = ui._add_label(side, "Curses (heat %d): %s" % [int(s.get("heat", 0)), ", ".join(PackedStringArray(names))], 12, Color("#e07a7a"))
+		cl.name = "RunCurses"
+		var texts = []
+		for id in s["curses"]:
+			texts.append("%s: %s" % [db().curses.get(id, {}).get("name", id), db().curses.get(id, {}).get("text", "")])
+		_hover(cl, "\n".join(PackedStringArray(texts)))
 	var owned = s["powers"] + s.get("relics", [])
 	side.add_child(UITheme.SectionTitle.new("Powers and relics", str(owned.size()) if not owned.is_empty() else ""))
 	if owned.is_empty():
@@ -244,11 +260,18 @@ func show_map():
 		cb.tooltip_text = "Your last adventure with this champion ended early. Choose a power for this one."
 	if str(run().state.get("notice", "")) != "":
 		ui._add_label(main, str(run().state["notice"]), 14, UITheme.GOLD_BRIGHT).name = "RunNotice"
+	# Hints for hidden stops (at most two; stops hidden behind another hidden stop give none).
+	var hints = []
 	for n in run().adventure()["nodes"]:
-		if run().is_hidden(n):
-			var hint = ui._add_label(main, "A secret stop is hidden on this road. To find it: %s." % run().secret_hint(n), 13, Color(0.78, 0.6, 1.0))
-			hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-			break
+		if run().is_hidden(n) and hints.size() < 2:
+			var behind = n.get("secret", {}).get("visited", []).any(func(v): return run().node(v) != null and run().node(v).has("secret"))
+			var h = run().secret_hint(n)
+			if not behind and h != "" and not hints.has(h):
+				hints.append(h)
+	for h in hints:
+		var hint = ui._add_label(main, "A secret stop is hidden on this road. To find it: %s." % h, 13, Color(0.78, 0.6, 1.0))
+		hint.name = "SecretHint"
+		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	# the map sits on a glass panel under a section title, like the run panel beside it
 	var panel = PanelContainer.new()
 	panel.name = "MapPanel"
@@ -1383,6 +1406,25 @@ func result_lines(result, state, won) -> Array:
 		if mode.get("new_best", false):
 			mline += ". New best!"
 		out.append(["MODE", mline, UITheme.GOLD_BRIGHT])
+		if mode.has("score"):
+			var sline = "%d points" % int(mode["score"])
+			if int(mode.get("rank", 0)) > 0:
+				sline += ", #%d on your high-score table%s" % [int(mode["rank"]), "!" if int(mode["rank"]) == 1 else ""]
+			out.append(["SCORE", sline, UITheme.GOLD_BRIGHT])
+	if int(result.get("curse_bonus", 0)) > 0:
+		out.append(["CURSES", "Heat %d: +%d%% XP and rewards" % [int(state.get("heat", 0)), int(result["curse_bonus"])], Color("#e07a7a")])
+	if not state.get("secret_bosses", []).is_empty():
+		var sb = []
+		for id in state["secret_bosses"]:
+			var nd = run().node(id) if run() != null else null
+			sb.append(str(nd.get("name", id)) if nd != null else str(id))
+		out.append(["SECRET", "Secret boss defeated: " + ", ".join(PackedStringArray(sb)), Color(0.78, 0.6, 1.0)])
+	var partner = result.get("partner", {})
+	if db().champions.has(partner.get("champion", "")):
+		var pline = "%s earned %d XP as your partner" % [db().champions[partner["champion"]]["name"], int(partner.get("xp", 0))]
+		if not partner.get("levels", []).is_empty():
+			pline += " and reached level %d" % int(partner["levels"][-1])
+		out.append(["DUO", pline + ".", UITheme.GOLD])
 	if int(result.get("legend_xp", 0)) > 0:
 		var legend_line = "+%d Legend XP" % int(result["legend_xp"])
 		if not result.get("legend_levels", []).is_empty():

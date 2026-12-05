@@ -182,7 +182,13 @@ const STAR_EFFECT_KEYS = ["max_nexus", "start_gold", "heal_bonus", "relic_slots"
 const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
 	"upgrade", "removal", "treasure", "trader"]
 # A secret stop's "secret" conditions (adventure_run.secret_open); "flags" are set by event options, "hint" is text.
-const SECRET_KEYS = ["elites", "gold", "powers", "nexus", "visited", "flags", "hint"]
+const SECRET_KEYS = ["elites", "gold", "powers", "nexus", "visited", "flags", "hint", "wins", "flawless", "heat", "duo"]
+# Curses and duos (src/adventure/run_extras.gd, content kinds "curses" and "duos").
+const CURSE_FIELDS = ["id", "name", "text", "heat", "group", "mutators", "start", "run", "unlock"]
+const CURSE_MUTATORS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level"]
+const CURSE_START = ["nexus", "gold", "rerolls", "revives"]
+const CURSE_RUN = ["price_percent", "heal_percent", "reward_options"]
+const DUO_FIELDS = ["id", "name", "text", "champions", "match", "powers", "start", "priority"]
 # Wayfarer stops (src/adventure/wayfarers.gd, content kind "stops").
 const STOP_KINDS = ["tiers", "trader", "event"]
 const STOP_TIERS = ["common", "rare", "epic"]

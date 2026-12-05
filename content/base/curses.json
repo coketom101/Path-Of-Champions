@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "curses": [
+    {
+      "id": "base:curse_early_embers",
+      "name": "Early Embers",
+      "heat": 3,
+      "group": "mana",
+      "text": "Enemies start every battle with an extra mana gem.",
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_early_embers"
+        ]
+      }
+    },
+    {
+      "id": "base:curse_blazing_start",
+      "name": "Blazing Start",
+      "heat": 5,
+      "group": "mana",
+      "text": "Enemies start every battle with 2 extra mana gems.",
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_blazing_start"
+        ]
+      },
+      "unlock": {
+        "adventures_won": 3
+      }
+    },
+    {
+      "id": "base:curse_stubborn_foes",
+      "name": "Stubborn Foes",
+      "heat": 1,
+      "group": "enemy_nexus",
+      "text": "Enemies have 5 more Nexus health.",
+      "mutators": {
+        "enemy_nexus": 5
+      }
+    },
+    {
+      "id": "base:curse_iron_walls",
+      "name": "Iron Walls",
+      "heat": 2,
+      "group": "enemy_nexus",
+      "text": "Enemies have 10 more Nexus health.",
+      "mutators": {
+        "enemy_nexus": 10
+      },
+      "unlock": {
+        "adventures_won": 2
+      }
+    },
+    {
+      "id": "base:curse_war_paint",
+      "name": "War Paint",
+      "heat": 2,
+      "text": "Every unit enemies summon gets +1|+0.",
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_war_paint"
+        ]
+      }
+    },
+    {
+      "id": "base:curse_iron_skin",
+      "name": "Iron Skin",
+      "heat": 2,
+      "text": "Round Start: enemies grant all their units +0|+1.",
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_iron_skin"
+        ]
+      },
+      "unlock": {
+        "adventures_won": 1
+      }
+    },
+    {
+      "id": "base:curse_cunning_foes",
+      "name": "Cunning Foes",
+      "heat": 3,
+      "text": "Enemies play on Hard: they look ahead before every move.",
+      "mutators": {
+        "ai_level": "hard"
+      }
+    },
+    {
+      "id": "base:curse_quick_hands",
+      "name": "Quick Hands",
+      "heat": 1,
+      "text": "Enemies draw an extra card at the start of every battle.",
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_quick_hands"
+        ]
+      }
+    },
+    {
+      "id": "base:curse_restless_dead",
+      "name": "Restless Dead",
+      "heat": 2,
+      "text": "From round 3, enemies summon a Wisp at every Round Start.",
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_restless_dead"
+        ]
+      }
+    },
+    {
+      "id": "base:curse_ember_rain",
+      "name": "Ember Rain",
+      "heat": 2,
+      "text": "From round 5, your Nexus takes 1 damage at every Round Start.",
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_ember_rain"
+        ]
+      }
+    },
+    {
+      "id": "base:curse_warded_champions",
+      "name": "Warded Champions",
+      "heat": 1,
+      "text": "Enemy champions get Barrier the round they are summoned.",
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_warded_champions"
+        ]
+      }
+    },
+    {
+      "id": "base:curse_frail",
+      "name": "Frail Nexus",
+      "heat": 1,
+      "group": "own_nexus",
+      "text": "You start with 5 less Nexus health (and 5 less maximum).",
+      "start": {
+        "nexus": -5
+      }
+    },
+    {
+      "id": "base:curse_glass_nexus",
+      "name": "Glass Nexus",
+      "heat": 2,
+      "group": "own_nexus",
+      "text": "You start with 10 less Nexus health (and 10 less maximum).",
+      "start": {
+        "nexus": -10
+      },
+      "unlock": {
+        "adventures_won": 2
+      }
+    },
+    {
+      "id": "base:curse_price_gouging",
+      "name": "Price Gouging",
+      "heat": 1,
+      "text": "Everything in shops and at traders costs 50% more.",
+      "run": {
+        "price_percent": 50
+      }
+    },
+    {
+      "id": "base:curse_cold_hearths",
+      "name": "Cold Hearths",
+      "heat": 1,
+      "text": "Healers and healing stops heal half as much.",
+      "run": {
+        "heal_percent": -50
+      }
+    },
+    {
+      "id": "base:curse_narrow_roads",
+      "name": "Narrow Roads",
+      "heat": 1,
+      "text": "Every reward choice offers one option fewer (never below two).",
+      "run": {
+        "reward_options": -1
+      }
+    },
+    {
+      "id": "base:curse_no_second_chances",
+      "name": "No Second Chances",
+      "heat": 2,
+      "text": "You start with no revives and no rerolls.",
+      "start": {
+        "revives": -99,
+        "rerolls": -99
+      }
+    }
+  ]
+}

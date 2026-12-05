@@ -5,6 +5,7 @@ const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const World = preload("res://src/adventure/world.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
+const RunExtras = preload("res://src/adventure/run_extras.gd")
 var db
 var profile
 
@@ -670,14 +671,18 @@ func apply_run(run_state):
 		adv["completed"][run_state["adventure"]] = int(adv["completed"].get(run_state["adventure"], 0)) + 1
 	else:
 		adv["lost"] += 1
-	var result = {"xp": int(run_state.get("xp", 0)), "levels": [], "currencies": {}, "converted": {}}
+	var eco = economy()
+	# Curses: the run's heat adds a percentage to the XP and currencies it pays (economy "curses").
+	var bonus = RunExtras.reward_percent(int(run_state.get("heat", 0)), eco.get("curses", {}))
+	var result = {"xp": int(run_state.get("xp", 0)) * (100 + bonus) / 100, "levels": [], "currencies": {}, "converted": {}}
+	if bonus > 0:
+		result["curse_bonus"] = bonus
 	for relic_id in run_state.get("relics_found", []):
 		_note_conversion(result, grant_relic(relic_id))
 	# Boss loot claimed in the run (won or stolen) joins the Treasury for good, win or lose.
 	for card_id in run_state.get("loot_claimed", []):
 		if add_to_treasury(card_id):
 			result["treasury"] = result.get("treasury", []) + [card_id]
-	var eco = economy()
 	if not eco.is_empty():
 		var table = eco.get("adventure_rewards", {}).get(run_state["adventure"], eco.get("default_rewards", {}))
 		var gains = table.get("win" if won else "loss", {}).duplicate()
@@ -693,7 +698,7 @@ func apply_run(run_state):
 				result["relics"] = result.get("relics", []) + [relic_id]
 		gains.erase("relics")
 		for name in gains:
-			var amount = int(gains[name]) * int(eco.get("multiplier", 1))
+			var amount = int(gains[name]) * int(eco.get("multiplier", 1)) * (100 + bonus) / 100
 			if amount <= 0:
 				continue
 			var paid = gain(champ, name, amount)
@@ -718,7 +723,36 @@ func apply_run(run_state):
 			result["journey"] = paid
 		h["won" if won else "lost"] = int(h.get("won" if won else "lost", 0)) + 1
 		hist[run_state["adventure"]] = h
+		# Duo: the partner champion earns a share of the XP (economy "curses" partner_xp_percent, default 50).
+		var partner = str(run_state.get("second_champion", ""))
+		var share = int(eco.get("curses", {}).get("partner_xp_percent", 50))
+		if partner != "" and partner != champ and db.champions.has(partner) and share > 0 and result["xp"] > 0:
+			result["partner"] = {"champion": partner, "xp": result["xp"] * share / 100}
+			result["partner"]["levels"] = add_xp(partner, result["partner"]["xp"])
+	_record_extras(run_state, won)
 	return result
+
+# Records secret bosses beaten (profile "secrets") and the highest curse heat won per adventure or mode (profile "heat").
+func _record_extras(run_state, won):
+	var key = str(run_state.get("mode_id", run_state.get("adventure", "")))
+	if not run_state.get("secret_bosses", []).is_empty():
+		if typeof(profile.get("secrets")) != TYPE_DICTIONARY:
+			profile["secrets"] = {}
+		var list = profile["secrets"].get(key, [])
+		for id in run_state["secret_bosses"]:
+			if not list.has(id):
+				list.append(id)
+		profile["secrets"][key] = list
+	if won and int(run_state.get("heat", 0)) > 0:
+		if typeof(profile.get("heat")) != TYPE_DICTIONARY:
+			profile["heat"] = {}
+		profile["heat"][key] = max(int(profile["heat"].get(key, 0)), int(run_state["heat"]))
+
+func best_heat(key):
+	return int(profile.get("heat", {}).get(key, 0)) if typeof(profile.get("heat")) == TYPE_DICTIONARY else 0
+
+func secrets_beaten(key):
+	return profile.get("secrets", {}).get(key, []) if typeof(profile.get("secrets")) == TYPE_DICTIONARY else []
 
 func _first_win(champ, run_state, eco) -> Dictionary:
 	var fw = eco["first_win"]

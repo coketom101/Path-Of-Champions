@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "duos": [
+    {
+      "id": "base:duo_winters_wall",
+      "name": "Winter's Wall",
+      "text": "The oracle reads the storm and the last guard holds the wall against it.",
+      "champions": [
+        "base:champ_ysolde",
+        "base:champ_rhoswen"
+      ],
+      "powers": [
+        "base:duo_winters_wall"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_twin_anvils",
+      "name": "Twin Anvils",
+      "text": "Two smiths, one forge: every piece of gear comes out a little better.",
+      "champions": [
+        "base:champ_orla",
+        "base:champ_hessa"
+      ],
+      "powers": [
+        "base:duo_twin_anvils"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_blood_rivals",
+      "name": "Blood Rivals",
+      "text": "Neither will let the other win the count of fallen foes.",
+      "champions": [
+        "base:champ_kael",
+        "base:champ_varek"
+      ],
+      "powers": [
+        "base:duo_blood_rivals"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_lantern_and_grave",
+      "name": "Lantern and Grave",
+      "text": "One tends the dead, the other keeps their lights burning.",
+      "champions": [
+        "base:champ_corvin",
+        "base:champ_sefa"
+      ],
+      "powers": [
+        "base:duo_lantern_and_grave"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_clockwork_echo",
+      "name": "Clockwork Echo",
+      "text": "Every spell spoken winds another spring.",
+      "champions": [
+        "base:champ_tamsin",
+        "base:champ_lio"
+      ],
+      "powers": [
+        "base:duo_clockwork_echo"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_iron_ranks",
+      "name": "Iron Ranks",
+      "text": "Captain and empress, and a front line that never breaks step.",
+      "champions": [
+        "base:champ_tova",
+        "base:champ_sorvane"
+      ],
+      "powers": [
+        "base:duo_iron_ranks"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_moor_and_marsh",
+      "name": "Moor and Marsh",
+      "text": "The marsh breeds them and the moor pipes them home.",
+      "champions": [
+        "base:champ_gorm",
+        "base:champ_tibbet"
+      ],
+      "powers": [
+        "base:duo_moor_and_marsh"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_star_archive",
+      "name": "Star Archive",
+      "text": "A star-reader and an archivist: between them, nothing goes unread.",
+      "champions": [
+        "base:champ_mirela",
+        "base:champ_idris"
+      ],
+      "powers": [
+        "base:duo_star_archive"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_mountain_discipline",
+      "name": "Mountain Discipline",
+      "text": "They train at dawn and fight by noon, a little stronger each day.",
+      "champions": [
+        "base:champ_kaito",
+        "base:champ_garrow"
+      ],
+      "powers": [
+        "base:duo_mountain_discipline"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_hearth_and_home",
+      "name": "Hearth and Home",
+      "text": "The guardian and the healer of the same green valley.",
+      "champions": [
+        "base:champ_brisa",
+        "base:champ_maren"
+      ],
+      "powers": [
+        "base:duo_hearth_and_home"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_tide_pilots",
+      "name": "Tide Pilots",
+      "text": "She finds the gap in the line; he signs every crew back in.",
+      "champions": [
+        "base:champ_nerra",
+        "base:champ_anselm"
+      ],
+      "powers": [
+        "base:duo_tide_pilots"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_red_covenant",
+      "name": "Red Covenant",
+      "text": "Pain is a promise, and both of them keep it.",
+      "champions": [
+        "base:champ_grask",
+        "base:champ_veyra"
+      ],
+      "powers": [
+        "base:duo_red_covenant"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_night_terrors",
+      "name": "Night Terrors",
+      "text": "Corruption by day and nightmares by night.",
+      "champions": [
+        "base:champ_velzhar",
+        "base:champ_mordaunt"
+      ],
+      "powers": [
+        "base:duo_night_terrors"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_stone_and_shell",
+      "name": "Stone and Shell",
+      "text": "A mason who builds on the back of a hill that walks.",
+      "champions": [
+        "base:champ_hollis",
+        "base:champ_kettu"
+      ],
+      "powers": [
+        "base:duo_stone_and_shell"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_lightglass",
+      "name": "Lightglass",
+      "text": "Caught lightning, bent through cut glass.",
+      "champions": [
+        "base:champ_caius",
+        "base:champ_hesper"
+      ],
+      "powers": [
+        "base:duo_lightglass"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_scrapfire",
+      "name": "Scrapfire",
+      "text": "Whatever one throws away, the other sets alight.",
+      "champions": [
+        "base:champ_skarn",
+        "base:champ_vesna"
+      ],
+      "powers": [
+        "base:duo_scrapfire"
+      ],
+      "priority": 100
+    },
+    {
+      "id": "base:duo_kindred_banners",
+      "name": "Kindred Banners",
+      "match": {
+        "same": "region"
+      },
+      "priority": 50,
+      "text": "Two champions from the same land fight as one.",
+      "powers": [
+        "base:duo_kindred_oath"
+      ],
+      "start": {
+        "nexus": 3
+      }
+    },
+    {
+      "id": "base:duo_sword_and_shield",
+      "name": "Sword and Shield",
+      "match": {
+        "styles": [
+          "aggro",
+          "control"
+        ]
+      },
+      "priority": 40,
+      "text": "One breaks the line, the other holds it.",
+      "powers": [
+        "base:duo_sword_and_shield"
+      ]
+    },
+    {
+      "id": "base:duo_quick_and_steady",
+      "name": "Quick and Steady",
+      "match": {
+        "styles": [
+          "tempo",
+          "combo"
+        ]
+      },
+      "priority": 40,
+      "text": "A fast hand and a long plan.",
+      "powers": [
+        "base:duo_quick_and_steady"
+      ]
+    },
+    {
+      "id": "base:duo_like_minds",
+      "name": "Like Minds",
+      "match": {
+        "same": "playstyle"
+      },
+      "priority": 30,
+      "text": "Two champions who fight the same way.",
+      "start": {
+        "gold": 30,
+        "rerolls": 1
+      }
+    },
+    {
+      "id": "base:duo_two_banners",
+      "name": "Two Banners",
+      "match": {
+        "any": true
+      },
+      "priority": 0,
+      "text": "Any two champions travelling together.",
+      "powers": [
+        "base:duo_two_banners"
+      ],
+      "start": {
+        "nexus": 2
+      }
+    }
+  ]
+}

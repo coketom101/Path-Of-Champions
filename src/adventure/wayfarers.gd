@@ -94,7 +94,7 @@ func tiered_reward(reward, n) -> Dictionary:
 	return r
 
 func price_mult(n) -> float:
-	return float(tier_cfg(n).get("price_mult", 1.0))
+	return float(tier_cfg(n).get("price_mult", 1.0)) * run.curse_price_factor()
 
 func heal_bonus(n) -> int:
 	return int(tier_cfg(n).get("heal_bonus", 0))

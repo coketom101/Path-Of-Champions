@@ -7,6 +7,9 @@ extends SceneTree
 # The packs that ship with the game (content/packs) are loaded too; "nopacks" leaves them out.
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
+# curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
+# that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
+# secrets: on the map the bot walks into a secret stop whenever one is open.
 # only=a,b plays just those champions (ids or the part after the colon, e.g. only=champ_oren,champ_torment_king).
 # relics=a,b equips those relics (ids or the part after "base:"); "signature" adds each champion's signature relic
 # (its own fourth slot); "noloot" turns boss loot off.
@@ -71,6 +74,7 @@ func _initialize():
 		var second_battles = 0
 		var ends = {}
 		var nexus_total = 0
+		var secret_wins = 0
 		for seed_value in range(1, runs + 1):
 			var run = AdventureRun.new(db)
 			var target = adv_id
@@ -101,6 +105,22 @@ func _initialize():
 				bonuses = prog.start_bonuses(deck)
 			if mode_id != "" and db.champions.has(deck) and not modes.fixed_progress(mode_id).is_empty():
 				bonuses = prog.start_bonuses(deck, modes.fixed_progress(mode_id))
+			for a in args:
+				if a.begins_with("curses="):
+					var want = []
+					for c in (db.curses.keys() if a.substr(7) == "all" else Array(a.substr(7).split(","))):
+						want.append(c if str(c).contains(":") else "base:curse_" + c)
+					gen_opts["curses"] = want
+				if a.begins_with("duo="):
+					var ids = db.champions.keys()
+					ids.sort()
+					var partner = a.substr(4)
+					if partner == "next":
+						partner = ids[(ids.find(deck) + 1) % ids.size()]
+					elif not partner.contains(":"):
+						partner = "base:champ_" + partner
+					if partner != deck:
+						gen_opts["second"] = partner
 			var relics = []
 			for a in args:
 				if a.begins_with("relics="):
@@ -111,6 +131,8 @@ func _initialize():
 			run.start(target, deck, run_seed, bonuses, relics, kind, gen_opts)
 			if args.has("noloot"):
 				run.state["boss_loot"] = false
+			if seed_value == 1 and run.heat() > 0 and deck == champs[0]:
+				print("curses taken: %s (heat %d)" % [str(run.state["curses"]), run.heat()])
 			run.state["power_fantasy"] = power
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 60):
@@ -118,7 +140,11 @@ func _initialize():
 				match run.state["status"]:
 					"map":
 						var opts = run.available_nodes()
-						run.enter(opts[run.rng.next_int(opts.size())])
+						var hidden = opts.filter(func(id): return run.node(id).has("secret"))
+						if args.has("secrets") and not hidden.is_empty():
+							run.enter(hidden[0])
+						else:
+							run.enter(opts[run.rng.next_int(opts.size())])
 					"combat":
 						var g = Combat.new(db, run.state["combat"]["seed"])
 						var cfg = run.encounter_config()
@@ -169,6 +195,7 @@ func _initialize():
 					"event":
 						run.pick_event(run.event_options().size() - 1)
 			floors += int(run.state.get("floor", 1))
+			secret_wins += run.state.get("secret_bosses", []).size()
 			if run.state["status"] == "won":
 				won += 1
 				nexus_total += run.state["nexus"]
@@ -177,5 +204,5 @@ func _initialize():
 				ends[at] = ends.get(at, 0) + 1
 		if args.has("forms"):
 			print("  %s level-ups: first in %d of %d battles, second in %d" % [deck, first_battles, battles, second_battles])
-		print("%s%s%s: won %d/%d, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
+		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	quit()

@@ -19,6 +19,8 @@ func _init(card_db):
 #   boss_rush: every battle is a boss, with a healer or reward between bosses
 #   enemy_powers: powers given to every enemy (weekly mutators)
 #   enemy_nexus: extra Nexus for every enemy (endless floors)
+#   secret_path: false leaves out the hidden trail and secret boss (on by default when the loaded adventures have
+#            secret bosses to borrow; never in boss rush)
 #   opening: false leaves out the standard opening (power, one battle, support champion); endless floors after
 #            the first do. Maps always get a mid-boss and a champion item stop (src/adventure/adventure_structure.gd).
 func generate(seed_value, opts = {}):
@@ -64,6 +66,8 @@ func generate(seed_value, opts = {}):
 		"healer_amount": int(base.get("healer_amount", 8)),
 		"xp": {"per_win": int(base.get("xp", {}).get("per_win", 10)), "completion": int(base.get("xp", {}).get("completion", 50))},
 		"nodes": nodes}
+	if opts.get("secret_path", true) and not opts.get("boss_rush", false):
+		_add_secret_path(nodes, src)
 	var enemy_powers = opts.get("enemy_powers", [])
 	if not enemy_powers.is_empty():
 		adv["mutators"] = {"enemy_powers": enemy_powers.duplicate()}
@@ -77,7 +81,7 @@ static func _column_ids(layout, x):
 
 # Enemies, events and the adventure whose pools and prices are used, from the loaded (non-generated) adventures.
 func _sources(difficulty):
-	var out = {"encounter": [], "elite": [], "boss": [], "event": [], "base": {}}
+	var out = {"encounter": [], "elite": [], "boss": [], "event": [], "secret": [], "base": {}}
 	var ids = db.adventures.keys()
 	ids.sort()
 	var best = 99
@@ -91,12 +95,16 @@ func _sources(difficulty):
 			best = near
 			out["base"] = a
 		for n in a.get("nodes", []):
+			if n["type"] == "boss" and n.has("secret") and n.has("enemy"):
+				out["secret"].append({"enemy": n["enemy"], "name": n.get("name", ""), "description": n.get("description", ""),
+					"reward": n.get("reward", {}), "difficulty": d + (3 if a.get("nightmare", false) else 0)})
+				continue
 			if n["type"] in ["encounter", "elite", "boss"] and n.has("enemy"):
 				out[n["type"]].append({"enemy": n["enemy"], "name": n.get("name", ""), "description": n.get("description", ""),
 					"reward": n.get("reward", {}), "difficulty": d + (3 if a.get("nightmare", false) else 0)})
 			elif n["type"] == "event" and n.has("event"):
 				out["event"].append({"event": n["event"], "name": n.get("name", "Event"), "description": n.get("description", "")})
-	for kind in ["encounter", "elite", "boss"]:
+	for kind in ["encounter", "elite", "boss", "secret"]:
 		# Prefer enemies near the chosen difficulty; fall back to any.
 		var near_list = out[kind].filter(func(e): return abs(e["difficulty"] - difficulty) <= 1)
 		if not near_list.is_empty():
@@ -244,6 +252,44 @@ func _fill(n, src, difficulty, bonus):
 		"treasure":
 			n["name"] = "Buried Cache"
 			n["reward"] = {"gold": 20 + 5 * difficulty, "choose": "power", "min_rarity": "rare"}
+
+# Hidden path: a secret elite (the hidden trail) branching off before the rest column, and a secret boss behind it
+# that ends the map instead of the normal boss. Both stay hidden until a condition rolled from the seed holds.
+# Uses its own hash-seeded roll so the rest of the map is the same with or without it.
+const SECRET_CONDITIONS = [{"wins": 4}, {"flawless": 1}, {"elites": 1}, {"powers": 4}, {"wins": 5}, {"flawless": 2}]
+
+func _add_secret_path(nodes, src):
+	if src["secret"].is_empty() or src["elite"].is_empty():
+		return
+	var roll = Rng.new(abs(hash("secret|%d" % _seed)) % 0x7fffffff + 1)
+	var final = null
+	var low = 0
+	for n in nodes:
+		low = max(low, int(n["y"]) + 1)
+		if n["type"] == "boss" and n["next"].is_empty():
+			final = n
+	if final == null:
+		return
+	var rest = nodes.filter(func(n): return n["next"].has(final["id"]))
+	var before = nodes.filter(func(n): return rest.any(func(r): return n["next"].has(r["id"])))
+	if before.is_empty():
+		return
+	var cond = SECRET_CONDITIONS[roll.next_int(SECRET_CONDITIONS.size())].duplicate()
+	var guard = src["elite"][roll.next_int(src["elite"].size())]
+	var boss = src["secret"][roll.next_int(src["secret"].size())]
+	var trail = {"id": "hidden_trail", "type": "elite", "name": "Hidden Trail", "x": int(rest[0]["x"]), "y": low, "next": ["hidden_boss"],
+		"secret": cond, "enemy": guard["enemy"].duplicate(true), "reward": {"gold": 40, "choose": "power", "min_rarity": "epic"},
+		"description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."}
+	trail["enemy"]["nexus"] = int(trail["enemy"].get("nexus", 10)) + 3
+	var secret = cond.duplicate()
+	secret["visited"] = ["hidden_trail"]
+	var sb = {"id": "hidden_boss", "type": "boss", "name": boss["name"] if boss["name"] != "" else "Secret Boss", "x": int(final["x"]), "y": low,
+		"next": [], "secret": secret, "secret_boss": true, "enemy": boss["enemy"].duplicate(true), "description": boss["description"],
+		"reward": {"gold": int(boss["reward"].get("gold", 80)), "choose": "relic", "min_rarity": "epic", "then": {"choose": "power", "min_rarity": "legendary"}}}
+	for n in before:
+		n["next"].append("hidden_trail")
+	nodes.append(trail)
+	nodes.append(sb)
 
 # Links each column to the next without crossing routes: node i of a column with a nodes goes to the
 # nodes of the next column whose share of the height overlaps its own. Every node gets an incoming link.

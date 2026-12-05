@@ -920,7 +920,8 @@
           "y": 1,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "hidden_cache"
           ],
           "description": "Mid-boss: the witch of the hedges brews for her glade. Beat her for a champion item and a power.",
           "enemy": {
@@ -946,7 +947,8 @@
           "y": 0,
           "next": [
             "e1",
-            "wf_trader"
+            "wf_trader",
+            "hidden_trail"
           ],
           "shop": {
             "cards": 4,
@@ -961,7 +963,8 @@
           "y": 2,
           "next": [
             "e1",
-            "wf_trader"
+            "wf_trader",
+            "hidden_trail"
           ],
           "enemy": {
             "nexus": 7,
@@ -1044,6 +1047,113 @@
           "next": [
             "f1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 7,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "duo": 1
+          },
+          "enemy": {
+            "nexus": 9,
+            "powers": [
+              "base:elite_deep_roots",
+              "base:secret_trail_warden"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:greatantler_stag",
+              "base:greatantler_stag",
+              "base:greatantler_stag",
+              "base:gnarlwood_sentinel",
+              "base:gnarlwood_sentinel",
+              "base:oakheart_ancient",
+              "base:oakheart_ancient",
+              "base:antler_mask",
+              "base:antler_mask",
+              "base:glenwood_guardian",
+              "base:glenwood_guardian",
+              "base:root_warden",
+              "base:root_warden",
+              "base:root_warden",
+              "base:mossback_toad",
+              "base:mossback_toad",
+              "base:mossback_toad",
+              "base:wildflower_meadow",
+              "base:wildflower_meadow",
+              "base:wild_hunt",
+              "base:wild_hunt",
+              "base:briar_guardian",
+              "base:briar_guardian",
+              "base:briar_guardian"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Thorn Regent",
+          "x": 8,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "duo": 1,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_tibbet",
+            "nexus": 13,
+            "personality": "midrange",
+            "powers": [
+              "base:secret_thorn_regent"
+            ]
+          },
+          "reward": {
+            "gold": 90,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: The old hedge only opens for travellers who walk in pairs. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 6,
+          "y": 5,
+          "next": [
+            "e1",
+            "wf_trader"
+          ],
+          "secret": {
+            "gold": 50
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ]
     },
@@ -3253,7 +3363,8 @@
           "y": 1,
           "next": [
             "e1",
-            "e2"
+            "e2",
+            "hidden_cache"
           ],
           "description": "Mid-boss: she sings for the living and the dead alike. Beat her for a champion item and a power.",
           "enemy": {
@@ -3338,7 +3449,8 @@
           "x": 7,
           "y": 0,
           "next": [
-            "g1"
+            "g1",
+            "hidden_trail"
           ],
           "heal": 8
         },
@@ -3349,7 +3461,8 @@
           "x": 7,
           "y": 2,
           "next": [
-            "g1"
+            "g1",
+            "hidden_trail"
           ],
           "enemy": {
             "nexus": 8,
@@ -3466,8 +3579,116 @@
           "x": 7,
           "y": 4,
           "next": [
-            "g1"
+            "g1",
+            "hidden_trail"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 8,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "flawless": 1
+          },
+          "enemy": {
+            "nexus": 10,
+            "powers": [
+              "base:power_thick_hide",
+              "base:secret_trail_warden"
+            ],
+            "personality": "control",
+            "cards": [
+              "base:drowned_king",
+              "base:mourning_bride",
+              "base:mourning_bride",
+              "base:mourning_bride",
+              "base:fen_haunt",
+              "base:fen_haunt",
+              "base:fen_haunt",
+              "base:lantern_binding",
+              "base:lantern_binding",
+              "base:mire_gaoler",
+              "base:mire_gaoler",
+              "base:blight_leech",
+              "base:blight_leech",
+              "base:blight_leech",
+              "base:wisp_caller",
+              "base:wisp_caller",
+              "base:wisp_caller",
+              "base:gibbet_lantern",
+              "base:gibbet_lantern",
+              "base:night_terrors",
+              "base:night_terrors",
+              "base:bog_lantern",
+              "base:bog_lantern",
+              "base:bog_lantern"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Lantern Widow",
+          "x": 9,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "flawless": 1,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_corvin",
+            "nexus": 16,
+            "personality": "control",
+            "powers": [
+              "base:secret_hollow_crown"
+            ]
+          },
+          "reward": {
+            "gold": 110,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: A light on the marsh that only steady travellers follow. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 6,
+          "y": 5,
+          "next": [
+            "f1",
+            "f2"
+          ],
+          "secret": {
+            "nexus": 16
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ]
     },
@@ -4399,7 +4620,8 @@
           "y": 1,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "hidden_cache"
           ],
           "description": "Mid-boss: his first ally each round is shielded by glass. Beat him for a champion item and a power.",
           "enemy": {
@@ -4544,7 +4766,8 @@
           "x": 8,
           "y": 1,
           "next": [
-            "g1"
+            "g1",
+            "hidden_trail"
           ],
           "enemy": {
             "nexus": 9,
@@ -4666,6 +4889,111 @@
           "next": [
             "f1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 9,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "powers": 5
+          },
+          "enemy": {
+            "nexus": 11,
+            "powers": [
+              "base:secret_trail_warden"
+            ],
+            "personality": "control",
+            "cards": [
+              "base:meteor_shower",
+              "base:meteor_shower",
+              "base:starfall_herald",
+              "base:starfall_herald",
+              "base:constellation_seer",
+              "base:constellation_seer",
+              "base:constellation_seer",
+              "base:read_the_heavens",
+              "base:read_the_heavens",
+              "base:read_the_heavens",
+              "base:star_touched_acolyte",
+              "base:star_touched_acolyte",
+              "base:star_touched_acolyte",
+              "base:starlance",
+              "base:starlance",
+              "base:starlance",
+              "base:mirror_image",
+              "base:mirror_image",
+              "base:celestial_cartographer",
+              "base:celestial_cartographer",
+              "base:celestial_cartographer",
+              "base:last_astrologer",
+              "base:last_astrologer"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Glass Choir",
+          "x": 10,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "powers": 5,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_caius",
+            "nexus": 18,
+            "personality": "combo",
+            "powers": [
+              "base:secret_glass_choir"
+            ]
+          },
+          "reward": {
+            "gold": 120,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: A choir of mirrors that sings only to the gifted. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 6,
+          "y": 5,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "secret": {
+            "gold": 70
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ]
     },
@@ -5538,7 +5866,8 @@
           "y": 1,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "hidden_cache"
           ],
           "description": "Mid-boss: from round 4 her legion grows tougher every round. Beat her for a champion item and a power.",
           "enemy": {
@@ -5788,7 +6117,8 @@
           "x": 10,
           "y": 1,
           "next": [
-            "j1"
+            "j1",
+            "hidden_trail"
           ],
           "shop": {
             "cards": 3,
@@ -5894,8 +6224,116 @@
           "x": 10,
           "y": 4,
           "next": [
-            "j1"
+            "j1",
+            "hidden_trail"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 11,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "wins": 6
+          },
+          "enemy": {
+            "nexus": 12,
+            "powers": [
+              "base:power_thick_hide",
+              "base:secret_trail_warden"
+            ],
+            "personality": "defensive",
+            "cards": [
+              "base:oathkeeper_knight",
+              "base:oathkeeper_knight",
+              "base:oathkeeper_knight",
+              "base:shield_brother",
+              "base:shield_brother",
+              "base:shield_brother",
+              "base:honor_guard",
+              "base:honor_guard",
+              "base:honor_guard",
+              "base:sworn_second",
+              "base:sworn_second",
+              "base:sworn_second",
+              "base:legion_tribune",
+              "base:legion_tribune",
+              "base:hold_the_line",
+              "base:hold_the_line",
+              "base:hold_the_line",
+              "base:legion_quartermaster",
+              "base:legion_quartermaster",
+              "base:legion_quartermaster",
+              "base:drill_yard",
+              "base:drill_yard",
+              "base:veterans_honor",
+              "base:veterans_honor"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Unbroken Column",
+          "x": 12,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "wins": 6,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_sorvane",
+            "nexus": 18,
+            "personality": "aggressive",
+            "powers": [
+              "base:secret_trail_warden"
+            ]
+          },
+          "reward": {
+            "gold": 140,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: Six victories on the march and the old column falls in behind you, then turns. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 5,
+          "y": 5,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "secret": {
+            "nexus": 18
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ]
     },
@@ -8000,7 +8438,8 @@
           "y": 1,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "hidden_cache"
           ],
           "description": "Mid-boss: she bleeds her own fighters to make them stronger. Beat her for a champion item and a power.",
           "enemy": {
@@ -8187,7 +8626,8 @@
           "x": 9,
           "y": 0,
           "next": [
-            "i1"
+            "i1",
+            "hidden_trail"
           ],
           "enemy": {
             "nexus": 12,
@@ -8234,7 +8674,8 @@
           "x": 9,
           "y": 2,
           "next": [
-            "i1"
+            "i1",
+            "hidden_trail"
           ]
         },
         {
@@ -8330,6 +8771,113 @@
           "next": [
             "g1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 10,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "heat": 2
+          },
+          "enemy": {
+            "nexus": 14,
+            "powers": [
+              "base:power_thick_hide",
+              "base:secret_trail_warden"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:red_tide_warlord",
+              "base:red_tide_warlord",
+              "base:scarlet_paragon",
+              "base:gorebull",
+              "base:gorebull",
+              "base:gorebull",
+              "base:crimson_hemomancer",
+              "base:crimson_hemomancer",
+              "base:crimson_hemomancer",
+              "base:sandpit_veteran",
+              "base:sandpit_veteran",
+              "base:sandpit_veteran",
+              "base:crimson_frenzy",
+              "base:crimson_frenzy",
+              "base:blood_price",
+              "base:blood_price",
+              "base:scabmail_knight",
+              "base:scabmail_knight",
+              "base:scabmail_knight",
+              "base:marrow_drinker",
+              "base:marrow_drinker",
+              "base:marrow_drinker",
+              "base:wound_for_wound",
+              "base:wound_for_wound"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Pit Mother",
+          "x": 11,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "heat": 2,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_grask",
+            "nexus": 22,
+            "personality": "aggressive",
+            "powers": [
+              "base:secret_thorn_regent"
+            ]
+          },
+          "reward": {
+            "gold": 160,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: The crowd only calls her name when a cursed fighter enters the pit. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 5,
+          "y": 5,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "secret": {
+            "gold": 90
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ]
     },
@@ -9287,7 +9835,8 @@
           "y": 1,
           "next": [
             "e1",
-            "e2"
+            "e2",
+            "hidden_cache"
           ],
           "description": "Mid-boss: she sings for the living and the dead alike. Beat her for a champion item and a power.",
           "enemy": {
@@ -9372,7 +9921,8 @@
           "x": 7,
           "y": 0,
           "next": [
-            "g1"
+            "g1",
+            "hidden_trail"
           ],
           "heal": 8
         },
@@ -9383,7 +9933,8 @@
           "x": 7,
           "y": 2,
           "next": [
-            "g1"
+            "g1",
+            "hidden_trail"
           ],
           "enemy": {
             "nexus": 8,
@@ -9500,8 +10051,117 @@
           "x": 7,
           "y": 4,
           "next": [
-            "g1"
+            "g1",
+            "hidden_trail"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 8,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "elites": 2
+          },
+          "enemy": {
+            "nexus": 10,
+            "powers": [
+              "base:power_thick_hide",
+              "base:elite_shield_wall",
+              "base:secret_trail_warden"
+            ],
+            "personality": "control",
+            "cards": [
+              "base:drowned_king",
+              "base:mourning_bride",
+              "base:mourning_bride",
+              "base:mourning_bride",
+              "base:fen_haunt",
+              "base:fen_haunt",
+              "base:fen_haunt",
+              "base:lantern_binding",
+              "base:lantern_binding",
+              "base:mire_gaoler",
+              "base:mire_gaoler",
+              "base:blight_leech",
+              "base:blight_leech",
+              "base:blight_leech",
+              "base:wisp_caller",
+              "base:wisp_caller",
+              "base:wisp_caller",
+              "base:gibbet_lantern",
+              "base:gibbet_lantern",
+              "base:night_terrors",
+              "base:night_terrors",
+              "base:bog_lantern",
+              "base:bog_lantern",
+              "base:bog_lantern"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Lantern Widow, Drowned",
+          "x": 9,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "elites": 2,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_corvin",
+            "nexus": 16,
+            "personality": "control",
+            "powers": [
+              "base:secret_old_tide"
+            ]
+          },
+          "reward": {
+            "gold": 110,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: She walks deeper in the marsh now. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 6,
+          "y": 5,
+          "next": [
+            "f1",
+            "f2"
+          ],
+          "secret": {
+            "nexus": 16
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ]
     },
@@ -10419,7 +11079,8 @@
           "y": 1,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "hidden_cache"
           ],
           "description": "Mid-boss: the last guard of the high pass. Beat him for a champion item and a power.",
           "enemy": {
@@ -10712,7 +11373,8 @@
           "y": 1,
           "next": [
             "i1",
-            "i2"
+            "i2",
+            "hidden_trail"
           ],
           "heal": 15
         },
@@ -10854,6 +11516,113 @@
           "next": [
             "f1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 10,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "flawless": 2
+          },
+          "enemy": {
+            "nexus": 14,
+            "powers": [
+              "base:elite_bloodthirst",
+              "base:secret_trail_warden"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:red_tide_warlord",
+              "base:red_tide_warlord",
+              "base:scarlet_paragon",
+              "base:gorebull",
+              "base:gorebull",
+              "base:gorebull",
+              "base:crimson_hemomancer",
+              "base:crimson_hemomancer",
+              "base:crimson_hemomancer",
+              "base:sandpit_veteran",
+              "base:sandpit_veteran",
+              "base:sandpit_veteran",
+              "base:crimson_frenzy",
+              "base:crimson_frenzy",
+              "base:blood_price",
+              "base:blood_price",
+              "base:scabmail_knight",
+              "base:scabmail_knight",
+              "base:scabmail_knight",
+              "base:marrow_drinker",
+              "base:marrow_drinker",
+              "base:marrow_drinker",
+              "base:wound_for_wound",
+              "base:wound_for_wound"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Mask Beneath",
+          "x": 11,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "flawless": 2,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_oren",
+            "nexus": 22,
+            "personality": "boss",
+            "powers": [
+              "base:secret_hollow_crown"
+            ]
+          },
+          "reward": {
+            "gold": 200,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: Under the herald's last mask there is another face. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 5,
+          "y": 5,
+          "next": [
+            "e1",
+            "wf_trader"
+          ],
+          "secret": {
+            "gold": 100
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ]
     }

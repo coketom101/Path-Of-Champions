@@ -21,6 +21,7 @@ const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
+const RunExtras = preload("res://src/adventure/run_extras.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -305,6 +306,11 @@ func show_adventures():
 			tile.tag = str(adv["region"])
 		var count = "%d champions can go" % db().adventure_champions(adv).size()
 		var record = "Completed %d time(s)" % done if done > 0 else "Not completed yet"
+		var secret_total = adv.get("nodes", []).filter(func(n): return n.get("type", "") == "boss" and n.has("secret")).size()
+		if secret_total > 0:
+			record += "  -  secret bosses %d of %d" % [min(secret_total, prog().secrets_beaten(id).size()), secret_total]
+		if prog().best_heat(id) > 0:
+			record += "  -  best heat %d" % prog().best_heat(id)
 		tile.setup(adv["name"].to_upper(), [adv.get("description", ""), "%s  -  %s" % [record, count]], ArtFolder.find("adventures", id))
 		tile.tooltip_text = adv.get("description", "") if why == "" else "Locked: " + why
 		if why == "":
@@ -418,9 +424,18 @@ func show_modes():
 				line += " with " + db().champions[best["champion"]]["name"]
 			line += "   -   played %d time(s)" % int(rec.get("played", 0))
 			ui._add_label(col, line, 12, UITheme.GOLD_DIM)
+		var scores = ui.modes.high_scores(id)
+		if not scores.is_empty():
+			var sline = "High score: %d" % int(scores[0]["score"])
+			if m.get("seed", "") != "":
+				var today = ui.modes.high_scores(id, key)
+				sline += "   -   %s: %s" % ["Today" if m.get("seed", "") == "day" else "This period", str(int(today[0]["score"])) if not today.is_empty() else "not played yet"]
+			ui._add_label(col, sline, 12, UITheme.GOLD_DIM).name = "HighScoreLine"
 		var foot = HBoxContainer.new()
 		foot.add_theme_constant_override("separation", 14)
 		col.add_child(foot)
+		if not scores.is_empty():
+			ui._add_button(foot, "High scores", show_high_scores.bind(id)).name = "HighScores"
 		if why == "":
 			UITheme.primary(ui._add_button(foot, "Choose champion", show_adventure_champions.bind("", id)))
 			if int(m.get("attempts", 0)) > 0:
@@ -428,6 +443,50 @@ func show_modes():
 				ui._add_label(foot, "%d attempt%s left" % [left, "" if left == 1 else "s"], 12, UITheme.DIM)
 		else:
 			UITheme.heading(ui._add_label(col, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
+	ui.render_count += 1
+
+# A mode's high-score table (src/adventure/modes.gd), best first, stored on this device.
+func show_high_scores(mode_id):
+	ui.screen = "high_scores"
+	var m = db().modes[mode_id]
+	var page = _header(m["name"] + "  -  High scores", true, show_modes)
+	var now = ui.local_now()
+	var key = ui.modes.period_key(mode_id, now)
+	UITheme.caption(ui._add_label(page, "YOUR BEST %d RUNS ON THIS DEVICE" % ui.modes.TABLE_SIZE, 13))
+	ui._add_label(page, "Score: 100 per battle won, more for elites, bosses and secret bosses, 50 per flawless win, 1000 for finishing plus 10 per Nexus left, 800 per extra floor; then +10% per point of curse heat.", 12, UITheme.DIM)
+	var panel = PanelContainer.new()
+	panel.name = "ScoreTable"
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	page.add_child(panel)
+	var grid = GridContainer.new()
+	grid.columns = 7
+	grid.add_theme_constant_override("h_separation", 22)
+	grid.add_theme_constant_override("v_separation", 6)
+	panel.add_child(grid)
+	for h in ["#", "SCORE", "CHAMPION", "RESULT", "HEAT", "DATE", "SECRETS"]:
+		UITheme.heading(ui._add_label(grid, h, 12), 12, UITheme.GOLD_DIM, 2, 700)
+	var table = ui.modes.high_scores(mode_id)
+	for i in range(table.size()):
+		var e = table[i]
+		var mine = key != "" and str(e.get("key", "")) == key
+		var colour = UITheme.GOLD_BRIGHT if mine else UITheme.TEXT
+		ui._add_label(grid, str(i + 1), 14, colour)
+		ui._add_label(grid, str(int(e.get("score", 0))), 14, colour)
+		var who = db().champions.get(e.get("champion", ""), {}).get("name", "?")
+		if db().champions.has(e.get("second", "")):
+			who += " + " + db().champions[e["second"]]["name"]
+		ui._add_label(grid, who, 13, colour)
+		var res = "won" if e.get("won", false) else "%d battles" % int(e.get("battles", 0))
+		if int(e.get("floor", 1)) > 1:
+			res += ", floor %d" % int(e["floor"])
+		ui._add_label(grid, res, 13, colour)
+		ui._add_label(grid, str(int(e.get("heat", 0))), 13, colour)
+		ui._add_label(grid, str(e.get("key", "")) if str(e.get("key", "")) != "" else "-", 13, colour)
+		ui._add_label(grid, str(int(e.get("secrets", 0))), 13, colour)
+	if table.is_empty():
+		ui._add_label(page, "No runs yet.", 14, UITheme.DIM)
+	elif key != "":
+		ui._add_label(page, "Gold rows are from this period's map.", 12, UITheme.DIM)
 	ui.render_count += 1
 
 static func _sorted(list):
@@ -453,6 +512,9 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	var offers = mode_id != "" and int(db().modes[mode_id].get("champion_offers", 0)) > 0
 	var adv = db().adventures[adv_id] if mode_id == "" else {"name": db().modes[mode_id]["name"], "champions": _sorted(ui.mode_champions(mode_id) if offers else db().champions.keys())}
 	var double = mode_id != "" and db().modes[mode_id].get("kind", "") == "double"
+	# A normal adventure with "Travel as a duo" on asks for a partner after the first champion.
+	if mode_id == "" and (duo_on or first != ""):
+		double = true
 	ui.message = ""
 	var page = _header(adv["name"], true, show_adventures if mode_id == "" else show_modes)
 	var prompt = "CHOOSE YOUR CHAMPION"
@@ -460,6 +522,7 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 		prompt = "CHOOSE YOUR FIRST CHAMPION" if first == "" else "CHOOSE A SECOND CHAMPION TO JOIN %s" % db().champions[first]["name"].to_upper()
 	elif offers:
 		prompt = "THE ROAD OFFERS %d CHAMPIONS: CHOOSE ONE" % adv["champions"].size()
+	_run_options(page, adv_id, mode_id, first)
 	UITheme.caption(ui._add_label(page, prompt, 13))
 	var all = db().adventure_champions(adv).filter(func(c): return c != first)
 	var flow = HFlowContainer.new()
@@ -497,19 +560,128 @@ func _fill_adventure_champions(flow, all, adv_id, mode_id, first, double):
 		var holder = VBoxContainer.new()
 		holder.add_theme_constant_override("separation", 2)
 		flow.add_child(holder)
-		var go = ui.start_adventure.bind(adv_id, champ) if mode_id == "" else ui.start_mode.bind(mode_id, champ)
+		var curses = chosen_curses.duplicate()
+		var go = ui.start_adventure.bind(adv_id, champ, -1, "", curses) if mode_id == "" else ui.start_mode.bind(mode_id, champ, -1, "", curses)
 		if double and first == "":
-			go = show_adventure_champions.bind("", mode_id, champ)
+			go = show_adventure_champions.bind(adv_id, mode_id, champ)
+		elif double and mode_id == "":
+			go = ui.start_adventure.bind(adv_id, first, -1, champ, curses)
 		elif double:
-			go = ui.start_mode.bind(mode_id, first, -1, champ)
+			go = ui.start_mode.bind(mode_id, first, -1, champ, curses)
 		var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false, go, "")
 		w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
 		w.dim = why != ""
 		var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
 		UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
 		lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		# Choosing a partner: the duo bonus this pair would get (named pairs stand out).
+		if double and first != "":
+			var duo = RunExtras.duo_for(db(), first, champ)
+			if duo != null:
+				var named = duo.has("champions")
+				var dl = ui._add_label(holder, ("PAIR: " if named else "") + str(duo["name"]).to_upper(), 10)
+				UITheme.heading(dl, 10, UITheme.GOLD_BRIGHT if named else UITheme.DIM, 1, 700)
+				dl.name = "DuoBonus"
+				dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				dl.custom_minimum_size.x = 132
+				dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
 	if ids.is_empty():
 		ui._add_label(flow, "No champion matches. Clear the search or filters.", 13, UITheme.DIM)
+
+# ---------- run options: curses and a partner champion (src/adventure/run_extras.gd) ----------
+var chosen_curses = []   # curse ids for the next run (kept between screens)
+var duo_on = false       # normal adventures: choose a partner after the first champion
+var curses_open = false  # the curse list is shown
+
+func _run_options(page, adv_id, mode_id, first):
+	if db().curses.is_empty() and mode_id != "":
+		return
+	var won = int(ui.profile.get("adventures", {}).get("won", 0))
+	chosen_curses = RunExtras.valid_curses(db(), chosen_curses, won)
+	var panel = PanelContainer.new()
+	panel.name = "RunOptions"
+	panel.add_theme_stylebox_override("panel", UITheme.glass(false, 8))
+	page.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	v.add_child(row)
+	var refresh = func(): show_adventure_champions(adv_id, mode_id, first)
+	if not db().curses.is_empty():
+		var heat = RunExtras.heat(db(), chosen_curses)
+		var pct = RunExtras.reward_percent(heat, prog().economy().get("curses", {}))
+		var label = "Curses (optional)" if chosen_curses.is_empty() else "Curses: %d, heat %d, +%d%% rewards" % [chosen_curses.size(), heat, pct]
+		var b = ui._add_button(row, label + ("  (hide)" if curses_open else "  (show)"), func():
+			curses_open = not curses_open
+			refresh.call())
+		b.name = "CursesToggle"
+		b.tooltip_text = "Optional curses make the run harder. Each point of heat adds to the XP and rewards the run pays, and cursed runs earn extra gold per battle won."
+		UITheme.chip(b, not chosen_curses.is_empty())
+		var best = prog().best_heat(mode_id if mode_id != "" else adv_id)
+		if best > 0:
+			ui._add_label(row, "Best heat won here: %d" % best, 12, UITheme.GOLD_DIM)
+	if mode_id == "" and first == "":
+		var duo = CheckButton.new()
+		duo.name = "DuoToggle"
+		duo.text = "Travel as a duo"
+		duo.button_pressed = duo_on
+		duo.tooltip_text = "Choose a partner champion too: its signature cards join your deck, some pairs get a special bonus, and the partner earns half the XP."
+		duo.toggled.connect(func(on):
+			duo_on = on
+			refresh.call())
+		row.add_child(duo)
+	if curses_open and not db().curses.is_empty():
+		var flow = HFlowContainer.new()
+		flow.name = "CurseList"
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 6)
+		v.add_child(flow)
+		for id in RunExtras.curse_ids(db()):
+			var c = db().curses[id]
+			var on = chosen_curses.has(id)
+			var why = "" if on else RunExtras.why_not_curse(db(), id, chosen_curses, won)
+			var cb = Button.new()
+			cb.name = "Curse_" + id.replace(":", "_")
+			cb.toggle_mode = true
+			cb.button_pressed = on
+			cb.text = "%s  %s" % [c["name"], "*".repeat(int(c.get("heat", 1)))]
+			cb.tooltip_text = "%s\nHeat %d.%s" % [c.get("text", ""), int(c.get("heat", 1)), ("\n" + why) if why != "" else ""]
+			cb.disabled = why != ""
+			cb.add_theme_font_size_override("font_size", UITheme.fs(13))
+			if on:
+				cb.add_theme_color_override("font_color", Color("#ff9a9a"))
+				cb.add_theme_color_override("font_pressed_color", Color("#ff9a9a"))
+			cb.toggled.connect(func(_p): toggle_curse(id, adv_id, mode_id, first))
+			flow.add_child(cb)
+		if not chosen_curses.is_empty():
+			ui._add_button(flow, "Clear curses", func():
+				chosen_curses = []
+				refresh.call()).name = "ClearCurses"
+
+func toggle_curse(id, adv_id = "", mode_id = "", first = ""):
+	if chosen_curses.has(id):
+		chosen_curses.erase(id)
+	elif RunExtras.why_not_curse(db(), id, chosen_curses, int(ui.profile.get("adventures", {}).get("won", 0))) == "":
+		chosen_curses.append(id)
+	if ui.screen == "adventure_champions":
+		show_adventure_champions(adv_id, mode_id, first)
+
+func _duo_text(duo):
+	var parts = [str(duo.get("text", ""))]
+	for pw in duo.get("powers", []):
+		if db().ability_source(pw) != null:
+			parts.append(str(db().ability_source(pw).get("text", "")).trim_prefix("Duo. "))
+	var st = duo.get("start", {})
+	if int(st.get("nexus", 0)) != 0:
+		parts.append("+%d max Nexus." % int(st["nexus"]))
+	if int(st.get("gold", 0)) != 0:
+		parts.append("+%d gold." % int(st["gold"]))
+	if int(st.get("rerolls", 0)) != 0:
+		parts.append("+%d reroll." % int(st["rerolls"]))
+	return " ".join(PackedStringArray(parts))
 
 # A row of drawn stars (difficulty, champion stars).
 class StarRow extends Control:

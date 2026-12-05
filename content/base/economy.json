@@ -379,7 +379,13 @@
         "rarity": "common",
         "rerolls": 1
       },
-      "revive_full_health": true
+      "revive_full_health": true,
+      "curses": {
+        "reward_percent_per_heat": 15,
+        "max_reward_percent": 200,
+        "gold_per_win_per_heat": 3,
+        "partner_xp_percent": 50
+      }
     },
     {
       "id": "base:economy_fast",
@@ -759,7 +765,13 @@
         "rarity": "common",
         "rerolls": 1
       },
-      "revive_full_health": true
+      "revive_full_health": true,
+      "curses": {
+        "reward_percent_per_heat": 15,
+        "max_reward_percent": 200,
+        "gold_per_win_per_heat": 3,
+        "partner_xp_percent": 50
+      }
     }
   ]
 }
