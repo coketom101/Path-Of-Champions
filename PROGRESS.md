@@ -1579,3 +1579,22 @@ Thomas (0.35 playtest): "the enemy does not block" and "no way to pick who my Ch
   (596 steps) and the bug hunter (2,000 steps each on PC and phone) with 0 errors.
 - The APK is about 95 MB (CI artifact 93.1 MB before the release build): 182 new pictures added about 3 MB. The
   next art batch needs a cut first (smaller phone pictures are at their limit: split art out or drop a tier).
+
+## Champion page and relic picker usability pass (2026-12-05)
+- Thomas (playing on Android): champion pages didn't explain keywords or the gameplan, too much was text, and relics
+  couldn't be read before picking one from the drop-down list.
+- New default Champions tab "Gameplan" (src/content/champion_guide.gd, built from data so every champion, pack and
+  studio champion gets one): how it wins (playstyle), themes, how each form levels up, skill level, signature relic;
+  the keywords its forms and starting deck use, each with its icon, rules text and how many starting cards use it
+  (champion keywords first); every champion form as a card; the starting deck at a glance (units, spells, avg cost).
+- Icons drawn in code (src/ui/stat_icon.gd, no picture files): the hero area's "Adventure bonuses" sentence and the
+  fragment count are icon chips with hover/long-press explanations; level rewards show the relic, item or card
+  picture they give (else a symbol); relic sets show a gem icon with each bonus on its own line.
+- Relic slots: the drop-downs are gone. Each slot shows the relic's picture, name and full text with Change/Remove;
+  "Choose relic" opens a picker of picture tiles under the slots (rarity frames, legendary first). Tapping (or
+  hovering on PC) a tile shows its full effect, rarity, set bonus and an "Equip in slot N" button; nothing equips by
+  just looking. The page keeps its scroll place and scrolls to the picker. The inventory lists relics with pictures.
+- The adventure champion choice's hover/long-press now adds playstyle, level-up steps and keywords
+  (menus.champion_summary).
+- Screenshot scenarios: champion_gameplan, relic_picker, level_rewards (tools/size_shot.gd ... 2400 1080 touch).
+  Tests: tests/suites/champion_clarity.gd. Marks tab untouched (the Marks thread owns it).

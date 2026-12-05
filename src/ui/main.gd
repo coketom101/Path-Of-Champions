@@ -4164,6 +4164,20 @@ func screenshot_setup(scenario):
 			progression.equip_relic("base:champ_veyra", 0, "base:relic_crimson_vial")
 			progression.equip_relic("base:champ_veyra", 1, "base:relic_old_tome")
 			menus.show_champions("base:champ_veyra")
+		"champion_gameplan":
+			progression.add_xp("base:champ_veyra", 2500)
+			menus.champion_tab = "gameplan"
+			menus.show_champions("base:champ_veyra")
+			menus._scroll_to(menus.detail_scroll, screen_root.find_child("GameplanBody", true, false))
+		"relic_picker", "level_rewards":
+			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots", "base:relic_old_tome"]:
+				progression.grant_relic(rid)
+			progression.add_xp("base:champ_veyra", 6000)
+			progression.equip_relic("base:champ_veyra", 0, "base:relic_ember_coal")
+			menus.champion_tab = "relics" if scenario == "relic_picker" else "rewards"
+			menus.show_champions("base:champ_veyra")
+			if scenario == "relic_picker":
+				menus._on_relic_slot("base:champ_veyra", 1)
 		"roster":
 			progression.add_xp("base:champ_ysolde", 1200)
 			menus.show_champions("base:champ_ysolde")
