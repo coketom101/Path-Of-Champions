@@ -1300,3 +1300,39 @@ cosmetics, and a safe undo plus a battle speed option.
 - **Dragging units into the lane**: dragging already worked (PR 45); tools/drag_check.gd now proves it with real mouse and finger events, including press-and-hold before moving (`xvfb-run -a godot --path . --audio-driver Dummy -s tools/drag_check.gd -- touch 1778x800 out.png hold`). To make it easier on a phone: a drop counts as "into the lanes" once the finger is above the top 35% of your back row (`DROP_SLACK`; the finger covers the card), the lane lights up while you drag and says what a drop does (attack, block, keep home), and the prompts say "drag units up". Attack with all and Select all stay as extras.
 - **Finished run**: the results screen has a "< MAIN MENU" Back in its title bar (the Android back gesture finds it) and a "Choose another adventure" button beside "Back to main menu" (main.end_run_to_adventures).
 - Tests: tests/suites/playtest_034_fixes.gd.
+
+## Faster long lists and card pictures (2026-12-05, branch claude/project-thread-kft758)
+- Thomas: "major lag when looking at all champions" (130 champions since Worlds Beyond). Measured with the new
+  tools/list_perf.gd (headless CPU times per screen; `-- screens` sweeps every menu, studio and Codex tab).
+- src/ui/lazy_list.gd: LazyList.slot(parent, size, build) puts a cheap placeholder in a list and builds the entry
+  only when it scrolls within a screen of view; entries four screens away are freed again (they keep their height).
+  The first 24 of a list build at once. Outside the scene tree (the test runner) there are no slots: slot() calls
+  build with the list itself and returns null, so tests see the same nodes as before. (The runner does all its work
+  in _initialize, where nothing queued for deletion is ever freed; it already holds about 9 GB on main by the end,
+  and a slot node per list row pushed it past 16 GB and got it killed.)
+  LazyList.build_all(root) builds everything (tools/studio_drive.gd does, to find entries by label).
+  Used by: Champions roster, adventure champion choice, Cards library (on screen it now lists every card, not the
+  first 400; off screen it still builds the first MAX_SHOWN = 400), studio entry lists, Play local deck tiles,
+  achievements.
+- Champions page: picking a champion keeps the roster where it was scrolled to.
+- Card pictures (CardWidget.card_texture): a third size, "thumb" (224 px) for cards up to 112 px wide; on screen,
+  thumbnails and small copies decode on worker threads (WorkerThreadPool) and the card redraws when its picture
+  arrives; shrunk copies are saved in user://art_thumbs (JPEG, WebP when see-through) so later visits read a small
+  file. Full-size previews decode on a thread too when on screen, so a hover preview can show a dark wash for a
+  frame or two. Imported pictures (Android) are read back on the main thread once, then use their saved copy. A card keeps
+  the texture it shows, which fixed a reload loop on Battles > Play local (over 8,000 decodes, frames of ~1.8 s,
+  because more deck pictures were on the page than the cache held). StyleBoxes in card drawing are shared.
+- Before/after (desktop CPU, headless; a phone is several times slower): Champions open 150 -> 55-75 ms, picking a
+  champion 190 -> 40-60 ms, a search keystroke 175 -> 25-45 ms, frames while pictures load 70 -> 9 ms; Cards library
+  open 755 -> 180 ms; studio Cards 738 -> 150 ms; Play local frames 1,850 -> 19 ms.
+- Tests: tests/suites/list_speed.gd (build/free plan, lists outside the tree, growing slots, roster, thumbnails,
+  saved copies, worker decode, a card keeping its picture); tests/suites/art_cache.gd updated for the new tier.
+- How it was checked: the times above are headless runs on the cloud machine's CPU (no drawing), not a phone.
+  tools/scroll_check.gd at 2400x1080 touch: 0 problems (its "local" step used to crash when another Battles tab was
+  open, so Play local was skipped; main.screenshot_setup now sets the tab first). Finger drags (real touch events)
+  on the roster build the champions they scroll to; the other lists share that code but were not dragged the same
+  way. tools/studio_drive.gd: 596 steps, 0 failures. Not checked: a real phone or an Android build; the imported
+  picture path there is covered by tests/suites/phone_art.gd only and was not timed.
+- tools/game_perf.gd times start-up, a bot battle through the real UI and the adventure map. First numbers (same
+  headless measure): start-up 1.4-1.7 s (content load about 360 ms, the rest mostly script loading), a battle move
+  with its redraw 14-17 ms median and up to 190 ms, map screens 30-90 ms to open. Not acted on in this change.

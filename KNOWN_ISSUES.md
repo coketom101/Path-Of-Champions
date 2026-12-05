@@ -232,3 +232,14 @@
   developer verification (UK enforcement expected in 2027).
 - The Android versionCode is fixed at 30 in export_presets.cfg; equal codes still install over each other, but a
   store listing would need it to rise with each release.
+
+## Speed (2026-12-05, list speed thread)
+- Sandbox Battle lab takes ~170 ms to open: its card pickers are OptionButtons with every card (1,500+ items each).
+- The first Codex visit builds the reverse index (~500 ms on desktop); later visits are quick.
+- Quests opens in ~350 ms (goal refresh and progress counting, not the list itself).
+- user://art_thumbs grows with every card picture seen (about 25-60 KB each); it is never pruned yet.
+- Big card previews decode on a worker thread: the first time a card is hovered its picture can appear a frame or two late.
+- The speed-ups were measured headless on a desktop CPU only; nobody has timed them on a phone yet.
+- tests/run_tests.gd runs every test inside _initialize, so nodes queued for deletion are never freed: the run holds
+  about 9-10 GB by the end (16 GB machines only just fit it). Anything that adds nodes per list row to off-screen
+  UIs can get the run killed with no summary line (exit 137).

@@ -29,7 +29,7 @@ func test_small_cards_get_small_pictures():
 func test_cache_drops_least_recently_used():
 	CardWidget.clear_art_cache()
 	var keep = CardWidget.art_cache_limit
-	CardWidget.art_cache_limit = {"small": 3, "full": 1}
+	CardWidget.art_cache_limit = {"thumb": 3, "small": 3, "full": 1}
 	var pics = _pics(4)
 	for f in pics.slice(0, 3):
 		CardWidget.card_texture(f, 100)
@@ -48,6 +48,7 @@ func test_decoding_budget_spreads_loads_over_frames():
 	CardWidget.clear_art_cache()
 	var keep = CardWidget.art_budget_usec
 	CardWidget.art_budget_usec = 1
+	CardWidget.async_art = false
 	var pics = _pics(2)
 	CardWidget._budget_frame = -1
 	CardWidget.pending_art = false
@@ -58,5 +59,6 @@ func test_decoding_budget_spreads_loads_over_frames():
 	check(CardWidget.card_texture(pics[1], 300, true) != null and not CardWidget.pending_art, "a big preview loads at once")
 	check(CardWidget.card_texture(pics[1], 100, false) != null, "without a budget it loads now")
 	CardWidget.art_budget_usec = keep
+	CardWidget.async_art = true
 	CardWidget.clear_art_cache()
 	completed = true

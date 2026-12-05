@@ -1,4 +1,5 @@
 extends SceneTree
+const LazyList = preload("res://src/ui/lazy_list.gd")
 # Drives the real Content Studio the way a player would: it only presses buttons, types into boxes, picks from
 # lists and ticks boxes that are on screen (found by their visible labels), never touching content files or the
 # studio's data model. A script of steps (JSON) says what to do; every step that cannot be done on screen is
@@ -139,6 +140,8 @@ func _finish():
 # ---------- finding things on screen ----------
 func _controls():
 	var out = []
+	# Long lists only build what is on screen (LazyList): build every row so the drive can find any entry.
+	LazyList.build_all(ui)
 	_walk(ui, out)
 	return out
 

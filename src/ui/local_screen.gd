@@ -1,6 +1,7 @@
 extends RefCounted
 # Play local: any two decks against each other, vs the AI (with a difficulty and style) or hotseat
 # (you play both sides on one screen). Decks are picked from searchable tiles, or left as a random deck.
+const LazyList = preload("res://src/ui/lazy_list.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
 
@@ -134,7 +135,8 @@ func _side_panel(parent, side):
 	scroll.add_child(grid)
 	_deck_tile(grid, side, RANDOM)
 	for id in deck_ids(search[side]):
-		_deck_tile(grid, side, id)
+		# Built when it scrolls into view: there are hundreds of decks (LazyList).
+		LazyList.slot(grid, Vector2(250, 92), func(slot): _deck_tile(slot, side, id), true)
 
 # A deck tile: its champions' art side by side, the deck name and card count. Gold when picked.
 func _deck_tile(grid, side, id):
