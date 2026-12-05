@@ -22,6 +22,7 @@ const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const CodexScreen = preload("res://src/ui/codex_screen.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -111,11 +112,11 @@ func _menu_item(parent, text, caption, callback, tip = ""):
 	b.caption = caption
 	b.text = "    " + text
 	b.tooltip_text = tip
-	b.custom_minimum_size = Vector2(460, 34)
+	b.custom_minimum_size = Vector2(460, 30)
 	var f = UITheme.display(700, 4)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", 23)
+	b.add_theme_font_size_override("font_size", 21)
 	b.add_theme_color_override("font_color", UITheme.TEXT)
 	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
 	b.pressed.connect(callback)
@@ -179,6 +180,8 @@ func show_menu():
 	col.add_theme_constant_override("separation", 0)
 	left.add_child(col)
 	var saved = ui.saves.load_run(ui.PROFILE)
+	if saved == null and wants_tutorial_offer():
+		_tutorial_offer(page)
 	if saved != null:
 		var missing = ui.missing_content(saved)
 		var name = saved["generated"].get("name", "?") if saved.has("generated") else (db().adventures[saved["adventure"]]["name"] if db().adventures.has(saved.get("adventure", "")) else "?")
@@ -195,10 +198,14 @@ func show_menu():
 		ab.add_theme_color_override("font_color", UITheme.FAINT)
 	else:
 		_menu_item(col, "ADVENTURE", "", show_adventures, "Choose an adventure or a mode (random maps, daily, weekly, boss rush, endless) and a champion")
-	var lessons_done = ui.profile.get("tutorials", {}).size()
-	var lesson_count = ui.Tutorial.lessons().size()
+	var lesson_ids = ui.Tutorial.lessons().map(func(l): return l["id"])
+	if not ui.Tutorial.guided().is_empty():
+		lesson_ids.append(ui.Tutorial.guided()["id"])
+	var lessons_done = lesson_ids.filter(func(id): return ui.profile.get("tutorials", {}).has(id)).size()
+	var lesson_count = lesson_ids.size()
 	_menu_item(col, "TUTORIAL", "" if lessons_done == 0 or lessons_done >= lesson_count else "%d of %d lessons done" % [lessons_done, lesson_count],
-		show_tutorials, "Short guided lessons: summoning, attacking, blocking, spells, champions and a first battle")
+		show_tutorials, "A guided first adventure, and short lessons: summoning, attacking, blocking, spells, champions and a first battle")
+	_menu_item(col, "CODEX", "", show_codex, "Every card, keyword, relic, power, boss and region, with lore and where to find each one")
 	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
 	_menu_item(col, "CARDS", "", ui.show_cards, "Every card with filters, and the deckbuilder for your own decks")
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
@@ -245,6 +252,14 @@ func _pin_bottom(c, x):
 	c.offset_bottom = 0
 	c.grow_horizontal = Control.GROW_DIRECTION_END   # grows right and up to its own size from that corner
 	c.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+# ---------- codex ----------
+var codex_screen = null
+
+func show_codex():
+	if codex_screen == null:
+		codex_screen = CodexScreen.new(ui)
+	codex_screen.show()
 
 # ---------- weekly cache ----------
 var cache_screen = null
@@ -1681,12 +1696,62 @@ func show_battles():
 	ui.render_count += 1
 
 # ---------- tutorial ----------
+# A brand-new profile is offered the guided adventure once, on the main menu (Start or Skip).
+func wants_tutorial_offer() -> bool:
+	var p = ui.profile
+	return not p.get("tutorial_prompted", false) and p.get("tutorials", {}).is_empty() and int(p.get("adventures", {}).get("started", 0)) == 0 \
+		and not ui.Tutorial.guided().is_empty() and ui.PROFILE != "sandbox"
+
+func _tutorial_offer(page):
+	var panel = PanelContainer.new()
+	panel.name = "TutorialOffer"
+	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
+	panel.position = Vector2(680, 590)
+	panel.custom_minimum_size.x = 540
+	panel.z_index = 5
+	page.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+	UITheme.heading(ui._add_label(v, "NEW HERE?", 14), 14, UITheme.GOLD, 3, 700)
+	ui._add_label(v, "Take the guided tutorial: a short first adventure that teaches battles, the map and rewards.", 14)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
+	UITheme.primary(ui._add_button(row, "Start tutorial", ui.start_guided_tutorial)).name = "StartTutorial"
+	ui._add_button(row, "Skip", ui.skip_guided_tutorial).name = "SkipTutorialOffer"
+
 func show_tutorials():
 	ui.screen = "tutorials"
 	var page = _header("Tutorial")
 	ui._add_label(page, "Short lessons with a guide at your side. Each one is a small battle; the tips move on as you play.", 14, UITheme.DIM)
 	var done = ui.profile.get("tutorials", {})
 	var all = ui.Tutorial.lessons()
+	var g = ui.Tutorial.guided()
+	if not g.is_empty():
+		var gp = PanelContainer.new()
+		gp.name = "GuidedAdventure"
+		gp.add_theme_stylebox_override("panel", UITheme.glass(true))
+		gp.custom_minimum_size = Vector2(1214, 0)
+		page.add_child(gp)
+		var grow = HBoxContainer.new()
+		grow.add_theme_constant_override("separation", 14)
+		gp.add_child(grow)
+		var gcol = VBoxContainer.new()
+		gcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grow.add_child(gcol)
+		UITheme.caption(ui._add_label(gcol, "GUIDED ADVENTURE", 12))
+		UITheme.heading(ui._add_label(gcol, str(g.get("name", "")).to_upper(), 22), 22, UITheme.GOLD, 3, 700)
+		ui._add_label(gcol, str(g.get("description", "")), 13, UITheme.DIM)
+		var champ = ui.db.champions.get(g.get("champion", ""), {})
+		ui._add_label(gcol, ("You play %s. " % champ["name"] if champ.has("name") else "") + ("Done" if done.has(g["id"]) else "About 10 minutes. No progress is lost or won."), 12, UITheme.GOOD if done.has(g["id"]) else UITheme.FAINT)
+		var gb = ui._add_button(grow, "Again" if done.has(g["id"]) else "Start", ui.start_guided_tutorial)
+		gb.name = "StartGuided"
+		if not done.has(g["id"]):
+			UITheme.primary(gb)
+		gb.custom_minimum_size = Vector2(110, 44)
+		gb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		UITheme.caption(ui._add_label(page, "LESSONS", 12))
 	var grid = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)

@@ -1161,3 +1161,26 @@ walkthrough steps updated: 595 steps, 0 failures, 0 gaps).
   word must match the name or id; Enter or a click picks). The driver has a `find` step.
 - Rules text names your unsaved cards, items and keywords (Describe.extra_names, refreshed by the studio) instead of their ids.
 
+
+## Guided tutorial adventure and the Codex (2026-12-05, branch claude/project-thread-edg35k)
+- **Guided adventure** "The Proving Path" (tutorials.json `guided`; src/tutorial/tutorial.gd guided/guided_tip/guided_lesson/check_guided;
+  main.start_guided_tutorial / skip_guided_tutorial). A five-stop run on its own inline map (played as a generated run, so it is not in
+  the adventure list): Training Yard (mana, summoning, passing, the attack token, attacking), Mentor's Gift (powers), a fork between a
+  shop and a healer, Shieldwall Drill (keywords, blocking, trades) and a boss, The Drillmaster (enemy effects, spells, Kael's level-up).
+  You play Kael's starter deck whatever is unlocked. Battle stops are coached with lesson steps (the same tip panel as the lessons, plus
+  Skip tutorial); a won battle completes any steps left. Map, reward, shop, healer, defeat and end screens show a GUIDE box at the top of
+  the run panel (AdventureScreens._guide_box; tips keyed "<status>:<last stop>"). The run pays nothing (no XP, relics, quests, wins or
+  adventure counts; main._apply_run_result) and only marks profile["tutorials"]["first_path"] when won. Replay it from Tutorial
+  (featured panel above the lessons). A new profile gets a "New here?" Start/Skip offer on the main menu once (menus.wants_tutorial_offer,
+  profile["tutorial_prompted"]).
+- **Codex** (main menu CODEX; model src/content/codex.gd, screen src/ui/codex_screen.gd): tabs for cards, champions, keywords, relics,
+  powers, bosses (every boss stop of every adventure, secret and mid-bosses marked) and regions. Search (every word must match name,
+  rules, caption, region or keywords), pack chips, rarity chips and a region picker; the entry shows its picture, short rules, lore,
+  "where to find it" and See also links (with Back). "Where" comes from one reverse index over champions, decks, cards, powers, relics,
+  items, constellations, relic sets, adventure stops and the economy, so pack and studio content is covered with no extra data. Lore:
+  a card's own flavor, a champion's description, else a stable line per card from content/base/codex/lore.json (regions, keywords,
+  rarity pools for relics and powers, boss lines; all original text). New regions need a lore entry (a test checks every region).
+- Main menu items are a little smaller (21 pt) so the extra CODEX row fits above the footer.
+- Tests: tests/suites/guided_tutorial_codex.gd (data checks, the first-launch offer, a bot plays the whole guided run, Skip part-way,
+  codex coverage of every entry incl. packs, where/lore rules, the screen's search/filters/links). Screens:
+  `tools/screenshot.gd -- guided_offer|guided_map|guided_battle|guided_reward|codex|codex_boss|codex_keyword|codex_beyond`.
