@@ -1522,3 +1522,11 @@ and icons; nothing copied.
 - tools/shop_check.gd takes wares=C,P,I,U and checks that every ware is on the page without scrolling; tests in
   tests/suites/fullscreen_map_pan.gd (test_shop_wares_fit_one_page).
 
+
+## Unique star powers for every champion (2026-12-05, thread "Make every champion's star powers unique")
+Thomas, playing Takumi: his 6-star only made another Training Frame, which his 1-/3-star and his own levelled card already make, so his hand filled with copies. He asked for every champion's stars to feel unique and powerful.
+- `tools/star_audit.py` (in CI through tests/test_star_audit.py) checks every champion in every pack: no two stars create the same card (a 3-star replacing the 1-star is fine), no star makes a card every round that the champion's own forms already make, no 4-/6-star that only adds a head-start counter, and no 6-star that is one small effect. `--warnings` also lists repeated summons/effects. 0 errors now (was 120+).
+- `tools/star_uniqueness_pass.py` rewrites about 180 star powers by id (and their constellation node names): all six Worlds Beyond sets, Expansion 1's pipeline-3 champions and the base/Expansion 1 repeats (Anselm, Hollis, Liesl, Orla, Tamsin, Juniper, Severine, Wynn, Skarn, Dagny, Specimen V), plus Malachar's 4-star (mirrored in tools/balance_astralab.py). Every 2-star now includes "Game Start: Gain 1 mana gem" (Worlds Beyond and Expansion 1 lacked it). 4-stars bend the champion's mechanic, 6-stars are capstones (Takumi's Full Squadron, Nebkhet's City of Stone, Hekau's Turned to Stone, Teremun's Debts Come Due, Rin's Endgame...).
+- Engine: Combat broadcasts ally_kills with the killed card; new counts `attackers` (your units in the current attack) and `enemy_hand` (size only).
+- Tests: tests/suites/star_uniqueness.gd (15 tests), six_star.gd follows the new Orla/Hollis/Skarn/Anselm stars.
+- Sims (Nightmare Ashen Road, level 30, all stars, enemy weaker, 10 runs each, before -> after): base 384 -> 384 of 400 (unchanged), Expansion 1 172 -> 211 of 270, Worlds Beyond 138 -> 353 of 600 (median 1 -> 6.5 of 10), Astralab 17 -> 18 of 30. Abaket re-checked at 30 runs: 9 -> 19.

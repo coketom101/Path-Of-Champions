@@ -24,8 +24,17 @@
       "id": "expansion1:star_tessaly_2",
       "name": "Fair Wind",
       "rarity": "legendary",
-      "text": "When you play a Knot, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem. When you play a Knot, heal your Nexus 2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "knot_played",
           "effects": [
@@ -149,8 +158,17 @@
       "id": "expansion1:star_sabine_2",
       "name": "Powdered Glass",
       "rarity": "legendary",
-      "text": "When one of your Masks shatters, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When one of your Masks shatters, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "mask_shatters",
           "effects": [

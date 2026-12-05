@@ -464,11 +464,11 @@
     },
     {
       "id": "base:star_orla_6",
-      "name": "Living Arsenal",
+      "name": "Proving Strike",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "When you equip an ally, grant it Overwhelm and Tough. Round Start: Create an Iron Edge in hand, and Iron Edges in your hand cost 0.",
+      "text": "When you equip an ally, grant it Overwhelm and Tough, and it proves the blade at once: it deals damage equal to its Power to the weakest enemy (twice each round).",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -488,19 +488,30 @@
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "ally_equipped",
           "effects": [
             {
-              "op": "create",
-              "card": "base:iron_edge"
-            },
-            {
-              "op": "reduce_cost",
-              "cards": "hand",
-              "card": "base:iron_edge",
-              "amount": 1
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "event_unit"
+              }
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ]
     },
@@ -726,7 +737,7 @@
       "id": "base:star_tamsin_3",
       "name": "Wind-Up III",
       "rarity": "legendary",
-      "text": "Game Start: Count 2 spells toward Tamsin's level-up. Round Start: Create a Ticking Shard in hand.",
+      "text": "Game Start: Count 2 spells toward Tamsin's level-up and create a Ticking Shard in hand. The first spell you cast each round draws 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -735,17 +746,24 @@
               "op": "add_counter",
               "counter": "spells_cast",
               "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+            },
             {
               "op": "create",
               "card": "base:ticking_shard"
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -2614,8 +2632,25 @@
       "id": "base:star_skarn_6",
       "name": "Junk to Treasure",
       "rarity": "legendary",
-      "text": "When you discard a card, reduce the cost of the costliest card in your hand by 1. Three times each round.",
+      "text": "When you discard a unit, it crawls out of the heap: summon a copy of it (once a round). When you discard a spell, the costliest card in your hand costs 1 less (twice a round).",
       "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "summon_copy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
         {
           "trigger": "card_discarded",
           "effects": [
@@ -2625,8 +2660,14 @@
               "amount": 1
             }
           ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ],
           "restriction": {
-            "per_round": 3
+            "per_round": 2
           }
         }
       ],

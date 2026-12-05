@@ -273,3 +273,7 @@
   row fits; hover or long press shows the card large. The run panel (deck list, powers) is hidden in the shop when the
   wares need its width.
 
+
+## Star powers and max-star difficulty (2026-12-05, star uniqueness thread)
+- At level 30 with every star, base champions win 10/10 even on Nightmare: Crown of Ash (enemy strength "weaker"), on main before and after the star pass. Max-star Nightmares are close to auto-wins; the enemy scaling (enemy_scaling.stats_from_powers) needs a retune for that.
+- Still weak at max stars on Nightmare Ashen Road (30 runs): Kaiden 2, Hoshi 3, Kessa 6, Ada 7, Agathe 7 (were as weak before the pass); Eternus 0/10 by design.

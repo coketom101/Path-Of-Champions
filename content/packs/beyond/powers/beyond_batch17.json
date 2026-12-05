@@ -24,8 +24,17 @@
       "id": "beyond:star_hekau_2",
       "name": "Patient Stone",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -67,19 +76,35 @@
     },
     {
       "id": "beyond:star_hekau_4",
-      "name": "Old Answers",
+      "name": "Riddle of the Sphinx",
       "rarity": "legendary",
-      "text": "Game Start: You've already Foreseen 1 time.",
+      "text": "When you summon an ally with Riddle, Stun the weakest enemy (once a round). It can't answer.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "foresees",
-              "amount": 1
+              "op": "stun",
+              "target": "weakest_enemy"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:riddle"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -108,19 +133,19 @@
       "id": "beyond:star_hekau_6",
       "name": "Turned to Stone",
       "rarity": "legendary",
-      "text": "Round Start: The strongest enemy gets -1|-0 this round.",
+      "text": "When you attack, every Stunned enemy turns to stone: kill it.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_enemy",
-              "power": -1,
-              "health": 0,
-              "duration": "round"
+              "op": "kill",
+              "target": "stunned_enemies"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -149,8 +174,17 @@
       "id": "beyond:star_ourin_2",
       "name": "Patient Watch",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -192,16 +226,17 @@
     },
     {
       "id": "beyond:star_ourin_4",
-      "name": "Old Nights",
+      "name": "Quickened Hours",
       "rarity": "legendary",
-      "text": "Game Start: Your Sandglass has already struck 1 time.",
+      "text": "When you summon an ally, give it 1 Sandglass.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "hours",
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:sandglass",
               "amount": 1
             }
           ]
@@ -235,15 +270,21 @@
       "id": "beyond:star_ourin_6",
       "name": "Midnight",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the strongest enemy.",
+      "text": "When an ally attacks, the hour tolls: deal 1 to the enemy Nexus, and the ally turns its glass (it gains 2 Sandglass for its next attack).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
               "op": "damage",
-              "target": "strongest_enemy",
+              "target": "enemy_nexus",
               "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:sandglass",
+              "amount": 2
             }
           ]
         }
@@ -274,8 +315,17 @@
       "id": "beyond:star_abaket_2",
       "name": "Soft Paws",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -317,17 +367,27 @@
     },
     {
       "id": "beyond:star_abaket_4",
-      "name": "Old Hunts",
+      "name": "Pack Hunters",
       "rarity": "legendary",
-      "text": "Game Start: Your allies have already Pounced 1 time.",
+      "text": "When you summon an ally, grant it Pounce.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "pounces",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:pounce",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:pounce"
+              }
             }
           ]
         }
@@ -337,19 +397,25 @@
     },
     {
       "id": "beyond:star_abaket_5",
-      "name": "Sharp Claws",
+      "name": "Big Cats",
       "rarity": "legendary",
-      "text": "When an ally attacks, grant it +1|+0 this round.",
+      "text": "When you summon an ally with Pounce, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "ally_attacks",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
-              "duration": "round"
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:pounce"
             }
           ]
         }
@@ -359,17 +425,29 @@
     },
     {
       "id": "beyond:star_abaket_6",
-      "name": "A Hundred Cats",
+      "name": "Hunting Season",
       "rarity": "legendary",
-      "text": "Round Start: Summon a Temple Kitten.",
+      "text": "When an ally with Pounce attacks, it pounces on the enemy Nexus too (deal 1) and gets Overwhelm this round.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:temple_kitten",
-              "count": 1
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:pounce"
             }
           ]
         }

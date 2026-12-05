@@ -28,8 +28,17 @@
       "id": "expansion1:star_gilda_2",
       "name": "Oiled Edges",
       "rarity": "legendary",
-      "text": "When an item on an ally is Honed, heal that ally 2.",
+      "text": "Game Start: Gain 1 mana gem. When an item on an ally is Honed, heal that ally 2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_honed",
           "effects": [
@@ -118,17 +127,40 @@
       "id": "expansion1:star_gilda_6",
       "name": "Masterwork",
       "rarity": "legendary",
-      "text": "Round Start: Hone 1.",
+      "text": "When an item on an ally is Honed to legendary, grant that ally +2|+2 and Overwhelm, and the whole workshop cheers: Hone every ally's items once more (twice a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_honed",
           "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
             {
               "op": "hone",
               "target": "all_allies",
-              "amount": 1
+              "amount": 1,
+              "each": true
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_rarity_at_least",
+              "rarity": "legendary"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -158,8 +190,17 @@
       "id": "expansion1:star_peregrine_2",
       "name": "Safety Net",
       "rarity": "legendary",
-      "text": "Every fourth Talisman rolls at least epic.",
+      "text": "Game Start: Gain 1 mana gem. Every fourth Talisman rolls at least epic.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "game_start",
           "effects": [

@@ -92,7 +92,7 @@ func test_six_star_orla_kael_varek():
 	g.players[0]["hand"] = []
 	end_round(g)
 	var edges = g.players[0]["hand"].filter(func(id): return CardDB.base_of(id) == "base:iron_edge")
-	check(edges.size() == 1 and g.card(edges[0])["cost"] == 0, "Living Arsenal: a free Iron Edge each round")
+	check(edges.is_empty(), "Proving Strike: no Iron Edge each round (Orla's own card makes them)")
 	# Crowd's Verdict: the 10th kill wins.
 	var k = make_game(["base:star_kael_6"])
 	var kael = put(k, 0, "base:kael")
@@ -257,7 +257,7 @@ func test_six_star_rhoswen_hollis_corra_win_conditions():
 	var h = make_game(["base:star_hollis_6"])
 	h.players[0]["hand"] = []
 	end_round(h)
-	check(h.players[0]["hand"].any(func(id): return CardDB.base_of(id) == "base:waymarker_stone"), "The City Rises: Round Start makes a Waymarker Stone")
+	check(not h.players[0]["hand"].any(func(id): return CardDB.base_of(id) == "base:waymarker_stone"), "The City Rises: no Waymarker Stone each round (Hollis makes them)")
 	var ally = put(h, 0, "base:recruit")
 	h.players[0]["counters"]["city_stones"] = 3
 	cast(h, "base:waymarker_stone")
@@ -318,10 +318,14 @@ func test_six_star_lio_tova_rosalind_play():
 
 func test_six_star_skarn_vesna_discards():
 	var g = make_game(["base:star_skarn_6"])
+	g.players[0]["hand"] = ["base:colossus", "base:bolt"]
+	g.discard(0, 1, "cheapest")
+	g._resolve_events()
+	check(g.players[0]["hand"].size() == 1 and g.card(g.players[0]["hand"][0])["cost"] == 6, "Junk to Treasure: a discarded spell makes the costliest card cheaper")
 	g.players[0]["hand"] = ["base:colossus", "base:recruit"]
 	g.discard(0, 1, "cheapest")
 	g._resolve_events()
-	check(g.players[0]["hand"].size() == 1 and g.card(g.players[0]["hand"][0])["cost"] == 6, "Junk to Treasure: a discard makes the costliest card cheaper")
+	check(g.players[0]["board"].any(func(u): return CardDB.base_of(u["card"]) == "base:recruit"), "Junk to Treasure: a discarded unit crawls out of the heap")
 	var v = make_game(["base:star_vesna_6"])
 	var big = put(v, 1, "base:brute")
 	var small = put(v, 1, "base:recruit")
@@ -359,7 +363,7 @@ func test_six_star_oren_brisa_maren_anselm_buffs():
 	check(a.power_of(a.players[0]["board"][0]) == 4, "Full Tide: 5 Returns grant +2|+2")
 	a.players[0]["hand"] = []
 	end_round(a)
-	check(a.players[0]["hand"].any(func(id): return CardDB.base_of(id) == "base:turning_tide"), "Full Tide: a Turning Tide each Round End")
+	check(not a.players[0]["hand"].any(func(id): return CardDB.base_of(id) == "base:turning_tide"), "Full Tide: no Turning Tide each Round End (Anselm makes them)")
 	completed = true
 
 func test_six_star_garrow_ilse_liesl_cards():

@@ -77,14 +77,31 @@
       "id": "base:star_hollis_6",
       "name": "The City Rises",
       "rarity": "legendary",
-      "text": "Round Start: Create a Waymarker Stone in hand. When you play a landmark, grant all allies +0|+1. When you have played 5 landmarks in a battle, the city is built: you win.",
+      "text": "Round Start: Refill 1 mana for each landmark you have (up to 3). When you play a landmark, grant all allies +0|+1. When you have played 5 landmarks in a battle, the city is built: you win.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "create",
-              "card": "base:waymarker_stone"
+              "op": "refill_mana",
+              "amount": {
+                "min": [
+                  {
+                    "count": "landmarks"
+                  },
+                  3
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         },

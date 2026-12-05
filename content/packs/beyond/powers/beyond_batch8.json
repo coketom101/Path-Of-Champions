@@ -24,8 +24,17 @@
       "id": "beyond:star_sumi_2",
       "name": "Wet Ink",
       "rarity": "legendary",
-      "text": "When you summon an Ink Sketch, grant it +1|+0.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an Ink Sketch, grant it +1|+0.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -39,8 +48,8 @@
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:inked"
+              "type": "event_card_is",
+              "card": "beyond:ink_sketch"
             }
           ]
         }
@@ -73,17 +82,27 @@
     },
     {
       "id": "beyond:star_sumi_4",
-      "name": "Practised Hand",
+      "name": "Bleeding Ink",
       "rarity": "legendary",
-      "text": "Game Start: Inked allies have already grown 3 times.",
+      "text": "When you summon an ally, grant it Inked (it grows +1|+0 whenever you cast a spell).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "ink_grown",
-              "amount": 3
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:inked",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:inked"
+              }
             }
           ]
         }
@@ -117,17 +136,26 @@
       "id": "beyond:star_sumi_6",
       "name": "Masterwork",
       "rarity": "legendary",
-      "text": "Round Start: Summon an Ink Sketch.",
+      "text": "Sumi's sketches come alive: when you summon an Ink Sketch, it becomes an Ink Tiger (twice a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:ink_sketch",
-              "count": 1
+              "op": "transform",
+              "target": "event_unit",
+              "card": "beyond:ink_tiger"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:ink_sketch"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -156,8 +184,17 @@
       "id": "beyond:star_daigo_2",
       "name": "Steady Rhythm",
       "rarity": "legendary",
-      "text": "When you summon an ally, Beat 1 on it.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, Beat 1 on it.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -198,19 +235,23 @@
     },
     {
       "id": "beyond:star_daigo_4",
-      "name": "Long Practice",
+      "name": "The Band Plays On",
       "rarity": "legendary",
-      "text": "Game Start: Your allies have already spent 4 Drumbeats.",
+      "text": "When an ally attacks, Beat 1 on every ally (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "beats_spent",
-              "amount": 4
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -239,18 +280,25 @@
     },
     {
       "id": "beyond:star_daigo_6",
-      "name": "Festival of Storms",
+      "name": "Storm Festival",
       "rarity": "legendary",
-      "text": "Round Start: Beat 1 on every ally.",
+      "text": "Round Start: If you have 3 or more allies, the festival marches: Rally (you may attack again).",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "add_stacks",
-              "target": "all_allies",
-              "keyword": "beyond:drumbeat",
-              "amount": 1
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
@@ -281,8 +329,17 @@
       "id": "beyond:star_hisoka_2",
       "name": "Tailwind",
       "rarity": "legendary",
-      "text": "When you summon an Elusive ally, grant it +1|+0.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an Elusive ally, grant it +1|+0.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -330,19 +387,27 @@
     },
     {
       "id": "beyond:star_hisoka_4",
-      "name": "Known Winds",
+      "name": "Sky Roads",
       "rarity": "legendary",
-      "text": "Game Start: You've already Gusted 2 enemies.",
+      "text": "When you summon an Elusive ally, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "gusted",
-              "amount": 2
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "elusive"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -370,16 +435,16 @@
     },
     {
       "id": "beyond:star_hisoka_6",
-      "name": "Gale Season",
+      "name": "Divine Wind",
       "rarity": "legendary",
-      "text": "Round Start: Gust (the weakest enemy returns to its owner's hand).",
+      "text": "Round Start: Gust the strongest enemy too (it's blown back to its owner's hand).",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "recall",
-              "target": "weakest_enemy"
+              "target": "strongest_enemy"
             },
             {
               "op": "add_counter",

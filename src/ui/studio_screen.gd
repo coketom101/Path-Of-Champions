@@ -1689,7 +1689,8 @@ func _param_editor(form, d, name, kind_name, depth, required):
 const COUNT_LABELS = {"allies": "your allies", "enemies": "enemy units", "hand": "cards in your hand", "deck": "cards in your deck",
 	"enemy_deck": "cards in the enemy deck", "landmarks": "your landmarks", "equipped_allies": "your equipped allies",
 	"dead_allies": "allies that died this battle", "spell_mana": "your spell mana", "mana": "your mana", "gems": "your mana gems",
-	"levelups": "level-ups this battle", "fine_items": "fine items on your allies", "din": "the Din", "masks": "your Masks", "season": "the season"}
+	"levelups": "level-ups this battle", "fine_items": "fine items on your allies", "din": "the Din", "masks": "your Masks", "season": "the season",
+	"attackers": "your attacking units", "enemy_hand": "cards in the enemy's hand"}
 const VALUE_MODES = {"number": "Number", "count": "Count of...", "counter": "Counter...", "advanced": "Advanced"}
 
 # Splits a value into [mode, base, times, plus]; mode "advanced" when it is not one of the simple shapes.

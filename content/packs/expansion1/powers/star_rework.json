@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Gain 1 mana gem and create a Loaded Bone in hand.",
+      "text": "Game Start: Gain 1 mana gem. The first time you play a card each round, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -19,13 +19,17 @@
           ]
         },
         {
-          "trigger": "game_start",
+          "trigger": "card_played",
           "effects": [
             {
-              "op": "create",
-              "card": "expansion1:loaded_bone"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -361,7 +365,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Game Start: Gain 1 mana gem and create a Pact of Blades in hand.",
+      "text": "Game Start: Gain 1 mana gem. The first time an ally dies each round, the debt is collected: deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -373,13 +377,17 @@
           ]
         },
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "create",
-              "card": "expansion1:pact_of_blades"
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -917,7 +925,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "Game Start: Gain 1 mana gem and create a Spare Cog in hand.",
+      "text": "Game Start: Gain 1 mana gem and add 1 Flurry.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -925,15 +933,11 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "game_start",
-          "effects": [
+            },
             {
-              "op": "create",
-              "card": "expansion1:spare_cog"
+              "op": "add_counter",
+              "counter": "flurries",
+              "amount": 1
             }
           ]
         }

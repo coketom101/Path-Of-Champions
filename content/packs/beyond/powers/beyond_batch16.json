@@ -24,8 +24,17 @@
       "id": "beyond:star_mereku_2",
       "name": "Linen Wraps",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -67,17 +76,27 @@
     },
     {
       "id": "beyond:star_mereku_4",
-      "name": "Old Kings",
+      "name": "Every Tomb Has a Jar",
       "rarity": "legendary",
-      "text": "Game Start: You've already opened 1 Canopic Jar.",
+      "text": "When you summon an ally, grant it Canopic (when it dies, create a Canopic Jar in hand).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "jars",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:canopic",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:canopic"
+              }
             }
           ]
         }
@@ -115,15 +134,24 @@
     },
     {
       "id": "beyond:star_mereku_6",
-      "name": "The Weighing",
+      "name": "The Weighing of the Heart",
       "rarity": "legendary",
-      "text": "Round Start: Create a Canopic Jar in hand.",
+      "text": "When you open a Canopic Jar, its blessing spreads: grant all your allies +1|+1.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_played",
           "effects": [
             {
-              "op": "create",
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
               "card": "beyond:canopic_jar"
             }
           ]
@@ -155,8 +183,17 @@
       "id": "beyond:star_ashenti_2",
       "name": "Hardened Skin",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -198,17 +235,33 @@
     },
     {
       "id": "beyond:star_ashenti_4",
-      "name": "Old Storms",
+      "name": "Sandstorm",
       "rarity": "legendary",
-      "text": "Game Start: You've already Shrouded 1 enemy.",
+      "text": "When you summon an ally with Shroud, the weakest enemy gets -2|-0 too.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "shrouded",
-              "amount": 1
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:shroud"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -242,15 +295,39 @@
       "id": "beyond:star_ashenti_6",
       "name": "Buried Alive",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "text": "Round End: The sand swallows every enemy with 0 Power (kill up to 3).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "op": "repeat",
+              "times": 3,
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy",
+                  "conditions": [
+                    {
+                      "type": "compare",
+                      "left": {
+                        "count": "enemies"
+                      },
+                      "op": ">=",
+                      "right": 1
+                    },
+                    {
+                      "type": "compare",
+                      "left": {
+                        "stat": "power",
+                        "of": "weakest_enemy"
+                      },
+                      "op": "<=",
+                      "right": 0
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -281,8 +358,17 @@
       "id": "beyond:star_nebkhet_2",
       "name": "Mortar and Stone",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -324,17 +410,30 @@
     },
     {
       "id": "beyond:star_nebkhet_4",
-      "name": "Old Plans",
+      "name": "Scaffolding",
       "rarity": "legendary",
-      "text": "Game Start: Your Monuments have already worked 1 time.",
+      "text": "When you summon an ally with Monument, the work starts at once: grant your strongest other ally +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
             {
               "op": "add_counter",
               "counter": "monuments",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:monument"
             }
           ]
         }
@@ -368,17 +467,32 @@
       "id": "beyond:star_nebkhet_6",
       "name": "A City of Stone",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies +0|+1.",
+      "text": "When you summon an ally, its Power rises to match its Health. Statues and walls march to war.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
+              "op": "set_stats",
+              "target": "event_unit",
+              "power": {
+                "stat": "health",
+                "of": "event_unit"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "health",
+                "of": "event_unit"
+              },
+              "op": ">",
+              "right": {
+                "stat": "power",
+                "of": "event_unit"
+              }
             }
           ]
         }
@@ -409,8 +523,17 @@
       "id": "beyond:star_saphiri_2",
       "name": "Warm Robes",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -452,19 +575,32 @@
     },
     {
       "id": "beyond:star_saphiri_4",
-      "name": "Old Prayers",
+      "name": "Burning Prayer",
       "rarity": "legendary",
-      "text": "Game Start: You've already cast 1 spell.",
+      "text": "When you cast a spell, deal 1 to the weakest enemy (twice a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "spells_cast",
+              "op": "damage",
+              "target": "weakest_enemy",
               "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -501,18 +637,20 @@
     },
     {
       "id": "beyond:star_saphiri_6",
-      "name": "Eye of the Sun",
+      "name": "High Noon",
       "rarity": "legendary",
-      "text": "Round Start: Create a Sunbeam in hand.",
+      "text": "The first spell you cast each round is cast twice.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:sunbeam"
+              "op": "copy_spell"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",

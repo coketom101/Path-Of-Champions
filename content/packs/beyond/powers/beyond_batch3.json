@@ -24,8 +24,17 @@
       "id": "beyond:star_silas_2",
       "name": "Steady Aim",
       "rarity": "legendary",
-      "text": "Round Start: Load 1 on your strongest ally.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Load 1 on your strongest ally.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -111,18 +120,47 @@
     },
     {
       "id": "beyond:star_silas_6",
-      "name": "High Noon",
+      "name": "Six-Shooter Sunset",
       "rarity": "legendary",
-      "text": "Round Start: Load 2 on your champions.",
+      "text": "Round End: Your allies fire every Round they hold (each deals 1 to a random enemy).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_stacks",
-              "target": "ally_champions",
+              "op": "spend_stacks",
+              "target": "all_allies",
               "keyword": "beyond:rounds",
-              "amount": 2
+              "effects": [
+                {
+                  "op": "repeat",
+                  "times": {
+                    "spent": true
+                  },
+                  "effects": [
+                    {
+                      "op": "damage",
+                      "target": "random_enemy",
+                      "amount": 1
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "shots_fired",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -153,8 +191,17 @@
       "id": "beyond:star_ada_2",
       "name": "Reward Money",
       "rarity": "legendary",
-      "text": "When a Bounty enemy dies, gain 1 gold.",
+      "text": "Game Start: Gain 1 mana gem. When a Bounty enemy dies, gain 1 adventure gold.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -254,17 +301,27 @@
     },
     {
       "id": "beyond:star_ada_6",
-      "name": "Justice Rides",
+      "name": "The Posse Rides Again",
       "rarity": "legendary",
-      "text": "When a Bounty enemy dies, deal 2 to the enemy Nexus.",
+      "text": "When a Bounty enemy dies, post a Bounty on the strongest enemy and Rally (once a round).",
       "abilities": [
         {
           "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 2
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            },
+            {
+              "op": "rally"
             }
           ],
           "conditions": [
@@ -272,7 +329,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "beyond:bounty"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -326,8 +386,17 @@
       "id": "beyond:star_hettie_2",
       "name": "Repeat Customer",
       "rarity": "legendary",
-      "text": "When you drink a Tonic, grant your strongest ally +1|+0.",
+      "text": "Game Start: Gain 1 mana gem. When you drink a Tonic, grant your strongest ally +1|+0.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "spell_cast",
           "effects": [
@@ -429,41 +498,23 @@
     },
     {
       "id": "beyond:star_hettie_4",
-      "name": "Secret Recipe",
+      "name": "Snake Oil Discount",
       "rarity": "legendary",
-      "text": "Round Start: Brew.",
+      "text": "When you Brew a Tonic, it costs 0.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_created",
           "effects": [
             {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "create",
-                    "card": "beyond:bitter_tonic"
-                  }
-                ],
-                [
-                  {
-                    "op": "create",
-                    "card": "beyond:sweet_tonic"
-                  }
-                ],
-                [
-                  {
-                    "op": "create",
-                    "card": "beyond:fizzy_tonic"
-                  }
-                ],
-                [
-                  {
-                    "op": "create",
-                    "card": "beyond:smoky_tonic"
-                  }
-                ]
-              ]
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
             }
           ]
         }
@@ -501,16 +552,33 @@
     },
     {
       "id": "beyond:star_hettie_6",
-      "name": "Elixir of Ash",
+      "name": "Bottled Lightning",
       "rarity": "legendary",
-      "text": "When you drink a Tonic, deal 1 to the enemy Nexus.",
+      "text": "When you drink your third Tonic in a round, your allies get +2|+2, Overwhelm and Quick Attack this round.",
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tonics_round",
+              "amount": {
+                "sub": [
+                  0,
+                  {
+                    "counter": "tonics_round"
+                  }
+                ]
+              }
+            }
+          ]
+        },
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "damage",
-              "target": "enemy_nexus",
+              "op": "add_counter",
+              "counter": "tonics_round",
               "amount": 1
             }
           ],
@@ -518,6 +586,44 @@
             {
               "type": "event_card_subtype",
               "subtype": "tonic"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "tonics_round"
+              },
+              "op": "==",
+              "right": 3
             }
           ]
         }

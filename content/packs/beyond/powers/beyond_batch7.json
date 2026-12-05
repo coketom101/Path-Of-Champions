@@ -24,8 +24,17 @@
       "id": "beyond:star_ulshen_2",
       "name": "Careful Notes",
       "rarity": "legendary",
-      "text": "Round End: If you've Studied 3 or more enemies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round End: If you've Studied 3 or more enemies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_end",
           "effects": [
@@ -72,17 +81,23 @@
     },
     {
       "id": "beyond:star_ulshen_4",
-      "name": "Prior Visits",
+      "name": "Dissection Notes",
       "rarity": "legendary",
-      "text": "Game Start: You've already Studied 2 enemies.",
+      "text": "When you create a unit card, it costs 1 less.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "card_created",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "studied",
-              "amount": 2
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
             }
           ]
         }
@@ -121,17 +136,40 @@
     },
     {
       "id": "beyond:star_ulshen_6",
-      "name": "Perfect Recall",
+      "name": "Know Thy Enemy",
       "rarity": "legendary",
-      "text": "Round Start: The newest card in your hand costs 1 less.",
+      "text": "Round Start: Silence the strongest enemy and Study it; the copy costs 0.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
+              "op": "silence",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "create_copy",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 1
+            },
+            {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
-              "amount": 1
+              "amount": 9
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -162,8 +200,17 @@
       "id": "beyond:star_vrell_2",
       "name": "Royal Jelly",
       "rarity": "legendary",
-      "text": "When you summon a Hive ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon a Hive ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -211,17 +258,27 @@
     },
     {
       "id": "beyond:star_vrell_4",
-      "name": "Hive Memory",
+      "name": "One Mind",
       "rarity": "legendary",
-      "text": "Game Start: Allies have already inherited 1 time.",
+      "text": "When you summon an ally, grant it Hive (when it dies, every ally inherits its keywords).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "inherited",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:hive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:hive"
+              }
             }
           ]
         }
@@ -257,19 +314,34 @@
     },
     {
       "id": "beyond:star_vrell_6",
-      "name": "Endless Swarm",
+      "name": "Swarm Tide",
       "rarity": "legendary",
-      "text": "Round Start: Summon a Spine Drone.",
+      "text": "When a Hive ally dies, summon a Spine Drone and grant your allies +1|+0 (three times a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_dies",
           "effects": [
             {
               "op": "summon",
-              "card": "beyond:spine_drone",
-              "count": 1
+              "card": "beyond:spine_drone"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",
@@ -298,8 +370,17 @@
       "id": "beyond:star_aunee_2",
       "name": "Gentle Light",
       "rarity": "legendary",
-      "text": "When an ally Ascends, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem. Round End: If your strongest ally has 6+ Power, heal your Nexus 2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_end",
           "effects": [
@@ -372,52 +453,30 @@
     },
     {
       "id": "beyond:star_aunee_5",
-      "name": "Rising",
+      "name": "Constellation",
       "rarity": "legendary",
-      "text": "Round End: Your strongest ally Ascends if it has 6+ Power.",
+      "text": "Round End: If your strongest ally has 6+ Power, its light spreads: grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
-              "op": "sequence",
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "stat": "power",
-                    "of": "strongest_ally"
-                  },
-                  "op": ">=",
-                  "right": 6
-                }
-              ],
-              "effects": [
-                {
-                  "op": "grant_keyword",
-                  "target": "strongest_ally",
-                  "keyword": "elusive",
-                  "duration": "permanent"
-                },
-                {
-                  "op": "grant_keyword",
-                  "target": "strongest_ally",
-                  "keyword": "beyond:ascended",
-                  "duration": "permanent"
-                },
-                {
-                  "op": "buff",
-                  "target": "strongest_ally",
-                  "power": 0,
-                  "health": 2,
-                  "duration": "permanent"
-                },
-                {
-                  "op": "add_counter",
-                  "counter": "ascended",
-                  "amount": 1
-                }
-              ]
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "strongest_ally"
+              },
+              "op": ">=",
+              "right": 6
             }
           ]
         }
@@ -427,19 +486,31 @@
     },
     {
       "id": "beyond:star_aunee_6",
-      "name": "Starlit Host",
+      "name": "Shooting Star",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies +1|+0.",
+      "text": "Round End: If your strongest ally has 8 or more Power, it shines down on the enemy: deal damage equal to its Power to the enemy Nexus.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "stat": "power",
+                "of": "strongest_ally"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "strongest_ally"
+              },
+              "op": ">=",
+              "right": 8
             }
           ]
         }

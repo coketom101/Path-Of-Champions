@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Notched Grip",
+          "name": "4 Stars: Trick Shot",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -116,7 +116,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Six Chambers",
+          "name": "6 Stars: Itchy Trigger Finger",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Broken In",
+          "name": "4 Stars: Cattle Drive",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -333,7 +333,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Dust Cloud",
+          "name": "6 Stars: Thunder of the Plains",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Bites",
+          "name": "4 Stars: Milking the Fangs",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Nest",
+          "name": "6 Stars: Paralysing Venom",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -718,7 +718,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Surveyed Route",
+          "name": "4 Stars: Express Line",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -744,7 +744,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Freight Line",
+          "name": "5 Stars: Full Steam",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -767,7 +767,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Full Steam",
+          "name": "6 Stars: Runaway Train",
           "kind": "star",
           "star": 6,
           "x": 5,

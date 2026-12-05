@@ -24,8 +24,17 @@
       "id": "beyond:star_seskra_2",
       "name": "Compost",
       "rarity": "legendary",
-      "text": "When an infested enemy dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an infested enemy dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -118,17 +127,17 @@
     },
     {
       "id": "beyond:star_seskra_6",
-      "name": "The Garden Blooms",
+      "name": "Spore Burst",
       "rarity": "legendary",
-      "text": "When an infested enemy dies, summon another Skitterling (once a round).",
+      "text": "When an infested enemy dies, it bursts: deal 1 to every enemy (three times a round). Plagues spread.",
       "abilities": [
         {
           "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:skitterling",
-              "count": 1
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -138,7 +147,7 @@
             }
           ],
           "restriction": {
-            "per_round": 1
+            "per_round": 3
           }
         }
       ],
@@ -168,8 +177,17 @@
       "id": "beyond:star_tomoe_2",
       "name": "Honoured Victor",
       "rarity": "legendary",
-      "text": "When an ally wins a duel, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally wins a duel, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_wins_duel",
           "effects": [
@@ -251,21 +269,32 @@
     },
     {
       "id": "beyond:star_tomoe_6",
-      "name": "The Crane's Lesson",
+      "name": "The Thousand Duels",
       "rarity": "legendary",
-      "text": "When an ally wins a duel, grant your other allies +1|+0.",
+      "text": "When an ally wins a duel, it bows and challenges the next one: it duels the weakest enemy (twice a round).",
       "abilities": [
         {
           "trigger": "ally_wins_duel",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "duel",
+              "target": "weakest_enemy",
+              "fighter": "event_unit"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -294,8 +323,17 @@
       "id": "beyond:star_rin_2",
       "name": "Tempo",
       "rarity": "legendary",
-      "text": "When an ally strikes the enemy Nexus, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally strikes the enemy Nexus, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_strikes_nexus",
           "effects": [
@@ -335,20 +373,32 @@
     },
     {
       "id": "beyond:star_rin_4",
-      "name": "Pawn Storm",
+      "name": "Castling",
       "rarity": "legendary",
-      "text": "Round Start: Grant your weakest ally Promote.",
+      "text": "When you summon an ally, grant it Promote (once a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "weakest_ally",
+              "target": "event_unit",
               "keyword": "beyond:promote",
               "duration": "permanent"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:promote"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -378,19 +428,33 @@
     },
     {
       "id": "beyond:star_rin_6",
-      "name": "Promotion Square",
+      "name": "Endgame",
       "rarity": "legendary",
-      "text": "When an ally strikes the enemy Nexus, grant it +1|+1.",
+      "text": "When an ally strikes the enemy Nexus, deal 1 more to it. Once your units have promoted 12 times, you win.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the endgame is won"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "promotions",
+              "value": 12
             }
           ]
         }

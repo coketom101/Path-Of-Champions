@@ -179,24 +179,27 @@
     {
       "abilities": [
         {
-          "conditions": [
-            {
-              "left": {
-                "counter": "enemy_cards_played_round"
-              },
-              "op": ">=",
-              "right": 3,
-              "type": "compare"
-            }
-          ],
+          "trigger": "enemy_plays",
           "effects": [
             {
-              "amount": 2,
               "op": "damage",
-              "target": "enemy_nexus"
+              "target": "strongest_enemy",
+              "amount": 1
             }
           ],
-          "trigger": "round_end"
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "champion": "astra_torment:champ_torment_king",
@@ -204,7 +207,7 @@
       "kind": "star_power",
       "name": "Rack and Ruin",
       "rarity": "legendary",
-      "text": "Round End: If your opponent played 3+ cards this round, deal 2 to their Nexus."
+      "text": "When your opponent plays a card, deal 1 to their strongest unit (twice each round)."
     },
     {
       "abilities": [

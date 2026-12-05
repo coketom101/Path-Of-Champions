@@ -24,8 +24,17 @@
       "id": "beyond:star_ixa_2",
       "name": "Carrier Wave",
       "rarity": "legendary",
-      "text": "When an allied countdown ends, draw 1.",
+      "text": "Game Start: Gain 1 mana gem. When an allied countdown ends, draw 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_countdown_completes",
           "effects": [
@@ -64,19 +73,32 @@
     },
     {
       "id": "beyond:star_ixa_4",
-      "name": "Clear Channel",
+      "name": "Relay Network",
       "rarity": "legendary",
-      "text": "Round Start: Advance your landmarks 1.",
+      "text": "When you play a landmark, advance all your landmarks 1 and draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_played",
           "effects": [
             {
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
               "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -113,20 +135,38 @@
       "id": "beyond:star_ixa_6",
       "name": "The Ark Answers",
       "rarity": "legendary",
-      "text": "When an allied countdown ends, summon an Ark Sentinel (once a round).",
+      "text": "When an allied countdown ends, summon an Ark Sentinel (once a round). Your sixth countdown of a battle calls down the Ark Herald itself.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
           "effects": [
             {
               "op": "summon",
-              "card": "beyond:ark_sentinel",
-              "count": 1
+              "card": "beyond:ark_sentinel"
             }
           ],
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ark_herald"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "countdowns_completed"
+              },
+              "op": "==",
+              "right": 6
+            }
+          ]
         }
       ],
       "kind": "star_power",
@@ -155,8 +195,17 @@
       "id": "beyond:star_quorra_2",
       "name": "Field Notes",
       "rarity": "legendary",
-      "text": "When you capture a unit, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem. When you capture a unit, heal your Nexus 2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "you_capture",
           "effects": [
@@ -196,16 +245,16 @@
     },
     {
       "id": "beyond:star_quorra_4",
-      "name": "Catalogue",
+      "name": "Tractor Beam",
       "rarity": "legendary",
-      "text": "When you capture a unit, draw 1 (once a round).",
+      "text": "The first time you capture each round, a Hull Drone beams down to help (summon one; it captures too).",
       "abilities": [
         {
           "trigger": "you_capture",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "summon",
+              "card": "beyond:hull_drone"
             }
           ],
           "restriction": {
@@ -242,7 +291,7 @@
       "id": "beyond:star_quorra_6",
       "name": "The Grand Collection",
       "rarity": "legendary",
-      "text": "Round Start: If you have captured 4 or more units, your strongest ally captures the weakest enemy.",
+      "text": "Round Start: Your strongest ally captures the weakest enemy. When you have captured 10 units in a battle, the collection is complete: you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -255,9 +304,28 @@
           ],
           "conditions": [
             {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the collection is complete"
+            }
+          ],
+          "conditions": [
+            {
               "type": "counter_at_least",
               "counter": "units_captured",
-              "value": 4
+              "value": 10
             }
           ]
         }
@@ -288,8 +356,17 @@
       "id": "beyond:star_nnel_2",
       "name": "Hardy Strain",
       "rarity": "legendary",
-      "text": "Round Start: Mutate your weakest ally.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Mutate your weakest ally.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -353,11 +430,6 @@
                   }
                 ]
               ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "mutations",
-              "amount": 1
             }
           ]
         }
@@ -390,19 +462,74 @@
     },
     {
       "id": "beyond:star_nnel_4",
-      "name": "Apex Strain",
+      "name": "Contagious Genes",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "text": "When you summon an ally, mutate it (it gains a random keyword).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "choose_random",
+              "only_valid": true,
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
             }
           ]
         }
@@ -498,76 +625,52 @@
       "id": "beyond:star_nnel_6",
       "name": "Perfect Organism",
       "rarity": "legendary",
-      "text": "Round Start: Mutate your champions.",
+      "text": "When your champion levels up, it completes itself: grant it Tough, Quick Attack, Overwhelm, Lifesteal, Regeneration, SpellShield and Challenger.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "champion_levels_up",
           "effects": [
             {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "tough",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "quick_attack",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "overwhelm",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "lifesteal",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "regeneration",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "challenger",
-                    "duration": "permanent"
-                  }
-                ]
-              ]
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "tough",
+              "duration": "permanent"
             },
             {
-              "op": "add_counter",
-              "counter": "mutations",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "challenger",
+              "duration": "permanent"
             }
           ]
         }
@@ -598,8 +701,17 @@
       "id": "beyond:star_hayato_2",
       "name": "Patient Guard",
       "rarity": "legendary",
-      "text": "When an ally blocks, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally blocks, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_blocks",
           "effects": [
@@ -659,18 +771,19 @@
     },
     {
       "id": "beyond:star_hayato_5",
-      "name": "Mirror Stance",
+      "name": "Still Water",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally Iai.",
+      "text": "Round Start: Grant your allies +0|+2 this round.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "strongest_ally",
-              "keyword": "beyond:iai",
-              "duration": "permanent"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
             }
           ]
         }
@@ -680,9 +793,9 @@
     },
     {
       "id": "beyond:star_hayato_6",
-      "name": "The Last Downpour",
+      "name": "Iaijutsu",
       "rarity": "legendary",
-      "text": "When an ally blocks, grant it +2|+2.",
+      "text": "When an ally blocks, grant it Quick Attack and +2|+2 this round: it always cuts first.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -692,7 +805,13 @@
               "target": "event_unit",
               "power": 2,
               "health": 2,
-              "duration": "permanent"
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "round"
             }
           ]
         }
@@ -723,8 +842,17 @@
       "id": "beyond:star_chiyo_2",
       "name": "Petal Rain",
       "rarity": "legendary",
-      "text": "When an ally with Blossom dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally with Blossom dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
@@ -770,17 +898,27 @@
     },
     {
       "id": "beyond:star_chiyo_4",
-      "name": "Spring Wind",
+      "name": "Hanami",
       "rarity": "legendary",
-      "text": "Round Start: Summon a Petal Spirit.",
+      "text": "When you summon an ally, grant it Blossom (when it dies, a petal hits the enemy Nexus).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:petal_spirit",
-              "count": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:blossom",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:blossom"
+              }
             }
           ]
         }
@@ -816,20 +954,34 @@
     },
     {
       "id": "beyond:star_chiyo_6",
-      "name": "Hanami",
+      "name": "Thousand Petals",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies Blossom.",
+      "text": "When an ally with Blossom dies, a Petal Spirit blooms in its place and your allies get +1|+0 this round (three times a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "grant_keyword",
+              "op": "summon",
+              "card": "beyond:petal_spirit"
+            },
+            {
+              "op": "buff",
               "target": "all_allies",
-              "keyword": "beyond:blossom",
-              "duration": "permanent"
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",
@@ -858,8 +1010,17 @@
       "id": "beyond:star_kuroha_2",
       "name": "Patient Shadows",
       "rarity": "legendary",
-      "text": "Round Start: Grant the units in your hand +1|+0.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant the units in your hand +1|+0.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -954,15 +1115,23 @@
       "id": "beyond:star_kuroha_6",
       "name": "Killing Moon",
       "rarity": "legendary",
-      "text": "When you summon an ally with Ambush, deal 1 to the weakest enemy.",
+      "text": "Ambush reaches the throne: when you summon an ally with Ambush, it also deals 1 to the enemy Nexus for every 2 Power it has.",
       "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
             {
               "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "target": "enemy_nexus",
+              "amount": {
+                "div": [
+                  {
+                    "stat": "power",
+                    "of": "event_unit"
+                  },
+                  2
+                ]
+              }
             }
           ],
           "conditions": [
@@ -999,8 +1168,17 @@
       "id": "beyond:star_hoshi_2",
       "name": "Bookmark",
       "rarity": "legendary",
-      "text": "When you create a card, heal your Nexus 1 (once a round).",
+      "text": "Game Start: Gain 1 mana gem. When you create a card, heal your Nexus 1 (once a round).",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "card_created",
           "effects": [
@@ -1043,18 +1221,27 @@
     },
     {
       "id": "beyond:star_hoshi_4",
-      "name": "Index Card",
+      "name": "Study Hall",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally Seal this round.",
+      "text": "When you summon an ally, grant it Seal (when it kills a unit, a copy of that unit goes to your hand).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "strongest_ally",
+              "target": "event_unit",
               "keyword": "beyond:seal",
-              "duration": "round"
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:seal"
+              }
             }
           ]
         }
@@ -1086,20 +1273,34 @@
     },
     {
       "id": "beyond:star_hoshi_6",
-      "name": "A Hundred Seals",
+      "name": "Grand Seal",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies Seal this round.",
+      "text": "When you create a unit card (like a sealed copy), it costs 0 and gets +1|+1 (twice a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_created",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "all_allies",
-              "keyword": "beyond:seal",
-              "duration": "round"
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 9
+            },
+            {
+              "op": "buff_hand",
+              "cards": "newest_hand_card",
+              "power": 1,
+              "health": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -1128,8 +1329,17 @@
       "id": "beyond:star_haru_2",
       "name": "Lunch Together",
       "rarity": "legendary",
-      "text": "When you summon an ally with Bonded, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Bonded, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -1175,31 +1385,30 @@
     },
     {
       "id": "beyond:star_haru_4",
-      "name": "Class Photo",
+      "name": "Transfer Day",
       "rarity": "legendary",
-      "text": "Round Start: If you have 3 or more allies, grant your champions +1|+1.",
+      "text": "The first time you summon an ally each round, a Transfer Student joins it (summon one).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "summon",
+              "card": "beyond:transfer_student"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 3
+              "type": "not",
+              "condition": {
+                "type": "event_card_is",
+                "card": "beyond:transfer_student"
+              }
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -1235,19 +1444,33 @@
     },
     {
       "id": "beyond:star_haru_6",
-      "name": "Graduation Day",
+      "name": "Power of Friendship",
       "rarity": "legendary",
-      "text": "Round Start: If you have 5 or more allies, grant your allies +1|+1.",
+      "text": "Round Start: Grant your champions +1|+1 this round for each other ally you have.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "target": "ally_champions",
+              "power": {
+                "sub": [
+                  {
+                    "count": "allies"
+                  },
+                  1
+                ]
+              },
+              "health": {
+                "sub": [
+                  {
+                    "count": "allies"
+                  },
+                  1
+                ]
+              },
+              "duration": "round"
             }
           ],
           "conditions": [
@@ -1257,7 +1480,7 @@
                 "count": "allies"
               },
               "op": ">=",
-              "right": 5
+              "right": 2
             }
           ]
         }
@@ -1288,11 +1511,15 @@
       "id": "beyond:star_kaiden_2",
       "name": "Inner Light",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 Light.",
+      "text": "Game Start: Gain 1 mana gem and 1 Light.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
             {
               "op": "add_counter",
               "counter": "light",
@@ -1371,22 +1598,44 @@
     },
     {
       "id": "beyond:star_kaiden_6",
-      "name": "Eternal Dawn",
+      "name": "Ultra Formation",
       "rarity": "legendary",
-      "text": "Round Start: Gain 1 Light and heal your Nexus 1.",
+      "text": "Round Start: If Kaiden is a giant, the whole team powers up with him: grant your allies +2|+2 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "light",
-              "amount": 1
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
             },
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:kaiden_giant"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:kaiden_2_giant"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:kaiden_3_giant"
+                }
+              ]
             }
           ]
         }

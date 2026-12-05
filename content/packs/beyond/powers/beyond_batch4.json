@@ -24,8 +24,17 @@
       "id": "beyond:star_morwen_2",
       "name": "Sanguine Toast",
       "rarity": "legendary",
-      "text": "When you summon an Ephemeral ally, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an Ephemeral ally, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -71,17 +80,27 @@
     },
     {
       "id": "beyond:star_morwen_4",
-      "name": "Midnight Feast",
+      "name": "The Invitation",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "text": "When you summon an ally, grant it Embrace (enemy followers that die rise on your side as thralls).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:embrace",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:embrace"
+              }
             }
           ]
         }
@@ -121,14 +140,13 @@
       "id": "beyond:star_morwen_6",
       "name": "The Ball Never Ends",
       "rarity": "legendary",
-      "text": "When an enemy follower dies, raise it as an Ephemeral thrall (once a round).",
+      "text": "When an enemy follower dies, it rises on your side for good, not as a thrall (once a round).",
       "abilities": [
         {
           "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "summon_copy",
-              "ephemeral": true
+              "op": "summon_copy"
             },
             {
               "op": "add_counter",
@@ -175,8 +193,17 @@
       "id": "beyond:star_ottilie_2",
       "name": "Kind Spirits",
       "rarity": "legendary",
-      "text": "When an ally dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
@@ -216,35 +243,27 @@
     },
     {
       "id": "beyond:star_ottilie_4",
-      "name": "Thin Veil",
+      "name": "Spirit Guide",
       "rarity": "legendary",
-      "text": "Round Start: Hold a Seance.",
+      "text": "When you summon an Ephemeral ally, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "revive",
-              "count": 1,
-              "ephemeral": true,
-              "keep": true
-            },
-            {
-              "op": "add_counter",
-              "counter": "ghosts",
+              "op": "draw",
               "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "dead_allies"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -272,27 +291,35 @@
     },
     {
       "id": "beyond:star_ottilie_6",
-      "name": "The Open Door",
+      "name": "Possession",
       "rarity": "legendary",
-      "text": "When you summon an Ephemeral ally, grant it +1|+1.",
+      "text": "When a ghost (an Ephemeral ally) fades or dies, it possesses the weakest enemy: take control of it (once a round).",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "steal_unit",
+              "target": "weakest_enemy"
             }
           ],
           "conditions": [
             {
               "type": "event_unit_has_keyword",
               "keyword": "ephemeral"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -321,8 +348,17 @@
       "id": "beyond:star_pike_2",
       "name": "Bedside Manner",
       "rarity": "legendary",
-      "text": "When an ally dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
@@ -362,17 +398,25 @@
     },
     {
       "id": "beyond:star_pike_4",
-      "name": "Spare Organs",
+      "name": "Bigger Stitches",
       "rarity": "legendary",
-      "text": "Game Start: Add 2 Spare Parts.",
+      "text": "When you summon a Patchwork Horror, grant it +2|+2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "spare_parts",
-              "amount": 2
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:patchwork_horror"
             }
           ]
         }
@@ -409,31 +453,46 @@
     },
     {
       "id": "beyond:star_pike_6",
-      "name": "It Walks Among Us",
+      "name": "It Lives! Again!",
       "rarity": "legendary",
-      "text": "Round Start: If 4 or more allies have died this game, summon a Patchwork Horror (once a game).",
+      "text": "Every unit that dies adds 1 more Spare Part. When a Patchwork Horror dies, Pike stitches it back together (revive it, once a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:patchwork_horror",
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "revive",
               "count": 1
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "dead_allies"
-              },
-              "op": ">=",
-              "right": 4
+              "type": "event_card_is",
+              "card": "beyond:patchwork_horror"
             }
           ],
           "restriction": {
-            "per_game": 1
+            "per_round": 1
           }
         }
       ],

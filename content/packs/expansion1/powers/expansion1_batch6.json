@@ -24,8 +24,17 @@
       "id": "expansion1:star_wenna_2",
       "name": "Thin Ice",
       "rarity": "legendary",
-      "text": "When the Wyrm wakes on the enemy, heal your Nexus 3.",
+      "text": "Game Start: Gain 1 mana gem. When the Wyrm wakes on the enemy, heal your Nexus 3.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "wyrm_wakes_on_enemy",
           "effects": [
@@ -153,8 +162,17 @@
       "id": "expansion1:star_corisande_2",
       "name": "Steady Nerve",
       "rarity": "legendary",
-      "text": "When one of your Gambits comes true, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem. When one of your Gambits comes true, heal your Nexus 2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "gambit_pays",
           "effects": [
@@ -238,45 +256,26 @@
     },
     {
       "id": "expansion1:star_corisande_6",
-      "name": "Checkmate",
+      "name": "Three Moves Ahead",
       "rarity": "legendary",
-      "text": "When one of your Gambits comes true, the enemy's strongest unit is Stunned at the next Round Start.",
+      "text": "Round Start: Make one more Gambit. If it comes true, deal 2 to the enemy's strongest unit and draw 1.",
       "abilities": [
-        {
-          "trigger": "gambit_pays",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "checkmate",
-              "amount": 1
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "stun",
-              "target": "strongest_enemy"
-            },
-            {
-              "op": "add_counter",
-              "counter": "checkmate",
-              "amount": {
-                "mul": [
-                  {
-                    "counter": "checkmate"
-                  },
-                  -1
-                ]
-              }
-            }
-          ],
-          "conditions": [
-            {
-              "type": "counter_at_least",
-              "counter": "checkmate",
-              "value": 1
+              "op": "gambit",
+              "pay": [
+                {
+                  "op": "damage",
+                  "target": "strongest_enemy",
+                  "amount": 2
+                },
+                {
+                  "op": "draw",
+                  "amount": 1
+                }
+              ]
             }
           ]
         }
