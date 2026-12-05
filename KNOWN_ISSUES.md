@@ -216,3 +216,9 @@
 - Take back is often unavailable against the AI: most of your moves pass priority and the enemy answers at once, and any
   draw or random result ends it. It is meant for a misclick, not for trying lines.
 - Cosmetics come from one built-in list (assets/cosmetics/cosmetics.json); packs and the studio cannot add new ones yet.
+
+## Release 0.34 (2026-12-05, polish thread)
+- The APK is 87 MiB (about 91 MB). Card art is 63% of the pictures; another few hundred card pictures will need smaller phone pictures again (tools/android/stage_project.py MOBILE_WIDTH) or re-encoded music (22 MB of Ogg).
+- On a 1280-wide window an adventure battle with several chips (enemy effect plus Din, Gambit, Season or Cadence) clips the rightmost chips and the seed; hover the chips that show for their details.
+- tools/playtest.gd and the bug hunter run in the cloud with software rendering; nothing here was checked on a real phone or a Windows PC.
+- The Godot test suite peaks at about 13 GB of memory in the cloud container (28258 checks); running it beside other Godot jobs gets it killed for lack of memory. Run it alone.

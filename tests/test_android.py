@@ -62,7 +62,7 @@ def test_stage_shrinks_pictures_for_phones(tmp_path):
     assert n == 3
     small = stage / "art" / "cards" / "base--a.png"
     assert small.exists() and not (stage / "art" / "cards" / "base--a.jpg").exists()
-    assert Image.open(str(small)).size == (352, 452)
+    assert Image.open(str(small)).size == (256, 329)
     assert (stage / "art" / "cards" / "base--a.png.import").exists()
     assert (stage / "art" / "keywords" / "base--k.png").exists(), "keyword icons are already small"
     icon = (stage / "art" / "keywords" / "base--k.png.import").read_text()

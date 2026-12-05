@@ -53,7 +53,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.33"
+const VERSION = "0.34"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -389,7 +389,8 @@ func missing_content(state):
 	if not state.has("generated") and not db.adventures.has(state.get("adventure", "")):
 		out.append(str(state.get("adventure", "")))
 	for id in state.get("deck", []):
-		if not db.cards.has(id) and not out.has(id):
+		# cards with items or hand changes are derived ids, built on demand: a fresh start has not built them yet
+		if not db.materialize(id) and not out.has(id):
 			out.append(id)
 	for id in state.get("powers", []) + state.get("relics", []):
 		if db.ability_source(id) == null and not out.has(id):
@@ -1647,18 +1648,30 @@ func _top_bar(box):
 	if game.sandbox:
 		UITheme.primary(_bar_button(bar, "Close tools" if show_tools else "Tools", _on_toggle_tools))
 		_bar_button(bar, "Hide state" if show_state else "State", _on_toggle_state).tooltip_text = "Inspect the game state and the effect queue"
-	var title = _add_label(bar, battle_name.to_upper(), 13)
+	# The title, chips and seed sit in a clipped box: however many chips there are, the bar can never push the
+	# screen wider than the window (on a 1280-wide screen an enemy effect chip pushed the right column off it).
+	var rest_box = Control.new()
+	rest_box.name = "BarRest"
+	rest_box.clip_contents = true
+	rest_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rest_box.custom_minimum_size.y = 30
+	bar.add_child(rest_box)
+	var rest = HBoxContainer.new()
+	rest.add_theme_constant_override("separation", 8)
+	rest.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rest_box.add_child(rest)
+	var title = _add_label(rest, battle_name.to_upper(), 13)
 	UITheme.heading(title, 13, UITheme.DIM, 4, 600)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_effect_chip(bar)
-	_din_chip(bar)
-	_gambit_chip(bar)
-	_season_chip(bar)
-	_song_chip(bar)
-	var seed_label = _add_label(bar, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
+	_effect_chip(rest)
+	_din_chip(rest)
+	_gambit_chip(rest)
+	_season_chip(rest)
+	_song_chip(rest)
+	var seed_label = _add_label(rest, "Seed %d  -  step %d" % [seed_used, game.history.size()], 11, UITheme.FAINT)
 	seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	seed_label.custom_minimum_size.x = 130
 	seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -1696,7 +1709,7 @@ func _season_chip(bar) -> Variant:
 
 # Cadence (Kesh): last round's song, so you can see which card type is On the Beat next.
 func _song_chip(bar) -> Variant:
-	if game == null or not game.players[ME]["counters"].has("beats") and not _deck_has_cadence():
+	if game == null or not _deck_has_cadence():   # any deck lands a beat by chance: only Cadence decks show it
 		return null
 	var last = game.players[ME].get("song_last", [])
 	var i = game.players[ME].get("song", []).size()
@@ -1713,7 +1726,10 @@ func _song_chip(bar) -> Variant:
 	return chip
 
 func _deck_has_cadence():
-	for id in game.players[ME]["hand"]:
+	var ids = game.players[ME]["hand"] + game.players[ME]["deck"]
+	for u in game.players[ME]["board"]:
+		ids.append(u.get("card", ""))
+	for id in ids:
 		if game.db.cards.has(id) and str(game.card(id).get("text", "")).contains("On the Beat"):
 			return true
 	return false

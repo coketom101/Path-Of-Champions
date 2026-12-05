@@ -41,8 +41,8 @@ in Godot's editor settings: Export > Android). The script stages a copy of the p
 the art folder is imported as textures; see tools/android/stage_project.py), imports it and exports the
 "Android" preset from export_presets.cfg.
 
-The staging step shrinks pictures for phones (cards 352 px wide, relics/items 320, powers 256; Pillow writes PNGs and
-Godot imports them as lossy textures at quality 0.70, keyword icons lossless; pack images become lossy with a 640 px
+The staging step shrinks pictures for phones (cards 256 px wide, relics/items 288, powers 224; Pillow writes PNGs and
+Godot imports them as lossy textures at quality 0.65, keyword icons lossless; pack images become lossy with a 640 px
 limit), which needs Pillow (`pip install pillow`). The game finds imported pictures with ResourceLoader
 (ArtFolder.is_imported). 0.31 packed them as plain "keep" files instead and a real phone showed no art at all. Pass `--full-art` to
 stage_project.py to keep the full pictures.
