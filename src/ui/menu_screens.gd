@@ -29,6 +29,9 @@ const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const StatIcon = preload("res://src/ui/stat_icon.gd")
+const ChampionGuide = preload("res://src/content/champion_guide.gd")
+const TouchInput = preload("res://src/ui/touch_input.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -592,7 +595,7 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 	elif double:
 		go = ui.start_mode.bind(mode_id, first, -1, champ, curses)
 	var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false, go, "")
-	w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
+	w.tooltip_text = (("Start as %s" % c["name"]) if why == "" else why) + "\n" + champion_summary(champ)
 	w.dim = why != ""
 	var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
 	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
@@ -609,6 +612,19 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 			dl.custom_minimum_size.x = 132
 			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
+
+# A champion's gameplan in a few lines (hover or long-press on the adventure champion choice).
+func champion_summary(champ) -> String:
+	var lines = []
+	var style = ChampionFilters.playstyle(db(), champ)
+	if style != "":
+		lines.append("%s: %s" % [ChampionFilters.label_of(style), ChampionFilters.hint_of(style)])
+	for step in ChampionGuide.level_steps(db(), champ).slice(0, 2):
+		lines.append("Level %d: %s" % [step["level"], step["text"]])
+	var names = ChampionGuide.keywords(db(), champ).slice(0, 5).map(func(k): return k["name"])
+	if not names.is_empty():
+		lines.append("Keywords: " + ", ".join(PackedStringArray(names)))
+	return "\n".join(PackedStringArray(lines))
 
 # ---------- run options: curses and a partner champion (src/adventure/run_extras.gd) ----------
 var chosen_curses = []   # curse ids for the next run (kept between screens)
@@ -728,11 +744,16 @@ class StarRow extends Control:
 			draw_polyline(pts, Color("#e2b85a") if i < filled else Color("#4a5280"), 1.2, true)
 
 # ---------- champions ----------
-var champion_tab = "relics"
+var champion_tab = "gameplan"
 
 func show_champions(champ_id = ""):
 	# Picking a champion (or changing a tab) rebuilds the page: the roster stays where it was scrolled to.
 	var keep = roster_scroll.scroll_vertical if ui.screen == "champions" and is_instance_valid(roster_scroll) else 0
+	# the same champion again (a tab, a relic slot, an upgrade): the details stay where they were scrolled to
+	var same = ui.screen == "champions" and (champ_id == "" or champ_id == selected_champion)
+	var keep_detail = detail_scroll.scroll_vertical if same and is_instance_valid(detail_scroll) else 0
+	if not same:
+		relic_pick_slot = -1
 	ui.screen = "champions"
 	if champ_id != "":
 		selected_champion = champ_id
@@ -753,7 +774,11 @@ func show_champions(champ_id = ""):
 	detail.add_theme_constant_override("separation", 12)
 	scroll.add_child(detail)
 	_champion_detail(detail, selected_champion)
+	detail_scroll = scroll
+	_restore_scroll(scroll, keep_detail)
 	ui.render_count += 1
+
+var detail_scroll = null   # the champion details' scroll list
 
 func _roster(cols, keep = 0):
 	var panel = PanelContainer.new()
@@ -1016,7 +1041,7 @@ func _champion_detail(box, id):
 	srow.add_theme_constant_override("separation", 14)
 	info.add_child(srow)
 	srow.add_child(StarRow.make(prog().stars(id), 6))
-	ui._add_label(srow, "%d fragments" % prog().currency(prog().currency_key(id, "fragments")), 13, UITheme.DIM)
+	_stat_chip(srow, "shard", str(prog().currency(prog().currency_key(id, "fragments"))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
 	var crow = HBoxContainer.new()
 	crow.add_theme_constant_override("separation", 10)
 	info.add_child(crow)
@@ -1026,13 +1051,12 @@ func _champion_detail(box, id):
 		var ach = ui._add_button(crow, "Achievements %d / %d" % n, _show_champion_achievements.bind(id))
 		ach.tooltip_text = "This champion's achievements on the Quests screen"
 	var b = prog().start_bonuses(id)
-	ui._add_label(info, "Adventure bonuses: +%d Nexus  -  +%d gold  -  +%d healing  -  %d relic slot(s)%s" % [b["max_nexus"],
-		b["start_gold"], b["heal_bonus"], b["relic_slots"], " + signature" if prog().signature_owned(id) else ""], 12, UITheme.GOLD_DIM)
+	_bonus_chips(info, id, b)
 	# Tabs
 	var tabs = HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 4)
 	box.add_child(tabs)
-	for t in [["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"], ["journey", "Journey"], ["marks", "Marks"]]:
+	for t in [["gameplan", "Gameplan"], ["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"], ["journey", "Journey"], ["marks", "Marks"]]:
 		UITheme.tab(ui._add_button(tabs, t[1], _on_champion_tab.bind(id, t[0])), champion_tab == t[0]).custom_minimum_size = Vector2(0, 36)
 	var body_panel = PanelContainer.new()
 	body_panel.name = "ChampionTabBody"
@@ -1051,6 +1075,9 @@ func _champion_detail(box, id):
 				var lab = ui._add_label(r, "LV %d" % int(e["level"]), 13)
 				UITheme.heading(lab, 13, UITheme.GOLD if got else UITheme.FAINT, 1, 800)
 				lab.custom_minimum_size.x = 56
+				lab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				var ic = _reward_icon(r, e.get("reward", {}))
+				ic.modulate = Color.WHITE if got else Color(1, 1, 1, 0.45)
 				ui._add_label(r, prog().reward_text(id, e), 13, UITheme.TEXT if got else UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		"deck":
 			var counts = {}
@@ -1075,8 +1102,10 @@ func _champion_detail(box, id):
 			_journey_tab(body, id)
 		"marks":
 			_marks_tab(body, id)
-		_:
+		"relics":
 			_relic_tab(body, id)
+		_:
+			_gameplan_tab(body, id)
 
 # Champion Journey (src/progression/journeys.gd): the champion's story legs, what each pays the first time,
 # and a button to set out on the next open one.
@@ -1170,50 +1199,262 @@ func _on_champion_tab(id, tab):
 	champion_tab = tab
 	show_champions(id)
 
+# ---------- small icon helpers (src/ui/stat_icon.gd draws the symbols) ----------
+# An icon and a value side by side, with an explanation on hover (PC) and on long-press (phone).
+func _stat_chip(parent, kind, value, tip):
+	var p = PanelContainer.new()
+	p.name = "Chip_" + kind
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.04, 0.12, 0.7)
+	sb.border_color = Color(StatIcon.COLOURS.get(kind, UITheme.GOLD), 0.55)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(12)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 10
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	p.add_theme_stylebox_override("panel", sb)
+	p.tooltip_text = tip
+	parent.add_child(p)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(row)
+	row.add_child(StatIcon.make(kind, 18))
+	var l = ui._add_label(row, value, 13, UITheme.TEXT)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+# What the champion's levels and stars add to every adventure, as icons with numbers.
+func _bonus_chips(parent, id, b):
+	var row = HFlowContainer.new()
+	row.name = "AdventureBonuses"
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 6)
+	parent.add_child(row)
+	var cap = ui._add_label(row, "EVERY ADVENTURE", 11)
+	UITheme.caption(cap)
+	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_stat_chip(row, "heart", "+%d" % int(b["max_nexus"]), "+%d max Nexus health in every adventure" % int(b["max_nexus"]))
+	_stat_chip(row, "coin", "+%d" % int(b["start_gold"]), "Start every adventure with %d more gold" % int(b["start_gold"]))
+	_stat_chip(row, "heal", "+%d" % int(b["heal_bonus"]), "Healers and rests heal %d more" % int(b["heal_bonus"]))
+	var sig = prog().signature_owned(id)
+	_stat_chip(row, "gem", "%d%s" % [int(b["relic_slots"]), " + 1" if sig else ""],
+		"%d relic slot%s%s" % [int(b["relic_slots"]), "" if int(b["relic_slots"]) == 1 else "s", " plus the signature slot" if sig else ""])
+	if int(b.get("rerolls", 0)) > 0:
+		_stat_chip(row, "reroll", str(int(b["rerolls"])), "%d reward reroll%s per adventure" % [int(b["rerolls"]), "" if int(b["rerolls"]) == 1 else "s"])
+	if int(b.get("revives", 0)) > 0:
+		_stat_chip(row, "revive", str(int(b["revives"])), "%d revive%s: a lost battle can be fought again" % [int(b["revives"]), "" if int(b["revives"]) == 1 else "s"])
+
+# A relic's picture, square (relics without a picture show a drawn gem).
+func _relic_icon(parent, rid, side, faded = false):
+	var art = ArtFolder.find("relics", RelicRanks.base_of(rid))
+	var icon
+	if art == "":
+		icon = StatIcon.make("relic", side)
+	else:
+		icon = ui.CardWidget.new()
+		icon.custom_minimum_size = Vector2(side, side)
+		icon.setup({"art_only": true, "id": rid, "kind": "spell", "art_file": art})
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.name = "RelicIcon"
+	icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	if faded:
+		icon.modulate = Color(1, 1, 1, 0.35)
+	parent.add_child(icon)
+	return icon
+
+# A small square picture for a level reward: the relic, item or card it gives, else a drawn symbol.
+func _reward_icon(parent, reward, side = 34):
+	for rid in reward.get("relics", []):
+		if db().relics.has(rid):
+			return _relic_icon(parent, rid, side)
+	for pair in reward.get("items", []):
+		if typeof(pair) == TYPE_DICTIONARY and ArtFolder.find("items", str(pair.get("item", ""))) != "":
+			var w = ui.CardWidget.new()
+			w.custom_minimum_size = Vector2(side, side)
+			w.setup({"art_only": true, "id": pair["item"], "kind": "spell", "art_file": ArtFolder.find("items", str(pair["item"]))})
+			w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			w.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			parent.add_child(w)
+			return w
+	for cid in reward.get("cards", []):
+		if db().cards.has(cid) and db().art_file(cid) != "":
+			var w = ui.CardWidget.new()
+			w.custom_minimum_size = Vector2(side, side)
+			w.setup({"art_only": true, "id": cid, "kind": str(db().cards[cid].get("type", "spell")), "art_file": db().art_file(cid)})
+			w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			w.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			parent.add_child(w)
+			return w
+	var kind = "star"
+	for pair in [["max_nexus", "heart"], ["start_gold", "coin"], ["heal_bonus", "heal"], ["relic_slots", "gem"], ["rerolls", "reroll"],
+			["revives", "revive"], ["powers", "power"], ["items", "item"], ["cards", "card"], ["relics", "relic"]]:
+		if reward.has(pair[0]):
+			kind = pair[1]
+			break
+	var holder = CenterContainer.new()
+	holder.custom_minimum_size = Vector2(side, side)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(holder)
+	holder.add_child(StatIcon.make(kind, int(side * 0.7)))
+	return holder
+
+# ---------- Gameplan tab: how the champion plays (src/content/champion_guide.gd) ----------
+func _gameplan_tab(body, id):
+	body.name = "GameplanBody"
+	UITheme.caption(ui._add_label(body, "HOW TO PLAY", 13))
+	for line in ChampionGuide.plan(db(), id):
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		body.add_child(row)
+		var ic = StatIcon.make(line["icon"], 22)
+		ic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(ic)
+		var col = VBoxContainer.new()
+		col.add_theme_constant_override("separation", 0)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(col)
+		UITheme.heading(ui._add_label(col, str(line["title"]).to_upper(), 13), 13, UITheme.GOLD_BRIGHT, 1, 700)
+		var t = ui._add_label(col, str(line["text"]), 13, UITheme.TEXT)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var kws = ChampionGuide.keywords(db(), id)
+	if not kws.is_empty():
+		UITheme.caption(ui._add_label(body, "KEYWORDS", 13))
+		var grid = HFlowContainer.new()
+		grid.name = "ChampionKeywords"
+		grid.add_theme_constant_override("h_separation", 10)
+		grid.add_theme_constant_override("v_separation", 10)
+		body.add_child(grid)
+		for kw in kws:
+			_keyword_tile(grid, kw)
+	# the champion and each levelled form, small, with full text on hover / long-press
+	var forms = ChampionGuide.forms(db(), id)
+	if forms.size() > 1:
+		UITheme.caption(ui._add_label(body, "CHAMPION FORMS", 13))
+		var flow = HFlowContainer.new()
+		flow.name = "ChampionForms"
+		flow.add_theme_constant_override("h_separation", 12)
+		flow.add_theme_constant_override("v_separation", 8)
+		body.add_child(flow)
+		for f in forms:
+			var holder = VBoxContainer.new()
+			holder.add_theme_constant_override("separation", 2)
+			flow.add_child(holder)
+			var w = ui._card_widget(holder, ui._card_info(f[0]), "none", Vector2(112, 156), false, func(): pass, CardView.card_info(db(), f[0]))
+			w.tooltip_text = CardView.card_info(db(), f[0])
+			var lv = ui._add_label(holder, "LEVEL %d" % int(f[1]), 11)
+			UITheme.heading(lv, 11, UITheme.GOLD_DIM, 2, 700)
+			lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var d = ChampionGuide.deck_summary(db(), id)
+	if d["cards"] > 0:
+		UITheme.caption(ui._add_label(body, "STARTING DECK AT A GLANCE", 13))
+		var row = HFlowContainer.new()
+		row.name = "DeckGlance"
+		row.add_theme_constant_override("h_separation", 8)
+		row.add_theme_constant_override("v_separation", 6)
+		body.add_child(row)
+		_stat_chip(row, "card", "%d cards" % d["cards"], "Cards in the starting deck")
+		_stat_chip(row, "unit", "%d units" % d["units"], "Units and champions")
+		_stat_chip(row, "spell", "%d spells" % d["spells"], "Spells")
+		if d["other"] > 0:
+			_stat_chip(row, "item", "%d other" % d["other"], "Landmarks and equipment")
+		_stat_chip(row, "coin", "avg cost %.1f" % d["avg_cost"], "Average mana cost")
+
+# One keyword: its icon, name, how many starting cards use it, and its rules text.
+func _keyword_tile(parent, kw):
+	var p = PanelContainer.new()
+	p.name = "Keyword_" + str(kw["id"]).replace(":", "_")
+	p.custom_minimum_size.x = 300
+	var sb = UITheme.glass(false, 8)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	if kw.get("harmful", false):
+		sb.border_color = Color(UITheme.BAD, 0.45)
+	p.add_theme_stylebox_override("panel", sb)
+	parent.add_child(p)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	p.add_child(row)
+	var tex = ui.CardWidget.texture(ArtFolder.keyword_icon(kw["id"]))
+	if tex != null:
+		var icon = TextureRect.new()
+		icon.name = "KeywordIcon"
+		icon.texture = tex
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(40, 40)
+		icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(icon)
+	else:
+		row.add_child(StatIcon.make("spark", 32))
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 2)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	col.add_child(head)
+	UITheme.heading(ui._add_label(head, str(kw["name"]).to_upper(), 13), 13, UITheme.GOLD, 2, 700)
+	var where = "CHAMPION" if kw["on_champion"] and int(kw["cards"]) == 0 else ("CHAMPION + %d CARDS" % int(kw["cards"]) if kw["on_champion"] else "%d CARDS" % int(kw["cards"]))
+	var tag = ui._add_label(head, where, 10, UITheme.DIM)
+	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tag.tooltip_text = "Used by the champion and %d starting cards" % int(kw["cards"]) if kw["on_champion"] else "Used by %d starting cards" % int(kw["cards"])
+	var t = ui._add_label(col, str(kw["text"]), 12, UITheme.TEXT)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.custom_minimum_size.x = 230
+
+# ---------- Relics tab: slots, the relic picker, saved builds and the inventory ----------
+var relic_pick_slot = -1    # the slot whose relic picker is open (-1: none)
+var relic_pick_focus = ""   # the relic shown in the picker's detail panel
+var relic_picker = null     # the open picker panel (tests read it)
+
 func _relic_tab(body, id):
 	var slots = prog().loadout(id)
-	var slot_row = HBoxContainer.new()
-	slot_row.add_theme_constant_override("separation", 12)
+	if relic_pick_slot >= slots.size():
+		relic_pick_slot = -1
+	var slot_row = HFlowContainer.new()
+	slot_row.name = "RelicSlots"
+	slot_row.add_theme_constant_override("h_separation", 12)
+	slot_row.add_theme_constant_override("v_separation", 12)
 	body.add_child(slot_row)
 	_signature_slot(slot_row, id)
 	for i in range(3):
 		var panel = PanelContainer.new()
-		panel.custom_minimum_size = Vector2(205, 120)
+		panel.name = "RelicSlot%d" % i
+		panel.custom_minimum_size = Vector2(240, 150)
+		panel.add_theme_stylebox_override("panel", UITheme.glass(relic_pick_slot == i, 8))
 		slot_row.add_child(panel)
 		var v = VBoxContainer.new()
+		v.add_theme_constant_override("separation", 6)
 		panel.add_child(v)
 		UITheme.caption(ui._add_label(v, "SLOT %d" % (i + 1), 12))
 		if i >= slots.size():
-			ui._add_label(v, "Unlocks at a higher level.", 13, UITheme.FAINT)
+			var lrow = HBoxContainer.new()
+			lrow.add_theme_constant_override("separation", 8)
+			v.add_child(lrow)
+			lrow.add_child(StatIcon.make("lock", 22))
+			ui._add_label(lrow, "Unlocks at a higher level.", 13, UITheme.FAINT)
 			continue
-		var pick = OptionButton.new()
-		pick.fit_to_longest_item = false
-		pick.clip_text = true
-		pick.add_item("(empty)")
-		pick.set_item_metadata(0, "")
-		var options = [""]
-		for rid in _relic_ids():
-			if rid != slots[i] and prog().why_cannot_equip(id, i, rid) != "":
-				continue
-			pick.add_item(db().relics[rid]["name"])
-			pick.set_item_metadata(pick.item_count - 1, rid)
-			options.append(rid)
-		pick.select(max(0, options.find(slots[i])))
-		pick.item_selected.connect(_on_relic_picked.bind(id, i, pick))
-		v.add_child(pick)
 		if slots[i] != "":
-			var r = db().ability_source(prog().ranked_relic(slots[i]))
-			var rrow = HBoxContainer.new()
-			rrow.add_theme_constant_override("separation", 8)
-			v.add_child(rrow)
-			var icon = ui.CardWidget.new()
-			icon.custom_minimum_size = Vector2(52, 52)
-			icon.setup({"art_only": true, "id": slots[i], "kind": "spell", "art_file": ArtFolder.find("relics", slots[i])})
-			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			rrow.add_child(icon)
-			var rt = ui._add_label(rrow, r["text"], 12, RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
-			rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_relic_face(v, slots[i])
+		else:
+			ui._add_label(v, "Empty. Choose a relic to take into every adventure.", 12, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var brow = HBoxContainer.new()
+		brow.add_theme_constant_override("separation", 8)
+		v.add_child(brow)
+		var choose = ui._add_button(brow, "Close" if relic_pick_slot == i else ("Change" if slots[i] != "" else "Choose relic"), _on_relic_slot.bind(id, i))
+		choose.name = "ChooseRelic%d" % i
+		if slots[i] == "" and relic_pick_slot != i:
+			UITheme.primary(choose)
+		if slots[i] != "":
+			var rm = ui._add_button(brow, "Remove", _on_relic_set.bind(id, i, ""))
+			rm.name = "RemoveRelic%d" % i
+	if relic_pick_slot >= 0:
+		_relic_picker(body, id, relic_pick_slot)
 	_relic_set_lines(body, prog().equipped_relics(id))
 	_builds_section(body, id)
 	UITheme.caption(ui._add_label(body, "RELIC INVENTORY", 13))
@@ -1221,15 +1462,22 @@ func _relic_tab(body, id):
 		ui._add_label(body, "No relics yet. Bosses and some rewards give relics; champion levels unlock signature relics.", 13, UITheme.DIM)
 	if not _relic_ids().is_empty():
 		ui._add_label(body, "Upgrade a relic to raise its numbers for every champion. A relic you find again turns into wild fragments and gemstones.", 12, UITheme.FAINT)
-	for rid in _relic_ids():
+	for rid in _sorted_relics(_relic_ids()):
 		var rank = prog().relic_rank(rid)
 		var r = db().ability_source(prog().ranked_relic(rid))
 		var line = HBoxContainer.new()
+		line.name = "Inventory_" + rid.replace(":", "_")
 		line.add_theme_constant_override("separation", 10)
 		body.add_child(line)
-		var l = ui._add_label(line, "%s   -   %s" % [r["name"] if rank > 1 else r["name"] + " " + RelicRanks.numeral(1), r["text"]], 13)
-		l.add_theme_color_override("font_color", RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT))
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_relic_icon(line, rid, 44)
+		var col = VBoxContainer.new()
+		col.add_theme_constant_override("separation", 0)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(col)
+		var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
+		var title = ui._add_label(col, "%s  -  %s" % [(r["name"] if rank > 1 else r["name"] + " " + RelicRanks.numeral(1)), str(r.get("rarity", "common")).capitalize()], 13)
+		UITheme.heading(title, 13, colour, 1, 700)
+		var l = ui._add_label(col, r["text"], 12, UITheme.TEXT)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if rank < prog().max_relic_rank():
 			var cost = prog().relic_upgrade_cost(rid)
@@ -1237,39 +1485,222 @@ func _relic_tab(body, id):
 			var b = ui._add_button(line, "Upgrade to %s" % RelicRanks.numeral(rank + 1), _on_upgrade_relic.bind(id, rid))
 			b.name = "Upgrade_" + rid.replace(":", "_")
 			b.disabled = why != ""
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			var next = db().ability_source(RelicRanks.ranked_id(rid, rank + 1))
 			b.tooltip_text = "Costs %s.%s" % [", ".join(PackedStringArray(cost.keys().map(func(k): return "%d %s" % [int(cost[k]), CURRENCY_NAMES.get(k, k).to_lower()]))),
 				("\nNext: " + next["text"]) if next != null else ""] + ("\n" + why if why != "" else "")
 		else:
-			ui._add_label(line, "Max rank", 12, UITheme.GOLD_DIM)
+			ui._add_label(line, "Max rank", 12, UITheme.GOLD_DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+const RARITY_ORDER = ["legendary", "epic", "rare", "common"]
+
+func _sorted_relics(ids):
+	var out = ids.duplicate()
+	out.sort_custom(func(a, b):
+		var ra = RARITY_ORDER.find(str(db().relics[a].get("rarity", "common")))
+		var rb = RARITY_ORDER.find(str(db().relics[b].get("rarity", "common")))
+		if ra != rb:
+			return ra < rb
+		return str(db().relics[a]["name"]) < str(db().relics[b]["name"]))
+	return out
+
+# A relic in a slot: its picture, name, rarity and full text.
+func _relic_face(parent, rid, faded = false):
+	var r = db().ability_source(prog().ranked_relic(rid))
+	var row = HBoxContainer.new()
+	row.name = "RelicFace"
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+	_relic_icon(row, rid, 64, faded)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 2)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
+	var name = ui._add_label(col, str(r["name"]), 14)
+	UITheme.heading(name, 14, colour, 1, 700)
+	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var t = ui._add_label(col, str(r["text"]), 12, UITheme.TEXT)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.custom_minimum_size.x = 150
+	return row
+
+# The relic picker: every relic this slot can take as a picture tile. Tapping (or hovering on PC) a tile shows
+# its full effect, rarity and set in the panel above the tiles; "Equip" puts it in the slot.
+func _relic_picker(body, id, slot):
+	var panel = PanelContainer.new()
+	panel.name = "RelicPicker"
+	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 10, 8))
+	body.add_child(panel)
+	relic_picker = panel
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	var current = prog().loadout(id)[slot]
+	var choices = []
+	for rid in _sorted_relics(_relic_ids()):
+		if rid == current or prog().why_cannot_equip(id, slot, rid) == "" or prog().why_cannot_equip(id, slot, rid) == "That relic is already equipped.":
+			choices.append(rid)
+	v.add_child(UITheme.SectionTitle.new("Choose a relic for slot %d" % (slot + 1), "%d owned" % choices.size()))
+	if choices.is_empty():
+		ui._add_label(v, "No relics to choose from yet. Bosses and some rewards give relics.", 13, UITheme.DIM)
+		return
+	if not choices.has(relic_pick_focus):
+		relic_pick_focus = current if current != "" else choices[0]
+	var detail = VBoxContainer.new()
+	detail.name = "RelicDetail"
+	v.add_child(detail)
+	ui._add_label(v, "Tap a relic to read what it does.", 11, UITheme.FAINT)
+	var flow = HFlowContainer.new()
+	flow.name = "RelicChoices"
+	flow.add_theme_constant_override("h_separation", 10)
+	flow.add_theme_constant_override("v_separation", 10)
+	v.add_child(flow)
+	var tiles = {}
+	for rid in choices:
+		tiles[rid] = _relic_tile(flow, id, slot, rid, current, detail, tiles)
+	_relic_detail(detail, id, slot, relic_pick_focus, current, tiles)
+
+# One relic tile: picture with a rarity-coloured frame and the name under it.
+func _relic_tile(flow, id, slot, rid, current, detail, tiles):
+	var r = db().ability_source(prog().ranked_relic(rid))
+	var b = Button.new()
+	b.name = "RelicChoice_" + rid.replace(":", "_")
+	b.custom_minimum_size = Vector2(104, 128)
+	b.tooltip_text = "%s (%s)\n%s" % [r["name"], str(r.get("rarity", "common")).capitalize(), r["text"]]
+	flow.add_child(b)
+	var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
+	_style_tile(b, colour, rid == relic_pick_focus)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_KEEP_SIZE, 6)
+	b.add_child(v)
+	var c = CenterContainer.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(c)
+	var icon = _relic_icon(c, rid, 64)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var n = ui._add_label(v, str(r["name"]), 11, colour)
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	n.max_lines_visible = 2
+	if rid == current:
+		var tag = ui._add_label(v, "EQUIPPED", 9, UITheme.GOLD)
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.pressed.connect(focus_relic.bind(id, slot, rid, detail, tiles))
+	b.mouse_entered.connect(func(): if not TouchInput.is_touch(): focus_relic(id, slot, rid, detail, tiles))
+	return b
+
+func _style_tile(b, colour, chosen):
+	var s = UITheme.box(Color(colour, 0.16) if chosen else Color(0.03, 0.05, 0.14, 0.85), colour if chosen else Color(colour, 0.35), 2 if chosen else 1, 8)
+	var h = s.duplicate()
+	h.border_color = colour
+	for st in ["normal", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, s)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("hover_pressed", h)
+
+# Show one relic in the picker's detail panel (no page rebuild, so the list stays where it was scrolled).
+func focus_relic(id, slot, rid, detail, tiles):
+	if not is_instance_valid(detail):
+		return
+	relic_pick_focus = rid
+	for k in tiles:
+		if is_instance_valid(tiles[k]):
+			_style_tile(tiles[k], RARITY_COLORS.get(db().relics[k].get("rarity", "common"), UITheme.TEXT), k == rid)
+	_relic_detail(detail, id, slot, rid, prog().loadout(id)[slot], tiles)
+
+func _relic_detail(detail, id, slot, rid, current, _tiles):
+	for k in detail.get_children():
+		detail.remove_child(k)
+		k.queue_free()
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	detail.add_child(row)
+	_relic_icon(row, rid, 96)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	var r = db().ability_source(prog().ranked_relic(rid))
+	var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
+	var name = ui._add_label(col, str(r["name"]).to_upper(), 18)
+	name.name = "RelicDetailName"
+	UITheme.heading(name, 18, colour, 2, 800)
+	var rank = prog().relic_rank(rid)
+	var sub = str(r.get("rarity", "common")).capitalize() + " relic" + ("  -  rank %s" % RelicRanks.numeral(rank) if rank > 1 else "")
+	var only = str(db().relics[rid].get("champion", ""))
+	if only != "" and db().champions.has(only):
+		sub += "  -  %s only" % db().champions[only]["name"].get_slice(",", 0)
+	ui._add_label(col, sub, 12, UITheme.DIM)
+	var t = ui._add_label(col, str(r["text"]), 14, UITheme.TEXT)
+	t.name = "RelicDetailText"
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var sets = RelicSets.describe(db(), rid)
+	if sets != "":
+		var sl = ui._add_label(col, sets, 12, UITheme.GOLD_DIM)
+		sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var brow = HBoxContainer.new()
+	brow.add_theme_constant_override("separation", 10)
+	col.add_child(brow)
+	var why = prog().why_cannot_equip(id, slot, rid)
+	if rid == current:
+		ui._add_label(brow, "In slot %d now." % (slot + 1), 13, UITheme.GOLD)
+	else:
+		var eq = UITheme.primary(ui._add_button(brow, "Equip in slot %d" % (slot + 1), _on_relic_set.bind(id, slot, rid)))
+		eq.name = "EquipRelic"
+		eq.disabled = why != ""
+		if why != "":
+			ui._add_label(brow, why, 12, UITheme.FAINT).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+func _on_relic_slot(id, slot):
+	relic_pick_slot = -1 if relic_pick_slot == slot else slot
+	relic_pick_focus = ""
+	show_champions(id)
+	if relic_pick_slot >= 0:
+		_scroll_to(detail_scroll, relic_picker)
+
+# Bring a part of the page into view once it has been laid out (the relic picker opens below the slots).
+func _scroll_to(sc, target):
+	if not is_instance_valid(sc) or not is_instance_valid(target) or not sc.is_inside_tree():
+		return
+	var tree = sc.get_tree()
+	await tree.process_frame
+	await tree.process_frame
+	if is_instance_valid(sc) and is_instance_valid(target):
+		sc.scroll_vertical = int(max(0.0, target.global_position.y - sc.global_position.y + sc.scroll_vertical - 150))
+
+func _on_relic_set(id, slot, rid):
+	var why = prog().why_cannot_equip(id, slot, rid)
+	ui.message = why
+	if why == "":
+		prog().equip_relic(id, slot, rid)
+		ui.saves.save(ui.PROFILE, ui.profile)
+		relic_pick_slot = -1
+		if rid != "":
+			ui.sfx("buy")
+	show_champions(id)
 
 # The signature slot: holds only this champion's signature relic, fills itself once the relic is owned, and can
 # be switched off (Progression.signature_on).
 func _signature_slot(slot_row, id):
 	var panel = PanelContainer.new()
 	panel.name = "SignatureSlot"
-	panel.custom_minimum_size = Vector2(205, 120)
+	panel.custom_minimum_size = Vector2(240, 150)
+	panel.add_theme_stylebox_override("panel", UITheme.glass(false, 8))
 	slot_row.add_child(panel)
 	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
 	UITheme.caption(ui._add_label(v, "SIGNATURE", 12))
 	var sig = prog().signature_relic(id)
 	if sig == "":
 		ui._add_label(v, "No signature relic.", 13, UITheme.FAINT)
 		return
-	var r = db().ability_source(prog().ranked_relic(sig))
-	var rrow = HBoxContainer.new()
-	rrow.add_theme_constant_override("separation", 8)
-	v.add_child(rrow)
-	var icon = ui.CardWidget.new()
-	icon.custom_minimum_size = Vector2(52, 52)
-	icon.setup({"art_only": true, "id": sig, "kind": "spell", "art_file": ArtFolder.find("relics", sig)})
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon.modulate = Color(1, 1, 1, 1) if prog().signature_on(id) else Color(1, 1, 1, 0.35)
-	rrow.add_child(icon)
-	var rt = ui._add_label(rrow, "%s\n%s" % [r["name"], r["text"]], 12, RARITY_COLORS.get(r.get("rarity", "epic"), UITheme.TEXT))
-	rt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_relic_face(v, sig, not prog().signature_on(id))
 	if not prog().signature_owned(id):
 		ui._add_label(v, prog().why_no_signature(id), 12, UITheme.FAINT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		return
@@ -1287,12 +1718,21 @@ func _on_signature_toggle(id, on):
 func _relic_set_lines(body, equipped):
 	var sets = RelicSets.progress(db(), equipped)
 	for st in sets:
-		var lines = []
+		var row = HBoxContainer.new()
+		row.name = "RelicSet"
+		row.add_theme_constant_override("separation", 10)
+		body.add_child(row)
+		row.add_child(StatIcon.make("gem", 20, UITheme.GOLD if st["active"] else UITheme.DIM))
+		var col = VBoxContainer.new()
+		col.add_theme_constant_override("separation", 0)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(col)
+		UITheme.heading(ui._add_label(col, "SET: %s  %d / %d" % [st["name"].to_upper(), int(st["have"]), int(st["size"])], 12), 12,
+			UITheme.GOLD if st["active"] else UITheme.DIM, 1, 700)
 		for b in st["bonuses"]:
-			lines.append("%s(%d) %s" % ["" if b["active"] else "- ", int(b["count"]), b["text"]])
-		var l = ui._add_label(body, "SET %s  %d/%d:  %s" % [st["name"].to_upper(), int(st["have"]), int(st["size"]), "   ".join(PackedStringArray(lines))],
-			12, UITheme.GOLD if st["active"] else UITheme.DIM)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			var l = ui._add_label(col, "%s %d relics: %s" % ["ON" if b["active"] else "-", int(b["count"]), b["text"]], 12,
+				UITheme.TEXT if b["active"] else UITheme.FAINT)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 # Saved relic builds: name the current loadout and switch between builds outside an adventure.
 func _builds_section(body, id):
@@ -1357,15 +1797,6 @@ func _on_upgrade_relic(champ_id, relic_id):
 		ui.sfx("buy")
 		ui.message = "%s upgraded." % db().relics[relic_id]["name"]
 		ui.save_profile()
-	show_champions(champ_id)
-
-func _on_relic_picked(index, champ_id, slot, pick):
-	var rid = pick.get_item_metadata(index)
-	var why = prog().why_cannot_equip(champ_id, slot, rid)
-	ui.message = why
-	if why == "":
-		prog().equip_relic(champ_id, slot, rid)
-		ui.saves.save(ui.PROFILE, ui.profile)
 	show_champions(champ_id)
 
 # ---------- quests, challenges and achievements ----------
