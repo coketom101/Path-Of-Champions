@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_tear_bottle",
+      "name": "Mourner's Tear Bottle",
+      "rarity": "epic",
+      "text": "Aisling only. When a Wail ally dies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:wail"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_aisling"
+    },
+    {
+      "id": "beyond:relic_chapel_bell",
+      "name": "Little Chapel Bell",
+      "rarity": "epic",
+      "text": "Lucan only. Round Start: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_lucan"
+    },
+    {
+      "id": "beyond:relic_shiny_button",
+      "name": "Shiny Brass Button",
+      "rarity": "epic",
+      "text": "Nell only. When an enemy dies, heal your Nexus 1 (twice a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "champion": "beyond:champ_nell"
+    },
+    {
+      "id": "beyond:relic_moss_covered_wing",
+      "name": "Moss-Covered Wing",
+      "rarity": "epic",
+      "text": "Grimwald only. When an ally blocks, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_grimwald"
+    }
+  ]
+}

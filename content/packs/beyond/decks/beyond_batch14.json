@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_linnet",
+      "name": "the Dollmaker (starter)",
+      "champion": "beyond:linnet",
+      "format": "starter",
+      "cards": {
+        "beyond:linnet": 2,
+        "beyond:seamstress": 3,
+        "beyond:gift_box": 3,
+        "beyond:doll_collector": 3,
+        "beyond:marionette": 3,
+        "beyond:porcelain_guard": 2,
+        "beyond:music_box": 1,
+        "beyond:dolls_tea_party": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_thale",
+      "name": "the Inspector (starter)",
+      "champion": "beyond:thale",
+      "format": "starter",
+      "cards": {
+        "beyond:thale": 2,
+        "beyond:constable": 3,
+        "beyond:magnifying_glass": 3,
+        "beyond:bloodhound": 3,
+        "beyond:night_watchman": 3,
+        "beyond:consulting_detective": 2,
+        "beyond:case_room": 1,
+        "beyond:the_reveal": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_edmund",
+      "name": "the Wolf of Ashmoor (starter)",
+      "champion": "beyond:edmund",
+      "format": "starter",
+      "cards": {
+        "beyond:edmund": 2,
+        "beyond:moonstruck_villager": 3,
+        "beyond:moor_hound": 3,
+        "beyond:silver_scratch": 3,
+        "beyond:gnarled_stalker": 3,
+        "beyond:pack_alpha": 2,
+        "beyond:full_moon": 1,
+        "beyond:howl_at_the_moon": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

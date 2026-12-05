@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_aisling",
+      "name": "Aisling",
+      "card": "beyond:aisling",
+      "region": "The Gaslit Veil",
+      "homeland": "Blackwater Bog",
+      "description": "Aisling sings for the dying, as she has for three hundred years. When her voice rises over the bog, the living lock their doors, and anything that meant them harm is found in the morning with its ears ringing.",
+      "playstyle": "aggro",
+      "themes": [
+        "death",
+        "sacrifice"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_aisling",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_tear_bottle",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:keening_spirit",
+        "beyond:final_lament"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:keening_spirit",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Keening Spirits start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:wailing_wraith"
+            ]
+          },
+          "text": "Add a Wailing Wraith to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:final_lament",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Final Laments start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_tear_bottle"
+            ]
+          },
+          "text": "Unlock the Mourner's Tear Bottle relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:graveyard_mourner",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Graveyard Mourners start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:aisling",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:keening_night",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Keening Nights start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:grieving_widow",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Grieving Widows start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_lucan",
+      "name": "Lucan Ashby",
+      "card": "beyond:lucan",
+      "region": "The Gaslit Veil",
+      "homeland": "Moorside Chapel",
+      "description": "Father Lucan has driven spirits out of manors, mills and one very stubborn piano. He carries a candle, a bell and a book, and he has only needed the book twice.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_lucan",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_chapel_bell",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:candle_bearer",
+        "beyond:holy_water"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:candle_bearer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Candle Bearers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:witch_finder"
+            ]
+          },
+          "text": "Add a Witch-Finder to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:holy_water",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Holy Waters start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_chapel_bell"
+            ]
+          },
+          "text": "Unlock the Little Chapel Bell relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:novice_exorcist",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Novice Exorcists start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lucan",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:holy_water",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Holy Waters start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:bell_ringer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bell Ringers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_nell",
+      "name": "Nell Blackwing",
+      "card": "beyond:nell",
+      "region": "The Gaslit Veil",
+      "homeland": "The Old Rookery",
+      "description": "Nell lives in the bell tower with four hundred crows, and every one of them knows her name. They bring her buttons, keys and secrets, and they always know, a little before anyone else, where something is about to die.",
+      "playstyle": "tempo",
+      "themes": [
+        "growth",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_nell",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_shiny_button",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:carrion_crow",
+        "beyond:peck_the_eyes"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:carrion_crow",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Carrion Crows start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:crow_swarm"
+            ]
+          },
+          "text": "Add a Crow Swarm to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:peck_the_eyes",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pecks start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_shiny_button"
+            ]
+          },
+          "text": "Unlock the Shiny Brass Button relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:raven_familiar",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Raven Familiars start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:nell",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:unkindness_of_ravens",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Unkindnesses of Ravens start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:churchyard_raven",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Churchyard Ravens start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_grimwald",
+      "name": "Grimwald",
+      "card": "beyond:grimwald",
+      "region": "The Gaslit Veil",
+      "homeland": "St. Ives-under-Fog",
+      "description": "Grimwald has crouched on the cathedral roof for six hundred years, watching the city sleep. He has never once left his post, and nothing that crawls out of the fog has ever got past him.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_grimwald",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_moss_covered_wing",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:stone_imp",
+        "beyond:turn_to_stone"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:stone_imp",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Stone Imps start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:bell_tower_guardian"
+            ]
+          },
+          "text": "Add a Bell-Tower Guardian to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:turn_to_stone",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Turns to Stone start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_moss_covered_wing"
+            ]
+          },
+          "text": "Unlock the Moss-Covered Wing relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:grotesque",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Waterspout Grotesques start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:grimwald",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:turn_to_stone",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Turns to Stone start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:cathedral_sentinel",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Cathedral Sentinels start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

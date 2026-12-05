@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_linnet_1",
+      "name": "Wrapped with Care I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Gift Box in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gift_box"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_linnet"
+    },
+    {
+      "id": "beyond:star_linnet_2",
+      "name": "Stitched Together",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_linnet"
+    },
+    {
+      "id": "beyond:star_linnet_3",
+      "name": "Wrapped with Care III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Gift Box and a Midnight Seamstress in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gift_box"
+            },
+            {
+              "op": "create",
+              "card": "beyond:seamstress"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_linnet"
+    },
+    {
+      "id": "beyond:star_linnet_4",
+      "name": "Old Grudges",
+      "rarity": "legendary",
+      "text": "Game Start: Cursed has already struck 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "curses",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_linnet"
+    },
+    {
+      "id": "beyond:star_linnet_5",
+      "name": "Pins and Needles",
+      "rarity": "legendary",
+      "text": "When an enemy Cursed Doll dies, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:cursed_doll"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_linnet"
+    },
+    {
+      "id": "beyond:star_linnet_6",
+      "name": "A Doll for Every Bed",
+      "rarity": "legendary",
+      "text": "Game Start: Give the enemy a Cursed Doll.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:cursed_doll",
+              "count": 1,
+              "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "dolls_gifted",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_linnet"
+    },
+    {
+      "id": "beyond:star_thale_1",
+      "name": "First Lead I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Night Constable in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:constable"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_thale"
+    },
+    {
+      "id": "beyond:star_thale_2",
+      "name": "Keen Eye",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_thale"
+    },
+    {
+      "id": "beyond:star_thale_3",
+      "name": "First Lead III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Night Constable and a Magnifying Glass in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:constable"
+            },
+            {
+              "op": "create",
+              "card": "beyond:magnifying_glass"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_thale"
+    },
+    {
+      "id": "beyond:star_thale_4",
+      "name": "Cold Case",
+      "rarity": "legendary",
+      "text": "Game Start: You've already gathered 1 Clue.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "clues",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_thale"
+    },
+    {
+      "id": "beyond:star_thale_5",
+      "name": "Elementary",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your strongest ally Clue.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:clue"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_thale"
+    },
+    {
+      "id": "beyond:star_thale_6",
+      "name": "The Usual Suspects",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_thale"
+    },
+    {
+      "id": "beyond:star_edmund_1",
+      "name": "Moonrise I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Moonstruck Villager in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:moonstruck_villager"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_edmund"
+    },
+    {
+      "id": "beyond:star_edmund_2",
+      "name": "Thick Hide",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_edmund"
+    },
+    {
+      "id": "beyond:star_edmund_3",
+      "name": "Moonrise III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Moonstruck Villager and a Silver Scratch in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:moonstruck_villager"
+            },
+            {
+              "op": "create",
+              "card": "beyond:silver_scratch"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_edmund"
+    },
+    {
+      "id": "beyond:star_edmund_4",
+      "name": "Old Scars",
+      "rarity": "legendary",
+      "text": "Game Start: Feral allies have already grown 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "frenzy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_edmund"
+    },
+    {
+      "id": "beyond:star_edmund_5",
+      "name": "Blood on the Moon",
+      "rarity": "legendary",
+      "text": "When an ally survives damage, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_edmund"
+    },
+    {
+      "id": "beyond:star_edmund_6",
+      "name": "The Hunt Begins",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_edmund"
+    }
+  ]
+}

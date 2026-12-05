@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_glass_eye",
+      "name": "Doll's Glass Eye",
+      "rarity": "epic",
+      "text": "Linnet only. When an enemy Cursed Doll dies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:cursed_doll"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_linnet"
+    },
+    {
+      "id": "beyond:relic_deerstalker",
+      "name": "Inspector's Pocket Watch",
+      "rarity": "epic",
+      "text": "Thale only. Game Start: You've gathered 2 Clues.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "clues",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_thale"
+    },
+    {
+      "id": "beyond:relic_silver_locket",
+      "name": "Silver Locket",
+      "rarity": "epic",
+      "text": "Edmund only. When an ally survives damage, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "champion": "beyond:champ_edmund"
+    }
+  ]
+}

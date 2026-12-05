@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_aisling",
+      "name": "the Keening Banshee (starter)",
+      "champion": "beyond:aisling",
+      "format": "starter",
+      "cards": {
+        "beyond:aisling": 2,
+        "beyond:keening_spirit": 3,
+        "beyond:graveyard_mourner": 3,
+        "beyond:final_lament": 3,
+        "beyond:grieving_widow": 3,
+        "beyond:wailing_wraith": 2,
+        "beyond:lonely_moor": 1,
+        "beyond:keening_night": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_lucan",
+      "name": "the Exorcist (starter)",
+      "champion": "beyond:lucan",
+      "format": "starter",
+      "cards": {
+        "beyond:lucan": 2,
+        "beyond:candle_bearer": 3,
+        "beyond:holy_water": 3,
+        "beyond:novice_exorcist": 3,
+        "beyond:bell_ringer": 3,
+        "beyond:witch_finder": 2,
+        "beyond:moorside_chapel": 1,
+        "beyond:rite_of_exorcism": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_nell",
+      "name": "the Crow Keeper (starter)",
+      "champion": "beyond:nell",
+      "format": "starter",
+      "cards": {
+        "beyond:nell": 2,
+        "beyond:carrion_crow": 3,
+        "beyond:peck_the_eyes": 3,
+        "beyond:raven_familiar": 3,
+        "beyond:churchyard_raven": 3,
+        "beyond:crow_swarm": 2,
+        "beyond:rookery": 1,
+        "beyond:unkindness_of_ravens": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_grimwald",
+      "name": "the Cathedral Gargoyle (starter)",
+      "champion": "beyond:grimwald",
+      "format": "starter",
+      "cards": {
+        "beyond:grimwald": 2,
+        "beyond:stone_imp": 3,
+        "beyond:grotesque": 3,
+        "beyond:turn_to_stone": 3,
+        "beyond:cathedral_sentinel": 3,
+        "beyond:bell_tower_guardian": 2,
+        "beyond:cathedral_roof": 1,
+        "beyond:dawn_of_stone": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

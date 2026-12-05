@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:wail",
+      "name": "Wail",
+      "text": "When I die, deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "wails",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:sanctify",
+      "name": "Sanctify",
+      "text": "When summoned: Silence the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "sanctified",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:carrion",
+      "name": "Carrion",
+      "text": "When an enemy dies, I get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "feasts",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:vigil",
+      "name": "Vigil",
+      "text": "When I block, I get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vigils",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
