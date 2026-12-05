@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "constellations": [
+    {
+      "id": "beyond:const_ulshen",
+      "name": "The Grey Envoy Path",
+      "champion": "beyond:champ_ulshen",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: First Contact I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_ulshen_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Careful Notes",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "beyond:star_ulshen_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: First Contact III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_ulshen_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Prior Visits",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "beyond:ulshen",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "beyond:star_ulshen_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Improved Copies",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "beyond:total_comprehension"
+            ],
+            "powers": [
+              "beyond:star_ulshen_5"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Perfect Recall",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_ulshen_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_war_banner"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "beyond:const_vrell",
+      "name": "The Hive Overmind Path",
+      "champion": "beyond:champ_vrell",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: First Brood I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_vrell_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Royal Jelly",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "beyond:star_vrell_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: First Brood III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_vrell_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Hive Memory",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "beyond:vrell",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "beyond:star_vrell_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Sting",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "beyond:swarm_mind"
+            ],
+            "powers": [
+              "beyond:star_vrell_5"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Endless Swarm",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_vrell_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_war_banner"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "beyond:const_aunee",
+      "name": "The Ascendant Path",
+      "champion": "beyond:champ_aunee",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: First Step I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_aunee_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Gentle Light",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "beyond:star_aunee_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: First Step III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_aunee_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Born Bright",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "beyond:aunee",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "beyond:star_aunee_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Rising",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "beyond:apotheosis"
+            ],
+            "powers": [
+              "beyond:star_aunee_5"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Starlit Host",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "beyond:star_aunee_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_war_banner"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -991,6 +991,16 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   prints, Met orreries, microscopes and astrolabes), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
 - Sims (Ashen Road L10, 60 runs; roster median 27): Kessa 27, Oxx 25, Vel-Orrun 22. Tests: tests/suites/worlds_beyond6.gd.
 
+## Worlds Beyond batch 7: The Starfall complete (2026-12-05, tools/beyond_batch7.py)
+- The last three Starfall champions (the set now has 10), each with its own pack keyword and tooltip:
+  Ul-Shen, the Cataloguer (Study: when summoned, create a copy of the strongest enemy in your hand),
+  Vrell, the Hive Queen (Hive drones: when one dies, every ally inherits its keywords),
+  Aunee, the Ascendant (Ascended: at Round End your strongest ally with 6+ Power ascends: Elusive and +0|+2).
+  No engine changes.
+- Art: 31 public-domain pictures (Blake engravings and wood engravings, Met insect studies and
+  Hoefnagel plates, Cleveland and AIC drawings, an Augsburg curiosity cabinet), rows in tools/art/beyond_art.json. No AI spend.
+- Sims (Ashen Road L10, 60 runs; roster median 27): Aunee 32, Ul-Shen 28, Vrell 25. Tests: tests/suites/worlds_beyond7.gd.
+
 ## Boss loot, relic sets, signature relic slot and Journey stories (2026-12-05, branch claude/project-thread-1skip3)
 - Boss loot: 18 legendary boss-only cards (2 per region, tools/boss_loot_batch1.py -> content/base/cards/boss_loot.json,
   card field `loot: true`). Every boss carries one under its deck (Combat side "bottom": appended after the shuffle, so it

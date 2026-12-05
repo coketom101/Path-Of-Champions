@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_ulshen_1",
+      "name": "First Contact I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Probe Drone in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:probe_drone"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen"
+    },
+    {
+      "id": "beyond:star_ulshen_2",
+      "name": "Careful Notes",
+      "rarity": "legendary",
+      "text": "Round End: If you've Studied 3 or more enemies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "studied",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen"
+    },
+    {
+      "id": "beyond:star_ulshen_3",
+      "name": "First Contact III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Probe Drone and a Sample Capsule in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:probe_drone"
+            },
+            {
+              "op": "create",
+              "card": "beyond:sample_capsule"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen"
+    },
+    {
+      "id": "beyond:star_ulshen_4",
+      "name": "Prior Visits",
+      "rarity": "legendary",
+      "text": "Game Start: You've already Studied 2 enemies.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen"
+    },
+    {
+      "id": "beyond:star_ulshen_5",
+      "name": "Improved Copies",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +1|+0 if you've Studied 5 or more enemies.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "studied",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen"
+    },
+    {
+      "id": "beyond:star_ulshen_6",
+      "name": "Perfect Recall",
+      "rarity": "legendary",
+      "text": "Round Start: The newest card in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ulshen"
+    },
+    {
+      "id": "beyond:star_vrell_1",
+      "name": "First Brood I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Spine Drone in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:spine_drone"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell"
+    },
+    {
+      "id": "beyond:star_vrell_2",
+      "name": "Royal Jelly",
+      "rarity": "legendary",
+      "text": "When you summon a Hive ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell"
+    },
+    {
+      "id": "beyond:star_vrell_3",
+      "name": "First Brood III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Spine Drone and a Carapace Drone in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:spine_drone"
+            },
+            {
+              "op": "create",
+              "card": "beyond:carapace_drone"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell"
+    },
+    {
+      "id": "beyond:star_vrell_4",
+      "name": "Hive Memory",
+      "rarity": "legendary",
+      "text": "Game Start: Allies have already inherited 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "inherited",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell"
+    },
+    {
+      "id": "beyond:star_vrell_5",
+      "name": "Sting",
+      "rarity": "legendary",
+      "text": "When a Hive ally dies, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell"
+    },
+    {
+      "id": "beyond:star_vrell_6",
+      "name": "Endless Swarm",
+      "rarity": "legendary",
+      "text": "Round Start: Summon a Spine Drone.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:spine_drone",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_vrell"
+    },
+    {
+      "id": "beyond:star_aunee_1",
+      "name": "First Step I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Star Acolyte in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:star_acolyte"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee"
+    },
+    {
+      "id": "beyond:star_aunee_2",
+      "name": "Gentle Light",
+      "rarity": "legendary",
+      "text": "When an ally Ascends, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "strongest_ally"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee"
+    },
+    {
+      "id": "beyond:star_aunee_3",
+      "name": "First Step III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Star Acolyte and a Lift Up in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:star_acolyte"
+            },
+            {
+              "op": "create",
+              "card": "beyond:lift_up"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee"
+    },
+    {
+      "id": "beyond:star_aunee_4",
+      "name": "Born Bright",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee"
+    },
+    {
+      "id": "beyond:star_aunee_5",
+      "name": "Rising",
+      "rarity": "legendary",
+      "text": "Round End: Your strongest ally Ascends if it has 6+ Power.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_ally"
+                  },
+                  "op": ">=",
+                  "right": 6
+                }
+              ],
+              "effects": [
+                {
+                  "op": "grant_keyword",
+                  "target": "strongest_ally",
+                  "keyword": "elusive",
+                  "duration": "permanent"
+                },
+                {
+                  "op": "grant_keyword",
+                  "target": "strongest_ally",
+                  "keyword": "beyond:ascended",
+                  "duration": "permanent"
+                },
+                {
+                  "op": "buff",
+                  "target": "strongest_ally",
+                  "power": 0,
+                  "health": 2,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "ascended",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee"
+    },
+    {
+      "id": "beyond:star_aunee_6",
+      "name": "Starlit Host",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aunee"
+    }
+  ]
+}

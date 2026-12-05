@@ -2631,6 +2631,316 @@
    "source": "The Metropolitan Museum of Art",
    "license": "CC0 1.0 (Open Access)",
    "page": "https://www.metmuseum.org/art/collection/search/207039"
+  },
+  {
+   "picture": "cards/beyond:ulshen",
+   "id": "beyond:ulshen",
+   "title": "Melancholy",
+   "artist": "Odilon Redon (French, 1840–1916)",
+   "date": "c. 1868",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1927.299"
+  },
+  {
+   "picture": "cards/beyond:ulshen_2",
+   "id": "beyond:ulshen_2",
+   "title": "He Fixed His Eyes on Me with an Expression That Was So Strange",
+   "artist": "Odilon Redon (French, 1840–1916); Auguste Clot (French, 1858–1936)",
+   "date": "1896",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1966.413.4"
+  },
+  {
+   "picture": "cards/beyond:ulshen_3",
+   "id": "beyond:ulshen_3",
+   "title": "The Chimera with Green Eyes Turns, Bays",
+   "artist": "Odilon Redon (French, 1840–1916); Becquet (French); Edmond Deman",
+   "date": "1888",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1927.477.8"
+  },
+  {
+   "picture": "cards/beyond:probe_drone",
+   "id": "beyond:probe_drone",
+   "title": "'The Man Sweeping the Interpreter's Parlour,' from Bunyan's Pilgrim's progress",
+   "artist": "William Blake English, 1757-1827",
+   "date": "1820–22",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/83881"
+  },
+  {
+   "picture": "cards/beyond:sample_capsule",
+   "id": "beyond:sample_capsule",
+   "title": "Vessel with a lid",
+   "artist": "",
+   "date": "ca. mid-1st millennium BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/327499"
+  },
+  {
+   "picture": "cards/beyond:xenologist",
+   "id": "beyond:xenologist",
+   "title": "An Emblem of Europe",
+   "artist": "Anonymous, British, 18th century",
+   "date": "September 4, 1798",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/357062"
+  },
+  {
+   "picture": "cards/beyond:grey_attendant",
+   "id": "beyond:grey_attendant",
+   "title": "The Book of Job: Pl. 13, Then the Lord answered Job out of the Whirlwind",
+   "artist": "William Blake (British, 1757–1827)",
+   "date": "1825",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1963.303.14"
+  },
+  {
+   "picture": "cards/beyond:archive_of_worlds",
+   "id": "beyond:archive_of_worlds",
+   "title": "Cabinet",
+   "artist": "Augsburg cabinetmakers (internal panels: Eger, Bohemia)",
+   "date": "c. 1640-50",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/34116"
+  },
+  {
+   "picture": "cards/beyond:total_comprehension",
+   "id": "beyond:total_comprehension",
+   "title": "Urizen",
+   "artist": "William Blake English, 1757-1827",
+   "date": "1794",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/151451"
+  },
+  {
+   "picture": "cards/beyond:vrell",
+   "id": "beyond:vrell",
+   "title": "Insects and the Head of a Wind God",
+   "artist": "Joris Hoefnagel",
+   "date": "ca. 1590–1600",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/335631"
+  },
+  {
+   "picture": "cards/beyond:vrell_2",
+   "id": "beyond:vrell_2",
+   "title": "Dragonfly brooch",
+   "artist": "Edgar Bense",
+   "date": "ca. 1890",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/770198"
+  },
+  {
+   "picture": "cards/beyond:vrell_3",
+   "id": "beyond:vrell_3",
+   "title": "Still Life with Flowers, a Snail and Insects",
+   "artist": "Joris Hoefnagel",
+   "date": "1589",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/382608"
+  },
+  {
+   "picture": "cards/beyond:spine_drone",
+   "id": "beyond:spine_drone",
+   "title": "A Dragonfly",
+   "artist": "Nicolaas Struyk",
+   "date": "early 18th–mid 18th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/400114"
+  },
+  {
+   "picture": "cards/beyond:carapace_drone",
+   "id": "beyond:carapace_drone",
+   "title": "Insects, Butterflies, and a Dragonfly",
+   "artist": "Jan van Kessel",
+   "date": "1662",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/366820"
+  },
+  {
+   "picture": "cards/beyond:leech_drone",
+   "id": "beyond:leech_drone",
+   "title": "Studies of Insects",
+   "artist": "Johannes Bronckhorst (Netherlands, 1648–1727)",
+   "date": "c. 1665–1727",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2022.9"
+  },
+  {
+   "picture": "cards/beyond:brute_drone",
+   "id": "beyond:brute_drone",
+   "title": "Three Butterflies and a Wasp",
+   "artist": "Wenceslaus Hollar",
+   "date": "1646",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/361547"
+  },
+  {
+   "picture": "cards/beyond:pheromone_call",
+   "id": "beyond:pheromone_call",
+   "title": "Dragonfly amulet",
+   "artist": "",
+   "date": "ca. 1981–1640 B.C.",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/560893"
+  },
+  {
+   "picture": "cards/beyond:brood_spire",
+   "id": "beyond:brood_spire",
+   "title": "Archaic Bee-Hive Huts, from the Habitations of Man series (N113) issued by W. Duke, Sons & Co. to promote Honest Long Cut Smoking and Chewing Tobacco",
+   "artist": "The Giles Company",
+   "date": "1890",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/644016"
+  },
+  {
+   "picture": "cards/beyond:swarm_mind",
+   "id": "beyond:swarm_mind",
+   "title": "Blackwork Designs with Birds and Insects, Plate 2 from a Series of Blackwork Ornaments combined with figures, birds, animals and flowers",
+   "artist": "Meinert Gelijs",
+   "date": "after 1622",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/813871"
+  },
+  {
+   "picture": "cards/beyond:aunee",
+   "id": "beyond:aunee",
+   "title": "St. Matthew",
+   "artist": "William Blake (British, 1757–1827)",
+   "date": "1799",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2017.4"
+  },
+  {
+   "picture": "cards/beyond:aunee_2",
+   "id": "beyond:aunee_2",
+   "title": "Clarence's Dream (Shakespeare, Richard III, Act 1, Scene 4)",
+   "artist": "William Blake",
+   "date": "1774",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/383681"
+  },
+  {
+   "picture": "cards/beyond:aunee_3",
+   "id": "beyond:aunee_3",
+   "title": "Noah: The Eve of the Deluge",
+   "artist": "John Linnell (British, 1792–1882)",
+   "date": "1848",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1972.119"
+  },
+  {
+   "picture": "cards/beyond:star_acolyte",
+   "id": "beyond:star_acolyte",
+   "title": "Thenot Remonstrates with Colinet, Lightfoot in Background, from The Pastorals of Virgil",
+   "artist": "William Blake English, 1757-1827",
+   "date": "1821",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/18282"
+  },
+  {
+   "picture": "cards/beyond:lift_up",
+   "id": "beyond:lift_up",
+   "title": "A Rolling Stone is Ever Bare of Moss, from The Pastorals of Virgil",
+   "artist": "William Blake English, 1757-1827",
+   "date": "1821",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/18303"
+  },
+  {
+   "picture": "cards/beyond:radiant_pilgrim",
+   "id": "beyond:radiant_pilgrim",
+   "title": "Colinet's Journey: Milestone Marked LXII Miles to London, from The Pastorals of Virgil",
+   "artist": "William Blake English, 1757-1827",
+   "date": "1821",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/18300"
+  },
+  {
+   "picture": "cards/beyond:choir_of_light",
+   "id": "beyond:choir_of_light",
+   "title": "The Pastorals of Virgil, Eclogue I: The Shepherd Chases away a Wolf",
+   "artist": "William Blake (British, 1757–1827)",
+   "date": "1821",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1934.146"
+  },
+  {
+   "picture": "cards/beyond:pillar_of_dawn",
+   "id": "beyond:pillar_of_dawn",
+   "title": "Colinet Departs in Sorrow: Riven Trunk at Right, from The Pastorals of Virgil",
+   "artist": "William Blake English, 1757-1827",
+   "date": "1821",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/18310"
+  },
+  {
+   "picture": "cards/beyond:apotheosis",
+   "id": "beyond:apotheosis",
+   "title": "The Book of Job: Pl. 16, Thou hast fulfilled the Judgment of the Wicked",
+   "artist": "William Blake (British, 1757–1827)",
+   "date": "1825",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1963.303.17"
+  },
+  {
+   "picture": "relics/beyond:relic_listening_shell",
+   "id": "beyond:relic_listening_shell",
+   "title": "Wasp Earring with Yellow Stone",
+   "artist": "",
+   "date": "8th–12th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/64358"
+  },
+  {
+   "picture": "relics/beyond:relic_queens_comb",
+   "id": "beyond:relic_queens_comb",
+   "title": "Small Bell of Beehive Shape.",
+   "artist": "",
+   "date": "500 BCE–300 CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/37729"
+  },
+  {
+   "picture": "relics/beyond:relic_halo_shard",
+   "id": "beyond:relic_halo_shard",
+   "title": "Figural Pendant",
+   "artist": "",
+   "date": "1–800 CE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2015.1"
   }
  ]
 }

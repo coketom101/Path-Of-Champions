@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:study",
+      "name": "Study",
+      "text": "When summoned: create a copy of the strongest enemy in your hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:hive",
+      "name": "Hive",
+      "text": "When a Hive ally dies and Vrell is on your side, every ally inherits its keywords.",
+      "abilities": []
+    },
+    {
+      "id": "beyond:ascended",
+      "name": "Ascended",
+      "text": "Risen into starlight: this unit has Elusive and got +0|+2 when it Ascended.",
+      "abilities": []
+    }
+  ]
+}
