@@ -1486,3 +1486,16 @@ and icons; nothing copied.
 - Tests: tests/suites/fullscreen_map_pan.gd (defaults and migration, screen shapes, keys, pan/zoom/drag/pinch rules,
   follow and Back to me, the shop's structure); settings.gd and astral_screens.gd updated.
 
+## Champion in hand from level 15 (polish thread, 2026-12-05)
+- Thomas asked to check "the power that starts you off with a champion in hand" on the levels. Found: no level gave
+  it. It only existed as a star power (drawn at Game Start), for 59 of the 130 champions: 39 base champions at 5
+  stars and one at 3, the three Astralab champions, 16 Expansion 1 champions at 5 stars and one at 3. All 60 Worlds
+  Beyond champions and ten Expansion 1 champions (Gilda, Peregrine, Agathe, Dorrit, Wenna, Corisande, Tessaly, Sabine,
+  Kesh, Almer) never got it.
+- Now a level reward: the default level track (base:default_levels, used by every bundled champion and by studio
+  champions) gives the power Champion's Call (base:power_champions_call, content/base/powers/level_powers.json) at
+  level 15 (Thomas chose level 15 over level 5 on a decision card, so the power jump comes later). At the start of round 1 it draws a champion from your deck unless one is already in your hand, so it adds
+  nothing on top of a star power that already drew one (no second copy at 5 stars) and never draws again later.
+- Engine: draw takes "unless_in_hand" (with "champion": true the draw is skipped while a champion is in hand).
+- Tests: tests/suites/champion_in_hand.gd (draws the champion, no second copy, once per battle, every bundled
+  champion gets it at level 15 and it works with its own starting deck, the level screen names it).

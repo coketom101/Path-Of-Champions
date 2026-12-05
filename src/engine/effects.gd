@@ -350,6 +350,10 @@ static func run(c, effect, ctx, depth = 0):
 		"draw":
 			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
 			var who = 1 - p if effect.get("side", "own") == "enemy" else p
+			# unless_in_hand: nothing is drawn when a champion card is already in that hand (the level reward
+			# "start with your champion in hand" must not add a second copy to a 5-star power's draw).
+			if effect.get("unless_in_hand", false) and c.players[who]["hand"].any(func(id): return c.card(id).get("champion", false)):
+				amount = 0
 			for i in range(amount):
 				var wanted = effect.get("card", "")
 				# champion: true draws the first champion card in the deck (nothing if there is none).

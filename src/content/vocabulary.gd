@@ -94,7 +94,7 @@ const OPS = {
 	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
-	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool"}, "required": ["amount"], "text": "Draw {amount}"},
+	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "unit_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},
 	"create": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Create {count} {card} in hand"},
 	"shuffle_into_deck": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into your deck"},

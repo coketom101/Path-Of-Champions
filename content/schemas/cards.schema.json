@@ -655,6 +655,9 @@
         "champion": {
           "type": "boolean"
         },
+        "unless_in_hand": {
+          "type": "boolean"
+        },
         "ephemeral": {
           "type": "boolean"
         },

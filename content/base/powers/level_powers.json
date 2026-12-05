@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:power_champions_call",
+      "name": "Champion's Call",
+      "rarity": "rare",
+      "text": "Round 1: if no champion is in your hand, draw one from your deck.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "restriction": {
+            "per_game": 1
+          },
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "champion": true,
+              "unless_in_hand": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

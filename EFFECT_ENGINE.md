@@ -211,3 +211,4 @@ so the same ally can return again later). Madame Ottilie's Seance uses both.
 ## Boss loot (2026-12-05)
 steal_card `from: "loot"` takes the boss loot card (card field `loot: true`) out of the enemy deck; nothing when there is none.
 Any stolen loot card is remembered in the thief's persist `loot_stolen`, and an adventure keeps it after a won battle.
+- 0.36: draw {champion true, unless_in_hand true} draws nothing when a champion card is already in that hand. The level reward power base:power_champions_call ("start every battle with your champion in hand") uses it at the first Round Start (restriction per_game 1), after every Game Start power, so a 5-star power that already drew the champion is not doubled.

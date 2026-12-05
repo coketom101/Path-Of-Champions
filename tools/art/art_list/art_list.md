@@ -1,6 +1,6 @@
 # Art list
 
-2868 pictures: 1494 cards, 187 relics, 1103 powers, 68 items, 16 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+2869 pictures: 1494 cards, 187 relics, 1104 powers, 68 items, 16 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -1711,6 +1711,8 @@
   fantasy object illustration of an emblem of a mystical power called caught lightning, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Champion's Ascent** (power) - `art/powers/base--power_champions_ascent.png`
   fantasy object illustration of an emblem of a mystical power: a hero silhouette rising up a stairway of light toward a star, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Champion's Call** (power) - `art/powers/base--power_champions_call.png`
+  fantasy object illustration of an emblem of a mystical power: a tall war banner planted on a hilltop at dawn, a single armoured hero silhouette striding up to it out of the mist, golden light breaking behind the banner, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Champion's Crest** (power) - `art/powers/base--power_champions_crest.png`
   fantasy object illustration of an emblem of a mystical power: an ornate heraldic crest with a rising star at its centre, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Chancellor's Levy** (power) - `art/powers/base--boss_iron_chancellor.png`

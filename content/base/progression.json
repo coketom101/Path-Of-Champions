@@ -136,6 +136,15 @@
           "text": "+3 starting Nexus health"
         },
         {
+          "level": 15,
+          "reward": {
+            "powers": [
+              "base:power_champions_call"
+            ]
+          },
+          "text": "Start every battle with your champion in hand (Champion's Call)"
+        },
+        {
           "level": 18,
           "reward": {
             "start_gold": 15
