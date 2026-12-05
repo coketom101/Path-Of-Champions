@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_teremun",
+      "name": "Keeper of the Tithe (starter)",
+      "champion": "beyond:teremun",
+      "format": "starter",
+      "cards": {
+        "beyond:teremun": 2,
+        "beyond:tax_collector": 3,
+        "beyond:temple_scribe": 3,
+        "beyond:royal_decree": 2,
+        "beyond:seize_the_granary": 2,
+        "beyond:falcon_warden": 2,
+        "beyond:counting_house": 1,
+        "beyond:the_great_levy": 1,
+        "base:recruit": 2,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_nefrekka",
+      "name": "The Unburied (starter)",
+      "champion": "beyond:nefrekka",
+      "format": "starter",
+      "cards": {
+        "beyond:nefrekka": 2,
+        "beyond:tomb_sphinx": 3,
+        "beyond:shabti_servant": 3,
+        "beyond:linen_wrappings": 3,
+        "beyond:sarcophagus_bearer": 2,
+        "beyond:canopic_shrine": 1,
+        "beyond:rite_of_the_open_mouth": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_takharu",
+      "name": "Scarab Warden (starter)",
+      "champion": "beyond:takharu",
+      "format": "starter",
+      "cards": {
+        "beyond:takharu": 2,
+        "beyond:sacred_scarab": 3,
+        "beyond:beetle_priest": 3,
+        "beyond:dawn_of_wings": 3,
+        "beyond:dune_matron": 2,
+        "beyond:sunrise_burrow": 1,
+        "beyond:the_great_swarm": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

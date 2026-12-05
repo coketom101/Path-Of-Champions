@@ -2001,6 +2001,316 @@
    "source": "Cleveland Museum of Art",
    "license": "CC0 1.0",
    "page": "https://clevelandart.org/art/1942.490"
+  },
+  {
+   "picture": "cards/beyond:teremun",
+   "id": "beyond:teremun",
+   "title": "Statue of a scribe with a baboon",
+   "artist": "",
+   "date": "ca. 1300–1080 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544748"
+  },
+  {
+   "picture": "cards/beyond:teremun_2",
+   "id": "beyond:teremun_2",
+   "title": "Relief of Nyankhnesut Seated",
+   "artist": "",
+   "date": "c. 2311–2281 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1930.735"
+  },
+  {
+   "picture": "cards/beyond:teremun_3",
+   "id": "beyond:teremun_3",
+   "title": "Relief of a King",
+   "artist": "",
+   "date": "664–525 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1920.1979"
+  },
+  {
+   "picture": "cards/beyond:tax_collector",
+   "id": "beyond:tax_collector",
+   "title": "Statue of Seated Imhotep",
+   "artist": "",
+   "date": "332–30 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/548300"
+  },
+  {
+   "picture": "cards/beyond:temple_scribe",
+   "id": "beyond:temple_scribe",
+   "title": "Tomb Relief of the Chief Physician Amenhotep and Family",
+   "artist": "",
+   "date": "c. 1279–1257 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1963.100"
+  },
+  {
+   "picture": "cards/beyond:royal_decree",
+   "id": "beyond:royal_decree",
+   "title": "Wild Bull Hunt Scarab of Amenhotep III",
+   "artist": "",
+   "date": "c. 1391–1353 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1984.36"
+  },
+  {
+   "picture": "cards/beyond:seize_the_granary",
+   "id": "beyond:seize_the_granary",
+   "title": "Box Coffin and Rope",
+   "artist": "",
+   "date": "ca. 2649–2465 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/551049"
+  },
+  {
+   "picture": "cards/beyond:falcon_warden",
+   "id": "beyond:falcon_warden",
+   "title": "Statue of Horus as a falcon protecting King Nectanebo II",
+   "artist": "",
+   "date": "360–343 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544887"
+  },
+  {
+   "picture": "cards/beyond:counting_house",
+   "id": "beyond:counting_house",
+   "title": "Egypt and Nubia, Volume I: The Great Temple of Aboo-Simble, Nubia",
+   "artist": "Louis Haghe (British, 1806–1885); F. G. Moon (British, 1797–1871); David Roberts (Scottish, 1796–1864)",
+   "date": "1846",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2012.256"
+  },
+  {
+   "picture": "cards/beyond:the_great_levy",
+   "id": "beyond:the_great_levy",
+   "title": "Egypt and Nubia, Volume II: Statues of Memnon at Thebes, during the Inundation",
+   "artist": "Louis Haghe (British, 1806–1885); F. G. Moon (British, 1797–1871); David Roberts (Scottish, 1796–1864)",
+   "date": "1848",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2012.252"
+  },
+  {
+   "picture": "cards/beyond:nefrekka",
+   "id": "beyond:nefrekka",
+   "title": "Mummy Mask of Senbi",
+   "artist": "",
+   "date": "1980–1801 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.731"
+  },
+  {
+   "picture": "cards/beyond:nefrekka_2",
+   "id": "beyond:nefrekka_2",
+   "title": "Inner Coffin of Nephthys",
+   "artist": "",
+   "date": "ca. 1961–1878 B.C.",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/558155"
+  },
+  {
+   "picture": "cards/beyond:nefrekka_3",
+   "id": "beyond:nefrekka_3",
+   "title": "Outer Coffin of Khonsu",
+   "artist": "",
+   "date": "ca. 1290–1224 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544704"
+  },
+  {
+   "picture": "cards/beyond:tomb_sphinx",
+   "id": "beyond:tomb_sphinx",
+   "title": "Sphinx of Hatshepsut",
+   "artist": "",
+   "date": "ca. 1473–1458 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544442"
+  },
+  {
+   "picture": "cards/beyond:shabti_servant",
+   "id": "beyond:shabti_servant",
+   "title": "Shabti",
+   "artist": "",
+   "date": "664–343 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/553303"
+  },
+  {
+   "picture": "cards/beyond:linen_wrappings",
+   "id": "beyond:linen_wrappings",
+   "title": "Lid of Coffin",
+   "artist": "",
+   "date": "ca. 1580–1479 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544872"
+  },
+  {
+   "picture": "cards/beyond:sarcophagus_bearer",
+   "id": "beyond:sarcophagus_bearer",
+   "title": "Large Kneeling Statue of Hatshepsut",
+   "artist": "",
+   "date": "ca. 1473–1458 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544449"
+  },
+  {
+   "picture": "cards/beyond:canopic_shrine",
+   "id": "beyond:canopic_shrine",
+   "title": "Canopic jar",
+   "artist": "",
+   "date": "ca. 1859–1640 B.C.",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/555729"
+  },
+  {
+   "picture": "cards/beyond:rite_of_the_open_mouth",
+   "id": "beyond:rite_of_the_open_mouth",
+   "title": "Coffin of Ameny",
+   "artist": "",
+   "date": "ca. 1981–1802 B.C.",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/557549"
+  },
+  {
+   "picture": "cards/beyond:takharu",
+   "id": "beyond:takharu",
+   "title": "Votive Relief of a King",
+   "artist": "",
+   "date": "305–246 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.665"
+  },
+  {
+   "picture": "cards/beyond:takharu_2",
+   "id": "beyond:takharu_2",
+   "title": "Double-Sided Votive Relief",
+   "artist": "",
+   "date": "305–30 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.666.a"
+  },
+  {
+   "picture": "cards/beyond:takharu_3",
+   "id": "beyond:takharu_3",
+   "title": "Egypt and Nubia, Volume III: Approach of the Simoon-Desert at Gizeh",
+   "artist": "Louis Haghe (British, 1806–1885); F. G. Moon (British, 1797–1871); David Roberts (Scottish, 1796–1864)",
+   "date": "1849",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2012.263"
+  },
+  {
+   "picture": "cards/beyond:sacred_scarab",
+   "id": "beyond:sacred_scarab",
+   "title": "Scarab",
+   "artist": "",
+   "date": "1900–1914",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.775"
+  },
+  {
+   "picture": "cards/beyond:beetle_priest",
+   "id": "beyond:beetle_priest",
+   "title": "Shabti",
+   "artist": "",
+   "date": "664–343 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/553100"
+  },
+  {
+   "picture": "cards/beyond:dawn_of_wings",
+   "id": "beyond:dawn_of_wings",
+   "title": "Winged Pectoral Scarab",
+   "artist": "",
+   "date": "664–525 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.766"
+  },
+  {
+   "picture": "cards/beyond:dune_matron",
+   "id": "beyond:dune_matron",
+   "title": "Limestone statue of a god",
+   "artist": "",
+   "date": "3rd century BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/242298"
+  },
+  {
+   "picture": "cards/beyond:sunrise_burrow",
+   "id": "beyond:sunrise_burrow",
+   "title": "Scarab",
+   "artist": "",
+   "date": "1900–1914",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.770"
+  },
+  {
+   "picture": "cards/beyond:the_great_swarm",
+   "id": "beyond:the_great_swarm",
+   "title": "Scarab",
+   "artist": "",
+   "date": "1648–1540 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.774"
+  },
+  {
+   "picture": "relics/beyond:relic_ledger_of_debts",
+   "id": "beyond:relic_ledger_of_debts",
+   "title": "Coffin fragment of Pakherenkhonsu",
+   "artist": "",
+   "date": "ca. 721–664 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/550799"
+  },
+  {
+   "picture": "relics/beyond:relic_scarab_of_the_heart",
+   "id": "beyond:relic_scarab_of_the_heart",
+   "title": "Heart Scarab of Nefer",
+   "artist": "",
+   "date": "1540–1296 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1921.1030"
+  },
+  {
+   "picture": "relics/beyond:relic_winged_scarab",
+   "id": "beyond:relic_winged_scarab",
+   "title": "Scarab",
+   "artist": "",
+   "date": "1648–1540 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.776"
   }
  ]
 }

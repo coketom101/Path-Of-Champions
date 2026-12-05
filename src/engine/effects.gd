@@ -401,6 +401,20 @@ static func run(c, effect, ctx, depth = 0):
 			c.players[p]["mana"] = min(c.players[p]["gems"], c.players[p]["mana"] + amount)
 		"gain_gem":
 			c.players[p]["gems"] = min(10, c.players[p]["gems"] + amount)
+		"tax":
+			# Raises the cost of cards in the enemy's hand (cards: a hand selector read on the enemy side). Counter "tithed".
+			var foe = 1 - p
+			var picked = hand_indices(c, effect.get("cards", "random_hand_card"), foe)
+			for i in picked:
+				c.change_hand_card(foe, i, max(0, amount), 0, 0)
+			c._count(p, "tithed", picked.size())
+		"shatter_gem":
+			# The enemy loses mana gems (never below 1); unspent mana above the new gem count goes too. Counter "gems_shattered".
+			var them = c.players[1 - p]
+			var lost = min(max(0, amount), max(0, them["gems"] - 1))
+			them["gems"] -= lost
+			them["mana"] = min(them["mana"], them["gems"])
+			c._count(p, "gems_shattered", lost)
 		"gain_spell_mana":
 			c.players[p]["spell_mana"] = min(c.MAX_SPELL_MANA, c.players[p]["spell_mana"] + amount)
 		"revive":
