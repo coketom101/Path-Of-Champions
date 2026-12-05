@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Builds the Windows game folder and zip from the project: PathOfChampions.exe + .pck (base content, bundled
+# Builds the Windows game folder and zip from the project: Realmsworn.exe + .pck (base content, bundled
 # packs, scripts) with the art folder beside the .exe (art/ has a .gdignore, so it is never inside the PCK;
 # ArtFolder looks beside the .exe first). Needs Godot 4.7.2 and its Windows export templates installed.
-# Usage: tools/windows/build_windows.sh [godot binary] [out dir]   ->  <out dir>/path-of-champions-<version>-windows.zip
+# Usage: tools/windows/build_windows.sh [godot binary] [out dir]   ->  <out dir>/realmsworn-<version>-windows.zip
 set -euo pipefail
 GODOT="${1:-godot}"
 OUT="${2:-build}"
@@ -13,13 +13,13 @@ if [ "$VERSION" != "$PROJECT_VERSION" ]; then
   echo "VERSION in main.gd ($VERSION) and config/version in project.godot ($PROJECT_VERSION) differ" >&2
   exit 1
 fi
-NAME="path-of-champions-${VERSION}-windows"
+NAME="realmsworn-${VERSION}-windows"
 DIR="$OUT/$NAME"
 rm -rf "$DIR" "$OUT/$NAME.zip"
 mkdir -p "$DIR"
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
-"$GODOT" --headless --path . --export-release "Windows Desktop" "$DIR/PathOfChampions.exe"
-test -s "$DIR/PathOfChampions.exe" && test -s "$DIR/PathOfChampions.pck"
+"$GODOT" --headless --path . --export-release "Windows Desktop" "$DIR/Realmsworn.exe"
+test -s "$DIR/Realmsworn.exe" && test -s "$DIR/Realmsworn.pck"
 mkdir -p "$DIR/art"
 cp art/README.txt "$DIR/art/"
 # Every art kind ArtFolder reads (cards, relics, powers, items, adventures, keywords, ...).

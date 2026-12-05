@@ -5,6 +5,7 @@ const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
+const UserDirMigration = preload("res://src/save/user_dir_migration.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
@@ -129,6 +130,10 @@ var battle_effect = ""    # the enemy effect of the adventure stop being fought 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 
 func _ready():
+	# Saves from before the rename to Realmsworn live in the old folder: copy them over once
+	# (only for the real save folders; tests point save_root/packs_root elsewhere).
+	if save_root == "user://profiles" and packs_root == "user://packs":
+		UserDirMigration.migrate(UserDirMigration.old_dir(), OS.get_user_data_dir())
 	UITheme.touch = TouchInput.is_touch()
 	theme = UITheme.build()
 	touch_input = TouchInput.new()
@@ -175,7 +180,7 @@ func _ready():
 	if SmokeTest.wanted():
 		_smoke_test.call_deferred()
 
-# Exported-build check: `PathOfChampions.exe --headless -- --smoke-test` (src/build/smoke_test.gd).
+# Exported-build check: `Realmsworn.exe --headless -- --smoke-test` (src/build/smoke_test.gd).
 func _smoke_test():
 	get_tree().quit(SmokeTest.new().run(self))
 

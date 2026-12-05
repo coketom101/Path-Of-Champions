@@ -1,35 +1,38 @@
-Path of Champions - Offline Edition @VERSION@ for Windows
-=========================================================
+Realmsworn @VERSION@ for Windows
+================================
 
 How to run
 1. Unzip the whole folder somewhere you can write to, for example your Desktop or Documents
-   (not "C:\Program Files"). Keep the files together: PathOfChampions.exe needs PathOfChampions.pck
+   (not "C:\Program Files"). Keep the files together: Realmsworn.exe needs Realmsworn.pck
    and the "art" folder next to it.
-2. Double-click PathOfChampions.exe.
+2. Double-click Realmsworn.exe.
 3. The game is not code-signed, so Windows SmartScreen may say "Windows protected your PC".
    Click "More info", then "Run anyway". This only happens the first time.
 
 Needs Windows 10 or 11 (64-bit) and a graphics card with Vulkan, or Direct3D 12. If the window stays black
 or closes at once, run it with the OpenGL renderer instead: open the folder, type cmd in the address bar,
 press Enter and run
-    PathOfChampions.exe --rendering-driver opengl3
+    Realmsworn.exe --rendering-driver opengl3
 
 What is in the folder
-  PathOfChampions.exe           the game
-  PathOfChampions.console.exe   the same game with a console window that shows errors (send these if
+  Realmsworn.exe                the game
+  Realmsworn.console.exe        the same game with a console window that shows errors (send these if
                                 something goes wrong)
-  PathOfChampions.pck           game data: rules, cards, champions, adventures, bundled packs
+  Realmsworn.pck                game data: rules, cards, champions, adventures, bundled packs
   art\                          card, relic, power, item and adventure pictures. You can add or replace
                                 pictures here (see art\README.txt), then use Settings > Art > Reload art.
 
 Where your data goes
   Saves, settings, your own content packs and studio exports are kept in
-    %APPDATA%\Godot\app_userdata\Path of Champions - Offline Edition
+    %APPDATA%\Realmsworn
   (paste that into the Explorer address bar to open it). Updating the game folder never touches them.
+  The game was called "Path of Champions - Offline Edition" before 0.35: on its first start it copies
+  your saves from %APPDATA%\Godot\app_userdata\Path of Champions - Offline Edition (that folder is
+  left as it was; delete it yourself once you are happy).
   To start over, delete that folder.
 
 Quick self-check
   From a command prompt in the game folder run
-    PathOfChampions.console.exe --headless -- --smoke-test
+    Realmsworn.console.exe --headless -- --smoke-test
   It loads all content, saves a test profile, plays one bot battle and ends with
   "SMOKE RESULT: 13 passed, 0 failed". Send the output if any line says FAIL.

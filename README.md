@@ -1,6 +1,6 @@
-# Path of Champions - Offline Edition
+# Realmsworn
 
-Fan-made, offline roguelike card game. All current cards are original placeholders; no Riot assets or card data are included.
+An original, offline roguelike card game with a no-code content studio. It was called "Path of Champions - Offline Edition" until 0.35 and was renamed so it carries no other company's names; all champions, cards, art and text are our own or freely licensed, and no Riot assets or card data are included.
 
 **Version 0.21 - early prototype.** 0.1 passed its tests on the user's Windows PC (Godot 4.7.2) and was played. 0.2 to 0.21 pass all tests in Godot 4.7.2 on Linux in the build environment; 0.21 has not yet been played on Windows.
 
@@ -11,7 +11,7 @@ Music: 28 CC0 tracks from OpenGameArt by Joth, RandomMind, cynicmusic, nene, Ump
 Sound effects: CC0 packs from OpenGameArt by Kenney, rubberduck, JaggedStone, StarNinjas, lentikula and untamedpixels (collection). List: assets/sfx/CREDITS.md and the Credits screen.
 
 ## Run (Windows)
-Ready-made build: unzip `path-of-champions-<version>-windows.zip` and run `PathOfChampions.exe` (see "HOW TO RUN.txt" inside; no Godot needed).
+Ready-made build: unzip `realmsworn-<version>-windows.zip` and run `Realmsworn.exe` (see "HOW TO RUN.txt" inside; no Godot needed).
 
 From the project:
 1. Download Godot 4 (standard build, 4.3 or newer; tested target 4.7.2).
@@ -23,9 +23,9 @@ with `tools/android/build_apk.sh`. GitHub Actions builds it on every pull reques
 
 ## Build the Windows .exe
 - GitHub: Actions > Build Windows > Run workflow (it also runs on `v*` tags). The game folder is uploaded as an artifact, and a second job starts the .exe on a Windows runner with `--smoke-test`.
-- Locally (Linux or Git Bash, needs Godot 4.7.2 and its export templates): `tools/windows/build_windows.sh <godot> build` writes `build/path-of-champions-<version>-windows.zip`.
+- Locally (Linux or Git Bash, needs Godot 4.7.2 and its export templates): `tools/windows/build_windows.sh <godot> build` writes `build/realmsworn-<version>-windows.zip`.
 - In the Godot editor: Project > Export > Windows Desktop, then copy the `art` folder next to the .exe (art/ is not packed into the .pck).
-- Check any build: `PathOfChampions.console.exe --headless -- --smoke-test` must end with `0 failed`.
+- Check any build: `Realmsworn.console.exe --headless -- --smoke-test` must end with `0 failed`.
 
 ## Test
 - Engine and screen: `run_tests.bat "C:\path\to\Godot_vX_console.exe"` (output saved to `test_output.txt`)

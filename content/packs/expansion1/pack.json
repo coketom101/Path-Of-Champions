@@ -2,7 +2,7 @@
   "id": "expansion1",
   "name": "Expansion 1",
   "version": "1",
-  "author": "Path of Champions",
+  "author": "Realmsworn",
   "description": "New champions beyond the base roster of 40, built around the newer keywords and playstyles.",
   "dependencies": [
     "base"

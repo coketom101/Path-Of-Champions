@@ -4,12 +4,12 @@ The game runs on Android phones and tablets (Android 7.0 or newer, 64-bit ARM, w
 2017 on). It is the same game as the desktop version, fully offline, in landscape.
 
 ## Install (sideload)
-1. Copy `path-of-champions-<version>-android.apk` to the phone or tablet (USB cable, Google Drive, e-mail to
+1. Copy `realmsworn-<version>-android.apk` to the phone or tablet (USB cable, Google Drive, e-mail to
    yourself, or download it straight onto the device).
 2. Open the file on the device. Android asks to allow installs from that app (Files, Drive, Chrome, ...): allow it
    for that app, go back and tap Install. Play Protect may warn that the app is from an unknown developer: tap
    "More details" then "Install anyway". The app is debug-signed (see below), which is normal for a sideloaded test build.
-3. Open "Path of Champions" from the app drawer.
+3. Open "Realmsworn" from the app drawer (called "Path of Champions" before 0.35; the package id com.pathofchampions.offline and the signing key stay the same, so a new build installs over the old one and keeps your saves).
 
 Updating: install a newer APK over the old one. Every build is signed with the same key
 (tools/android/debug.keystore), so updates keep your saves. Uninstalling the app deletes its saves.
@@ -34,7 +34,7 @@ Updating: install a newer APK over the old one. Every build is signed with the s
 The GitHub Actions job "Android build" (.github/workflows/build-android.yml) builds the APK on every pull request
 and on main; download it from the run's "android-apk" artifact. Locally:
 
-    tools/android/build_apk.sh build/android/path-of-champions-android.apk
+    tools/android/build_apk.sh build/android/realmsworn-android.apk
 
 needs Godot 4.7.2 with its export templates, JDK 17 and an Android SDK with build-tools and platform-tools (set
 in Godot's editor settings: Export > Android). The script stages a copy of the project in build/android_stage (so

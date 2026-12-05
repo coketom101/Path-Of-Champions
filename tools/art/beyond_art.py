@@ -19,7 +19,7 @@ import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "beyond_art.json")
-UA = {"User-Agent": "PathOfChampionsOfflineGame/1.0 (public-domain art fetcher)"}
+UA = {"User-Agent": "RealmswornOfflineGame/1.0 (public-domain art fetcher)"}
 SIZES = {"cards": (704, 905), "relics": (512, 512)}
 
 
