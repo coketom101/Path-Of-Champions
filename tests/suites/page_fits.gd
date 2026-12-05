@@ -87,6 +87,9 @@ func test_every_adventure_page_can_scroll_as_a_whole():
 		check(page != null and page is ScrollContainer and column != null and column.get_parent() == page, "%s: the page's column sits in the page's scroll list" % status)
 		check(page.size_flags_vertical & Control.SIZE_EXPAND and column.size_flags_vertical & Control.SIZE_EXPAND, "%s: which fills the page" % status)
 		check(not _inside(_last(ui, "RunPanel"), page) and not _inside(_last(ui, "TitleBar"), page), "%s: the title bar and the run panel stay outside it" % status)
+		var footer = _last(ui, "PageFooter")
+		check(footer != null and not _inside(footer, page) and footer.get_parent() == page.get_parent(), "%s: and so does the footer for the screen's way out" % status)
+		check(footer.visible == (status == "shop"), "%s: the footer shows only when a screen uses it" % status)
 		seen.append(status)
 	check(seen.size() >= 5, "checked %s" % [seen])
 	completed = true
@@ -183,4 +186,21 @@ func test_number_and_text_boxes_let_a_form_scroll():
 	long.text = "\n".join(PackedStringArray(lines))
 	check(TouchInput.text_scrolls(long) and TouchInput.scroll_candidates(long, Vector2.ZERO).is_empty(), "a text box with more lines than it shows scrolls itself")
 	sc.free()
+	completed = true
+
+func test_the_end_of_a_run_keeps_its_buttons_and_shows_rewards_first():
+	var ui = _heavy_run()
+	ui.screenshot_setup("adventure_end")
+	var page = _last(ui, "PageScroll")
+	var footer = _last(ui, "PageFooter")
+	var back = _last(ui, "EndRunAdventures")
+	check(back != null and footer.visible and _inside(back, footer) and not _inside(back, page), "the buttons that end the run sit in the footer, outside every scroll list")
+	var rewards = _last(ui, "ResultsRewards")
+	var powers = _last(ui, "ResultsPowers")
+	var stats = _last(ui, "ResultsStats")
+	check(rewards != null and stats != null, "the end screen lists the run's numbers and its rewards")
+	if rewards != null and stats != null:
+		check(rewards.get_parent() == stats.get_parent() and rewards.get_index() > stats.get_index(), "the rewards come right after the run's numbers")
+		if powers != null:
+			check(rewards.get_index() < powers.get_index(), "and before the list of powers picked, however long that is")
 	completed = true

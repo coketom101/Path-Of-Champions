@@ -30,6 +30,12 @@ const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion
 var ui
 var detail_label
 var run_panel               # the run panel of the page being shown
+var _footer                 # the page's footer, under its scroll list (page_footer())
+
+# The strip under the page's scroll list, for the buttons that leave the screen: always on screen.
+func page_footer():
+	_footer.visible = true
+	return _footer
 const RUN_PANEL_W = 270
 
 # The width the run panel takes beside the page (itself and the gap): its contents may make it wider than
@@ -102,11 +108,22 @@ func _layout(title):
 	# fit it (the shop and the rewards shrink their cards), so normally nothing scrolls; but when one is still
 	# taller or wider than the screen (a long event, large text, a small window), it scrolls here instead of
 	# pushing its bottom buttons off the screen, where nothing could reach them.
+	# A screen's way out (Leave shop, the buttons that end a run) goes in the footer under that list (page_footer()),
+	# where no scrolling can move it.
+	var page_side = VBoxContainer.new()
+	page_side.name = "PageSide"
+	page_side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page_side.add_theme_constant_override("separation", 10)
+	columns.add_child(page_side)
 	var page_scroll = ScrollContainer.new()
 	page_scroll.name = "PageScroll"
 	page_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	columns.add_child(page_scroll)
+	page_side.add_child(page_scroll)
+	_footer = VBoxContainer.new()
+	_footer.name = "PageFooter"
+	_footer.visible = false
+	page_side.add_child(_footer)
 	var main = VBoxContainer.new()
 	main.name = "PageColumn"
 	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1017,8 +1034,8 @@ func show_shop():
 	var parts = _layout("Shop")
 	var main = parts[0]
 	ui._add_label(main, "Buy cards, powers and items with gold. You may also remove one card from your deck.", 16, ui.PROMPT_COLOR)
-	# Everything for sale and the removal list scroll together; Leave shop sits under them, outside the scroll list,
-	# so it is always on screen. (0.35: every card bought added a removal chip, and a big deck's list pushed the
+	# Everything for sale and the removal list scroll together; Leave shop sits in the page's footer, outside every
+	# scroll list, so it is always on screen. (0.35: every card bought added a removal chip, and a big deck's list pushed the
 	# Leave button off the bottom of the screen.)
 	var shelf_scroll = ScrollContainer.new()
 	shelf_scroll.name = "ShopScroll"
@@ -1028,7 +1045,7 @@ func show_shop():
 	var leave_row = HBoxContainer.new()
 	leave_row.name = "ShopLeaveRow"
 	leave_row.alignment = BoxContainer.ALIGNMENT_END
-	main.add_child(leave_row)
+	page_footer().add_child(leave_row)
 	var leave = UITheme.primary(ui._add_button(leave_row, "Leave shop", _on_leave))
 	leave.name = "LeaveShop"
 	leave.custom_minimum_size.x = 180
@@ -1669,7 +1686,7 @@ func show_end():
 			_result_chip(pflow, chip_tag, "%s - %s" % [pw["name"], pw["text"]] if pw["text"] != "" else pw["name"], RECAP_RARITY.get(pw["rarity"], Color("#9fc6ff")))
 	var foot = HBoxContainer.new()
 	foot.alignment = BoxContainer.ALIGNMENT_END
-	main.add_child(foot)
+	page_footer().add_child(foot)
 	foot.add_theme_constant_override("separation", 12)
 	var again = ui._add_button(foot, "Choose another adventure", ui.end_run_to_adventures)
 	again.name = "EndRunAdventures"

@@ -1606,3 +1606,46 @@ Thomas: "make each mark unique to all champions to give different play styles". 
 - Marks tab (menu_screens._marks_tab): the champion's own mark first, with a round seal cut from the champion's painting (src/ui/mark_medallion.gd), its rules text, flavour line and state. Screenshot: `xvfb-run -a godot --path . --audio-driver Dummy -s tools/systems_shots.gd -- marks out.png`.
 - Balance: `tools/mark_sim.gd` plays each champion's starting deck against the 43 battles of five base adventures with and without its mark (same seeds) and counts how often each ability fired. 40 battles each way: 68.6% -> 74.1% wins on average (+5.5 points), no engine errors, every mark fired. Report: docs/balance/champion_marks_sim.md. Then 12 outliers were retuned and re-simmed at 60 battles: Rin (+32 -> +23, Elusive/Promote on the weakest ally), Ebba (+32 -> +17, recruits 1), marks that rarely fired (Mae, Wren, Koharu, Hosea, Orrin, Dagny) now fire every battle, and draw-based marks that dipped (Hollis, Quenna, Almer, Ixa) now give stats instead (all 0 to +8 now).
 - Tests: tests/suites/champion_marks.gd (every champion's mark loads and plays a bot battle without engine errors, most fire; Veyra, Kessa, Teremun, Linnet and Lio checked effect by effect), tests/suites/marks.gd follows the new rules.
+
+## Screens that fit: hidden buttons, hidden text, scrolling (2026-12-05, polish thread)
+Thomas (0.37, Android): "Still have the error with shops getting rid of the Leave button", then "do a sweep through the
+game and identify and fix any text that is hidden or scroll bars not working correctly; there have been times where I
+can not see details such as rewards".
+- Cause of the missing Leave button: the run panel listed every power and relic of the run as plain wrapped labels.
+  With a dozen or more, the panel asked for more height than the screen has, the whole page grew past the bottom of
+  the screen, and whatever sat at the bottom went with it: Leave shop, Reroll and Skip, the end-of-run buttons, and
+  the lower part of every scroll list (which could then never be scrolled into view). The 0.36 shop work only looked
+  at a long deck and wide wares, with a run that owned two powers.
+- Run panel (AdventureScreens._build_sidebar): the Details text has its own box (DetailScroll: 96 px, grows with its
+  text to 230 px and never shrinks back while the screen is up, so the lists under it do not jump under a scrolling
+  finger); duo, curses, powers, relics and the deck share one scroll list under it (RunScroll > RunList). The panel's
+  height no longer depends on what the run owns.
+- Every adventure page (_layout): PageSide = PageScroll (the page's column, PageColumn) + PageFooter. A page that is
+  still taller or wider than its room scrolls as a whole instead of leaving the screen. Ways out go in
+  `page_footer()` (Leave shop, the end-of-run buttons): outside every scroll list.
+- Rewards fit the page like the shop's wares: `_fit_row(build, room, least_scale)` is the shared fitter;
+  `_build_reward_row` draws cards, powers, relics, items, upgrades and support champions at a scale
+  (reward_scale, REWARD_SCALE_MIN 0.6; `reward_room()`). Three support champions were 34 px too tall for a phone's
+  page and three two-version upgrades a few pixels too wide. The rooms use the run panel's real width
+  (`run_panel_room()`, wider than 270 on phones) and leave out the shop list's scroll bar.
+- End of a run: Rewards come right after "The run" numbers, before Best plays and Powers picked (a long run's powers
+  filled more than a page above them).
+- Phones: the Details box says "Hold a finger on anything to see its details."
+- Studio: the editor form scrolls sideways when a row is wider than its room (EditorScroll; before, the widest row set
+  the screen's width and pushed the right-hand side off a 1280 window and off phones); the long picture line and the
+  Nightmare check box wrap; list rows end in "..." with the whole name as tooltip. Play local: long deck names are
+  written smaller to fit their tile. Battle title: the full name on hover/hold when squeezed.
+- Finger scrolling (TouchInput.scroll_candidates): a drag that starts on the typing part of a number box, or on a text
+  box whose text fits (text_scrolls), scrolls the list under it; the arrows of a number box and a long text keep
+  their own drags. The studio's reward tables and the sandbox set-up are mostly number boxes.
+- Tools: `tools/scroll_check.gd` is the sweep. New reports TEXT (words that do not fit their label, button or card),
+  CLIP, WIDE and OVER (a page or the whole screen needs more room than it has, with the chain of controls that makes
+  it so); `heavy` adds 23 late-run adventure screens (about 20 powers and relics, a 60-card deck, four-choice
+  rewards, full shop, trader, healer, removal, events, defeat, the end of a run); `shots=<dir>` saves each screen.
+  `tools/shop_check.gd` takes `powers=N` and now uses the shop with real input: taps that buy a card, a power and an
+  upgrade, a drag that scrolls the page, a tap that removes a card, a held finger on a ware and a tap on Leave shop,
+  looking for the button after every step.
+- Checked: scroll_check on all 77 scenarios plus the 23 heavy ones at 1433x800 and 1778x800 touch, 1280x800 touch,
+  and 1280x800, 1422x800 mouse: 0 problems. shop_check: 0 failures at six sizes with 0, 14 and 25 extra powers.
+  Tests: tests/suites/page_fits.gd.
+
