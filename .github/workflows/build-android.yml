@@ -65,12 +65,12 @@ jobs:
           sed -i 's/^          //' ~/.config/godot/editor_settings-${major_minor}.tres
           cat ~/.config/godot/editor_settings-${major_minor}.tres
       - name: Build the APK
-        run: GODOT=~/godot/godot tools/android/build_apk.sh build/android/path-of-champions-android.apk
+        run: GODOT=~/godot/godot tools/android/build_apk.sh build/android/realmsworn-android.apk
       - name: Upload the APK
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: build/android/path-of-champions-android.apk
+          path: build/android/realmsworn-android.apk
           retention-days: 14
       - name: Upload the export log
         if: always()

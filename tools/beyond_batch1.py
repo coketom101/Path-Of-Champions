@@ -692,7 +692,7 @@ def write_fragment(kind, entries):
     print(path, len(entries))
 
 
-PACK_JSON = {"id": PACK, "name": "Worlds Beyond", "version": "1", "author": "Path of Champions",
+PACK_JSON = {"id": PACK, "name": "Worlds Beyond", "version": "1", "author": "Realmsworn",
              "description": "Champions from the edges of the world: star-born visitors of the Starfall, the samurai and shadow clans "
                             "of the Moonward Isles, and the young heroes of Hikari Academy. Original characters; card art from "
                             "public-domain museum collections.",

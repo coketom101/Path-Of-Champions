@@ -288,7 +288,7 @@ MOVED = CHAMP_CARD_IDS | {r["id"] for r in RELICS if r.get("champion")} | {p["id
 BASE_CARDS = [c for c in CARDS if c["id"] not in CHAMP_CARD_IDS]
 PACK_CARDS = [c for c in CARDS if c["id"] in CHAMP_CARD_IDS]
 NEW_POOL_CARDS = [c["id"] for c in BASE_CARDS if not c.get("token")]
-MANIFEST = {"id": PACK, "name": "Expansion 1", "version": "1", "author": "Path of Champions",
+MANIFEST = {"id": PACK, "name": "Expansion 1", "version": "1", "author": "Realmsworn",
             "description": "New champions beyond the base roster of 40, built around the newer keywords and playstyles.",
             "dependencies": ["base"]}
 

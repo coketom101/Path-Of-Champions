@@ -1,6 +1,6 @@
 name: Build Windows
 
-# Builds the Windows game folder (PathOfChampions.exe + .pck + art/) and uploads it as a zip artifact.
+# Builds the Windows game folder (Realmsworn.exe + .pck + art/) and uploads it as a zip artifact.
 # Runs on demand (Actions > Build Windows > Run workflow), on version tags (v0.31, v1.0.0, ...) and on pull requests
 # that change the build itself.
 # A second job starts the built .exe on a real Windows runner (headless) and runs its --smoke-test.
@@ -58,7 +58,7 @@ jobs:
         id: build
         run: |
           tools/windows/build_windows.sh ~/godot/godot build
-          name=$(basename build/path-of-champions-*-windows.zip .zip)
+          name=$(basename build/realmsworn-*-windows.zip .zip)
           echo "name=$name" >> "$GITHUB_OUTPUT"
       - name: Upload the game folder
         uses: actions/upload-artifact@v4
@@ -81,7 +81,7 @@ jobs:
         run: |
           cd game
           Get-ChildItem
-          & .\PathOfChampions.console.exe --headless -- --smoke-test 2>&1 | Tee-Object -FilePath smoke_output.txt
+          & .\Realmsworn.console.exe --headless -- --smoke-test 2>&1 | Tee-Object -FilePath smoke_output.txt
           $code = $LASTEXITCODE
           if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE RESULT: \d+ passed, 0 failed" -Quiet)) { Write-Error "Smoke test failed (exit $code)"; exit 1 }
           if (Select-String -Path smoke_output.txt -Pattern "SCRIPT ERROR" -Quiet) { Write-Error "Script errors found"; exit 1 }

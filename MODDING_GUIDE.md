@@ -68,7 +68,7 @@ Card item (0.13), in items.json:
 Give it at a champion level: `{"level":13,"reward":{"items":[{"card":"base:veyra","item":"base:item_spark_gem"}]}}`.
 
 ## In-game studio (0.8)
-Main menu > Studio. Everything you make goes into your own pack at `user://packs/custom` (Windows: `%APPDATA%/Godot/app_userdata/Path of Champions - Offline Edition/packs/custom`). Ids start with `custom:`.
+Main menu > Studio. Everything you make goes into your own pack at `user://packs/custom` (Windows: `%APPDATA%/Realmsworn/packs/custom`). Ids start with `custom:`.
 - Tabs: Cards, Items, Powers, Relics, Decks, Battles, Champions, Stars, Maps, Rewards, Quests, Keywords. Search, cost/type/rarity chips, the dashed + tile (new), Duplicate (also copies base content into your pack), Delete.
 - Every list of cards, items, powers, relics, decks or champions shows names ("Patchwork Buckler  (custom:patchwork_buckler)"), with your own entries first. Things you made show up in these lists before you save.
 - A new entry's id follows its name while it is still the automatic one ("New Unit" is `custom:new_unit`; rename it "Supply Runner" and it becomes `custom:supply_runner`, references follow). Renaming a champion renames its card, forms, spell, deck, relic, star powers and constellation where they still carry the old name, and moves their automatic ids, as one undo step.

@@ -1,7 +1,9 @@
 config_version=5
 
 [application]
-config/name="Path of Champions - Offline Edition"
+config/name="Realmsworn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Realmsworn"
 config/description="Offline roguelike card game with a content studio."
 config/version="0.34"
 run/main_scene="res://src/ui/main.tscn"

@@ -71,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: release-windows
-          path: build/path-of-champions-*-windows.zip
+          path: build/realmsworn-*-windows.zip
           if-no-files-found: error
           retention-days: 3
 
@@ -124,11 +124,11 @@ jobs:
           mkdir -p ~/.config/godot
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$sdk" "$JAVA_HOME" > ~/.config/godot/editor_settings-${GODOT_VERSION%.*}.tres
       - name: Build the APK
-        run: GODOT=~/godot/godot tools/android/build_apk.sh build/path-of-champions-${{ inputs.version }}-android.apk
+        run: GODOT=~/godot/godot tools/android/build_apk.sh build/realmsworn-${{ inputs.version }}-android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: release-android
-          path: build/path-of-champions-${{ inputs.version }}-android.apk
+          path: build/realmsworn-${{ inputs.version }}-android.apk
           if-no-files-found: error
           retention-days: 3
 
@@ -151,11 +151,11 @@ jobs:
           v="${{ inputs.version }}"
           ls -la dist
           notes=docs/releases/$v.md
-          [ -f "$notes" ] || { echo "Path of Champions $v" > /tmp/notes.md; notes=/tmp/notes.md; }
+          [ -f "$notes" ] || { echo "Realmsworn $v" > /tmp/notes.md; notes=/tmp/notes.md; }
           sha=$(git rev-parse HEAD)
           if gh release view "v$v" > /dev/null 2>&1; then
             gh release upload "v$v" dist/* --clobber
           else
-            gh release create "v$v" dist/* --target "$sha" --title "Path of Champions $v" --notes-file "$notes"
+            gh release create "v$v" dist/* --target "$sha" --title "Realmsworn $v" --notes-file "$notes"
           fi
           gh release view "v$v" --json url --jq .url

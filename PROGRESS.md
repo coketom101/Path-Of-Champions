@@ -1248,3 +1248,16 @@ cosmetics, and a safe undo plus a battle speed option.
 - Fixed from it and the bug hunter: the battle top bar's title, chips and seed now sit in a clipped box (an enemy effect chip made the bar wider than a 1280 window, pushing the Pass column off screen); the Cadence "Next beat" chip only shows for decks with Cadence cards; main.missing_content builds derived card ids (cards with items) before calling them missing, so a saved run with a card item resumes after a restart; the studio drops a selection whose entry a reload took away (playtest of a bundled pack card, Menu, Studio).
 - Android: phone pictures are now cards 256 px, relics/items 288, powers 224, quality 0.65 (main built a 108 MiB APK with the Worlds Beyond art; now 87 MiB).
 - Tests: tests/suites/bug_sweep2.gd.
+
+## Renamed to Realmsworn (2026-12-05, rename thread)
+- Thomas asked to drop "Path of Champions" (Riot's mode name) from the game and the repository. He picked Realmsworn from three
+  options checked against existing games. The name lives in src/game_info.gd (NAME, TAGLINE) and must match project.godot
+  config/name + custom_user_dir_name and the export presets (tests/suites/game_name.gd).
+- Player-visible: title screen and footer, window title, Windows Realmsworn.exe/.pck/.console.exe and realmsworn-<v>-windows.zip,
+  Android app label and realmsworn-<v>-android.apk, HOW TO RUN.txt, README, ANDROID.md, MODDING_GUIDE, release workflow titles,
+  bundled pack authors. Old release notes (docs/releases/0.31-0.34) keep their old title as history.
+- Saves: user:// is now <data dir>/Realmsworn (Windows %APPDATA%\Realmsworn) via use_custom_user_dir. On start, main._ready copies
+  the old <data dir>/Godot/app_userdata/Path of Champions - Offline Edition folder once (src/save/user_dir_migration.gd: skips if
+  the new folder has profiles or the marker file, never overwrites, never deletes the old folder). Android keeps its app folder
+  and package id com.pathofchampions.offline with the same debug key, so updates install over old builds with saves intact.
+- Repository renamed from coketom101/Path-Of-Champions to coketom101/realmsworn; GitHub redirects old clone and web URLs.
