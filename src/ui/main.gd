@@ -1486,6 +1486,8 @@ func music_request() -> Dictionary:
 			ctx["slot"] = MusicLibrary.battle_slot(adv, node)
 		else:
 			ctx["encounter"] = battle_config
+		if str(adv.get("region", "")) == "":
+			ctx["region"] = _battle_region()   # region music outside adventures (MusicLibrary.track_for)
 		return {"key": "battle:%d" % battle_serial, "ctx": ctx, "wait": false}
 	if screen == "adventure" and run != null:
 		var status = run.state.get("status", "map")

@@ -1446,3 +1446,11 @@ and icons; nothing copied.
 - Android: the themed art made a 98 MB APK (AI pictures hold more detail than the museum ones, and 360 star power
   icons are new), so tools/android/stage_project.py MOBILE_WIDTH is now cards 240 (the width of a full-art lane card),
   relics 256, powers 176: 92.8 MB (88.5 MiB).
+
+## Region music (2026-12-05, thread "Find royalty-free music for each region")
+- Thomas asked for royalty-free music fitting each region. 25 new CC0 tracks from OpenGameArt (licence checked on each page): a map track for every base region and every Worlds Beyond set, and a battle track for 12 of them; five older tracks now name their region too (Hollowfen, Saltspire, Iron Dominion, The Gilded Necropolis). Credits in assets/music/CREDITS.md and the in-game Credits screen.
+- Built by tools/music/region_music.py (download, -16 LUFS, Ogg Vorbis q0 stereo) into assets/music/regions and content/base/music/regions.json.
+- Engine: track field `region_slots` (map/battle, default map; validator + validate_content.py). MusicLibrary.track_for plays a region's battle track on every other normal battle there (bosses keep the boss pools); outside adventures main.music_request passes the enemy champion's region (main._battle_region), so Play local, tournaments and sims against Worlds Beyond champions get their set's music.
+- APK size: tools/android/stage_project.py re-encodes all music to mono 32 kbps Vorbis for phones (53 tracks: 39.8 MB -> 20.5 MB, against 22 MB of phone music in 0.35), so the APK gets a little smaller despite the new tracks. The Android workflows install ffmpeg; without it the stage stops (PHONE_MUSIC=keep skips).
+- Tests: tests/suites/region_music.gd, tests/test_content.py (every region has map music; repo music limit now 45 MB), tests/test_android.py (phone music is mono and smaller).
+- Listening page for Thomas: https://claude.ai/artifact/Fa7CCcW5n6KoQktv6Kpbxi (Keep/Swap per track). Picks were made from titles, tags and descriptions, not by ear.

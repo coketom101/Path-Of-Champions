@@ -948,7 +948,7 @@ VAULT_POINT_STATS = {"adventures_played", "adventures_won", "nightmares_won", "b
                      "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won"}
 
 MUSIC_SLOTS = {"menu", "map", "battle", "boss", "final_boss", "victory", "defeat", "shop", "healer"}
-MUSIC_FIELDS = {"id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "loop", "loop_offset", "volume_db", "notes"}
+MUSIC_FIELDS = {"id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "region_slots", "loop", "loop_offset", "volume_db", "notes"}
 MUSIC_LICENSES = {"CC0", "CC-BY 3.0", "CC-BY 4.0", "CC-BY-SA 3.0", "CC-BY-SA 4.0", "OGA-BY 3.0", "Own work"}
 
 def validate_music(music, folder, adventures=(), encounters=()):
@@ -971,6 +971,7 @@ def validate_music(music, folder, adventures=(), encounters=()):
         if m.get("license", "CC0") != "CC0" and not m.get("source_url"):
             errs.append(f"{mid}: a licence that needs credit needs source_url")
         errs += [f"{mid}: unknown slot {s}" for s in m.get("slots", []) if s not in MUSIC_SLOTS]
+        errs += [f"{mid}: unknown region slot {s} (map or battle)" for s in m.get("region_slots", []) if s not in ("map", "battle")]
         if not isinstance(m.get("loop", True), bool) or not 0 <= float(m.get("loop_offset", 0)) <= 3600:
             errs.append(f"{mid}: loop must be true/false and loop_offset 0-3600 seconds")
     ok = lambda v: isinstance(v, str) and (v in ids or v in MUSIC_SLOTS)

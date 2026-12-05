@@ -5449,7 +5449,7 @@ func test_music_library_picks_tracks():
 	check(lib.track_for({"slot": "map", "adventure": frost}) == "base:music_region_frost", "Frostmere's map plays the frost track")
 	check(lib.track_for({"slot": "map", "adventure": db.adventures["base:adv_ashen_road"]}) == "base:music_region_war", "an adventure can be named by a regional track")
 	check(lib.track_for({"slot": "map", "adventure": db.adventures["base:adv_rift_below"]}) == "base:music_region_depths", "The Rift's map plays the depths track")
-	check(lib.pool("map").has(lib.track_for({"slot": "map", "adventure": db.adventures["base:adv_undercity"]})), "an adventure without a regional track uses the map pool")
+	check(lib.pool("map").has(lib.track_for({"slot": "map", "adventure": {"id": "t:nowhere", "region": "Nowhere"}})), "an adventure without a regional track uses the map pool")
 	var own = {"id": "t:adv", "region": "Frostmere", "music": {"map": "base:music_region_desert", "boss": ["base:music_boss_fall_of_nightmares"]}}
 	check(lib.track_for({"slot": "map", "adventure": own}) == "base:music_region_desert", "an adventure's own map music wins over its region")
 	check(lib.track_for({"slot": "boss", "adventure": own}) == "base:music_boss_fall_of_nightmares", "an adventure picks its boss music")

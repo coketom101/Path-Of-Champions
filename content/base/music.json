@@ -134,6 +134,7 @@
       "source_url": "https://opengameart.org/content/dark-forest-theme",
       "file": "regional/region_haunted.ogg",
       "regions": [
+        "Hollowfen",
         "Haunted"
       ]
     },
@@ -157,6 +158,7 @@
       "source_url": "https://opengameart.org/content/desert-theme",
       "file": "regional/region_desert.ogg",
       "regions": [
+        "The Gilded Necropolis",
         "Desert"
       ]
     },
@@ -168,6 +170,7 @@
       "source_url": "https://opengameart.org/content/a-sailors-chant",
       "file": "regional/region_coast.ogg",
       "regions": [
+        "Saltspire",
         "Coast"
       ]
     },
@@ -179,6 +182,7 @@
       "source_url": "https://opengameart.org/content/war-theme",
       "file": "regional/region_war.ogg",
       "regions": [
+        "Iron Dominion",
         "Ashfall Keep",
         "War"
       ],
@@ -318,6 +322,7 @@
       "source_url": "https://opengameart.org/content/dark-shrine-loop",
       "file": "alternates/region_dark_shrine.ogg",
       "regions": [
+        "Hollowfen",
         "Haunted"
       ]
     }

@@ -266,13 +266,30 @@ def test_music_files_are_listed_imported_and_small():
     for f in on_disk:
         assert (folder / (f + ".import")).is_file(), f"{f} needs its .import file so it is exported with the game"
     total = sum(p.stat().st_size for p in folder.rglob("*.ogg"))
-    assert total < 30 * 1024 * 1024, f"music is {total / 1e6:.1f} MB; keep the repo small (re-encode at a lower quality)"
+    # 45 MB since the region music batch (2026-12-05); phones get mono 32 kbps copies (tools/android/stage_project.py).
+    assert total < 45 * 1024 * 1024, f"music is {total / 1e6:.1f} MB; keep the repo small (re-encode at a lower quality)"
     assert len(music) >= 28 and all(m["license"] == "CC0" for m in music)
     for slot in MUSIC_SLOTS:
         assert any(slot in m.get("slots", []) for m in music), f"slot {slot} has a track"
     stingers = [m for m in music if set(m.get("slots", [])) & {"victory", "defeat"}]
     assert stingers and all(m.get("loop") is False for m in stingers), "stingers play once"
     assert any(m.get("loop_offset", 0) > 0 for m in music if "boss" in m.get("slots", [])), "the boss track has an intro before its loop"
+
+def test_region_music_covers_every_region():
+    music = music_doc()
+    lore = json.loads((PACK / "codex" / "lore.json").read_text(encoding="utf-8"))["regions"]
+    regions = ["Crimson Reach", "Iron Dominion", "Frostmere", "Gearhaven", "Cinderholt", "Hollowfen", "Saltspire",
+               "Starweald", "Thornwild", "The Starfall", "The Moonward Isles", "Hikari Academy", "The Ashfall Frontier",
+               "The Gaslit Veil", "The Gilded Necropolis"]
+    for r in regions:
+        assert r in lore, f"{r} is a region"
+        assert any(r in m.get("regions", []) and "map" in m.get("region_slots", ["map"]) for m in music), f"{r} has map music"
+    battle = [m for m in music if "battle" in m.get("region_slots", [])]
+    assert len(battle) >= 12 and all(m["regions"] for m in battle), "most regions have battle music"
+    sys.path.insert(0, str(ROOT / "tools" / "music"))
+    import region_music
+    listed = {m["id"] for m in music}
+    assert all(region_music.entry(t)["id"] in listed for t in region_music.TRACKS), "regions.json matches the batch script"
 
 def test_music_checks():
     music = music_doc()
