@@ -1293,3 +1293,10 @@ cosmetics, and a safe undo plus a battle speed option.
   assets/logo/emblem_512.png + emblem_small_128.png (MSIX tiles, make_msix_layout.write_logos).
 - Store artwork: `python tools/art/logo/make_logo.py --store <dir>` (box art, posters, 300x300 logo, emblem,
   wordmarks); delivered to the project files at store/logo/. Tests: tests/suites/logo.gd.
+
+## Thomas's 0.34 playtest fixes (2026-12-05, branch claude/project-thread-mg2hjp)
+- **Back to the map after a win**: a won adventure battle now carries on by itself to the rewards (and from there the map) once the victory has shown: the last animations (at most 3 s) plus `main.WIN_PAUSE` (2 s, shorter at 2x/3x battle speed). CONTINUE on the ring still goes on at once; `_on_battle_done` ignores a second call. Settings > Gameplay "Go on after a win" (`auto_continue`, default on) switches it off. Losses still wait for the player.
+- **Auto pass on by default**: `auto_pass` is in SettingsModel.DEFAULTS (true) and main.auto_pass_on reads it through SettingsModel.value. Older saves had it off unless switched on and can't tell a deliberate off apart, so SettingsModel.migrate turns it on once (marker `auto_pass_default_on`); switching it off later sticks.
+- **Dragging units into the lane**: dragging already worked (PR 45); tools/drag_check.gd now proves it with real mouse and finger events, including press-and-hold before moving (`xvfb-run -a godot --path . --audio-driver Dummy -s tools/drag_check.gd -- touch 1778x800 out.png hold`). To make it easier on a phone: a drop counts as "into the lanes" once the finger is above the top 35% of your back row (`DROP_SLACK`; the finger covers the card), the lane lights up while you drag and says what a drop does (attack, block, keep home), and the prompts say "drag units up". Attack with all and Select all stay as extras.
+- **Finished run**: the results screen has a "< MAIN MENU" Back in its title bar (the Android back gesture finds it) and a "Choose another adventure" button beside "Back to main menu" (main.end_run_to_adventures).
+- Tests: tests/suites/playtest_034_fixes.gd.

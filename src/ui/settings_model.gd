@@ -28,6 +28,7 @@ const DEFAULTS = {
 	"window_mode": "windowed", "window_size": "1280x800", "vsync": true, "max_fps": 0,
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
+	"auto_pass": true, "auto_continue": true,
 }
 
 # Windowed sizes offered on desktop (the layout is drawn for 1280x800 and stretches to any of them).
@@ -47,7 +48,7 @@ const TAB_KEYS = {
 	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "undo_in_runs", "take_back", "enemy_strength", "battle_speed"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed"],
 }
 
 static func default_of(key) -> Variant:
@@ -101,6 +102,12 @@ static func migrate(settings) -> Dictionary:
 		settings["window_mode"] = "borderless" if bool(settings["fullscreen"]) else "windowed"
 	if not settings.has("colour_mode") and settings.has("colour_safe"):
 		settings["colour_mode"] = "red_green" if bool(settings["colour_safe"]) else "standard"
+	# Auto pass is on by default since 0.35 (Thomas asked, 2026-12-05). Before, it was off unless switched on and a
+	# save cannot tell a deliberate "off" from never touching it, so every older save gets the new default once;
+	# switching it off afterwards sticks (the marker is saved with the settings).
+	if not settings.get("auto_pass_default_on", false):
+		settings.erase("auto_pass")
+		settings["auto_pass_default_on"] = true
 	sync_legacy(settings)
 	return settings
 

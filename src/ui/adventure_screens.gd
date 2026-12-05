@@ -62,6 +62,14 @@ func _layout(title):
 		back.text = "<  SAVE & QUIT"
 		back.custom_minimum_size.x = 150
 		back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	else:
+		# a finished run: Back ends it (rewards are already applied) and goes to the main menu, like the footer button
+		var done = ui._add_button(top, "Back", ui.end_run)
+		done.name = "EndRunBack"
+		UITheme.back(done)
+		done.text = "<  MAIN MENU"
+		done.custom_minimum_size.x = 150
+		done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var titles = VBoxContainer.new()
 	titles.add_theme_constant_override("separation", -4)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1398,6 +1406,10 @@ func show_end():
 	var foot = HBoxContainer.new()
 	foot.alignment = BoxContainer.ALIGNMENT_END
 	main.add_child(foot)
+	foot.add_theme_constant_override("separation", 12)
+	var again = ui._add_button(foot, "Choose another adventure", ui.end_run_to_adventures)
+	again.name = "EndRunAdventures"
+	again.custom_minimum_size = Vector2(260, 46)
 	UITheme.primary(ui._add_button(foot, "Back to main menu", ui.end_run)).custom_minimum_size = Vector2(240, 46)
 	ui.render_count += 1
 
