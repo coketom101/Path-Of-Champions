@@ -1,0 +1,780 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:riddle_novice",
+      "name": "Novice of Riddles",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "beyond:riddle"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:stone_sphinx",
+      "name": "Stone Sphinx",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:riddle"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:answer_wrongly",
+      "name": "Answer Wrongly",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Stun an enemy. Foresee 2.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "foresee",
+          "amount": 2
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:temple_oracle",
+      "name": "Temple Oracle",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:riddle"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:great_sphinx",
+      "name": "Great Sphinx",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "beyond:riddle",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:hall_of_riddles",
+      "name": "Hall of Riddles",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Foresee 1 and grant your strongest ally +0|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:the_last_riddle",
+      "name": "The Last Riddle",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Foresee 3. Stun the strongest enemy. Draw 2.",
+      "effects": [
+        {
+          "op": "foresee",
+          "amount": 3
+        },
+        {
+          "op": "stun",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "champion_spell_of": "beyond:hekau",
+      "art": {
+        "motif": "eye",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:hekau",
+      "name": "Hekau",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "beyond:riddle"
+      ],
+      "abilities": [],
+      "text": "Level up: you've Foreseen 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "foresees",
+        "at_least": 4,
+        "into": "beyond:hekau_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:hekau_2",
+      "name": "Hekau, Keeper of the Gate",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "beyond:riddle"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 1. When I attack, Stun the strongest enemy. Level up: you've Foreseen 10 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "foresees",
+        "at_least": 10,
+        "into": "beyond:hekau_3"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:hekau_3",
+      "name": "Hekau, the Unanswerable",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "beyond:riddle",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Foresee 1 and Stun the strongest enemy.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:hour_watcher",
+      "name": "Watcher of the Hours",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "beyond:sandglass"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:water_clock_keeper",
+      "name": "Water-Clock Keeper",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:sandglass"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 more Sandglass.",
+      "art": {
+        "motif": "moon",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:turn_the_glass",
+      "name": "Turn the Glass",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Give an ally 2 Sandglass. Draw 1.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "beyond:sandglass",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:night_priest",
+      "name": "Priest of the Night Hours",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:sandglass",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "moon",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:star_barge_rower",
+      "name": "Rower of the Star Barge",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:sandglass"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:sandglass",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 2 more Sandglass.",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:hall_of_hours",
+      "name": "Hall of Hours",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Give your strongest ally 1 Sandglass and +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:the_twelfth_hour",
+      "name": "The Twelfth Hour",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Give your allies 2 Sandglass. Grant them +1|+0. Draw 1.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "beyond:sandglass",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:ourin",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ourin",
+      "name": "Ourin",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:sandglass"
+      ],
+      "abilities": [],
+      "text": "Level up: your Sandglass has struck 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "hours",
+        "at_least": 3,
+        "into": "beyond:ourin_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ourin_2",
+      "name": "Ourin, Counter of Nights",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:sandglass"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gain 1 more Sandglass. Level up: your Sandglass has struck 12 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "hours",
+        "at_least": 12,
+        "into": "beyond:ourin_3"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ourin_3",
+      "name": "Ourin, Lord of the Last Hour",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:sandglass",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "beyond:sandglass",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gain 1 more Sandglass and give your other allies 1 Sandglass.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:temple_kitten",
+      "name": "Temple Kitten",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:pounce"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:sand_cat",
+      "name": "Sand Cat",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:pounce",
+        "quick_attack"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:nine_lives",
+      "name": "Nine Lives",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+2 this round and Pounce.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:pounce"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "claw",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:bronze_cat",
+      "name": "Bronze Temple Cat",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:pounce",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:great_lioness",
+      "name": "Great Lioness",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "beyond:pounce",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:cat_shrine",
+      "name": "Shrine of the Cats",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Grant your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:the_night_hunt",
+      "name": "The Night Hunt",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Summon two Temple Kittens. Rally (you can attack again this round). Draw 1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:temple_kitten",
+          "count": 2
+        },
+        {
+          "op": "rally"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:abaket",
+      "art": {
+        "motif": "claw",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:abaket",
+      "name": "Abaket",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:pounce"
+      ],
+      "abilities": [],
+      "text": "Level up: your allies have Pounced 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "pounces",
+        "at_least": 3,
+        "into": "beyond:abaket_2"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:abaket_2",
+      "name": "Abaket, Mother of Cats",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:pounce",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:temple_kitten",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Temple Kitten. Level up: your allies have Pounced 10 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "pounces",
+        "at_least": 10,
+        "into": "beyond:abaket_3"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:abaket_3",
+      "name": "Abaket, the Lioness Unbound",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "beyond:pounce",
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:temple_kitten",
+              "count": 1
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Temple Kitten. Your other allies get +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 40
+      }
+    }
+  ]
+}

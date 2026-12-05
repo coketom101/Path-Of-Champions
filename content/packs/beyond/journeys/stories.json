@@ -1431,6 +1431,195 @@
           "outro": "By sunrise they are back on the roof as if they had never moved, and the city is safe."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_mereku",
+      "name": "The Journey of Mereku",
+      "champion": "beyond:champ_mereku",
+      "story": [
+        {
+          "name": "The Jar-Keeper",
+          "intro": "Thieves have broken into the lower tombs of {adventure}. Mereku takes down her oldest jars.",
+          "outro": "The old kings still have strength to give, and she shares it out carefully."
+        },
+        {
+          "name": "Nothing Is Wasted",
+          "intro": "In {adventure} Mereku must turn every fallen ally into a jar of strength for the living.",
+          "outro": "Every loss is sealed away, and every jar opened makes her line a little harder to break."
+        },
+        {
+          "name": "The Missing Jar",
+          "intro": "One of Mereku's canopic jars has been stolen and sold in the markets of {adventure}.",
+          "outro": "She buys it back for a single copper. The merchant has had bad dreams ever since."
+        },
+        {
+          "name": "The Long Sleep",
+          "intro": "Ten thousand kings rest under {adventure}, and all of them are restless tonight.",
+          "outro": "Mereku opens every jar at once. By morning the kings are sleeping soundly again."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ashenti",
+      "name": "The Journey of Ashenti",
+      "champion": "beyond:champ_ashenti",
+      "story": [
+        {
+          "name": "The Singing Dunes",
+          "intro": "The dunes around {adventure} have started to sing. Ashenti has woken up again.",
+          "outro": "Travellers learn to cover their faces. The storm only wants the strong."
+        },
+        {
+          "name": "Weak and Old",
+          "intro": "In {adventure} Ashenti must breathe on the strongest enemies until they can barely lift a hand.",
+          "outro": "Their giants wither, their champions stoop, and her storm rolls on."
+        },
+        {
+          "name": "The Buried City",
+          "intro": "The sand has swallowed a whole city in {adventure}, and someone is still calling from inside.",
+          "outro": "Ashenti parts the dunes for an hour. That is long enough."
+        },
+        {
+          "name": "The Endless Storm",
+          "intro": "Ashenti's storm finally reaches {adventure}.",
+          "outro": "When it passes, nothing that stood against her is standing straight any more."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_nebkhet",
+      "name": "The Journey of Nebkhet",
+      "champion": "beyond:champ_nebkhet",
+      "story": [
+        {
+          "name": "Breaking Ground",
+          "intro": "Nebkhet has chosen {adventure} as the site of her next monument.",
+          "outro": "The first stone goes down at dawn. The soldiers beside it feel steadier already."
+        },
+        {
+          "name": "Raise Them High",
+          "intro": "In {adventure} Nebkhet's monuments must hold the line while her soldiers grow behind them.",
+          "outro": "Statue by statue, the line grows harder, until nothing can break it."
+        },
+        {
+          "name": "The Cracked Obelisk",
+          "intro": "Lightning has split Nebkhet's tallest obelisk in {adventure}.",
+          "outro": "She raises a new one beside it, taller, and leaves the old one standing as a reminder."
+        },
+        {
+          "name": "The Eternal City",
+          "intro": "Nebkhet's greatest work stands finished in {adventure}.",
+          "outro": "Every statue turns its face toward the enemy, and the city has never been safer."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_saphiri",
+      "name": "The Journey of Saphiri",
+      "champion": "beyond:champ_saphiri",
+      "story": [
+        {
+          "name": "Greeting the Sun",
+          "intro": "Saphiri climbs the temple steps above {adventure} to greet the dawn.",
+          "outro": "The sun answers her, as it always has, and she carries a little of it down with her."
+        },
+        {
+          "name": "Words of Fire",
+          "intro": "In {adventure} Saphiri must cast spell after spell while the sun is high.",
+          "outro": "Each prayer lands harder than the last, until the enemy can't stand in her light."
+        },
+        {
+          "name": "The Eclipse",
+          "intro": "Something in {adventure} has swallowed the sun at midday.",
+          "outro": "Saphiri sings until it gives the sun back. It does, a little sheepishly."
+        },
+        {
+          "name": "Crowned by the Sun",
+          "intro": "Saphiri carries the noon sun into the heart of {adventure}.",
+          "outro": "Nothing hides from her there, and nothing that meant harm walks out again."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_hekau",
+      "name": "The Journey of Hekau",
+      "champion": "beyond:champ_hekau",
+      "story": [
+        {
+          "name": "The First Question",
+          "intro": "A traveller has reached the gate of {adventure}. Hekau asks her riddle.",
+          "outro": "He answers well. Hekau lets him pass, and remembers his face."
+        },
+        {
+          "name": "Seeing Ahead",
+          "intro": "In {adventure} Hekau must read what is coming before it comes.",
+          "outro": "Every card is where she wants it. The enemy walks straight into her answers."
+        },
+        {
+          "name": "The Clever Thief",
+          "intro": "A thief in {adventure} claims to know the answer to every riddle.",
+          "outro": "Hekau asks him one he has never heard. He is still standing there, very still."
+        },
+        {
+          "name": "The Unanswerable",
+          "intro": "An army comes to break down the gate of {adventure}.",
+          "outro": "Hekau asks them all one question. None of them can answer, and none of them get through."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ourin",
+      "name": "The Journey of Ourin",
+      "champion": "beyond:champ_ourin",
+      "story": [
+        {
+          "name": "Counting the Hours",
+          "intro": "The water clock in {adventure} has stopped. Ourin goes to set it running again.",
+          "outro": "The hours start falling once more, and he saves every grain."
+        },
+        {
+          "name": "Patience",
+          "intro": "In {adventure} Ourin's watchers must wait and fill their glasses before they strike.",
+          "outro": "The longer they wait, the harder they hit, and when they let go it all falls at once."
+        },
+        {
+          "name": "The Lost Hour",
+          "intro": "Someone has stolen an hour from the night in {adventure}.",
+          "outro": "Ourin finds it hidden in a jar and puts it back where it belongs."
+        },
+        {
+          "name": "The Last Hour",
+          "intro": "The final hour of the longest night falls over {adventure}.",
+          "outro": "Ourin turns every glass at once, and the enemy learns what a thousand years of waiting feels like."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_abaket",
+      "name": "The Journey of Abaket",
+      "champion": "beyond:champ_abaket",
+      "story": [
+        {
+          "name": "A Hundred Cats",
+          "intro": "Abaket's temple cats have gone hunting in {adventure}.",
+          "outro": "By morning the rats are gone, and so is a very surprised tomb robber."
+        },
+        {
+          "name": "Pounce",
+          "intro": "In {adventure} Abaket's cats must strike first and pick off the weakest prey.",
+          "outro": "Every attack takes a bite out of the enemy, and the cats grow bolder each time."
+        },
+        {
+          "name": "The Lost Kitten",
+          "intro": "Abaket's smallest kitten has wandered into {adventure}.",
+          "outro": "She follows its mewing for three days, and brings it home asleep in her sleeve."
+        },
+        {
+          "name": "The Lioness Unbound",
+          "intro": "Abaket leads every cat in the necropolis on one great hunt through {adventure}.",
+          "outro": "The night is full of eyes and claws. By dawn, nothing is left to chase."
+        }
+      ]
     }
   ]
 }

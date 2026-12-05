@@ -590,3 +590,81 @@ Pictures are cropped, resized and lightly toned by tools/art/beyond_art.py.
 | cards/beyond--turn_to_stone | [Notre Dame, Chartres](https://www.artic.edu/artworks/131191) | Thomas Shotter Boys (English, 1803-1874) published by Charles Joseph Hullmandel (English, 1789-1850) | 1839 | Art Institute of Chicago | CC0 1.0 (public domain) |
 | cards/beyond--dawn_of_stone | [Notre Dame Cathedral in Rouen](https://www.artic.edu/artworks/42759) | Richard Parkes Bonington English, 1802-1828 | n.d. | Art Institute of Chicago | CC0 1.0 (public domain) |
 | relics/beyond--relic_moss_covered_wing | [Baroque Pearl Mounted as a Grotesque Beast](https://www.artic.edu/artworks/119245) | European | c. 1600-c. 1725 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--canopic_jar | [Canopic Jar](https://www.metmuseum.org/art/collection/search/550773) |  | 664–525 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--embalmer_apprentice | [Funerary Portrait of a Young Girl](https://clevelandart.org/art/1971.137) |  | c. 25–37 CE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--jackal_priest | [Canopic jar with jackal head](https://www.metmuseum.org/art/collection/search/559934) |  | ca. 721–664 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--natron_salts | [Canopic Jar with Lid](https://clevelandart.org/art/1914.630) |  | 1540–1296 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--tomb_guard | [Funerary Mask of Estate Manager Wah](https://www.metmuseum.org/art/collection/search/545116) |  | ca. 1981–1975 B.C. | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--mummified_bull | [Bronze statuette of a bull](https://www.metmuseum.org/art/collection/search/248495) |  | ca. 2nd century CE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--embalming_house | [Cartonnage Mummy Case](https://clevelandart.org/art/1914.715) |  | c. 50 BCE–50 CE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--the_long_preparation | [Canopic Jar of Maruta](https://www.metmuseum.org/art/collection/search/548638) |  | ca. 1479–1425 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--mereku | [Mummy Mask of a Woman](https://www.metmuseum.org/art/collection/search/547257) |  | 60–70 CE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--mereku_2 | [Funerary mask of Hatnefer](https://www.metmuseum.org/art/collection/search/545147) |  | ca. 1491–1473 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--mereku_3 | [Mummy Mask of Khonsu](https://www.metmuseum.org/art/collection/search/544709) |  | ca. 1290–1224 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| relics/beyond--relic_jar_lid | [Canopic jar lid](https://www.metmuseum.org/art/collection/search/544336) |  | ca. 1878–1840 B.C. | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--ashenti | [Head of a Veiled Woman](https://www.artic.edu/artworks/195926) | Anders Zorn Swedish, 1860-1920 | n.d. | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--ashenti_2 | [Veiled woman](https://www.metmuseum.org/art/collection/search/207502) | Giovanni Battista Lombardi | 1869 | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--ashenti_3 | [Terracotta statuette of a veiled woman](https://www.metmuseum.org/art/collection/search/241279) |  | 3rd century BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--sand_wraith | [Terracotta head of a veiled woman](https://www.metmuseum.org/art/collection/search/241049) |  | 4th century BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--sandstorm_sorceress | [Terracotta statuette of a veiled woman](https://www.metmuseum.org/art/collection/search/247538) |  | late 4th–early 3rd century BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--dune_stalker | [Jackal](https://www.metmuseum.org/art/collection/search/570746) |  | 664–30 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--linen_wrap | [Mummy Bundle "Mask"](https://clevelandart.org/art/1940.517) |  | 200 BCE–1 CE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--desert_colossus | [The Sphinx](https://www.artic.edu/artworks/90285) | Odilon Redon French, 1840-1916 | 1883 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--whispering_dunes | [A Dune Landscape](https://www.artic.edu/artworks/20162) | Jan van Goyen Dutch, 1596-1656 | 1650–51 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--the_great_sandstorm | [Saint Jerome in the Desert](https://www.artic.edu/artworks/62181) | Hieronymus Cock (Flemish, c. 1510-1570) after Pieter Bruegel the elder (Flemish, 1525/30-1569) | c. 1553 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| relics/beyond--relic_sand_amulet | [Bead with a jackal](https://www.metmuseum.org/art/collection/search/558846) |  | 100 BCE–100 CE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--nebkhet | [Bust of a Woman with Veil](https://www.artic.edu/artworks/85674) | Unknown Artist Italian, 18th century | n.d. | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--nebkhet_2 | [The Obelisk](https://www.artic.edu/artworks/57049) | Hubert Robert (French, 1733-1808) | 1787 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--nebkhet_3 | [The Old Temple](https://www.artic.edu/artworks/57048) | Hubert Robert (French, 1733-1808) | 1787/88 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--little_obelisk | [Obelisk](https://www.artic.edu/artworks/68174) | Wedgwood Manufactory England, founded 1759 | c. 1800 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--quarry_worker | [Quarry on Pentelicon](https://www.artic.edu/artworks/47778) | Joseph Pennell American, 1857-1926 | 1913 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--chisel_and_mallet | [Quarry at Girgenti](https://www.artic.edu/artworks/47785) | Joseph Pennell American, 1857-1926 | 1913 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--guardian_statue | [Seated Statue of the Nomarch Idu II of Dendera](https://www.metmuseum.org/art/collection/search/552339) |  | ca. 2246–2152 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--great_colossus | [Colosse restauré d' Aménophis III, à Thèbes (Statue vocale ou Colosse de Memnon)](https://www.metmuseum.org/art/collection/search/287139) | Maxime Du Camp | 1849–50 | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--avenue_of_sphinxes | [The Broken Obelisk, Karnac](https://www.artic.edu/artworks/157999) | Francis Frith English, 1822–1898 | 1857 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--raise_the_obelisk | [Egyptian Obelisk. This was erected by Pope Sixtus V in the Piazza of St. John Lateran, from Views of Rome](https://www.artic.edu/artworks/64513) | Giovanni Battista Piranesi Italian, 1720-1778 | 1750/59 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| relics/beyond--relic_plumb_line | [Glass plaque with sphinx](https://www.metmuseum.org/art/collection/search/245310) |  | 1st century CE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--saphiri | [The Song of the Lark](https://www.artic.edu/artworks/94841) | Jules Breton (French, 1827–1906) | 1884 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--saphiri_2 | [Statue of Roy Chanting the Solar Hymn Written on His Stela](https://www.metmuseum.org/art/collection/search/544813) |  | ca. 1427–1396 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--saphiri_3 | [Stelophorous Statue of Bay](https://www.metmuseum.org/art/collection/search/554769) |  | ca. 1299–1200 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--sun_acolyte | [Terracotta musician](https://www.metmuseum.org/art/collection/search/241225) |  | ca. 600–480 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--sunbeam | [An Effect of the Sun, Normandy](https://clevelandart.org/art/1987.54) | Gustave Le Gray (French, 1820–1884) | c. 1856 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--dawn_hymn | [On the Nile](https://www.artic.edu/artworks/57191) | Eugène Fromentin (French, 1820-1876) | 1871 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--disc_bearer | [Terracotta woman](https://www.metmuseum.org/art/collection/search/241115) |  | ca. 600–480 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--noon_blaze | [Four Palms on Verdant Field Near Nile](https://www.artic.edu/artworks/210192) | Lockwood de Forest American, 1850-1932 | January 4, 1876 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--sun_temple | [Egypt](https://www.artic.edu/artworks/105691) | R. M. Junghaendel (German, active 19th century) and C. G. Rawlinson (German, 19th Century) published by Cosmos Art Publishing Company (German, 19th century) | c. 1893 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--blazing_zenith | [The Sun Through the Trees](https://clevelandart.org/art/1930.849) | Charles Burchfield (American, 1893–1967) | June 30, 1917 | Cleveland Museum of Art | CC0 1.0 |
+| relics/beyond--relic_sun_disc | [Sun Disk](https://www.metmuseum.org/art/collection/search/309286) |  | after 16th century | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--hekau | [Bronze sphinx](https://www.metmuseum.org/art/collection/search/329999) |  | late 6th century–early 5th century  BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--hekau_2 | [Winged Sphinx](https://www.metmuseum.org/art/collection/search/461139) |  | 18th or 19th century | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--hekau_3 | [The Sphinx](https://clevelandart.org/art/2009.277) | John Beasley Greene (American, 1832–1856) | c. 1853 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--riddle_novice | [Sphinx Amulet](https://www.metmuseum.org/art/collection/search/550963) |  | 664–332 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--stone_sphinx | [Fragmentary limestone sphinx](https://www.metmuseum.org/art/collection/search/251951) |  | early 6th century BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--answer_wrongly | [Sphinx](https://www.metmuseum.org/art/collection/search/198359) |  | 18th century, with expert later repairs | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--temple_oracle | [Head and Shoulders of Veiled Woman](https://www.artic.edu/artworks/2987) | Unknown French artist after Sebastiano del Piombo (Italian, c. 1485-1547) | c. 1700 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--great_sphinx | [Sphinx](https://clevelandart.org/art/1985.49) |  | c. 500 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--hall_of_riddles | [Falcon-headed sphinx recumbent on a pedestal with a ramp, and a feline(?) behind, possibly a gnomon for a shadow clock or instrument](https://www.metmuseum.org/art/collection/search/570309) |  | 664–30 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--the_last_riddle | [Statuette of a Sphinx from a Barque Standard](https://www.artic.edu/artworks/130025) | Egyptian | Third Intermediate Period, late Dynasty 21–Dynasty 22, about 984–715 BCE | Art Institute of Chicago | CC0 1.0 (public domain) |
+| relics/beyond--relic_riddle_tablet | [Seal, sphinx](https://www.metmuseum.org/art/collection/search/561020) |  | ca. 1550–1300 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--ourin | [Philosopher with an Hourglass](https://www.metmuseum.org/art/collection/search/392073) | Jan Lievens | 1620–74 | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--ourin_2 | [Figure of baboon on a basket and with a pillar (<em>shebet</em> offering)](https://www.metmuseum.org/art/collection/search/545377) |  | 664–332 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--ourin_3 | [The Star of the Kings: A Night Piece](https://www.artic.edu/artworks/49037) | Rembrandt van Rijn Dutch, 1606-1669 | c. 1651 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--hour_watcher | [Hourglass](https://www.metmuseum.org/art/collection/search/202374) |  | 18th century | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--water_clock_keeper | [Water Clock Decorated with a Baboon](https://www.metmuseum.org/art/collection/search/572126) |  | 664–30 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--turn_the_glass | [Repeating watch](https://www.metmuseum.org/art/collection/search/194020) | Francis Perigal | probably ca. 1770 | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--night_priest | [Scenes of Witchcraft: Night](https://clevelandart.org/art/1977.37.4) | Salvator Rosa (Italian, 1615–1673) | c. 1645–49 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--star_barge_rower | [Model Paddling Boat](https://www.metmuseum.org/art/collection/search/544211) |  | ca. 1981–1975 B.C. | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--hall_of_hours | [Longcase clock](https://www.metmuseum.org/art/collection/search/206322) | Hermann Achenbach | ca. 1774–75 | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--the_twelfth_hour | [Landscape with Figures](https://www.artic.edu/artworks/887) | Narcisse Virgile Diaz de la Peña (French, 1807–1876) | c. 1870 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| relics/beyond--relic_water_clock | [Clepsydra or water clock with squatting babooon](https://www.metmuseum.org/art/collection/search/549190) |  | 4th century BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--abaket | [Seated Woman with a Cat](https://clevelandart.org/art/2008.396) | Jean-Michel the Younger Moreau (French, 1741–1814) | c. 1776 | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--abaket_2 | [Cat Statuette intended to contain a mummified cat](https://www.metmuseum.org/art/collection/search/544118) |  | 332–30 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--abaket_3 | [Lioness (one of a pair)](https://www.metmuseum.org/art/collection/search/207764) | Meissen Manufactory | ca. 1732 | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--temple_kitten | [Sleeping Cat](https://clevelandart.org/art/1964.255) |  | early to mid-1800s | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--sand_cat | [Cat](https://clevelandart.org/art/1942.776) |  | 664–30 BCE OR 664–330 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--nine_lives | [Winter: Cat on a Cushion](https://www.artic.edu/artworks/51719) | Théophile-Alexandre Steinlen French, born Switzerland, 1859-1923 | 1909 | Art Institute of Chicago | CC0 1.0 (public domain) |
+| cards/beyond--bronze_cat | [Cat Statuette](https://www.metmuseum.org/art/collection/search/571798) |  | 664–525 BCE | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--great_lioness | [Lioness](https://www.metmuseum.org/art/collection/search/197047) |  | 16th century | The Metropolitan Museum of Art | CC0 1.0 (Open Access) |
+| cards/beyond--cat_shrine | [Cat Coffin](https://clevelandart.org/art/1917.998) |  | 305–30 BCE | Cleveland Museum of Art | CC0 1.0 |
+| cards/beyond--the_night_hunt | [The Monkey and the Cat](https://clevelandart.org/art/1979.82) | Abraham Hondius (Dutch, c. 1625–1695) | probably 1670s | Cleveland Museum of Art | CC0 1.0 |
+| relics/beyond--relic_cat_collar | [Baroque Pearl Mounted as a Cat Holding a Mouse](https://www.artic.edu/artworks/119335) | Spanish or south German | 17th century | Art Institute of Chicago | CC0 1.0 (public domain) |

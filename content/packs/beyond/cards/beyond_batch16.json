@@ -1,0 +1,1060 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:canopic_jar",
+      "name": "Canopic Jar",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Grant an ally +2|+1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "jars",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:embalmer_apprentice",
+      "name": "Embalmer's Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:canopic"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:jackal_priest",
+      "name": "Jackal-Masked Priest",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:canopic"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:natron_salts",
+      "name": "Natron Salts",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1 and Canopic.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:canopic"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:tomb_guard",
+      "name": "Tomb Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:canopic",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:mummified_bull",
+      "name": "Mummified Bull",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "beyond:canopic",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "horns",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:embalming_house",
+      "name": "House of Embalming",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Create a Canopic Jar in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:canopic_jar"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:the_long_preparation",
+      "name": "The Long Preparation",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Create two Canopic Jars in hand. Grant your allies +1|+1. Draw 1.",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:canopic_jar"
+        },
+        {
+          "op": "create",
+          "card": "beyond:canopic_jar"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:mereku",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:mereku",
+      "name": "Mereku",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:canopic"
+      ],
+      "abilities": [],
+      "text": "Level up: you've opened 3 Canopic Jars.",
+      "champion": true,
+      "level_up": {
+        "counter": "jars",
+        "at_least": 3,
+        "into": "beyond:mereku_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:mereku_2",
+      "name": "Mereku, Keeper of Ten Thousand",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:canopic"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:canopic_jar"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Canopic Jar in hand. Level up: you've opened 8 Canopic Jars.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "jars",
+        "at_least": 8,
+        "into": "beyond:mereku_3"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:mereku_3",
+      "name": "Mereku, the Long Sleep",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:canopic",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:canopic_jar"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:canopic_jar"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Canopic Jar in hand. When you open a Canopic Jar, grant me +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:sand_wraith",
+      "name": "Sand Wraith",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:shroud"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:dune_stalker",
+      "name": "Dune Stalker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:shroud"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:linen_wrap",
+      "name": "Linen Wrap",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "An enemy gets -3|-0 this round. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:sandstorm_sorceress",
+      "name": "Sandstorm Sorceress",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:shroud"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:desert_colossus",
+      "name": "Desert Colossus",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:shroud"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:whispering_dunes",
+      "name": "Whispering Dunes",
+      "type": "landmark",
+      "cost": 1,
+      "text": "Round Start: The strongest enemy gets -1|-0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:the_great_sandstorm",
+      "name": "The Great Sandstorm",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "All enemies get -1|-0. Deal 1 to all enemies. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_enemies",
+          "power": -1,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:ashenti",
+      "art": {
+        "motif": "spiral",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ashenti",
+      "name": "Ashenti",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:shroud"
+      ],
+      "abilities": [],
+      "text": "Level up: you've Shrouded 4 enemies.",
+      "champion": true,
+      "level_up": {
+        "counter": "shrouded",
+        "at_least": 4,
+        "into": "beyond:ashenti_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ashenti_2",
+      "name": "Ashenti, Storm-Wrapped",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:shroud"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shrouded",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, the strongest enemy gets -1|-0. Level up: you've Shrouded 9 enemies.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "shrouded",
+        "at_least": 9,
+        "into": "beyond:ashenti_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ashenti_3",
+      "name": "Ashenti, the Endless Storm",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:shroud",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: All enemies get -1|-0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:little_obelisk",
+      "name": "Little Obelisk",
+      "type": "unit",
+      "cost": 1,
+      "power": 0,
+      "health": 3,
+      "keywords": [
+        "beyond:monument"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:quarry_worker",
+      "name": "Quarry Worker",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:chisel_and_mallet",
+      "name": "Chisel and Mallet",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1 and Monument.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:monument"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:guardian_statue",
+      "name": "Guardian Statue",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 7,
+      "keywords": [
+        "beyond:monument"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:great_colossus",
+      "name": "Great Colossus",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 9,
+      "keywords": [
+        "beyond:monument",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:avenue_of_sphinxes",
+      "name": "Avenue of Sphinxes",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:raise_the_obelisk",
+      "name": "Raise the Obelisk",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Summon a Little Obelisk and a Guardian Statue. Draw 1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:little_obelisk",
+          "count": 1
+        },
+        {
+          "op": "summon",
+          "card": "beyond:guardian_statue",
+          "count": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:nebkhet",
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:nebkhet",
+      "name": "Nebkhet",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "beyond:monument"
+      ],
+      "abilities": [],
+      "text": "Level up: your Monuments have worked 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "monuments",
+        "at_least": 4,
+        "into": "beyond:nebkhet_2"
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:nebkhet_2",
+      "name": "Nebkhet, Builder of Wonders",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "beyond:monument"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your other allies +0|+1. Level up: your Monuments have worked 12 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "monuments",
+        "at_least": 12,
+        "into": "beyond:nebkhet_3"
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:nebkhet_3",
+      "name": "Nebkhet, the Eternal City",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 8,
+      "keywords": [
+        "beyond:monument",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your other allies +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:sun_acolyte",
+      "name": "Sun Acolyte",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "beyond:solar"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:sunbeam",
+      "name": "Sunbeam",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy. Heal your Nexus 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "beyond:dawn_hymn",
+      "name": "Dawn Hymn",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:disc_bearer",
+      "name": "Bearer of the Golden Disc",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:solar"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, grant me +1|+0.",
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "beyond:noon_blaze",
+      "name": "Noon Blaze",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Deal 3 to an enemy and 1 to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:sun_temple",
+      "name": "Temple of the Morning",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Gain 1 spell mana and heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "beyond:blazing_zenith",
+      "name": "Blazing Zenith",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Deal 3 to the strongest enemy and 2 to the enemy Nexus. Draw 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "strongest_enemy",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:saphiri",
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:saphiri",
+      "name": "Saphiri",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:solar"
+      ],
+      "abilities": [],
+      "text": "Level up: you've cast 3 spells.",
+      "champion": true,
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 3,
+        "into": "beyond:saphiri_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:saphiri_2",
+      "name": "Saphiri, Voice of the Dawn",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:solar"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, deal 1 to the enemy Nexus. Level up: you've cast 10 spells.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 10,
+        "into": "beyond:saphiri_3"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:saphiri_3",
+      "name": "Saphiri, Crowned by the Sun",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:solar",
+        "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, deal 1 to the strongest enemy and the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    }
+  ]
+}

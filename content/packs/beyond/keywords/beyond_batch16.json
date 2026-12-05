@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:canopic",
+      "name": "Canopic",
+      "text": "When I die, create a Canopic Jar in hand.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:canopic_jar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:shroud",
+      "name": "Shroud",
+      "text": "When summoned: The strongest enemy gets -2|-0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shrouded",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:monument",
+      "name": "Monument",
+      "text": "Round Start: Grant your strongest other ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "monuments",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:solar",
+      "name": "Solar",
+      "text": "Round Start: Gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

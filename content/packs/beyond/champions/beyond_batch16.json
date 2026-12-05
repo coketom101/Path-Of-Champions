@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_mereku",
+      "name": "Mereku",
+      "card": "beyond:mereku",
+      "region": "The Gilded Necropolis",
+      "homeland": "The House of Natron",
+      "description": "Mereku has prepared ten thousand kings for the long sleep, and she keeps a jar for each of them. When the tomb is threatened she opens them one by one, and what the old kings left behind still has strength to give.",
+      "playstyle": "midrange",
+      "themes": [
+        "death",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_mereku",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_jar_lid",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:embalmer_apprentice",
+        "beyond:natron_salts"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:embalmer_apprentice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Embalmer's Apprentices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:mummified_bull"
+            ]
+          },
+          "text": "Add a Mummified Bull to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:natron_salts",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Natron Salts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_jar_lid"
+            ]
+          },
+          "text": "Unlock the Gilded Jar Lid relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:jackal_priest",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Jackal-Masked Priests start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:mereku",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:natron_salts",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Natron Salts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tomb_guard",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Tomb Guards start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_ashenti",
+      "name": "Ashenti",
+      "card": "beyond:ashenti",
+      "region": "The Gilded Necropolis",
+      "homeland": "The Singing Dunes",
+      "description": "Ashenti was buried in the desert a thousand years ago and simply refused to stay there. She walks the dunes wrapped in her own storm, and whatever she breathes on grows weak and old before it can raise a hand.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_ashenti",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_sand_amulet",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:sand_wraith",
+        "beyond:linen_wrap"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sand_wraith",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Sand Wraiths start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:desert_colossus"
+            ]
+          },
+          "text": "Add a Desert Colossus to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:linen_wrap",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Linen Wraps start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_sand_amulet"
+            ]
+          },
+          "text": "Unlock the Sand-Filled Amulet relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:dune_stalker",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Dune Stalkers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ashenti",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:linen_wrap",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Linen Wraps start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sandstorm_sorceress",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Sandstorm Sorceresses start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_nebkhet",
+      "name": "Nebkhet",
+      "card": "beyond:nebkhet",
+      "region": "The Gilded Necropolis",
+      "homeland": "The Quarries of Ashet",
+      "description": "Nebkhet built the necropolis stone by stone, and she has never stopped building. Her statues stand guard over every tomb, and each one she raises makes the next soldier who stands beside it a little harder to break.",
+      "playstyle": "midrange",
+      "themes": [
+        "defence",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_nebkhet",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_plumb_line",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:little_obelisk",
+        "beyond:chisel_and_mallet"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:little_obelisk",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Little Obelisks start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:great_colossus"
+            ]
+          },
+          "text": "Add a Great Colossus to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:chisel_and_mallet",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Chisels and Mallets start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_plumb_line"
+            ]
+          },
+          "text": "Unlock the Architect's Plumb Line relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:quarry_worker",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Quarry Workers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:nebkhet",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:chisel_and_mallet",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Chisels and Mallets start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:guardian_statue",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Guardian Statues start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_saphiri",
+      "name": "Saphiri",
+      "card": "beyond:saphiri",
+      "region": "The Gilded Necropolis",
+      "homeland": "The Temple of the Morning",
+      "description": "Every dawn for forty years Saphiri has climbed the temple steps to greet the sun, and every dawn it has answered her. She keeps a little of its fire in her hands, and she is not shy about where she throws it.",
+      "playstyle": "combo",
+      "themes": [
+        "spells"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_saphiri",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_sun_disc",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:sun_acolyte",
+        "beyond:sunbeam"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sun_acolyte",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Sun Acolytes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:disc_bearer"
+            ]
+          },
+          "text": "Add a Bearer of the Golden Disc to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sunbeam",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sunbeams start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_sun_disc"
+            ]
+          },
+          "text": "Unlock the Little Sun Disc relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:disc_bearer",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Bearers of the Golden Disc start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:saphiri",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:dawn_hymn",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Dawn Hymns start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sun_acolyte",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Sun Acolytes start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

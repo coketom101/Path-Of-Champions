@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_jar_lid",
+      "name": "Gilded Jar Lid",
+      "rarity": "epic",
+      "text": "Mereku only. When you open a Canopic Jar, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:canopic_jar"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_mereku"
+    },
+    {
+      "id": "beyond:relic_sand_amulet",
+      "name": "Sand-Filled Amulet",
+      "rarity": "epic",
+      "text": "Ashenti only. Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_ashenti"
+    },
+    {
+      "id": "beyond:relic_plumb_line",
+      "name": "Architect's Plumb Line",
+      "rarity": "epic",
+      "text": "Nebkhet only. Game Start: Summon a Little Obelisk.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:little_obelisk",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_nebkhet"
+    },
+    {
+      "id": "beyond:relic_sun_disc",
+      "name": "Little Sun Disc",
+      "rarity": "epic",
+      "text": "Saphiri only. Game Start: Gain 2 spell mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_saphiri"
+    }
+  ]
+}

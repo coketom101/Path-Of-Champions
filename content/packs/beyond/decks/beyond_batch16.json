@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_mereku",
+      "name": "the Jar-Keeper (starter)",
+      "champion": "beyond:mereku",
+      "format": "starter",
+      "cards": {
+        "beyond:mereku": 2,
+        "beyond:embalmer_apprentice": 3,
+        "beyond:jackal_priest": 3,
+        "beyond:natron_salts": 3,
+        "beyond:tomb_guard": 3,
+        "beyond:mummified_bull": 2,
+        "beyond:embalming_house": 1,
+        "beyond:the_long_preparation": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_ashenti",
+      "name": "the Sand Witch (starter)",
+      "champion": "beyond:ashenti",
+      "format": "starter",
+      "cards": {
+        "beyond:ashenti": 2,
+        "beyond:sand_wraith": 3,
+        "beyond:dune_stalker": 3,
+        "beyond:linen_wrap": 3,
+        "beyond:sandstorm_sorceress": 3,
+        "beyond:desert_colossus": 2,
+        "beyond:whispering_dunes": 1,
+        "beyond:the_great_sandstorm": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_nebkhet",
+      "name": "the Architect (starter)",
+      "champion": "beyond:nebkhet",
+      "format": "starter",
+      "cards": {
+        "beyond:nebkhet": 2,
+        "beyond:little_obelisk": 3,
+        "beyond:quarry_worker": 3,
+        "beyond:chisel_and_mallet": 3,
+        "beyond:guardian_statue": 3,
+        "beyond:great_colossus": 2,
+        "beyond:avenue_of_sphinxes": 1,
+        "beyond:raise_the_obelisk": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_saphiri",
+      "name": "the Sun-Priestess (starter)",
+      "champion": "beyond:saphiri",
+      "format": "starter",
+      "cards": {
+        "beyond:saphiri": 2,
+        "beyond:sun_acolyte": 3,
+        "beyond:sunbeam": 3,
+        "beyond:dawn_hymn": 3,
+        "beyond:disc_bearer": 3,
+        "beyond:noon_blaze": 2,
+        "beyond:sun_temple": 1,
+        "beyond:blazing_zenith": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

@@ -38,7 +38,8 @@ func test_pickers_show_names_with_your_entries_first():
 	var pick = s._option(holder, s._card_ids(), "", func(_v): pass)
 	var items = _options(pick)
 	check(items[0] == "Patchwork Buckler  (custom:patchwork_buckler)", "your own card comes first, by name: " + items[0])
-	check(items.size() > 100 and items[1].contains("  (base:") and not items[1].begins_with("base:"), "base cards show names too: " + items[1])
+	var base_items = items.filter(func(t): return t.contains("  (base:"))
+	check(items.size() > 100 and not base_items.is_empty() and not base_items[0].begins_with("base:"), "base cards show names too: " + str(base_items.slice(0, 1)))
 	var plain = s._option(holder, Vocab.RARITIES, "rare", func(_v): pass)
 	check(_options(plain) == Vocab.RARITIES and plain.get_item_text(plain.selected) == "rare", "plain word lists stay as they are")
 	# Items and powers made in the studio are offered before the pack is saved.

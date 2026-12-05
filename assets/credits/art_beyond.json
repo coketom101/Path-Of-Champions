@@ -5841,6 +5841,786 @@
    "source": "Art Institute of Chicago",
    "license": "CC0 1.0 (public domain)",
    "page": "https://www.artic.edu/artworks/119245"
+  },
+  {
+   "picture": "cards/beyond:canopic_jar",
+   "id": "beyond:canopic_jar",
+   "title": "Canopic Jar",
+   "artist": "",
+   "date": "664–525 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/550773"
+  },
+  {
+   "picture": "cards/beyond:embalmer_apprentice",
+   "id": "beyond:embalmer_apprentice",
+   "title": "Funerary Portrait of a Young Girl",
+   "artist": "",
+   "date": "c. 25–37 CE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1971.137"
+  },
+  {
+   "picture": "cards/beyond:jackal_priest",
+   "id": "beyond:jackal_priest",
+   "title": "Canopic jar with jackal head",
+   "artist": "",
+   "date": "ca. 721–664 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/559934"
+  },
+  {
+   "picture": "cards/beyond:natron_salts",
+   "id": "beyond:natron_salts",
+   "title": "Canopic Jar with Lid",
+   "artist": "",
+   "date": "1540–1296 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.630"
+  },
+  {
+   "picture": "cards/beyond:tomb_guard",
+   "id": "beyond:tomb_guard",
+   "title": "Funerary Mask of Estate Manager Wah",
+   "artist": "",
+   "date": "ca. 1981–1975 B.C.",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/545116"
+  },
+  {
+   "picture": "cards/beyond:mummified_bull",
+   "id": "beyond:mummified_bull",
+   "title": "Bronze statuette of a bull",
+   "artist": "",
+   "date": "ca. 2nd century CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/248495"
+  },
+  {
+   "picture": "cards/beyond:embalming_house",
+   "id": "beyond:embalming_house",
+   "title": "Cartonnage Mummy Case",
+   "artist": "",
+   "date": "c. 50 BCE–50 CE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1914.715"
+  },
+  {
+   "picture": "cards/beyond:the_long_preparation",
+   "id": "beyond:the_long_preparation",
+   "title": "Canopic Jar of Maruta",
+   "artist": "",
+   "date": "ca. 1479–1425 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/548638"
+  },
+  {
+   "picture": "cards/beyond:mereku",
+   "id": "beyond:mereku",
+   "title": "Mummy Mask of a Woman",
+   "artist": "",
+   "date": "60–70 CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/547257"
+  },
+  {
+   "picture": "cards/beyond:mereku_2",
+   "id": "beyond:mereku_2",
+   "title": "Funerary mask of Hatnefer",
+   "artist": "",
+   "date": "ca. 1491–1473 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/545147"
+  },
+  {
+   "picture": "cards/beyond:mereku_3",
+   "id": "beyond:mereku_3",
+   "title": "Mummy Mask of Khonsu",
+   "artist": "",
+   "date": "ca. 1290–1224 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544709"
+  },
+  {
+   "picture": "relics/beyond:relic_jar_lid",
+   "id": "beyond:relic_jar_lid",
+   "title": "Canopic jar lid",
+   "artist": "",
+   "date": "ca. 1878–1840 B.C.",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544336"
+  },
+  {
+   "picture": "cards/beyond:ashenti",
+   "id": "beyond:ashenti",
+   "title": "Head of a Veiled Woman",
+   "artist": "Anders Zorn Swedish, 1860-1920",
+   "date": "n.d.",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/195926"
+  },
+  {
+   "picture": "cards/beyond:ashenti_2",
+   "id": "beyond:ashenti_2",
+   "title": "Veiled woman",
+   "artist": "Giovanni Battista Lombardi",
+   "date": "1869",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/207502"
+  },
+  {
+   "picture": "cards/beyond:ashenti_3",
+   "id": "beyond:ashenti_3",
+   "title": "Terracotta statuette of a veiled woman",
+   "artist": "",
+   "date": "3rd century BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/241279"
+  },
+  {
+   "picture": "cards/beyond:sand_wraith",
+   "id": "beyond:sand_wraith",
+   "title": "Terracotta head of a veiled woman",
+   "artist": "",
+   "date": "4th century BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/241049"
+  },
+  {
+   "picture": "cards/beyond:sandstorm_sorceress",
+   "id": "beyond:sandstorm_sorceress",
+   "title": "Terracotta statuette of a veiled woman",
+   "artist": "",
+   "date": "late 4th–early 3rd century BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/247538"
+  },
+  {
+   "picture": "cards/beyond:dune_stalker",
+   "id": "beyond:dune_stalker",
+   "title": "Jackal",
+   "artist": "",
+   "date": "664–30 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/570746"
+  },
+  {
+   "picture": "cards/beyond:linen_wrap",
+   "id": "beyond:linen_wrap",
+   "title": "Mummy Bundle \"Mask\"",
+   "artist": "",
+   "date": "200 BCE–1 CE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1940.517"
+  },
+  {
+   "picture": "cards/beyond:desert_colossus",
+   "id": "beyond:desert_colossus",
+   "title": "The Sphinx",
+   "artist": "Odilon Redon French, 1840-1916",
+   "date": "1883",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/90285"
+  },
+  {
+   "picture": "cards/beyond:whispering_dunes",
+   "id": "beyond:whispering_dunes",
+   "title": "A Dune Landscape",
+   "artist": "Jan van Goyen Dutch, 1596-1656",
+   "date": "1650–51",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/20162"
+  },
+  {
+   "picture": "cards/beyond:the_great_sandstorm",
+   "id": "beyond:the_great_sandstorm",
+   "title": "Saint Jerome in the Desert",
+   "artist": "Hieronymus Cock (Flemish, c. 1510-1570) after Pieter Bruegel the elder (Flemish, 1525/30-1569)",
+   "date": "c. 1553",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/62181"
+  },
+  {
+   "picture": "relics/beyond:relic_sand_amulet",
+   "id": "beyond:relic_sand_amulet",
+   "title": "Bead with a jackal",
+   "artist": "",
+   "date": "100 BCE–100 CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/558846"
+  },
+  {
+   "picture": "cards/beyond:nebkhet",
+   "id": "beyond:nebkhet",
+   "title": "Bust of a Woman with Veil",
+   "artist": "Unknown Artist Italian, 18th century",
+   "date": "n.d.",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/85674"
+  },
+  {
+   "picture": "cards/beyond:nebkhet_2",
+   "id": "beyond:nebkhet_2",
+   "title": "The Obelisk",
+   "artist": "Hubert Robert (French, 1733-1808)",
+   "date": "1787",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/57049"
+  },
+  {
+   "picture": "cards/beyond:nebkhet_3",
+   "id": "beyond:nebkhet_3",
+   "title": "The Old Temple",
+   "artist": "Hubert Robert (French, 1733-1808)",
+   "date": "1787/88",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/57048"
+  },
+  {
+   "picture": "cards/beyond:little_obelisk",
+   "id": "beyond:little_obelisk",
+   "title": "Obelisk",
+   "artist": "Wedgwood Manufactory England, founded 1759",
+   "date": "c. 1800",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/68174"
+  },
+  {
+   "picture": "cards/beyond:quarry_worker",
+   "id": "beyond:quarry_worker",
+   "title": "Quarry on Pentelicon",
+   "artist": "Joseph Pennell American, 1857-1926",
+   "date": "1913",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/47778"
+  },
+  {
+   "picture": "cards/beyond:chisel_and_mallet",
+   "id": "beyond:chisel_and_mallet",
+   "title": "Quarry at Girgenti",
+   "artist": "Joseph Pennell American, 1857-1926",
+   "date": "1913",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/47785"
+  },
+  {
+   "picture": "cards/beyond:guardian_statue",
+   "id": "beyond:guardian_statue",
+   "title": "Seated Statue of the Nomarch Idu II of Dendera",
+   "artist": "",
+   "date": "ca. 2246–2152 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/552339"
+  },
+  {
+   "picture": "cards/beyond:great_colossus",
+   "id": "beyond:great_colossus",
+   "title": "Colosse restauré d' Aménophis III, à Thèbes (Statue vocale ou Colosse de Memnon)",
+   "artist": "Maxime Du Camp",
+   "date": "1849–50",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/287139"
+  },
+  {
+   "picture": "cards/beyond:avenue_of_sphinxes",
+   "id": "beyond:avenue_of_sphinxes",
+   "title": "The Broken Obelisk, Karnac",
+   "artist": "Francis Frith English, 1822–1898",
+   "date": "1857",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/157999"
+  },
+  {
+   "picture": "cards/beyond:raise_the_obelisk",
+   "id": "beyond:raise_the_obelisk",
+   "title": "Egyptian Obelisk. This was erected by Pope Sixtus V in the Piazza of St. John Lateran, from Views of Rome",
+   "artist": "Giovanni Battista Piranesi Italian, 1720-1778",
+   "date": "1750/59",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/64513"
+  },
+  {
+   "picture": "relics/beyond:relic_plumb_line",
+   "id": "beyond:relic_plumb_line",
+   "title": "Glass plaque with sphinx",
+   "artist": "",
+   "date": "1st century CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/245310"
+  },
+  {
+   "picture": "cards/beyond:saphiri",
+   "id": "beyond:saphiri",
+   "title": "The Song of the Lark",
+   "artist": "Jules Breton (French, 1827–1906)",
+   "date": "1884",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/94841"
+  },
+  {
+   "picture": "cards/beyond:saphiri_2",
+   "id": "beyond:saphiri_2",
+   "title": "Statue of Roy Chanting the Solar Hymn Written on His Stela",
+   "artist": "",
+   "date": "ca. 1427–1396 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544813"
+  },
+  {
+   "picture": "cards/beyond:saphiri_3",
+   "id": "beyond:saphiri_3",
+   "title": "Stelophorous Statue of Bay",
+   "artist": "",
+   "date": "ca. 1299–1200 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/554769"
+  },
+  {
+   "picture": "cards/beyond:sun_acolyte",
+   "id": "beyond:sun_acolyte",
+   "title": "Terracotta musician",
+   "artist": "",
+   "date": "ca. 600–480 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/241225"
+  },
+  {
+   "picture": "cards/beyond:sunbeam",
+   "id": "beyond:sunbeam",
+   "title": "An Effect of the Sun, Normandy",
+   "artist": "Gustave Le Gray (French, 1820–1884)",
+   "date": "c. 1856",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1987.54"
+  },
+  {
+   "picture": "cards/beyond:dawn_hymn",
+   "id": "beyond:dawn_hymn",
+   "title": "On the Nile",
+   "artist": "Eugène Fromentin (French, 1820-1876)",
+   "date": "1871",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/57191"
+  },
+  {
+   "picture": "cards/beyond:disc_bearer",
+   "id": "beyond:disc_bearer",
+   "title": "Terracotta woman",
+   "artist": "",
+   "date": "ca. 600–480 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/241115"
+  },
+  {
+   "picture": "cards/beyond:noon_blaze",
+   "id": "beyond:noon_blaze",
+   "title": "Four Palms on Verdant Field Near Nile",
+   "artist": "Lockwood de Forest American, 1850-1932",
+   "date": "January 4, 1876",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/210192"
+  },
+  {
+   "picture": "cards/beyond:sun_temple",
+   "id": "beyond:sun_temple",
+   "title": "Egypt",
+   "artist": "R. M. Junghaendel (German, active 19th century) and C. G. Rawlinson (German, 19th Century) published by Cosmos Art Publishing Company (German, 19th century)",
+   "date": "c. 1893",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/105691"
+  },
+  {
+   "picture": "cards/beyond:blazing_zenith",
+   "id": "beyond:blazing_zenith",
+   "title": "The Sun Through the Trees",
+   "artist": "Charles Burchfield (American, 1893–1967)",
+   "date": "June 30, 1917",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1930.849"
+  },
+  {
+   "picture": "relics/beyond:relic_sun_disc",
+   "id": "beyond:relic_sun_disc",
+   "title": "Sun Disk",
+   "artist": "",
+   "date": "after 16th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/309286"
+  },
+  {
+   "picture": "cards/beyond:hekau",
+   "id": "beyond:hekau",
+   "title": "Bronze sphinx",
+   "artist": "",
+   "date": "late 6th century–early 5th century  BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/329999"
+  },
+  {
+   "picture": "cards/beyond:hekau_2",
+   "id": "beyond:hekau_2",
+   "title": "Winged Sphinx",
+   "artist": "",
+   "date": "18th or 19th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/461139"
+  },
+  {
+   "picture": "cards/beyond:hekau_3",
+   "id": "beyond:hekau_3",
+   "title": "The Sphinx",
+   "artist": "John Beasley Greene (American, 1832–1856)",
+   "date": "c. 1853",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2009.277"
+  },
+  {
+   "picture": "cards/beyond:riddle_novice",
+   "id": "beyond:riddle_novice",
+   "title": "Sphinx Amulet",
+   "artist": "",
+   "date": "664–332 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/550963"
+  },
+  {
+   "picture": "cards/beyond:stone_sphinx",
+   "id": "beyond:stone_sphinx",
+   "title": "Fragmentary limestone sphinx",
+   "artist": "",
+   "date": "early 6th century BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/251951"
+  },
+  {
+   "picture": "cards/beyond:answer_wrongly",
+   "id": "beyond:answer_wrongly",
+   "title": "Sphinx",
+   "artist": "",
+   "date": "18th century, with expert later repairs",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/198359"
+  },
+  {
+   "picture": "cards/beyond:temple_oracle",
+   "id": "beyond:temple_oracle",
+   "title": "Head and Shoulders of Veiled Woman",
+   "artist": "Unknown French artist after Sebastiano del Piombo (Italian, c. 1485-1547)",
+   "date": "c. 1700",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/2987"
+  },
+  {
+   "picture": "cards/beyond:great_sphinx",
+   "id": "beyond:great_sphinx",
+   "title": "Sphinx",
+   "artist": "",
+   "date": "c. 500 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1985.49"
+  },
+  {
+   "picture": "cards/beyond:hall_of_riddles",
+   "id": "beyond:hall_of_riddles",
+   "title": "Falcon-headed sphinx recumbent on a pedestal with a ramp, and a feline(?) behind, possibly a gnomon for a shadow clock or instrument",
+   "artist": "",
+   "date": "664–30 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/570309"
+  },
+  {
+   "picture": "cards/beyond:the_last_riddle",
+   "id": "beyond:the_last_riddle",
+   "title": "Statuette of a Sphinx from a Barque Standard",
+   "artist": "Egyptian",
+   "date": "Third Intermediate Period, late Dynasty 21–Dynasty 22, about 984–715 BCE",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/130025"
+  },
+  {
+   "picture": "relics/beyond:relic_riddle_tablet",
+   "id": "beyond:relic_riddle_tablet",
+   "title": "Seal, sphinx",
+   "artist": "",
+   "date": "ca. 1550–1300 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/561020"
+  },
+  {
+   "picture": "cards/beyond:ourin",
+   "id": "beyond:ourin",
+   "title": "Philosopher with an Hourglass",
+   "artist": "Jan Lievens",
+   "date": "1620–74",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/392073"
+  },
+  {
+   "picture": "cards/beyond:ourin_2",
+   "id": "beyond:ourin_2",
+   "title": "Figure of baboon on a basket and with a pillar (<em>shebet</em> offering)",
+   "artist": "",
+   "date": "664–332 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/545377"
+  },
+  {
+   "picture": "cards/beyond:ourin_3",
+   "id": "beyond:ourin_3",
+   "title": "The Star of the Kings: A Night Piece",
+   "artist": "Rembrandt van Rijn Dutch, 1606-1669",
+   "date": "c. 1651",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/49037"
+  },
+  {
+   "picture": "cards/beyond:hour_watcher",
+   "id": "beyond:hour_watcher",
+   "title": "Hourglass",
+   "artist": "",
+   "date": "18th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/202374"
+  },
+  {
+   "picture": "cards/beyond:water_clock_keeper",
+   "id": "beyond:water_clock_keeper",
+   "title": "Water Clock Decorated with a Baboon",
+   "artist": "",
+   "date": "664–30 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/572126"
+  },
+  {
+   "picture": "cards/beyond:turn_the_glass",
+   "id": "beyond:turn_the_glass",
+   "title": "Repeating watch",
+   "artist": "Francis Perigal",
+   "date": "probably ca. 1770",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/194020"
+  },
+  {
+   "picture": "cards/beyond:night_priest",
+   "id": "beyond:night_priest",
+   "title": "Scenes of Witchcraft: Night",
+   "artist": "Salvator Rosa (Italian, 1615–1673)",
+   "date": "c. 1645–49",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1977.37.4"
+  },
+  {
+   "picture": "cards/beyond:star_barge_rower",
+   "id": "beyond:star_barge_rower",
+   "title": "Model Paddling Boat",
+   "artist": "",
+   "date": "ca. 1981–1975 B.C.",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544211"
+  },
+  {
+   "picture": "cards/beyond:hall_of_hours",
+   "id": "beyond:hall_of_hours",
+   "title": "Longcase clock",
+   "artist": "Hermann Achenbach",
+   "date": "ca. 1774–75",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/206322"
+  },
+  {
+   "picture": "cards/beyond:the_twelfth_hour",
+   "id": "beyond:the_twelfth_hour",
+   "title": "Landscape with Figures",
+   "artist": "Narcisse Virgile Diaz de la Peña (French, 1807–1876)",
+   "date": "c. 1870",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/887"
+  },
+  {
+   "picture": "relics/beyond:relic_water_clock",
+   "id": "beyond:relic_water_clock",
+   "title": "Clepsydra or water clock with squatting babooon",
+   "artist": "",
+   "date": "4th century BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/549190"
+  },
+  {
+   "picture": "cards/beyond:abaket",
+   "id": "beyond:abaket",
+   "title": "Seated Woman with a Cat",
+   "artist": "Jean-Michel the Younger Moreau (French, 1741–1814)",
+   "date": "c. 1776",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2008.396"
+  },
+  {
+   "picture": "cards/beyond:abaket_2",
+   "id": "beyond:abaket_2",
+   "title": "Cat Statuette intended to contain a mummified cat",
+   "artist": "",
+   "date": "332–30 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544118"
+  },
+  {
+   "picture": "cards/beyond:abaket_3",
+   "id": "beyond:abaket_3",
+   "title": "Lioness (one of a pair)",
+   "artist": "Meissen Manufactory",
+   "date": "ca. 1732",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/207764"
+  },
+  {
+   "picture": "cards/beyond:temple_kitten",
+   "id": "beyond:temple_kitten",
+   "title": "Sleeping Cat",
+   "artist": "",
+   "date": "early to mid-1800s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1964.255"
+  },
+  {
+   "picture": "cards/beyond:sand_cat",
+   "id": "beyond:sand_cat",
+   "title": "Cat",
+   "artist": "",
+   "date": "664–30 BCE OR 664–330 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1942.776"
+  },
+  {
+   "picture": "cards/beyond:nine_lives",
+   "id": "beyond:nine_lives",
+   "title": "Winter: Cat on a Cushion",
+   "artist": "Théophile-Alexandre Steinlen French, born Switzerland, 1859-1923",
+   "date": "1909",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/51719"
+  },
+  {
+   "picture": "cards/beyond:bronze_cat",
+   "id": "beyond:bronze_cat",
+   "title": "Cat Statuette",
+   "artist": "",
+   "date": "664–525 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/571798"
+  },
+  {
+   "picture": "cards/beyond:great_lioness",
+   "id": "beyond:great_lioness",
+   "title": "Lioness",
+   "artist": "",
+   "date": "16th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/197047"
+  },
+  {
+   "picture": "cards/beyond:cat_shrine",
+   "id": "beyond:cat_shrine",
+   "title": "Cat Coffin",
+   "artist": "",
+   "date": "305–30 BCE",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1917.998"
+  },
+  {
+   "picture": "cards/beyond:the_night_hunt",
+   "id": "beyond:the_night_hunt",
+   "title": "The Monkey and the Cat",
+   "artist": "Abraham Hondius (Dutch, c. 1625–1695)",
+   "date": "probably 1670s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1979.82"
+  },
+  {
+   "picture": "relics/beyond:relic_cat_collar",
+   "id": "beyond:relic_cat_collar",
+   "title": "Baroque Pearl Mounted as a Cat Holding a Mouse",
+   "artist": "Spanish or south German",
+   "date": "17th century",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/119335"
   }
  ]
 }
