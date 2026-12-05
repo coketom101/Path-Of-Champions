@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_koharu",
+      "name": "Ace Striker (starter)",
+      "champion": "beyond:koharu",
+      "format": "starter",
+      "cards": {
+        "beyond:koharu": 2,
+        "beyond:first_year_runner": 3,
+        "beyond:quick_pass": 3,
+        "beyond:warm_up": 3,
+        "beyond:track_captain": 3,
+        "beyond:star_forward": 2,
+        "beyond:school_stadium": 1,
+        "beyond:final_whistle": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_takumi",
+      "name": "Mecha Pilot (starter)",
+      "champion": "beyond:takumi",
+      "format": "starter",
+      "cards": {
+        "beyond:takumi": 2,
+        "beyond:cadet_pilot": 3,
+        "beyond:training_frame": 3,
+        "beyond:hangar_mechanic": 3,
+        "beyond:ace_pilot": 3,
+        "beyond:assault_frame": 2,
+        "beyond:mecha_hangar": 1,
+        "beyond:hikari_prime": 1,
+        "beyond:launch_sequence": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_tokiko",
+      "name": "Time Leaper (starter)",
+      "champion": "beyond:tokiko",
+      "format": "starter",
+      "cards": {
+        "beyond:tokiko": 2,
+        "beyond:deja_vu_girl": 3,
+        "beyond:clockwork_cat": 3,
+        "beyond:hourglass_flip": 3,
+        "beyond:clock_tower_keeper": 3,
+        "beyond:loop_knight": 2,
+        "beyond:old_clock_tower": 1,
+        "beyond:one_more_time": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

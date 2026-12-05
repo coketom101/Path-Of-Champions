@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_black_book",
+      "name": "Little Black Book",
+      "rarity": "epic",
+      "text": "Ayame only. Round Start: Give the weakest enemy Detention.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:detention"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_ayame"
+    },
+    {
+      "id": "beyond:relic_bent_spoon",
+      "name": "Bent Spoon",
+      "rarity": "epic",
+      "text": "Kyo only. When you summon a Psi ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:psi"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_kyo"
+    },
+    {
+      "id": "beyond:relic_council_gavel",
+      "name": "Council Gavel",
+      "rarity": "epic",
+      "text": "Reiko only. When you summon a Council ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:council"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_reiko"
+    }
+  ]
+}

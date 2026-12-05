@@ -110,6 +110,10 @@ BEYOND = {
     "hisoka": ("tempo", ["evasion", "removal"], "intermediate"),
     "tsubaki": ("control", ["removal"], "intermediate"), "hanae": ("control", ["defence", "growth"], "beginner"),
     "kenzo": ("midrange", ["growth"], "expert"),
+    "koharu": ("tempo", ["growth"], "intermediate"), "takumi": ("midrange", ["equipment"], "intermediate"),
+    "tokiko": ("midrange", ["death", "engine"], "expert"),
+    "ayame": ("control", ["removal"], "intermediate"), "kyo": ("control", ["removal", "defence"], "beginner"),
+    "reiko": ("midrange", ["swarm", "growth"], "beginner"),
 }
 for _key, (_style, _themes, _level) in BEYOND.items():
     PLAYSTYLE[_style].append("beyond:champ_" + _key)

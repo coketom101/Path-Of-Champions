@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:first_year_runner",
+      "name": "First-Year Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:momentum"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:quick_pass",
+      "name": "Quick Pass",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Grant an ally +1|+0 this round. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 205
+      }
+    },
+    {
+      "id": "beyond:warm_up",
+      "name": "Warm-Up",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1. Refill 1 mana.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "refill_mana",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:track_captain",
+      "name": "Track Captain",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:momentum",
+        "quick_attack"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 205
+      }
+    },
+    {
+      "id": "beyond:star_forward",
+      "name": "Star Forward",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:momentum",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:school_stadium",
+      "name": "School Stadium",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Create a Quick Pass in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:quick_pass"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 205
+      }
+    },
+    {
+      "id": "beyond:final_whistle",
+      "name": "Final Whistle",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Grant your allies +1|+1. Draw 2.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "champion_spell_of": "beyond:koharu",
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:koharu",
+      "name": "Koharu Ibuki",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:momentum"
+      ],
+      "abilities": [],
+      "text": "Level up: you've built 4 Momentum.",
+      "champion": true,
+      "level_up": {
+        "counter": "momentum",
+        "at_least": 4,
+        "into": "beyond:koharu_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:koharu_2",
+      "name": "Koharu, Captain of the Field",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:momentum"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "text": "When you play a card, grant me +1|+0 this round (three times a round). Level up: you've built 10 Momentum.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "momentum",
+        "at_least": 10,
+        "into": "beyond:koharu_3"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:koharu_3",
+      "name": "Koharu, Unstoppable",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:momentum",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you play a card, grant me +1|+0 this round and your other allies +1|+0 this round once.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:cadet_pilot",
+      "name": "Cadet Pilot",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:pilot"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:training_frame",
+      "name": "Training Frame",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:hangar_mechanic",
+      "name": "Hangar Mechanic",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:training_frame"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Training Frame in hand.",
+      "art": {
+        "motif": "gear",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:assault_frame",
+      "name": "Assault Frame",
+      "type": "equipment",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:ace_pilot",
+      "name": "Ace Pilot",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:pilot",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:mecha_hangar",
+      "name": "Mecha Hangar",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Create a Training Frame in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:training_frame"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "beyond:hikari_prime",
+      "name": "Hikari Prime",
+      "type": "equipment",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "overwhelm",
+        "barrier"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:launch_sequence",
+      "name": "Launch Sequence",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Create an Assault Frame in hand. It costs 2 less. Grant your allies +1|+1.",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:assault_frame"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:takumi",
+      "art": {
+        "motif": "gear",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:takumi",
+      "name": "Takumi Seno",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:pilot"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:training_frame"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Training Frame in hand. Level up: Pilots have been equipped 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "sorties",
+        "at_least": 3,
+        "into": "beyond:takumi_2"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:takumi_2",
+      "name": "Takumi, Squadron Leader",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:pilot"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:training_frame"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Training Frame in hand. Level up: Pilots have been equipped 7 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "sorties",
+        "at_least": 7,
+        "into": "beyond:takumi_3"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:takumi_3",
+      "name": "Takumi, Pilot of Hikari Prime",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:pilot",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:assault_frame"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create an Assault Frame in hand. It costs 2 less.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:deja_vu_girl",
+      "name": "Déjà-Vu Girl",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:rewind"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:deja_vu_girl"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rewinds",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "rewinds",
+                "value": 8
+              }
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:clockwork_cat",
+      "name": "Clockwork Cat",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "quick_attack",
+        "beyond:rewind"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:clockwork_cat"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rewinds",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "rewinds",
+                "value": 8
+              }
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:hourglass_flip",
+      "name": "Hourglass Flip",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 265
+      }
+    },
+    {
+      "id": "beyond:loop_knight",
+      "name": "Loop Knight",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "tough",
+        "beyond:rewind"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:loop_knight"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rewinds",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "rewinds",
+                "value": 8
+              }
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:clock_tower_keeper",
+      "name": "Clock-Tower Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
+            }
+          ]
+        }
+      ],
+      "text": "When a Rewind ally dies, grant me +1|+1.",
+      "art": {
+        "motif": "gear",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:old_clock_tower",
+      "name": "Old Clock Tower",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Create an Hourglass Flip in hand. When a Rewind ally dies, the newest card in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hourglass_flip"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 265
+      }
+    },
+    {
+      "id": "beyond:one_more_time",
+      "name": "One More Time",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Revive the last ally that died. Grant your allies +1|+1.",
+      "effects": [
+        {
+          "op": "revive",
+          "count": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:tokiko",
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:tokiko",
+      "name": "Tokiko Minase",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:rewind"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:tokiko"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rewinds",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "rewinds",
+                "value": 8
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally Rewinds, grant your strongest ally +1|+1. Level up: you've Rewound 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "rewinds",
+        "at_least": 3,
+        "into": "beyond:tokiko_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:tokiko_2",
+      "name": "Tokiko, Twice-Lived",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:rewind"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:tokiko_2"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rewinds",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "rewinds",
+                "value": 8
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
+            }
+          ]
+        }
+      ],
+      "text": "When a Rewind ally dies, grant your allies +1|+0. Level up: you've Rewound 6 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "rewinds",
+        "at_least": 6,
+        "into": "beyond:tokiko_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    },
+    {
+      "id": "beyond:tokiko_3",
+      "name": "Tokiko, Mistress of the Hour",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:rewind"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:tokiko_3"
+            },
+            {
+              "op": "add_counter",
+              "counter": "rewinds",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "rewinds",
+                "value": 8
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When a Rewind ally dies, grant your allies +1|+1 and draw 1 (once a round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 260
+      }
+    }
+  ]
+}

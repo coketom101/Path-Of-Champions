@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_ayame",
+      "name": "Head of Discipline (starter)",
+      "champion": "beyond:ayame",
+      "format": "starter",
+      "cards": {
+        "beyond:ayame": 2,
+        "beyond:hall_monitor": 3,
+        "beyond:late_slip": 3,
+        "beyond:strict_prefect": 3,
+        "beyond:stern_lecture": 3,
+        "beyond:committee_enforcer": 2,
+        "beyond:disciplinary_office": 1,
+        "beyond:school_lockdown": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_kyo",
+      "name": "Quiet Psychic (starter)",
+      "champion": "beyond:kyo",
+      "format": "starter",
+      "cards": {
+        "beyond:kyo": 2,
+        "beyond:psychic_novice": 3,
+        "beyond:spoon_bender": 3,
+        "beyond:mind_over_matter": 3,
+        "beyond:mind_reader": 3,
+        "beyond:telekinetic_senior": 2,
+        "beyond:psychic_research_club": 1,
+        "beyond:psychic_storm": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_reiko",
+      "name": "Student Council President (starter)",
+      "champion": "beyond:reiko",
+      "format": "starter",
+      "cards": {
+        "beyond:reiko": 2,
+        "beyond:council_treasurer": 3,
+        "beyond:council_secretary": 3,
+        "beyond:motion_carried": 3,
+        "beyond:council_vice_president": 3,
+        "beyond:council_auditor": 2,
+        "beyond:council_room": 1,
+        "beyond:unanimous_vote": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

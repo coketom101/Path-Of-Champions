@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:momentum",
+      "name": "Momentum",
+      "text": "When summoned: I get +1|+1 for each other card you played this round.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "max": [
+                  {
+                    "sub": [
+                      {
+                        "counter": "cards_played_round"
+                      },
+                      1
+                    ]
+                  },
+                  0
+                ]
+              },
+              "health": {
+                "max": [
+                  {
+                    "sub": [
+                      {
+                        "counter": "cards_played_round"
+                      },
+                      1
+                    ]
+                  },
+                  0
+                ]
+              },
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "momentum",
+              "amount": {
+                "max": [
+                  {
+                    "sub": [
+                      {
+                        "counter": "cards_played_round"
+                      },
+                      1
+                    ]
+                  },
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:pilot",
+      "name": "Pilot",
+      "text": "When equipped: I get +1|+1 and you draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sorties",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:rewind",
+      "name": "Rewind",
+      "text": "When I die, a copy of me returns to your hand (eight Rewinds a game).",
+      "abilities": []
+    }
+  ]
+}

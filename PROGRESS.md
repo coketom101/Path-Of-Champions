@@ -1024,6 +1024,20 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
 - Sims (Ashen Road L10, 60 runs, main with hidden trails; reference Hayato 15, Silas 25, Quorra 26, Tomoe 28):
   Sumi 21, Daigo 17, Hisoka 30, Tsubaki 29, Hanae 26, Kenzo 31. Tests: tests/suites/worlds_beyond8.gd, worlds_beyond9.gd.
 
+## Worlds Beyond batches 10-11: Hikari Academy complete (2026-12-05, tools/beyond_batch10.py, beyond_batch11.py)
+- Six more Hikari Academy champions (the set now has 10), each with its own pack keyword:
+  Koharu Ibuki (Momentum: when summoned, +1|+1 for each other card you played this round),
+  Takumi Seno (Pilot: when equipped, +1|+1 and draw 1; Mecha Frames are equipment),
+  Tokiko Minase (Rewind: when a Rewind ally dies, a copy returns to your hand, eight Rewinds a game),
+  Ayame Kurosawa (Detention: harmful; at Round Start the unit is Stunned and loses Detention),
+  Kyo Amane (Psi: when summoned, the strongest enemy gets -2|-0 this round),
+  Reiko Shirogane (Council: when you summon another Council ally, I get +1|+1; uses condition event_is_other).
+  Each has a final form, champion spell, six star powers, signature relic, Journey story and profile. No engine changes.
+- Art: 68 public-domain pictures (Met, Cleveland, AIC): Japanese armour as mecha frames, clocks and watches, crystal
+  balls, ukiyo-e and Mucha. No AI spend.
+- Sims (Ashen Road L10, 60 runs): Koharu 23, Takumi 28, Tokiko 22, Ayame 28, Kyo 20, Reiko 23.
+  Tests: tests/suites/worlds_beyond10.gd, worlds_beyond11.gd.
+
 ## Boss loot, relic sets, signature relic slot and Journey stories (2026-12-05, branch claude/project-thread-1skip3)
 - Boss loot: 18 legendary boss-only cards (2 per region, tools/boss_loot_batch1.py -> content/base/cards/boss_loot.json,
   card field `loot: true`). Every boss carries one under its deck (Combat side "bottom": appended after the shuffle, so it

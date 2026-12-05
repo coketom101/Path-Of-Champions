@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:detention",
+      "name": "Detention",
+      "text": "Round Start: I'm Stunned, then I lose Detention.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "self"
+            },
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "beyond:detention"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detained",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "harmful": true
+    },
+    {
+      "id": "beyond:psi",
+      "name": "Psi",
+      "text": "When summoned: The strongest enemy gets -2|-0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "psi",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:council",
+      "name": "Council",
+      "text": "When you summon another Council ally, I get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "votes",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:council"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
