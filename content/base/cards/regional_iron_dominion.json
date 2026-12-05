@@ -523,7 +523,7 @@
    "type": "spell",
    "cost": 2,
    "speed": "fast",
-   "text": "Grant an enemy Vulnerable this round. Grant your strongest ally +2|+0 this round.",
+   "text": "Grant an enemy Vulnerable this round. Grant your strongest ally +3|+0 this round.",
    "effects": [
     {
      "op": "grant_keyword",
@@ -534,7 +534,7 @@
     {
      "op": "buff",
      "target": "strongest_ally",
-     "power": 2,
+     "power": 3,
      "health": 0,
      "duration": "round"
     }
@@ -583,13 +583,13 @@
    "type": "spell",
    "cost": 4,
    "speed": "slow",
-   "text": "Grant your allies +1|+1.",
+   "text": "Grant your allies +2|+2.",
    "effects": [
     {
      "op": "buff",
      "target": "all_allies",
-     "power": 1,
-     "health": 1,
+     "power": 2,
+     "health": 2,
      "duration": "permanent"
     }
    ],

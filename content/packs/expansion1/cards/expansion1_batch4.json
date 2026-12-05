@@ -281,7 +281,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [],
       "abilities": [
         {
@@ -324,8 +324,8 @@
       "name": "Lucky Hound",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [],
       "abilities": [],
       "text": "Talismans pick me first and roll one rarity higher on me.",

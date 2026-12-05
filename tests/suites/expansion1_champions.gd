@@ -342,7 +342,7 @@ func test_exp1_juniper():
 	gm.priority = 0
 	gm.players[0]["mana"] = 5
 	check(play_on(gm), "Clockspring")
-	check(gm.players[0]["mana"] == 6, "Clockspring costs 1 and refills 2: %d" % gm.players[0]["mana"])
+	check(gm.players[0]["mana"] == 7, "Clockspring costs 0 and refills 2: %d" % gm.players[0]["mana"])
 	gm.priority = 0
 	check(play_on(gm), "Wind-Up Sparrow, the 3rd card")
 	var sparrow = gm.players[0]["board"][1]

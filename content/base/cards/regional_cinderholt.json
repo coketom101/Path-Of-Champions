@@ -200,8 +200,8 @@
    "name": "Cinder Scholar",
    "type": "unit",
    "cost": 3,
-   "power": 2,
-   "health": 3,
+   "power": 3,
+   "health": 4,
    "keywords": [
     "impact"
    ],
@@ -549,7 +549,7 @@
    "id": "base:hammerfall",
    "name": "Hammerfall",
    "type": "spell",
-   "cost": 5,
+   "cost": 4,
    "speed": "fast",
    "text": "Deal damage to an enemy equal to your strongest ally's Power.",
    "effects": [
@@ -575,7 +575,7 @@
    "name": "The Undying Forge",
    "type": "landmark",
    "cost": 3,
-   "text": "Round Start: Forge your strongest ally 1.",
+   "text": "Round Start: Forge your strongest ally 2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -583,7 +583,7 @@
       {
        "op": "forge",
        "target": "strongest_ally",
-       "amount": 1
+       "amount": 2
       }
      ]
     }
@@ -667,7 +667,7 @@
    "type": "unit",
    "cost": 2,
    "power": 3,
-   "health": 1,
+   "health": 2,
    "keywords": [
     "impact",
     "cant_block"
@@ -733,19 +733,19 @@
    "type": "spell",
    "cost": 2,
    "speed": "burst",
-   "text": "Give an ally Sunder 1 and Ember 2.",
+   "text": "Give an ally Sunder 2 and Ember 3.",
    "effects": [
     {
      "op": "add_stacks",
      "target": "chosen",
      "keyword": "sunder",
-     "amount": 1
+     "amount": 2
     },
     {
      "op": "add_stacks",
      "target": "chosen",
      "keyword": "ember",
-     "amount": 2
+     "amount": 3
     }
    ],
    "target": "ally_unit",
@@ -762,7 +762,7 @@
    "type": "unit",
    "cost": 1,
    "power": 2,
-   "health": 1,
+   "health": 3,
    "keywords": [
     "ephemeral",
     "impact"

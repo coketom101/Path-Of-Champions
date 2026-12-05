@@ -69,7 +69,7 @@
       "id": "expansion1:avalanche_horn",
       "name": "Avalanche Horn",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
       "text": "Clamour 5 (adds 7 Din). Frostbite an enemy.",
       "effects": [

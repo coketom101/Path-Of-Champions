@@ -24,7 +24,7 @@
       "id": "expansion1:double_or_nothing",
       "name": "Double or Nothing",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "If your Fortune is 10 or less, double it. Otherwise draw 1.",
       "effects": [
@@ -484,7 +484,7 @@
       "id": "expansion1:call_of_the_twins",
       "name": "Call of the Twins",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "slow",
       "text": "Draw Corwen and Ilka from your deck.",
       "effects": [
@@ -1092,19 +1092,19 @@
       "id": "expansion1:salve_seal",
       "name": "Salve Seal",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
-      "text": "Heal an ally 2 and your Nexus 2.",
+      "text": "Heal an ally 3 and your Nexus 3.",
       "effects": [
         {
           "op": "heal",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         },
         {
           "op": "heal",
           "target": "own_nexus",
-          "amount": 2
+          "amount": 3
         }
       ],
       "target": "ally_unit",

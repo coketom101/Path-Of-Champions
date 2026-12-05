@@ -736,7 +736,7 @@
    "name": "Thorned Gauntlet",
    "type": "equipment",
    "cost": 2,
-   "power": 2,
+   "power": 3,
    "health": 0,
    "keywords": [
     "fury"

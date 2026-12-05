@@ -5,7 +5,7 @@
       "id": "base:summit_horn",
       "name": "Summit Horn",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Draw a Garrow Thane from your deck.",
       "effects": [
@@ -145,8 +145,8 @@
       "name": "Cairn Echo",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "ephemeral"
       ],
@@ -797,8 +797,8 @@
       "id": "base:stonebloom",
       "name": "Stonebloom",
       "type": "landmark",
-      "cost": 3,
-      "text": "Countdown 3: Gain 1 mana gem and refill 3 mana.",
+      "cost": 2,
+      "text": "Countdown 2: Gain 1 mana gem and refill 3 mana.",
       "abilities": [
         {
           "trigger": "on_countdown",
@@ -814,7 +814,7 @@
           ]
         }
       ],
-      "countdown": 3,
+      "countdown": 2,
       "art": {
         "motif": "sun",
         "hue": 90

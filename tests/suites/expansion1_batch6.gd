@@ -74,7 +74,7 @@ func test_din_counts_and_wakes_on_the_player_who_tipped_it():
 func test_clamour_and_effects_cap():
 	var d = runner.bundled_db()
 	var gm = game(d)
-	check(gm.din_of("expansion1:avalanche_horn") == 7, "Clamour 5 on a 2-cost card adds 7")
+	check(gm.din_of("expansion1:avalanche_horn") == 6, "Clamour 5 on a 1-cost card adds 6")
 	Effects.run(gm, {"op": "din", "amount": 30}, {"player": 0})
 	check(gm.din == gm.DIN_WAKE - 1, "effects push the Din to 19 at most, never waking the Wyrm")
 	Effects.run(gm, {"op": "din", "amount": -4}, {"player": 0})

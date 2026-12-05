@@ -120,13 +120,13 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "text": "Grant your allies with Rivalry +1|+1 this round.",
+      "text": "Grant your allies with Rivalry +2|+2 this round.",
       "effects": [
         {
           "op": "buff",
           "target": "all_allies",
-          "power": 1,
-          "health": 1,
+          "power": 2,
+          "health": 2,
           "duration": "round",
           "with_keyword": "rivalry"
         }

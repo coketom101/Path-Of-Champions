@@ -108,7 +108,7 @@
       "name": "Wisp Herder",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "keywords": [],
       "abilities": [
@@ -324,12 +324,12 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "text": "Deal 3 to each of your Reflections.",
+      "text": "Deal 4 to each of your Reflections.",
       "effects": [
         {
           "op": "damage",
           "target": "enemy_reflections",
-          "amount": 3
+          "amount": 4
         }
       ],
       "art": {
@@ -359,7 +359,7 @@
       "name": "Hall of Mirrors",
       "type": "landmark",
       "cost": 2,
-      "text": "Round End: Deal 1 to each of your Reflections.",
+      "text": "Round End: Deal 2 to each of your Reflections.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -367,7 +367,7 @@
             {
               "op": "damage",
               "target": "enemy_reflections",
-              "amount": 1
+              "amount": 2
             }
           ]
         }

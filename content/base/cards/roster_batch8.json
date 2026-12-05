@@ -158,7 +158,7 @@
       "id": "base:ledger_of_years",
       "name": "Ledger of Years",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "slow",
       "text": "Deal damage to an enemy equal to the Toll you have paid, at most 6.",
       "effects": [
@@ -757,7 +757,7 @@
       "id": "base:interest_due",
       "name": "Interest Due",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "fast",
       "text": "Deal damage to an enemy equal to half the cards in your hand (at least 1).",
       "effects": [
@@ -1062,7 +1062,7 @@
       "id": "base:fray_the_edges",
       "name": "Fray the Edges",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "fast",
       "text": "Deal damage to an enemy equal to the cards you have created this battle, at most 5.",
       "effects": [

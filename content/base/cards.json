@@ -65,7 +65,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "scout"
       ],
@@ -353,7 +353,7 @@
       "id": "base:ward",
       "name": "Glass Ward",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
       "effects": [
         {
@@ -390,11 +390,11 @@
       "effects": [
         {
           "op": "drain",
-          "amount": 3,
+          "amount": 4,
           "target": "chosen"
         }
       ],
-      "text": "Drain 3 from a unit.",
+      "text": "Drain 4 from a unit.",
       "target": "enemy_unit"
     },
     {
@@ -507,8 +507,8 @@
       "name": "Hollow Smith",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -529,7 +529,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [],
       "abilities": [
         {
@@ -706,8 +706,8 @@
           ]
         }
       ],
-      "text": "Countdown 2: Draw 2.",
-      "countdown": 2
+      "text": "Countdown 1: Draw 2.",
+      "countdown": 1
     },
     {
       "id": "base:war_drum",
@@ -760,20 +760,20 @@
       "id": "base:shrine",
       "name": "Mending Shrine",
       "type": "landmark",
-      "cost": 2,
+      "cost": 1,
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
               "op": "heal",
-              "amount": 2,
+              "amount": 3,
               "target": "own_nexus"
             }
           ]
         }
       ],
-      "text": "Round End: Heal your Nexus 2."
+      "text": "Round End: Heal your Nexus 3."
     },
     {
       "id": "base:hasten",
@@ -795,7 +795,7 @@
       "id": "base:demolish",
       "name": "Demolish",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "fast",
       "target": "enemy_landmark",
       "effects": [
@@ -1076,7 +1076,7 @@
       "id": "base:hush",
       "name": "Hush",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "fast",
       "target": "enemy_unit",
       "text": "Silence an enemy.",
@@ -1091,7 +1091,7 @@
       "id": "base:homeward",
       "name": "Homeward",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "fast",
       "target": "any_unit",
       "text": "Recall a unit to its owner's hand.",
@@ -1121,8 +1121,8 @@
       "name": "Abyss Lurker",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "deep"
       ]
@@ -1133,7 +1133,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "hallowed"
       ]
@@ -1144,7 +1144,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 2,
+      "health": 4,
       "keywords": [
         "impact"
       ]
@@ -1370,12 +1370,12 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "text": "Deal 1 to all enemies.",
+      "text": "Deal 2 to all enemies.",
       "effects": [
         {
           "op": "damage",
           "target": "all_enemies",
-          "amount": 1
+          "amount": 2
         }
       ]
     },
@@ -1383,9 +1383,9 @@
       "id": "base:tinker_bench",
       "name": "Tinker's Bench",
       "type": "landmark",
-      "cost": 2,
-      "countdown": 2,
-      "text": "Countdown 2: Create 2 Ticking Shards in hand.",
+      "cost": 1,
+      "countdown": 1,
+      "text": "Countdown 1: Create 2 Ticking Shards in hand.",
       "abilities": [
         {
           "trigger": "on_countdown",
@@ -1695,17 +1695,17 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "text": "Deal 2 to an enemy and 1 to the enemy Nexus.",
+      "text": "Deal 3 to an enemy and 2 to the enemy Nexus.",
       "effects": [
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         },
         {
           "op": "damage",
           "target": "enemy_nexus",
-          "amount": 1
+          "amount": 2
         }
       ],
       "target": "enemy_unit"
@@ -1840,12 +1840,12 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Heal an ally 3 and add 1 Ascension.",
+      "text": "Heal an ally 4 and add 1 Ascension.",
       "effects": [
         {
           "op": "heal",
           "target": "chosen",
-          "amount": 3
+          "amount": 4
         },
         {
           "op": "add_counter",
@@ -1881,8 +1881,8 @@
       "name": "Summit Dojo",
       "type": "landmark",
       "cost": 2,
-      "countdown": 2,
-      "text": "Countdown 2: Add 2 Ascension and grant your strongest ally +1|+1.",
+      "countdown": 1,
+      "text": "Countdown 1: Add 2 Ascension and grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "on_countdown",
@@ -1895,8 +1895,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -2109,13 +2109,13 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Grant an ally +2|+1 this round. Add 1 Pride.",
+      "text": "Grant an ally +3|+2 this round. Add 1 Pride.",
       "effects": [
         {
           "op": "buff",
           "target": "chosen",
-          "power": 2,
-          "health": 1,
+          "power": 3,
+          "health": 2,
           "duration": "round"
         },
         {
@@ -2742,7 +2742,7 @@
       "type": "spell",
       "cost": 1,
       "speed": "slow",
-      "text": "Kill an ally. Grant your champions +1|+1.",
+      "text": "Kill an ally. Grant your champions +2|+2.",
       "effects": [
         {
           "op": "kill",
@@ -2751,8 +2751,8 @@
         {
           "op": "buff",
           "target": "ally_champions",
-          "power": 1,
-          "health": 1,
+          "power": 2,
+          "health": 2,
           "duration": "permanent"
         }
       ],
@@ -2985,7 +2985,7 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "text": "Deal 1 to an ally, then grant it +3|+0 this round.",
+      "text": "Deal 1 to an ally, then grant it +4|+0 this round.",
       "effects": [
         {
           "op": "damage",
@@ -2995,7 +2995,7 @@
         {
           "op": "buff",
           "target": "chosen",
-          "power": 3,
+          "power": 4,
           "health": 0,
           "duration": "round"
         }
@@ -3008,7 +3008,7 @@
       "type": "landmark",
       "cost": 3,
       "countdown": 2,
-      "text": "Countdown 2: Deal 1 to all allies, then grant them +1|+1.",
+      "text": "Countdown 2: Deal 1 to all allies, then grant them +2|+2.",
       "abilities": [
         {
           "trigger": "on_countdown",
@@ -3021,8 +3021,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -3433,7 +3433,7 @@
       "type": "unit",
       "cost": 5,
       "power": 1,
-      "health": 5,
+      "health": 8,
       "keywords": [
         "formidable"
       ],
@@ -3540,8 +3540,8 @@
       "name": "Tidepool Mimic",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "evolve"
       ],
@@ -3553,7 +3553,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 2,
+      "health": 4,
       "keywords": [
         "lurk"
       ],
@@ -3699,7 +3699,7 @@
       "id": "base:wild_conjuring",
       "name": "Wild Conjuring",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "fast",
       "effects": [
         {
@@ -3714,7 +3714,7 @@
       "id": "base:haggle",
       "name": "Haggle",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "effects": [
         {
@@ -3787,12 +3787,12 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Forge an ally 2.",
+      "text": "Forge an ally 3.",
       "effects": [
         {
           "op": "forge",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         }
       ],
       "target": "ally_unit"
@@ -3802,7 +3802,7 @@
       "name": "Hearthsteel Hammer",
       "type": "equipment",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 0,
       "keywords": [],
       "text": "When equipped: Forge the wearer 1.",
@@ -3927,11 +3927,11 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Foresee 2.",
+      "text": "Foresee 4.",
       "effects": [
         {
           "op": "foresee",
-          "amount": 2
+          "amount": 4
         }
       ]
     },
@@ -4060,17 +4060,17 @@
       "type": "spell",
       "cost": 2,
       "speed": "fast",
-      "text": "Deal 2 to a unit. If you have cast 3 or more spells this battle, deal 1 more.",
+      "text": "Deal 3 to a unit. If you have cast 3 or more spells this battle, deal 2 more.",
       "effects": [
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         },
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 1,
+          "amount": 2,
           "conditions": [
             {
               "type": "counter_at_least",
@@ -4988,13 +4988,13 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "text": "Grant an ally +1|+1 this round. Add 1 mask worn.",
+      "text": "Grant an ally +2|+2 this round. Add 1 mask worn.",
       "effects": [
         {
           "op": "buff",
           "target": "chosen",
-          "power": 1,
-          "health": 1,
+          "power": 2,
+          "health": 2,
           "duration": "round"
         },
         {
@@ -5031,17 +5031,17 @@
       "type": "spell",
       "cost": 4,
       "speed": "slow",
-      "text": "Deal 1 to all enemies, then grant your allies +1|+0 this round.",
+      "text": "Deal 2 to all enemies, then grant your allies +2|+0 this round.",
       "effects": [
         {
           "op": "damage",
           "target": "all_enemies",
-          "amount": 1
+          "amount": 2
         },
         {
           "op": "buff",
           "target": "all_allies",
-          "power": 1,
+          "power": 2,
           "health": 0,
           "duration": "round"
         }
@@ -5558,7 +5558,7 @@
       "id": "base:blot_out",
       "name": "Blot Out",
       "type": "spell",
-      "cost": 3,
+      "cost": 1,
       "speed": "burst",
       "text": "The enemy discards the top 2 cards of their deck.",
       "effects": [
@@ -5615,7 +5615,7 @@
       "id": "base:lost_chapter",
       "name": "Lost Chapter",
       "type": "spell",
-      "cost": 4,
+      "cost": 3,
       "speed": "slow",
       "text": "The enemy discards the top 2 cards of their deck. If 10 or fewer are left, draw 2.",
       "effects": [

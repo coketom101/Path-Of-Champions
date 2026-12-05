@@ -564,7 +564,7 @@
    "name": "The Mirror Pool",
    "type": "landmark",
    "cost": 2,
-   "text": "When you cast a spell, grant a random ally +1|+1. Once each round.",
+   "text": "When you cast a spell, grant a random ally +2|+2. Once each round.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -572,8 +572,8 @@
       {
        "op": "buff",
        "target": "random_ally",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       }
      ],

@@ -189,3 +189,10 @@
 - Iai only fires when the unit blocks, so Hayato depends on the enemy attacking; sims put him at 19/60, at the low end of mid-roster.
 - Ottilie's seance ghosts are Ephemeral and go back to the grave when they vanish, so a dead ally can be counted again in "allies that died" (it reads as the same ghost haunting again).
 - The pack's art is found art (old prints and paintings), so it looks different from the generated base art by design. Pack keywords have no icons yet (base keyword icons are only required for base keywords).
+
+## Card power curve (2026-12-05)
+- Most adventure enemies play champion starting decks (deck_kael, starter_*), so lifting a player card also lifts those
+  enemies; only the inline enemy lists are held under the player's decks. Making those enemies weaker would need
+  enemy-only deck copies or a battle-level enemy setting (Power Fantasy "enemy" block).
+- The curve weights are rough (tools/card_curve.py): cards built on champion resources (counters) or rare ops are scored
+  with guesses, and a few strong synergy cards score far over the curve. Use sims for final balance.

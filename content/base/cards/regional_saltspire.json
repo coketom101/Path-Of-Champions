@@ -65,7 +65,7 @@
    "type": "unit",
    "cost": 1,
    "power": 2,
-   "health": 1,
+   "health": 2,
    "keywords": [
     "cant_block",
     "pickpocket"
@@ -133,8 +133,8 @@
    "name": "Abyssal Diver",
    "type": "unit",
    "cost": 2,
-   "power": 1,
-   "health": 2,
+   "power": 2,
+   "health": 3,
    "keywords": [
     "deep"
    ],
@@ -492,7 +492,7 @@
    "id": "base:wash_overboard",
    "name": "Wash Overboard",
    "type": "spell",
-   "cost": 4,
+   "cost": 3,
    "speed": "fast",
    "text": "Recall an enemy. Draw 1.",
    "effects": [
@@ -517,7 +517,7 @@
    "id": "base:raid_the_hold",
    "name": "Raid the Hold",
    "type": "spell",
-   "cost": 3,
+   "cost": 2,
    "speed": "slow",
    "text": "Steal the top 2 cards of the enemy deck into your hand.",
    "effects": [
@@ -584,7 +584,7 @@
    "id": "base:smugglers_cove",
    "name": "Smugglers' Cove",
    "type": "landmark",
-   "cost": 2,
+   "cost": 1,
    "text": "When an ally strikes the enemy Nexus, draw 1. Once each round.",
    "abilities": [
     {
@@ -612,7 +612,7 @@
    "name": "Grappling Hook",
    "type": "equipment",
    "cost": 2,
-   "power": 1,
+   "power": 2,
    "health": 0,
    "keywords": [
     "elusive"

@@ -36,7 +36,7 @@
    "type": "unit",
    "cost": 2,
    "power": 2,
-   "health": 2,
+   "health": 3,
    "keywords": [
     "impact",
     "cant_block"
@@ -201,7 +201,7 @@
    "type": "unit",
    "cost": 4,
    "power": 1,
-   "health": 5,
+   "health": 7,
    "keywords": [
     "formidable"
    ],
@@ -600,7 +600,7 @@
    "type": "equipment",
    "cost": 3,
    "power": 0,
-   "health": 2,
+   "health": 4,
    "keywords": [
     "formidable"
    ],
