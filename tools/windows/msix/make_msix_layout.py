@@ -88,16 +88,20 @@ def manifest_text(ident, version, executable):
 	return text
 
 
-def write_logos(assets_dir, icon=ROOT / "assets/icon.png"):
+def write_logos(assets_dir, icon=ROOT / "assets/logo/emblem_512.png", small_icon=ROOT / "assets/logo/emblem_small_128.png"):
+	"""Tile logos from the Realmsworn emblem (tools/art/logo/make_logo.py); the small tiles use its simpler drawing."""
 	from PIL import Image
 	assets_dir.mkdir(parents=True, exist_ok=True)
+	if not Path(icon).is_file():
+		icon = ROOT / "assets/icon.png"
 	src = Image.open(icon).convert("RGBA")
+	small = Image.open(small_icon).convert("RGBA") if Path(small_icon).is_file() else src
 	for name, (w, h) in LOGOS.items():
 		side = min(w, h)
 		# Square tiles get a little margin (Windows draws them on a plate); the wide tile centres the icon.
 		inner = side if name in ("StoreLogo", "Square44x44Logo") else int(side * 0.8)
 		img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-		art = src.resize((inner, inner), Image.LANCZOS)
+		art = (small if inner <= 64 else src).resize((inner, inner), Image.LANCZOS)
 		img.paste(art, ((w - inner) // 2, (h - inner) // 2), art)
 		img.save(assets_dir / ("%s.png" % name))
 

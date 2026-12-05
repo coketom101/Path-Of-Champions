@@ -1280,3 +1280,16 @@ cosmetics, and a safe undo plus a battle speed option.
 - Store identity filled in (2026-12-05): tools/windows/msix/store_identity.json holds Thomas's Partner Center values
   (LastBitOfColaProductions.Realmsworn, Store ID 9NDJ8Z3NR4TS), so Build Windows and release.yml now also make the
   unsigned -store.msix for upload.
+
+## Realmsworn logo (2026-12-05, branch claude/project-thread-gng3fd)
+- Thomas picked direction B of three ("Realm Card"): a tilted gold-framed card over a second card, an R monogram
+  under an arc of nine linked stars (the nine realms as a constellation), and the wordmark REALMSWORN in Cinzel
+  Black with a large R and N. All drawn in SVG by tools/art/logo/make_logo.py (rendered with Playwright's
+  Chromium via tools/art/logo/render.js); the only outside piece is the Cinzel font (OFL, already in assets/fonts).
+  No AI art. Editable sources: tools/art/logo/source/*.svg.
+- Game: assets/icon.png (window), assets/icon.ico (exe; 16-48 px use a simpler drawing), assets/logo/wordmark.png
+  (main-menu title, MenuScreens._title_logo, text title if the picture is missing), assets/logo/android/*
+  (launcher_icons main 192 + adaptive foreground/background/monochrome 432 in the Android preset),
+  assets/logo/emblem_512.png + emblem_small_128.png (MSIX tiles, make_msix_layout.write_logos).
+- Store artwork: `python tools/art/logo/make_logo.py --store <dir>` (box art, posters, 300x300 logo, emblem,
+  wordmarks); delivered to the project files at store/logo/. Tests: tests/suites/logo.gd.

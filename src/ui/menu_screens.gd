@@ -4,6 +4,7 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const GameInfo = preload("res://src/game_info.gd")
+const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
@@ -166,12 +167,7 @@ func show_menu():
 	left.position = Vector2(56, 28)
 	left.add_theme_constant_override("separation", 0)
 	page.add_child(left)
-	var t2 = ui._add_label(left, GameInfo.NAME.to_upper(), 78)
-	UITheme.heading(t2, 78, Color("#d6a64e"), 4, 900)
-	t2.add_theme_color_override("font_outline_color", Color("#2a1a06"))
-	t2.add_theme_constant_override("outline_size", 6)
-	t2.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
-	t2.add_theme_constant_override("shadow_offset_y", 4)
+	_title_logo(left)
 	var sub = ui._add_label(left, GameInfo.TAGLINE, 15)
 	UITheme.heading(sub, 15, Color("#9aa3c8"), 6, 600)
 	var spacer = Control.new()
@@ -2079,3 +2075,30 @@ func set_setting(key, value):
 	ui.save_profile()
 	ui.apply_settings()
 	show_settings()
+
+
+# The Realmsworn wordmark (assets/logo/wordmark.png, drawn by tools/art/logo/make_logo.py); a text title stands
+# in if the picture is missing. Its tooltip and name carry the game's name for screen readers and tests.
+func _title_logo(parent):
+	var tex = load(LOGO_WORDMARK) if ResourceLoader.exists(LOGO_WORDMARK) else null
+	if tex is Texture2D:
+		var pic = TextureRect.new()
+		pic.name = "TitleLogo"
+		pic.texture = tex
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		var h = UITheme.fs(118)
+		pic.custom_minimum_size = Vector2(h * tex.get_width() / float(tex.get_height()), h)
+		pic.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		pic.tooltip_text = GameInfo.NAME
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		parent.add_child(pic)
+		return pic
+	var t2 = ui._add_label(parent, GameInfo.NAME.to_upper(), 78)
+	t2.name = "TitleLogo"
+	UITheme.heading(t2, 78, Color("#d6a64e"), 4, 900)
+	t2.add_theme_color_override("font_outline_color", Color("#2a1a06"))
+	t2.add_theme_constant_override("outline_size", 6)
+	t2.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	t2.add_theme_constant_override("shadow_offset_y", 4)
+	return t2

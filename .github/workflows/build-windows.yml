@@ -114,6 +114,7 @@ jobs:
           sparse-checkout: |
             tools/windows
             assets/icon.png
+            assets/logo
             src/ui/main.gd
           sparse-checkout-cone-mode: false
           path: repo
