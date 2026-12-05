@@ -3,6 +3,7 @@ extends RefCounted
 # collectible, grouping by type, region or cost, and a choice of card size. Clicking a card opens its details.
 # The Deckbuilder tab (src/ui/deckbuilder_screen.gd) makes and edits your own decks.
 # The rules live in src/content/card_library.gd.
+const LazyList = preload("res://src/ui/lazy_list.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
@@ -11,7 +12,7 @@ const DeckbuilderScreen = preload("res://src/ui/deckbuilder_screen.gd")
 const SIZES = [140, 170, 200, 240]
 const GROUPS = [["kind", "Type"], ["region", "Region"], ["cost", "Cost"], ["none", "None"]]
 const RARITY_NAMES = {"common": "Common", "rare": "Rare", "epic": "Epic", "legendary": "Legendary", "champion": "Champion"}
-const MAX_SHOWN = 400
+const MAX_SHOWN = 400   # most cards built at once; on screen cards build as they scroll into view (LazyList), so every card is listed
 
 var ui
 var lib = null
@@ -164,8 +165,9 @@ func _results(body):
 		ui._add_label(list, "No cards match these filters.", 15, UITheme.DIM)
 		return
 	var card_size = Vector2(card_w, round(card_w * 1.4))
+	var limit = 1000000 if list.is_inside_tree() else MAX_SHOWN
 	for grp in lib.grouped(ids, group_by):
-		if shown_ids.size() >= MAX_SHOWN:
+		if shown_ids.size() >= limit:
 			break
 		var head = HBoxContainer.new()
 		list.add_child(head)
@@ -177,18 +179,22 @@ func _results(body):
 		flow.add_theme_constant_override("v_separation", 14)
 		list.add_child(flow)
 		for id in grp[1]:
-			if shown_ids.size() >= MAX_SHOWN:
+			if shown_ids.size() >= limit:
 				break
 			shown_ids.append(id)
-			var w = ui.CardWidget.new()
-			w.custom_minimum_size = card_size
-			w.size = card_size
-			w.setup(ui._card_info(id))
-			w.tooltip_text = ui.db.cards[id]["name"]
-			w.pressed.connect(open.bind(id))
-			flow.add_child(w)
-	if ids.size() > MAX_SHOWN:
+			LazyList.slot(flow, card_size, _card.bind(id, card_size))
+	if ids.size() > limit:
 		ui._add_label(list, "Showing the first %d. Narrow the filters to see the rest." % MAX_SHOWN, 13, UITheme.DIM)
+
+# One card of the results (built when it scrolls into view, see LazyList).
+func _card(slot, id, card_size):
+	var w = ui.CardWidget.new()
+	w.custom_minimum_size = card_size
+	w.size = card_size
+	w.setup(ui._card_info(id))
+	w.tooltip_text = ui.db.cards[id]["name"]
+	w.pressed.connect(open.bind(id))
+	slot.add_child(w)
 
 # ---------- details ----------
 func _details_overlay():

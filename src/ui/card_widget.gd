@@ -56,6 +56,8 @@ var panel_top = 0.0    # where the name banner's centre sits; the art shows abov
 var _name_size = 12
 var _name_lines = []   # the name split over two lines when one line would be too small to read
 var _art_cache = null  # [size, kind, polys...] recomputed when size changes
+var _shown_key = ""    # the picture this card last drew ("tier|path") and its texture: the card keeps it even
+var _shown_tex = null  # after the shared cache lets it go, so it never re-asks for a picture it already shows
 var stat_pop = 0.0:    # 0..1 swell of the health badge as a hit lands (battle_fx.gd)
 	set(v):
 		stat_pop = v
@@ -561,7 +563,8 @@ static func _fit_text(font: Font, text: String, width: float, fs: int, max_lines
 
 # The picture, cropped to the landscape tile around the upper middle of the art, where faces usually are.
 func _draw_tile_art(art):
-	var picture = card_texture(str(info.get("art_file", "")), size.x, is_inside_tree())
+	pending_art = false
+	var picture = _picture()
 	if picture != null:
 		_draw_cover(picture, art, 0.22)
 		for i in range(5):
@@ -1144,24 +1147,40 @@ func _draw_cover(tex, area, focus = 0.3):
 	var src = Rect2(Vector2((ts.x - src_size.x) * 0.5, (ts.y - src_size.y) * focus), src_size)
 	draw_texture_rect_region(tex, area, src)
 
-# Card pictures (704 px wide files) are kept in two sizes: a small copy for hand, board and grid cards
-# and the file's own size for big previews. Both caches drop the least recently used picture past their
-# limit, and on screen at most art_budget_usec per frame is spent decoding (the rest load over the next
-# frames), so opening a screen full of cards does not stall on a phone.
+# Card pictures (704 px wide files) are kept in three sizes: a thumbnail for roster-sized cards, a small copy for
+# hand, board and grid cards, and the file's own size for big previews. Every cache drops the least recently used
+# picture past its limit.
+# On screen, thumbnails and small copies are decoded on worker threads (the card shows a dark wash, then the
+# picture), and each shrunk copy is saved under user://art_thumbs, so later visits read a small file instead of
+# decoding the full picture again. Without threads (art_budget_usec 0 for screenshots, async_art false, or an
+# imported picture not yet in the thumbnail cache) at most art_budget_usec per frame is spent decoding on the main
+# thread and the rest load over the next frames, so opening a screen full of cards does not stall on a phone.
+const THUMB_ART_WIDTH = 224
+const THUMB_CARD_UP_TO = 112
 const SMALL_ART_WIDTH = 352
 const SMALL_CARD_UP_TO = 170
-static var art_cache_limit = {"small": 420, "full": 40}
+const THUMB_DIR = "user://art_thumbs"
+const THUMB_VERSION = 1   # bump to drop every saved thumbnail
+static var art_cache_limit = {"thumb": 420, "small": 300, "full": 40}
 static var art_budget_usec = 6000   # 0 = no limit (screenshots)
+static var async_art = true         # decode on worker threads when on screen (tests turn it off)
+static var thumb_cache = true       # save shrunk copies under THUMB_DIR
 static var _art = {}
 static var _budget_frame = -1
 static var _budget_used = 0
 static var art_loads = 0   # pictures decoded so far (tests)
 
 static func art_tier(width):
+	if width <= THUMB_CARD_UP_TO:
+		return "thumb"
 	return "small" if width <= SMALL_CARD_UP_TO else "full"
 
-# The picture at `path` for a card drawn `width` px wide, or null. With budget, a picture that does not
-# fit in this frame's decoding time returns null (or its small copy) and pending_art is set.
+static func tier_width(tier) -> int:
+	return {"thumb": THUMB_ART_WIDTH, "small": SMALL_ART_WIDTH}.get(tier, 0)
+
+# The picture at `path` for a card drawn `width` px wide, or null. With budget, a picture that is not ready yet
+# returns null and pending_art is set: it is decoded on a worker thread (the card is redrawn when it arrives) or,
+# without threads, in a later frame.
 static var pending_art = false
 static func card_texture(path, width, budget = false) -> Variant:
 	if path == "":
@@ -1173,8 +1192,13 @@ static func card_texture(path, width, budget = false) -> Variant:
 		_art.erase(key)
 		_art[key] = hit
 		return hit
-	# Big previews are one picture the player is looking at: they load at once. The budget is for screens full of small cards.
-	if budget and art_budget_usec > 0 and tier == "small":
+	# On screen every size decodes on a worker thread where it can. Without threads, big previews (one picture
+	# the player is looking at) load at once and the frame budget is for screens full of small cards.
+	if budget and art_budget_usec > 0 and async_art and _can_thread(path, tier):
+		_request(path, tier, key)
+		pending_art = true
+		return null
+	if budget and art_budget_usec > 0 and tier != "full":
 		var frame = Engine.get_process_frames()
 		if frame != _budget_frame:
 			_budget_frame = frame
@@ -1183,40 +1207,191 @@ static func card_texture(path, width, budget = false) -> Variant:
 			pending_art = true
 			return null
 	var start = Time.get_ticks_usec()
-	var img = null
 	var tex = null
-	if ArtFolder.is_imported(path):
-		var res = load(path)
-		if res is Texture2D:
-			tex = res
-			# An imported picture is used as it is unless it can be shrunk for small cards.
-			if tier == "small" and res.get_width() > SMALL_ART_WIDTH:
-				img = res.get_image()
-				if img != null and img.is_compressed():
-					img = null
-	if img == null and tex == null:
-		img = ArtFolder.load_image(path)
+	var img = _thumb_read(path, tier)
+	if img == null:
+		if ArtFolder.is_imported(path):
+			var res = load(path)
+			if res is Texture2D:
+				tex = res
+				# An imported picture is used as it is unless it can be shrunk for small cards.
+				if tier != "full" and res.get_width() > tier_width(tier):
+					img = res.get_image()
+					if img != null and img.is_compressed():
+						img = null
+		if img == null and tex == null:
+			img = ArtFolder.load_image(path)
+		if img != null and tier != "full":
+			img = _shrink(img, tier)
+			_thumb_write(path, tier, img)
 	if img != null:
-		if tier == "small" and img.get_width() > SMALL_ART_WIDTH:
-			img.resize(SMALL_ART_WIDTH, max(1, int(round(float(SMALL_ART_WIDTH) * img.get_height() / img.get_width()))), Image.INTERPOLATE_CUBIC)
 		tex = ImageTexture.create_from_image(img)
 	art_loads += 1
 	_budget_used += Time.get_ticks_usec() - start
-	_art[key] = tex
-	var same_tier = _art.keys().filter(func(k): return k.begins_with(tier + "|"))
-	for i in range(same_tier.size() - art_cache_limit[tier]):
-		_art.erase(same_tier[i])
+	_store(key, tex)
 	return tex
+
+static func _store(key, tex):
+	_art[key] = tex
+	var tier = key.get_slice("|", 0)
+	var same_tier = _art.keys().filter(func(k): return k.begins_with(tier + "|"))
+	for i in range(same_tier.size() - int(art_cache_limit.get(tier, 300))):
+		_art.erase(same_tier[i])
+
+static func _shrink(img: Image, tier) -> Image:
+	var w = tier_width(tier)
+	if w > 0 and img.get_width() > w:
+		img.resize(w, max(1, int(round(float(w) * img.get_height() / img.get_width()))), Image.INTERPOLATE_CUBIC)
+	return img
 
 static func clear_art_cache():
 	_art.clear()
 
-func _draw_art(art):
+# ---------- saved thumbnails (user://art_thumbs) ----------
+# Named after the picture's path, size and change time, so a changed picture gets a new thumbnail.
+static var _stamps = {}
+static func _thumb_path(path, tier) -> String:
+	if not _stamps.has(path):
+		var stamp = "imported"
+		if FileAccess.file_exists(path):
+			stamp = "%d_%d" % [FileAccess.get_modified_time(path), FileAccess.get_size(path)]
+		_stamps[path] = stamp
+	return THUMB_DIR.path_join("%s_%s.img" % [tier, ("%d|%s|%s" % [THUMB_VERSION, path, _stamps[path]]).md5_text()])
+
+static func _thumb_read(path, tier) -> Variant:
+	if not thumb_cache or tier == "full":
+		return null
+	var bytes = FileAccess.get_file_as_bytes(_thumb_path(path, tier))
+	if bytes.size() < 8:
+		return null
+	var img = Image.new()
+	# A thumbnail is a JPEG, or a WebP when the picture has see-through parts.
+	var err = img.load_jpg_from_buffer(bytes) if bytes[0] == 0xFF else img.load_webp_from_buffer(bytes)
+	return img if err == OK and not img.is_empty() else null
+
+static func _thumb_write(path, tier, img: Image):
+	if not thumb_cache or tier == "full" or img == null or img.is_empty():
+		return
+	DirAccess.make_dir_recursive_absolute(THUMB_DIR)
+	var bytes = img.save_jpg_to_buffer(0.9) if img.detect_alpha() == Image.ALPHA_NONE else img.save_webp_to_buffer(true, 0.9)
+	var f = FileAccess.open(_thumb_path(path, tier), FileAccess.WRITE)
+	if f != null:
+		f.store_buffer(bytes)
+		f.close()
+
+static func _thumb_exists(path, tier) -> bool:
+	return thumb_cache and FileAccess.file_exists(_thumb_path(path, tier))
+
+# ---------- decoding on worker threads ----------
+static var _jobs = {}     # key -> WorkerThreadPool task id
+static var _results = {}  # key -> Image (or null), written by the workers
+static var _lock = Mutex.new()
+static var _waiting = {}  # key -> [WeakRef to cards that drew without it]
+static var _polling = false
+
+# Plain files decode anywhere. An imported picture (the Android build) has to be read back from the GPU on the
+# main thread the first time; after that its saved thumbnail decodes on a thread.
+static func _can_thread(path, tier) -> bool:
+	if OS.get_processor_count() < 2 or Engine.get_main_loop() == null:
+		return false
+	if tier == "full":
+		return not ArtFolder.is_imported(path)   # an imported full-size picture is just loaded, no decoding
+	return _thumb_exists(path, tier) or not ArtFolder.is_imported(path)
+
+static func _request(path, tier, key):
+	if _jobs.has(key):
+		return
+	_thumb_path(path, tier)   # fill _stamps here: the workers only read it
+	_jobs[key] = WorkerThreadPool.add_task(_decode_job.bind(path, tier, key), false, "card art")
+	if not _polling:
+		_polling = true
+		Engine.get_main_loop().process_frame.connect(_poll)
+
+static func _decode_job(path, tier, key):
+	var img = _thumb_read(path, tier)
+	if img == null:
+		img = ArtFolder.load_image(path)
+		if img != null and tier != "full":
+			img = _shrink(img, tier)
+			_thumb_write(path, tier, img)
+	_lock.lock()
+	_results[key] = img
+	_lock.unlock()
+
+static func _poll():
+	for key in _jobs.keys():
+		var id = _jobs[key]
+		if not WorkerThreadPool.is_task_completed(id):
+			continue
+		WorkerThreadPool.wait_for_task_completion(id)
+		_jobs.erase(key)
+		_lock.lock()
+		var img = _results.get(key)
+		_results.erase(key)
+		_lock.unlock()
+		art_loads += 1
+		_store(key, ImageTexture.create_from_image(img) if img != null else null)
+		var tex = _art.get(key)
+		for ref in _waiting.get(key, []):
+			var w = ref.get_ref()
+			if w != null and is_instance_valid(w):
+				# Handed over directly: other pictures arriving in this frame may push it out of the cache.
+				w._shown_key = key
+				w._shown_tex = tex
+				w.queue_redraw()
+		_waiting.erase(key)
+	if _jobs.is_empty() and _polling:
+		_polling = false
+		if Engine.get_main_loop().process_frame.is_connected(_poll):
+			Engine.get_main_loop().process_frame.disconnect(_poll)
+
+# Waits for every picture being decoded and hands them to their cards (tests, screenshots).
+static func finish_art():
+	while not _jobs.is_empty():
+		var busy = false
+		for key in _jobs:
+			if not WorkerThreadPool.is_task_completed(_jobs[key]):
+				busy = true
+		if busy:
+			OS.delay_usec(500)
+		else:
+			_poll()
+
+# This card's picture at its size (see card_texture), or the one it already shows while that is reloaded.
+func _picture(on_screen = null) -> Variant:
+	var path = str(info.get("art_file", ""))
 	pending_art = false
-	var picture = card_texture(str(info.get("art_file", "")), size.x, is_inside_tree())
-	if pending_art and is_inside_tree() and not get_tree().process_frame.is_connected(queue_redraw):
+	var tex = card_texture(path, size.x, is_inside_tree() if on_screen == null else on_screen)
+	var key = art_tier(size.x) + "|" + path
+	if tex == null and pending_art and _shown_key == key and _shown_tex != null:
+		pending_art = false
+		return _shown_tex
+	if tex != null:
+		_shown_key = key
+		_shown_tex = tex
+	return tex
+
+# Asks for a redraw when the picture this card is waiting for arrives (or polls the frame budget without threads).
+func _wait_for_art(path):
+	if not is_inside_tree():
+		return
+	var key = art_tier(size.x) + "|" + path
+	if _jobs.has(key):
+		var list = _waiting.get(key, [])
+		for ref in list:
+			if ref.get_ref() == self:
+				return
+		list.append(weakref(self))
+		_waiting[key] = list
+	elif not get_tree().process_frame.is_connected(queue_redraw):
 		# Try again next frame (never deferred within this one: that would loop while the frame's budget is spent).
 		get_tree().process_frame.connect(queue_redraw, CONNECT_ONE_SHOT)
+
+func _draw_art(art):
+	pending_art = false
+	var picture = _picture()
+	if pending_art:
+		_wait_for_art(str(info.get("art_file", "")))
 	if picture == null and pending_art:
 		# Still loading: a dark wash now, the picture on a later frame.
 		draw_rect(art, Color(0.07, 0.08, 0.13))
@@ -1367,11 +1542,20 @@ func _center_text(s, at, font_size, color, display = false, use_font = null):
 	draw_string_outline(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color(0, 0, 0, 0.85))
 	draw_string(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
+# Style boxes are shared (a card draws a dozen per frame): never change one that this returns.
+static var _boxes = {}
 static func _rounded(bg, border, width, radius):
+	var key = [bg, border, width, int(round(radius * 4))]
+	var hit = _boxes.get(key)
+	if hit != null:
+		return hit
+	if _boxes.size() > 4000:
+		_boxes.clear()
 	var s = StyleBoxFlat.new()
 	s.bg_color = bg
 	s.border_color = border
 	s.set_border_width_all(width)
 	s.set_corner_radius_all(radius)
 	s.anti_aliasing = true
+	_boxes[key] = s
 	return s

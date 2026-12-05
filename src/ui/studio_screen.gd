@@ -2,6 +2,7 @@ extends RefCounted
 # In-game content studio: list, search and filter content; edit it with forms and a visual
 # TRIGGER -> CONDITIONS -> EFFECTS -> RESTRICTIONS rule builder; preview, validate, undo/redo,
 # duplicate, save, playtest, import and export. All changes go through StudioModel.
+const LazyList = preload("res://src/ui/lazy_list.gd")
 const RelicRanksScript = preload("res://src/progression/relic_ranks.gd")
 const ProgressionScript = preload("res://src/progression/progression.gd")
 const VaultScript = preload("res://src/progression/vault.gd")
@@ -206,19 +207,26 @@ func _list_panel(cols):
 		var e = model.get_entry(kind, id)
 		if kind == "cards" and cost_filter >= 0 and (int(e.get("cost", 0)) != cost_filter if cost_filter < 7 else int(e.get("cost", 0)) < 7):
 			continue
-		var custom = model.is_custom(kind, id)
-		var b = _btn(list, "%s%s" % [e.get("name", id), "" if custom else "   base"], select_entry.bind(id))
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_override("font", ThemeDB.fallback_font)
-		b.add_theme_font_size_override("font_size", 13)
-		b.custom_minimum_size = Vector2(0, 28)
-		b.clip_text = true
-		var normal = UITheme.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 4)
-		if id == selected:
-			normal = UITheme.box(Color(UITheme.GOLD, 0.12), UITheme.GOLD, 1, 4)
-		b.add_theme_stylebox_override("normal", normal)
-		b.add_theme_stylebox_override("hover", UITheme.box(Color("#14205a"), Color(0, 0, 0, 0), 0, 4))
-		b.add_theme_color_override("font_color", Color("#f3d48a") if custom else Color("#c8cde6"))
+		# Rows build as they scroll into view (LazyList): the card list alone has well over a thousand entries.
+		LazyList.slot(list, Vector2(0, 28), _entry_row.bind(id, e), true)
+
+# One entry of the list on the left.
+func _entry_row(slot, id, e):
+	var custom = model.is_custom(kind, id)
+	var b = _btn(slot, "%s%s" % [e.get("name", id), "" if custom else "   base"], select_entry.bind(id))
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_override("font", ThemeDB.fallback_font)
+	b.add_theme_font_size_override("font_size", 13)
+	b.custom_minimum_size = Vector2(0, 28)
+	b.clip_text = true
+	if _row_boxes.is_empty():
+		_row_boxes = [UITheme.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 4), UITheme.box(Color(UITheme.GOLD, 0.12), UITheme.GOLD, 1, 4),
+			UITheme.box(Color("#14205a"), Color(0, 0, 0, 0), 0, 4)]
+	b.add_theme_stylebox_override("normal", _row_boxes[1] if id == selected else _row_boxes[0])
+	b.add_theme_stylebox_override("hover", _row_boxes[2])
+	b.add_theme_color_override("font_color", Color("#f3d48a") if custom else Color("#c8cde6"))
+
+var _row_boxes = []   # the list rows' shared style boxes: plain, selected, hover
 
 # Dashed "+" tile for creating a new entry.
 class AddTile extends Button:

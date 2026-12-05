@@ -4033,6 +4033,7 @@ func screenshot_setup(scenario):
 				d.rules.deck["name"] = "Ashmask Tempo"
 				d.refresh()
 		"local":
+			menus.battles_tab = "local"
 			menus.show_battles()
 			menus.local.decks = ["base:starter_oren", "astra_elight:deck"]
 			menus.show_battles()

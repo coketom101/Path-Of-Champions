@@ -6,6 +6,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const GameInfo = preload("res://src/game_info.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
+const LazyList = preload("res://src/ui/lazy_list.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
@@ -568,40 +569,45 @@ func _fill_adventure_champions(flow, all, adv_id, mode_id, first, double):
 	var ids = shown_champions(all) if pick_count != null else all
 	if pick_count != null:
 		_count_line(pick_count, ids.size(), all.size())
+	var slot_h = 184 + 22 + (34 if double and first != "" else 0)
 	for champ in ids:
-		var why = prog().why_locked(champ)
-		var c = db().champions[champ]
-		var holder = VBoxContainer.new()
-		holder.add_theme_constant_override("separation", 2)
-		flow.add_child(holder)
-		var curses = chosen_curses.duplicate()
-		var go = ui.start_adventure.bind(adv_id, champ, -1, "", curses) if mode_id == "" else ui.start_mode.bind(mode_id, champ, -1, "", curses)
-		if double and first == "":
-			go = show_adventure_champions.bind(adv_id, mode_id, champ)
-		elif double and mode_id == "":
-			go = ui.start_adventure.bind(adv_id, first, -1, champ, curses)
-		elif double:
-			go = ui.start_mode.bind(mode_id, first, -1, champ, curses)
-		var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false, go, "")
-		w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
-		w.dim = why != ""
-		var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
-		UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
-		lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		# Choosing a partner: the duo bonus this pair would get (named pairs stand out).
-		if double and first != "":
-			var duo = RunExtras.duo_for(db(), first, champ)
-			if duo != null:
-				var named = duo.has("champions")
-				var dl = ui._add_label(holder, ("PAIR: " if named else "") + str(duo["name"]).to_upper(), 10)
-				UITheme.heading(dl, 10, UITheme.GOLD_BRIGHT if named else UITheme.DIM, 1, 700)
-				dl.name = "DuoBonus"
-				dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				dl.custom_minimum_size.x = 132
-				dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
+		LazyList.slot(flow, Vector2(132, slot_h), _adventure_champion_card.bind(champ, adv_id, mode_id, first, double))
 	if ids.is_empty():
 		ui._add_label(flow, "No champion matches. Clear the search or filters.", 13, UITheme.DIM)
+
+# One champion on the adventure champion choice (built when it scrolls into view, see LazyList).
+func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
+	var why = prog().why_locked(champ)
+	var c = db().champions[champ]
+	var holder = VBoxContainer.new()
+	holder.add_theme_constant_override("separation", 2)
+	slot.add_child(holder)
+	var curses = chosen_curses.duplicate()
+	var go = ui.start_adventure.bind(adv_id, champ, -1, "", curses) if mode_id == "" else ui.start_mode.bind(mode_id, champ, -1, "", curses)
+	if double and first == "":
+		go = show_adventure_champions.bind(adv_id, mode_id, champ)
+	elif double and mode_id == "":
+		go = ui.start_adventure.bind(adv_id, first, -1, champ, curses)
+	elif double:
+		go = ui.start_mode.bind(mode_id, first, -1, champ, curses)
+	var w = ui._card_widget(holder, ui._card_info(c["card"]), "playable" if why == "" else "none", Vector2(132, 184), false, go, "")
+	w.tooltip_text = ("Start as %s" % c["name"]) if why == "" else why
+	w.dim = why != ""
+	var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
+	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
+	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Choosing a partner: the duo bonus this pair would get (named pairs stand out).
+	if double and first != "":
+		var duo = RunExtras.duo_for(db(), first, champ)
+		if duo != null:
+			var named = duo.has("champions")
+			var dl = ui._add_label(holder, ("PAIR: " if named else "") + str(duo["name"]).to_upper(), 10)
+			UITheme.heading(dl, 10, UITheme.GOLD_BRIGHT if named else UITheme.DIM, 1, 700)
+			dl.name = "DuoBonus"
+			dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			dl.custom_minimum_size.x = 132
+			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
 
 # ---------- run options: curses and a partner champion (src/adventure/run_extras.gd) ----------
 var chosen_curses = []   # curse ids for the next run (kept between screens)
@@ -724,6 +730,8 @@ class StarRow extends Control:
 var champion_tab = "relics"
 
 func show_champions(champ_id = ""):
+	# Picking a champion (or changing a tab) rebuilds the page: the roster stays where it was scrolled to.
+	var keep = roster_scroll.scroll_vertical if ui.screen == "champions" and is_instance_valid(roster_scroll) else 0
 	ui.screen = "champions"
 	if champ_id != "":
 		selected_champion = champ_id
@@ -734,7 +742,7 @@ func show_champions(champ_id = ""):
 	cols.add_theme_constant_override("separation", 16)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(cols)
-	_roster(cols)
+	_roster(cols, keep)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -746,7 +754,7 @@ func show_champions(champ_id = ""):
 	_champion_detail(detail, selected_champion)
 	ui.render_count += 1
 
-func _roster(cols):
+func _roster(cols, keep = 0):
 	var panel = PanelContainer.new()
 	panel.name = "RosterPanel"
 	panel.custom_minimum_size.x = 250
@@ -768,6 +776,10 @@ func _roster(cols):
 	roster_grid = grid
 	roster_count = count
 	_fill_roster(grid)
+	roster_scroll = scroll
+	_restore_scroll(scroll, keep)
+
+var roster_scroll = null   # the roster's scroll list (picking a champion redraws the page: it stays where it was)
 
 var roster_grid = null    # the roster's card grid (tests read it)
 var roster_count = null   # "N of M champions" under the filters
@@ -781,20 +793,24 @@ func _fill_roster(grid):
 	var ids = shown_champions(db().champions.keys())
 	_count_line(roster_count, ids.size(), db().champions.size())
 	for id in ids:
-		var c = db().champions[id]
-		var why = prog().why_locked(id)
-		var holder = VBoxContainer.new()
-		holder.add_theme_constant_override("separation", 0)
-		grid.add_child(holder)
-		var w = ui._card_widget(holder, ui._card_info(c["card"]), "selected" if id == selected_champion else "none", Vector2(100, 136), true,
-			show_champions.bind(id), "")
-		w.dim = why != ""
-		w.tooltip_text = c["name"] + ("" if why == "" else "\n" + why)
-		var lv = ui._add_label(holder, "LV %d%s" % [prog().level(id), "" if why == "" else "  -  LOCKED"], 11)
-		UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
-		lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		LazyList.slot(grid, Vector2(100, 136 + 18), _roster_card.bind(id))
 	if ids.is_empty():
 		ui._add_label(grid, "No champion matches.", 13, UITheme.DIM)
+
+# One roster entry (built when it scrolls into view, see LazyList).
+func _roster_card(slot, id):
+	var c = db().champions[id]
+	var why = prog().why_locked(id)
+	var holder = VBoxContainer.new()
+	holder.add_theme_constant_override("separation", 0)
+	slot.add_child(holder)
+	var w = ui._card_widget(holder, ui._card_info(c["card"]), "selected" if id == selected_champion else "none", Vector2(100, 136), true,
+		show_champions.bind(id), "")
+	w.dim = why != ""
+	w.tooltip_text = c["name"] + ("" if why == "" else "\n" + why)
+	var lv = ui._add_label(holder, "LV %d%s" % [prog().level(id), "" if why == "" else "  -  LOCKED"], 11)
+	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
+	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 # ---------- champion search and filters (Champions roster and adventure champion choice) ----------
 var champion_query = ""    # search text
@@ -1486,8 +1502,8 @@ func show_quests():
 	var key = func(id): return [not g.can_claim(id), -float(g.progress(id)) / max(1, int(g.quest(id)["target"]))]
 	list.sort_custom(func(a, b): return key.call(a) < key.call(b))
 	for id in list:
-		var cell = _panel(grid, Vector2(390, 0))
-		_quest_row(cell, id, now)
+		# Cells build as they scroll into view (LazyList); a built cell grows to fit its text.
+		LazyList.slot(grid, Vector2(390, 96), func(slot): _quest_row(_panel(slot, Vector2(390, 0)), id, now), true)
 	if list.is_empty() and group != "":
 		ui._add_label(grid, "Every achievement here is claimed." if quest_filter == "open" else "No achievements.", 13, UITheme.DIM)
 	ui.render_count += 1
