@@ -61,7 +61,8 @@ func test_old_saves_migrate():
 	var s = SettingsModel.migrate({"fullscreen": true, "colour_safe": true})
 	check(s["window_mode"] == "borderless" and s["colour_mode"] == "red_green", "old switches become the new choices")
 	s = SettingsModel.migrate({"fullscreen": false, "colour_safe": false})
-	check(s["window_mode"] == "windowed" and s["colour_mode"] == "standard", "and off stays off")
+	check(s["colour_mode"] == "standard", "and off stays off")
+	check(not s.has("window_mode") and SettingsModel.value(s, "window_mode") == "borderless", "an old default window gets the new full screen default")
 	s = {"window_mode": "fullscreen", "colour_mode": "blue_yellow", "fullscreen": false, "colour_safe": false}
 	SettingsModel.migrate(s)
 	check(s["fullscreen"] == true and s["colour_safe"] == true, "old keys follow the new ones for older builds")

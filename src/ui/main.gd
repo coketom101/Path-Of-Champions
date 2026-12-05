@@ -57,7 +57,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "0.35"
+const VERSION = "0.36"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -74,6 +74,8 @@ var profile
 var save_root = "user://profiles"  # tests point this elsewhere
 var screen_root
 var screen = "menu"
+var map_zoom = 1.0   # the adventure map's zoom (MapPan), kept from stop to stop while the game runs
+var map_last = {}    # {"key": adventure and seed, "offset": where the map was}: the next map glides on from there
 var encounter_id = ""
 var seed_used = 0
 var selected_hand = -1
@@ -187,6 +189,8 @@ func _ready():
 	history = MatchHistory.new(saves, PROFILE)
 	run_history = RunHistory.new(saves, PROFILE)
 	apply_settings()
+	# once more when the tree knows its current scene (owns_window): full screen and the screen-shape fit
+	_apply_window.call_deferred(profile.get("settings", {}))
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
 	show_menu()
@@ -759,13 +763,30 @@ func apply_edges():
 		screen_root.add_theme_constant_override(keys[i], m[i])
 
 
+# True when this is the game itself (its scene is the one the engine started), not a tool or a test that made
+# the game inside its own window: those size their window themselves, so the full screen default and the
+# screen-shape fit leave it alone.
+func owns_window() -> bool:
+	return is_inside_tree() and get_tree().current_scene == self
+
+# The window mode to use: the saved choice, else full screen for the real game on a PC (Godot's own --windowed
+# switch asks for a window) and a window for tools.
+func window_mode(settings) -> String:
+	if settings.has("window_mode") or (owns_window() and not _asked_for_window()):
+		return SettingsModel.value(settings, "window_mode")
+	return "windowed"
+
+static func _asked_for_window() -> bool:
+	var args = OS.get_cmdline_args()
+	return args.has("--windowed") or args.has("-w") or args.has("--resolution")
+
 # Window mode, window size, vsync and frame cap. Desktop only: phones and headless runs keep their own.
 func _apply_window(settings):
 	if DisplayServer.get_name() == "headless" or Engine.is_editor_hint() or OS.has_feature("mobile"):
 		return
 	var modes = {"windowed": DisplayServer.WINDOW_MODE_WINDOWED, "borderless": DisplayServer.WINDOW_MODE_FULLSCREEN,
 		"fullscreen": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN}
-	var want = modes.get(SettingsModel.value(settings, "window_mode"), DisplayServer.WINDOW_MODE_WINDOWED)
+	var want = modes.get(window_mode(settings), DisplayServer.WINDOW_MODE_WINDOWED)
 	var now = DisplayServer.window_get_mode()
 	if want == DisplayServer.WINDOW_MODE_WINDOWED:
 		if now in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]:
@@ -785,6 +806,59 @@ func _apply_window(settings):
 		DisplayServer.window_set_mode(want)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if SettingsModel.value(settings, "vsync") else DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = SettingsModel.value(settings, "max_fps")
+	if owns_window():
+		var win = get_window()
+		if not win.size_changed.is_connected(fit_window_shape):
+			win.size_changed.connect(fit_window_shape)
+		fit_window_shape()
+
+# Fills the PC window whatever its shape (SettingsModel.desktop_fit): wide screens get a wider layout instead of
+# black bars at the sides. Runs when the window changes size or mode; a battle is laid out again for the new width.
+var layout_size = Vector2i(SettingsModel.LAYOUT_SIZE)   # the layout the window shows now (tests read it)
+func fit_window_shape(window_size = null):
+	var win = get_window() if is_inside_tree() else null
+	if window_size == null:
+		if win == null:
+			return
+		window_size = win.size
+	var fit = SettingsModel.desktop_fit(window_size)
+	if win != null and owns_window():
+		var aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if fit[1] else Window.CONTENT_SCALE_ASPECT_KEEP
+		if win.content_scale_aspect != aspect:
+			win.content_scale_aspect = aspect
+		var base = SettingsModel.LAYOUT_SIZE if fit[1] else fit[0]
+		if win.content_scale_size != base:
+			win.content_scale_size = base
+	if fit[0] == layout_size:
+		return
+	layout_size = fit[0]
+	if screen == "combat" and game != null:
+		_refresh.call_deferred()
+
+# F11 or Alt+Enter: between full screen and a window (PC only). The choice is saved like the one in Settings.
+static func is_fullscreen_key(event) -> bool:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return false
+	var code = event.physical_keycode if event.keycode == KEY_NONE else event.keycode
+	return (code == KEY_F11 and not event.alt_pressed) or (code in [KEY_ENTER, KEY_KP_ENTER] and event.alt_pressed)
+
+func toggle_fullscreen():
+	if OS.has_feature("mobile") or profile == null:
+		return
+	var settings = profile.get("settings", {})
+	profile["settings"] = settings
+	settings["window_mode"] = "borderless" if window_mode(settings) == "windowed" else "windowed"
+	SettingsModel.sync_legacy(settings)
+	save_profile()
+	_apply_window(settings)
+	if screen == "settings" and menus != null:
+		menus.show_settings()
+
+func _input(event):
+	if key_capture == "" and is_fullscreen_key(event):
+		toggle_fullscreen()
+		if is_inside_tree():
+			get_viewport().set_input_as_handled()
 
 # Keyboard shortcuts (KeyBindings; rebound on the Settings screen). Returns the action handled, or "".
 func _unhandled_key_input(event):

@@ -3,6 +3,7 @@ extends RefCounted
 # Like the combat screen, these only read the run state and call AdventureRun methods.
 const CardView = preload("res://src/ui/card_view.gd")
 const MapView = preload("res://src/ui/map_view.gd")
+const MapPan = preload("res://src/ui/map_pan.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RewardReveal = preload("res://src/ui/reward_reveal.gd")
@@ -319,12 +320,14 @@ func show_map():
 	inner.add_theme_constant_override("separation", 6)
 	panel.add_child(inner)
 	var stops = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
-	inner.add_child(UITheme.SectionTitle.new("The road", "%d of %d stops" % [run().state["completed"].size(), stops.size()]))
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	inner.add_child(scroll)
+	var how = "drag to move, pinch to zoom" if UITheme.touch else "drag to move, scroll to zoom"
+	inner.add_child(UITheme.SectionTitle.new("The road", "%d of %d stops  -  %s" % [run().state["completed"].size(), stops.size(), how]))
+	# The map is bigger than its panel: MapPan moves it under the mouse or a finger and zooms it. It opens centred
+	# on the stops you can go to next, at the zoom you last used.
+	var pan = MapPan.new()
+	pan.name = "MapPan"
+	inner.add_child(pan)
 	var view = MapView.new()
-	scroll.add_child(view)
 	var nodes = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
 	var extent = Vector2.ZERO
 	var centers = {}
@@ -332,7 +335,35 @@ func show_map():
 		var pos = Vector2(10 + int(n["x"]) * COLUMN_GAP, 10 + int(n["y"]) * ROW_GAP)
 		centers[n["id"]] = pos + NODE_SIZE / 2
 		extent = extent.max(pos + NODE_SIZE + Vector2(10, 10))
-	view.custom_minimum_size = extent
+	pan.zoom = clamp(ui.map_zoom, MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
+	pan.set_content(view, extent)
+	pan.zoom_changed = func(z): ui.map_zoom = z
+	# "You are here": the middle of where you stand and the stops you can go to next. The map opens there; after a
+	# stop it starts where the last map was and glides over, and Back to me returns there after looking around.
+	var here = []
+	for id in open:
+		if centers.has(id):
+			here.append(centers[id])
+	if centers.has(run().state.get("position", "")):
+		here.append(centers[run().state["position"]])
+	if not here.is_empty():
+		var lo = here[0]
+		var hi = here[0]
+		for c in here:
+			lo = lo.min(c)
+			hi = hi.max(c)
+		var back = UITheme.primary(Button.new())
+		back.name = "BackToMe"
+		back.add_theme_font_size_override("font_size", UITheme.fs(13))
+		back.text = "BACK TO ME"
+		back.tooltip_text = "Centre the map on where you are."
+		back.focus_mode = Control.FOCUS_NONE
+		back.size = Vector2(132, 44 if UITheme.touch else 34)
+		pan.set_home_button(back)
+		var key = "%s|%s" % [run().state.get("adventure", ""), run().state.get("seed", 0)]
+		pan.smooth = not UITheme.reduced_motion and ui.effects_level() != "off"
+		pan.open_on((lo + hi) / 2, ui.map_last.get("offset") if ui.map_last.get("key", "") == key else null)
+		pan.moved = func(o): ui.map_last = {"key": key, "offset": o}
 	var done = run().state["completed"]
 	for n in nodes:
 		for nxt in n["next"]:
@@ -889,6 +920,25 @@ func show_shop():
 	var parts = _layout("Shop")
 	var main = parts[0]
 	ui._add_label(main, "Buy cards, powers and items with gold. You may also remove one card from your deck.", 16, ui.PROMPT_COLOR)
+	# Everything for sale and the removal list scroll together; Leave shop sits under them, outside the scroll list,
+	# so it is always on screen. (0.35: every card bought added a removal chip, and a big deck's list pushed the
+	# Leave button off the bottom of the screen.)
+	var shelf_scroll = ScrollContainer.new()
+	shelf_scroll.name = "ShopScroll"
+	shelf_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	shelf_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	main.add_child(shelf_scroll)
+	var leave_row = HBoxContainer.new()
+	leave_row.name = "ShopLeaveRow"
+	leave_row.alignment = BoxContainer.ALIGNMENT_END
+	main.add_child(leave_row)
+	var leave = UITheme.primary(ui._add_button(leave_row, "Leave shop", _on_leave))
+	leave.name = "LeaveShop"
+	leave.custom_minimum_size.x = 180
+	main = VBoxContainer.new()
+	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	main.add_theme_constant_override("separation", 10)
+	shelf_scroll.add_child(main)
 	# the wares sit on a glass counter under a "For sale" title
 	var counter = PanelContainer.new()
 	counter.name = "ShopCounter"
@@ -898,9 +948,13 @@ func show_shop():
 	ware_box.add_theme_constant_override("separation", 8)
 	counter.add_child(ware_box)
 	ware_box.add_child(UITheme.SectionTitle.new("For sale", str(offer["items"].filter(func(x): return not x["sold"]).size())))
-	var row = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 22)
+	# a flow, not a row: six wares with a two-version upgrade among them are wider than a 1280 screen's column,
+	# and a row that cannot wrap pushed the run panel and the right end of the page off the screen
+	var row = HFlowContainer.new()
+	row.name = "Wares"
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("h_separation", 22)
+	row.add_theme_constant_override("v_separation", 12)
 	ware_box.add_child(row)
 	for i in range(offer["items"].size()):
 		var item = offer["items"][i]
@@ -932,7 +986,7 @@ func show_shop():
 		"Remove a card for %d gold" % offer["removal_price"]))
 	if not removed:
 		var flow = HFlowContainer.new()
-		flow.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		flow.name = "RemovalList"
 		main.add_child(flow)
 		var shown = {}
 		var deck = run().state["deck"]
@@ -944,10 +998,6 @@ func show_shop():
 			UITheme.chip(b, false)
 			b.disabled = run().why_cannot_remove(i) != ""
 			_hover(b, CardView.card_info(db(), deck[i]))
-	var leave_row = HBoxContainer.new()
-	leave_row.alignment = BoxContainer.ALIGNMENT_END
-	main.add_child(leave_row)
-	UITheme.primary(ui._add_button(leave_row, "Leave shop", _on_leave)).custom_minimum_size.x = 180
 	ui.render_count += 1
 
 # A price under a ware: a gold coin and the price in a dark capsule (faint when it cannot be bought, SOLD when gone).
