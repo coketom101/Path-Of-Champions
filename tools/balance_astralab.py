@@ -243,8 +243,10 @@ t_stars = [
           [ab("game_start", [{"op": "gain_gem", "amount": 1}]), ab("enemy_draws", [heal("own_nexus", 1)], per_round=1)], kind="star_power", champion=T_CHAMP),
     power(T, "star_malachar_3", "Cruel Tithe III", "Game Start: Create a Blood Toll and a Painful Decision in hand and count 3 enemy cards played toward Malachar's level-up.",
           [ab("game_start", [create(T + ":torment_toll"), create(T + ":torment_decision"), {"op": "add_counter", "counter": "enemy_cards_played", "amount": 3}])], kind="star_power", champion=T_CHAMP),
-    power(T, "star_malachar_4", "Rack and Ruin", "Round End: If your opponent played 3+ cards this round, deal 2 to their Nexus.",
-          [ab("round_end", [dmg("enemy_nexus", 2)], enemy_round_cards(">=", 3))], kind="star_power", champion=T_CHAMP),
+    # Star uniqueness pass (2026-12-05): the 6-star already punishes plays at Round End, so the 4-star hurts units.
+    power(T, "star_malachar_4", "Rack and Ruin", "When your opponent plays a card, deal 1 to their strongest unit (twice each round).",
+          [ab("enemy_plays", [dmg("strongest_enemy", 1)], [{"type": "compare", "left": {"count": "enemies"}, "op": ">=", "right": 1}], per_round=2)],
+          kind="star_power", champion=T_CHAMP),
     power(T, "star_malachar_5", "Spiteful Court", "Game Start: Draw a Malachar from your deck; it costs 1 less this battle. When you summon a champion, grant it +1|+1 and SpellShield. When your champion levels up, create a Retribution in hand.",
           [ab("game_start", [{"op": "draw", "amount": 1, "card": T + ":torment_king"},
                              {"op": "reduce_cost", "cards": "hand", "card": T + ":torment_king", "amount": 1, "deck": True}]),

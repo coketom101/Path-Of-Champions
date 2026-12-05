@@ -753,6 +753,10 @@ star("base:star_specimen_v_2", "Spare Parts", "Game Start: Gain 1 mana gem. The 
 star("beyond:star_nell_5", "Carrion Feast", "When an enemy dies, grant your strongest ally +1|+0 (twice a round).",
      [ab("enemy_dies", [buff("strongest_ally", 1, 0)], per_round=2)])
 
+# Malachar (astra_torment): mirrors tools/balance_astralab.py, which owns the Astralab stars (change both together).
+star("astra_torment:star_malachar_4", "Rack and Ruin", "When your opponent plays a card, deal 1 to their strongest unit "
+     "(twice each round).", [ab("enemy_plays", [dmg("strongest_enemy", 1)], [cmp(N("enemies"), ">=", 1)], per_round=2)])
+
 ADD_GEM += ["expansion1:star_%s_2" % k for k in ("gilda", "peregrine", "agathe", "dorrit", "wenna", "corisande",
                                                   "tessaly", "sabine", "kesh", "almer")]
 
