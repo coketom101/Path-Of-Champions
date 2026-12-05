@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_silas_1",
+      "name": "Quick Hands I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Deputy Gunhand in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:deputy_gunhand"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_silas"
+    },
+    {
+      "id": "beyond:star_silas_2",
+      "name": "Steady Aim",
+      "rarity": "legendary",
+      "text": "Round Start: Load 1 on your strongest ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_silas"
+    },
+    {
+      "id": "beyond:star_silas_3",
+      "name": "Quick Hands III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Deputy Gunhand and a Reload in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:deputy_gunhand"
+            },
+            {
+              "op": "create",
+              "card": "beyond:reload"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_silas"
+    },
+    {
+      "id": "beyond:star_silas_4",
+      "name": "Bandolier",
+      "rarity": "legendary",
+      "text": "When you summon an ally, Load 1 on it.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_silas"
+    },
+    {
+      "id": "beyond:star_silas_5",
+      "name": "Ricochet",
+      "rarity": "legendary",
+      "text": "When an enemy dies, Load 1 on your strongest ally (once a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_silas"
+    },
+    {
+      "id": "beyond:star_silas_6",
+      "name": "High Noon",
+      "rarity": "legendary",
+      "text": "Round Start: Load 2 on your champions.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "beyond:rounds",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_silas"
+    },
+    {
+      "id": "beyond:star_ada_1",
+      "name": "Fresh Posters I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Wanted Poster in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:wanted_poster"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ada"
+    },
+    {
+      "id": "beyond:star_ada_2",
+      "name": "Reward Money",
+      "rarity": "legendary",
+      "text": "When a Bounty enemy dies, gain 1 gold.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ada"
+    },
+    {
+      "id": "beyond:star_ada_3",
+      "name": "Fresh Posters III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Wanted Poster and a Tin-Star Deputy in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:wanted_poster"
+            },
+            {
+              "op": "create",
+              "card": "beyond:tin_star_deputy"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ada"
+    },
+    {
+      "id": "beyond:star_ada_4",
+      "name": "Deputised",
+      "rarity": "legendary",
+      "text": "When a Bounty enemy dies, grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ada"
+    },
+    {
+      "id": "beyond:star_ada_5",
+      "name": "Most Wanted",
+      "rarity": "legendary",
+      "text": "Round Start: Post a Bounty on the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ada"
+    },
+    {
+      "id": "beyond:star_ada_6",
+      "name": "Justice Rides",
+      "rarity": "legendary",
+      "text": "When a Bounty enemy dies, deal 2 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ada"
+    },
+    {
+      "id": "beyond:star_hettie_1",
+      "name": "Free Sample I",
+      "rarity": "legendary",
+      "text": "Game Start: Brew.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hettie"
+    },
+    {
+      "id": "beyond:star_hettie_2",
+      "name": "Repeat Customer",
+      "rarity": "legendary",
+      "text": "When you drink a Tonic, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hettie"
+    },
+    {
+      "id": "beyond:star_hettie_3",
+      "name": "Free Sample III",
+      "rarity": "legendary",
+      "text": "Game Start: Brew twice and create a Travelling Barker in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "create",
+              "card": "beyond:travelling_barker"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hettie"
+    },
+    {
+      "id": "beyond:star_hettie_4",
+      "name": "Secret Recipe",
+      "rarity": "legendary",
+      "text": "Round Start: Brew.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hettie"
+    },
+    {
+      "id": "beyond:star_hettie_5",
+      "name": "Strong Stuff",
+      "rarity": "legendary",
+      "text": "When you drink a Tonic, grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hettie"
+    },
+    {
+      "id": "beyond:star_hettie_6",
+      "name": "Elixir of Ash",
+      "rarity": "legendary",
+      "text": "When you drink a Tonic, deal 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_hettie"
+    }
+  ]
+}

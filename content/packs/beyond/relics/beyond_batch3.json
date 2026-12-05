@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_lucky_cartridge",
+      "name": "Lucky Cartridge",
+      "rarity": "epic",
+      "text": "Silas only. Round Start: Load 1 on your weakest ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_silas"
+    },
+    {
+      "id": "beyond:relic_tarnished_tin_star",
+      "name": "Tarnished Tin Star",
+      "rarity": "epic",
+      "text": "Ada only. When a Bounty enemy dies, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_ada"
+    },
+    {
+      "id": "beyond:relic_cracked_dosing_spoon",
+      "name": "Cracked Tonic Bottle",
+      "rarity": "epic",
+      "text": "Hettie only. When you drink a Tonic, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_hettie"
+    }
+  ]
+}

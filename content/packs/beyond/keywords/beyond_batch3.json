@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:rounds",
+      "name": "Rounds",
+      "text": "Stacking. When I attack or block, I fire every Round I hold: each deals 1 to a random enemy.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "spend_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "effects": [
+                {
+                  "op": "repeat",
+                  "times": {
+                    "spent": true
+                  },
+                  "effects": [
+                    {
+                      "op": "damage",
+                      "target": "random_enemy",
+                      "amount": 1
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "shots_fired",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "spend_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "effects": [
+                {
+                  "op": "repeat",
+                  "times": {
+                    "spent": true
+                  },
+                  "effects": [
+                    {
+                      "op": "damage",
+                      "target": "random_enemy",
+                      "amount": 1
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "shots_fired",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "stacking": true
+    },
+    {
+      "id": "beyond:bounty",
+      "name": "Bounty",
+      "text": "Wanted, dead or alive. When I die, the player who posted me collects: they draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bounties",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "harmful": true
+    }
+  ]
+}

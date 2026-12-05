@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_silas",
+      "name": "Silas Crowe",
+      "card": "beyond:silas",
+      "region": "The Ashfall Frontier",
+      "homeland": "Cinderwell Crossing",
+      "description": "Silas has been the fastest gun on the ash plains for thirty years, mostly because everyone faster is buried under them. He counts his bullets out loud before every fight. It is not a threat. It is a promise he keeps.",
+      "playstyle": "aggro",
+      "themes": [
+        "removal",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_silas",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_lucky_cartridge",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:deputy_gunhand",
+        "beyond:reload"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:deputy_gunhand",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Deputy Gunhands start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:ash_plains_sharpshooter"
+            ]
+          },
+          "text": "Add a Ash-Plains Sharpshooter to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:reload",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Reloads start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_lucky_cartridge"
+            ]
+          },
+          "text": "Unlock the Lucky Cartridge relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ash_plains_sharpshooter",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Ash-Plains Sharpshooters start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:silas",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:reload",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Reloads start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:deputy_gunhand",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Deputy Gunhands start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_ada",
+      "name": "Ada Vance",
+      "card": "beyond:ada",
+      "region": "The Ashfall Frontier",
+      "homeland": "Cinderwell Crossing",
+      "description": "The ash towns had no law until Ada rode in with a satchel of blank posters and a very good memory for faces. She writes the price, nails it to the board, and then goes to collect. She has never had to write a name twice.",
+      "playstyle": "midrange",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_ada",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_tarnished_tin_star",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:wanted_poster",
+        "beyond:tin_star_deputy"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tin_star_deputy",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Tin-Star Deputies start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:bounty_hunter"
+            ]
+          },
+          "text": "Add a Bounty Hunter to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wanted_poster",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Wanted Posters start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_tarnished_tin_star"
+            ]
+          },
+          "text": "Unlock the Tarnished Tin Star relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:bounty_hunter",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Bounty Hunters start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ada",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wanted_poster",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Wanted Posters start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:bounty_hunter",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bounty Hunters start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_hettie",
+      "name": "Hettie Brine",
+      "card": "beyond:hettie",
+      "region": "The Ashfall Frontier",
+      "homeland": "The Medicine Road",
+      "description": "Hettie's wagon rattles into town with forty bottles and forty promises. Some of the bottles cure what ails you. Some just taste of smoke and liquorice. She has never once told anybody which is which, and the town never asks twice.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_hettie",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_cracked_dosing_spoon",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:travelling_barker",
+        "beyond:patent_remedy"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:travelling_barker",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Travelling Barkers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:rattlesnake_wrangler"
+            ]
+          },
+          "text": "Add a Rattlesnake Wrangler to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:patent_remedy",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Patent Remedies start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_cracked_dosing_spoon"
+            ]
+          },
+          "text": "Unlock the Cracked Tonic Bottle relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tonic_tester",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Tonic Testers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hettie",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:patent_remedy",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Patent Remedies start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rattlesnake_wrangler",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Rattlesnake Wranglers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

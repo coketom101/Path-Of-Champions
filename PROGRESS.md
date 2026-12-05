@@ -934,3 +934,13 @@ The last two of the eight pipeline-3 champions Thomas picked.
 - Art: 32 more public-domain museum pictures (Redon, Harunobu, Kunimasa, Hiroshige, Met chess pieces...), rows in
   tools/art/beyond_art.json, credits regenerated. No AI spend.
 - Sims (Ashen Road L10, 60 runs; roster median 27): Seskra 31, Tomoe 31, Rin 23. Tests: tests/suites/worlds_beyond2.gd.
+
+## Worlds Beyond batch 3: The Ashfall Frontier (2026-12-05, tools/beyond_batch3.py)
+- A fourth themed set (region "The Ashfall Frontier": gunslingers, marshals and peddlers of the ash plains), three original
+  champions with two level-ups, champion spell, six star powers, signature relic and support cards each:
+  Silas Crowe (Rounds: a stacking keyword; a unit fires every Round at random enemies when it attacks or blocks),
+  Ada Vance (Bounty: a harmful keyword plus Vulnerable; when the unit dies its poster draws 1; Ada grows and earns gold),
+  Hettie Brine (Brew: create a random 1-cost Tonic spell; Tonic drinkers grow). No engine changes.
+- Art: 34 public-domain museum pictures (Remington bronzes and paintings, 19th-century tintypes and daguerreotypes,
+  Met Colt revolvers, apothecary bottles and jars), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
+- Sims (Ashen Road L10, 60 runs; roster median 27): Silas 33, Ada 26, Hettie 22. Tests: tests/suites/worlds_beyond3.gd.
