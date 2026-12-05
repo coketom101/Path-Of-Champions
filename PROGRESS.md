@@ -1649,3 +1649,7 @@ can not see details such as rewards".
   and 1280x800, 1422x800 mouse: 0 problems. shop_check: 0 failures at six sizes with 0, 14 and 25 extra powers.
   Tests: tests/suites/page_fits.gd.
 
+## Release 0.38 (polish thread, 2026-12-05)
+Holds the screens-that-fit work above, the Champions page (PR 111) and the unique Champion Marks (PR 112). Notes in
+docs/releases/0.38.md. Thomas asked for it to go out as soon as the shop fix and the sweep were done.
+

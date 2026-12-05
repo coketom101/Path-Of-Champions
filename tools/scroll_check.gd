@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: opens screens and checks that nothing is cut off and that every list that is longer than its box can be scrolled.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/scroll_check.gd -- [width height [touch]] [heavy] [shots=<dir>] [scenario ...]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/scroll_check.gd -- [width height [touch]] [heavy] [rich] [shots=<dir>] [scenario ...]
 # For each screen it reports:
 #  - CUT: a control that runs past the bottom or right edge of the window outside any scroll list (unreachable);
 #  - SHORT: a scroll list squeezed below 80 pixels tall while its content is longer;
@@ -13,7 +13,8 @@ extends SceneTree
 # "heavy" adds the adventure screens of a late run (HEAVY below: about twenty powers and relics, a 60-card deck,
 # four-choice rewards, a full shop, trader, healer, removal, events, the end of the run): the run a player has
 # after an hour, which the plain scenarios never showed (0.37: such a run pushed the shop's Leave button off the
-# screen). shots=<dir> saves a picture of every screen checked.
+# screen). "rich" gives the profile every champion at top level, three of every relic and plenty of every currency
+# before each screen. shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const SCENARIOS = ["menu", "champions", "champion_gameplan", "relic_picker", "level_rewards", "roster", "roster2", "roster3",
 	"roster_stars", "astra_roster", "astra_stars", "constellation", "quests", "cosmetics", "adventures", "adventures2",
@@ -35,6 +36,7 @@ const HEAVY = ["heavy_map", "heavy_card", "heavy_power", "heavy_relic", "heavy_i
 
 var ui
 var shots = ""
+var rich = false
 var frames = 0
 var view = Vector2i(1280, 800)
 var touch = false
@@ -57,6 +59,8 @@ func _initialize():
 			touch = true
 		elif a == "heavy":
 			rest.append_array(HEAVY)
+		elif a == "rich":
+			rich = true
 		elif a.begins_with("shots="):
 			shots = a.substr(6)
 			DirAccess.make_dir_recursive_absolute(shots)
@@ -301,6 +305,24 @@ func _text_checks(nodes, vr):
 				break
 			p = p.get_parent()
 
+# ---------- a profile that owns everything ("rich") ----------
+# Every champion at its top level with all stars, three of every relic and plenty of every currency: the lists a
+# long-time player has (relic inventory, level rewards, loadouts), which a fresh profile shows nearly empty.
+func _rich_profile():
+	var prog = ui.progression
+	if prog == null or typeof(ui.profile) != TYPE_DICTIONARY:
+		return
+	for id in ui.db.champions:
+		prog.record(id)["xp"] = prog.total_xp_for_level(id, prog.max_level(id))
+	if ui.profile.has("relics"):
+		for id in ui.db.relics:
+			ui.profile["relics"][id] = max(3, int(ui.profile["relics"].get(id, 0)))
+	if not ui.profile.has("settings"):
+		ui.profile["settings"] = {}
+	ui.profile["settings"]["all_stars"] = true
+	for key in ui.profile.get("currencies", {}).keys():
+		ui.profile["currencies"][key] = max(50000, int(ui.profile["currencies"][key]))
+
 # ---------- late-run screens ----------
 func _heavy():
 	var s = ui.run.state
@@ -427,6 +449,8 @@ func _process(_d):
 		if frames == 1:
 			wait = 3
 			return false
+		if rich:
+			_rich_profile()
 		if list[at].begins_with("heavy_"):
 			_heavy_screen(list[at].trim_prefix("heavy_"))
 		else:
