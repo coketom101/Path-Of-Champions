@@ -1,0 +1,841 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:cursed_doll",
+      "name": "Cursed Doll",
+      "type": "unit",
+      "cost": 1,
+      "power": 0,
+      "health": 2,
+      "keywords": [
+        "cant_block",
+        "vulnerable",
+        "beyond:cursed"
+      ],
+      "abilities": [],
+      "text": "A gift from the Dollmaker. It can't block.",
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:gift_box",
+      "name": "Gift Box",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Give the enemy a Cursed Doll. Draw 1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:cursed_doll",
+          "count": 1,
+          "side": "enemy"
+        },
+        {
+          "op": "add_counter",
+          "counter": "dolls_gifted",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 305
+      }
+    },
+    {
+      "id": "beyond:doll_collector",
+      "name": "Doll Collector",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:gift"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "mirror",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:marionette",
+      "name": "Marionette",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:cursed_doll"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy Cursed Doll dies, I get +1|+1.",
+      "art": {
+        "motif": "mirror",
+        "hue": 305
+      }
+    },
+    {
+      "id": "beyond:porcelain_guard",
+      "name": "Porcelain Guard",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:gift",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "mirror",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:music_box",
+      "name": "Haunted Music Box",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Give the enemy a Cursed Doll.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:cursed_doll",
+              "count": 1,
+              "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "dolls_gifted",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 305
+      }
+    },
+    {
+      "id": "beyond:dolls_tea_party",
+      "name": "The Dolls' Tea Party",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Give the enemy two Cursed Dolls. Deal 2 to the enemy Nexus. Draw 1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:cursed_doll",
+          "count": 2,
+          "side": "enemy"
+        },
+        {
+          "op": "add_counter",
+          "counter": "dolls_gifted",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:linnet",
+      "art": {
+        "motif": "mirror",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:seamstress",
+      "name": "Midnight Seamstress",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:gift"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "mirror",
+        "hue": 305
+      }
+    },
+    {
+      "id": "beyond:linnet",
+      "name": "Linnet Hargreave",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:gift"
+      ],
+      "abilities": [],
+      "text": "Level up: Cursed has struck 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "curses",
+        "at_least": 4,
+        "into": "beyond:linnet_2"
+      },
+      "art": {
+        "motif": "mirror",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:linnet_2",
+      "name": "Linnet, Mistress of Dolls",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:cursed_doll",
+              "count": 1,
+              "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "dolls_gifted",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give the enemy a Cursed Doll. Level up: Cursed has struck 10 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "curses",
+        "at_least": 10,
+        "into": "beyond:linnet_3"
+      },
+      "art": {
+        "motif": "mirror",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:linnet_3",
+      "name": "Linnet, Queen of the Toy Box",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:cursed_doll",
+              "count": 1,
+              "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "dolls_gifted",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:cursed_doll"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give the enemy a Cursed Doll. When an enemy Cursed Doll dies, deal 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 300
+      }
+    },
+    {
+      "id": "beyond:constable",
+      "name": "Night Constable",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:clue",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:magnifying_glass",
+      "name": "Magnifying Glass",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1 and Clue. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:clue"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:bloodhound",
+      "name": "Bloodhound",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:clue",
+        "quick_attack"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:night_watchman",
+      "name": "Night Watchman",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:clue",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:consulting_detective",
+      "name": "Consulting Detective",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:clue",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:case_room",
+      "name": "Case Room",
+      "type": "landmark",
+      "cost": 1,
+      "text": "Round Start: Grant your strongest ally Clue and +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:clue"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:the_reveal",
+      "name": "The Reveal",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Deal 3 to the strongest enemy. Draw 2.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "strongest_enemy",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "champion_spell_of": "beyond:thale",
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:thale",
+      "name": "Ambrose Thale",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:clue",
+        "challenger"
+      ],
+      "abilities": [],
+      "text": "Level up: you've gathered 3 Clues.",
+      "champion": true,
+      "level_up": {
+        "counter": "clues",
+        "at_least": 3,
+        "into": "beyond:thale_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:thale_2",
+      "name": "Thale, on the Trail",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:clue",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "clues"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, deal 1 to the strongest enemy for every 2 Clues you've gathered. Level up: you've gathered 8 Clues.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "clues",
+        "at_least": 8,
+        "into": "beyond:thale_3"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:thale_3",
+      "name": "Thale, Case Closed",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:clue",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "clues"
+                  },
+                  2
+                ]
+              }
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "clues"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, deal 1 to the strongest enemy and the enemy Nexus for every 2 Clues you've gathered.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:moonstruck_villager",
+      "name": "Moonstruck Villager",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "beyond:feral"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:moor_hound",
+      "name": "Hound of the Moor",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:feral"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:silver_scratch",
+      "name": "Silver Scratch",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Deal 1 to an ally, then grant it +2|+1.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "claw",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:pack_alpha",
+      "name": "Pack Alpha",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:feral",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:gnarled_stalker",
+      "name": "Gnarled Stalker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:feral",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:full_moon",
+      "name": "Full Moon",
+      "type": "landmark",
+      "cost": 1,
+      "text": "Round Start: Deal 1 to your strongest ally, then grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_ally",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:howl_at_the_moon",
+      "name": "Howl at the Moon",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Deal 1 to all your allies, then grant them +1|+1. Draw 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_allies",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:edmund",
+      "art": {
+        "motif": "moon",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:edmund",
+      "name": "Edmund Gray",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:feral"
+      ],
+      "abilities": [],
+      "text": "Level up: Feral allies have grown 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "frenzy",
+        "at_least": 4,
+        "into": "beyond:edmund_2"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:edmund_2",
+      "name": "Edmund, Half-Turned",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "beyond:feral",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Deal 1 to me. Level up: Feral allies have grown 9 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "frenzy",
+        "at_least": 9,
+        "into": "beyond:edmund_3"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:edmund_3",
+      "name": "The Wolf of Ashmoor",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "beyond:feral",
+        "regeneration",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I survive damage, grant your other allies +1|+0 too.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 25
+      }
+    }
+  ]
+}

@@ -1054,6 +1054,21 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   Tests: tests/suites/worlds_beyond12.gd, worlds_beyond13.gd.
 - Koharu's keyword is now called Tempo (id beyond:momentum kept) so it no longer shares a name with the base Momentum.
 
+## Worlds Beyond batches 14-15: The Gaslit Veil complete (2026-12-05, tools/beyond_batch14.py, beyond_batch15.py)
+- Seven more Gaslit Veil champions (the set now has 10), each with its own pack keyword:
+  Linnet Hargreave the Dollmaker (Gift: when summoned, give the enemy a Cursed Doll, a 0|2 token that can't block, is
+  Vulnerable and carries Cursed, a harmful keyword that deals 1 to its own Nexus every Round Start; Linnet levels on
+  curses; Thomas asked for a champion who hands the opponent units with heavy downsides), Ambrose Thale (Clue: striking a
+  unit or the Nexus gathers a Clue; his levelled forms hit the strongest enemy for every 2 Clues), Edmund Gray (Feral: +1|+1
+  when I survive damage), Aisling (Wail: when I die, 1 to all enemies), Father Lucan Ashby (Sanctify: when summoned,
+  Silence the weakest enemy), Nell Blackwing (Carrion: +1|+0 when an enemy dies) and Grimwald (Vigil: +1|+1 when I
+  block). No engine changes; the Cursed Doll is summoned with summon side "enemy".
+- Art: 78 public-domain pictures (Met, Cleveland, AIC): 19th-century dolls and music boxes, Rowlandson watchmen, Tiepolo's
+  old man with a magnifying glass, Oudry wolves, Hamlet ghost prints, a ghost stereoscope card, Manet's ravens for Poe,
+  Kyosai crows, Meryon's gargoyles and cathedral photographs. No AI spend.
+- Sims (Ashen Road L10, 60 runs): Linnet 31, Thale 19, Edmund 28, Aisling 29, Lucan 24, Nell 31, Grimwald 21.
+  Tests: tests/suites/worlds_beyond14.gd, worlds_beyond15.gd.
+
 ## Boss loot, relic sets, signature relic slot and Journey stories (2026-12-05, branch claude/project-thread-1skip3)
 - Boss loot: 18 legendary boss-only cards (2 per region, tools/boss_loot_batch1.py -> content/base/cards/boss_loot.json,
   card field `loot: true`). Every boss carries one under its deck (Combat side "bottom": appended after the shuffle, so it

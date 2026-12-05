@@ -1242,6 +1242,195 @@
           "outro": "He drives the last spike himself, and the whole Ashfall is one ride across."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_linnet",
+      "name": "The Journey of Linnet Hargreave",
+      "champion": "beyond:champ_linnet",
+      "story": [
+        {
+          "name": "The Toy Shop Opens",
+          "intro": "Linnet Hargreave hangs a new sign over a shop in {adventure}. Every doll inside is free.",
+          "outro": "By nightfall the shelves are empty, and nobody in town sleeps quite as soundly."
+        },
+        {
+          "name": "Gifts for Everyone",
+          "intro": "In {adventure} Linnet must hand her cursed dolls to the enemy until the curses start to bite.",
+          "outro": "They can't block, they can't run, and every morning they cost their owners a little more."
+        },
+        {
+          "name": "The Doll That Came Back",
+          "intro": "One of Linnet's dolls has walked home from {adventure} on its own.",
+          "outro": "She mends its dress, smiles, and gives it away again."
+        },
+        {
+          "name": "A Doll for Every Bed",
+          "intro": "Linnet brings the whole toy box to {adventure}.",
+          "outro": "When the enemy wakes, there are dolls at the foot of every bed. Linnet is already gone."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_thale",
+      "name": "The Journey of Ambrose Thale",
+      "champion": "beyond:champ_thale",
+      "story": [
+        {
+          "name": "A Fresh Case",
+          "intro": "A string of strange disappearances has led Inspector Thale to {adventure}.",
+          "outro": "He finds a footprint, a button and a lie. It's a start."
+        },
+        {
+          "name": "Follow the Clues",
+          "intro": "In {adventure} Thale must strike every suspect until the clues add up.",
+          "outro": "Piece by piece the story comes together, and he knows exactly where to look."
+        },
+        {
+          "name": "The False Trail",
+          "intro": "Someone in {adventure} is planting clues to lead Thale astray.",
+          "outro": "He follows them anyway, all the way back to the one who planted them."
+        },
+        {
+          "name": "Case Closed",
+          "intro": "The culprit Thale has hunted all his life is hiding in {adventure}.",
+          "outro": "When the fog lifts, Thale is standing exactly where the culprit hoped nobody would be."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_edmund",
+      "name": "The Journey of Edmund Gray",
+      "champion": "beyond:champ_edmund",
+      "story": [
+        {
+          "name": "The Polite Lord",
+          "intro": "Lord Edmund Gray has an invitation to dine in {adventure}. The moon is nearly full.",
+          "outro": "He leaves before dessert. Something howls outside until dawn."
+        },
+        {
+          "name": "What Doesn't Kill",
+          "intro": "In {adventure} Edmund's pack must take every blow and come back stronger.",
+          "outro": "Each wound makes them wilder. By the end, nothing on the moor can hurt them."
+        },
+        {
+          "name": "Silver Bullets",
+          "intro": "A hunter with silver bullets is tracking Edmund through {adventure}.",
+          "outro": "The hunter fires twice and misses twice. He does not get a third chance."
+        },
+        {
+          "name": "The Wolf of Ashmoor",
+          "intro": "Under the full moon, Edmund leads the whole pack across {adventure}.",
+          "outro": "Lord Gray is not seen in society for a month. The hounds of Ashmoor have never been happier."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_aisling",
+      "name": "The Journey of Aisling",
+      "champion": "beyond:champ_aisling",
+      "story": [
+        {
+          "name": "A Song for the Dying",
+          "intro": "Aisling's voice drifts over {adventure}. Somebody there will not see the morning.",
+          "outro": "She sings until the end, and every enemy within earshot feels it too."
+        },
+        {
+          "name": "The Last Note",
+          "intro": "In {adventure} Aisling's spirits must fall singing, so the whole enemy line shudders.",
+          "outro": "Every death is a wail, and every wail cuts deeper than a blade."
+        },
+        {
+          "name": "The Silent Bog",
+          "intro": "Something in {adventure} has stolen the banshees' voices.",
+          "outro": "Aisling sings alone until the others find their voices again, louder than ever."
+        },
+        {
+          "name": "The Keening Night",
+          "intro": "Three hundred years of mourning rise over {adventure} at once.",
+          "outro": "The living lock their doors. Anything that meant them harm is found in the morning with its ears ringing."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_lucan",
+      "name": "The Journey of Lucan Ashby",
+      "champion": "beyond:champ_lucan",
+      "story": [
+        {
+          "name": "Something in the Cellar",
+          "intro": "Father Lucan Ashby has been called to a haunted house in {adventure}.",
+          "outro": "He rings his bell, lights his candle, and the thing in the cellar goes very quiet."
+        },
+        {
+          "name": "Bell, Book and Candle",
+          "intro": "In {adventure} Lucan must silence every unholy power the enemy calls up.",
+          "outro": "One by one their tricks fall still, and ordinary courage is enough to win."
+        },
+        {
+          "name": "The Doubting Novice",
+          "intro": "Lucan's youngest novice has run away into {adventure}.",
+          "outro": "He finds the boy praying in a ruined chapel and tells him that fear is where faith begins."
+        },
+        {
+          "name": "The Great Exorcism",
+          "intro": "Every restless thing in the Gaslit Veil has gathered in {adventure}.",
+          "outro": "Lucan stands in the middle of it with his bell. When he leaves, the city sleeps in peace."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_nell",
+      "name": "The Journey of Nell Blackwing",
+      "champion": "beyond:champ_nell",
+      "story": [
+        {
+          "name": "The Crow Keeper",
+          "intro": "Nell Blackwing climbs the old rookery above {adventure} to count her crows.",
+          "outro": "There are more than yesterday. There always are, when there's a battle coming."
+        },
+        {
+          "name": "Feast of the Fallen",
+          "intro": "In {adventure} Nell's crows must grow fat on every enemy that falls.",
+          "outro": "The more they eat, the bolder they get, until the whole sky is black with wings."
+        },
+        {
+          "name": "The Stolen Ring",
+          "intro": "One of Nell's crows has stolen a ring from a lord in {adventure}.",
+          "outro": "She returns it with a bow. The lord pays her well to make sure it never happens again."
+        },
+        {
+          "name": "An Unkindness of Ravens",
+          "intro": "Nell calls every crow in the Veil to {adventure}.",
+          "outro": "When the flock lifts, nothing of the enemy is left but a few black feathers."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_grimwald",
+      "name": "The Journey of Grimwald",
+      "champion": "beyond:champ_grimwald",
+      "story": [
+        {
+          "name": "Six Hundred Years",
+          "intro": "Grimwald has watched over the cathedral in {adventure} for six hundred years.",
+          "outro": "Tonight, for the first time, something has come close enough to make him move."
+        },
+        {
+          "name": "Stand Your Ground",
+          "intro": "In {adventure} Grimwald's stone guardians must block every blow that comes.",
+          "outro": "Each blow they stop makes them harder, and soon nothing gets through."
+        },
+        {
+          "name": "The Crack in the Wing",
+          "intro": "Lightning has cracked one of Grimwald's wings over {adventure}.",
+          "outro": "The stonemasons mend it by morning. He keeps watch over them while they work."
+        },
+        {
+          "name": "The Cathedral Wakes",
+          "intro": "Every gargoyle on the cathedral climbs down to defend {adventure}.",
+          "outro": "By sunrise they are back on the roof as if they had never moved, and the city is safe."
+        }
+      ]
     }
   ]
 }

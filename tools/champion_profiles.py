@@ -118,6 +118,10 @@ BEYOND = {
     "jed": ("ramp", ["spells", "growth"], "beginner"), "mae": ("aggro", ["removal"], "beginner"),
     "wren": ("aggro", ["swarm"], "beginner"), "odessa": ("control", ["removal"], "intermediate"),
     "hosea": ("ramp", ["growth"], "intermediate"),
+    "linnet": ("control", ["swarm"], "expert"), "thale": ("midrange", ["removal"], "intermediate"),
+    "edmund": ("midrange", ["growth", "sacrifice"], "intermediate"),
+    "aisling": ("aggro", ["death", "sacrifice"], "intermediate"), "lucan": ("control", ["removal", "defence"], "beginner"),
+    "nell": ("tempo", ["growth", "removal"], "intermediate"), "grimwald": ("control", ["defence", "growth"], "beginner"),
 }
 for _key, (_style, _themes, _level) in BEYOND.items():
     PLAYSTYLE[_style].append("beyond:champ_" + _key)

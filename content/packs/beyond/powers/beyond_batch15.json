@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_aisling_1",
+      "name": "First Keen I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Keening Spirit in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:keening_spirit"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aisling"
+    },
+    {
+      "id": "beyond:star_aisling_2",
+      "name": "Echoes",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aisling"
+    },
+    {
+      "id": "beyond:star_aisling_3",
+      "name": "First Keen III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Keening Spirit and a Final Lament in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:keening_spirit"
+            },
+            {
+              "op": "create",
+              "card": "beyond:final_lament"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aisling"
+    },
+    {
+      "id": "beyond:star_aisling_4",
+      "name": "Old Sorrow",
+      "rarity": "legendary",
+      "text": "Game Start: Your allies have already Wailed 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wails",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aisling"
+    },
+    {
+      "id": "beyond:star_aisling_5",
+      "name": "Shrill Note",
+      "rarity": "legendary",
+      "text": "When a Wail ally dies, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:wail"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aisling"
+    },
+    {
+      "id": "beyond:star_aisling_6",
+      "name": "Chorus of the Lost",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_aisling"
+    },
+    {
+      "id": "beyond:star_lucan_1",
+      "name": "Vespers I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Candle Bearer in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:candle_bearer"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_lucan"
+    },
+    {
+      "id": "beyond:star_lucan_2",
+      "name": "Blessed Bread",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_lucan"
+    },
+    {
+      "id": "beyond:star_lucan_3",
+      "name": "Vespers III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Candle Bearer and a Holy Water in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:candle_bearer"
+            },
+            {
+              "op": "create",
+              "card": "beyond:holy_water"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_lucan"
+    },
+    {
+      "id": "beyond:star_lucan_4",
+      "name": "Old Rites",
+      "rarity": "legendary",
+      "text": "Game Start: You've already Silenced 1 enemy.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sanctified",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_lucan"
+    },
+    {
+      "id": "beyond:star_lucan_5",
+      "name": "Consecrated Ground",
+      "rarity": "legendary",
+      "text": "Round Start: Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_lucan"
+    },
+    {
+      "id": "beyond:star_lucan_6",
+      "name": "Banishing Light",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to the strongest enemy and grant your allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_lucan"
+    },
+    {
+      "id": "beyond:star_nell_1",
+      "name": "First Feather I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Carrion Crow in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:carrion_crow"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nell"
+    },
+    {
+      "id": "beyond:star_nell_2",
+      "name": "Nest Lining",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nell"
+    },
+    {
+      "id": "beyond:star_nell_3",
+      "name": "First Feather III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Carrion Crow and a Peck in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:carrion_crow"
+            },
+            {
+              "op": "create",
+              "card": "beyond:peck_the_eyes"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nell"
+    },
+    {
+      "id": "beyond:star_nell_4",
+      "name": "Old Feasts",
+      "rarity": "legendary",
+      "text": "Game Start: Carrion allies have already feasted 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "feasts",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nell"
+    },
+    {
+      "id": "beyond:star_nell_5",
+      "name": "Sharp Beaks",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nell"
+    },
+    {
+      "id": "beyond:star_nell_6",
+      "name": "Black Wings",
+      "rarity": "legendary",
+      "text": "Round Start: Summon a Carrion Crow.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:carrion_crow",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_nell"
+    },
+    {
+      "id": "beyond:star_grimwald_1",
+      "name": "Sentry I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Stone Imp in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:stone_imp"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grimwald"
+    },
+    {
+      "id": "beyond:star_grimwald_2",
+      "name": "Weathered",
+      "rarity": "legendary",
+      "text": "When you summon an ally, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grimwald"
+    },
+    {
+      "id": "beyond:star_grimwald_3",
+      "name": "Sentry III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Stone Imp and a Turn to Stone in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:stone_imp"
+            },
+            {
+              "op": "create",
+              "card": "beyond:turn_to_stone"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grimwald"
+    },
+    {
+      "id": "beyond:star_grimwald_4",
+      "name": "Long Watch",
+      "rarity": "legendary",
+      "text": "Game Start: Vigil allies have already blocked 1 time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vigils",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grimwald"
+    },
+    {
+      "id": "beyond:star_grimwald_5",
+      "name": "Stone Teeth",
+      "rarity": "legendary",
+      "text": "When an ally blocks, deal 1 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grimwald"
+    },
+    {
+      "id": "beyond:star_grimwald_6",
+      "name": "Six Hundred Years",
+      "rarity": "legendary",
+      "text": "Round Start: Grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_grimwald"
+    }
+  ]
+}

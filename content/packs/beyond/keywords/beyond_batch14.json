@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:cursed",
+      "name": "Cursed",
+      "text": "Round Start: I deal 1 to my own Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "curses",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "harmful": true
+    },
+    {
+      "id": "beyond:gift",
+      "name": "Gift",
+      "text": "When summoned: Give the enemy a Cursed Doll.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:cursed_doll",
+              "count": 1,
+              "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "dolls_gifted",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:clue",
+      "name": "Clue",
+      "text": "When I strike a unit or the enemy Nexus, you gain a Clue.",
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "clues",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "clues",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:feral",
+      "name": "Feral",
+      "text": "When I survive damage, I get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "frenzy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
