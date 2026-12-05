@@ -1,0 +1,77 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "astra_elight:mark_elight_aurelian",
+   "name": "Mark of the Verdict",
+   "champion": "astra_elight:champ_elight_aurelian",
+   "power": "astra_elight:power_mark_elight_aurelian",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every page turned is a sentence passed."
+  },
+  {
+   "id": "astra_elight:mark_celestine",
+   "name": "Mark of the Chrism",
+   "champion": "astra_elight:champ_celestine",
+   "power": "astra_elight:power_mark_celestine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She has never once hurried a blessing."
+  },
+  {
+   "id": "astra_elight:mark_aldwin",
+   "name": "Mark of the Unbroken Shield",
+   "champion": "astra_elight:champ_aldwin",
+   "power": "astra_elight:power_mark_aldwin",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It breaks all the time. Ask whoever broke it."
+  },
+  {
+   "id": "astra_elight:mark_mirabel",
+   "name": "Mark of the Empty Road",
+   "champion": "astra_elight:champ_mirabel",
+   "power": "astra_elight:power_mark_mirabel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing left to carry, nothing to slow her down."
+  },
+  {
+   "id": "astra_elight:mark_seraphine",
+   "name": "Mark of the Brimming Cup",
+   "champion": "astra_elight:champ_seraphine",
+   "power": "astra_elight:power_mark_seraphine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Mercy that spills over burns like dawn."
+  },
+  {
+   "id": "astra_elight:mark_halvard",
+   "name": "Mark of the Held Wall",
+   "champion": "astra_elight:champ_halvard",
+   "power": "astra_elight:power_mark_halvard",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He held the banner until morning."
+  }
+ ]
+}

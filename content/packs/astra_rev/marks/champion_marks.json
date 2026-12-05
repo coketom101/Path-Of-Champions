@@ -1,0 +1,77 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "astra_rev:mark_rev_eternus",
+   "name": "Mark of the Long Awakening",
+   "champion": "astra_rev:champ_rev_eternus",
+   "power": "astra_rev:power_mark_rev_eternus",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every round it opens its eyes a little wider."
+  },
+  {
+   "id": "astra_rev:mark_ilyth",
+   "name": "Mark of the Patient Star",
+   "champion": "astra_rev:champ_ilyth",
+   "power": "astra_rev:power_mark_ilyth",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Everything she waits for grows."
+  },
+  {
+   "id": "astra_rev:mark_azrakel",
+   "name": "Mark of the Grey Verdict",
+   "champion": "astra_rev:champ_azrakel",
+   "power": "astra_rev:power_mark_azrakel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The verdict is read; the wind does the rest."
+  },
+  {
+   "id": "astra_rev:mark_vaeth",
+   "name": "Mark of the Last Hour",
+   "champion": "astra_rev:champ_vaeth",
+   "power": "astra_rev:power_mark_vaeth",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The last hour belongs to her."
+  },
+  {
+   "id": "astra_rev:mark_thessilune",
+   "name": "Mark of the Upturned Sky",
+   "champion": "astra_rev:champ_thessilune",
+   "power": "astra_rev:power_mark_thessilune",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Where she shines, the meek wake up with hammers."
+  },
+  {
+   "id": "astra_rev:mark_morvath",
+   "name": "Mark of the After",
+   "champion": "astra_rev:champ_morvath",
+   "power": "astra_rev:power_mark_morvath",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Only what endures is still there when she has passed."
+  }
+ ]
+}

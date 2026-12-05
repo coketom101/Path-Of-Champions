@@ -1,0 +1,1153 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:power_mark_veyra",
+   "name": "Mark of the Red Vow",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally survives damage, grant it +1|+0 and heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_orla",
+   "name": "Mark of the Forge Warden",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you equip an ally, grant it +1|+1 and Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_kael",
+   "name": "Mark of the Pit",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally kills a unit, grant it +2|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_ysolde",
+   "name": "Mark of the Rime",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Frostbite an enemy, deal 1 to it. Once per round, also advance your landmarks 1.",
+   "abilities": [
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_tamsin",
+   "name": "Mark of the Mainspring",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast a spell, deal 1 to the weakest enemy. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_corvin",
+   "name": "Mark of the Fen Lantern",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally dies, grant your champions +1|+1. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_nerra",
+   "name": "Mark of the Riptide",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally strikes the enemy Nexus, grant it +1|+0. Once per round, also draw 1.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_kaito",
+   "name": "Mark of the Long Road",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Heal your champions 2 and grant them +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "ally_champions",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_varek",
+   "name": "Mark of the Ashen Duel",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Challenger attacks, grant it +2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "challenger"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_gorm",
+   "name": "Mark of the Gullet",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Game Start: Summon a Morsel. When a Morsel dies, heal your Nexus 1 and grant your champions +0|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:morsel",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "base:morsel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_sorvane",
+   "name": "Mark of the Endless Legion",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally dies, summon a Legion Soldier. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier",
+       "count": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_specimen_v",
+   "name": "Mark of the Vat",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an allied Construct dies, grant your strongest ally +2|+0 and draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_grask",
+   "name": "Mark of the Red Mist",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your Nexus takes damage, grant your champions +1|+0. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_velzhar",
+   "name": "Mark of the Rift",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Corrupt the weakest enemy. When a Corrupted enemy dies, draw 1 (once per round).",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "corrupted"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_hessa",
+   "name": "Mark of the Temper",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Forge, also grant that ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_forged",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_mirela",
+   "name": "Mark of the Ninth Star",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Foresee, deal 1 to the strongest enemy. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "foreseen",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_lio",
+   "name": "Mark of the Second Voice",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "From round 3, the first spell you cast each round is cast again.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "copy_spell"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_rhoswen",
+   "name": "Mark of the Last Watch",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally blocks, grant it Tough this round and heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "round"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_tova",
+   "name": "Mark of the Front Rank",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally while you have 3 or more allies, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_skarn",
+   "name": "Mark of the Scrap Heap",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you discard a card, grant your strongest ally +1|+1. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "card_discarded",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_oren",
+   "name": "Mark of the Carved Wood",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Your champions take a random beast's gift this round: Overwhelm, Lifesteal or Tough.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "ally_champions",
+          "keyword": "overwhelm",
+          "duration": "round"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "ally_champions",
+          "keyword": "lifesteal",
+          "duration": "round"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "ally_champions",
+          "keyword": "tough",
+          "duration": "round"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_brisa",
+   "name": "Mark of the Hearth",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your weakest ally Barrier this round and heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_idris",
+   "name": "Mark of the Torn Page",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Discard the top 2 cards of the enemy deck.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 2,
+       "side": "enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_sefa",
+   "name": "Mark of the Undying Lantern",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your Nexus first falls to half health, revive your 2 most recently dead allies.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_hollis",
+   "name": "Mark of the Cairn",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a landmark, grant all allies +0|+1 and advance your landmarks 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "landmark"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_vesna",
+   "name": "Mark of the Kiln",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you discard a card, deal 1 to the enemy Nexus. Three times per round.",
+   "abilities": [
+    {
+     "trigger": "card_discarded",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_caius",
+   "name": "Mark of the Perfect Lens",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you create a card, reduce the cost of the newest card in your hand by 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "card_created",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_tibbet",
+   "name": "Mark of the Hedge-Burrow",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally that costs 1 or less, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_rosalind",
+   "name": "Mark of the Two Keys",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally, heal your Nexus 1. When an ally dies, grant a random ally +2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "random_ally",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_hesper",
+   "name": "Mark of the Lightning Rod",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Deal damage to the strongest enemy equal to your spell mana.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": {
+        "count": "spell_mana"
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "spell_mana"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_garrow",
+   "name": "Mark of the Lone Cairn",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have exactly 1 ally, grant it +1|+2 and Challenger this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "challenger",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_ilse",
+   "name": "Mark of the Morning Bell",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play your first card each round, refill 1 mana.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "refill_mana",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_kettu",
+   "name": "Mark of the Walking Hill",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have 7 or more mana gems, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "gems"
+       },
+       "op": ">=",
+       "right": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_aldous",
+   "name": "Mark of the Ferryman's Coin",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your Nexus takes damage, draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_mordaunt",
+   "name": "Mark of the Night Herd",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Fearsome strikes the enemy Nexus, Stun the strongest enemy. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "fearsome"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_corra",
+   "name": "Mark of the Pawnshop",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have 5 or more cards in hand, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "hand"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_liesl",
+   "name": "Mark of the Loom",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you create a card, grant a random ally +1|+0. Three times per round.",
+   "abilities": [
+    {
+     "trigger": "card_created",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "random_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_maren",
+   "name": "Mark of the Scalding Spring",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you heal a unit or your Nexus, deal 1 to the weakest enemy. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "you_heal",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_anselm",
+   "name": "Mark of the Flood Tide",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a Turning Tide, draw 1 and refill 1 mana. Once per round.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "refill_mana",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "base:turning_tide"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:power_mark_oswin",
+   "name": "Mark of the Drowned Bell",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If your deck has 15 or fewer cards, grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": "<=",
+       "right": 15
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

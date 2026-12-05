@@ -1,0 +1,725 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "beyond:mark_ixa",
+   "name": "Mark of the Crater Glass",
+   "champion": "beyond:champ_ixa",
+   "power": "beyond:power_mark_ixa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The hum turned into an answer."
+  },
+  {
+   "id": "beyond:mark_quorra",
+   "name": "Mark of the Specimen Jar",
+   "champion": "beyond:champ_quorra",
+   "power": "beyond:power_mark_quorra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Labelled neatly. Released eventually."
+  },
+  {
+   "id": "beyond:mark_nnel",
+   "name": "Mark of the New Shell",
+   "champion": "beyond:champ_nnel",
+   "power": "beyond:power_mark_nnel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A new claw every morning."
+  },
+  {
+   "id": "beyond:mark_velorrun",
+   "name": "Mark of the Folded Space",
+   "champion": "beyond:champ_velorrun",
+   "power": "beyond:power_mark_velorrun",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Stand near it long enough and you grow very small."
+  },
+  {
+   "id": "beyond:mark_oxx",
+   "name": "Mark of the Swallowed Sun",
+   "champion": "beyond:champ_oxx",
+   "power": "beyond:power_mark_oxx",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Whatever strength goes unused, it swallows."
+  },
+  {
+   "id": "beyond:mark_kessa",
+   "name": "Mark of the Vat Line",
+   "champion": "beyond:champ_kessa",
+   "power": "beyond:power_mark_kessa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "More of her, then more of everyone."
+  },
+  {
+   "id": "beyond:mark_ulshen",
+   "name": "Mark of the Thorough Visit",
+   "champion": "beyond:champ_ulshen",
+   "power": "beyond:power_mark_ulshen",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It looks until it understands, then makes another."
+  },
+  {
+   "id": "beyond:mark_vrell",
+   "name": "Mark of the One Thought",
+   "champion": "beyond:champ_vrell",
+   "power": "beyond:power_mark_vrell",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing a drone learned is ever lost."
+  },
+  {
+   "id": "beyond:mark_aunee",
+   "name": "Mark of the Starlight Step",
+   "champion": "beyond:champ_aunee",
+   "power": "beyond:power_mark_aunee",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One step at a time, up into the light."
+  },
+  {
+   "id": "beyond:mark_seskra",
+   "name": "Mark of the Warm Soil",
+   "champion": "beyond:champ_seskra",
+   "power": "beyond:power_mark_seskra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Warm soil, preferably. Soil that argues is fine too."
+  },
+  {
+   "id": "beyond:mark_hayato",
+   "name": "Mark of the Rain Pass",
+   "champion": "beyond:champ_hayato",
+   "power": "beyond:power_mark_hayato",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nobody sees the blade leave the scabbard."
+  },
+  {
+   "id": "beyond:mark_chiyo",
+   "name": "Mark of the Falling Petals",
+   "champion": "beyond:champ_chiyo",
+   "power": "beyond:power_mark_chiyo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every petal dies laughing."
+  },
+  {
+   "id": "beyond:mark_kuroha",
+   "name": "Mark of the Moonless Night",
+   "champion": "beyond:champ_kuroha",
+   "power": "beyond:power_mark_kuroha",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "You only see who is suddenly missing."
+  },
+  {
+   "id": "beyond:mark_tomoe",
+   "name": "Mark of the White Crane",
+   "champion": "beyond:champ_tomoe",
+   "power": "beyond:power_mark_tomoe",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Before the armies meet, two people meet."
+  },
+  {
+   "id": "beyond:mark_sumi",
+   "name": "Mark of the Wet Ink",
+   "champion": "beyond:champ_sumi",
+   "power": "beyond:power_mark_sumi",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every new stroke makes the old ones bolder."
+  },
+  {
+   "id": "beyond:mark_daigo",
+   "name": "Mark of the Thunder Drum",
+   "champion": "beyond:champ_daigo",
+   "power": "beyond:power_mark_daigo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The storm keeps time with him."
+  },
+  {
+   "id": "beyond:mark_hisoka",
+   "name": "Mark of the Sea Wind",
+   "champion": "beyond:champ_hisoka",
+   "power": "beyond:power_mark_hisoka",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One tug of the line and they are somewhere else."
+  },
+  {
+   "id": "beyond:mark_tsubaki",
+   "name": "Mark of the Fox Wedding",
+   "champion": "beyond:champ_tsubaki",
+   "power": "beyond:power_mark_tsubaki",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Follow the lanterns home and your sleeves start to smoulder."
+  },
+  {
+   "id": "beyond:mark_hanae",
+   "name": "Mark of the Tea House",
+   "champion": "beyond:champ_hanae",
+   "power": "beyond:power_mark_hanae",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Calmer, steadier and much harder to kill."
+  },
+  {
+   "id": "beyond:mark_kenzo",
+   "name": "Mark of the Wire and Shears",
+   "champion": "beyond:champ_kenzo",
+   "power": "beyond:power_mark_kenzo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every cut makes the tree stronger."
+  },
+  {
+   "id": "beyond:mark_hoshi",
+   "name": "Mark of the Paper Ward",
+   "champion": "beyond:champ_hoshi",
+   "power": "beyond:power_mark_hoshi",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every runaway spirit goes back into paper."
+  },
+  {
+   "id": "beyond:mark_haru",
+   "name": "Mark of the Shout",
+   "champion": "beyond:champ_haru",
+   "power": "beyond:power_mark_haru",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "When he calls, every friend comes running."
+  },
+  {
+   "id": "beyond:mark_kaiden",
+   "name": "Mark of the Dawn Giant",
+   "champion": "beyond:champ_kaiden",
+   "power": "beyond:power_mark_kaiden",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Late to class again."
+  },
+  {
+   "id": "beyond:mark_koharu",
+   "name": "Mark of the Long Pass",
+   "champion": "beyond:champ_koharu",
+   "power": "beyond:power_mark_koharu",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Pass, pass, then run."
+  },
+  {
+   "id": "beyond:mark_takumi",
+   "name": "Mark of the Hangar",
+   "champion": "beyond:champ_takumi",
+   "power": "beyond:power_mark_takumi",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The school has never been safer."
+  },
+  {
+   "id": "beyond:mark_tokiko",
+   "name": "Mark of the Eleventh Tuesday",
+   "champion": "beyond:champ_tokiko",
+   "power": "beyond:power_mark_tokiko",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She keeps going back until it goes right."
+  },
+  {
+   "id": "beyond:mark_ayame",
+   "name": "Mark of the Black Book",
+   "champion": "beyond:champ_ayame",
+   "power": "beyond:power_mark_ayame",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Tomorrow, a quiet room."
+  },
+  {
+   "id": "beyond:mark_kyo",
+   "name": "Mark of the Back Row",
+   "champion": "beyond:champ_kyo",
+   "power": "beyond:power_mark_kyo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He hears the punch before it is thrown."
+  },
+  {
+   "id": "beyond:mark_reiko",
+   "name": "Mark of the Appointment",
+   "champion": "beyond:champ_reiko",
+   "power": "beyond:power_mark_reiko",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every member she appoints gets more dangerous."
+  },
+  {
+   "id": "beyond:mark_rin",
+   "name": "Mark of the Pawn's March",
+   "champion": "beyond:champ_rin",
+   "power": "beyond:power_mark_rin",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Three moves ahead, and fond of her pawns."
+  },
+  {
+   "id": "beyond:mark_ezra",
+   "name": "Mark of the Iron Key",
+   "champion": "beyond:champ_ezra",
+   "power": "beyond:power_mark_ezra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One cell, one key, no patience."
+  },
+  {
+   "id": "beyond:mark_grady",
+   "name": "Mark of the Powder Keg",
+   "champion": "beyond:champ_grady",
+   "power": "beyond:power_mark_grady",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He doesn't miss the eyebrows."
+  },
+  {
+   "id": "beyond:mark_jed",
+   "name": "Mark of the Eleventh Strike",
+   "champion": "beyond:champ_jed",
+   "power": "beyond:power_mark_jed",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He's still deciding about this one."
+  },
+  {
+   "id": "beyond:mark_mae",
+   "name": "Mark of the Fast Hand",
+   "champion": "beyond:champ_mae",
+   "power": "beyond:power_mark_mae",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The shot, the smoke, then the holster."
+  },
+  {
+   "id": "beyond:mark_wren",
+   "name": "Mark of the Open Plain",
+   "champion": "beyond:champ_wren",
+   "power": "beyond:power_mark_wren",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing on four legs wants to be left behind."
+  },
+  {
+   "id": "beyond:mark_odessa",
+   "name": "Mark of the Snake Charmer",
+   "champion": "beyond:champ_odessa",
+   "power": "beyond:power_mark_odessa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The snakes like her a great deal more than strangers."
+  },
+  {
+   "id": "beyond:mark_hosea",
+   "name": "Mark of the Golden Spike",
+   "champion": "beyond:champ_hosea",
+   "power": "beyond:power_mark_hosea",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Everything gets cheaper where the rails go."
+  },
+  {
+   "id": "beyond:mark_silas",
+   "name": "Mark of the Bandolier",
+   "champion": "beyond:champ_silas",
+   "power": "beyond:power_mark_silas",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He counts them out loud. It's a promise."
+  },
+  {
+   "id": "beyond:mark_ada",
+   "name": "Mark of the Wanted Board",
+   "champion": "beyond:champ_ada",
+   "power": "beyond:power_mark_ada",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She has never had to write a name twice."
+  },
+  {
+   "id": "beyond:mark_hettie",
+   "name": "Mark of the Fortieth Bottle",
+   "champion": "beyond:champ_hettie",
+   "power": "beyond:power_mark_hettie",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Some cure what ails you. Some taste of smoke."
+  },
+  {
+   "id": "beyond:mark_morwen",
+   "name": "Mark of the Midnight Ball",
+   "champion": "beyond:champ_morwen",
+   "power": "beyond:power_mark_morwen",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The guest list never gets shorter."
+  },
+  {
+   "id": "beyond:mark_ottilie",
+   "name": "Mark of the Shilling",
+   "champion": "beyond:champ_ottilie",
+   "power": "beyond:power_mark_ottilie",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The dead are always happy to come back."
+  },
+  {
+   "id": "beyond:mark_pike",
+   "name": "Mark of the Stitching Table",
+   "champion": "beyond:champ_pike",
+   "power": "beyond:power_mark_pike",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every creation a little bigger than the last."
+  },
+  {
+   "id": "beyond:mark_linnet",
+   "name": "Mark of the Doll Shelf",
+   "champion": "beyond:champ_linnet",
+   "power": "beyond:power_mark_linnet",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Each morning a little closer to the bed."
+  },
+  {
+   "id": "beyond:mark_thale",
+   "name": "Mark of the Magnifier",
+   "champion": "beyond:champ_thale",
+   "power": "beyond:power_mark_thale",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Case closed."
+  },
+  {
+   "id": "beyond:mark_edmund",
+   "name": "Mark of the Full Moon",
+   "champion": "beyond:champ_edmund",
+   "power": "beyond:power_mark_edmund",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Something far larger than a hound answers."
+  },
+  {
+   "id": "beyond:mark_aisling",
+   "name": "Mark of the Keening",
+   "champion": "beyond:champ_aisling",
+   "power": "beyond:power_mark_aisling",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The living lock their doors when she sings."
+  },
+  {
+   "id": "beyond:mark_lucan",
+   "name": "Mark of the Bell and Book",
+   "champion": "beyond:champ_lucan",
+   "power": "beyond:power_mark_lucan",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He has only needed the book twice."
+  },
+  {
+   "id": "beyond:mark_nell",
+   "name": "Mark of the Crow's Feast",
+   "champion": "beyond:champ_nell",
+   "power": "beyond:power_mark_nell",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "They always know where something is about to die."
+  },
+  {
+   "id": "beyond:mark_grimwald",
+   "name": "Mark of the Gargoyle",
+   "champion": "beyond:champ_grimwald",
+   "power": "beyond:power_mark_grimwald",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Six hundred years, never once off his post."
+  },
+  {
+   "id": "beyond:mark_teremun",
+   "name": "Mark of the Vizier's Ledger",
+   "champion": "beyond:champ_teremun",
+   "power": "beyond:power_mark_teremun",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He raises the price until they cannot pay."
+  },
+  {
+   "id": "beyond:mark_nefrekka",
+   "name": "Mark of the Linen Wrap",
+   "champion": "beyond:champ_nefrekka",
+   "power": "beyond:power_mark_nefrekka",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "None of them has to die more than once."
+  },
+  {
+   "id": "beyond:mark_takharu",
+   "name": "Mark of the Long Way Home",
+   "champion": "beyond:champ_takharu",
+   "power": "beyond:power_mark_takharu",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Dig down, come up, keep walking."
+  },
+  {
+   "id": "beyond:mark_mereku",
+   "name": "Mark of the Ten Thousand Jars",
+   "champion": "beyond:champ_mereku",
+   "power": "beyond:power_mark_mereku",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "What the old kings left still has strength to give."
+  },
+  {
+   "id": "beyond:mark_ashenti",
+   "name": "Mark of the Sand Breath",
+   "champion": "beyond:champ_ashenti",
+   "power": "beyond:power_mark_ashenti",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Whatever she breathes on grows old before it can raise a hand."
+  },
+  {
+   "id": "beyond:mark_nebkhet",
+   "name": "Mark of the Statue Garden",
+   "champion": "beyond:champ_nebkhet",
+   "power": "beyond:power_mark_nebkhet",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every stone makes the next soldier harder to break."
+  },
+  {
+   "id": "beyond:mark_saphiri",
+   "name": "Mark of the Dawn Steps",
+   "champion": "beyond:champ_saphiri",
+   "power": "beyond:power_mark_saphiri",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She is not shy about where she throws it."
+  },
+  {
+   "id": "beyond:mark_hekau",
+   "name": "Mark of the Gate Riddle",
+   "champion": "beyond:champ_hekau",
+   "power": "beyond:power_mark_hekau",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Those who answer may pass."
+  },
+  {
+   "id": "beyond:mark_ourin",
+   "name": "Mark of the Hourglass",
+   "champion": "beyond:champ_ourin",
+   "power": "beyond:power_mark_ourin",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "When he lets them go, they fall all at once."
+  },
+  {
+   "id": "beyond:mark_abaket",
+   "name": "Mark of the Temple Cats",
+   "champion": "beyond:champ_abaket",
+   "power": "beyond:power_mark_abaket",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "More eyes in the dark than it seems."
+  }
+ ]
+}

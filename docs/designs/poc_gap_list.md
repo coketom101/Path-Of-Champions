@@ -36,5 +36,7 @@ treasure stops, secret stops, rerolls, revives, support champions, champion item
 - Items on every copy (row 10) changes balance a lot. It ships as an option, off by default. Turn it on by default?
 - Journeys use existing adventures as their legs. Should each champion get hand-written story text later? (The
   first version writes short lines from the champion's region, homeland and playstyle.)
-- Champion Marks (row 9) are built with 12 marks that reuse existing power effects. Want more, or marks with their own effects?
-- Mark prices (300 stardust + 80 gemstones, great marks 900 + 240) are a guess; tell me if they feel slow.
+- Champion Marks (row 9): answered 2026-12-05. Every champion now has a mark of its own with its own effect
+  (tools/champion_marks.py); the 12 shared marks are no longer sold.
+- Mark prices: a champion's own mark costs 200 stardust + 50 gemstones (cheaper than the old 300 + 80, since each
+  champion needs its own). Tell me if that feels slow.

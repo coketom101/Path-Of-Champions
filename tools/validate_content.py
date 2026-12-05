@@ -441,12 +441,15 @@ def validate_relic_sets(sets, relic_ids, powers):
                 errs.append(f"{sid}: bonus power {p['id']} needs set_bonus true and weight 0")
     return errs
 
-def validate_marks(marks, power_ids):
-    """Champion Marks (src/progression/marks.gd): a power, a star requirement and a cost in currencies."""
+def validate_marks(marks, power_ids, champion_ids=None):
+    """Champion Marks (src/progression/marks.gd): a power, a star requirement and a cost in currencies. A mark with
+    "champion" belongs to that champion only (tools/champion_marks.py gives every champion its own)."""
     errs = []
     for m in marks:
         mid = m.get("id", "?")
-        errs += [f"{mid}: unknown field {k}" for k in m if k not in ("id", "name", "power", "stars", "cost", "text")]
+        errs += [f"{mid}: unknown field {k}" for k in m if k not in ("id", "name", "power", "stars", "cost", "text", "champion")]
+        if "champion" in m and champion_ids is not None and m["champion"] not in champion_ids:
+            errs.append(f"{mid}: unknown champion {m['champion']}")
         if not m.get("name"):
             errs.append(f"{mid}: needs a name")
         if m.get("power") not in power_ids:
@@ -1005,7 +1008,7 @@ def validate_pack(pack):
                              {a["id"] for a in opt("adventures")}, {r["id"] for r in opt("relics")})
     errors += validate_economy_extras(opt("economy"))
     errors += validate_journeys(opt("journeys"), opt("adventures"), {c["id"] for c in opt("champions")})
-    errors += validate_marks(opt("marks"), {p["id"] for p in load(pack, "powers")["powers"]})
+    errors += validate_marks(opt("marks"), {p["id"] for p in load(pack, "powers")["powers"]}, {c["id"] for c in opt("champions")})
     errors += validate_relic_sets(opt("relic_sets"), {r["id"] for r in opt("relics")}, load(pack, "powers")["powers"])
     errors += validate_curses(opt("curses"), {p["id"] for p in load(pack, "powers")["powers"]})
     errors += validate_duos(opt("duos"), {p["id"] for p in load(pack, "powers")["powers"]}, {c["id"] for c in opt("champions")})

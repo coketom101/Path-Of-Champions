@@ -1,0 +1,749 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "expansion1:power_mark_wynn",
+   "name": "Mark of the Knucklebone",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a card, 25% chance to draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "chance",
+       "percent": 25
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_twins",
+   "name": "Mark of the Broken Crown",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally blocks, grant all allies +1|+0 this round. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_orrin",
+   "name": "Mark of the Half-Drawn Door",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Once, from round 5, the door opens: grant all allies +2|+2 and draw 2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 5
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_severine",
+   "name": "Mark of the Small Print",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Game Start: Deal 3 to your Nexus and draw 2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": 3
+      },
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_nim",
+   "name": "Mark of the Borrowed Face",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy dies, your weakest ally takes its keywords. Once per round.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "inherit",
+       "target": "weakest_ally"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_sola",
+   "name": "Mark of the Sixfold Tree",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Graft, draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_dagny",
+   "name": "Mark of the Second Charge",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally strikes the enemy Nexus, grant all allies +1|+0 this round (once per round). From round 3, the first time each battle, also Rally.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "rally"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_quenna",
+   "name": "Mark of the Wanted Poster",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Vulnerable enemy dies, gain 1 adventure gold and grant your champions +1|+0. Once per round.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "gain_gold",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "vulnerable"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_juniper",
+   "name": "Mark of the Mouthful of Screws",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play your 3rd card in a round, grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_gilda",
+   "name": "Mark of the Stall",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Outfit your weakest ally with a random common item.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "outfit",
+       "target": "weakest_ally",
+       "rarity": "common"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_peregrine",
+   "name": "Mark of the Lucky Hem",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Talisman lands on an ally, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "talisman_rolled",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_agathe",
+   "name": "Mark of the Marsh Lantern",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a unit crosses over to your side, draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_joins",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_dorrit",
+   "name": "Mark of the Mirror Pane",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When one of your Reflections shatters, deal 1 to the enemy Nexus and grant its original +1|+0.",
+   "abilities": [
+    {
+     "trigger": "reflection_shatters",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_wenna",
+   "name": "Mark of the Quiet Step",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your Hushed allies Elusive this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "elusive",
+       "duration": "round",
+       "with_keyword": "hushed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_corisande",
+   "name": "Mark of the Called Shot",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When one of your Gambits comes true, grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "gambit_pays",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_tessaly",
+   "name": "Mark of the Sailor's Hitch",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a Knot, draw 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "knot_played",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_sabine",
+   "name": "Mark of the Third Face",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When one of your Masks shatters, deal 1 to the strongest enemy. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "mask_shatters",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_kesh",
+   "name": "Mark of the Pit Drum",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a card On the Beat, grant a random ally +1|+1. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "on_beat",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "random_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_almer",
+   "name": "Mark of the Early Winter",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When the Wheel turns to Winter, Frostbite all enemies. When it turns to Autumn, grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "season_turns",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "season_is",
+       "season": "winter"
+      }
+     ]
+    },
+    {
+     "trigger": "season_turns",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "season_is",
+       "season": "autumn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_tansy",
+   "name": "Mark of the Thank-You Note",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you steal a card or unit, heal your Nexus 1 and grant a random ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "random_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_seren",
+   "name": "Mark of the Frozen Lake",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally attacks, Volley 1. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "volley",
+       "count": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_brannoc",
+   "name": "Mark of the Reset Jaw",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally gains stacks of a keyword, grant it +0|+1. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "ally_gains_stacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_oriel",
+   "name": "Mark of the Two-Way Garden",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy dies, give your weakest ally 1 Bloom. Once per round.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_ally",
+       "keyword": "bloom",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_dain",
+   "name": "Mark of the Nine Generations",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your strongest ally Rivalry.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "rivalry",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_vessa",
+   "name": "Mark of the Hive Box",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Broodling dies, give your weakest ally Brood 1. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_ally",
+       "keyword": "brood",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "base:broodling"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hallam",
+   "name": "Mark of the Disbanded Order",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an ally, grant it Oathbound. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "oathbound",
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ebba",
+   "name": "Mark of the Market Bell",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Game Start: Recruit 1 unit that costs 2 or less.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "recruit",
+       "count": 1,
+       "max_cost": 2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
