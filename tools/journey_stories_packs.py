@@ -485,6 +485,36 @@ BEYOND = {
         ("Home Beneath the Sun Gate", "Takharu leads every scarab to {adventure}.",
          "The scarabs of the Necropolis still go out at dawn and come back at dusk. Home is still Takharu."),
     ],
+    "velorrun": [
+        ("A Heavy Silence", "Ships have stopped coming back from the dark past {adventure}. Vel-Orrun goes to see what is pulling them down.",
+         "Something was folding space there, badly. Vel-Orrun folds it properly, and the ships come home a little lighter."),
+        ("The Weight of Things", "In {adventure} Vel-Orrun must make every enemy heavier than it can bear.",
+         "One by one they sink, then shrink, then are gone. The battlefield is very quiet and very flat."),
+        ("The Other Well", "In {adventure} a second gravity well has learned to walk, and it is hungry for Vel-Orrun.",
+         "Two wells meet. Only one keeps walking, and it is a little larger than before."),
+        ("The Still Point", "Vel-Orrun settles at the heart of {adventure}, where everything falls.",
+         "The stars around it slow their turning. Travellers now steer by the one place in the sky that never moves."),
+    ],
+    "oxx": [
+        ("Something Is Missing", "Whole harvests of starlight have gone missing near {adventure}. Oxx did not take them, and it is offended.",
+         "Oxx finds the thief, a lesser hunger. It does not stay hungry for long."),
+        ("Leftovers", "In {adventure} Oxx must feed on every scrap of strength its enemies leave unused.",
+         "They fight with half their power and lose. Oxx drifts on, almost full."),
+        ("The Banquet", "In {adventure} a host of sun-keepers has gathered to starve Oxx for good.",
+         "They hoard their strength and never spend it. Oxx thanks them for the meal."),
+        ("The Second Sun", "Oxx comes to {adventure}, where a young sun is burning.",
+         "Oxx does not eat it. For the first time in a thousand years, it is not hungry. It just watches it shine."),
+    ],
+    "kessa": [
+        ("A Vat Runs Dry", "One of Kessa-9's vats near {adventure} has stopped growing anything. She goes to fix it herself, with help.",
+         "The help is mostly her. The vat is bubbling again by nightfall."),
+        ("Many Hands", "In {adventure} Kessa-9 must win with more of everyone than the enemy can count.",
+         "Every soldier she sends has a twin behind it. The enemy runs out of soldiers first."),
+        ("Kessa-1", "In {adventure} Kessa-9 meets the first of her line, who thinks one Kessa was plenty.",
+         "They argue for a long time. In the end, Kessa-1 agrees there is room for one more."),
+        ("The Endless Garden", "Kessa-9 seeds a new nursery at {adventure}.",
+         "The vats stretch to the horizon. Each one hums a little tune she taught it, and none of them is ever empty."),
+    ],
 }
 
 ASTRA = {

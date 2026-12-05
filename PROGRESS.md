@@ -1006,7 +1006,7 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   move an equipped signature relic out of the free slots once (move_signatures_to_slot), freeing that slot. The relic
   tab shows the signature slot with an on/off switch. Kael was the only champion without a signature relic: added Pit
   Hunter's Fang.
-- Journey stories: every champion (base 40, Expansion 1 27, Worlds Beyond 21, Astralab 3) has hand-written original
+- Journey stories: every champion (base 40, Expansion 1 27, Worlds Beyond 24, Astralab 3) has hand-written original
   story text for its Journey (tools/journey_stories*.py -> journeys/stories.json per pack; Journeys.template_for merges
   the story into the default legs). New champions need a story (tests check).
 - Art: 20 CC0 public-domain pictures from the Art Institute of Chicago open-access API (tools/art/boss_loot_art.py +

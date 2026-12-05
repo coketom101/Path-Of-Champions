@@ -567,6 +567,87 @@
           "outro": "The scarabs of the Necropolis still go out at dawn and come back at dusk. Home is still Takharu."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_velorrun",
+      "name": "The Journey of Vel-Orrun",
+      "champion": "beyond:champ_velorrun",
+      "story": [
+        {
+          "name": "A Heavy Silence",
+          "intro": "Ships have stopped coming back from the dark past {adventure}. Vel-Orrun goes to see what is pulling them down.",
+          "outro": "Something was folding space there, badly. Vel-Orrun folds it properly, and the ships come home a little lighter."
+        },
+        {
+          "name": "The Weight of Things",
+          "intro": "In {adventure} Vel-Orrun must make every enemy heavier than it can bear.",
+          "outro": "One by one they sink, then shrink, then are gone. The battlefield is very quiet and very flat."
+        },
+        {
+          "name": "The Other Well",
+          "intro": "In {adventure} a second gravity well has learned to walk, and it is hungry for Vel-Orrun.",
+          "outro": "Two wells meet. Only one keeps walking, and it is a little larger than before."
+        },
+        {
+          "name": "The Still Point",
+          "intro": "Vel-Orrun settles at the heart of {adventure}, where everything falls.",
+          "outro": "The stars around it slow their turning. Travellers now steer by the one place in the sky that never moves."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_oxx",
+      "name": "The Journey of Oxx",
+      "champion": "beyond:champ_oxx",
+      "story": [
+        {
+          "name": "Something Is Missing",
+          "intro": "Whole harvests of starlight have gone missing near {adventure}. Oxx did not take them, and it is offended.",
+          "outro": "Oxx finds the thief, a lesser hunger. It does not stay hungry for long."
+        },
+        {
+          "name": "Leftovers",
+          "intro": "In {adventure} Oxx must feed on every scrap of strength its enemies leave unused.",
+          "outro": "They fight with half their power and lose. Oxx drifts on, almost full."
+        },
+        {
+          "name": "The Banquet",
+          "intro": "In {adventure} a host of sun-keepers has gathered to starve Oxx for good.",
+          "outro": "They hoard their strength and never spend it. Oxx thanks them for the meal."
+        },
+        {
+          "name": "The Second Sun",
+          "intro": "Oxx comes to {adventure}, where a young sun is burning.",
+          "outro": "Oxx does not eat it. For the first time in a thousand years, it is not hungry. It just watches it shine."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_kessa",
+      "name": "The Journey of Kessa-9",
+      "champion": "beyond:champ_kessa",
+      "story": [
+        {
+          "name": "A Vat Runs Dry",
+          "intro": "One of Kessa-9's vats near {adventure} has stopped growing anything. She goes to fix it herself, with help.",
+          "outro": "The help is mostly her. The vat is bubbling again by nightfall."
+        },
+        {
+          "name": "Many Hands",
+          "intro": "In {adventure} Kessa-9 must win with more of everyone than the enemy can count.",
+          "outro": "Every soldier she sends has a twin behind it. The enemy runs out of soldiers first."
+        },
+        {
+          "name": "Kessa-1",
+          "intro": "In {adventure} Kessa-9 meets the first of her line, who thinks one Kessa was plenty.",
+          "outro": "They argue for a long time. In the end, Kessa-1 agrees there is room for one more."
+        },
+        {
+          "name": "The Endless Garden",
+          "intro": "Kessa-9 seeds a new nursery at {adventure}.",
+          "outro": "The vats stretch to the horizon. Each one hums a little tune she taught it, and none of them is ever empty."
+        }
+      ]
     }
   ]
 }
