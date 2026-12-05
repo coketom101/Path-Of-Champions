@@ -449,12 +449,12 @@
       "type": "spell",
       "cost": 2,
       "speed": "fast",
-      "text": "Deal 2 to an enemy. Add 1 Harmony.",
+      "text": "Deal 3 to an enemy. Add 1 Harmony.",
       "effects": [
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         },
         {
           "op": "add_counter",

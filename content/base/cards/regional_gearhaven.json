@@ -69,7 +69,7 @@
    "name": "Brass Turret",
    "type": "unit",
    "cost": 2,
-   "power": 0,
+   "power": 3,
    "health": 3,
    "keywords": [
     "immobile"
@@ -490,12 +490,12 @@
    "type": "spell",
    "cost": 2,
    "speed": "fast",
-   "text": "Deal 1 to a unit. Create a Spark in hand.",
+   "text": "Deal 2 to a unit. Create a Spark in hand.",
    "effects": [
     {
      "op": "damage",
      "target": "chosen",
-     "amount": 1
+     "amount": 2
     },
     {
      "op": "create",
@@ -714,7 +714,7 @@
    "name": "The Grand Orrery",
    "type": "landmark",
    "cost": 3,
-   "text": "When you cast a spell, advance your landmarks 1. Countdown 5: Deal 4 to the enemy Nexus and create 2 Sparks in hand.",
+   "text": "When you cast a spell, advance your landmarks 1. Countdown 4: Deal 5 to the enemy Nexus and create 2 Sparks in hand.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -732,7 +732,7 @@
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 4
+       "amount": 5
       },
       {
        "op": "create",
@@ -742,7 +742,7 @@
      ]
     }
    ],
-   "countdown": 5,
+   "countdown": 4,
    "rarity": "epic",
    "region": "Gearhaven",
    "art": {
@@ -857,7 +857,7 @@
    "name": "Pressure Cannon",
    "type": "unit",
    "cost": 3,
-   "power": 0,
+   "power": 3,
    "health": 4,
    "keywords": [
     "immobile"

@@ -86,7 +86,7 @@
       "id": "beyond:ammunition_wagon",
       "name": "Ammunition Wagon",
       "type": "landmark",
-      "cost": 2,
+      "cost": 1,
       "text": "Round Start: Load 1 on your strongest ally.",
       "abilities": [
         {
@@ -418,7 +418,7 @@
       "name": "Marshal's Office",
       "type": "landmark",
       "cost": 3,
-      "text": "When a Bounty enemy dies, grant your allies +1|+0.",
+      "text": "When a Bounty enemy dies, grant your allies +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -426,7 +426,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }

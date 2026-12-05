@@ -99,8 +99,8 @@
       "name": "Heir of the Fallen",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "mantle"
       ],
@@ -251,8 +251,8 @@
       "name": "Starlit Witness",
       "type": "unit",
       "cost": 3,
-      "power": 1,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "ascendant"
       ],
@@ -349,7 +349,7 @@
       "name": "Pocket Sage",
       "type": "unit",
       "cost": 2,
-      "power": 1,
+      "power": 2,
       "health": 3,
       "keywords": [
         "brimming"
@@ -429,7 +429,7 @@
       "name": "Grieving Blade",
       "type": "unit",
       "cost": 2,
-      "power": 1,
+      "power": 2,
       "health": 3,
       "keywords": [
         "grudge"
@@ -537,13 +537,13 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "text": "Grant an ally Thorns 2.",
+      "text": "Grant an ally Thorns 3.",
       "effects": [
         {
           "op": "add_stacks",
           "target": "chosen",
           "keyword": "thorns",
-          "amount": 2
+          "amount": 3
         }
       ],
       "target": "ally_unit",
@@ -593,7 +593,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "omen"
       ],
@@ -628,7 +628,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "spellbound"
       ],

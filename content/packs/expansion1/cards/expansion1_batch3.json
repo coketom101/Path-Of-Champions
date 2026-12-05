@@ -522,13 +522,13 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Grant an ally +1|+1 this round.",
+      "text": "Grant an ally +2|+2 this round.",
       "effects": [
         {
           "op": "buff",
           "target": "chosen",
-          "power": 1,
-          "health": 1,
+          "power": 2,
+          "health": 2,
           "duration": "round"
         }
       ],
@@ -542,7 +542,7 @@
       "id": "expansion1:clockspring",
       "name": "Clockspring",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Refill 2 mana.",
       "effects": [

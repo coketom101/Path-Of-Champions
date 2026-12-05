@@ -438,7 +438,7 @@ func test_shrine_heals_at_round_end():
 	g.events.clear()
 	g.players[0]["nexus"] = 10
 	end_round(g)
-	check(g.players[0]["nexus"] == 12, "healed")
+	check(g.players[0]["nexus"] == 13, "healed")
 	completed = true
 
 func test_countdown_power_trigger():
@@ -1103,9 +1103,9 @@ func test_new_keywords():
 	var g = make_game()
 	var deep = put(g, 0, "base:abyss_lurker")
 	g.players[0]["deck"] = g.players[0]["deck"].slice(0, 20)
-	check(g.power_of(deep) == 2, "no Deep bonus with 20 cards")
+	check(g.power_of(deep) == 3, "no Deep bonus with 20 cards")
 	g.players[0]["deck"] = g.players[0]["deck"].slice(0, 15)
-	check(g.power_of(deep) == 5 and g.health_of(deep) == 6, "Deep bonus at 15")
+	check(g.power_of(deep) == 6 and g.health_of(deep) == 7, "Deep bonus at 15")
 	g.players[0]["spell_mana"] = 0
 	var novice = g.summon(0, "base:star_novice")
 	check(g.players[0]["spell_mana"] == 1, "Attune")
@@ -2184,7 +2184,7 @@ func test_roster_specimen_assimilates_constructs():
 	g.apply({"type": "pass", "player": 1})
 	g._settle()
 	check(g.players[0]["counters"].get("assimilated", 0) == 1, "a Construct death adds Assimilated")
-	check(g.power_of(sv) == 6 and g.health_of(sv) == 8, "+1|+1 from the death and +1|+1 from Assimilate: %d|%d" % [g.power_of(sv), g.health_of(sv)])
+	check(g.power_of(sv) == 7 and g.health_of(sv) == 9, "+1|+1 from the death and +2|+2 from Assimilate: %d|%d" % [g.power_of(sv), g.health_of(sv)])
 	var twin = put(g, 0, "base:vat_automaton")
 	twin["damage"] = 9
 	g._settle()
@@ -2580,9 +2580,9 @@ func test_discard_toss_forge_and_new_triggers():
 func test_rules_keywords_015():
 	var g = make_game()
 	var golem = put(g, 0, "base:oathstone_golem")
-	check(g.strike_power(golem) == 5 and g.power_of(golem) == 1, "Formidable strikes with health")
+	check(g.strike_power(golem) == 8 and g.power_of(golem) == 1, "Formidable strikes with health")
 	fight(g, golem)
-	check(g.players[1]["nexus"] == 15, "Formidable hits the Nexus for its health")
+	check(g.players[1]["nexus"] == 12, "Formidable hits the Nexus for its health")
 	# Titanic
 	var g2 = make_game()
 	var tit = put(g2, 1, "base:reedback_colossus")
@@ -2621,11 +2621,11 @@ func test_rules_keywords_015():
 	var r = put(g4, 0, "base:recruit")
 	r["keywords"] = ["tough", "elusive", "overwhelm", "fearsome", "lifesteal"]
 	g4._settle()
-	check(g4.power_of(mimic) == 2, "5 keywords are not enough")
+	check(g4.power_of(mimic) == 3, "5 keywords are not enough")
 	r["keywords"].append("challenger")
 	g4._settle()
 	g4._settle()
-	check(g4.power_of(mimic) == 4 and g4.health_of(mimic) == 5, "Evolve +2|+2 once at 6 keywords")
+	check(g4.power_of(mimic) == 5 and g4.health_of(mimic) == 6, "Evolve +2|+2 once at 6 keywords")
 	# Lurk and Support
 	var g5 = make_game()
 	g5.players[0]["hand"] = ["base:reed_stalker"]
@@ -5341,8 +5341,8 @@ func test_hollis_builds_with_landmarks():
 	var marks = gm.players[0]["landmarks"].size() if gm.players[0].has("landmarks") else 4
 	var nexus = gm.players[1]["nexus"]
 	end_round(gm)
-	# Round End: 1 per landmark (Hollis) and 1 from the Beacon Spire
-	check(gm.players[1]["nexus"] == nexus - marks - 1, "Round End burns the enemy Nexus by the landmark count: %d -> %d (%d landmarks)" % [nexus, gm.players[1]["nexus"], marks])
+	# Round End: 1 per landmark (Hollis) and 2 from the Beacon Spire
+	check(gm.players[1]["nexus"] == nexus - marks - 2, "Round End burns the enemy Nexus by the landmark count: %d -> %d (%d landmarks)" % [nexus, gm.players[1]["nexus"], marks])
 	# Mason's Apprentice grows only with a landmark
 	var g2 = make_game()
 	g2.players[0]["hand"] = ["base:masons_apprentice"]
@@ -5362,7 +5362,7 @@ func test_vesna_burns_what_she_discards():
 	gm.apply({"type": "pass", "player": 1})
 	check(gm.players[0]["hand"].is_empty() and gm.players[0]["counters"].get("cards_discarded", 0) == 1, "it discards the cheapest card")
 	check(gm.find_unit(small["uid"]) == null, "Vesna: the discard deals 1 to the weakest enemy")
-	check(big["damage"] == 3, "and the spell deals 3: " + str(big) + str(gm.log_lines.slice(-5)))
+	check(big["damage"] == 4, "and the spell deals 4: " + str(big) + str(gm.log_lines.slice(-5)))
 	# no card to discard: no damage
 	var troll2 = put(gm, 1, "base:troll")
 	gm.players[0]["hand"] = ["base:burn_the_notes"]
@@ -7591,7 +7591,7 @@ func test_kwc2_cards_use_their_keywords():
 	gm.players[0]["mana"] = 5
 	gm.priority = 0
 	play_on(gm, hog["uid"])
-	check(gm.stacks_of(hog, "thorns") == 3, "Briar Coat: Thorns 1 + 2")
+	check(gm.stacks_of(hog, "thorns") == 4, "Briar Coat: Thorns 1 + 3")
 	# Herald's Summons draws the champion first, then one more card
 	var g2 = make_game()
 	var champ_card = db.champions[db.champions.keys()[0]]["card"]

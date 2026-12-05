@@ -171,7 +171,7 @@
       "id": "beyond:starlight_relay",
       "name": "Starlight Relay",
       "type": "spell",
-      "cost": 4,
+      "cost": 2,
       "speed": "slow",
       "text": "Advance your landmarks 2. Draw 1.",
       "effects": [
@@ -420,7 +420,7 @@
       "name": "Probe Technician",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "keywords": [],
       "abilities": [
@@ -448,7 +448,7 @@
       "name": "Study Chamber",
       "type": "landmark",
       "cost": 3,
-      "text": "When you capture a unit, grant the captor +2|+2.",
+      "text": "When you capture a unit, grant the captor +3|+3.",
       "abilities": [
         {
           "trigger": "you_capture",
@@ -456,8 +456,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ]
@@ -1536,14 +1536,14 @@
       "id": "beyond:parry_and_riposte",
       "name": "Parry and Riposte",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "fast",
-      "text": "Grant an ally +3|+0 and Iai this round.",
+      "text": "Grant an ally +4|+0 and Iai this round.",
       "effects": [
         {
           "op": "buff",
           "target": "chosen",
-          "power": 3,
+          "power": 4,
           "health": 0,
           "duration": "round"
         },
@@ -1592,8 +1592,8 @@
       "id": "beyond:dojo_of_still_rain",
       "name": "Dojo of Still Rain",
       "type": "landmark",
-      "cost": 3,
-      "text": "When an ally blocks, deal 1 to the enemy Nexus and draw 1 (once a round).",
+      "cost": 2,
+      "text": "When an ally blocks, deal 2 to the enemy Nexus and draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1601,7 +1601,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -1859,7 +1859,7 @@
       "type": "unit",
       "cost": 1,
       "power": 2,
-      "health": 1,
+      "health": 2,
       "keywords": [
         "beyond:blossom"
       ],
@@ -1918,7 +1918,7 @@
       "name": "Garden Keeper",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "keywords": [],
       "abilities": [
@@ -2003,7 +2003,7 @@
       "id": "beyond:thousand_petal_storm",
       "name": "Thousand-Petal Storm",
       "type": "spell",
-      "cost": 5,
+      "cost": 4,
       "speed": "slow",
       "text": "Summon three Petal Spirits.",
       "effects": [
@@ -2210,7 +2210,7 @@
       "id": "beyond:shuriken_flurry",
       "name": "Shuriken Flurry",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
       "text": "Deal 1 to two random enemies.",
       "effects": [
@@ -2260,7 +2260,7 @@
       "name": "Moonless Hideout",
       "type": "landmark",
       "cost": 2,
-      "text": "When an ally attacks, grant the units in your hand +1|+0 (once a round).",
+      "text": "When an ally attacks, grant the units in your hand +2|+0 (once a round).",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2268,7 +2268,7 @@
             {
               "op": "buff_hand",
               "cards": "hand_units",
-              "power": 1,
+              "power": 2,
               "health": 0
             }
           ],
@@ -2496,7 +2496,7 @@
       "id": "beyond:release_the_seal",
       "name": "Release the Seal",
       "type": "spell",
-      "cost": 1,
+      "cost": 0,
       "speed": "burst",
       "text": "Reduce the cost of the newest card in your hand by 2.",
       "effects": [
@@ -2515,8 +2515,8 @@
       "id": "beyond:hall_of_sealed_cards",
       "name": "Hall of Sealed Cards",
       "type": "landmark",
-      "cost": 3,
-      "text": "When you create a card, grant your weakest ally +1|+1.",
+      "cost": 2,
+      "text": "When you create a card, grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -2524,8 +2524,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -2832,12 +2832,12 @@
       "type": "spell",
       "cost": 4,
       "speed": "fast",
-      "text": "Grant your allies +1|+0 this round. Rally.",
+      "text": "Grant your allies +2|+0 this round. Rally.",
       "effects": [
         {
           "op": "buff",
           "target": "all_allies",
-          "power": 1,
+          "power": 2,
           "health": 0,
           "duration": "round"
         },
@@ -3045,12 +3045,12 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "text": "Deal 3 to an enemy. Gain 1 Light.",
+      "text": "Deal 4 to an enemy. Gain 1 Light.",
       "effects": [
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 3
+          "amount": 4
         },
         {
           "op": "add_counter",
@@ -3124,7 +3124,7 @@
       "id": "beyond:dawn_observatory",
       "name": "Dawn Observatory",
       "type": "landmark",
-      "cost": 2,
+      "cost": 1,
       "text": "Round End: Gain 1 Light.",
       "abilities": [
         {
@@ -3147,7 +3147,7 @@
       "id": "beyond:transformation_device",
       "name": "Transformation Device",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "burst",
       "text": "Gain 2 Light. Grant your champions Barrier this round.",
       "effects": [

@@ -7,7 +7,7 @@
    "type": "unit",
    "cost": 1,
    "power": 1,
-   "health": 1,
+   "health": 2,
    "keywords": [
     "last_breath"
    ],
@@ -514,12 +514,12 @@
    "type": "spell",
    "cost": 2,
    "speed": "fast",
-   "text": "Grant an enemy -2|-0 and Vulnerable this round.",
+   "text": "Grant an enemy -3|-0 and Vulnerable this round.",
    "effects": [
     {
      "op": "buff",
      "target": "chosen",
-     "power": -2,
+     "power": -3,
      "health": 0,
      "duration": "round"
     },
@@ -542,7 +542,7 @@
    "id": "base:raise_the_hall",
    "name": "Raise the Hall",
    "type": "spell",
-   "cost": 2,
+   "cost": 1,
    "speed": "burst",
    "text": "Advance your landmarks 1. Draw 1.",
    "effects": [
@@ -623,7 +623,7 @@
    "name": "Carved Antler Mask",
    "type": "equipment",
    "cost": 3,
-   "power": 1,
+   "power": 2,
    "health": 1,
    "keywords": [
     "bloom"
@@ -675,7 +675,7 @@
    "type": "unit",
    "cost": 4,
    "power": 1,
-   "health": 4,
+   "health": 6,
    "keywords": [
     "formidable",
     "bloom"

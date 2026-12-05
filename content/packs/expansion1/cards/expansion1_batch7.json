@@ -30,7 +30,7 @@
       "id": "expansion1:sheepshank_snare",
       "name": "Sheepshank Snare",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "fast",
       "text": "Stun an enemy. Knotted: also Frostbite it.",
       "effects": [
@@ -60,8 +60,8 @@
       "name": "Anchor Line",
       "type": "unit",
       "cost": 5,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [],
       "abilities": [],
       "text": "Knotted: I arrive with Tough and Barrier.",
@@ -90,13 +90,13 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "text": "Grant an ally +1|+1 this round. Knotted: +2|+2 for good instead.",
+      "text": "Grant an ally +2|+2 this round. Knotted: +3|+3 for good instead.",
       "effects": [
         {
           "op": "buff",
           "target": "chosen",
-          "power": 1,
-          "health": 1,
+          "power": 2,
+          "health": 2,
           "duration": "round"
         }
       ],
@@ -105,8 +105,8 @@
         {
           "op": "buff",
           "target": "chosen",
-          "power": 2,
-          "health": 2,
+          "power": 3,
+          "health": 3,
           "duration": "permanent"
         }
       ],
@@ -144,8 +144,8 @@
       "name": "Deckhand Pair",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [],
       "abilities": [],
       "text": "Knotted: summon another Deckhand Pair.",

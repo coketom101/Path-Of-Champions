@@ -118,7 +118,7 @@
       "name": "Beacon Spire",
       "type": "landmark",
       "cost": 2,
-      "text": "Round End: Deal 1 to the enemy Nexus.",
+      "text": "Round End: Deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -126,7 +126,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -277,7 +277,7 @@
       "type": "spell",
       "cost": 1,
       "speed": "fast",
-      "text": "Discard your cheapest card to deal 3 to a unit.",
+      "text": "Discard your cheapest card to deal 4 to a unit.",
       "effects": [
         {
           "op": "sequence",
@@ -300,7 +300,7 @@
             {
               "op": "damage",
               "target": "chosen",
-              "amount": 3
+              "amount": 4
             }
           ]
         }
@@ -558,17 +558,17 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "text": "Deal 1 to a unit and 1 to the enemy Nexus.",
+      "text": "Deal 2 to a unit and 2 to the enemy Nexus.",
       "effects": [
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 1
+          "amount": 2
         },
         {
           "op": "damage",
           "target": "enemy_nexus",
-          "amount": 1
+          "amount": 2
         }
       ],
       "target": "any_unit",
@@ -635,17 +635,17 @@
       "type": "spell",
       "cost": 4,
       "speed": "slow",
-      "text": "Deal 1 to all enemies and 2 to the enemy Nexus.",
+      "text": "Deal 2 to all enemies and 3 to the enemy Nexus.",
       "effects": [
         {
           "op": "damage",
           "target": "all_enemies",
-          "amount": 1
+          "amount": 2
         },
         {
           "op": "damage",
           "target": "enemy_nexus",
-          "amount": 2
+          "amount": 3
         }
       ],
       "art": {
@@ -659,7 +659,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Grant an ally Barrier and +1|+0 this round.",
+      "text": "Grant an ally Barrier and +2|+0 this round.",
       "effects": [
         {
           "op": "grant_keyword",
@@ -670,7 +670,7 @@
         {
           "op": "buff",
           "target": "chosen",
-          "power": 1,
+          "power": 2,
           "health": 0,
           "duration": "round"
         }
@@ -892,7 +892,7 @@
       "id": "base:swarming_bite",
       "name": "Swarming Bite",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "fast",
       "text": "Deal damage to an enemy equal to the number of allies you have.",
       "effects": [

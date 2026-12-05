@@ -325,7 +325,6 @@ Thomas asked for an art list and a free AI art tool.
 - GitHub Actions (.github/workflows/tests.yml): content validator, Python tests and the Godot 4.7.2 headless suite on every PR and on main.
 - Verified: 2852 checks, 0 failures, 180 tests; Python 25 passed.
 
-
 ## Expansion batch 2 (2026-12-04): landmarks, discard, spell copies, swarm
 - Four original champions in LoR-style archetypes, designed fresh (names, numbers, text and looks are our own; nothing maps one-for-one to an existing card or champion):
   - Hollis Cairnwright of Cairnmoor (landmark builder): makes a Waymarker Stone when summoned, grows +1|+1 and adds a Cornerstone for every landmark you play; at 3 Cornerstones becomes Hollis, Keeper of Cairns (every landmark grants all allies +1|+1; Round End deals 1 to the enemy Nexus per landmark).
@@ -377,7 +376,6 @@ Thomas asked for an art list and a free AI art tool.
 - Sims (tools/simulate_adventure.gd power=normal|heroic|mythic; champion level 1, no stars, relics or packs, 10 runs per champion per adventure, all 28 champions on the 7 base adventures, 1960 runs per level): Normal 5%, Heroic 59%, Mythic 78%. Main adventures: Normal 5-9%, Heroic 68-84%, Mythic 85-93%. Nightmares: Normal 0%, Heroic 16-20%, Mythic 46-48%. Weakest on Mythic: Skarn, Hessa, Rhoswen (63-64%); strongest: Oren, Sefa, Veyra (90-94%).
 - Verified: 3187 checks, 0 failures, 204 tests (power fantasy block: 5 tests); Python 32 passed; screens checked (Settings, a Mythic battle: screenshot scenario mythic_combat).
 
-
 ## Game feel quick wins (2026-12-04): drag to play, aim arrow, held numbers, impacts, level-ups, round banner
 - Audit (headless screenshots and frame recordings): the battle screen is rebuilt after every move (about 12 ms, so not slow), which showed final health and Nexus numbers before the hits landed, reset hover, and gave a one-frame jump before animations start. Planned next: a live board that updates in place and plays combat strike by strike.
 - Held numbers: BattleFx.hold() puts the old health and Nexus values on the new widgets before the first frame; play() lands each new value as its hit lands, with a swell of the health badge (CardWidget.stat_pop) or the Nexus number (HudWidgets.pop). Arriving units stay hidden until they fly in.
@@ -408,13 +406,11 @@ Thomas asked for an art list and a free AI art tool.
 - Art: CHAMPION_LOOKS, CARD_LOOKS and OBJECT_LOOKS entries added and the 35 pictures generated (OpenAI, cards medium, relics and star powers low), shrunk to display size in art/; originals in /mnt/project-files/art/generated/. Spend is logged in /mnt/project-files/art/spend_log.csv.
 - tools/art/generate_art.py: with --out pointing somewhere other than art/, pictures the game's art folder already has are now skipped too (--include-game-art makes them anyway). An empty scratch folder had made it redraw 47 existing champion cards.
 
-
 ## Live board (2026-12-04): strike by strike, no jumps between moves
 - Strike by strike: each strike in Combat.fx now records what it left behind ("hp" for a unit, "nx" for a Nexus; UI-only, not cloned or saved). BattleFx.plan makes one hit per strike that lands, each starting where the last one left the number, so two attackers tick the Nexus down twice instead of once; anything else (Overwhelm spill, Last Breath, healing) lands once the fighting is over. Strikes are 0.28 s apart (was 0.2) so each one reads. Big single strikes still freeze and shake.
 - No jumps: with effects on, the old battle screen stays on top (reparented to a holder) while the new one is laid out hidden; the swap happens in the same frame the animations take hold, so dead units no longer vanish and survivors no longer jump for a frame.
 - Hover kept: after a move, the hand card under the pointer is lifted again straight away (main._restore_hover; dropped when the pointer leaves).
 - Verified: tests below; frame captures checked for the combat, drag and play arc.
-
 
 ## Combat outcome previews and spell telegraphs (2026-12-04)
 - src/ui/combat_preview.gd (no UI, tested): predict(game, me, attack_group, blocks) runs the battle forward on Combat.clone() with public moves only (your attack or blocks, no blocks from the other side, passes) and returns which units take damage or die and what each Nexus loses. Modes: attack (while choosing attackers; the enemy is assumed not to block), block (your blocks as assigned), fight (blocks set) and stack (spells waiting: what they do if you let them resolve). main.preview is computed in _refresh.
@@ -468,7 +464,6 @@ Thomas asked for an art list and a free AI art tool.
 - Bot sims, The Ashen Road, level 10, 60 runs each: Rosalind 26, Hesper 19 (roster median about 17).
 - Art: 24 pictures (cards medium, relics and star powers low); spend logged in /mnt/project-files/art/spend_log.csv.
 
-
 ## Branching level-ups and the level-up card flip (2026-12-04)
 - Engine: champion cards can have `level_paths` (several forms) instead of `level_up`. The first path whose counter is reached wins; paths that finish together, or share a counter, let the owner choose (a "path" choice answered with "choose"). Paths can need a power (`requires_power`, so constellation stars unlock paths) or effect-engine `conditions`, and forms can chain further. The path taken is recorded per unit and side; the new condition `took_path` lets star powers, relics and cards react. Items carry over to every path's form. Details in EFFECT_ENGINE.md "Branching level-ups".
 - AI: rates each form from its card data and personality (AIPlayer.path_score); Hard tries each pick on a copy. Studio: LEVEL UP has three modes (none, one form, branching paths) with add, remove and duplicate per path, counter, form, required power and conditions. Validators (in-game and tools/validate_content.py) and the schema check paths. Card details show progress on every open path; the choice panel names each path.
@@ -519,8 +514,6 @@ Thomas asked for an art list and a free AI art tool.
 - Treasure stops give their `reward`, by default 30 gold and a choice of rare or better powers (reward `min_rarity`, also usable on relic and power choices).
 - Secret stops: a node with `secret` conditions (elites won, gold, powers, Nexus, visited stops) is hidden and unreachable until they all hold; the map shows a purple hint meanwhile and labels the stop SECRET once found. Frostmere has a secret boss, The Pale Sovereign, after both elite battles (epic or better relic choice).
 - Generated maps (random, endless, daily) now include upgrade, removal and treasure stops; the studio map editor has the new types, Cards removed and a Secret stop section; both validators check them. New map glyphs: arrow on an anvil, struck-through card, chest.
-
-
 
 ## Keywords content 1 and the Expansion 1 pack (2026-12-04, branch claude/project-thread-mx4zlp)
 - Thomas capped the base game at 40 champions (2026-12-04). Champions beyond that go in the bundled pack content/packs/expansion1 (id "expansion1", depends on base, ids "expansion1:", fragment files per batch so threads never share a file). Bundled and installed packs now load fragment files <kind>/*.json too (CardDB.load_user_pack, same order as base).
@@ -596,7 +589,6 @@ Thomas asked for an art list and a free AI art tool.
 - Rewards use only existing currencies; a test checks every currency can be earned offline (adventures, legend levels or quests).
 - Fixed: the "Mirela of's Path" and "Rhoswen of's Path" names.
 - Verified: tests/suites/quests_challenges.gd (8 tests), plus the 0.19 quest tests.
-
 
 ## Modes batch: monthly trial, Nightmare of the week, champion draft, constellation trials, rule twists (2026-12-04, branch claude/project-thread-2x1kxt)
 - The five modes the coordinator listed (endless, boss rush, daily seeded, draft, double champion) already shipped in 0.20/0.21. This batch fixes their weak spots and adds the modes from the spec that were still missing. 12 modes now.
@@ -691,7 +683,6 @@ Thomas asked for every 6-star power to feel game-changing and build-defining. Al
 - New adventures or packs: add an entry to backgrounds.json (or drop art/backgrounds/<adventure id with -- for :>.jpg), shrink new pictures with tools/art/shrink_backgrounds.py.
 - Verified: tests/suites/backgrounds.gd (4 tests); screenshots of menu, map and battle checked by eye.
 
-
 ## Full board replace, release build tools (2026-12-04, polish thread)
 - Full board: a unit or landmark can be played onto a full board by naming one of your own units or landmarks to obliterate first (`"replace": uid` on the play action; Combat.replace_options/needs_replace; can_play/why_not_playable take an optional replace). The battle screen asks for the replacement after you pick the card. The AI does not use it yet. Tests: tests/suites/full_board.gd.
 - Windows zip: build_windows.sh now copies every art/<kind> folder (keyword icons were missing). Android without the SDK: tools/android/make_mini_sdk.sh (see ANDROID.md).
@@ -771,7 +762,6 @@ Thomas asked for an effect on every adventure battle, a fair opening, armed supp
 - Studio map editor: enemy effect picker, item target, items on support cards, a "then choose" step, the effects switch, enemy growth numbers and a structure check.
 - Tests: tests/suites/adventure_flow.gd (13 tests); older adventure tests walk through the opening (new_run skips the starting power by default).
 
-
 ## Support champion panel (adventure flow thread, 2026-12-04)
 - Support champion offers now show one framed panel per champion: the champion card, every support card it brings (built as the armed derived card, so its items are on it), each item's icon and name, and a Choose button (adventure_screens._support_offer, last_support_panels for tests).
 - Adventure screens have their own hover overlay (InspectPanel in adventure_screens._layout), so hovering any card in the panel shows the big card preview with its item text.
@@ -785,7 +775,6 @@ Thomas asked for the other screens to come closer to astralab.win the way the bo
 - Run panel (right of every adventure screen): a glass panel with section titles and the deck as rows (cost gem, name, items, xN, tinted by card type; adventure_screens.deck_rows() is the data).
 - Shop: the wares sit on a glass "For sale" counter with gold price chips (coin + price); card removal has a section title.
 - Tests: tests/suites/astral_screens.gd.
-
 
 ## Nightmare enemy growth from powers (adventure flow thread, 2026-12-04)
 - Tuned with the star powers thread's sims (level 30, Normal, 12 champions x 10 runs): enemy Nexus alone could not hold max-star Nightmare runs (9.6-9.8 of 10). New `enemy_scaling.stats_from_powers` (AdventureRun.STATS_FROM_POWERS, enemy_power_growth/enemy_power_mult/enemy_extra_gems) grows enemy stats, effects and starting gems with the powers held; on for both Nightmares only. Their sims: Ashen Road 6 stars 7.2, 3 stars 6.7, Crown 6 stars 6.3 of 10.
@@ -815,7 +804,6 @@ Thomas, playing 0.32 on his phone: lists often would not scroll (constellations,
 - The champion page's hero area sits on a glass panel ("ChampionHero") with the champion's painting fading in from the right (src/ui/art_banner.gd, "HeroBanner"); the roster ("RosterPanel") and the tab body ("ChampionTabBody") are glass panels, the roster heading is a section title.
 - Test: tests/suites/astral_screens.gd test_champion_page_hero_banner; tools/scroll_check.gd reports 0 problems at 1280x800 and 2400x1080 touch.
 
-
 ## Quenna retune and star text cleanup (2026-12-04, branch claude/project-thread-qm8foc)
 - After the star rework and the Nightmare enemy scaling, Quenna won almost no Nightmare runs (0 to 3 of 10). Her marks now hurt: both forms have Challenger and Tough; Quenna's summon marks the strongest enemy and deals 2 to each marked enemy; each Bounty also grants her +1|+1; her level 2 deals 2 to each marked enemy at Round Start. Stars: 3-star also creates a Dead or Alive, 4-star grants all allies +1|+0 and champions another +1|+1, 6-star deals 1 to each marked enemy after marking. Starter deck: 2 Recruits out, a third Dead or Alive and Bounty Collector in; Bounty Collector has Tough.
 - Sims (level 30, 6 stars, Normal, 20 runs, with the Nightmare enemy scaling): Nightmare Ashen Road 0/10 before, 13/20 now; Nightmare Crown 1/10 before, 4/20 now (most losses are to The Feast Lord at g1, see KNOWN_ISSUES).
@@ -825,7 +813,6 @@ Thomas, playing 0.32 on his phone: lists often would not scroll (constellations,
 ## Modes with painted pictures (astralab look thread, 2026-12-04)
 - Each mode row on the Modes tab is a glass panel with a painted picture reused from the screen backgrounds (menu_screens MODE_PICTURE by kind; a mode can name its own background id with "art"). No new art was generated.
 - Test: tests/suites/astral_screens.gd test_modes_show_painted_pictures.
-
 
 ## Second level-ups (2026-12-04, branch claude/project-thread-ob4pex)
 Thomas asked whether every champion had a second or third level-up form; 53 of 60 levelled only once. Now every champion that levels has a final form (Eternus has no level-up: playing him wins).
@@ -945,7 +932,6 @@ The last two of the eight pipeline-3 champions Thomas picked.
   Met Colt revolvers, apothecary bottles and jars), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
 - Sims (Ashen Road L10, 60 runs; roster median 27): Silas 33, Ada 26, Hettie 22. Tests: tests/suites/worlds_beyond3.gd.
 
-
 ## Expansion 1 batch 8: Kesh and Almer (2026-12-04, branch claude/project-thread-tolslr)
 The two extra pipeline-3 champions Thomas asked for if art credit remained.
 - Kesh Thrumhollow (Crimson Reach, the Thrum Pits): Cadence. A card is On the Beat when it is the same type as the card you played in that place last round; Beat: clauses hit harder, Kesh grows +1|+1 per Beat, and three Beats in a round make a Drumroll (Rally). Change of Tempo makes the next card On the Beat. Levels at 5 and 14 Beats.
@@ -978,3 +964,20 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   reliefs; Louis Haghe lithographs of the Nile), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
 - Sims (Ashen Road L10, 60 runs; roster median 27): Nefrekka 35, Takharu 32, Teremun 24. Tests: tests/suites/worlds_beyond5.gd.
 
+## Card power audit and power curve check (2026-12-05, branch claude/project-thread-y61kqm)
+- Thomas asked for every card to match the power level we want (player cards "high and strong", enemy cards weaker), for
+  the cards being made now as well. New tool tools/card_curve.py scores all 1,070 cards (base, Expansion 1, Worlds Beyond,
+  the three Astralab packs) in stat points against a curve per type and cost, fitted to the median player card. It knows
+  which cards the player can get and which only enemies use. The validator (and so CI) runs it: player cards must reach
+  0.8 x curve, enemy-only cards stay under 1.15 x, and each inline enemy deck list must average at most 0.95 x the
+  champions' starting decks. `python tools/card_curve.py` lists flagged cards; `--card <id>` explains one score.
+- tools/card_power_pass.py lifted the 139 player cards under the floor (134, then 5 from Worlds Beyond batches 4 and 5 after rebases) to about 0.88 (units +1 to +3 stats, spells and
+  landmarks +1 on their numbers with the text rewritten, faster countdowns, or cost -1) and swapped 332 copies in 52 enemy
+  deck lists toward weaker cards of the same list, or of the same region, type and cost. Change list:
+  docs/balance/card_power_pass_2026-12-05.md. The enemy-only Beacon Pyre and the engine test cards (Ashen Recruit, Spark,
+  Cinder Bolt, Iron Edge) keep their numbers (tests rely on them; listed in card_curve.ALLOW).
+- Sims, all 83 champions, before -> after: Ashen Road L10 (60 runs) median 28 -> 27/60, total wins 2496 -> 2510;
+  Nightmare Ashen Road L30 all stars (10 runs) median 9 -> 9, mean 6.2 -> 6.3; Nightmare Crown median 6 -> 7, mean
+  5.6 -> 5.6. Win rates hardly move because most adventure enemies play champion starting decks, which share the lifted
+  cards; the enemy-only lists got weaker. Nightmares stay as hard as before.
+- Tests: tests/test_card_curve.py (pytest); 12 Godot checks updated for the new card numbers.

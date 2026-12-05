@@ -61,7 +61,7 @@
       "name": "Bathhouse Orderly",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "keywords": [],
       "abilities": [

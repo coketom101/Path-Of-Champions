@@ -69,7 +69,7 @@
       "id": "base:sleight_of_hand",
       "name": "Sleight of Hand",
       "type": "spell",
-      "cost": 3,
+      "cost": 2,
       "speed": "fast",
       "text": "Filch 1 from the enemy hand. Draw 1.",
       "effects": [
@@ -110,7 +110,7 @@
       "id": "base:grand_heist",
       "name": "Grand Heist",
       "type": "spell",
-      "cost": 6,
+      "cost": 5,
       "speed": "slow",
       "text": "Seize an enemy with 4 or less Power.",
       "effects": [
@@ -274,13 +274,13 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Grant an ally 2 Ember.",
+      "text": "Grant an ally 3 Ember.",
       "effects": [
         {
           "op": "add_stacks",
           "target": "chosen",
           "keyword": "ember",
-          "amount": 2
+          "amount": 3
         }
       ],
       "target": "ally_unit",
@@ -343,7 +343,7 @@
       "id": "base:let_it_roar",
       "name": "Let It Roar",
       "type": "spell",
-      "cost": 2,
+      "cost": 0,
       "speed": "fast",
       "text": "Your allies spend all their Ember. Deal that much to the enemy Nexus.",
       "effects": [
@@ -373,19 +373,19 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Grant an ally 1 Sunder and +1|+1.",
+      "text": "Grant an ally 2 Sunder and +2|+2.",
       "effects": [
         {
           "op": "add_stacks",
           "target": "chosen",
           "keyword": "sunder",
-          "amount": 1
+          "amount": 2
         },
         {
           "op": "buff",
           "target": "chosen",
-          "power": 1,
-          "health": 1,
+          "power": 2,
+          "health": 2,
           "duration": "permanent"
         }
       ],
@@ -460,13 +460,13 @@
       "type": "spell",
       "cost": 4,
       "speed": "slow",
-      "text": "Grant all allies 1 Bloom.",
+      "text": "Grant all allies 2 Bloom.",
       "effects": [
         {
           "op": "add_stacks",
           "target": "all_allies",
           "keyword": "bloom",
-          "amount": 1
+          "amount": 2
         }
       ],
       "art": {
