@@ -1242,3 +1242,9 @@ cosmetics, and a safe undo plus a battle speed option.
   BattleFx/BattleJuice tween speed (clamp raised to 8) and divides the pause between enemy moves. Battle effects and Reduce
   motion still decide what plays.
 - Screenshot scenarios: cosmetics, cosmetics_battle, run_recap, run_history. Tests: tests/suites/run_stats_cosmetics_undo.gd.
+
+## Release 0.34 playtest and fixes (2026-12-05, polish thread)
+- tools/playtest.gd: a fixed playtest route through the real game in a SceneTree (real timers, paced enemy moves, battle animations), your side played by the Hard AI, a screenshot of each new screen: `xvfb-run -a godot --path . --audio-driver Dummy -s tools/playtest.gd -- [phone] [out=<dir>] [only=oldsave,tutorial,menus,codex,duo,beyond] [old=<folder of older saves>]`. Steps: the guided tutorial, every main screen, every Codex tab, a base adventure with two curses and a duo (reports boss loot), an adventure with a Worlds Beyond champion, and with old= an older version's saves (profile plus a run left mid-battle) resumed and played out. Ends with "playtest: N errors" (exit code).
+- Fixed from it and the bug hunter: the battle top bar's title, chips and seed now sit in a clipped box (an enemy effect chip made the bar wider than a 1280 window, pushing the Pass column off screen); the Cadence "Next beat" chip only shows for decks with Cadence cards; main.missing_content builds derived card ids (cards with items) before calling them missing, so a saved run with a card item resumes after a restart; the studio drops a selection whose entry a reload took away (playtest of a bundled pack card, Menu, Studio).
+- Android: phone pictures are now cards 256 px, relics/items 288, powers 224, quality 0.65 (main built a 108 MiB APK with the Worlds Beyond art; now 87 MiB).
+- Tests: tests/suites/bug_sweep2.gd.

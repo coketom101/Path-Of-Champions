@@ -68,6 +68,7 @@ func _share_names():
 func show():
 	ui.screen = "studio"
 	_names_cache = {}
+	_resync()   # a reload (playtest, save) can take away the entry that was open, e.g. a bundled pack card
 	_share_names()
 	ui._clear_screen()
 	var page = VBoxContainer.new()
@@ -482,7 +483,8 @@ func go_back():
 func _can_playtest():
 	if kind == "champions":
 		return selected != "" and model.is_custom(kind, selected) and champ.kit.check(selected)["errors"].is_empty()
-	return selected != "" and kind in ["encounters", "cards", "adventures"] and model.validate_entry(kind, model.get_entry(kind, selected)).is_empty()
+	var entry = model.get_entry(kind, selected) if selected != "" else null
+	return entry != null and kind in ["encounters", "cards", "adventures"] and model.validate_entry(kind, entry).is_empty()
 
 # Encounters start as they are; a card gets a quick test battle with 6 copies in a basic deck.
 func on_playtest():

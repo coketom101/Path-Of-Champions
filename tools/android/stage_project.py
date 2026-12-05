@@ -25,10 +25,11 @@ TEXTURE_IMPORT = ('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n
                   'compress/mode=%d\ncompress/lossy_quality=%s\nmipmaps/generate=false\nprocess/fix_alpha_border=true\n'
                   'detect_3d/compress_to=0\n')
 LOSSLESS_KINDS = {"keywords"}
-# Widest picture each art kind needs on a phone. Cards match CardWidget.SMALL_ART_WIDTH, so hand and board cards need
-# no resize on the phone (big previews are a little softer); this keeps the APK well under 100 MB.
-MOBILE_WIDTH = {"cards": 352, "relics": 320, "powers": 256, "items": 320, "adventures": 960, "backgrounds": 1280}
-WEBP_QUALITY = 70          # Godot's lossy import quality is WEBP_QUALITY / 100
+# Widest picture each art kind needs on a phone. Hand and board cards show card art well under 256 px wide on a phone
+# (big previews are a little softer). 0.34: 1494 card pictures at 352 px made a 108 MiB APK; 256 px and quality 0.65
+# keep it well under 100 MB.
+MOBILE_WIDTH = {"cards": 256, "relics": 288, "powers": 224, "items": 288, "adventures": 960, "backgrounds": 1280}
+WEBP_QUALITY = 65          # Godot's lossy import quality is WEBP_QUALITY / 100
 PACK_IMAGE_LIMIT = 640
 
 
