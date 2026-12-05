@@ -8,6 +8,7 @@ const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const Goals = preload("res://src/progression/goals.gd")
 const Rng = preload("res://src/engine/rng.gd")
 const World = preload("res://src/adventure/world.gd")
+const RunExtras = preload("res://src/adventure/run_extras.gd")
 const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world"]
 
 var db
@@ -253,7 +254,37 @@ func finish(run_state):
 	var pbest = r.get("period_best", {})
 	if pbest.is_empty() or _score(result) > _score(pbest):
 		r["period_best"] = result
+	_add_score(mode_id, run_state, result)
 	return result
+
+# ---------- high scores ----------
+# Every finished mode run scores points (RunExtras.score); each mode keeps its best TABLE_SIZE on the profile
+# ("scores": newest first among equals), with the date key of seeded modes so the table can show today's runs.
+const TABLE_SIZE = 10
+
+func _add_score(mode_id, run_state, result):
+	var r = record(mode_id)
+	var entry = {"score": RunExtras.score(db, run_state), "key": str(r.get("key", "")), "won": result["won"],
+		"battles": result["battles"], "floor": result["floor"], "champion": result["champion"], "second": result["second"],
+		"heat": int(run_state.get("heat", 0)), "curses": run_state.get("curses", []).duplicate(),
+		"secrets": run_state.get("secret_bosses", []).size(), "played": int(r.get("played", 0))}
+	var table = r.get("scores", []).duplicate()
+	var at = table.size()
+	for i in range(table.size()):
+		if entry["score"] > int(table[i].get("score", 0)):
+			at = i
+			break
+	table.insert(at, entry)
+	r["scores"] = table.slice(0, TABLE_SIZE)
+	result["score"] = entry["score"]
+	result["rank"] = at + 1 if at < TABLE_SIZE else 0
+
+# The table, best first: all of it, or only the runs of one period (a date key) when `key` is set.
+func high_scores(mode_id, key = ""):
+	var table = record(mode_id).get("scores", [])
+	if key == "":
+		return table
+	return table.filter(func(e): return str(e.get("key", "")) == key)
 
 static func _score(r):
 	return int(r.get("floor", 1)) * 1000 + (500 if r.get("won", false) else 0) + int(r.get("battles", 0))

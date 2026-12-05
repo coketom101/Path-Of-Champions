@@ -2,7 +2,7 @@ extends RefCounted
 # Content studio data model: the player's own pack ("custom"), with undo/redo, duplication, search,
 # validation, saving, and import/export. No UI here, so everything is testable headlessly.
 const Validator = preload("res://src/content/validator.gd")
-const KINDS = ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests"]
+const KINDS = ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures", "economy", "quests", "curses", "duos"]
 const PACK_ID = "custom"
 const MAX_UNDO = 100
 
@@ -124,6 +124,11 @@ static func template(kind):
 		"economy":
 			return {"name": "New Reward Profile", "multiplier": 1, "wild_fragment_substitute": true, "per_battle_win": {"fragments": 2},
 				"default_rewards": {"win": {"fragments": 10, "gemstones": 15}, "loss": {"fragments": 2}}, "adventure_rewards": {}}
+		"curses":
+			return {"name": "New Curse", "text": "Enemies have 3 more Nexus health.", "heat": 1, "mutators": {"enemy_nexus": 3}}
+		"duos":
+			return {"name": "New Duo", "text": "Two champions travel together.", "champions": ["base:champ_veyra", "base:champ_kael"],
+				"start": {"nexus": 2}, "priority": 100}
 		"quests":
 			return {"name": "New Quest", "text": "Win 3 battles in adventures.", "period": "daily", "stat": "battles_won", "target": 3,
 				"reward": {"legend_xp": 50, "gemstones": 20}}

@@ -13,7 +13,7 @@ const CardView = preload("res://src/ui/card_view.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const KIND_LABELS = {"cards": "Cards", "items": "Items", "powers": "Powers", "relics": "Relics", "decks": "Decks", "encounters": "Battles", "champions": "Champions",
-	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests"}
+	"constellations": "Stars", "adventures": "Maps", "economy": "Rewards", "quests": "Quests", "curses": "Curses", "duos": "Duos"}
 const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const AdventureStructure = preload("res://src/adventure/adventure_structure.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
@@ -253,6 +253,10 @@ func _editor_panel(cols):
 			_economy_form(form)
 		"quests":
 			_quest_form(form)
+		"curses":
+			_curse_form(form)
+		"duos":
+			_duo_form(form)
 
 func _preview_panel(cols):
 	var panel = PanelContainer.new()
@@ -1876,6 +1880,111 @@ func _quest_form(form):
 	d["reward"] = rw
 	_int_opt(form, "Legend XP", rw, "legend_xp", 0, 100000)
 	_bundle_editor(form, d, "reward", true)
+
+# ---------- curses and duos (src/adventure/run_extras.gd) ----------
+func _signed(form, label, d, key, lo, hi):
+	var spin = _int_opt(form, label, d, key, lo, hi)
+	return spin
+
+func _sub(d, key):
+	if typeof(d.get(key)) != TYPE_DICTIONARY:
+		d[key] = {}
+	return d[key]
+
+func _drop_empty(d, keys):
+	for k in keys:
+		if typeof(d.get(k)) == TYPE_DICTIONARY and d[k].is_empty():
+			d.erase(k)
+
+func _curse_form(form):
+	var d = working
+	_section(form, "CURSE")
+	_text(form, "Id", d, "id")
+	_text(form, "Name", d, "name")
+	_text(form, "Text", d, "text")
+	_int(form, "Heat (1-5)", d, "heat", 1, 5)
+	_text(form, "Group (can't combine)", d, "group")
+	if str(d.get("group", "")) == "":
+		d.erase("group")
+	_int_opt(form, "Unlock: adventures won", _sub(d, "unlock"), "adventures_won", 0, 999)
+	ui._add_label(form, "Each point of heat adds to the run's rewards (Rewards tab, curses block). Players pick curses before a run.", 12, UITheme.FAINT)
+	_section(form, "EVERY BATTLE")
+	var mut = _sub(d, "mutators")
+	_id_list(form, "Enemy powers", mut, "enemy_powers", _ids_of("powers"), false, "powers")
+	_id_list(form, "Your powers", mut, "player_powers", _ids_of("powers"), false, "powers")
+	if mut.get("enemy_powers", []).is_empty():
+		mut.erase("enemy_powers")
+	if mut.get("player_powers", []).is_empty():
+		mut.erase("player_powers")
+	_signed(form, "Enemy Nexus", mut, "enemy_nexus", -20, 50)
+	_enum(form, "Enemy AI level", [""] + Vocab.AI_LEVELS, mut, "ai_level", "(unchanged)")
+	_section(form, "RUN START")
+	var st = _sub(d, "start")
+	for k in Vocab.CURSE_START:
+		_signed(form, k.capitalize(), st, k, -99, 99)
+	_section(form, "ON THE ROAD")
+	var rn = _sub(d, "run")
+	_signed(form, "Shop and trader prices %", rn, "price_percent", -100, 500)
+	_signed(form, "Healing %", rn, "heal_percent", -100, 500)
+	_signed(form, "Reward options", rn, "reward_options", -3, 3)
+	_drop_empty(d, ["unlock", "start", "run"])
+
+const DUO_RULES = ["pair", "same region", "same playstyle", "two playstyles", "any pair"]
+
+func _duo_form(form):
+	var d = working
+	_section(form, "DUO BONUS")
+	_text(form, "Id", d, "id")
+	_text(form, "Name", d, "name")
+	_text(form, "Text", d, "text")
+	_int_opt(form, "Priority (best match wins)", d, "priority", 0, 1000)
+	var rule = "pair" if d.has("champions") else "any pair"
+	var m = d.get("match", {})
+	if typeof(m) == TYPE_DICTIONARY:
+		if m.get("same", "") == "region":
+			rule = "same region"
+		elif m.get("same", "") == "playstyle":
+			rule = "same playstyle"
+		elif m.has("styles"):
+			rule = "two playstyles"
+	var row = _row(form, "Who gets it")
+	_option(row, DUO_RULES, rule, func(v):
+		d.erase("champions")
+		d.erase("match")
+		match v:
+			"pair":
+				var ids = _ids_of("champions")
+				d["champions"] = [ids[0], ids[1] if ids.size() > 1 else ids[0]]
+			"same region":
+				d["match"] = {"same": "region"}
+			"same playstyle":
+				d["match"] = {"same": "playstyle"}
+			"two playstyles":
+				d["match"] = {"styles": ["aggro", "control"]}
+			_:
+				d["match"] = {"any": true}
+		commit())
+	if d.has("champions") and typeof(d["champions"]) == TYPE_ARRAY and d["champions"].size() == 2:
+		for i in range(2):
+			var r = _row(form, "Champion %d" % (i + 1))
+			_option(r, _ids_of("champions"), d["champions"][i], func(v):
+				d["champions"][i] = v
+				commit())
+	elif typeof(m) == TYPE_DICTIONARY and m.has("styles"):
+		var styles = ["aggro", "midrange", "control", "combo", "tempo", "ramp"]
+		for i in range(2):
+			var r = _row(form, "Playstyle %d" % (i + 1))
+			_option(r, styles, m["styles"][i], func(v):
+				m["styles"][i] = v
+				commit())
+	_section(form, "BONUS")
+	_id_list(form, "Powers", d, "powers", _ids_of("powers"), false, "powers")
+	if d.get("powers", []).is_empty():
+		d.erase("powers")
+	var st = _sub(d, "start")
+	for k in Vocab.CURSE_START:
+		_signed(form, k.capitalize(), st, k, -50, 200)
+	_drop_empty(d, ["start"])
 
 func _quest_regions():
 	var out = []

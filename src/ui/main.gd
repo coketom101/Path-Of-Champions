@@ -13,6 +13,7 @@ const Progression = preload("res://src/progression/progression.gd")
 const Goals = preload("res://src/progression/goals.gd")
 const Vault = preload("res://src/progression/vault.gd")
 const Modes = preload("res://src/adventure/modes.gd")
+const RunExtras = preload("res://src/adventure/run_extras.gd")
 const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
@@ -224,7 +225,8 @@ func show_menu():
 
 # ---------- adventure flow ----------
 # `who` is a champion id (normal play) or a deck id (tests and sandbox).
-func start_adventure(adventure_id, who, seed_value = -1):
+# `second`: a partner champion (duo, src/adventure/run_extras.gd); `curses`: curse ids picked for this run.
+func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = []):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	if saves.load_run(PROFILE) != null:
@@ -243,12 +245,18 @@ func start_adventure(adventure_id, who, seed_value = -1):
 		message = "That champion can't take this adventure."
 		menus.show_adventures()
 		return
+	var why_partner = _why_not_partner(who, second)
+	if why_partner != "":
+		message = why_partner
+		menus.show_adventures()
+		return
 	run = AdventureRun.new(db)
 	if db.champions.has(who):
-		run.start(adventure_id, who, seed_value, progression.start_bonuses(who), progression.equipped_relics(who))
+		run.start(adventure_id, who, seed_value, progression.start_bonuses(who), progression.equipped_relics(who), "", _run_extras(second, curses))
 		run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
 	else:
 		run.start(adventure_id, who, seed_value)
+	_pay_curses()
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "card"))   # items on one card or every copy
 	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))
@@ -279,8 +287,33 @@ func mode_champions(mode_id):
 	var unlocked = db.champions.keys().filter(func(id): return progression.is_unlocked(id))
 	return modes.champion_offers(mode_id, local_now(), unlocked)
 
+# A partner must be another unlocked champion ("" = no partner).
+func _why_not_partner(who, second):
+	if second == "":
+		return ""
+	if not db.champions.has(second) or second == who or not db.champions.has(who):
+		return "Choose two different champions."
+	if not progression.is_unlocked(second):
+		return progression.why_locked(second)
+	return ""
+
+# Run options for AdventureRun.start: the partner and the curses the player may take.
+func _run_extras(second, curses):
+	var out = {}
+	if second != "":
+		out["second"] = second
+	var ok = RunExtras.valid_curses(db, curses, int(profile.get("adventures", {}).get("won", 0)))
+	if not ok.is_empty():
+		out["curses"] = ok
+	return out
+
+# Curses pay gold per battle won from the reward profile (economy "curses").
+func _pay_curses():
+	if run != null and run.heat() > 0:
+		run.state["curse_gold"] = RunExtras.gold_per_win(run.heat(), progression.economy().get("curses", {}))
+
 # Starts a game mode run: the mode builds a generated map (seeded by the date for daily and weekly).
-func start_mode(mode_id, who, seed_value = -1, second = ""):
+func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	if saves.load_run(PROFILE) != null:
@@ -309,6 +342,9 @@ func start_mode(mode_id, who, seed_value = -1, second = ""):
 	var built = modes.build(mode_id, local_now(), seed_value)
 	if kind == "double":
 		built["opts"]["second"] = second
+	var extras = _run_extras("", curses)
+	if extras.has("curses"):
+		built["opts"]["curses"] = extras["curses"]
 	run = AdventureRun.new(db)
 	if db.champions.has(who):
 		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
@@ -317,6 +353,7 @@ func start_mode(mode_id, who, seed_value = -1, second = ""):
 	else:
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
+	_pay_curses()
 	modes.start_attempt(mode_id, local_now())
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "card"))   # items on one card or every copy

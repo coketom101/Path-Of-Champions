@@ -888,7 +888,9 @@
           "y": 1,
           "next": [
             "e1",
-            "e2"
+            "e2",
+            "hidden_trail",
+            "hidden_cache"
           ]
         },
         {
@@ -965,6 +967,87 @@
           "next": [
             "mid1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 7,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "wins": 3
+          },
+          "enemy": {
+            "deck": "base:deck_sennet",
+            "nexus": 14,
+            "powers": [
+              "base:power_thick_hide",
+              "base:secret_trail_warden"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Cinder Pretender",
+          "x": 8,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "wins": 3,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_varek",
+            "nexus": 18,
+            "personality": "aggressive",
+            "powers": [
+              "base:secret_ember_court"
+            ]
+          },
+          "reward": {
+            "gold": 100,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: Beyond the warden's gate a pretender wears a crown of cinders. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 7,
+          "y": 5,
+          "next": [
+            "f1"
+          ],
+          "secret": {
+            "gold": 60
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ],
       "xp": {
@@ -3225,7 +3308,8 @@
           "y": 1,
           "next": [
             "f1",
-            "f2"
+            "f2",
+            "hidden_cache"
           ],
           "enemy": {
             "deck": "base:starter_lio",
@@ -3253,7 +3337,8 @@
           "y": 0,
           "next": [
             "g1",
-            "wf_event"
+            "wf_event",
+            "hidden_trail"
           ],
           "heal": 10
         },
@@ -3265,7 +3350,8 @@
           "y": 2,
           "next": [
             "g1",
-            "wf_event"
+            "wf_event",
+            "hidden_trail"
           ],
           "enemy": {
             "nexus": 8,
@@ -3380,6 +3466,111 @@
           "next": [
             "h1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 8,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "flawless": 1
+          },
+          "enemy": {
+            "nexus": 11,
+            "powers": [
+              "base:secret_trail_warden"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:apprentice_smith",
+              "base:apprentice_smith",
+              "base:apprentice_smith",
+              "base:quench",
+              "base:quench",
+              "base:quench",
+              "base:hearthsteel_hammer",
+              "base:hearthsteel_hammer",
+              "base:hearthsteel_hammer",
+              "base:hearth_smith",
+              "base:hearth_smith",
+              "base:iron_edge",
+              "base:iron_edge",
+              "base:iron_edge",
+              "base:oath_plate",
+              "base:oath_plate",
+              "base:oathstone_golem",
+              "base:oathstone_golem",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Clockless Saint",
+          "x": 9,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "flawless": 1,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_lio",
+            "nexus": 18,
+            "personality": "combo",
+            "powers": [
+              "base:secret_glass_choir"
+            ]
+          },
+          "reward": {
+            "gold": 110,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: Below the last gear, a saint who stopped every clock but her own. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 7,
+          "y": 5,
+          "next": [
+            "g1",
+            "wf_event"
+          ],
+          "secret": {
+            "nexus": 16
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ],
       "xp": {
@@ -4339,7 +4530,8 @@
           "y": 1,
           "next": [
             "g1",
-            "g2"
+            "g2",
+            "hidden_cache"
           ],
           "enemy": {
             "deck": "base:starter_mirela",
@@ -4367,7 +4559,8 @@
           "y": 0,
           "next": [
             "h1",
-            "h2"
+            "h2",
+            "hidden_trail"
           ],
           "enemy": {
             "nexus": 9,
@@ -4412,7 +4605,8 @@
           "y": 2,
           "next": [
             "h1",
-            "h2"
+            "h2",
+            "hidden_trail"
           ]
         },
         {
@@ -4526,6 +4720,112 @@
             "d2",
             "wf_trader"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 9,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "heat": 3
+          },
+          "enemy": {
+            "nexus": 12,
+            "powers": [
+              "base:power_thick_hide",
+              "base:secret_trail_warden"
+            ],
+            "personality": "aggressive",
+            "cards": [
+              "base:gluttonous_grub",
+              "base:gluttonous_grub",
+              "base:gluttonous_grub",
+              "base:feast",
+              "base:feast",
+              "base:feast",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:leech",
+              "base:leech",
+              "base:leech",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:bolt",
+              "base:bolt",
+              "base:bolt",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Crown Beneath",
+          "x": 10,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "heat": 3,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_corvin",
+            "nexus": 20,
+            "personality": "boss",
+            "powers": [
+              "base:secret_hollow_crown"
+            ]
+          },
+          "reward": {
+            "gold": 120,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: Only those who walk the rift under a curse find the throne under the throne. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 8,
+          "y": 5,
+          "next": [
+            "h1",
+            "h2"
+          ],
+          "secret": {
+            "gold": 80
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ],
       "xp": {
@@ -5365,7 +5665,8 @@
           "y": 1,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "hidden_cache"
           ],
           "enemy": {
             "deck": "base:starter_varek",
@@ -5605,7 +5906,8 @@
           "x": 10,
           "y": 1,
           "next": [
-            "j1"
+            "j1",
+            "hidden_trail"
           ],
           "shop": {
             "cards": 3,
@@ -5696,6 +5998,114 @@
           "next": [
             "g1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 11,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "elites": 1,
+            "wins": 7
+          },
+          "enemy": {
+            "nexus": 13,
+            "powers": [
+              "base:power_thick_hide",
+              "base:secret_trail_warden"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Last Ember",
+          "x": 12,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "elites": 1,
+            "wins": 7,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_sefa",
+            "nexus": 22,
+            "personality": "boss",
+            "powers": [
+              "base:secret_ember_court"
+            ]
+          },
+          "reward": {
+            "gold": 150,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: When the keep has burned out, one ember still refuses to die. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 5,
+          "y": 5,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "secret": {
+            "nexus": 18
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ],
       "xp": {
@@ -6596,7 +7006,9 @@
           "y": 1,
           "next": [
             "e1",
-            "e2"
+            "e2",
+            "hidden_trail",
+            "hidden_cache"
           ]
         },
         {
@@ -6673,6 +7085,87 @@
           "next": [
             "mid1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 7,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "flawless": 2
+          },
+          "enemy": {
+            "deck": "base:deck_sennet",
+            "nexus": 14,
+            "powers": [
+              "base:power_thick_hide",
+              "base:secret_trail_warden"
+            ],
+            "personality": "midrange"
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Cinder Pretender, Crowned",
+          "x": 8,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "flawless": 2,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_varek",
+            "nexus": 18,
+            "personality": "boss",
+            "powers": [
+              "base:secret_ember_court"
+            ]
+          },
+          "reward": {
+            "gold": 100,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: The pretender has found a real crown. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 7,
+          "y": 5,
+          "next": [
+            "f1"
+          ],
+          "secret": {
+            "gold": 90
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ],
       "xp": {
@@ -7534,7 +8027,8 @@
           "y": 1,
           "next": [
             "d1",
-            "d2"
+            "d2",
+            "hidden_cache"
           ],
           "enemy": {
             "deck": "base:starter_varek",
@@ -7774,7 +8268,8 @@
           "x": 10,
           "y": 1,
           "next": [
-            "j1"
+            "j1",
+            "hidden_trail"
           ],
           "shop": {
             "cards": 3,
@@ -7897,6 +8392,112 @@
           "next": [
             "g1"
           ]
+        },
+        {
+          "id": "hidden_trail",
+          "type": "elite",
+          "name": "Hidden Trail",
+          "x": 11,
+          "y": 5,
+          "next": [
+            "hidden_boss"
+          ],
+          "secret": {
+            "heat": 4
+          },
+          "enemy": {
+            "nexus": 13,
+            "powers": [
+              "base:power_thick_hide",
+              "base:secret_trail_warden"
+            ],
+            "personality": "midrange",
+            "cards": [
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:dominion_recruiter",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:spend_the_ranks",
+              "base:legion_muster",
+              "base:legion_muster",
+              "base:war_camp",
+              "base:war_camp",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:mourner",
+              "base:mourner",
+              "base:horror",
+              "base:horror",
+              "base:warcry",
+              "base:warcry",
+              "base:bolt",
+              "base:bolt",
+              "base:shieldbearer",
+              "base:shieldbearer"
+            ]
+          },
+          "reward": {
+            "gold": 40,
+            "choose": "power",
+            "min_rarity": "epic"
+          },
+          "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+        },
+        {
+          "id": "hidden_boss",
+          "type": "boss",
+          "name": "The Last Ember, Rekindled",
+          "x": 12,
+          "y": 5,
+          "next": [],
+          "secret": {
+            "heat": 4,
+            "visited": [
+              "hidden_trail"
+            ]
+          },
+          "secret_boss": true,
+          "enemy": {
+            "deck": "base:starter_sefa",
+            "nexus": 22,
+            "personality": "boss",
+            "powers": [
+              "base:secret_hollow_crown"
+            ]
+          },
+          "reward": {
+            "gold": 150,
+            "choose": "relic",
+            "min_rarity": "epic",
+            "then": {
+              "choose": "power",
+              "min_rarity": "legendary"
+            }
+          },
+          "description": "Secret boss: Only the most cursed of travellers see the ember flare again. Beat it for an epic relic and a legendary power."
+        },
+        {
+          "id": "hidden_cache",
+          "type": "treasure",
+          "name": "Hidden Cache",
+          "x": 5,
+          "y": 5,
+          "next": [
+            "e1",
+            "e2"
+          ],
+          "secret": {
+            "nexus": 18
+          },
+          "reward": {
+            "gold": 50,
+            "choose": "power",
+            "min_rarity": "rare"
+          },
+          "tier": "epic",
+          "description": "A cache someone hid off the road. It appeared because you met its condition."
         }
       ],
       "xp": {

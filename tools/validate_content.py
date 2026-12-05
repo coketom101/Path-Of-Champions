@@ -14,7 +14,7 @@ MAX_COPIES = 3
 STARTER_MIN, STARTER_MAX = 10, 40
 NODE_TYPES = {"encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
               "upgrade", "removal", "treasure", "trader"}
-SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited", "flags", "hint"}
+SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited", "flags", "hint", "wins", "flawless", "heat", "duo"}
 STOP_TIERS = {"common", "rare", "epic"}
 TRADER_SERVICES = {"reroll", "revive", "heal", "max_nexus", "power", "item", "sell_card", "cut_card", "copy_card",
                    "trade_power", "burden_ware"}
@@ -456,6 +456,80 @@ def validate_marks(marks, power_ids):
         errs += _bundle_errs(f"{mid} cost", m.get("cost", {}))
     return errs
 
+CURSE_FIELDS = {"id", "name", "text", "heat", "group", "mutators", "start", "run", "unlock"}
+CURSE_MUTATORS = {"enemy_powers", "player_powers", "enemy_nexus", "ai_level"}
+CURSE_START = {"nexus", "gold", "rerolls", "revives"}
+CURSE_RUN = {"price_percent", "heal_percent", "reward_options"}
+CURSE_PAY = {"reward_percent_per_heat", "max_reward_percent", "gold_per_win_per_heat", "partner_xp_percent"}
+
+def validate_curses(curses, power_ids):
+    """Curses (src/adventure/run_extras.gd): optional run mutators with heat that raises rewards."""
+    errs, ids = [], set()
+    for c in curses:
+        cid = c.get("id", "?")
+        if cid in ids:
+            errs.append(f"duplicate curse {cid}")
+        ids.add(cid)
+        errs += [f"{cid}: unknown field {k}" for k in c if k not in CURSE_FIELDS]
+        if not c.get("name") or not isinstance(c.get("text", ""), str) or not c.get("text"):
+            errs.append(f"{cid}: needs a name and text")
+        if not isinstance(c.get("heat"), int) or not 1 <= c["heat"] <= 5:
+            errs.append(f"{cid}: heat must be 1 to 5")
+        mut = c.get("mutators", {})
+        errs += [f"{cid}: unknown mutator {k}" for k in mut if k not in CURSE_MUTATORS]
+        for k in ("enemy_powers", "player_powers"):
+            errs += [f"{cid}: unknown power {x}" for x in mut.get(k, []) if x not in power_ids]
+        if mut.get("ai_level", "normal") not in ("easy", "normal", "hard"):
+            errs.append(f"{cid}: ai_level must be easy, normal or hard")
+        if not isinstance(mut.get("enemy_nexus", 0), int) or not -20 <= mut.get("enemy_nexus", 0) <= 50:
+            errs.append(f"{cid}: enemy_nexus must be -20 to 50")
+        for part, keys, lo, hi in (("start", CURSE_START, -999, 999), ("run", CURSE_RUN, -100, 500)):
+            for k, v in c.get(part, {}).items():
+                if k not in keys:
+                    errs.append(f"{cid}: unknown {part} change {k}")
+                elif not isinstance(v, int) or not lo <= v <= hi:
+                    errs.append(f"{cid}: {part} {k} must be a whole number from {lo} to {hi}")
+        un = c.get("unlock", {})
+        errs += [f"{cid}: unlock only knows adventures_won" for k in un if k != "adventures_won"]
+        if not any(c.get(k) for k in ("mutators", "start", "run")):
+            errs.append(f"{cid}: a curse needs mutators, start or run changes")
+    return errs
+
+DUO_FIELDS = {"id", "name", "text", "champions", "match", "powers", "start", "priority"}
+
+def validate_duos(duos, power_ids, champ_ids):
+    """Duo bonuses (src/adventure/run_extras.gd): a named pair or a rule, with powers and start changes."""
+    errs, ids = [], set()
+    for d in duos:
+        did = d.get("id", "?")
+        if did in ids:
+            errs.append(f"duplicate duo {did}")
+        ids.add(did)
+        errs += [f"{did}: unknown field {k}" for k in d if k not in DUO_FIELDS]
+        if not d.get("name"):
+            errs.append(f"{did}: needs a name")
+        pair, match = d.get("champions"), d.get("match")
+        if (pair is None) == (match is None):
+            errs.append(f"{did}: needs either champions (a pair) or match (a rule)")
+        if pair is not None:
+            if not isinstance(pair, list) or len(pair) != 2 or pair[0] == pair[1]:
+                errs.append(f"{did}: champions must be two different champions")
+            else:
+                errs += [f"{did}: unknown champion {x}" for x in pair if champ_ids and x not in champ_ids]
+        if match is not None:
+            ok = isinstance(match, dict) and len(match) == 1 and (
+                match.get("same") in ("region", "playstyle") or match.get("any") is True or
+                (isinstance(match.get("styles"), list) and len(match["styles"]) == 2 and all(isinstance(x, str) for x in match["styles"])))
+            if not ok:
+                errs.append(f"{did}: match must be {{same: region|playstyle}}, {{styles: [a, b]}} or {{any: true}}")
+        errs += [f"{did}: unknown power {x}" for x in d.get("powers", []) if x not in power_ids]
+        for k, v in d.get("start", {}).items():
+            if k not in CURSE_START or not isinstance(v, int) or not -50 <= v <= 200:
+                errs.append(f"{did}: start {k} must be nexus, gold, rerolls or revives, -50 to 200")
+        if not isinstance(d.get("priority", 0), int) or not 0 <= d.get("priority", 0) <= 1000:
+            errs.append(f"{did}: priority must be 0 to 1000")
+    return errs
+
 def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), adv_ids=frozenset()):
     aid = adv.get("id", "?")
     errs = []
@@ -819,6 +893,9 @@ def validate_economy_extras(economy):
             errs.append(f"{eid}: revive_full_health must be true or false")
         if eco.get("item_scope", "card") not in ("card", "all_copies"):
             errs.append(f"{eid}: item_scope must be card or all_copies")
+        cu = eco.get("curses", {})
+        errs += [f"{eid}: curses unknown field {k}" for k in cu if k not in CURSE_PAY]
+        errs += [f"{eid}: curses {k} must be 0 to 1000" for k, v in cu.items() if not isinstance(v, int) or not 0 <= v <= 1000]
         cb = eco.get("comeback", {})
         errs += [f"{eid}: comeback unknown field {k}" for k in cb if k not in ("max_wins", "count", "rarity", "rerolls")]
         if cb.get("rarity", "common") not in RARITIES:
@@ -921,6 +998,8 @@ def validate_pack(pack):
     errors += validate_journeys(opt("journeys"), opt("adventures"), {c["id"] for c in opt("champions")})
     errors += validate_marks(opt("marks"), {p["id"] for p in load(pack, "powers")["powers"]})
     errors += validate_relic_sets(opt("relic_sets"), {r["id"] for r in opt("relics")}, load(pack, "powers")["powers"])
+    errors += validate_curses(opt("curses"), {p["id"] for p in load(pack, "powers")["powers"]})
+    errors += validate_duos(opt("duos"), {p["id"] for p in load(pack, "powers")["powers"]}, {c["id"] for c in opt("champions")})
     errors += validate_stops(opt("stops"), cards, {d["id"] for d in load(pack, "decks")["decks"]},
                              {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")}, items)
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),

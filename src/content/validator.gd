@@ -112,6 +112,10 @@ func validate(kind, entry, extra = {}) -> Array:
 			_relic_set(entry, extra)
 		"journeys":
 			_journey(entry, extra)
+		"curses":
+			_curse(entry, extra)
+		"duos":
+			_duo(entry, extra)
 		"keywords":
 			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
 			if typeof(entry.get("text")) != TYPE_STRING:
@@ -1101,6 +1105,77 @@ func _services(list, w, extra):
 			_err(sw + ": unknown target")
 
 # Stops library (stops.json): the tier table, traders and library events.
+# Curses and duos (src/adventure/run_extras.gd).
+func _curse(c, extra):
+	for k in c:
+		if not Vocab.CURSE_FIELDS.has(k):
+			_err("unknown field " + str(k))
+	if typeof(c.get("text")) != TYPE_STRING or c.get("text", "") == "":
+		_err("needs text")
+	if not _int_range(c.get("heat"), 1, 5):
+		_err("heat must be 1 to 5")
+	var mut = c.get("mutators", {})
+	if typeof(mut) != TYPE_DICTIONARY:
+		_err("mutators must be an object")
+		mut = {}
+	for k in mut:
+		if not Vocab.CURSE_MUTATORS.has(k):
+			_err("unknown mutator " + str(k))
+	for k in ["enemy_powers", "player_powers"]:
+		for id in _ids_list(mut.get(k, []), k):
+			if not _has(null, id, extra, "powers") and not _has(null, id, extra, "relics"):
+				_err("unknown power " + str(id))
+	if not Vocab.AI_LEVELS.has(mut.get("ai_level", "normal")):
+		_err("ai_level must be easy, normal or hard")
+	if not _int_range(mut.get("enemy_nexus", 0), -20, 50):
+		_err("enemy_nexus must be -20 to 50")
+	for part in ["start", "run"]:
+		var keys = Vocab.CURSE_START if part == "start" else Vocab.CURSE_RUN
+		var d = c.get(part, {})
+		if typeof(d) != TYPE_DICTIONARY:
+			_err(part + " must be an object")
+			continue
+		for k in d:
+			if not keys.has(k):
+				_err("unknown %s change %s" % [part, k])
+			elif not _int_range(d[k], -999 if part == "start" else -100, 999 if part == "start" else 500):
+				_err("%s %s is out of range" % [part, k])
+	for k in c.get("unlock", {}):
+		if k != "adventures_won" or not _int_range(c["unlock"][k], 0, 999):
+			_err("unlock only knows adventures_won (0-999)")
+	if c.get("mutators", {}).is_empty() and c.get("start", {}).is_empty() and c.get("run", {}).is_empty():
+		_err("a curse needs mutators, start or run changes")
+
+func _duo(d, extra):
+	for k in d:
+		if not Vocab.DUO_FIELDS.has(k):
+			_err("unknown field " + str(k))
+	var has_pair = d.has("champions")
+	if has_pair == d.has("match"):
+		_err("needs either champions (a pair) or match (a rule)")
+	if has_pair:
+		var pair = d["champions"]
+		if typeof(pair) != TYPE_ARRAY or pair.size() != 2 or pair[0] == pair[1]:
+			_err("champions must be two different champions")
+		else:
+			for id in pair:
+				if not _has(null, id, extra, "champions"):
+					_err("unknown champion " + str(id))
+	if d.has("match"):
+		var m = d["match"]
+		var ok = typeof(m) == TYPE_DICTIONARY and m.size() == 1 and (["region", "playstyle"].has(m.get("same", "")) or m.get("any", false) == true \
+			or (typeof(m.get("styles")) == TYPE_ARRAY and m["styles"].size() == 2))
+		if not ok:
+			_err("match must be {same: region|playstyle}, {styles: [a, b]} or {any: true}")
+	for id in _ids_list(d.get("powers", []), "powers"):
+		if not _has(null, id, extra, "powers") and not _has(null, id, extra, "relics"):
+			_err("unknown power " + str(id))
+	for k in d.get("start", {}):
+		if not Vocab.CURSE_START.has(k) or not _int_range(d["start"][k], -50, 200):
+			_err("start %s must be nexus, gold, rerolls or revives, -50 to 200" % k)
+	if not _int_range(d.get("priority", 0), 0, 1000):
+		_err("priority must be 0 to 1000")
+
 func _stop(e, extra):
 	var kind = e.get("kind", "")
 	if not Vocab.STOP_KINDS.has(kind):
