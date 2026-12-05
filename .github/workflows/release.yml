@@ -143,6 +143,45 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+  store:
+    name: Microsoft Store package
+    needs: [windows]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+          sparse-checkout: |
+            tools/windows
+            assets/icon.png
+            src/ui/main.gd
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-windows
+          path: dist
+      - run: python -m pip install pillow
+      - name: Pack the Store upload and smoke-test an installed copy
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          Get-ChildItem dist -Filter *.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath unzipped }
+          $game = (Get-ChildItem unzipped -Directory | Select-Object -First 1).FullName
+          Push-Location repo
+          & tools/windows/msix/build_msix.ps1 -GameDir $game -OutDir ../msix -Version $env:VERSION -TestInstall
+          Pop-Location
+      # Not attached to the GitHub Release (an unsigned MSIX does not install): upload it in Partner Center.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-msix-${{ inputs.version }}
+          path: |
+            msix/*-store.msix
+            msix/msix_smoke_output.txt
+          if-no-files-found: warn
+          retention-days: 30
+
   scan:
     name: Defender scan
     needs: [windows, android]

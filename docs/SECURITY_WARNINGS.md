@@ -51,7 +51,7 @@ Researched 2026-12-05; prices and rules change, so check the linked pages before
 ## Options that need an account or money (Thomas decides)
 
 Windows:
-1. **Microsoft Store (free).** Individual developer accounts cost nothing (ID and selfie check). Store apps are
+1. **Microsoft Store (free). Chosen by Thomas on 2026-12-05; steps in docs/MICROSOFT_STORE.md.** Individual developer accounts cost nothing (ID and selfie check). Store apps are
    MSIX packages that Microsoft re-signs, so they install with no SmartScreen or virus warning and update by
    themselves. Needs: an MSIX package built in CI (makeappx on a windows runner), Store listing text, an age rating
    questionnaire, and the new game name (a name close to "Path of Champions" would likely be refused).

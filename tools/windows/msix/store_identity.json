@@ -1,0 +1,9 @@
+{
+	"_comment": "Microsoft Store identity for the MSIX package. Copy the three values from Partner Center > the app > Product management > Product identity. Empty values build a test package (identity Realmsworn.Test, publisher CN=RealmswornTest) that CI signs with a throwaway certificate only to check that it installs and runs. See docs/MICROSOFT_STORE.md.",
+	"identity_name": "",
+	"publisher": "",
+	"publisher_display_name": "",
+	"display_name": "Realmsworn",
+	"description": "A single-player roguelike card adventure. Fully offline.",
+	"background_color": "#14101c"
+}

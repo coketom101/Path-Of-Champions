@@ -1273,3 +1273,7 @@ cosmetics, and a safe undo plus a battle speed option.
   (Microsoft Store free, Certum OSS certificate, Azure not open to UK individuals, Google developer verification).
 - Checked locally: exported exe carries FileVersion 0.34.0.0, product/company names and the icon; neither exe is
   signed.
+- Microsoft Store (Thomas's choice, 2026-12-05): tools/windows/msix/ (make_msix_layout.py, AppxManifest template,
+  store_identity.json, build_msix.ps1) makes the Store upload and a test-signed copy; Build Windows and release.yml
+  install the test copy on a Windows runner and run the smoke test through its app execution alias. Steps for
+  Thomas in docs/MICROSOFT_STORE.md; store_identity.json waits for his Partner Center values.
