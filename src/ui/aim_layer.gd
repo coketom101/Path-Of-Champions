@@ -274,6 +274,7 @@ func _draw_picks():
 		draw_string(font, c + Vector2(-5, 6), str(n + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, COL_HOT)
 
 # ---------- combat outcome preview (combat_preview.gd) ----------
+const MARK_STEP = 66.0   # between two outcome marks set side by side on a wide lane card
 const COL_DIE = Color(1.0, 0.3, 0.28)
 const COL_HURT = Color(1.0, 0.62, 0.35)
 
@@ -291,13 +292,20 @@ func _draw_preview(pv):
 			continue
 		var r = w.get_global_rect()
 		var c = Vector2(r.get_center().x, r.position.y + r.size.y * 0.36) - global_position
-		for mark in marks_for(pv["units"][uid]):
+		var marks = marks_for(pv["units"][uid])
+		# on a wide lane card the marks sit side by side over the top of the picture, clear of its name and text
+		var across = "wide" in w and w.wide and r.size.x >= MARK_STEP * 2.2
+		if across:
+			c = Vector2(r.get_center().x - MARK_STEP * (marks.size() - 1) / 2.0, r.position.y + r.size.y * 0.3) - global_position
+		for mark in marks:
 			if mark[0] == "skull":
 				_skull(c, 20.0)
-				c.y += 30
-				continue
-			_pill(c, mark[1], mark[2], font)
-			c.y += 26
+			else:
+				_pill(c, mark[1], mark[2], font)
+			if across:
+				c.x += MARK_STEP
+			else:
+				c.y += 30 if mark[0] == "skull" else 26
 	for side in range(2):
 		var loss = int(pv["nexus"][side])
 		if loss <= 0 or side >= host.nexus_widgets.size() or not is_instance_valid(host.nexus_widgets[side]):

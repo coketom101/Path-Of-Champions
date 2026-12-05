@@ -1336,3 +1336,35 @@ cosmetics, and a safe undo plus a battle speed option.
 - tools/game_perf.gd times start-up, a bot battle through the real UI and the adventure map. First numbers (same
   headless measure): start-up 1.4-1.7 s (content load about 360 ms, the rest mostly script loading), a battle move
   with its redraw 14-17 ms median and up to 190 ms, map screens 30-90 ms to open. Not acted on in this change.
+
+## Full-art cards in the battle lanes (2026-12-05, thread "Show full art on attacking units")
+Thomas asked (with a Legends of Runeterra screenshot as a layout reference) for units that attack or block to show
+their full art with every detail and keyword icon, while the units waiting on the board stay small. Our own frame
+and icons; nothing copied.
+- Back rows: units are small cards now (main.BOARD_CARD 112x116, was a 148x126 landscape tile): picture, name, Power
+  and Health on the edge facing the centre line, three keyword icons then +n. The back-row band is 128 high (was 148)
+  and each lane band 160 (was 140), so the table is the same height as before.
+- Battle lanes: a unit that steps in becomes a wide full-art card (main.LANE_CARD 240x148; main._tile_info(..., lane)
+  sets info.full_art, CardWidget.wide). The picture fills most of it, with the name over a light veil, big stats on
+  the centre-line edge and a strip with every keyword, status (new drawn icons for Frostbitten, Stunned, Silenced),
+  item and buff on the far edge; icons shrink down to ICON_SIZE_MIN before any is hidden. Its own trim: corner
+  brackets and side studs (gold flourishes for champions). Champions show a gold pip per level gained under their
+  crest (main.champion_level walks the level_up / level_paths chains, so final forms are 3).
+- Many fighters: lane_card_size keeps the height and narrows the cards (six pairs still fit at 1280 and on phones);
+  long names shrink a little before they are cut.
+- Setting "Rules text on fighting units" (Settings > Gameplay, lane_text, off by default) lays two lines of rules
+  text over the lane card's picture; hover / long press still shows the whole card.
+- Picture cut: card art is portrait, so CardWidget.art_focus picks the landscape band with the most to see (row
+  scores on a 32 px copy: detail, colour away from the picture's edges, centre-weighted, pulled towards the top where
+  heads are). Worked out once per picture from the copy made while decoding (also on the worker threads from PR 99),
+  so it works for new themed art and for players' own pictures with no data files. Lane cards use the "small" picture
+  copy (art_width), so stepping into the lane never decodes a full-size picture.
+- Battle effects: death ghosts and level-up flips are drawn as the tile the unit was (small or wide, judged by shape
+  so a hover scale does not matter); keyword looks scale with the tile's shorter side; the fight preview marks
+  (skull, damage, buffs) sit side by side over the top of a wide card. Checked with tools/anim_frames.gd (fight,
+  level_up) at full effects.
+- Tests: tests/suites/full_art_lane.gd (small vs wide cards, sizes for 1-6 pairs, all icons fit, statuses as icons,
+  champion levels, ghosts, the picture cut on synthetic and real art, long names, the setting); keyword_fx.gd's
+  landscape check now looks at the lane card.
+- Look at it: xvfb-run -a godot --path . --audio-driver Dummy -s tools/lane_shot.gd -- out.png [W H] [touch]
+  [mix|six|block] [text]. Screenshots for Thomas: /mnt/project-files/screenshots/full-art-lanes/.

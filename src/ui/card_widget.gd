@@ -8,12 +8,15 @@ extends Button
 #   landmarks  the picture sits behind a battlement skyline
 #   equipment  the picture sits in a shield
 # Compact cards keep the art, the name banner, keywords and big stats, without rules text.
-# Board tiles (compact cards with info.tile: units and landmarks on the battle board) show the picture in a
-# landscape frame with the name and a short rules text over its bottom, with Power and Health set on the edge that faces the centre line (info.stats_edge "top" or
-# "bottom"), keyword icons on the other edge, and each keyword's own look (keyword_fx.gd) on and around it.
+# Board tiles (compact cards with info.tile: units and landmarks on the battle board) come in two shapes. In a back
+# row a unit is a small card: its picture, its name, Power and Health on the edge that faces the centre line
+# (info.stats_edge "top" or "bottom") and a few keyword icons on the other edge. In the battle lane it becomes the
+# wide full-art card (info.full_art): the picture cropped wide around its subject (art_focus), the name and a short
+# rules text, bigger stats, every keyword, status and item icon, and a champion's level. Both show each keyword's
+# own look (keyword_fx.gd) on and around the picture.
 # info: name, cost, power, health, kind, type, text, keywords, id, base_power, base_health, base_cost, damaged,
 #       countdown, status, subtitle, speed, items, art, art_file, back (draw the card back instead), art_only,
-#       tile, stats_edge, keyword_ids, fx_status (board tiles).
+#       tile, full_art, stats_edge, keyword_ids, fx_status, level (board tiles).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 
@@ -38,6 +41,7 @@ const VEIL = Color(0.02, 0.03, 0.09)
 # The card back you wear (Cosmetics card_back look: body, glow, frame colours, sigil, lattice); main.apply_cosmetics
 # sets it. Empty = the classic Starlit Sigil.
 static var back_style = {}
+static var lane_text = false    # the wide lane card also shows a short rules text (settings "lane_text")
 static var keyword_names = []   # every loaded keyword's name, for highlighting rules text (main.reload_content)
 
 var info = {}
@@ -45,6 +49,7 @@ var back_override = null   # a card back look for this card only (Cosmetics scre
 var mark = "none"
 var compact = false    # board units: no rules text, bigger stats
 var tile = false       # a board tile: picture, stats and keyword looks only (see the top of this file)
+var wide = false       # a board tile in the battle lane: the wide full-art card (info.full_art)
 var fx_styles = []     # the keyword looks this tile shows (KeywordFx.styles_for)
 var fx_time = 0.0      # seconds the keyword looks have been moving
 var _fx_seed = 0
@@ -78,6 +83,7 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	mark = card_mark
 	compact = is_compact
 	tile = compact and info.get("tile", false)
+	wide = tile and info.get("full_art", false)
 	text = ""
 	flat = true
 	focus_mode = Control.FOCUS_NONE
@@ -167,6 +173,8 @@ static func _esc(t):
 
 # Scale of everything drawn on the card, relative to a 150-pixel-wide card.
 func k() -> float:
+	if tile:
+		return tile_scale()
 	return clamp(size.x / 150.0, 0.55, 2.0)
 
 func _kind():
@@ -423,19 +431,37 @@ func _draw():
 		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), rect)
 
 # ---------- board tiles ----------
+func stats_top() -> bool:
+	return str(info.get("stats_edge", "bottom")) == "top"
+
+# Scale of everything drawn on a tile: a small card follows its width, the wide lane card its height (it keeps
+# its height and only gets narrower when many units fight at once).
+func tile_scale() -> float:
+	if wide:
+		return clamp(min(size.y / 124.0, size.x / 104.0), 0.55, 2.0)
+	return clamp(size.x / 112.0, 0.55, 2.0)
+
 # Radius of a tile's stat badges; the framed picture leaves room for them above and below.
 func tile_badge_r() -> float:
-	return clamp(size.x * 0.1, 8.0, 16.0)
+	if wide:
+		return clamp(min(size.y * 0.115, size.x * 0.14), 8.0, 18.0)
+	return clamp(size.x * 0.12, 8.0, 16.0)
 
-# The framed picture of a board tile: the whole width, inset at top and bottom by most of a badge.
+# The framed picture of a board tile: the whole width, inset at top and bottom by most of a badge. The wide card
+# gives the picture more of its height: the icons on its far edge need less room than the badges.
 func tile_frame() -> Rect2:
-	var e = tile_badge_r() * 0.9
+	var r = tile_badge_r()
+	if wide:
+		var stats = r * 0.8
+		var icons = r * 0.62
+		return Rect2(0, stats if stats_top() else icons, size.x, max(8.0, size.y - stats - icons))
+	var e = r * 0.9
 	return Rect2(0, e, size.x, max(8.0, size.y - 2.0 * e))
 
 func _draw_tile():
 	var frame_r = tile_frame()
-	var s = clamp(size.x / 130.0, 0.55, 2.0)
-	var radius = clamp(size.x * 0.08, 5.0, 14.0)
+	var s = tile_scale()
+	var radius = clamp(min(size.x, size.y * 1.2) * 0.08, 5.0, 14.0)
 	var frame = frame_color()
 	var champ = _kind() == "champion"
 	var t = fx_time if KeywordFx.level == "full" else 0.0
@@ -457,16 +483,20 @@ func _draw_tile():
 	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.16), 1, max(2, radius - 3)), frame_r.grow(-3.0 * s))
 	if champ:
 		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.6), 1, max(2, radius - 4)), frame_r.grow(-4.5 * s))
+	if wide:
+		_lane_trim(frame_r, s, rim, champ)
 	KeywordFx.draw(self, frame_r, fx_styles, "frame", t, _fx_seed)
-	var stats_top = str(info.get("stats_edge", "bottom")) == "top"
-	var stat_y = frame_r.position.y if stats_top else frame_r.end.y
-	var icon_y = frame_r.end.y if stats_top else frame_r.position.y
-	if champ:
-		# a champion's crest sits between its stats
-		_draw_crest(Vector2(frame_r.get_center().x, stat_y + 4.0 * s), frame)
-	_draw_icon_strip(Vector2(frame_r.get_center().x, icon_y), s, 4)
-	# Power and Health sit on the corners of the edge that faces the centre line.
+	var top = stats_top()
+	var stat_y = frame_r.position.y if top else frame_r.end.y
+	var icon_y = frame_r.end.y if top else frame_r.position.y
 	var r = tile_badge_r()
+	if champ:
+		# a champion's crest sits between its stats, with a gold pip under it for each level it has gained
+		var crest = Vector2(frame_r.get_center().x, stat_y + 4.0 * s)
+		_draw_crest(crest, frame)
+		_draw_level_pips(crest + Vector2(0, (11.0 if top else -17.0) * s), s)
+	_draw_icon_strip(Vector2(frame_r.get_center().x, icon_y), s, tile_icon_room(s), size.x - 6.0 * s)
+	# Power and Health sit on the corners of the edge that faces the centre line.
 	if info.has("power"):
 		var pc = Vector2(r + 1.0, stat_y)
 		var buffed_p = int(info["power"]) > int(info.get("base_power", info["power"]))
@@ -493,49 +523,107 @@ func _draw_tile():
 	if dim:
 		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), frame_r)
 
-# The name and rules text over a veil at the bottom of the picture: the name on one line, the rules text in up to
-# two lines (cut with "…"; the full card shows on hover). They keep clear of the badges or icons on that edge.
+# How many icons a tile's strip may hold: a small card three (then +n), the wide lane card every one that fits.
+func tile_icon_room(s: float) -> int:
+	if not wide:
+		return 3 if size.x >= 84.0 else 2
+	return max(3, int((size.x - 14.0 * s) / (ICON_SIZE_MIN * s + 2.5 * s)))
+
+# The wide lane card's own trim: a bracket in each corner of the picture and a short rule in the middle of each
+# side, in the rim's colour; a champion gets the gold flourishes of its full card instead.
+func _lane_trim(frame_r: Rect2, s: float, rim: Color, champ: bool):
+	var inner = frame_r.grow(-6.5 * s)
+	if inner.size.x < 60.0 or inner.size.y < 40.0:
+		return
+	if champ:
+		_flourishes(frame_r.grow(-3.5 * s), UITheme.GOLD_BRIGHT)
+	else:
+		var arm = 9.0 * s
+		var col = Color(rim, 0.55)
+		for corner in [[inner.position, Vector2(1, 1)], [Vector2(inner.end.x, inner.position.y), Vector2(-1, 1)],
+				[Vector2(inner.position.x, inner.end.y), Vector2(1, -1)], [inner.end, Vector2(-1, -1)]]:
+			var p = corner[0]
+			var d = corner[1]
+			draw_polyline(PackedVector2Array([p + Vector2(0, d.y * arm), p, p + Vector2(d.x * arm, 0)]), col, 1.2, true)
+	var mid = frame_r.get_center().y
+	for x in [frame_r.position.x + 1.0, frame_r.end.x - 1.0]:
+		var g = 3.2 * s
+		var c = Vector2(x, mid)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g * 1.6), c + Vector2(g, 0), c + Vector2(0, g * 1.6), c + Vector2(-g, 0)]), Color("#1a2040"))
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g * 1.1), c + Vector2(g * 0.6, 0), c + Vector2(0, g * 1.1), c + Vector2(-g * 0.6, 0)]), Color(rim, 0.95))
+
+# A champion that has levelled up shows one gold pip per level gained (info.level 2 or 3).
+func _draw_level_pips(at: Vector2, s: float):
+	var n = clamp(int(info.get("level", 1)) - 1, 0, 4)
+	if n <= 0:
+		return
+	var g = (3.6 if wide else 3.0) * s
+	var step = g * 2.6
+	for i in range(n):
+		var c = at + Vector2((i - (n - 1) / 2.0) * step, 0)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g - 1.2), c + Vector2(g + 1.2, 0), c + Vector2(0, g + 1.2), c + Vector2(-g - 1.2, 0)]), Color(0.12, 0.07, 0.01, 0.95))
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g), c + Vector2(g, 0), c + Vector2(0, g), c + Vector2(-g, 0)]), UITheme.GOLD_BRIGHT)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g), c + Vector2(g, 0), c]), Color(1, 1, 1, 0.35))
+
+# The words over a veil at the bottom of the picture: the name on one line and, on the wide lane card, the rules
+# text in up to two lines (cut with "…"; the full card shows on hover). They keep clear of the badges or icons on
+# that edge. A small card in a back row shows the name only.
 var _words_cache = {}
 
+func tile_text_lines() -> int:
+	return 2 if wide and lane_text and size.x >= 150.0 else 0
+
 func _tile_words(art: Rect2, s: float):
-	var stats_top = str(info.get("stats_edge", "bottom")) == "top"
-	var edge = (10.5 * s) if stats_top and not icon_entries().is_empty() else 0.0
-	if not stats_top and (info.has("power") or int(info.get("countdown", -1)) >= 0):
+	var top = stats_top()
+	var edge = 0.0
+	if top and not icon_entries().is_empty():
+		edge = ((ICON_SIZE_WIDE * 0.5 + 0.5) if wide else 10.5) * s
+	if not top and (info.has("power") or int(info.get("countdown", -1)) >= 0):
 		edge = tile_badge_r() * 1.1 - 2.0 * s   # above the badges, so the words get the full width
-	var side = 6.0 * s
+		if wide and _kind() == "champion" and int(info.get("level", 1)) > 1:
+			edge += 5.0 * s   # and above the level pips over the crest
+	var side = (9.0 if wide else 5.0) * s
 	var width = art.size.x - 2.0 * side
 	if width < 30:
 		return
-	var name_fs = int(round(10.5 * s * min(UITheme.text_scale, 1.15)))
-	var text_fs = int(round(8.5 * s * UITheme.text_scale))
+	var lines = tile_text_lines()
+	var name_fs = int(round((11.5 if wide else 10.0) * s * min(UITheme.text_scale, 1.15)))
+	var text_fs = int(round(9.0 * s * UITheme.text_scale))
 	var body_font = get_theme_default_font()
-	var key = "%s|%s|%d|%d|%d" % [info.get("name", ""), info.get("text", ""), int(width), name_fs, text_fs]
+	# a long name first gets a little smaller, and is only cut ("…") below that
+	var name_floor = max(7, int(round(name_fs * 0.78)))
+	var whole = str(info.get("name", ""))
+	while name_fs > name_floor and _name_font().get_string_size(whole, HORIZONTAL_ALIGNMENT_LEFT, -1, name_fs).x > width:
+		name_fs -= 1
+	var key = "%s|%s|%d|%d|%d|%d" % [info.get("name", ""), info.get("text", ""), int(width), name_fs, text_fs, lines]
 	if not _words_cache.has(key):
 		_words_cache = {key: [_fit_text(_name_font(), str(info.get("name", "")), width, name_fs, 1),
-			_fit_text(body_font, str(info.get("text", "")), width, text_fs, 2)]}
+			_fit_text(body_font, str(info.get("text", "")), width, text_fs, lines) if lines > 0 else ""]}
 	var words = _words_cache[key]
 	var text_h = 0.0
 	if words[1] != "":
 		text_h = body_font.get_multiline_string_size(words[1], HORIZONTAL_ALIGNMENT_CENTER, width, text_fs).y
 	var name_h = _name_font().get_height(name_fs)
 	var bottom = art.end.y - edge - 1.0 * s
-	var top = bottom - text_h - name_h - 2.0 * s
+	var top_y = bottom - text_h - name_h - (2.0 * s if text_h > 0.0 else 0.0)
 	# a veil rising from the bottom so the words read over any picture
-	var veil_top = max(art.position.y, top - 12.0 * s)
-	var mid = veil_top + (art.end.y - veil_top) * 0.6
+	# (lighter on the wide card, where the picture is the point and the words carry their own outline)
+	var veil_top = max(art.position.y, top_y - (20.0 if wide else 12.0) * s)
+	var mid = veil_top + (top_y - veil_top) * (1.0 if wide else 0.9)
 	var x0 = art.position.x
 	var x1 = art.end.x
 	var clear = Color(VEIL, 0.0)
-	var dark = Color(VEIL, 0.86)
+	var dark = Color(VEIL, 0.66 if wide else 0.84)
 	draw_polygon(PackedVector2Array([Vector2(x0, veil_top), Vector2(x1, veil_top), Vector2(x1, mid), Vector2(x0, mid)]),
 		PackedColorArray([clear, clear, dark, dark]))
 	draw_rect(Rect2(x0, mid, art.size.x, art.end.y - mid), dark)
 	var name_font = _name_font()
 	var asc = name_font.get_ascent(name_fs)
-	draw_string_outline(name_font, Vector2(art.position.x + side, top + asc), words[0], HORIZONTAL_ALIGNMENT_CENTER, width, name_fs, 3, Color(0, 0, 0, 0.9))
-	draw_string(name_font, Vector2(art.position.x + side, top + asc), words[0], HORIZONTAL_ALIGNMENT_CENTER, width, name_fs, Color(0.99, 0.96, 0.88))
+	var name_col = Color(1.0, 0.9, 0.62) if _kind() == "champion" else Color(0.99, 0.96, 0.88)
+	draw_string_outline(name_font, Vector2(art.position.x + side, top_y + asc), words[0], HORIZONTAL_ALIGNMENT_CENTER, width, name_fs, 3, Color(0, 0, 0, 0.9))
+	draw_string(name_font, Vector2(art.position.x + side, top_y + asc), words[0], HORIZONTAL_ALIGNMENT_CENTER, width, name_fs, name_col)
 	if words[1] != "":
-		var ty = top + name_h + 1.0 * s + body_font.get_ascent(text_fs)
+		var ty = top_y + name_h + 1.0 * s + body_font.get_ascent(text_fs)
 		draw_multiline_string_outline(body_font, Vector2(art.position.x + side, ty), words[1], HORIZONTAL_ALIGNMENT_CENTER, width, text_fs, 2, 2, Color(0, 0, 0, 0.9))
 		draw_multiline_string(body_font, Vector2(art.position.x + side, ty), words[1], HORIZONTAL_ALIGNMENT_CENTER, width, text_fs, 2, Color(0.9, 0.9, 0.95))
 
@@ -553,30 +641,170 @@ static func _fit_text(font: Font, text: String, width: float, fs: int, max_lines
 	var words = text.split(" ")
 	while words.size() > 1:
 		words.remove_at(words.size() - 1)
-		var cut = " ".join(words).rstrip(",.;:") + "\u2026"
+		var cut = " ".join(words).rstrip(",.;:") + "…"
 		if max_lines == 1:
 			if font.get_string_size(cut, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= width:
 				return cut
 		elif font.get_multiline_string_size(cut, HORIZONTAL_ALIGNMENT_LEFT, width, fs).y <= limit:
 			return cut
-	return words[0] if words.size() > 0 else ""
+	var word = words[0] if words.size() > 0 else ""
+	if max_lines == 1:
+		while word.length() > 1 and font.get_string_size(word + "\u2026", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+			word = word.substr(0, word.length() - 1)
+		if word != words[0]:
+			return word.rstrip(",.;:-") + "\u2026"
+	return word
 
-# The picture, cropped to the landscape tile around the upper middle of the art, where faces usually are.
+# The picture, cropped to the tile around the part of it that holds the most to see (art_focus): the face and
+# upper body of most card art.
 func _draw_tile_art(art):
 	pending_art = false
+	var path = str(info.get("art_file", ""))
 	var picture = _picture()
 	if picture != null:
-		_draw_cover(picture, art, 0.22)
+		_draw_cover(picture, art, art_focus(path, picture, art.size.x / max(1.0, art.size.y)))
 		for i in range(5):
 			var f = float(i) / 5.0
 			draw_rect(Rect2(art.position.x, art.end.y - 10 + 10 * f, art.size.x, 10.0 / 5.0 + 1), Color(0.02, 0.03, 0.09, f * 0.5))
 		return
 	_draw_art(art)
 
+# ---------- picture focus ----------
+# Card pictures are portrait; a tile shows a landscape cut of one. Where to cut is worked out from the picture
+# itself, once per picture: a tiny copy is scored row by row for how much there is to see (detail, colour that
+# differs from the picture's edges, weighted to the middle), and the cut is the band with the most in it, with a
+# pull towards the top, where heads usually are. Works the same for pack pictures and your own art.
+const FOCUS_W = 32            # pictures are judged on a copy this wide
+const FOCUS_DEFAULT = 0.1     # no picture to judge: heads sit high in most card art
+const FOCUS_PULL = 0.8        # how strongly the cut is pulled towards FOCUS_DEFAULT
+const FOCUS_KEEP = 700        # tiny copies and row scores kept at most
+static var _focus_thumbs = {}   # path -> tiny Image, kept from decoding until its rows are needed
+static var _focus_rows = {}     # path -> PackedFloat32Array, one score per row of the tiny copy
+static var _focus = {}          # "path|rows in the cut" -> focus
+
+# A copy of the picture FOCUS_W wide, RGB, or null. Only fast image calls: this runs while pictures are decoded.
+static func focus_thumb(img) -> Variant:
+	if img == null or img.is_empty():
+		return null
+	var t = img.duplicate()
+	if t.is_compressed() and t.decompress() != OK:
+		return null
+	if t.has_mipmaps():
+		t.clear_mipmaps()
+	while t.get_width() >= FOCUS_W * 4 and t.get_height() >= 8:
+		t.shrink_x2()
+	t.resize(FOCUS_W, max(4, int(round(float(FOCUS_W) * t.get_height() / t.get_width()))), Image.INTERPOLATE_BILINEAR)
+	t.convert(Image.FORMAT_RGB8)
+	return t
+
+static func _note_art(path, img):
+	if _focus_rows.has(path) or _focus_thumbs.has(path):
+		return
+	var t = focus_thumb(img)
+	if t == null:
+		return
+	if _focus_thumbs.size() >= FOCUS_KEEP:
+		_focus_thumbs.erase(_focus_thumbs.keys()[0])
+	_focus_thumbs[path] = t
+
+# One score per row of a focus_thumb: how much there is to see in that row.
+static func focus_rows(t) -> PackedFloat32Array:
+	var w = t.get_width()
+	var h = t.get_height()
+	var d = t.get_data()
+	var bg = [0.0, 0.0, 0.0]
+	for y in range(h):
+		for x in [0, 1, w - 2, w - 1]:
+			var i = (y * w + x) * 3
+			bg[0] += d[i]
+			bg[1] += d[i + 1]
+			bg[2] += d[i + 2]
+	for c in range(3):
+		bg[c] /= float(h * 4)
+	var weight = PackedFloat32Array()
+	for x in range(w):
+		var u = ((x + 0.5) / w * 2.0 - 1.0) / 0.55
+		weight.append(exp(-u * u))
+	var above = PackedFloat32Array()
+	above.resize(w)
+	var rows = PackedFloat32Array()
+	rows.resize(h)
+	for y in range(h):
+		var sum = 0.0
+		var left = 0.0
+		var i = y * w * 3
+		for x in range(w):
+			var r = d[i]
+			var g = d[i + 1]
+			var b = d[i + 2]
+			i += 3
+			var grey = (r + g + b) / 3.0
+			var detail = (abs(grey - left) if x > 0 else 0.0) + (abs(grey - above[x]) if y > 0 else 0.0)
+			above[x] = grey
+			left = grey
+			var away = abs(r - bg[0]) + abs(g - bg[1]) + abs(b - bg[2])
+			sum += (detail * 2.0 + away * 0.6 + (max(r, max(g, b)) - min(r, min(g, b))) * 0.3) * weight[x]
+		rows[y] = sum / 255.0
+	return rows
+
+# Where a cut showing `share` (0-1) of the picture's height sits best: 0 = at the top, 1 = at the bottom.
+static func focus_from_rows(rows: PackedFloat32Array, share: float) -> float:
+	var h = rows.size()
+	var win = int(round(h * share))
+	if h < 2 or win < 1:
+		return FOCUS_DEFAULT
+	if win >= h:
+		return 0.5
+	var total = 0.0
+	for y in range(win):
+		total += rows[y]
+	var best = 0
+	var best_score = -1.0
+	for y in range(h - win + 1):
+		if y > 0:
+			total += rows[y + win - 1] - rows[y - 1]
+		var f = y / float(h - win)
+		var score = total * (1.0 - FOCUS_PULL * abs(f - FOCUS_DEFAULT))
+		if score > best_score:
+			best_score = score
+			best = y
+	return best / float(h - win)
+
+# The focus (for _draw_cover) of the picture at `path` shown in an area `aspect` times as wide as it is high.
+static func art_focus(path, tex, aspect: float) -> float:
+	if tex == null or path == "" or aspect <= 0.0:
+		return FOCUS_DEFAULT
+	var ts = tex.get_size()
+	var share = (ts.x / aspect) / max(1.0, ts.y)
+	if share >= 1.0:
+		return 0.5   # the area is taller than the picture: nothing to choose
+	var key = "%s|%d" % [path, int(round(share * 100.0))]
+	if _focus.has(key):
+		return _focus[key]
+	if not _focus_rows.has(path):
+		var t = _focus_thumbs.get(path)
+		if t == null:
+			t = focus_thumb(tex.get_image())   # a picture that was used as imported: judge it now, once
+		_focus_thumbs.erase(path)
+		if _focus_rows.size() >= FOCUS_KEEP:
+			_focus_rows.erase(_focus_rows.keys()[0])
+		_focus_rows[path] = focus_rows(t) if t != null else PackedFloat32Array()
+	var f = focus_from_rows(_focus_rows[path], share)
+	if _focus.size() >= FOCUS_KEEP * 2:
+		_focus.clear()
+	_focus[key] = f
+	return f
+
 # ---------- icon strip ----------
-# The card's keywords, items and stat changes as icons, each with a count when it stacks: a stacking keyword's
-# stacks (Sunder 3), how many copies of one item the card holds (x2), and the size of a buff or debuff (+2|+1).
-# [{"kind": "keyword"|"item"|"buff", "id", "name", "count", "rarity", "text"}] in that order (tested).
+# The card's keywords, statuses, items and stat changes as icons, each with a count when it stacks: a stacking
+# keyword's stacks (Sunder 3), how many copies of one item the card holds (x2), and the size of a buff or debuff
+# (+2|+1). Statuses (info.fx_status on board tiles: frostbite, stun, silence) come after the keywords.
+# [{"kind": "keyword"|"status"|"item"|"buff", "id", "name", "count", "rarity", "text"}] in that order (tested).
+const ICON_SIZE = 15.0        # an icon on a small tile or a full card, times the card's scale
+const ICON_SIZE_WIDE = 17.0   # on the wide lane card
+const ICON_SIZE_MIN = 11.5    # the smallest the lane card makes them to fit every icon in
+const STATUS_NAMES = {"frostbite": "Frostbitten", "stun": "Stunned", "silence": "Silenced"}
+
 func icon_entries() -> Array:
 	var out = []
 	var ids = info.get("keyword_ids", [])
@@ -586,6 +814,9 @@ func icon_entries() -> Array:
 		var parts = label.split(" ")
 		var count = int(parts[-1]) if parts.size() > 1 and parts[-1].is_valid_int() else 1
 		out.append({"kind": "keyword", "id": str(ids[i]), "name": label, "count": count})
+	for st in info.get("fx_status", []):
+		if STATUS_NAMES.has(str(st)):
+			out.append({"kind": "status", "id": str(st), "name": STATUS_NAMES[str(st)], "count": 1})
 	var items = {}
 	var order = []
 	for it in info.get("items", []):
@@ -605,22 +836,35 @@ func icon_entries() -> Array:
 				"text": "%s%d|%s%d" % ["+" if dp >= 0 else "", dp, "+" if dh >= 0 else "", dh]})
 	return out
 
-# Draws the strip centred at `at`: a dark capsule holding up to max_icons icons (then +n).
-func _draw_icon_strip(at: Vector2, s: float, max_icons: int):
+# How many of `n` icons the strip shows when it may hold max_icons and be max_w wide (0 = any width) beside a
+# buff chip buff_w wide; the rest become "+n".
+func icons_shown(n: int, max_icons: int, max_w: float, buff_w: float, icon: float, gap: float, s: float) -> int:
+	var shown = min(n, max_icons)
+	if max_w > 0.0:
+		while shown > 1 and shown * icon + (shown - 1) * gap + 8.0 * s + (12.0 * s if n > shown else 0.0) + buff_w > max_w:
+			shown -= 1
+	return shown
+
+# Draws the strip centred at `at`: a dark capsule holding up to max_icons icons (then +n), at most max_w wide.
+func _draw_icon_strip(at: Vector2, s: float, max_icons: int, max_w: float = 0.0):
 	var entries = icon_entries()
 	if entries.is_empty():
 		return
 	var buff = null
 	if entries[-1]["kind"] == "buff":
 		buff = entries.pop_back()
-	var shown = min(entries.size(), max_icons)
-	var more = entries.size() - shown
-	var icon = 15.0 * s
+	var icon = (ICON_SIZE_WIDE if wide else ICON_SIZE) * s
 	var gap = 2.5 * s
 	var fs = int(round(9.0 * s))
 	var buff_w = 0.0
 	if buff != null:
 		buff_w = UITheme.display(700, 0).get_string_size(buff["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 14.0 * s if UITheme.display(700, 0) != null else 30.0 * s
+	if wide and max_w > 0.0 and entries.size() > 1:
+		# the lane card shows every icon: with many of them they get smaller (down to ICON_SIZE_MIN) before any is left out
+		var fit = (max_w - buff_w - 8.0 * s - (entries.size() - 1) * gap) / entries.size()
+		icon = clamp(fit, min(icon, ICON_SIZE_MIN * s), icon)
+	var shown = icons_shown(entries.size(), max_icons, max_w, buff_w, icon, gap, s)
+	var more = entries.size() - shown
 	var w = shown * icon + max(0, shown - 1) * gap + 8.0 * s + (12.0 * s if more > 0 else 0.0) + buff_w
 	if shown == 0:
 		w = buff_w + 4.0 * s
@@ -630,6 +874,9 @@ func _draw_icon_strip(at: Vector2, s: float, max_icons: int):
 	for i in range(shown):
 		var e = entries[i]
 		var c = Vector2(box.position.x + 4.0 * s + icon / 2 + i * (icon + gap), at.y)
+		if e["kind"] == "status":
+			_draw_status_icon(e["id"], c, icon * 0.5)
+			continue
 		var path = ArtFolder.keyword_icon(e["id"]) if e["kind"] == "keyword" else ArtFolder.find("items", e["id"])
 		var tex = texture(path)
 		if e["kind"] == "item":
@@ -663,6 +910,36 @@ func _draw_icon_strip(at: Vector2, s: float, max_icons: int):
 			var d = 3.5 * s * (1 if buff["up"] else -1)
 			draw_colored_polygon(PackedVector2Array([ac + Vector2(-3.5 * s, d), ac + Vector2(0, -d), ac + Vector2(3.5 * s, d)]), col)
 		_center_text(buff["text"], Vector2(x + 5.0 * s + buff_w / 2, at.y), fs, col, true)
+
+# A status as an icon, drawn here (statuses are not keywords and have no picture): a snowflake for Frostbite,
+# a star in a ring for Stun, a struck-out speech mark for Silence. r is the icon's radius.
+func _draw_status_icon(id: String, c: Vector2, r: float):
+	var lw = max(1.2, r * 0.2)
+	match id:
+		"frostbite":
+			draw_circle(c, r, Color("#123a5c"))
+			draw_arc(c, r, 0, TAU, 24, Color("#9fe0ff"), 1.0, true)
+			for i in range(3):
+				var d = Vector2.from_angle(PI / 2 + i * PI / 3) * r * 0.72
+				draw_line(c - d, c + d, Color("#e6f8ff"), lw, true)
+				for e in [-1.0, 1.0]:
+					var tip = c + d * e * 0.62
+					var side = d.orthogonal().normalized() * r * 0.22
+					draw_line(tip, tip + d.normalized() * e * r * 0.2 + side, Color("#e6f8ff"), lw * 0.7, true)
+					draw_line(tip, tip + d.normalized() * e * r * 0.2 - side, Color("#e6f8ff"), lw * 0.7, true)
+		"stun":
+			draw_circle(c, r, Color("#4a3606"))
+			draw_arc(c, r, 0, TAU, 24, Color("#ffd86a"), 1.0, true)
+			var star = PackedVector2Array()
+			for i in range(10):
+				star.append(c + Vector2.from_angle(-PI / 2 + i * TAU / 10.0) * r * (0.72 if i % 2 == 0 else 0.3))
+			draw_colored_polygon(star, Color("#fff0b0"))
+		"silence":
+			draw_circle(c, r, Color("#2c2f3d"))
+			draw_arc(c, r, 0, TAU, 24, Color("#c3c8d8"), 1.0, true)
+			draw_style_box(_rounded(Color("#dfe3ee"), Color(0, 0, 0, 0), 0, int(r * 0.25)), Rect2(c + Vector2(-r * 0.55, -r * 0.42), Vector2(r * 1.1, r * 0.7)))
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.3, r * 0.2), c + Vector2(-r * 0.38, r * 0.62), c + Vector2(0.0, r * 0.2)]), Color("#dfe3ee"))
+			draw_line(c + Vector2(-r * 0.62, r * 0.62), c + Vector2(r * 0.62, -r * 0.62), Color("#ff5a5a"), lw * 1.1, true)
 
 # The name banner: a ribbon with pointed ends across the card at height y.
 func _banner(y, frame, champ):
@@ -1226,6 +1503,7 @@ static func card_texture(path, width, budget = false) -> Variant:
 			_thumb_write(path, tier, img)
 	if img != null:
 		tex = ImageTexture.create_from_image(img)
+		_note_art(path, img)   # a tiny copy, for the landscape cut board tiles show (art_focus)
 	art_loads += 1
 	_budget_used += Time.get_ticks_usec() - start
 	_store(key, tex)
@@ -1246,6 +1524,9 @@ static func _shrink(img: Image, tier) -> Image:
 
 static func clear_art_cache():
 	_art.clear()
+	_focus_thumbs.clear()
+	_focus_rows.clear()
+	_focus.clear()
 
 # ---------- saved thumbnails (user://art_thumbs) ----------
 # Named after the picture's path, size and change time, so a changed picture gets a new thumbnail.
@@ -1331,6 +1612,8 @@ static func _poll():
 		_lock.unlock()
 		art_loads += 1
 		_store(key, ImageTexture.create_from_image(img) if img != null else null)
+		if img != null and key.get_slice("|", 0) != "full":
+			_note_art(key.substr(key.find("|") + 1), img)   # a tiny copy, for the landscape cut board tiles show
 		var tex = _art.get(key)
 		for ref in _waiting.get(key, []):
 			var w = ref.get_ref()
@@ -1357,12 +1640,17 @@ static func finish_art():
 		else:
 			_poll()
 
+# The width this card's picture is picked for. The wide lane card uses the small copy (it is a cut of the picture
+# at most ~250 px wide), so a unit stepping into the lane never waits for, or holds, a full-size picture.
+func art_width() -> float:
+	return min(size.x, float(SMALL_CARD_UP_TO)) if wide else size.x
+
 # This card's picture at its size (see card_texture), or the one it already shows while that is reloaded.
 func _picture(on_screen = null) -> Variant:
 	var path = str(info.get("art_file", ""))
 	pending_art = false
-	var tex = card_texture(path, size.x, is_inside_tree() if on_screen == null else on_screen)
-	var key = art_tier(size.x) + "|" + path
+	var tex = card_texture(path, art_width(), is_inside_tree() if on_screen == null else on_screen)
+	var key = art_tier(art_width()) + "|" + path
 	if tex == null and pending_art and _shown_key == key and _shown_tex != null:
 		pending_art = false
 		return _shown_tex
@@ -1375,7 +1663,7 @@ func _picture(on_screen = null) -> Variant:
 func _wait_for_art(path):
 	if not is_inside_tree():
 		return
-	var key = art_tier(size.x) + "|" + path
+	var key = art_tier(art_width()) + "|" + path
 	if _jobs.has(key):
 		var list = _waiting.get(key, [])
 		for ref in list:

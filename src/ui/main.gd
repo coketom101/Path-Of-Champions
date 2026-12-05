@@ -696,6 +696,7 @@ func apply_settings():
 	BattleFx.shake = SettingsModel.value(settings, "screen_shake") and not UITheme.reduced_motion
 	BattleFx.flashes = SettingsModel.value(settings, "flashes")
 	KeywordFx.level = effects_level()
+	CardWidget.lane_text = SettingsModel.value(settings, "lane_text")
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
 	if not is_equal_approx(ui_scale, UITheme.ui_scale) or touch_now != UITheme.touch:
@@ -1859,8 +1860,8 @@ func _nexus_orb(side):
 # your attack lane and your back row, with the two lanes meeting at the centre line. Units wait in the back
 # rows; attackers and blockers step into the lanes and face each other there, one column per fight.
 const ENEMY_HAND_H = 30
-const BACK_H = 148
-const LANE_H = 140
+const BACK_H = 128    # small cards wait here
+const LANE_H = 160    # the wide full-art cards of the fight
 const BAND_GAP = 6
 const CENTRE_Y = ENEMY_HAND_H + BACK_H + BAND_GAP + LANE_H + 1   # the centre line, from the top of the table
 const TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
@@ -2620,6 +2621,10 @@ func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, 
 		for n in more.get("deck_nodes", []):
 			decks.append(n.get_global_rect() if is_instance_valid(n) else Rect2())
 		more["deck"] = decks
+		_fx_sides = {}
+		for st in steps:
+			if st.get("anim", "") == "death" and st.has("card"):
+				_fx_sides[st["card"]] = st.get("side", ME)
 		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center, origin, more)
 
 # The screen is rebuilt after each move, so the hand card under the pointer is lifted again straight away
@@ -2670,10 +2675,17 @@ func _fx_card(card_id, card_size) -> Variant:
 	w.custom_minimum_size = card_size
 	w.size = card_size
 	var info = _card_info(card_id)
-	if card_size.x < 130:
-		info.erase("cost")   # a unit that has just died: drawn like the board unit it was
-	w.setup(info, "none", card_size.x < 130)
+	# a unit that has just died or is about to turn is drawn like the board tile it was: small, or wide in the lane.
+	# Board tiles are about square or wider, cards in hand are tall (the size may include a hover scale).
+	var board = db.cards[card_id]["type"] == "unit" and card_size.y > 0 and card_size.x / card_size.y >= 0.85
+	if board:
+		info.erase("cost")
+		info["level"] = champion_level(card_id)
+		_tile_info(info, _fx_sides.get(card_id, ME), null, card_size.x / card_size.y >= 1.3)
+	w.setup(info, "none", board)
 	return w
+
+var _fx_sides = {}   # card id -> side of the units that die in the step being played (which edge a ghost's stats sit on)
 
 func _remember_state():
 	fx_before = BattleFx.snapshot(game)
@@ -2760,7 +2772,31 @@ func _unit_info(u):
 	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
 		"damaged": u["damage"] > 0, "keywords": _unit_kw_names(u), "keyword_ids": game.keywords_of(u), "status": status, "text": data.get("text", ""),
-		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", []))}
+		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", [])),
+		"level": champion_level(u["card"])}
+
+# Which form of its champion a card is: 1 for the card you play, 2 after one level-up, 3 for the final form
+# (also 1 for cards that are no champion form). Board tiles show a pip per level gained.
+var _form_levels = {}
+var _form_levels_db = null
+
+func champion_level(card_id) -> int:
+	if not is_same(_form_levels_db, db):
+		_form_levels_db = db
+		_form_levels = {}
+		var parent = {}
+		for id in db.cards:
+			for form in CardDB.level_forms(db.cards[id]):
+				if form != "" and form != id and not parent.has(form):
+					parent[form] = id
+		for form in parent:
+			var level = 1
+			var at = form
+			while parent.has(at) and level < 6:
+				at = parent[at]
+				level += 1
+			_form_levels[form] = level
+	return int(_form_levels.get(CardDB.base_of(str(card_id)), 1))
 
 func _log_text():
 	var lines = []
@@ -2922,13 +2958,13 @@ func board_card_size(n):
 	return Vector2(w, round(w * BOARD_CARD.y / BOARD_CARD.x))
 
 # Each unit sits in a fixed slot, so animations can move the card without the row re-laying it out.
-func _unit_slot(parent, u, side, card_size, compact):
+func _unit_slot(parent, u, side, card_size, compact, lane = false):
 	var slot = Control.new()
 	slot.custom_minimum_size = card_size
 	slot.size = card_size
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(slot)
-	var w = _card_widget(slot, _tile_info(_unit_info(u), side, u), _unit_mark(u, side), card_size, compact,
+	var w = _card_widget(slot, _tile_info(_unit_info(u), side, u, lane), _unit_mark(u, side), card_size, compact,
 		_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
 	unit_widgets[u["uid"]] = w
 	target_widgets[u["uid"]] = w
@@ -2937,9 +2973,11 @@ func _unit_slot(parent, u, side, card_size, compact):
 	return slot
 
 # Board cards are drawn as tiles (CardWidget): stats on the edge facing the centre line, and the looks of the
-# unit's keywords and statuses (KeywordFx).
-func _tile_info(info, side, u = null):
+# unit's keywords and statuses (KeywordFx). A unit in the battle lane is the wide full-art card (lane).
+func _tile_info(info, side, u = null, lane = false):
 	info["tile"] = true
+	if lane:
+		info["full_art"] = true
 	info["stats_edge"] = "top" if side == ME else "bottom"
 	if u != null:
 		info["uid"] = u["uid"]
@@ -3117,8 +3155,9 @@ func _landmark_card(parent, l, side, card_size):
 # While a fight is declared (or you are lining up an attack or blocks) the units in it leave the back rows and face
 # each other in the two lanes: each attacker in its side's lane, its blocker straight across the centre line (or an
 # open place), one column per pair, so the columns of the two lanes line up.
-const BOARD_CARD = Vector2(148, 126)   # a landscape tile; the stat badges sit on its long edges
-const LANE_CARD = BOARD_CARD
+const BOARD_CARD = Vector2(112, 116)   # a small card in a back row; the stat badges sit on its top or bottom edge
+const LANE_CARD = Vector2(240, 148)    # the wide full-art card a unit becomes in the battle lane
+const LANE_CARD_MIN_W = 104.0          # narrower than this (very many pairs) and the lane card shrinks as a whole
 const LANE_GAP = 14
 
 # [{"a": attacker uid, "b": blocker uid or -1, "side": attacking side}] in lane order, or [] when there is no fight.
@@ -3171,11 +3210,14 @@ func _end_fight_lane(for_game, step):
 		if screen == "combat" and game.history.size() == step:
 			_refresh()
 
-# Size of one lane card for n pairs: board size while they fit across the table.
+# Size of one lane card for n pairs: full width while they fit across the table. With more pairs the cards get
+# narrower but keep their height (the picture is cut narrower, the stats and icons stay as big).
 func lane_card_size(n):
 	var room = _table_w() - 24
-	var w = min(LANE_CARD.x, (room - LANE_GAP * max(0, n - 1)) / float(max(1, n)))
-	return Vector2(w, round(w * LANE_CARD.y / LANE_CARD.x))
+	var w = floor(min(LANE_CARD.x, (room - LANE_GAP * max(0, n - 1)) / float(max(1, n))))
+	if w >= LANE_CARD_MIN_W:
+		return Vector2(w, LANE_CARD.y)
+	return Vector2(w, round(w * LANE_CARD.y / LANE_CARD_MIN_W))
 
 # One side's lane: its attacker or blocker for each pair (or an open place), in the shared column order.
 # An empty lane shows a faint hint while you can attack or must block.
@@ -3201,7 +3243,7 @@ func _fill_lane(row, side, pairs):
 		var uid = p["a"] if p["side"] == side else p["b"]
 		var u = game.find_unit(uid) if uid != -1 else null
 		if u != null and u["owner"] == side:
-			_unit_slot(row, u, side, size, true)
+			_unit_slot(row, u, side, size, true, true)
 		else:
 			var text = ""
 			if not p.has("done"):
