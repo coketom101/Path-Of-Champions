@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_velorrun",
+      "name": "The Gravity Well (starter)",
+      "champion": "beyond:velorrun",
+      "format": "starter",
+      "cards": {
+        "beyond:velorrun": 2,
+        "beyond:graviton_sentry": 3,
+        "beyond:orbiting_debris": 3,
+        "beyond:event_horizon": 3,
+        "beyond:tidal_lurker": 2,
+        "beyond:accretion_ring": 1,
+        "beyond:singularity": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_oxx",
+      "name": "The Star-Eater (starter)",
+      "champion": "beyond:oxx",
+      "format": "starter",
+      "cards": {
+        "beyond:oxx": 2,
+        "beyond:void_larva": 3,
+        "beyond:cosmic_grazer": 3,
+        "beyond:hold_the_feast": 3,
+        "beyond:starving_maw": 2,
+        "beyond:dying_star": 1,
+        "beyond:devour_a_star": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_kessa",
+      "name": "Clonemother (starter)",
+      "champion": "beyond:kessa",
+      "format": "starter",
+      "cards": {
+        "beyond:kessa": 2,
+        "beyond:vat_tender": 3,
+        "beyond:gene_sculptor": 3,
+        "beyond:growth_serum": 3,
+        "beyond:prime_specimen": 2,
+        "beyond:cloning_vats": 1,
+        "beyond:the_hundredfold": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

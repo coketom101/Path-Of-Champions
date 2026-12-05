@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_lodestone_heart",
+      "name": "Lodestone Heart",
+      "rarity": "epic",
+      "text": "Vel-Orrun only. Round Start: Crush the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_velorrun"
+    },
+    {
+      "id": "beyond:relic_ember_of_ennu",
+      "name": "Ember of Ennu",
+      "rarity": "epic",
+      "text": "Oxx only. Round End: If you have unspent mana, grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_oxx"
+    },
+    {
+      "id": "beyond:relic_ninth_vial",
+      "name": "The Ninth Vial",
+      "rarity": "epic",
+      "text": "Kessa-9 only. When you summon an Ephemeral ally, grant it +0|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_kessa"
+    }
+  ]
+}

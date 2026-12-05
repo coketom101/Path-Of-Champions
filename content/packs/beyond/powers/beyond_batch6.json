@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_velorrun_1",
+      "name": "Heavy Orbit I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Graviton Sentry in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:graviton_sentry"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_velorrun"
+    },
+    {
+      "id": "beyond:star_velorrun_2",
+      "name": "Tidal Pull",
+      "rarity": "legendary",
+      "text": "When an enemy collapses, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_velorrun"
+    },
+    {
+      "id": "beyond:star_velorrun_3",
+      "name": "Heavy Orbit III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Graviton Sentry and an Event Horizon in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:graviton_sentry"
+            },
+            {
+              "op": "create",
+              "card": "beyond:event_horizon"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_velorrun"
+    },
+    {
+      "id": "beyond:star_velorrun_4",
+      "name": "Dense Core",
+      "rarity": "legendary",
+      "text": "When you summon Vel-Orrun, Crush the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "strongest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is_champion"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_velorrun"
+    },
+    {
+      "id": "beyond:star_velorrun_5",
+      "name": "Crushing Weight",
+      "rarity": "legendary",
+      "text": "When you summon an ally, Crush the strongest enemy (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "strongest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_velorrun"
+    },
+    {
+      "id": "beyond:star_velorrun_6",
+      "name": "Nothing Escapes",
+      "rarity": "legendary",
+      "text": "Round Start: The weakest enemy collapses if it has 0 Power.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "weakest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_velorrun"
+    },
+    {
+      "id": "beyond:star_oxx_1",
+      "name": "Appetite I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Void Larva in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:void_larva"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_oxx"
+    },
+    {
+      "id": "beyond:star_oxx_2",
+      "name": "Slow Digestion",
+      "rarity": "legendary",
+      "text": "Round End: If you have unspent mana, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_oxx"
+    },
+    {
+      "id": "beyond:star_oxx_3",
+      "name": "Appetite III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Void Larva and a Hold the Feast in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:void_larva"
+            },
+            {
+              "op": "create",
+              "card": "beyond:hold_the_feast"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_oxx"
+    },
+    {
+      "id": "beyond:star_oxx_4",
+      "name": "Gravid Hunger",
+      "rarity": "legendary",
+      "text": "Game Start: Oxx has already eaten 3 mana.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hunger",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_oxx"
+    },
+    {
+      "id": "beyond:star_oxx_5",
+      "name": "Feeding Ground",
+      "rarity": "legendary",
+      "text": "Round End: If you have unspent mana, grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_oxx"
+    },
+    {
+      "id": "beyond:star_oxx_6",
+      "name": "Born of a Sun",
+      "rarity": "legendary",
+      "text": "Round 3 Start: Gain a mana gem.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_oxx"
+    },
+    {
+      "id": "beyond:star_kessa_1",
+      "name": "Fresh Batch I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Vat Tender in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:vat_tender"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kessa"
+    },
+    {
+      "id": "beyond:star_kessa_2",
+      "name": "Recycled Matter",
+      "rarity": "legendary",
+      "text": "When an Ephemeral ally dies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kessa"
+    },
+    {
+      "id": "beyond:star_kessa_3",
+      "name": "Fresh Batch III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Vat Tender and a Growth Serum in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:vat_tender"
+            },
+            {
+              "op": "create",
+              "card": "beyond:growth_serum"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kessa"
+    },
+    {
+      "id": "beyond:star_kessa_4",
+      "name": "Overgrown",
+      "rarity": "legendary",
+      "text": "When you summon an Ephemeral ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kessa"
+    },
+    {
+      "id": "beyond:star_kessa_5",
+      "name": "Spare Kessa",
+      "rarity": "legendary",
+      "text": "Game Start: You've already made 2 clones.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "clones",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kessa"
+    },
+    {
+      "id": "beyond:star_kessa_6",
+      "name": "Perfect Copy",
+      "rarity": "legendary",
+      "text": "Round End: Your strongest ally loses Ephemeral.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "remove_keyword",
+              "target": "strongest_ally",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_kessa"
+    }
+  ]
+}
