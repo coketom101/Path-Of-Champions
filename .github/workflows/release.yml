@@ -104,6 +104,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow   # stage_project.py shrinks the pictures for phones
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg   # stage_project.py makes small mono phone copies of the music
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

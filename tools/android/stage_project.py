@@ -12,6 +12,10 @@ Phones get smaller pictures (shrink=True, the default from the command line): ar
 MOBILE_WIDTH for their kind and saved as WebP (needs Pillow), and pack images imported by Godot are switched to
 lossy compression with a size limit. This took the APK from about 213 MB to well under 100 MB.
 
+Music (2026-12-05, region music batch): phones also get smaller music. Every .ogg under assets/music is re-encoded
+as mono Ogg Vorbis at PHONE_MUSIC_KBPS (needs ffmpeg with libvorbis; the build stops without it, because the full
+music would push the APK past 100 MB). PHONE_MUSIC=keep in the environment skips it.
+
 Usage: python tools/android/stage_project.py <stage dir> [project dir]
 """
 import os
@@ -78,6 +82,36 @@ def shrink_pack_imports(stage_dir):
             count += 1
     return count
 
+# Mono 32 kbps Vorbis: about 4 kB a second, against about 8 kB for the stereo quality 0-1 files in the repository.
+PHONE_MUSIC_KBPS = 32
+
+
+def shrink_music(stage_dir):
+    """Re-encodes every .ogg under assets/music as mono PHONE_MUSIC_KBPS Vorbis (same names, so the .import files
+    and music.json still match). Returns (files, bytes before, bytes after)."""
+    music = os.path.join(stage_dir, "assets", "music")
+    if os.environ.get("PHONE_MUSIC", "") == "keep" or not os.path.isdir(music):
+        return 0, 0, 0
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg is None:
+        sys.exit("stage_project.py: ffmpeg is needed to make the phone copies of the music "
+                 "(install it, or set PHONE_MUSIC=keep for a bigger APK)")
+    import subprocess
+    count, before, after = 0, 0, 0
+    for folder, _dirs, files in os.walk(music):
+        for f in sorted(files):
+            if not f.endswith(".ogg"):
+                continue
+            path = os.path.join(folder, f)
+            tmp = path + ".phone.ogg"
+            subprocess.run([ffmpeg, "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", "44100",
+                            "-c:a", "libvorbis", "-b:a", "%dk" % PHONE_MUSIC_KBPS, tmp], check=True)
+            before += os.path.getsize(path)
+            after += os.path.getsize(tmp)
+            os.replace(tmp, path)
+            count += 1
+    return count, before, after
+
 
 def stage(stage_dir, project_dir, shrink=False):
     project_dir = os.path.abspath(project_dir)
@@ -111,6 +145,9 @@ def stage(stage_dir, project_dir, shrink=False):
                     pictures += 1
     if shrink:
         shrink_pack_imports(stage_dir)
+        n, before, after = shrink_music(stage_dir)
+        if n:
+            print("Phone music: %d tracks, %.1f MB -> %.1f MB" % (n, before / 1e6, after / 1e6))
     return pictures
 
 

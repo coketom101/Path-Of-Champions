@@ -7,6 +7,9 @@ extends RefCounted
 #   "slots": pools the track joins (Vocab.MUSIC_SLOTS: menu, map, battle, boss, final_boss, victory, defeat, shop, healer)
 #   "regions": adventure regions whose map plays it (matched to the adventure's "region", ignoring case)
 #   "adventures": adventure ids whose map plays it
+#   "region_slots": where a regional track plays in its region: "map" (the default) and/or "battle". A region's
+#       battle tracks take every other normal battle there (bosses keep the boss pools); outside an adventure the
+#       battle's region is the enemy champion's (main._battle_region), so Worlds Beyond sets get their own music.
 #   "loop" (default true; stingers set false), "loop_offset" (seconds: an intro plays once, the loop restarts there),
 #   "volume_db" (a per-track adjustment).
 # Adventures choose their own music with "music": {"<slot>": track id or list, "region": "<region tag>"};
@@ -37,12 +40,13 @@ func pool(slot) -> Array:
 			out.append(id)
 	return out
 
-# Regional tracks for an adventure: the ones that name it, else the ones for its region tag.
-func regional(adv, tag = "") -> Array:
+# Regional tracks for an adventure: the ones that name it, else the ones for its region tag. `use` is "map" or
+# "battle" (a track's region_slots, default ["map"]).
+func regional(adv, tag = "", use = "map") -> Array:
 	var out = []
 	var aid = adv.get("id", "")
 	for id in db.music:
-		if aid != "" and db.music[id].get("adventures", []).has(aid):
+		if aid != "" and db.music[id].get("adventures", []).has(aid) and region_uses(id).has(use):
 			out.append(id)
 	if not out.is_empty():
 		return out
@@ -52,11 +56,18 @@ func regional(adv, tag = "") -> Array:
 	if tag == "":
 		return out
 	for id in db.music:
+		if not region_uses(id).has(use):
+			continue
 		for r in db.music[id].get("regions", []):
 			if str(r).strip_edges().to_lower() == tag:
 				out.append(id)
 				break
 	return out
+
+# Where a regional track plays in its region ("map", "battle").
+func region_uses(id) -> Array:
+	var uses = track(id).get("region_slots", ["map"])
+	return uses if typeof(uses) == TYPE_ARRAY else ["map"]
 
 # The next track of a list. Each call moves on, so call it once per visit.
 func pick(ids, key) -> String:
@@ -77,9 +88,10 @@ static func battle_slot(adv, node) -> String:
 		return "final_boss"
 	return "boss"
 
-# The track for a moment of play. ctx: {"slot", "adventure" (dict), "node" (dict), "encounter" (dict)}.
-# Order: the node's or encounter's own music, then the adventure's choice for the slot, then (map only) the
-# adventure's regional music, then the slot's pool. Returns "" when nothing fits.
+# The track for a moment of play. ctx: {"slot", "adventure" (dict), "node" (dict), "encounter" (dict),
+# "region" (the battle's region when there is no adventure)}.
+# Order: the node's or encounter's own music, then the adventure's choice for the slot, then the regional music
+# (map: always; normal battles: every other one), then the slot's pool. Returns "" when nothing fits.
 func track_for(ctx) -> String:
 	var slot = str(ctx.get("slot", "menu"))
 	for key in ["node", "encounter"]:
@@ -106,6 +118,19 @@ func track_for(ctx) -> String:
 		var hit = pick(regional(adv, str(am.get("region", ""))), "region|" + aid)
 		if hit != "":
 			return hit
+	if slot == "battle":
+		var tag = str(am.get("region", ""))
+		if tag == "" and str(adv.get("region", "")) == "":
+			tag = str(ctx.get("region", ""))
+		var local = regional(adv, tag, "battle")
+		if not local.is_empty():
+			var key = "region_battle|%s|%s" % [aid, tag]
+			var n = int(_cursor.get(key + "|turn", 0))
+			_cursor[key + "|turn"] = n + 1
+			if n % 2 == 0:
+				var hit = pick(local, key)
+				if hit != "":
+					return hit
 	return pick(pool(slot), slot)
 
 func loops(id) -> bool:

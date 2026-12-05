@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "music": [
+    {
+      "id": "base:music_crimson_reach_map",
+      "name": "Gladiator's Lament - Epic Tragic Music",
+      "author": "Sorth",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/gladiators-lament-epic-tragic-music",
+      "file": "regions/crimson_reach_map.ogg",
+      "regions": [
+        "Crimson Reach"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_crimson_reach_battle",
+      "name": "Bloody Tribute",
+      "author": "Eldritch Grim",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/bloody-tribute",
+      "file": "regions/crimson_reach_battle.ogg",
+      "regions": [
+        "Crimson Reach"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_iron_dominion_battle",
+      "name": "Some Militaristic Tune",
+      "author": "Spring Spring",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/some-militaristic-tune",
+      "file": "regions/iron_dominion_battle.ogg",
+      "regions": [
+        "Iron Dominion"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_gearhaven_map",
+      "name": "Clocktower / Clockwise / Clockwork / Time Passing / Loop",
+      "author": "KiluaBoy",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/clocktower-clockwise-clockwork-time-passing-loop",
+      "file": "regions/gearhaven_map.ogg",
+      "regions": [
+        "Gearhaven"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_gearhaven_battle",
+      "name": "Steampunk music",
+      "author": "bertsz",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/steampunk-music",
+      "file": "regions/gearhaven_battle.ogg",
+      "regions": [
+        "Gearhaven"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_cinderholt_map",
+      "name": "Ambience of a Fallen Age (Entering the Volcano)",
+      "author": "Umplix",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/ambience-of-a-fallen-age",
+      "file": "regions/cinderholt_map.ogg",
+      "regions": [
+        "Cinderholt"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_cinderholt_battle",
+      "name": "The Fire Dragon (loop)",
+      "author": "Umplix",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/the-fire-dragon",
+      "file": "regions/cinderholt_battle.ogg",
+      "regions": [
+        "Cinderholt"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_hollowfen_map",
+      "name": "Lanterns in the Hollowed Forest (loop)",
+      "author": "Tsorthan Grove",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/lanterns-in-the-hollowed-forest",
+      "file": "regions/hollowfen_map.ogg",
+      "regions": [
+        "Hollowfen"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_saltspire_map",
+      "name": "Merchants and Sea Salt",
+      "author": "NBJDLukasAbsolut",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/merchants-and-sea-salt",
+      "file": "regions/saltspire_map.ogg",
+      "regions": [
+        "Saltspire"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_starweald_map",
+      "name": "Harmony in the Mists (loop)",
+      "author": "Tsorthan Grove",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/harmony-in-the-mists",
+      "file": "regions/starweald_map.ogg",
+      "regions": [
+        "Starweald"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_starweald_battle",
+      "name": "Fantasy Choir 2",
+      "author": "cesisco",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/fantasy-choir-3-orchestral-pieces",
+      "file": "regions/starweald_battle.ogg",
+      "regions": [
+        "Starweald"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_thornwild_map",
+      "name": "Beautiful Forest [Orchestra]",
+      "author": "nene",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/beautiful-forest-orchestra",
+      "file": "regions/thornwild_map.ogg",
+      "regions": [
+        "Thornwild"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_thornwild_battle",
+      "name": "Celtic Loop",
+      "author": "stereoscopic",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/celtic-loop",
+      "file": "regions/thornwild_battle.ogg",
+      "regions": [
+        "Thornwild"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_starfall_map",
+      "name": "Galactic Temple",
+      "author": "yd",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/galactic-temple",
+      "file": "regions/starfall_map.ogg",
+      "regions": [
+        "The Starfall"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_starfall_battle",
+      "name": "Hunter-class Lifeform",
+      "author": "vitalezzz",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/hunter-class-lifeform",
+      "file": "regions/starfall_battle.ogg",
+      "regions": [
+        "The Starfall"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_moonward_map",
+      "name": "Orient Peace Valley",
+      "author": "Tozan",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/orient-peace-valley",
+      "file": "regions/moonward_map.ogg",
+      "regions": [
+        "The Moonward Isles"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_moonward_battle",
+      "name": "Boss_Koto",
+      "author": "G_P",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/bosskoto",
+      "file": "regions/moonward_battle.ogg",
+      "regions": [
+        "The Moonward Isles"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_hikari_map",
+      "name": "School day (Sun)",
+      "author": "KiluaBoy",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/school-day-rain-sun-loop",
+      "file": "regions/hikari_map.ogg",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_hikari_battle",
+      "name": "Determination - Anime Style Music",
+      "author": "HydroGene",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/determination-anime-style-music",
+      "file": "regions/hikari_battle.ogg",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ashfall_map",
+      "name": "Wild West Music: Desert Theme",
+      "author": "Umplix",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/wild-west-music",
+      "file": "regions/ashfall_map.ogg",
+      "regions": [
+        "The Ashfall Frontier"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_ashfall_battle",
+      "name": "Wild West Music: The Cowboy's Theme",
+      "author": "Umplix",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/wild-west-music",
+      "file": "regions/ashfall_battle.ogg",
+      "regions": [
+        "The Ashfall Frontier"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_gaslit_map",
+      "name": "Apparitions Ball",
+      "author": "Bobjt",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/apparitions-ball",
+      "file": "regions/gaslit_map.ogg",
+      "regions": [
+        "The Gaslit Veil"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_gaslit_battle",
+      "name": "Barely a Fleshwound (dark version)",
+      "author": "iamoneabe",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/barely-a-fleshwound",
+      "file": "regions/gaslit_battle.ogg",
+      "regions": [
+        "The Gaslit Veil"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_necropolis_map",
+      "name": "Desert Mystic 2",
+      "author": "PolygonDan",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/desertmystic-dynastic-egyptian-theme-cc0",
+      "file": "regions/necropolis_map.ogg",
+      "regions": [
+        "The Gilded Necropolis"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_necropolis_battle",
+      "name": "Hidden Temple",
+      "author": "Eldritch Grim",
+      "license": "CC0",
+      "source_url": "https://opengameart.org/content/hidden-temple",
+      "file": "regions/necropolis_battle.ogg",
+      "regions": [
+        "The Gilded Necropolis"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    }
+  ]
+}

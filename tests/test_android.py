@@ -105,3 +105,20 @@ def test_build_script_is_executable_shell():
     path = os.path.join(ROOT, "tools", "android", "build_apk.sh")
     assert os.access(path, os.X_OK)
     assert subprocess.run(["bash", "-n", path]).returncode == 0
+
+def test_phone_music_is_mono_and_smaller(tmp_path):
+    """stage_project.shrink_music re-encodes assets/music for phones (mono, PHONE_MUSIC_KBPS)."""
+    import shutil, subprocess
+    if shutil.which("ffmpeg") is None:
+        import pytest
+        pytest.skip("ffmpeg is not installed")
+    src = os.path.join(ROOT, "assets", "music", "core", "battle_normal_a.ogg")
+    music = tmp_path / "assets" / "music" / "core"
+    music.mkdir(parents=True)
+    shutil.copy(src, str(music / "battle_normal_a.ogg"))
+    n, before, after = stage_project.shrink_music(str(tmp_path))
+    assert n == 1 and after < before * 0.6, (before, after)
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=channels,codec_name", "-of", "csv=p=0",
+                          str(music / "battle_normal_a.ogg")], capture_output=True, text=True).stdout.strip()
+    assert out == "vorbis,1", out
+    assert not list(music.glob("*.phone.ogg"))
