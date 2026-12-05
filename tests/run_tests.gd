@@ -969,6 +969,8 @@ func test_boss_gives_relic_choice_and_xp():
 	var pick = run.state["offer"]["options"][0]
 	check(db.relics.has(pick) and not db.relics[pick].has("champion"), "only general relics offered")
 	run.choose_reward(0)
+	check(run.state["status"] == "reward" and run.state["offer"]["kind"] == "loot", "boss loot follows the relic")
+	run.choose_reward(-1)
 	check(run.state["status"] == "won" and run.state["relics_found"] == [pick], "relic found")
 	var xp = db.adventures[ADV]["xp"]
 	check(run.state["xp"] == xp["per_win"] + xp["completion"], "XP for win and completion")

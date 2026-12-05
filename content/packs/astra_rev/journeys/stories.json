@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "astra_rev:journey_rev_eternus",
+      "name": "The Journey of Eternus",
+      "champion": "astra_rev:champ_rev_eternus",
+      "story": [
+        {
+          "name": "The First Sign",
+          "intro": "The prophecy of the Final Revelation has begun. Its first sign is waiting in {adventure}.",
+          "outro": "Eternus reads the sign. The cost of everything is falling."
+        },
+        {
+          "name": "Unwritten",
+          "intro": "In {adventure} Eternus must bring the revelation closer, card by card.",
+          "outro": "The world grows cheaper around him. His followers grow in number."
+        },
+        {
+          "name": "The Denier",
+          "intro": "In {adventure} one who denies the revelation stands in the way.",
+          "outro": "Eternus shows the denier the final page. The denier runs."
+        },
+        {
+          "name": "The Final Revelation",
+          "intro": "Eternus reads the last line of the prophecy in {adventure}.",
+          "outro": "The revelation is complete. What it revealed, only Eternus knows."
+        }
+      ]
+    }
+  ]
+}

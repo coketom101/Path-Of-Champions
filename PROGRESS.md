@@ -991,3 +991,28 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   prints, Met orreries, microscopes and astrolabes), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
 - Sims (Ashen Road L10, 60 runs; roster median 27): Kessa 27, Oxx 25, Vel-Orrun 22. Tests: tests/suites/worlds_beyond6.gd.
 
+## Boss loot, relic sets, signature relic slot and Journey stories (2026-12-05, branch claude/project-thread-1skip3)
+- Boss loot: 18 legendary boss-only cards (2 per region, tools/boss_loot_batch1.py -> content/base/cards/boss_loot.json,
+  card field `loot: true`). Every boss carries one under its deck (Combat side "bottom": appended after the shuffle, so it
+  is there to steal rather than to play). After a boss win the reward chain offers 3 loot cards (the boss's own first);
+  the one you take joins your deck and goes to the profile's Treasury (profile["treasury"]), from where it can show up in
+  later runs' card offers (20% of offers). steal_card with `from: "loot"` takes a loot card out of the enemy deck
+  (new rare power Treasure Hunter's Hook does that from round 3). Adventures can switch it off with `"boss_loot": false`.
+- Relic sets: content kind `relic_sets` (src/content/relic_sets.gd, tools/relic_sets_batch1.py): 18 sets (10 trios,
+  8 pairs) over the existing universal relics; owning 2 (and 3) pieces adds hidden bonus powers (`set_bonus: true`,
+  weight 0). Shown on the relic tab, on relic tooltips and in the adventure sidebar.
+- Signature relic slot: every champion now has 4 relic slots, 3 free ones plus a signature slot for its signature
+  relic (unlocked at its level 9 as before; Progression.signature_*). Free slots refuse the signature relic; old saves
+  move an equipped signature relic out of the free slots once (move_signatures_to_slot), freeing that slot. The relic
+  tab shows the signature slot with an on/off switch. Kael was the only champion without a signature relic: added Pit
+  Hunter's Fang.
+- Journey stories: every champion (base 40, Expansion 1 27, Worlds Beyond 24, Astralab 3) has hand-written original
+  story text for its Journey (tools/journey_stories*.py -> journeys/stories.json per pack; Journeys.template_for merges
+  the story into the default legs). New champions need a story (tests check).
+- Art: 20 CC0 public-domain pictures from the Art Institute of Chicago open-access API (tools/art/boss_loot_art.py +
+  boss_loot_art.json; credits art/LICENSES_BOSS_LOOT.md and assets/credits/art_boss_loot.json). Zero OpenAI spend.
+- Sims (Ashen Road L10, 40 runs, all 85 champions): no loot median 21, mean 20.8; loot under the deck median 20, mean
+  20.5 (neutral); loot + signature slot median 24, mean 24.0 (the signature slot adds a fourth relic, a deliberate power
+  boost). Highest with the signature slot: Kettu 40, Veyra 40, Chiyo 39. tools/simulate_adventure.gd takes `relics=a,b`,
+  `signature` and `noloot`.
+- Tests: tests/suites/boss_loot_relic_sets.gd (9 tests); full suite 23992 checks, 0 failures.

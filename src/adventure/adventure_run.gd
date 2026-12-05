@@ -8,6 +8,7 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 const World = preload("res://src/adventure/world.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
+const RelicSets = preload("res://src/content/relic_sets.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -191,7 +192,7 @@ func _draft_pool():
 			pool[id] = true
 	var out = []
 	for id in pool:
-		if db.cards.has(id) and not db.cards[id].get("token", false) and not db.cards[id].get("champion", false) and state["deck"].count(id) < 3:
+		if db.cards.has(id) and not db.cards[id].get("token", false) and not db.cards[id].get("champion", false) and not db.cards[id].get("loot", false) and state["deck"].count(id) < 3:
 			out.append(id)
 	out.sort()
 	return out
@@ -594,6 +595,10 @@ func encounter_config():
 		enemy["cards"] = foe["cards"].duplicate()
 	else:
 		enemy["deck"] = foe["deck"]
+	# Boss loot: the boss guards its legendary treasure at the bottom of its deck (steal it, or win it after).
+	var loot = boss_loot_card(n) if typeof(fight) != TYPE_DICTIONARY or not fight.has("enemy") else ""
+	if loot != "":
+		enemy["bottom"] = [loot]
 	# Encounter starting state: mana gems, spell mana, a fixed hand and a starting board.
 	if foe.has("ai_level") or mut.has("ai_level"):
 		enemy["ai_level"] = foe.get("ai_level", mut.get("ai_level", "normal"))
@@ -608,6 +613,10 @@ func encounter_config():
 		if extra_gems > 0 and not foe.has("gems"):
 			enemy["gems"] = 1 + extra_gems
 	var player_powers = state["powers"] + state.get("relics", [])
+	# Relic sets (src/content/relic_sets.gd): matching relics turn on their set bonuses.
+	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
+		if not player_powers.has(pw):
+			player_powers.append(pw)
 	for pw in mut.get("player_powers", []):
 		if not player_powers.has(pw):
 			player_powers.append(pw)
@@ -782,11 +791,98 @@ func finish_combat(winner, nexus_left, persist = null):
 			_log("Kept: %s on %s" % [db.items[kept[base_id]]["name"], db.cards.get(base_id, {}).get("name", base_id)])
 	state["persist"]["outfit"] = {}
 	var reward = current_node().get("reward", {})
-	if typeof(state.get("fight")) == TYPE_DICTIONARY:
+	var event_fight = typeof(state.get("fight")) == TYPE_DICTIONARY
+	if event_fight:
 		reward = state["fight"].get("reward", {})
 		state.erase("fight")
+	# Boss loot stolen during the battle (steal_card) is kept: it joins the deck and the Treasury.
+	for id in state["persist"].get("loot_stolen", []):
+		if db.cards.has(id):
+			_add_card(id)
+			_claim_loot(id)
+			_log("Stolen loot kept: " + db.cards[id]["name"])
+	state["persist"].erase("loot_stolen")
+	if not event_fight and current_node().get("type", "") == "boss" and boss_loot_on():
+		reward = _with_loot_choice(reward)
 	_grant(reward)
 	return true
+
+# ---------- boss loot ----------
+# Legendary cards marked "loot": true are never in card pools: a boss fights with one shuffled into its deck (the
+# node's enemy "loot", else one picked from the run seed, favouring the adventure's region). Win the battle and a
+# "loot" choice follows the boss's own reward: its treasure plus other legendary loot, one copy into your deck.
+# Steal it during the fight (steal_card, from "loot" too) and you keep it as well. Every claimed loot card is
+# recorded in state["loot_claimed"]; Progression.apply_run adds it to the profile's Treasury, and Treasury cards
+# can turn up in later runs' card offers (adventure "treasury_chance", percent, default 20).
+const LOOT_OFFER = 3
+const TREASURY_CHANCE = 20
+
+# Off when the adventure sets "boss_loot": false (or the run state does, e.g. balance sims comparing without it).
+func boss_loot_on() -> bool:
+	return state.get("boss_loot", true) and adventure().get("boss_loot", true) and not loot_pool().is_empty()
+
+# Every loot card (sorted ids).
+func loot_pool() -> Array:
+	var out = db.content_card_ids().filter(func(id): return db.cards[id].get("loot", false))
+	out.sort()
+	return out
+
+# The boss stop's treasure ("" for other stops and when loot is off).
+func boss_loot_card(n) -> String:
+	if n == null or n.get("type", "") != "boss" or not boss_loot_on():
+		return ""
+	var named = str(n.get("enemy", {}).get("loot", ""))
+	if named != "":
+		return named if db.cards.has(named) and db.cards[named].get("loot", false) else ""
+	var pool = loot_pool()
+	var region = CardLibrary.clean_region(str(adventure().get("region", "")))
+	var home = pool.filter(func(id): return CardLibrary.clean_region(str(db.cards[id].get("region", ""))) == region)
+	if not home.is_empty():
+		pool = home
+	var roll = abs(hash("%d|%d|%s|%s|loot" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]))
+	return pool[roll % pool.size()]
+
+# Adds the loot choice at the end of a reward's chain.
+func _with_loot_choice(reward) -> Dictionary:
+	var out = reward.duplicate(true)
+	var tail = out
+	while typeof(tail.get("then")) == TYPE_DICTIONARY:
+		tail = tail["then"]
+	var loot = {"choose": "loot", "count": LOOT_OFFER, "copies": 1}
+	if tail.get("choose", "") == "":
+		for k in loot:
+			tail[k] = loot[k]
+	else:
+		tail["then"] = loot
+	return out
+
+# Loot options: the boss's own treasure first (unless it is already yours), then other loot at random.
+func _roll_loot(count, exclude) -> Array:
+	var own = boss_loot_card(current_node())
+	var out = []
+	if own != "" and not exclude.has(own) and not state["deck"].has(own):
+		out.append(own)
+	var rest = loot_pool().filter(func(id): return id != own and not exclude.has(id) and not state["deck"].has(id))
+	rng.shuffle(rest)
+	for id in rest:
+		if out.size() >= count:
+			break
+		out.append(id)
+	return out
+
+func _claim_loot(id):
+	var claimed = state.get("loot_claimed", [])
+	if not claimed.has(id):
+		claimed.append(id)
+	state["loot_claimed"] = claimed
+
+# Treasury cards (state "treasury", copied from the profile at run start) sometimes take the last slot of a card offer.
+func _treasury_pick(exclude) -> String:
+	var known = state.get("treasury", []).filter(func(id): return db.cards.has(id) and not exclude.has(id) and not state["deck"].has(id))
+	if known.is_empty() or rng.next_int(100) >= int(adventure().get("treasury_chance", TREASURY_CHANCE)):
+		return ""
+	known.sort()
+	return known[rng.next_int(known.size())]
 
 func can_restore_checkpoint_after_loss():
 	return checkpoints_left() > 0 and typeof(state.get("world", {}).get("checkpoint")) == TYPE_DICTIONARY
@@ -1202,6 +1298,8 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 		var ups = _roll_upgrade_offers(count + exclude.size(), pool_name, _versions)
 		var fresh = ups.filter(func(o): return not seen_cards.has(o["card"]))
 		return fresh.slice(0, count)
+	if kind == "loot":
+		return _roll_loot(count, exclude)
 	if kind == "item":
 		var offers = _roll_item_offers(count + exclude.size(), pool_name, target)
 		var seen = exclude.map(func(o): return o["item"])
@@ -1243,6 +1341,10 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 		out = candidates.slice(0, count)
 		if kind == "card":
 			out = _favour_regions(candidates, count)
+			# A Treasury card (boss loot claimed in an earlier run) may take the last slot.
+			var t = _treasury_pick(exclude + out) if not state.get("treasury", []).is_empty() else ""
+			if t != "" and not out.is_empty():
+				out[out.size() - 1] = t
 	return out
 
 # ---------- regions ----------
@@ -1300,6 +1402,11 @@ func choose_reward(index):
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
 			_add_card(id)
+			if db.cards[id].get("loot", false):
+				_claim_loot(id)
+		elif offer["kind"] == "loot":
+			_add_card(id)
+			_claim_loot(id)
 		elif offer["kind"] == "champion":
 			_add_support(id, int(offer.get("copies", 2)), offer.get("support_items", {}).get(id, []))
 		elif offer["kind"] in ["item", "upgrade"]:

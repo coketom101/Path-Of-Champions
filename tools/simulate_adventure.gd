@@ -8,6 +8,8 @@ extends SceneTree
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
 # only=a,b plays just those champions (ids or the part after the colon, e.g. only=champ_oren,champ_torment_king).
+# relics=a,b equips those relics (ids or the part after "base:"); "signature" adds each champion's signature relic
+# (its own fourth slot); "noloot" turns boss loot off.
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -99,7 +101,16 @@ func _initialize():
 				bonuses = prog.start_bonuses(deck)
 			if mode_id != "" and db.champions.has(deck) and not modes.fixed_progress(mode_id).is_empty():
 				bonuses = prog.start_bonuses(deck, modes.fixed_progress(mode_id))
-			run.start(target, deck, run_seed, bonuses, [], kind, gen_opts)
+			var relics = []
+			for a in args:
+				if a.begins_with("relics="):
+					for r in a.substr(7).split(","):
+						relics.append(r if r.contains(":") else "base:" + r)
+			if args.has("signature") and db.champions.has(deck) and db.relics.has(str(db.champions[deck].get("signature_relic", ""))):
+				relics.append(db.champions[deck]["signature_relic"])
+			run.start(target, deck, run_seed, bonuses, relics, kind, gen_opts)
+			if args.has("noloot"):
+				run.state["boss_loot"] = false
 			run.state["power_fantasy"] = power
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 60):

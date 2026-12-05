@@ -382,15 +382,22 @@ def validate_journeys(journeys, adventures, champ_ids):
     """Champion journey templates (src/progression/journeys.gd)."""
     errs, adv = [], {a["id"]: a for a in adventures}
     defaults = [j for j in journeys if j.get("default")]
-    if journeys and len(defaults) != 1:
-        errs.append("journeys need exactly one default template")
+    if len(defaults) > 1:
+        errs.append("journeys may have only one default template")
     for j in journeys:
         jid = j.get("id", "?")
         if j.get("champion") and j["champion"] not in champ_ids:
             errs.append(f"{jid}: unknown champion {j['champion']}")
+        # A story journey tells the champion's own tale over the default legs: story [{name?, intro, outro}].
+        story = j.get("story", [])
+        if not isinstance(story, list) or not all(isinstance(p, dict) and isinstance(p.get("intro"), str) and p["intro"]
+                                                   and isinstance(p.get("outro"), str) and p["outro"] for p in story):
+            errs.append(f"{jid}: each story part needs intro and outro text")
+        elif story and not j.get("champion"):
+            errs.append(f"{jid}: a story belongs to a champion")
         legs = j.get("legs", [])
-        if not legs:
-            errs.append(f"{jid}: needs legs")
+        if not legs and not story:
+            errs.append(f"{jid}: needs legs or a story")
         for i, leg in enumerate(legs):
             w = f"{jid} leg {i + 1}"
             if not leg.get("name"):
@@ -408,6 +415,30 @@ def validate_journeys(journeys, adventures, champ_ids):
                     errs.append(f"{w}: relic_rarity must be a rarity")
                 elif k != "relic_rarity" and (not isinstance(v, int) or not 0 <= v <= 100000):
                     errs.append(f"{w}: {k} must be 0 to 100000")
+    return errs
+
+def validate_relic_sets(sets, relic_ids, powers):
+    """Relic sets (src/content/relic_sets.gd): 2 to 6 relics and bonuses {count, power}; bonus powers are set_bonus."""
+    errs, by_id = [], {p["id"]: p for p in powers}
+    for st in sets:
+        sid = st.get("id", "?")
+        errs += [f"{sid}: unknown field {k}" for k in st if k not in ("id", "name", "text", "relics", "bonuses")]
+        relics = st.get("relics", [])
+        if not st.get("name"):
+            errs.append(f"{sid}: needs a name")
+        if not 2 <= len(relics) <= 6 or len(set(relics)) != len(relics):
+            errs.append(f"{sid}: needs 2 to 6 different relics")
+        errs += [f"{sid}: unknown relic {r}" for r in relics if r not in relic_ids]
+        if not st.get("bonuses"):
+            errs.append(f"{sid}: needs bonuses")
+        for b in st.get("bonuses", []):
+            if not isinstance(b.get("count"), int) or not 2 <= b["count"] <= max(2, len(relics)):
+                errs.append(f"{sid}: bonus count must be 2 to {len(relics)}")
+            p = by_id.get(b.get("power"))
+            if p is None:
+                errs.append(f"{sid}: unknown bonus power {b.get('power')}")
+            elif not p.get("set_bonus") or p.get("weight", 1) != 0:
+                errs.append(f"{sid}: bonus power {p['id']} needs set_bonus true and weight 0")
     return errs
 
 def validate_marks(marks, power_ids):
@@ -889,6 +920,7 @@ def validate_pack(pack):
     errors += validate_economy_extras(opt("economy"))
     errors += validate_journeys(opt("journeys"), opt("adventures"), {c["id"] for c in opt("champions")})
     errors += validate_marks(opt("marks"), {p["id"] for p in load(pack, "powers")["powers"]})
+    errors += validate_relic_sets(opt("relic_sets"), {r["id"] for r in opt("relics")}, load(pack, "powers")["powers"])
     errors += validate_stops(opt("stops"), cards, {d["id"] for d in load(pack, "decks")["decks"]},
                              {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")}, items)
     return errors + validate_item_refs(set(by_id), by_id, cards, opt("champions"), opt("constellations"), opt("adventures"),

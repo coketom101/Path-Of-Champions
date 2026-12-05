@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:set_deep_winter_2",
+      "name": "Deep Winter (2)",
+      "rarity": "rare",
+      "text": "Round Start: Frostbite the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_deep_winter_3",
+      "name": "Deep Winter (3)",
+      "rarity": "epic",
+      "text": "When you Frostbite an enemy, deal 1 to the enemy Nexus. Twice per round.",
+      "abilities": [
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "enemy_nexus"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_crimson_covenant_2",
+      "name": "Crimson Covenant (2)",
+      "rarity": "rare",
+      "text": "Round Start: Grant your strongest ally +1|+1, then deal 1 to it.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "strongest_ally"
+            },
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "strongest_ally"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_crimson_covenant_3",
+      "name": "Crimson Covenant (3)",
+      "rarity": "epic",
+      "text": "When an ally survives damage, deal 1 to the enemy Nexus and heal your Nexus 1. Twice per round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "enemy_nexus"
+            },
+            {
+              "op": "heal",
+              "amount": 1,
+              "target": "own_nexus"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_inkbound_library_2",
+      "name": "Inkbound Library (2)",
+      "rarity": "rare",
+      "text": "When you cast a spell, grant your weakest ally +1|+1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "weakest_ally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_inkbound_library_3",
+      "name": "Inkbound Library (3)",
+      "rarity": "epic",
+      "text": "When you cast a spell, draw 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_smiths_regalia_2",
+      "name": "Smith's Regalia (2)",
+      "rarity": "rare",
+      "text": "Round Start: Forge your strongest ally 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_smiths_regalia_3",
+      "name": "Smith's Regalia (3)",
+      "rarity": "epic",
+      "text": "When you equip an ally, grant it Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_masons_almanac_2",
+      "name": "Mason's Almanac (2)",
+      "rarity": "rare",
+      "text": "When an allied countdown completes, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 2,
+              "target": "own_nexus"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_masons_almanac_3",
+      "name": "Mason's Almanac (3)",
+      "rarity": "epic",
+      "text": "Round Start: If you have a landmark, grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "target": "all_allies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_warrens_banner_2",
+      "name": "Warren's Banner (2)",
+      "rarity": "rare",
+      "text": "Game Start: Summon a Wisp.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_warrens_banner_3",
+      "name": "Warren's Banner (3)",
+      "rarity": "epic",
+      "text": "Round Start: If you have 4 or more allies, draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_mourners_vigil_2",
+      "name": "Mourners' Vigil (2)",
+      "rarity": "rare",
+      "text": "When an ally dies, grant your strongest ally +1|+1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "strongest_ally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_mourners_vigil_3",
+      "name": "Mourners' Vigil (3)",
+      "rarity": "epic",
+      "text": "Round Start from round 4: Revive your most recently dead ally. Once per battle.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 4
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_silent_archive_2",
+      "name": "Silent Archive (2)",
+      "rarity": "rare",
+      "text": "Round End: The enemy discards the top card of their deck.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_silent_archive_3",
+      "name": "Silent Archive (3)",
+      "rarity": "epic",
+      "text": "Game Start: The enemy discards the top 3 cards of their deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 3,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_tinkers_satchel_2",
+      "name": "Tinker's Satchel (2)",
+      "rarity": "rare",
+      "text": "When you discard a card, grant your weakest ally +1|+1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "target": "weakest_ally"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_tinkers_satchel_3",
+      "name": "Tinker's Satchel (3)",
+      "rarity": "epic",
+      "text": "When you discard a card, draw 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_mistwalkers_garb_2",
+      "name": "Mistwalker's Garb (2)",
+      "rarity": "rare",
+      "text": "When an ally strikes the enemy Nexus, draw 1. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_mistwalkers_garb_3",
+      "name": "Mistwalker's Garb (3)",
+      "rarity": "epic",
+      "text": "Round Start: Grant your strongest ally Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "keyword": "elusive",
+              "duration": "round",
+              "target": "strongest_ally"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_wanderers_pack_2",
+      "name": "Wanderer's Pack (2)",
+      "rarity": "rare",
+      "text": "Round Start: If you have 2 or fewer cards in hand, draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_firebrand_kit_2",
+      "name": "Firebrand Kit (2)",
+      "rarity": "rare",
+      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "amount": 1,
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_light_fingers_2",
+      "name": "Light Fingers (2)",
+      "rarity": "rare",
+      "text": "When an ally strikes the enemy Nexus, steal the top card of the enemy deck. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "steal_card",
+              "from": "deck",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_turning_seasons_2",
+      "name": "Turning Seasons (2)",
+      "rarity": "rare",
+      "text": "Round Start: Grant your weakest ally 1 Bloom and give the strongest enemy 1 Wither.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "bloom",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "wither",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_forgefire_2",
+      "name": "Forgefire (2)",
+      "rarity": "rare",
+      "text": "Round Start: Grant your strongest ally 1 Sunder.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "sunder",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_sworn_banner_2",
+      "name": "Sworn Banner (2)",
+      "rarity": "rare",
+      "text": "When your champion levels up, draw 2.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_fortune_tellers_table_2",
+      "name": "Fortune Teller's Table (2)",
+      "rarity": "rare",
+      "text": "When an allied countdown completes, Foresee 2.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    },
+    {
+      "id": "base:set_pit_trophies_2",
+      "name": "Pit Trophies (2)",
+      "rarity": "rare",
+      "text": "When an ally kills a unit, heal your Nexus 2. Once per round.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "heal",
+              "amount": 2,
+              "target": "own_nexus"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "set_bonus": true,
+      "weight": 0
+    }
+  ]
+}

@@ -79,6 +79,8 @@ func setup(config):
 		deck = _with_items(db.materialize_all(deck), s.get("items", []))
 		if not s.get("no_shuffle", false):
 			rng.shuffle(deck)
+		# "bottom": cards placed under the shuffled deck (a boss guards its loot there; steal_card "loot" finds it).
+		deck.append_array(db.materialize_all(s.get("bottom", [])))
 		var pf = PowerFantasy.side(db, config.get("power_fantasy", ""), side, s.get("power", {}), s.get("power_mult", {}))
 		players.append({"nexus": PowerFantasy.scale(int(s.get("nexus", 20)), pf["nexus"]),
 			"max_nexus": PowerFantasy.scale(int(s.get("max_nexus", s.get("nexus", 20))), pf["nexus"]), "pf": pf,
@@ -1344,7 +1346,7 @@ func conjure(p, card_type, subtype, max_cost):
 	var pool = []
 	for id in db.content_card_ids():
 		var c = card(id)
-		if c.get("token", false) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false):
+		if c.get("token", false) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false):
 			continue
 		if card_type != "" and c["type"] != card_type:
 			continue
@@ -1764,6 +1766,14 @@ func steal_card(p, from):
 		if foe["hand"].is_empty():
 			return
 		id = foe["hand"].pop_at(rng.next_int(foe["hand"].size()))
+	elif from == "loot":
+		# Boss loot (cards with "loot": true) in the enemy deck; nothing when there is none.
+		for i in range(foe["deck"].size()):
+			if card(foe["deck"][i]).get("loot", false):
+				id = foe["deck"].pop_at(i)
+				break
+		if id == "":
+			return
 	else:
 		if foe["deck"].is_empty():
 			return
@@ -1773,6 +1783,11 @@ func steal_card(p, from):
 		return
 	players[p]["hand"].append(id)
 	_count(p, "cards_stolen", 1)
+	# Stolen boss loot is yours to keep after the battle (AdventureRun.finish_combat reads persist "loot_stolen").
+	if card(id).get("loot", false):
+		var kept = players[p]["persist"].get("loot_stolen", [])
+		kept.append(db.base_of(id))
+		players[p]["persist"]["loot_stolen"] = kept
 	_log("P%d: stole a card from the enemy %s" % [p, from])
 	_broadcast(p, "you_steal", {"event_card": id, "event_unit": -1})
 

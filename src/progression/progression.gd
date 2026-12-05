@@ -465,12 +465,96 @@ func ranked_relic(relic_id):
 func loadout(champ_id):
 	var slots = start_bonuses(champ_id)["relic_slots"]
 	var saved = profile["loadouts"].get(champ_id, [])
+	var sig = signature_relic(champ_id)
 	var out = []
 	for i in range(slots):
 		var id = saved[i] if i < saved.size() else ""
 		# A relic from a disabled pack shows as an empty slot; the save keeps it for when the pack returns.
-		out.append(id if id == "" or db.relics.has(id) else "")
+		# The signature relic has its own slot now: an old save that put it in a free slot shows that slot empty.
+		out.append(id if id == "" or (db.relics.has(id) and id != sig) else "")
 	return out
+
+# ---------- the Treasury (boss loot) ----------
+# Legendary boss loot you have claimed (AdventureRun "boss loot"). Treasury cards can turn up in later runs' card
+# offers. profile["treasury"] = [card ids], in the order claimed.
+func treasury() -> Array:
+	var t = profile.get("treasury", [])
+	return t.filter(func(id): return db.cards.has(id)) if typeof(t) == TYPE_ARRAY else []
+
+func add_to_treasury(card_id) -> bool:
+	if typeof(profile.get("treasury")) != TYPE_ARRAY:
+		profile["treasury"] = []
+	if profile["treasury"].has(card_id) or not db.cards.get(card_id, {}).get("loot", false):
+		return false
+	profile["treasury"].append(card_id)
+	return true
+
+# ---------- the signature slot ----------
+# Every champion has a fourth relic slot that holds only its own signature relic (champions.json
+# "signature_relic"). It fills itself once the relic is owned (champion levels give it) and the player may switch it
+# off; profile["signature_off"][champion] = true remembers that. The three free slots never take the signature relic.
+func signature_relic(champ_id) -> String:
+	var id = str(db.champions.get(champ_id, {}).get("signature_relic", ""))
+	return id if db.relics.has(id) else ""
+
+func signature_owned(champ_id) -> bool:
+	var id = signature_relic(champ_id)
+	return id != "" and (owned(id) > 0 or profile.get("sandbox", false))
+
+func signature_on(champ_id) -> bool:
+	var off = profile.get("signature_off", {})
+	return signature_owned(champ_id) and not (typeof(off) == TYPE_DICTIONARY and off.get(champ_id, false))
+
+func set_signature_on(champ_id, on) -> bool:
+	if not signature_owned(champ_id):
+		return false
+	if typeof(profile.get("signature_off")) != TYPE_DICTIONARY:
+		profile["signature_off"] = {}
+	if on:
+		profile["signature_off"].erase(champ_id)
+	else:
+		profile["signature_off"][champ_id] = true
+	return true
+
+# Old saves (before the signature slot) may hold a signature relic in a free slot or a saved build: it moves to its
+# own slot, which frees the old one. Runs once per load (main.gd, beside convert_old_duplicates). Returns how many
+# slots it freed.
+func move_signatures_to_slot() -> int:
+	var freed = 0
+	for champ_id in profile.get("loadouts", {}).keys():
+		var sig = signature_relic(champ_id)
+		var saved = profile["loadouts"][champ_id]
+		if sig == "" or typeof(saved) != TYPE_ARRAY:
+			continue
+		for i in range(saved.size()):
+			if str(saved[i]) == sig:
+				saved[i] = ""
+				freed += 1
+	var builds = profile.get("relic_builds", {})
+	if typeof(builds) == TYPE_DICTIONARY:
+		for champ_id in builds:
+			var sig = signature_relic(champ_id)
+			for b in builds[champ_id]:
+				if sig != "" and typeof(b) == TYPE_DICTIONARY and typeof(b.get("relics")) == TYPE_ARRAY:
+					b["relics"] = b["relics"].map(func(r): return "" if str(r) == sig else r)
+	return freed
+
+# A level reward's line for the champion page; the reward that gives the signature relic says it opens its slot.
+func reward_text(champ_id, entry) -> String:
+	var sig = signature_relic(champ_id)
+	if sig != "" and entry.get("reward", {}).get("relics", []).has(sig):
+		return "Signature slot: %s (your fourth relic slot)" % db.relics[sig]["name"]
+	return str(entry.get("text", str(entry.get("reward", {}))))
+
+# Why the signature slot is empty ("" when it holds the relic).
+func why_no_signature(champ_id) -> String:
+	if signature_relic(champ_id) == "":
+		return "This champion has no signature relic."
+	if not signature_owned(champ_id):
+		return "Unlocks with the signature relic (a champion level reward)."
+	if not signature_on(champ_id):
+		return "Switched off."
+	return ""
 
 func why_cannot_equip(champ_id, slot, relic_id):
 	var current = loadout(champ_id)
@@ -482,6 +566,8 @@ func why_cannot_equip(champ_id, slot, relic_id):
 		return "Unknown relic."
 	if owned(relic_id) <= 0 and not profile.get("sandbox", false):
 		return "You don't own that relic."
+	if relic_id == signature_relic(champ_id):
+		return "It sits in its own signature slot."
 	var only = db.relics[relic_id].get("champion", "")
 	if only != "" and only != champ_id:
 		return "Only %s can use that relic." % db.champions[only]["name"]
@@ -568,6 +654,9 @@ func equipped_relics(champ_id):
 	for id in loadout(champ_id):
 		if id != "" and why_cannot_equip(champ_id, 0, "") == "" and db.relics.has(id):
 			out.append(ranked_relic(id))
+	# The signature slot comes on top of the free slots (4 relics at most).
+	if signature_on(champ_id):
+		out.append(ranked_relic(signature_relic(champ_id)))
 	return out
 
 # ---------- adventure results ----------
@@ -584,6 +673,10 @@ func apply_run(run_state):
 	var result = {"xp": int(run_state.get("xp", 0)), "levels": [], "currencies": {}, "converted": {}}
 	for relic_id in run_state.get("relics_found", []):
 		_note_conversion(result, grant_relic(relic_id))
+	# Boss loot claimed in the run (won or stolen) joins the Treasury for good, win or lose.
+	for card_id in run_state.get("loot_claimed", []):
+		if add_to_treasury(card_id):
+			result["treasury"] = result.get("treasury", []) + [card_id]
 	var eco = economy()
 	if not eco.is_empty():
 		var table = eco.get("adventure_rewards", {}).get(run_state["adventure"], eco.get("default_rewards", {}))

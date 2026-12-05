@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "astra_elight:journey_elight_aurelian",
+      "name": "The Journey of Aurelian",
+      "champion": "astra_elight:champ_elight_aurelian",
+      "story": [
+        {
+          "name": "The Dimmed Light",
+          "intro": "The Eternal Light flickered over the order's chapel. Aurelian goes to {adventure} to find the darkness that caused it.",
+          "outro": "Judgement falls on the darkness. The light steadies, but does not yet shine."
+        },
+        {
+          "name": "Trial of Radiance",
+          "intro": "In {adventure} Aurelian must heal and judge in the same breath.",
+          "outro": "Every ally stands. The order's elders place the radiant mantle on his shoulders."
+        },
+        {
+          "name": "The Heretic",
+          "intro": "In {adventure} a fallen knight of the order preaches a dark creed.",
+          "outro": "Aurelian's judgement breaks the creed. The heretic flees into the dusk."
+        },
+        {
+          "name": "Eternal Light",
+          "intro": "Aurelian carries the light into {adventure}.",
+          "outro": "The Eternal Light blazes over the chapel. Pilgrims say they can see it from three kingdoms away."
+        }
+      ]
+    }
+  ]
+}

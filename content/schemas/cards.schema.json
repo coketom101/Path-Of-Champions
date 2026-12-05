@@ -645,7 +645,8 @@
         "from": {
           "enum": [
             "deck",
-            "hand"
+            "hand",
+            "loot"
           ]
         },
         "always": {
@@ -1182,6 +1183,10 @@
         },
         "token": {
           "type": "boolean"
+        },
+        "loot": {
+          "type": "boolean",
+          "description": "Boss loot: only offered after a boss victory (or stolen from a boss deck); never in card pools, Conjure or drafts"
         },
         "text": {
           "type": "string"

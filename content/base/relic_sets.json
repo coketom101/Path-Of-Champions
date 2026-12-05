@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "relic_sets": [
+    {
+      "id": "base:set_deep_winter",
+      "name": "Deep Winter",
+      "text": "Three keepsakes of the long cold.",
+      "relics": [
+        "base:relic_rime_pin",
+        "base:relic_glacier_shard",
+        "base:relic_winters_hold"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_deep_winter_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_deep_winter_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_crimson_covenant",
+      "name": "Crimson Covenant",
+      "text": "Pain paid forward.",
+      "relics": [
+        "base:relic_scar_salve",
+        "base:relic_bramble_clasp",
+        "base:relic_martyrs_brand"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_crimson_covenant_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_crimson_covenant_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_inkbound_library",
+      "name": "Inkbound Library",
+      "text": "Chalk, ink and an echo in the stacks.",
+      "relics": [
+        "base:relic_chalk_circle",
+        "base:relic_inkwell_of_sparks",
+        "base:relic_crown_of_echoes"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_inkbound_library_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_inkbound_library_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_smiths_regalia",
+      "name": "Smith's Regalia",
+      "text": "Strap, bellows and anvil: a whole forge on your back.",
+      "relics": [
+        "base:relic_leather_strap",
+        "base:relic_bellows",
+        "base:relic_starforged_anvil"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_smiths_regalia_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_smiths_regalia_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_masons_almanac",
+      "name": "Mason's Almanac",
+      "text": "Measure twice, build once, wait for the bell.",
+      "relics": [
+        "base:relic_masons_level",
+        "base:relic_cracked_sundial",
+        "base:relic_ashen_hourglass"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_masons_almanac_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_masons_almanac_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_warrens_banner",
+      "name": "Warren's Banner",
+      "text": "Whistle, lantern and bell: everyone home before dark.",
+      "relics": [
+        "base:relic_rally_whistle",
+        "base:relic_warren_lantern",
+        "base:relic_drowned_bell"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_warrens_banner_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_warrens_banner_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_mourners_vigil",
+      "name": "Mourners' Vigil",
+      "text": "The lily, the veil and the lamp that never goes out.",
+      "relics": [
+        "base:relic_grave_lily",
+        "base:relic_mourning_veil",
+        "base:relic_emberheart_reliquary"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_mourners_vigil_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_mourners_vigil_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_silent_archive",
+      "name": "Silent Archive",
+      "text": "Pages that were never meant to be read twice.",
+      "relics": [
+        "base:relic_motheaten_page",
+        "base:relic_silent_quill",
+        "base:relic_unbound_index"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_silent_archive_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_silent_archive_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_tinkers_satchel",
+      "name": "Tinker's Satchel",
+      "text": "Nothing is thrown away; it is only put somewhere useful.",
+      "relics": [
+        "base:relic_tinkers_pouch",
+        "base:relic_scrap_sack",
+        "base:relic_tinderbox"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_tinkers_satchel_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_tinkers_satchel_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_mistwalkers_garb",
+      "name": "Mistwalker's Garb",
+      "text": "Feather, cloak and a map of roads in the sky.",
+      "relics": [
+        "base:relic_feather_charm",
+        "base:relic_mist_cloak_clasp",
+        "base:relic_skyroad_map"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_mistwalkers_garb_2"
+        },
+        {
+          "count": 3,
+          "power": "base:set_mistwalkers_garb_3"
+        }
+      ]
+    },
+    {
+      "id": "base:set_wanderers_pack",
+      "name": "Wanderer's Pack",
+      "text": "Good boots and a good book.",
+      "relics": [
+        "base:relic_sturdy_boots",
+        "base:relic_old_tome"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_wanderers_pack_2"
+        }
+      ]
+    },
+    {
+      "id": "base:set_firebrand_kit",
+      "name": "Firebrand Kit",
+      "text": "A sharp edge and a hot coal.",
+      "relics": [
+        "base:relic_whetstone",
+        "base:relic_ember_coal"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_firebrand_kit_2"
+        }
+      ]
+    },
+    {
+      "id": "base:set_light_fingers",
+      "name": "Light Fingers",
+      "text": "A glove that never leaves prints and a purse that is never yours.",
+      "relics": [
+        "base:relic_thiefs_glove",
+        "base:relic_borrowed_purse"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_light_fingers_2"
+        }
+      ]
+    },
+    {
+      "id": "base:set_turning_seasons",
+      "name": "Turning Seasons",
+      "text": "What one hand plants, the other cuts back.",
+      "relics": [
+        "base:relic_gardeners_shears",
+        "base:relic_rotting_censer"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_turning_seasons_2"
+        }
+      ]
+    },
+    {
+      "id": "base:set_forgefire",
+      "name": "Forgefire",
+      "text": "Coals for the heat, a maul for the work.",
+      "relics": [
+        "base:relic_banked_coals",
+        "base:relic_splitting_maul"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_forgefire_2"
+        }
+      ]
+    },
+    {
+      "id": "base:set_sworn_banner",
+      "name": "Sworn Banner",
+      "text": "A ring for the oath and a charter for those who follow.",
+      "relics": [
+        "base:relic_oathstone_ring",
+        "base:relic_order_charter"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_sworn_banner_2"
+        }
+      ]
+    },
+    {
+      "id": "base:set_fortune_tellers_table",
+      "name": "Fortune Teller's Table",
+      "text": "A candle to read by, an hourglass to wait with.",
+      "relics": [
+        "base:relic_omen_candle",
+        "base:relic_hourglass"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_fortune_tellers_table_2"
+        }
+      ]
+    },
+    {
+      "id": "base:set_pit_trophies",
+      "name": "Pit Trophies",
+      "text": "Tallies on the wall and loot in the sack.",
+      "relics": [
+        "base:relic_scavengers_sack",
+        "base:relic_duelists_tally"
+      ],
+      "bonuses": [
+        {
+          "count": 2,
+          "power": "base:set_pit_trophies_2"
+        }
+      ]
+    }
+  ]
+}

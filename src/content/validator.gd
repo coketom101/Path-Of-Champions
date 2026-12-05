@@ -108,6 +108,10 @@ func validate(kind, entry, extra = {}) -> Array:
 			_music(entry)
 		"stops":
 			_stop(entry, extra)
+		"relic_sets":
+			_relic_set(entry, extra)
+		"journeys":
+			_journey(entry, extra)
 		"keywords":
 			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
 			if typeof(entry.get("text")) != TYPE_STRING:
@@ -1361,3 +1365,41 @@ func _value(v, depth):
 			else:
 				for x in v[key]:
 					_value(x, depth + 1)
+
+# Relic sets (src/content/relic_sets.gd): 2 to 6 known relics and bonuses {count 2..size, power}.
+func _relic_set(e, extra):
+	var relics = _ids_list(e.get("relics", []), "relics")
+	if relics.size() < 2 or relics.size() > 6:
+		_err("a set needs 2 to 6 relics")
+	for r in relics:
+		if not _has(null, r, extra, "relics"):
+			_err("unknown relic " + str(r))
+	if typeof(e.get("bonuses")) != TYPE_ARRAY or e["bonuses"].is_empty():
+		_err("needs bonuses")
+		return
+	for b in e["bonuses"]:
+		if typeof(b) != TYPE_DICTIONARY or not _int_range(b.get("count"), 2, max(2, relics.size())):
+			_err("each bonus needs a count from 2 to the number of relics")
+			continue
+		if not _has(null, str(b.get("power", "")), extra, "powers"):
+			_err("bonus has an unknown power " + str(b.get("power", "")))
+
+# Champion journeys (src/progression/journeys.gd). A pack's journeys tell a champion's story over the default legs:
+# {champion, story: [{name?, intro, outro}]}; their own "legs" follow the base format.
+func _journey(e, extra):
+	if e.has("champion") and not _has(null, str(e["champion"]), extra, "champions"):
+		_err("unknown champion " + str(e["champion"]))
+	if e.get("default", false):
+		_err("only the base game has the default journey")
+	var story = e.get("story", [])
+	if typeof(story) != TYPE_ARRAY:
+		_err("story must be a list")
+		return
+	for part in story:
+		if typeof(part) != TYPE_DICTIONARY or typeof(part.get("intro", "")) != TYPE_STRING or typeof(part.get("outro", "")) != TYPE_STRING:
+			_err("each story part is {name, intro, outro} with text")
+	if story.is_empty() and typeof(e.get("legs")) != TYPE_ARRAY:
+		_err("needs a story or legs")
+	for leg in e.get("legs", []):
+		if typeof(leg) != TYPE_DICTIONARY or (leg.has("adventure") and not _has(db.adventures, str(leg["adventure"]), extra, "adventures")):
+			_err("a leg names an unknown adventure")

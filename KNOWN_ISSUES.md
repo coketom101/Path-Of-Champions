@@ -180,7 +180,7 @@
 
 ## Stop tiers, traders, journeys (2026-12-04)
 - The bot simulators (tools/simulate_adventure.gd, the deterministic run test) leave traders without buying anything, so sims undersell traders.
-- Journeys only use the base template; no champion has hand-written legs yet, and pack champions use the same template. journeys.json is not loaded from user packs.
+- (Fixed 2026-12-05) Every bundled champion now has a hand-written story over the default legs, and packs load journeys.json. Champions made in the studio still use the default template text.
 - Library events use pool-less rewards, so a library event's card choice draws from the adventure's default card pool.
 - Burden items have no pictures; a damaged card shows the card's own art with the item's name.
 ## Worlds Beyond pack (2026-12-04)

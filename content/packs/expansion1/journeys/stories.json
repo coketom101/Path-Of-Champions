@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "expansion1:journey_wynn",
+      "name": "The Journey of Wynn Ashgrave",
+      "champion": "expansion1:champ_wynn",
+      "story": [
+        {
+          "name": "Bad Odds",
+          "intro": "The knucklebones came up all ones three times in a row. Wynn has never seen that. She follows the omen to {adventure}.",
+          "outro": "Someone is loading the dice of the whole Crimson Reach. Wynn means to find out who."
+        },
+        {
+          "name": "Twenty-One",
+          "intro": "In {adventure} Wynn must play every hand to twenty-one without going over.",
+          "outro": "She never busts. The gamblers of Knucklebone Crossing give her a seat at the high table."
+        },
+        {
+          "name": "The Loaded Die",
+          "intro": "The cheat waits in {adventure}, rolling dice that always win.",
+          "outro": "Wynn calls his bluff and wins the pot. He escapes with one die still in his sleeve."
+        },
+        {
+          "name": "The Last Throw",
+          "intro": "Wynn throws the bones one last time in {adventure}.",
+          "outro": "The dice are fair again. At Knucklebone Crossing, every game starts with a toast to Wynn's luck."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_twins",
+      "name": "The Journey of Corwen and Ilka",
+      "champion": "expansion1:champ_twins",
+      "story": [
+        {
+          "name": "Half a Crown",
+          "intro": "Corwen's half of the crown went dark, and Ilka's burned hot. The twins ride to {adventure} to learn why.",
+          "outro": "Something wants the crown whole again, and will take both halves to do it."
+        },
+        {
+          "name": "Back to Back",
+          "intro": "In {adventure} the twins must fight as one, or not at all.",
+          "outro": "They argue the whole way and never once leave each other's side. Twinholt cheers them home."
+        },
+        {
+          "name": "The Crown-Maker",
+          "intro": "In {adventure} the smith who made the crown wants it back.",
+          "outro": "The twins refuse to join the halves. The smith flees, holding only his hammer."
+        },
+        {
+          "name": "Two Rulers",
+          "intro": "Corwen and Ilka go to {adventure} together to end it.",
+          "outro": "The crown stays broken, and Twinholt has two rulers. Everyone agrees it is better that way."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_orrin",
+      "name": "The Journey of Orrin Sevenfold",
+      "champion": "expansion1:champ_orrin",
+      "story": [
+        {
+          "name": "The First Sigil",
+          "intro": "Orrin's door needs seven sigils. The first can only be set in {adventure}.",
+          "outro": "The first sigil glows. The door hums, and somewhere a lock turns."
+        },
+        {
+          "name": "Many Hands",
+          "intro": "In {adventure} Orrin must set sigils with every kind of card he holds.",
+          "outro": "Four sigils glow. The scribes of Inkspire whisper that Orrin might actually finish."
+        },
+        {
+          "name": "The Door-Keeper",
+          "intro": "In {adventure} a keeper from the other side tries to close the door.",
+          "outro": "Orrin outwrites the keeper. Six sigils glow. The keeper retreats behind the door."
+        },
+        {
+          "name": "Sevenfold",
+          "intro": "Orrin sets the seventh sigil in {adventure}.",
+          "outro": "The door opens. Orrin steps through, and the scribes of Inkspire are still waiting to hear what he found."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_severine",
+      "name": "The Journey of Severine Marrow",
+      "champion": "expansion1:champ_severine",
+      "story": [
+        {
+          "name": "Fine Print",
+          "intro": "A bargain Severine brokered has gone sour, and the other party is collecting early in {adventure}.",
+          "outro": "Severine reads the fine print again. The deal is still good, if she can enforce it."
+        },
+        {
+          "name": "Debts Paid",
+          "intro": "In {adventure} Severine must pay every debt she owes, on time, with interest.",
+          "outro": "Every debt is settled. Tithemarket's brokers make her their arbiter."
+        },
+        {
+          "name": "The Collector",
+          "intro": "The thing she bargained with is waiting in {adventure} to collect.",
+          "outro": "Severine finds the loophole. The thing leaves empty-handed and very annoyed."
+        },
+        {
+          "name": "The Final Contract",
+          "intro": "Severine writes one last contract in {adventure}.",
+          "outro": "Every bargain in Tithemarket now has Severine's clause in it. Nobody reads it, but everyone is glad it is there."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_nim",
+      "name": "The Journey of Nim",
+      "champion": "expansion1:champ_nim",
+      "story": [
+        {
+          "name": "No Face",
+          "intro": "Nim's maker left one tool behind, and it points toward {adventure}.",
+          "outro": "Nim learns a new trick from everyone it meets. It keeps them all."
+        },
+        {
+          "name": "Borrowed Skills",
+          "intro": "In {adventure} Nim must learn faster than the clay dries.",
+          "outro": "Nim has dozens of tricks now. The potters of Potter's Deep stop calling it unfinished."
+        },
+        {
+          "name": "The Maker",
+          "intro": "In {adventure} Nim finds its maker, who wants to finish it as a weapon.",
+          "outro": "Nim refuses to be finished. The maker leaves, bewildered."
+        },
+        {
+          "name": "Finished by Itself",
+          "intro": "Nim goes to {adventure} to decide what it is.",
+          "outro": "Nim gives itself a face at last. It is smiling. In Potter's Deep they never sell a figure without one now."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_sola",
+      "name": "The Journey of Sola Brindlethorn",
+      "champion": "expansion1:champ_sola",
+      "story": [
+        {
+          "name": "Blight",
+          "intro": "The orchards of Graftholm are dying of a grey blight that started in {adventure}.",
+          "outro": "Sola grafts a healthy branch onto a sick tree, and it lives. There is hope."
+        },
+        {
+          "name": "Grafting",
+          "intro": "In {adventure} Sola must graft strength onto every ally she has.",
+          "outro": "Her allies grow stronger than they were born. The orchard-knights make her their captain."
+        },
+        {
+          "name": "The Blight-Bringer",
+          "intro": "In {adventure} Sola meets the one spreading the blight.",
+          "outro": "She grafts a flowering branch onto his staff. It blooms, and he flees in disgust."
+        },
+        {
+          "name": "Orchard-Knight",
+          "intro": "Sola plants the last healthy tree in {adventure}.",
+          "outro": "Graftholm's orchards are in bloom. Every tree has a branch from somewhere else, and they are stronger for it."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_dagny",
+      "name": "The Journey of Dagny Hornblow",
+      "champion": "expansion1:champ_dagny",
+      "story": [
+        {
+          "name": "First Charge",
+          "intro": "Raiders on the Shattered Steppe stole Dagny's horn. She rides for {adventure} to get it back.",
+          "outro": "She wins the first charge, then the second. The songs are already being written."
+        },
+        {
+          "name": "Twice the Charge",
+          "intro": "In {adventure} Dagny must charge twice in a row and come back whole.",
+          "outro": "Every rider comes back. Her band doubles in size."
+        },
+        {
+          "name": "The Raider King",
+          "intro": "The raider king waits in {adventure}, blowing her stolen horn.",
+          "outro": "Dagny takes the horn back mid-charge. The raider king runs from the sound of it."
+        },
+        {
+          "name": "Hornblow",
+          "intro": "Dagny sounds her horn over {adventure}.",
+          "outro": "The Steppe answers. Her riders now say: the first charge is for the enemy, the second is for the songs, the third is for Dagny."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_quenna",
+      "name": "The Journey of Quenna Halloway",
+      "champion": "expansion1:champ_quenna",
+      "story": [
+        {
+          "name": "Wanted",
+          "intro": "A poster in Ketchwater harbour has Quenna's name on it, spelt wrong. She heads to {adventure} to find who posted it.",
+          "outro": "She collects three bounties on the way. None of them is the one she wants."
+        },
+        {
+          "name": "Bounty Season",
+          "intro": "In {adventure} Quenna takes every bounty on the board.",
+          "outro": "Her purse is heavy. The harbourmaster gives her a desk with her name spelt correctly."
+        },
+        {
+          "name": "The Poster",
+          "intro": "The one who posted her bounty waits in {adventure}.",
+          "outro": "Quenna collects the poster's own bounty instead. He escapes before she can spend it."
+        },
+        {
+          "name": "Paid in Full",
+          "intro": "Quenna follows the last poster to {adventure}.",
+          "outro": "Ketchwater's wanted posters are all spelt correctly now. Quenna checks every one."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_juniper",
+      "name": "The Journey of Juniper Quickwick",
+      "champion": "expansion1:champ_juniper",
+      "story": [
+        {
+          "name": "Runaway Machine",
+          "intro": "Juniper's newest clockwork ran off before she could name it. It went to {adventure}.",
+          "outro": "She finds it, and three more she does not remember building."
+        },
+        {
+          "name": "Name Them All",
+          "intro": "In {adventure} Juniper must build faster than the machines can run.",
+          "outro": "Every machine has a name now. Most of them are 'Thing'. Scraphollow cheers."
+        },
+        {
+          "name": "The Scrap-Baron",
+          "intro": "In {adventure} a scrap-baron has been stealing Juniper's machines.",
+          "outro": "The machines come home on their own. The baron is left with an empty warehouse."
+        },
+        {
+          "name": "Quickwick's Workshop",
+          "intro": "Juniper builds her masterpiece in {adventure}.",
+          "outro": "It is called 'Thing Seven Hundred'. It is perfect. It has not run away once."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_gilda",
+      "name": "The Journey of Gilda Rivetbright",
+      "champion": "expansion1:champ_gilda",
+      "story": [
+        {
+          "name": "Out of Stock",
+          "intro": "Gilda's stall in Rivet Row was robbed of every piece of kit. She follows the cart tracks to {adventure}.",
+          "outro": "She kits out a squad on the road with spare rivets and good humour."
+        },
+        {
+          "name": "Honing",
+          "intro": "In {adventure} Gilda improves every piece of kit she hands out.",
+          "outro": "Her soldiers' gear shines. The quartermasters of Rivet Row give her the guild seal."
+        },
+        {
+          "name": "The Thief Quartermaster",
+          "intro": "In {adventure} the thief has armed a whole company with her stolen gear.",
+          "outro": "Gilda takes it back, piece by piece, mid-fight. The thief escapes in his underclothes."
+        },
+        {
+          "name": "Rivetbright",
+          "intro": "Gilda outfits an army in {adventure}.",
+          "outro": "Every soldier in Rivet Row carries something of Gilda's. Most of it is better than when they got it."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_peregrine",
+      "name": "The Journey of Peregrine Thimble",
+      "champion": "expansion1:champ_peregrine",
+      "story": [
+        {
+          "name": "Lost Charm",
+          "intro": "A charm Peregrine sewed into a hem has gone wild in {adventure}.",
+          "outro": "The charm is lucky, but for the wrong people. Peregrine sews faster."
+        },
+        {
+          "name": "Sewing Luck",
+          "intro": "In {adventure} Peregrine must sew a charm for every ally.",
+          "outro": "The charms land on legendary rolls. Thimblewick's tailors are speechless."
+        },
+        {
+          "name": "The Unlucky One",
+          "intro": "In {adventure} a gambler has been unpicking Peregrine's charms.",
+          "outro": "Peregrine sews one last charm into the gambler's coat. It is very, very unlucky. He leaves."
+        },
+        {
+          "name": "Thimble's Fortune",
+          "intro": "Peregrine sews the last charm in {adventure}.",
+          "outro": "Every coat in Thimblewick has a charm in the hem. Nobody knows what theirs does. Everybody is glad of it."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_agathe",
+      "name": "The Journey of Agathe Gloamwick",
+      "champion": "expansion1:champ_agathe",
+      "story": [
+        {
+          "name": "Lantern Lost",
+          "intro": "One of Agathe's marsh lanterns went out, and the wisps followed something else to {adventure}.",
+          "outro": "Agathe hangs a new lantern. The wisps come back, along with a few soldiers."
+        },
+        {
+          "name": "Following the Light",
+          "intro": "In {adventure} Agathe must lead everything that follows her lanterns.",
+          "outro": "Her side keeps growing. Wickmere's people say anything can be won over by a warm light."
+        },
+        {
+          "name": "The Dark Lantern",
+          "intro": "In {adventure} someone hangs lanterns that lead people into the bog.",
+          "outro": "Agathe hangs a brighter one. The dark lanterns go out, and their keeper slinks away."
+        },
+        {
+          "name": "Gloamwick",
+          "intro": "Agathe hangs her biggest lantern over {adventure}.",
+          "outro": "The marsh paths are safe. Wickmere's lanterns burn all night, and every one of them is Agathe's."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_dorrit",
+      "name": "The Journey of Dorrit Glasswright",
+      "champion": "expansion1:champ_dorrit",
+      "story": [
+        {
+          "name": "A True Reflection",
+          "intro": "A pane of Dorrit's glass showed something that has not happened yet, in {adventure}.",
+          "outro": "She goes to watch it happen, and makes it happen her way instead."
+        },
+        {
+          "name": "Glassblowing",
+          "intro": "In {adventure} Dorrit must blow a pane that shows everything.",
+          "outro": "The pane is perfect. Glassmouth's glassblowers hang it over their door."
+        },
+        {
+          "name": "The Mirror-Twin",
+          "intro": "In {adventure} Dorrit meets her own reflection, which has ideas of its own.",
+          "outro": "Dorrit shatters it. The pieces glitter in the sand and slip away."
+        },
+        {
+          "name": "Glasswright",
+          "intro": "Dorrit gathers every shard in {adventure}.",
+          "outro": "Glassmouth's windows show a little more than they should. Mostly, people agree, they show Dorrit's good side."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_wenna",
+      "name": "The Journey of Wenna Hushfoot",
+      "champion": "expansion1:champ_wenna",
+      "story": [
+        {
+          "name": "Something Stirs",
+          "intro": "The ice wyrm under Rimecairn rolled over in its sleep. Wenna goes to {adventure} before it wakes for good.",
+          "outro": "She steals a little of its hoard on the way. Quietly."
+        },
+        {
+          "name": "Hushfoot",
+          "intro": "In {adventure} Wenna must win without making a sound.",
+          "outro": "Not one clink of a coin. Rimecairn's thieves call her the quietest feet in the north."
+        },
+        {
+          "name": "The Loud One",
+          "intro": "In {adventure} a rival thief is making enough noise to wake the wyrm.",
+          "outro": "The wyrm wakes, and swallows the rival instead. Wenna tiptoes away."
+        },
+        {
+          "name": "The Sleeping Hoard",
+          "intro": "Wenna goes to {adventure} for the wyrm's greatest treasure.",
+          "outro": "The wyrm sleeps on. Wenna's pockets are full. The people of Rimecairn speak in whispers, for luck."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_corisande",
+      "name": "The Journey of Corisande Pike",
+      "champion": "expansion1:champ_corisande",
+      "story": [
+        {
+          "name": "The Guess",
+          "intro": "Corisande predicted a raid on Pikehold. Nobody believed her. The raiders came from {adventure}.",
+          "outro": "She was right. She is always right. The captains start listening."
+        },
+        {
+          "name": "Calling Moves",
+          "intro": "In {adventure} Corisande must call every enemy move before it happens.",
+          "outro": "She calls them all. Pikehold's generals ask her to plan the next campaign."
+        },
+        {
+          "name": "The Other Strategist",
+          "intro": "In {adventure} the enemy has a strategist just as good as Corisande.",
+          "outro": "She calls the strategist's last move. He does not see it coming."
+        },
+        {
+          "name": "Pike of Pikehold",
+          "intro": "Corisande plans one last battle in {adventure}.",
+          "outro": "Pikehold wins without losing a soldier. Corisande says it was obvious. It was not."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_tessaly",
+      "name": "The Journey of Tessaly Hitch",
+      "champion": "expansion1:champ_tessaly",
+      "story": [
+        {
+          "name": "A Knot Undone",
+          "intro": "One of Tessaly's lucky knots came undone in {adventure}, and a ship went down.",
+          "outro": "She ties a new knot. The sea calms, a little."
+        },
+        {
+          "name": "Tying Luck",
+          "intro": "In {adventure} Tessaly must tie two unlikely things together.",
+          "outro": "Her knots hold. The sailors of Hitchwater wear her rope on their wrists."
+        },
+        {
+          "name": "The Unpicker",
+          "intro": "In {adventure} someone is undoing every knot in the harbour.",
+          "outro": "Tessaly ties the unpicker's fingers together. He runs off, very awkwardly."
+        },
+        {
+          "name": "The Great Knot",
+          "intro": "Tessaly ties the great knot in {adventure}.",
+          "outro": "Hitchwater's ships come home. Every rope in the harbour ends in Tessaly's knot."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_sabine",
+      "name": "The Journey of Sabine Underveil",
+      "champion": "expansion1:champ_sabine",
+      "story": [
+        {
+          "name": "An Unmasked Guest",
+          "intro": "Someone arrived at the star-court without a mask. Sabine finds out where they came from: {adventure}.",
+          "outro": "Unmasked guests are dangerous. They see too much. Sabine puts on another mask."
+        },
+        {
+          "name": "Three Masks",
+          "intro": "In {adventure} Sabine must play every role at once.",
+          "outro": "Nobody guesses which mask is hers. The court gives her the seat of honour."
+        },
+        {
+          "name": "The Unmasker",
+          "intro": "In {adventure} a guest tears masks off everyone.",
+          "outro": "Sabine's masks are endless. The unmasker gives up and slinks away."
+        },
+        {
+          "name": "The Star-Court",
+          "intro": "Sabine hosts one last masquerade in {adventure}.",
+          "outro": "The star-court dances until dawn. Nobody has ever seen Sabine's face, and nobody wants to."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_kesh",
+      "name": "The Journey of Kesh Thrumhollow",
+      "champion": "expansion1:champ_kesh",
+      "story": [
+        {
+          "name": "Off the Beat",
+          "intro": "The pit crowd lost the rhythm. Kesh hears the wrong drum coming from {adventure}.",
+          "outro": "He drums them back in time. The wrong drum keeps playing somewhere."
+        },
+        {
+          "name": "The Rhythm",
+          "intro": "In {adventure} Kesh must keep the beat through every fight.",
+          "outro": "Every fighter in the pits moves to his drum. The Thrum Pits give him the great drum."
+        },
+        {
+          "name": "The Other Drummer",
+          "intro": "In {adventure} a rival drummer plays to break the crowd's rhythm.",
+          "outro": "Kesh drums louder. The rival's sticks break. He leaves without a beat."
+        },
+        {
+          "name": "Thrumhollow",
+          "intro": "Kesh plays the great drum in {adventure}.",
+          "outro": "The Thrum Pits fight to Kesh's rhythm. Children there learn his beat before they learn to walk."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_almer",
+      "name": "The Journey of Almer Turnwheel",
+      "champion": "expansion1:champ_almer",
+      "story": [
+        {
+          "name": "A Missed Season",
+          "intro": "Spring did not come to Turnwheel Hollow. Almer finds the page torn from his almanac in {adventure}.",
+          "outro": "He writes a new page. Spring arrives, late but welcome."
+        },
+        {
+          "name": "Turning the Wheel",
+          "intro": "In {adventure} Almer must turn every season in order.",
+          "outro": "The harvest is good. The farmers bring Almer the first loaf."
+        },
+        {
+          "name": "The Page-Thief",
+          "intro": "In {adventure} the page-thief wants an endless winter.",
+          "outro": "Almer writes summer straight onto the thief's coat. He flees, sweating."
+        },
+        {
+          "name": "Turnwheel",
+          "intro": "Almer turns the wheel one last time in {adventure}.",
+          "outro": "The seasons in Turnwheel Hollow come right on time. Almer still writes each page by hand."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_tansy",
+      "name": "The Journey of Tansy Gallowglass",
+      "champion": "expansion1:champ_tansy",
+      "story": [
+        {
+          "name": "A Lock She Hasn't Met",
+          "intro": "There is a lock in {adventure} that Tansy has never picked. That cannot stand.",
+          "outro": "She picks it. Behind it is another lock. She is delighted."
+        },
+        {
+          "name": "Light Work",
+          "intro": "In {adventure} Tansy must steal everything worth stealing and return half.",
+          "outro": "She returns more than half. Gallowmere's guards are confused, but grateful."
+        },
+        {
+          "name": "The Vault-Keeper",
+          "intro": "In {adventure} a vault-keeper who keeps everything for himself waits.",
+          "outro": "Tansy empties his vault and returns it to its owners. He is left with only the lock."
+        },
+        {
+          "name": "Gallowglass",
+          "intro": "Tansy goes to {adventure} for the one thing nobody can steal.",
+          "outro": "She steals it and gives it back the same day. Gallowmere still argues about what it was."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_seren",
+      "name": "The Journey of Seren Vael",
+      "champion": "expansion1:champ_seren",
+      "story": [
+        {
+          "name": "Thin Ice",
+          "intro": "The lake where Seren learned the sword cracked. Her reflection walked off toward {adventure}.",
+          "outro": "Seren follows it, blade in hand. Every swing leaves a blade of light behind her."
+        },
+        {
+          "name": "Mirrored Blades",
+          "intro": "In {adventure} Seren must fight with every blade she has made.",
+          "outro": "Her blades fill the air. Veilspire's sword-masters bow."
+        },
+        {
+          "name": "The Reflection",
+          "intro": "Seren's reflection waits in {adventure} with a sword of its own.",
+          "outro": "Seren wins by stepping where her reflection cannot. It shatters into light."
+        },
+        {
+          "name": "Veil of Blades",
+          "intro": "Seren returns to {adventure} to mend the lake.",
+          "outro": "The lake is still again. On it, Seren's reflection practises the sword, and never gets ahead."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_brannoc",
+      "name": "The Journey of Brannoc Emberjaw",
+      "champion": "expansion1:champ_brannoc",
+      "story": [
+        {
+          "name": "Scar",
+          "intro": "The smith who reset Brannoc's jaw has vanished. Brannoc follows the hammer-marks to {adventure}.",
+          "outro": "He finds the smith's tools, and burns in the iron where someone fought."
+        },
+        {
+          "name": "Ember and Sunder",
+          "intro": "In {adventure} Brannoc must break every shield in his way.",
+          "outro": "Nothing stands. Cinderforge's smiths give him the old champion's gauntlet."
+        },
+        {
+          "name": "The Ingot-Thief",
+          "intro": "In {adventure} the smith's kidnapper waits behind a wall of stolen iron.",
+          "outro": "Brannoc sunders the wall. The thief flees, leaving the smith behind."
+        },
+        {
+          "name": "Emberjaw",
+          "intro": "Brannoc and the smith go to {adventure} together.",
+          "outro": "The smith forges a new gauntlet; Brannoc keeps the old scar. Cinderforge says they are the best pair in the trade."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_oriel",
+      "name": "The Journey of Oriel Mossveil",
+      "champion": "expansion1:champ_oriel",
+      "story": [
+        {
+          "name": "Both Directions",
+          "intro": "Oriel's garden is growing the wrong way. The roots lead out to {adventure}.",
+          "outro": "She tends what she loves and lets the rest wither. It helps."
+        },
+        {
+          "name": "Bloom and Wither",
+          "intro": "In {adventure} Oriel must grow her allies and shrink her enemies at once.",
+          "outro": "Her garden flourishes. The Thornhollow druids ask her to tend their grove."
+        },
+        {
+          "name": "The Root-Rot",
+          "intro": "In {adventure} a rot spreads through the oldest roots.",
+          "outro": "Oriel withers the rot back to a single seed. It escapes in the wind."
+        },
+        {
+          "name": "Mossveil",
+          "intro": "Oriel plants that last seed in {adventure}, and watches it grow.",
+          "outro": "It grows into something good. The Thornhollow garden still grows in both directions, and Oriel smiles at both."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_dain",
+      "name": "The Journey of Dain Corrowmark",
+      "champion": "expansion1:champ_dain",
+      "story": [
+        {
+          "name": "The Feud",
+          "intro": "The Ashbys burned a Corrowmark barn. Dain follows the smoke to {adventure}.",
+          "outro": "Dain wins every fight against an Ashby. They keep coming."
+        },
+        {
+          "name": "Nine Generations",
+          "intro": "In {adventure} Dain must face rivals his grandfather started.",
+          "outro": "He beats every rival he meets. The Varrow Marches whisper that the feud is turning."
+        },
+        {
+          "name": "The Last Ashby",
+          "intro": "In {adventure} the last Ashby waits, as tired of the feud as Dain.",
+          "outro": "They fight. Neither wins. They sit down and share a flask instead."
+        },
+        {
+          "name": "Corrowmark",
+          "intro": "Dain and the last Ashby go to {adventure} to bury the feud.",
+          "outro": "The Varrow Marches have peace for the first time in nine generations. The feud ledger is closed."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_vessa",
+      "name": "The Journey of Vessa Hivecroft",
+      "champion": "expansion1:champ_vessa",
+      "story": [
+        {
+          "name": "A Sick Hive",
+          "intro": "Vessa's oldest hive fell silent. The sickness came from {adventure}.",
+          "outro": "She brings the hive home. The rest of her family buzzes at her angrily, worried."
+        },
+        {
+          "name": "The Brood",
+          "intro": "In {adventure} Vessa must keep the whole brood alive and growing.",
+          "outro": "The brood grows. The Mirelight Fens hum with it."
+        },
+        {
+          "name": "The Poisoner",
+          "intro": "In {adventure} the one who poisoned the hive waits.",
+          "outro": "Vessa's family swarms. The poisoner runs, covered in stings."
+        },
+        {
+          "name": "Hivecroft",
+          "intro": "Vessa leads the whole brood to {adventure}.",
+          "outro": "The Mirelight Fens are full of Vessa's family. Her neighbours have learned to say good morning to the bees."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_hallam",
+      "name": "The Journey of Hallam Oakes",
+      "champion": "expansion1:champ_hallam",
+      "story": [
+        {
+          "name": "A New Recruit",
+          "intro": "Sir Hallam's order disbanded forty years ago. He found a recruit in {adventure} anyway.",
+          "outro": "The recruit is eager and terrible. Hallam trains them, patiently."
+        },
+        {
+          "name": "Oathbound",
+          "intro": "In {adventure} Hallam's recruits swear their oath.",
+          "outro": "Every one of them keeps it. The order has twenty members now."
+        },
+        {
+          "name": "The Old Captain",
+          "intro": "In {adventure} Hallam meets the captain who disbanded the order.",
+          "outro": "The captain is ashamed. Hallam forgives him and recruits him."
+        },
+        {
+          "name": "The Order of Oakhallow",
+          "intro": "Hallam leads the new order to {adventure}.",
+          "outro": "The order of Oakhallow is reborn. Hallam still recruits, on every road he walks."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ebba",
+      "name": "The Journey of Ebba Stonemarch",
+      "champion": "expansion1:champ_ebba",
+      "story": [
+        {
+          "name": "The Bell Rings",
+          "intro": "A market bell rang in Greywall and nobody answered. Ebba raises a company in a heartbeat and marches to {adventure}.",
+          "outro": "The company fights well. Ebba knows every name by the end of the day."
+        },
+        {
+          "name": "Muster",
+          "intro": "In {adventure} Ebba must muster faster than the enemy can march.",
+          "outro": "She raises three companies before noon. Greywall makes her marshal."
+        },
+        {
+          "name": "The Bell-Thief",
+          "intro": "In {adventure} someone has stolen every bell in Greywall.",
+          "outro": "Ebba musters without bells. The thief is surrounded before he knows it."
+        },
+        {
+          "name": "Stonemarch",
+          "intro": "Ebba rings the great bell over {adventure}.",
+          "outro": "Greywall's market still rings its bell at noon. Every time, a few people stand up, half expecting to march."
+        }
+      ]
+    }
+  ]
+}
