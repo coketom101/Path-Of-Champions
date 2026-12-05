@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "astra_elight:relic_ampulla",
+      "name": "Golden Ampulla",
+      "rarity": "epic",
+      "text": "Celestine only. Game Start: Grant the units in your hand +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "anoints",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_celestine"
+    },
+    {
+      "id": "astra_elight:relic_first_shield",
+      "name": "The First Shield",
+      "rarity": "epic",
+      "text": "Aldwin only. Round Start: Grant your weakest ally Barrier.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_aldwin"
+    },
+    {
+      "id": "astra_elight:relic_wooden_bowl",
+      "name": "Wooden Bowl",
+      "rarity": "epic",
+      "text": "Mirabel only. Game Start: You have already kept your Vow 2 times.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vows_kept",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_mirabel"
+    },
+    {
+      "id": "astra_elight:relic_brimming_cup",
+      "name": "Brimming Cup",
+      "rarity": "epic",
+      "text": "Seraphine only. Game Start: Store 3 Radiance.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nexus_overhealed",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_seraphine"
+    },
+    {
+      "id": "astra_elight:relic_torn_banner",
+      "name": "Torn Banner",
+      "rarity": "epic",
+      "text": "Halvard only. Game Start: You have already attacked 2 times with your Nexus at half health or less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "valor",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "astra_elight:champ_halvard"
+    }
+  ]
+}

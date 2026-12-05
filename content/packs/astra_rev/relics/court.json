@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "astra_rev:relic_cosmic_egg",
+      "name": "Cosmic Egg",
+      "rarity": "epic",
+      "text": "Ilyth only. Game Start: Create a Star-Seed in hand that has already grown twice.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_rev:star_seed"
+            },
+            {
+              "op": "buff_hand",
+              "cards": "newest_hand_card",
+              "power": 2,
+              "health": 2
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_ilyth"
+    },
+    {
+      "id": "astra_rev:relic_cinder_gavel",
+      "name": "Cinder Gavel",
+      "rarity": "epic",
+      "text": "Azrakel only. Game Start: You have already made 2 Ash Statues.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "petrified",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_azrakel"
+    },
+    {
+      "id": "astra_rev:relic_cracked_hourglass",
+      "name": "Cracked Hourglass",
+      "rarity": "epic",
+      "text": "Vaeth only. Round Start: From round 4, grant your allies with Doom +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "astra_rev:doom"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_vaeth"
+    },
+    {
+      "id": "astra_rev:relic_upturned_prism",
+      "name": "Upturned Prism",
+      "rarity": "epic",
+      "text": "Thessilune only. Game Start: You have already swapped 2 times.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "inverts",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_thessilune"
+    },
+    {
+      "id": "astra_rev:relic_cold_star",
+      "name": "Cold Star",
+      "rarity": "epic",
+      "text": "Morvath only. Game Start: Entropy has already worn down 4 units.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "entropy",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "champion": "astra_rev:champ_morvath"
+    }
+  ]
+}

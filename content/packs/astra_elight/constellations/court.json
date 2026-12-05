@@ -1,0 +1,1090 @@
+{
+  "schema_version": 1,
+  "constellations": [
+    {
+      "id": "astra_elight:const_celestine",
+      "name": "the Anointer Path",
+      "champion": "astra_elight:champ_celestine",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: First Blessing I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_celestine_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Patient Faith",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_elight:star_celestine_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: First Blessing III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_celestine_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Reliquary",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_elight:celestine",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_elight:star_celestine_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Oil Lamp",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "astra_elight:pour_the_oil"
+            ],
+            "powers": [
+              "astra_elight:star_celestine_5"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Crowned in Light",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_celestine_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_war_banner"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:const_aldwin",
+      "name": "of the Aegis Path",
+      "champion": "astra_elight:champ_aldwin",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Shining Plate I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_aldwin_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Tempered Shields",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_elight:star_aldwin_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Shining Plate III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_aldwin_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Bright Shields",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_elight:aldwin",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_elight:star_aldwin_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Holy Bulwark",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "astra_elight:raise_the_shield"
+            ],
+            "powers": [
+              "astra_elight:star_aldwin_5"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Shatterlight",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_aldwin_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_war_banner"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:const_mirabel",
+      "name": "the Barefoot Saint Path",
+      "champion": "astra_elight:champ_mirabel",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Light Pack I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_mirabel_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Nothing Held Back",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_elight:star_mirabel_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Light Pack III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_mirabel_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Full Heart",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_elight:mirabel",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_elight:star_mirabel_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Holy Poverty",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "astra_elight:saints_march"
+            ],
+            "powers": [
+              "astra_elight:star_mirabel_5"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Pilgrim's March",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_mirabel_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_war_banner"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:const_seraphine",
+      "name": "Dawn of Mercy Path",
+      "champion": "astra_elight:champ_seraphine",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Halo I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_seraphine_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Warm Light",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_elight:star_seraphine_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Halo III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_seraphine_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Burning Halo",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_elight:seraphine",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_elight:star_seraphine_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Grace Received",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "astra_elight:overflow"
+            ],
+            "powers": [
+              "astra_elight:star_seraphine_5"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Dawnbreak",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_seraphine_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_war_banner"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:const_halvard",
+      "name": "the Last Banner Path",
+      "champion": "astra_elight:champ_halvard",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Scarred Banner I",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_halvard_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Second Wind",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "astra_elight:star_halvard_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Scarred Banner III",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_halvard_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Banner Held High",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "astra_elight:halvard",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "astra_elight:star_halvard_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Undying Charge",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "cards": [
+              "astra_elight:rally_to_the_banner"
+            ],
+            "powers": [
+              "astra_elight:star_halvard_5"
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: No Retreat",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "astra_elight:star_halvard_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "max_nexus": 2
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "start_gold": 15
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "heal_bonus": 2
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:power_war_banner"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "max_nexus": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1551,3 +1551,22 @@ Thomas (0.35 playtest): "the enemy does not block" and "no way to pick who my Ch
   an enemy still challenges it. The open place across from it says "Tap here to challenge an enemy" and picks it.
 - Tests: tests/suites/enemy_blocks_challenge.gd; tools/drag_check.gd now also drags a Challenger and taps/drops onto
   enemies with real mouse and touch events (0 failures, mouse and touch, 1280x800 and 1778x800).
+## The Astralab court: 15 champions for the Torment, Eternal Light and Revelation packs (2026-12-05)
+- Thomas asked for five new champions per Astralab pack at the same power level, each with a unique playstyle on the
+  pack's theme and no clones. tools/astralab_court.py writes `content/packs/astra_*/<kind>/court.json`: Sorrowyn,
+  Casimir, Ysgarde, Grizelda, Brask (Torment); Celestine, Aldwin, Mirabel, Seraphine, Halvard (Eternal Light); Ilyth,
+  Azrakel, Vaeth, Thessilune, Morvath (Revelation). Design notes: docs/designs/astralab_court.md.
+- Engine words (EFFECT_ENGINE.md "The Astralab court"): enemy discards, borrowing units until Round End, follower
+  targets, nexus_damaged / nexus_overheals events, Hex cards planted in the enemy deck, execute, Barrier-break triggers,
+  swap_stats, without_keyword / count_as, hand_growth keywords. Tests: tests/suites/court_engine.gd.
+- Star powers follow Thomas's 16:42 feedback: six different stars per champion, 3-star replaces the 1-star, 6-star is a
+  capstone; tools/star_audit.py finds no errors.
+- Themed art for all 15 (182 pictures, $7.01, ledger /mnt/project-files/art/openai_run/court_ledger.jsonl).
+- tools/export_astralab.py builds updated .astrapack files for astralab.win (Torment v5, Eternal Light v3,
+  Revelation v4) with a ready-made deck per champion; copies in /mnt/project-files/astralab/.
+- Sims (Nightmare Ashen Road, level 30, all stars + signature relic, 30 runs, after PR 106's level-15 Champion's Call):
+  Sorrowyn 30, Casimir 30, Grizelda 30, Ysgarde 26, Brask 21 (lifted from 10: sturdier forms, level-ups 2/7, 6-star
+  executes at 3); Celestine 29, Seraphine 29, Aldwin 28, Halvard 17, Mirabel 17; Thessilune 28, Vaeth 23, Ilyth 19,
+  Azrakel 16, Morvath 16 (both lifted: +1 Health per form, easier level-ups). Pack originals: Malachar 18, Aurelian 18.
+- astralab.win Simulation (Normal bots, 20 games each vs the core deck Executioners): every deck plays full games with
+  no errors; 14 of 15 win 8-20 games. Ilyth won 1: Astralab's bot never casts Hatch or the Star-Seed spell.

@@ -27,6 +27,141 @@
           "outro": "The revelation is complete. What it revealed, only Eternus knows."
         }
       ]
+    },
+    {
+      "id": "astra_rev:journey_ilyth",
+      "name": "The Journey of Ilyth",
+      "champion": "astra_rev:champ_ilyth",
+      "story": [
+        {
+          "name": "The First Egg",
+          "intro": "A star-egg has fallen into {adventure}, and Ilyth goes to fetch it home.",
+          "outro": "The egg is warm. Something inside it is growing."
+        },
+        {
+          "name": "Patience",
+          "intro": "In {adventure} Ilyth must wait for the right moment to hatch her children.",
+          "outro": "Her patience is rewarded. The new stars burn brightly."
+        },
+        {
+          "name": "The Egg Thief",
+          "intro": "A hungry thing in {adventure} wants to eat Ilyth's unhatched worlds.",
+          "outro": "It does not get to. Ilyth's children are bigger than it expected."
+        },
+        {
+          "name": "Mother of Worlds",
+          "intro": "Ilyth carries the next world to {adventure} to hatch it at last.",
+          "outro": "A new world opens its eyes. The old one says goodbye."
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:journey_azrakel",
+      "name": "The Journey of Azrakel",
+      "champion": "astra_rev:champ_azrakel",
+      "story": [
+        {
+          "name": "The First Verdict",
+          "intro": "Azrakel has a verdict to read in {adventure}.",
+          "outro": "The guilty stop where they stand, grey and silent."
+        },
+        {
+          "name": "Statues in the Field",
+          "intro": "In {adventure} Azrakel must turn the enemy's army to ash one soldier at a time.",
+          "outro": "The field is full of statues. The wind is already taking them."
+        },
+        {
+          "name": "The Appeal",
+          "intro": "A lord in {adventure} refuses to accept the verdict.",
+          "outro": "Azrakel hears the appeal. The verdict stands, and so does the lord, for ever."
+        },
+        {
+          "name": "The Final Verdict",
+          "intro": "Azrakel reads the last verdict of the age in {adventure}.",
+          "outro": "Everything that was judged is ash. Azrakel closes his book."
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:journey_vaeth",
+      "name": "The Journey of Vaeth",
+      "champion": "astra_rev:champ_vaeth",
+      "story": [
+        {
+          "name": "The Ticking Clock",
+          "intro": "Vaeth hears a clock ticking in {adventure}, one hour ahead of all the others.",
+          "outro": "She waits. When the hour comes, it belongs to her."
+        },
+        {
+          "name": "Long Odds",
+          "intro": "In {adventure} Vaeth must survive the early hours until her time comes.",
+          "outro": "She survives. Then the clock strikes, and her enemies understand."
+        },
+        {
+          "name": "The Hasty Prophet",
+          "intro": "A false prophet in {adventure} says the end is now.",
+          "outro": "Vaeth corrects him. The end is later, and much worse."
+        },
+        {
+          "name": "The Last Hour",
+          "intro": "The last hour of the world strikes in {adventure}. Vaeth is waiting for it.",
+          "outro": "The clock stops. Vaeth was right, as she always is."
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:journey_thessilune",
+      "name": "The Journey of Thessilune",
+      "champion": "astra_rev:champ_thessilune",
+      "story": [
+        {
+          "name": "Falling Up",
+          "intro": "The rivers of {adventure} have started to run uphill. Thessilune has arrived.",
+          "outro": "Up is down and down is up. Her enemies cannot keep their feet."
+        },
+        {
+          "name": "Upside Down",
+          "intro": "In {adventure} Thessilune must turn her enemy's strength into weakness.",
+          "outro": "The strong are still. The meek carry hammers."
+        },
+        {
+          "name": "The Plumb Line",
+          "intro": "A stonemason in {adventure} swears he can set the world straight again.",
+          "outro": "His plumb line points at the sky. He goes home very confused."
+        },
+        {
+          "name": "The Sky Below",
+          "intro": "Thessilune turns {adventure} completely over.",
+          "outro": "When the world is the right way up again, the battle is already won."
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:journey_morvath",
+      "name": "The Journey of Morvath",
+      "champion": "astra_rev:champ_morvath",
+      "story": [
+        {
+          "name": "The Crumbling Wall",
+          "intro": "The walls of {adventure} are crumbling to dust. Morvath is near.",
+          "outro": "Only the things that endure are still standing when she has passed."
+        },
+        {
+          "name": "What Endures",
+          "intro": "In {adventure} Morvath must outlast everything her enemies build.",
+          "outro": "Their army is dust. Hers is still there."
+        },
+        {
+          "name": "The Builder",
+          "intro": "A builder in {adventure} swears he can make something that lasts for ever.",
+          "outro": "It lasts longer than most things. Not for ever."
+        },
+        {
+          "name": "The Last Silence",
+          "intro": "Morvath walks into {adventure}, and everything goes quiet.",
+          "outro": "Nothing moves. Then, slowly, the things that endured begin again."
+        }
+      ]
     }
   ]
 }

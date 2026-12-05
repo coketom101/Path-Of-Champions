@@ -212,3 +212,18 @@ so the same ally can return again later). Madame Ottilie's Seance uses both.
 steal_card `from: "loot"` takes the boss loot card (card field `loot: true`) out of the enemy deck; nothing when there is none.
 Any stolen loot card is remembered in the thief's persist `loot_stolen`, and an adventure keeps it after a won battle.
 - 0.36: draw {champion true, unless_in_hand true} draws nothing when a champion card is already in that hand. The level reward power base:power_champions_call ("start every battle with your champion in hand") uses it at the first Round Start (restriction per_game 1), after every Game Start power, so a 5-star power that already drew the champion is not doubled.
+
+## The Astralab court (tools/astralab_court.py, 2026-12-05)
+Words added for the fifteen court champions of the Torment, Eternal Light and Revelation packs (tests/suites/court_engine.gd):
+- `discard` and `shuffle_into_deck` take `side: "enemy"`: your opponent discards (counter `enemy_discards` for you, trigger `enemy_discards`), or the cards go into their deck. `shuffle_into_deck` `within: N` puts each card among the top N.
+- `steal_unit` with `until: "round_end"` borrows a unit: it fights for you and goes home at Round End (`Combat.return_borrowed`; a unit with no room at home is lost). Counter `units_borrowed`. `mark`: a keyword the unit wears this round (Puppet).
+- Follower targets: `strongest_enemy_follower`, `weakest_enemy_follower`, `random_enemy_follower`, `weakest_ally_follower` (never champions).
+- `nexus_damaged` fires for the side whose Nexus took damage, with `{"event_amount": true}` = the damage. Counters `nexus_hits` and `nexus_hits_round`.
+- Healing a Nexus past full counts `nexus_overhealed` and fires `nexus_overheals` with the extra as `event_amount`.
+- Hex cards (card field `"hex": true`) planted in the enemy deck go off when drawn: their effects run for the planter (the drawer's opponent; `enemy_nexus` is the drawer's Nexus), counter `hexes_burst`, trigger `hex_bursts` for the planter, and the drawer draws again. Opening hands put them at the bottom.
+- `execute` {amount, per_kill}: kills each enemy with `amount` Health or less (counter `executions`), then runs `per_kill` once per executed unit (event_unit).
+- A Barrier that breaks fires `on_barrier_break` on the unit and `ally_barrier_breaks` for its side (counter `barriers_broken`).
+- `swap_stats` (Invert): Power and Health trade places (damage healed, this round's buffs folded in; a 0-Power unit dies). Counter `inverts`, trigger `you_invert`.
+- Targeted ops accept `without_keyword` (skip targets with it) and `count_as` (a counter that rises once per target reached).
+- Values `{"nexus_max": "own"|"enemy"}`, `{"event_amount": true}`, `{"mod": [a, b]}`; count `enemy_hand`; hand selector `costliest_hand_unit`.
+- A keyword with `"hand_growth": {power, health, cost, counter}` makes cards in hand that print it grow at Round Start after the draw (counter default `gestated`).

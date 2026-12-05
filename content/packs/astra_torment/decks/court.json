@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "astra_torment:starter_sorrowyn",
+      "name": "the Despair-Bringer (starter)",
+      "champion": "astra_torment:sorrowyn",
+      "format": "starter",
+      "cards": {
+        "astra_torment:sorrowyn": 3,
+        "astra_torment:mourning_maid": 3,
+        "astra_torment:tear_collector": 3,
+        "astra_torment:veiled_weeper": 3,
+        "astra_torment:grief_hound": 2,
+        "astra_torment:sorrows_grasp": 3,
+        "astra_torment:empty_hands": 2,
+        "astra_torment:hall_of_lament": 2,
+        "astra_torment:weep": 1,
+        "astra_torment:torment_acolyte": 3,
+        "astra_torment:torment_warden": 3,
+        "astra_torment:torment_collector": 3,
+        "astra_torment:torment_toll": 3,
+        "astra_torment:torment_chains": 3,
+        "astra_torment:torment_throne": 1,
+        "astra_torment:torment_punisher": 2
+      }
+    },
+    {
+      "id": "astra_torment:starter_casimir",
+      "name": "the Puppeteer (starter)",
+      "champion": "astra_torment:casimir",
+      "format": "starter",
+      "cards": {
+        "astra_torment:casimir": 3,
+        "astra_torment:marionette": 3,
+        "astra_torment:hollow_jester": 3,
+        "astra_torment:crowd_pleaser": 3,
+        "astra_torment:sever": 3,
+        "astra_torment:velvet_curtain": 2,
+        "astra_torment:ringmaster_of_chains": 2,
+        "astra_torment:curtain_call": 1,
+        "astra_torment:dance_puppet": 1,
+        "astra_torment:torment_acolyte": 3,
+        "astra_torment:torment_warden": 3,
+        "astra_torment:torment_inquisitor": 3,
+        "astra_torment:torment_chains": 3,
+        "astra_torment:torment_harvester": 2,
+        "astra_torment:torment_punisher": 2,
+        "astra_torment:torment_toll": 3
+      }
+    },
+    {
+      "id": "astra_torment:starter_ysgarde",
+      "name": "the Spiteful Crown (starter)",
+      "champion": "astra_torment:ysgarde",
+      "format": "starter",
+      "cards": {
+        "astra_torment:ysgarde": 3,
+        "astra_torment:spiteful_page": 3,
+        "astra_torment:bitter_courtier": 3,
+        "astra_torment:thorn_crowned_guard": 3,
+        "astra_torment:vengeful_knight": 2,
+        "astra_torment:open_the_gates": 3,
+        "astra_torment:blood_price": 3,
+        "astra_torment:hall_of_grievances": 2,
+        "astra_torment:grudge": 1,
+        "astra_torment:torment_acolyte": 3,
+        "astra_torment:torment_warden": 3,
+        "astra_torment:torment_harvester": 3,
+        "astra_torment:torment_chains": 3,
+        "astra_torment:torment_colossus": 2,
+        "astra_torment:torment_toll": 3
+      }
+    },
+    {
+      "id": "astra_torment:starter_grizelda",
+      "name": "the Hexwife (starter)",
+      "champion": "astra_torment:grizelda",
+      "format": "starter",
+      "cards": {
+        "astra_torment:grizelda": 3,
+        "astra_torment:cauldron_imp": 3,
+        "astra_torment:hags_familiar": 3,
+        "astra_torment:witch_light": 3,
+        "astra_torment:crow_of_omens": 3,
+        "astra_torment:evil_eye": 3,
+        "astra_torment:crones_hut": 2,
+        "astra_torment:coven_matron": 2,
+        "astra_torment:brew_of_ill_luck": 1,
+        "astra_torment:torment_acolyte": 3,
+        "astra_torment:torment_collector": 3,
+        "astra_torment:torment_toll": 3,
+        "astra_torment:torment_decision": 3,
+        "astra_torment:torment_temple": 2,
+        "astra_torment:torment_warden": 3
+      }
+    },
+    {
+      "id": "astra_torment:starter_brask",
+      "name": "the Headsman (starter)",
+      "champion": "astra_torment:brask",
+      "format": "starter",
+      "cards": {
+        "astra_torment:brask": 3,
+        "astra_torment:axe_apprentice": 3,
+        "astra_torment:cell_torturer": 3,
+        "astra_torment:notched_axe": 3,
+        "astra_torment:death_sentence": 3,
+        "astra_torment:headsmans_guard": 3,
+        "astra_torment:hooded_brute": 2,
+        "astra_torment:the_scaffold": 2,
+        "astra_torment:the_block": 1,
+        "astra_torment:torment_warden": 3,
+        "astra_torment:torment_inquisitor": 3,
+        "astra_torment:torment_chains": 3,
+        "astra_torment:torment_punisher": 2,
+        "astra_torment:torment_retribution": 2,
+        "astra_torment:torment_acolyte": 3,
+        "astra_torment:torment_toll": 1
+      }
+    }
+  ]
+}

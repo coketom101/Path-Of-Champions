@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "astra_rev:gestate",
+      "name": "Gestate",
+      "text": "Round Start: While I'm in your hand, I get +1|+1.",
+      "abilities": [],
+      "hand_growth": {
+        "power": 1,
+        "health": 1,
+        "counter": "gestated"
+      }
+    },
+    {
+      "id": "astra_rev:petrify",
+      "name": "Petrify",
+      "text": "When summoned: Turn the weakest enemy follower into an Ash Statue (0|3, Immobile; when it dies, its owner's Nexus takes 2).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "weakest_enemy_follower",
+              "card": "astra_rev:ash_statue"
+            },
+            {
+              "op": "add_counter",
+              "counter": "petrified",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:doom",
+      "name": "Doom",
+      "text": "When summoned, I get +1|+0 for every 2 rounds that have passed. Round Start: On even rounds, I get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "div": [
+                  {
+                    "round": true
+                  },
+                  2
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  2
+                ]
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:upturned",
+      "name": "Upturned",
+      "text": "My Power and Health are swapped. Round End: Swap them back and grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "swap_stats",
+              "target": "self"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:invert",
+      "name": "Invert",
+      "text": "Round Start: If you have the attack token, swap my Power and Health until Round End.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "swap_stats",
+              "target": "self"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "astra_rev:upturned",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attack_token"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:endure",
+      "name": "Endure",
+      "text": "I'm untouched by Entropy.",
+      "abilities": []
+    }
+  ]
+}

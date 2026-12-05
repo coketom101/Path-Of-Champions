@@ -1,0 +1,100 @@
+{
+ "_about": "The Final Revelation court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (cosmic apocalypse, gold and magenta starlight).",
+ "region": "The Final Revelation",
+ "prefix": "astra_rev:",
+ "style": "paint",
+ "theme": "cosmic apocalypse theme, swirling galaxies and nebulae in magenta, violet and gold, celestial gold ornaments, the end of the world written in the stars",
+ "object_theme": "cosmic apocalypse theme, gold ornament, magenta and violet starlight",
+ "champions": {
+  "ilyth": {
+   "look": "a serene otherworldly star-mother with deep indigo skin speckled with tiny stars, long flowing hair like a violet nebula and glowing golden eyes, wearing a flowing gown of dark cosmic silk with gold ornaments, cradling a glowing egg",
+   "forms": {
+    "ilyth": "cradling a glowing cosmic egg in her arms while floating among stars, tiny comets circling her",
+    "ilyth_2": "seated in a nest of swirling nebula clouds, several glowing star-eggs around her cracking open with light",
+    "ilyth_3": "spreading her arms as a swarm of newborn star creatures and a vast moon-sized leviathan rise from the nebula behind her"
+   }
+  },
+  "azrakel": {
+   "look": "a stern fallen judge-angel with grey ash-coloured skin, burning ember eyes and smouldering black wings shedding ash, wearing cracked gold armour over charcoal robes, holding a stone gavel that glows like coal",
+   "forms": {
+    "azrakel": "standing in a ruined court of grey stone, raising the glowing gavel as a soldier before him turns to ash-grey stone",
+    "azrakel_2": "walking through a field of grey ash statues of fallen warriors, embers drifting from his wings",
+    "azrakel_3": "looming over a burning sky as a rain of ash falls, his gaze turning an entire army below into grey stone"
+   }
+  },
+  "vaeth": {
+   "look": "a calm ancient oracle woman with pale bronze skin, white hair coiled like an hourglass, glowing sand-gold eyes, wearing dark robes embroidered with clock faces and a great golden hourglass hanging from her neck",
+   "forms": {
+    "vaeth": "sitting in a dark observatory watching golden sand fall in a huge hourglass, stars wheeling slowly above",
+    "vaeth_2": "standing beneath a vast cosmic clock face in the sky, its hands pointing near midnight, golden sand streaming around her",
+    "vaeth_3": "raising her hand as a giant hourglass shatters above a dying world, the last grains of golden sand falling like meteors"
+   }
+  },
+  "thessilune": {
+   "look": "a graceful upside-down star maiden with pale silver skin, long white hair flowing upward, mirror-silver eyes, wearing a flowing gown of reflective silver and violet that falls toward the sky",
+   "forms": {
+    "thessilune": "floating upside down above a still lake that reflects a starry sky, her hair falling up toward the stars",
+    "thessilune_2": "walking on the underside of floating mountains, rivers running upward around her into a galaxy",
+    "thessilune_3": "at the centre of a world turned over, the sky below and the land above, mirror shards spinning around her"
+   }
+  },
+  "morvath": {
+   "look": "a towering hooded figure of entropy with a face hidden in darkness except two faint dying stars for eyes, wearing heavy grey-black robes that crumble into drifting dust at the edges, holding a cold dim lantern",
+   "forms": {
+    "morvath": "standing in a silent grey wasteland holding a dim lantern, everything near him slowly crumbling into dust",
+    "morvath_2": "walking through a frozen dead city as stars go out one by one in the sky above",
+    "morvath_3": "towering over a dark universe where the last galaxies fade and drift apart into dust, his lantern the only remaining light"
+   }
+  }
+ },
+ "cards": {
+  "star_seed": "a small glowing cosmic seed pod with tiny stars swirling inside it, floating in darkness",
+  "nebula_larva": "a small translucent larva creature made of violet nebula gas with tiny stars inside it",
+  "comet_hatchling": "a baby creature with a comet's blazing tail hatching from a glowing golden egg",
+  "void_shepherd": "a robed shepherd with a crook of starlight guiding small glowing star creatures through the void",
+  "hatch": "a cosmic egg cracking open with blinding golden light pouring out",
+  "cradle_of_stars": "a great floating golden cradle cradling a swirling nebula, stars forming inside it",
+  "moon_leviathan": "an immense whale-like cosmic leviathan with a moon glowing in its chest swimming through a galaxy",
+  "star_seed_spell": "two hands releasing a glowing seed of starlight into a spiral nebula",
+  "ash_statue": "a crumbling grey ash statue of a soldier frozen mid-stride, embers glowing in the cracks",
+  "cinder_herald": "a small winged herald of ash with ember eyes blowing a smouldering horn",
+  "urn_bearer": "a hooded figure carrying a tall urn of glowing embers through grey ash fog",
+  "ash_warden": "a stern warden in grey stone armour whose gaze leaves a trail of ash, holding a glowing ember lamp",
+  "stone_gaze": "a pair of glowing ember eyes in darkness turning a raised sword to grey stone",
+  "grey_rain": "a rain of grey ash falling from a burning sky over a battlefield, soldiers greying",
+  "hall_of_ash": "a ruined colonnaded hall filled with grey ash statues and drifting embers",
+  "pillar_colossus": "a colossal statue-like giant made of cracked grey stone pillars glowing with ember light",
+  "last_judgement": "a giant stone gavel of glowing coal coming down from the sky upon a towering foe",
+  "sand_seer": "a hooded seer gazing into a small hourglass held in her palm, golden sand glowing",
+  "hourwatch_sentinel": "a clockwork sentinel with an hourglass for a heart standing guard before a cosmic gate",
+  "long_night": "a dark sky with the sun eclipsed and stars frozen in place, a lone figure looking up",
+  "patient_doomsayer": "an old prophet in ragged robes holding a sign of glowing runes, a comet in the sky behind him",
+  "dusk_bell": "a huge bronze bell hanging in a tower at dusk, rings of golden light rippling out from it",
+  "endtimes_titan": "a colossal titan of dark stone and burning stars striding across a dying world",
+  "final_toll": "a giant cosmic bell tolling as a ring of shattering light sweeps across a planet",
+  "hour_is_late": "a cracked clock face in the sky with its hands at midnight, golden sand pouring from the crack",
+  "upturned_wisp": "a small silver wisp of light floating upside down above a reflecting pool",
+  "upside_sentinel": "a silver-armoured sentinel standing on the ceiling of a starry hall, its shield pointing down",
+  "mirror_knight": "a knight in mirror-polished silver armour reflecting a starry sky, standing upside down in mid-air",
+  "topple": "a stone tower toppling upward into the sky, rubble falling toward the stars",
+  "sky_anchor": "a giant silver anchor chained to a floating island, holding it steady in a sideways sky",
+  "mirror_pool": "a perfectly still silver pool reflecting an upside-down castle and starry sky",
+  "turnabout": "a whole battlefield flipping upside down in a swirl of silver and violet light",
+  "turn_the_sky": "a hand turning the sky like a great dial, stars and clouds wheeling over",
+  "eternal_ember": "a single tiny ember glowing steadily in a vast grey dust cloud, untouched",
+  "void_monk": "a meditating monk floating in the empty void, a small stable light around him while dust drifts past",
+  "stillness_warden": "an armoured warden of pale grey stone standing perfectly still while everything around crumbles",
+  "ageless_watcher": "an ancient robed watcher with a lantern sitting on a ruined pillar beneath fading stars",
+  "entropic_wave": "a wave of grey dust sweeping over a battlefield, armour and banners crumbling as it passes",
+  "monolith_of_nothing": "a tall black monolith in a grey desert, the air around it wavering and draining of colour",
+  "the_last_star": "a giant figure of dim golden light, the last star in an empty universe, floating in darkness",
+  "heat_death": "a grey universe where stars dim and fade into cold dust, a final faint glow"
+ },
+ "relics": {
+  "relic_cosmic_egg": "a glowing golden egg with a swirling nebula visible through its translucent shell",
+  "relic_cinder_gavel": "a stone gavel glowing like hot coal, ash drifting from it",
+  "relic_cracked_hourglass": "a cracked golden hourglass leaking glowing sand",
+  "relic_upturned_prism": "a silver prism hanging point-up with light pouring out of it upward",
+  "relic_cold_star": "a small dim star sealed in a frosted crystal globe, faint cold light"
+ }
+}

@@ -12,6 +12,7 @@ const MAX_DEPTH = 8
 #   {"round": true} | {"nexus": "own"|"enemy"} | {"random": [min, max]}
 #   {"stacks": keyword, "of": target (default "self")} | {"spent": true} (stacks spent by spend_stacks)
 #   {"stat": "cost", "of": target} (a unit's card cost) | {"event_cost": true} (cost of the event card)
+#   {"nexus_max": "own"|"enemy"} | {"event_amount": true} | {"mod": [a, b]} (a modulo b, never negative)
 #   {"add": [...]} {"mul": [...]} {"sub": [a, b]} {"div": [a, b]} {"min": [...]} {"max": [...]}
 static func value(c, v, ctx, depth = 0) -> int:
 	if typeof(v) == TYPE_INT:
@@ -53,6 +54,14 @@ static func value(c, v, ctx, depth = 0) -> int:
 		return c.round_num
 	if v.has("nexus"):
 		return c.players[p if v["nexus"] == "own" else 1 - p]["nexus"]
+	if v.has("nexus_max"):
+		return c.players[p if v["nexus_max"] == "own" else 1 - p]["max_nexus"]
+	if v.has("event_amount"):
+		# How much the event moved: the damage a Nexus took (nexus_damaged), the healing past full (nexus_overheals).
+		return int(ctx.get("amount", 0))
+	if v.has("mod"):
+		var m = value(c, v["mod"][1], ctx, depth + 1)
+		return 0 if m == 0 else posmod(value(c, v["mod"][0], ctx, depth + 1), m)
 	if v.has("random"):
 		var lo = value(c, v["random"][0], ctx, depth + 1)
 		var hi = value(c, v["random"][1], ctx, depth + 1)
@@ -82,6 +91,8 @@ static func count(c, what, p):
 		"allies": return c.players[p]["board"].size()
 		"enemies": return c.players[1 - p]["board"].size()
 		"hand": return c.players[p]["hand"].size()
+		"enemy_hand": return c.players[1 - p]["hand"].size()
+		"attack_token": return 1 if c.players[p]["attack_token"] else 0
 		"deck": return c.players[p]["deck"].size()
 		"enemy_deck": return c.players[1 - p]["deck"].size()
 		"enemy_hand": return c.players[1 - p]["hand"].size()
@@ -260,6 +271,15 @@ static func targets(c, spec, ctx):
 			return _extreme(c, c.board_ids(1 - p), true)
 		"weakest_enemy":
 			return _extreme(c, c.board_ids(1 - p), false)
+		# Followers: units that are not champions.
+		"strongest_enemy_follower":
+			return _extreme(c, _followers(c, 1 - p), true)
+		"weakest_enemy_follower":
+			return _extreme(c, _followers(c, 1 - p), false)
+		"random_enemy_follower":
+			return _random_one(c, _followers(c, 1 - p))
+		"weakest_ally_follower":
+			return _extreme(c, _followers(c, p), false)
 		"own_nexus":
 			return ["nexus%d" % p]
 		"enemy_nexus":
@@ -278,6 +298,9 @@ static func targets(c, spec, ctx):
 static func _other_allies(c, p, ctx):
 	var skip = [ctx.get("source", -1), ctx.get("target", -1), ctx.get("exclude", -1)]
 	return c.board_ids(p).filter(func(uid): return not skip.has(uid))
+
+static func _followers(c, side):
+	return c.board_ids(side).filter(func(uid): return not c.is_champion(c.find_unit(uid)))
 
 static func _random_one(c, ids):
 	return [] if ids.is_empty() else [ids[c.rng.next_int(ids.size())]]
@@ -298,7 +321,7 @@ static func _extreme(c, ids, highest):
 const SCALED_OPS = ["damage", "heal", "drain", "forge"]
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
 	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge",
-	"add_stacks", "cleanse", "steal_unit", "capture", "duel"]
+	"add_stacks", "cleanse", "steal_unit", "capture", "duel", "swap_stats"]
 
 # Hand positions an effect changes. Picks of one card are deterministic apart from the random one.
 static func hand_indices(c, which, p):
@@ -317,9 +340,11 @@ static func hand_indices(c, which, p):
 			return [] if hand.is_empty() else [c.rng.next_int(hand.size())]
 		"newest_hand_card":
 			return [] if hand.is_empty() else [hand.size() - 1]
-		"costliest_hand_card":
+		"costliest_hand_card", "costliest_hand_unit":
 			var best = -1
 			for i in all:
+				if which == "costliest_hand_unit" and c.card(hand[i])["type"] != "unit":
+					continue
 				if best == -1 or c.card(hand[i])["cost"] > c.card(hand[best])["cost"]:
 					best = i
 			return [] if best == -1 else [best]
@@ -384,9 +409,14 @@ static func run(c, effect, ctx, depth = 0):
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.create_in_hand(p, effect["card"])
 		"shuffle_into_deck":
+			# side "enemy": into the opponent's deck (Hexes and other curse cards). within N: among the top N cards.
+			var into_side = 1 - p if effect.get("side", "own") == "enemy" else p
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
-				var deck = c.players[p]["deck"]
-				deck.insert(c.rng.next_int(deck.size() + 1), effect["card"])
+				var deck = c.players[into_side]["deck"]
+				var span = deck.size() + 1
+				if effect.has("within"):
+					span = clamp(value(c, effect["within"], ctx), 1, deck.size() + 1)
+				deck.insert(c.rng.next_int(span), effect["card"])
 		"rally":
 			c.players[p]["attack_token"] = true
 		"mill":
@@ -490,7 +520,22 @@ static func run(c, effect, ctx, depth = 0):
 				if added != "":
 					c.players[p]["hand"][i] = added
 		"discard":
-			c.discard(p, amount, effect.get("pick", "cheapest"))
+			# side "enemy": your opponent discards (Despair).
+			c.discard(1 - p if effect.get("side", "own") == "enemy" else p, amount, effect.get("pick", "cheapest"))
+		"execute":
+			# Kills each enemy unit with amount Health or less (counter executions); then runs effects once per
+			# executed unit (per_kill) with it as event_unit.
+			var doomed = []
+			for uid in c.board_ids(1 - p):
+				var xu = c.find_unit(uid)
+				if xu != null and not xu["doomed"] and c.health_of(xu) <= amount:
+					xu["doomed"] = true
+					doomed.append(uid)
+			c._count(p, "executions", doomed.size())
+			for uid in doomed:
+				var sub = ctx.duplicate()
+				sub["event_unit"] = uid
+				run_list(c, effect.get("per_kill", []), sub, depth + 1)
 		"toss":
 			c.toss(p, amount)
 		"copy_spell":
@@ -593,7 +638,15 @@ static func run(c, effect, ctx, depth = 0):
 						var tu = c.find_unit(t)
 						if tu == null or not c.has_kw(tu, effect["with_keyword"]):
 							continue
+					# without_keyword: skips the targets that have that keyword (Endure shrugs off Entropy).
+					if effect.has("without_keyword") and typeof(t) == TYPE_INT:
+						var wu = c.find_unit(t)
+						if wu == null or c.has_kw(wu, effect["without_keyword"]):
+							continue
 					_on_target(c, effect, t, ctx, amount)
+					# count_as: a counter that goes up by one for each target the effect reached.
+					if effect.has("count_as"):
+						c._count(p, effect["count_as"], 1)
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
 
@@ -696,7 +749,12 @@ static func _on_target(c, effect, t, ctx, amount):
 			u["frozen"] = false
 			u["stunned"] = false
 		"steal_unit":
-			c.steal_unit(p, u)
+			# until "round_end": a borrowed unit (a puppet) that goes home at Round End.
+			# mark: a keyword the unit wears this round (Puppet), so cards can tell borrowed units apart.
+			c.steal_unit(p, u, effect.get("until", ""), effect.get("mark", ""))
+		"swap_stats":
+			# Invert: the unit's Power and Health trade places (its damage is healed, this round's buffs fold in).
+			c.swap_stats(u, p)
 		"duel":
 			# The fighter (default: the unit with this ability) strikes the target first. If the target dies, the fighter
 			# wins (counter duels_won, then on_win runs with the fighter as event_unit); otherwise the target strikes back.

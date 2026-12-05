@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "astra_rev:starter_ilyth",
+      "name": "the Star-Mother (starter)",
+      "champion": "astra_rev:ilyth",
+      "format": "starter",
+      "cards": {
+        "astra_rev:ilyth": 3,
+        "astra_rev:nebula_larva": 3,
+        "astra_rev:comet_hatchling": 3,
+        "astra_rev:void_shepherd": 3,
+        "astra_rev:hatch": 3,
+        "astra_rev:cradle_of_stars": 2,
+        "astra_rev:moon_leviathan": 3,
+        "astra_rev:star_seed_spell": 1,
+        "astra_rev:rev_disciple": 3,
+        "astra_rev:rev_guardian": 3,
+        "astra_rev:rev_keeper": 3,
+        "astra_rev:rev_protection": 2,
+        "astra_rev:rev_scriptures": 3,
+        "astra_rev:rev_intervention": 3,
+        "astra_rev:rev_cataclysm": 2
+      }
+    },
+    {
+      "id": "astra_rev:starter_azrakel",
+      "name": "the Ashen Judge (starter)",
+      "champion": "astra_rev:azrakel",
+      "format": "starter",
+      "cards": {
+        "astra_rev:azrakel": 3,
+        "astra_rev:cinder_herald": 3,
+        "astra_rev:urn_bearer": 3,
+        "astra_rev:ash_warden": 3,
+        "astra_rev:stone_gaze": 3,
+        "astra_rev:grey_rain": 2,
+        "astra_rev:hall_of_ash": 2,
+        "astra_rev:pillar_colossus": 2,
+        "astra_rev:last_judgement": 1,
+        "astra_rev:rev_disciple": 3,
+        "astra_rev:rev_guardian": 3,
+        "astra_rev:rev_keeper": 3,
+        "astra_rev:rev_intervention": 3,
+        "astra_rev:rev_sacrificial": 3,
+        "astra_rev:rev_crusader": 3
+      }
+    },
+    {
+      "id": "astra_rev:starter_vaeth",
+      "name": "Oracle of the Last Hour (starter)",
+      "champion": "astra_rev:vaeth",
+      "format": "starter",
+      "cards": {
+        "astra_rev:vaeth": 3,
+        "astra_rev:sand_seer": 3,
+        "astra_rev:hourwatch_sentinel": 3,
+        "astra_rev:long_night": 3,
+        "astra_rev:patient_doomsayer": 3,
+        "astra_rev:dusk_bell": 2,
+        "astra_rev:endtimes_titan": 2,
+        "astra_rev:final_toll": 1,
+        "astra_rev:hour_is_late": 1,
+        "astra_rev:rev_guardian": 3,
+        "astra_rev:rev_keeper": 3,
+        "astra_rev:rev_protection": 3,
+        "astra_rev:rev_intervention": 3,
+        "astra_rev:rev_sacrificial": 3,
+        "astra_rev:rev_prayer": 2,
+        "astra_rev:rev_cataclysm": 2
+      }
+    },
+    {
+      "id": "astra_rev:starter_thessilune",
+      "name": "the Inverted Star (starter)",
+      "champion": "astra_rev:thessilune",
+      "format": "starter",
+      "cards": {
+        "astra_rev:thessilune": 3,
+        "astra_rev:upturned_wisp": 3,
+        "astra_rev:upside_sentinel": 3,
+        "astra_rev:mirror_knight": 3,
+        "astra_rev:topple": 3,
+        "astra_rev:sky_anchor": 2,
+        "astra_rev:mirror_pool": 2,
+        "astra_rev:turnabout": 1,
+        "astra_rev:turn_the_sky": 1,
+        "astra_rev:rev_disciple": 3,
+        "astra_rev:rev_guardian": 3,
+        "astra_rev:rev_keeper": 3,
+        "astra_rev:rev_sacrificial": 3,
+        "astra_rev:rev_protection": 2,
+        "astra_rev:rev_scriptures": 3,
+        "astra_rev:rev_prayer": 2
+      }
+    },
+    {
+      "id": "astra_rev:starter_morvath",
+      "name": "the Unmaking (starter)",
+      "champion": "astra_rev:morvath",
+      "format": "starter",
+      "cards": {
+        "astra_rev:morvath": 3,
+        "astra_rev:eternal_ember": 3,
+        "astra_rev:void_monk": 3,
+        "astra_rev:stillness_warden": 3,
+        "astra_rev:ageless_watcher": 3,
+        "astra_rev:entropic_wave": 3,
+        "astra_rev:monolith_of_nothing": 2,
+        "astra_rev:the_last_star": 2,
+        "astra_rev:heat_death": 1,
+        "astra_rev:rev_prayer": 3,
+        "astra_rev:rev_scriptures": 3,
+        "astra_rev:rev_intervention": 3,
+        "astra_rev:rev_cataclysm": 2,
+        "astra_rev:rev_time": 2,
+        "astra_rev:rev_protection": 2,
+        "astra_rev:rev_guardian": 2
+      }
+    }
+  ]
+}

@@ -27,6 +27,141 @@
           "outro": "The Eternal Light blazes over the chapel. Pilgrims say they can see it from three kingdoms away."
         }
       ]
+    },
+    {
+      "id": "astra_elight:journey_celestine",
+      "name": "The Journey of Mother Celestine",
+      "champion": "astra_elight:champ_celestine",
+      "story": [
+        {
+          "name": "The Unblessed",
+          "intro": "Young knights of the order rode to {adventure} before Mother Celestine could anoint them.",
+          "outro": "She finds them in time. They return a little taller."
+        },
+        {
+          "name": "Holy Oils",
+          "intro": "In {adventure} Celestine must bless her knights before they walk into battle.",
+          "outro": "Every knight she anoints comes home. The chapel bells ring all night."
+        },
+        {
+          "name": "The Thief of Oils",
+          "intro": "A thief in {adventure} has stolen the order's sacred oils.",
+          "outro": "The oils are recovered. Celestine anoints the thief too, and he joins the order."
+        },
+        {
+          "name": "The Living Altar",
+          "intro": "Celestine carries the last of the holy oils into {adventure}.",
+          "outro": "Her knights shine like dawn. The order has never been stronger."
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:journey_aldwin",
+      "name": "The Journey of Ser Aldwin",
+      "champion": "astra_elight:champ_aldwin",
+      "story": [
+        {
+          "name": "The Oldest Shield",
+          "intro": "The order's oldest shield is needed in {adventure}. Ser Aldwin takes it down from the wall.",
+          "outro": "The shield breaks, as it always does, and whoever broke it regrets it."
+        },
+        {
+          "name": "Hold the Line",
+          "intro": "In {adventure} Aldwin must keep every ally behind a wall of light.",
+          "outro": "The line holds. Every blow against it comes back twice as hard."
+        },
+        {
+          "name": "The Shieldbreaker",
+          "intro": "A warrior in {adventure} boasts that no shield can stop her hammer.",
+          "outro": "Aldwin's shield stops it. Then it stops her."
+        },
+        {
+          "name": "The Unbroken Wall",
+          "intro": "Aldwin stands at the gate of {adventure} with the whole order behind him.",
+          "outro": "Nothing gets past. The order carves his name over the gate."
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:journey_mirabel",
+      "name": "The Journey of Sister Mirabel",
+      "champion": "astra_elight:champ_mirabel",
+      "story": [
+        {
+          "name": "The Road of Alms",
+          "intro": "Sister Mirabel walks barefoot towards {adventure}, giving away everything on the way.",
+          "outro": "She arrives with nothing and leaves with everyone's hearts."
+        },
+        {
+          "name": "Empty Hands",
+          "intro": "In {adventure} Mirabel must fight with whatever she has not given away.",
+          "outro": "She gives away even that, and wins anyway."
+        },
+        {
+          "name": "The Miser",
+          "intro": "A miser in {adventure} hoards bread while the village starves.",
+          "outro": "Mirabel shows him how light it feels to let go. The village eats."
+        },
+        {
+          "name": "Saint of Empty Hands",
+          "intro": "Mirabel walks into {adventure} carrying nothing at all.",
+          "outro": "There is nothing left to weigh her down. The order calls her a saint, and this time she does not argue."
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:journey_seraphine",
+      "name": "The Journey of Seraphine",
+      "champion": "astra_elight:champ_seraphine",
+      "story": [
+        {
+          "name": "The Dry Well",
+          "intro": "The Well of Morning has run dry. The cause lies somewhere in {adventure}.",
+          "outro": "The well fills again, to the brim and over it."
+        },
+        {
+          "name": "Full Cup",
+          "intro": "In {adventure} Seraphine must give more mercy than anyone needs.",
+          "outro": "Her mercy spills over and burns her enemies like sunrise."
+        },
+        {
+          "name": "The Night Bringer",
+          "intro": "A cult in {adventure} wants to put out the dawn for ever.",
+          "outro": "Dawn comes anyway. It always does when Seraphine is there."
+        },
+        {
+          "name": "Noon Eternal",
+          "intro": "Seraphine rises over {adventure}, brighter than she has ever been.",
+          "outro": "The shadows have nowhere left to go. The order sees no night for a week."
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:journey_halvard",
+      "name": "The Journey of Halvard",
+      "champion": "astra_elight:champ_halvard",
+      "story": [
+        {
+          "name": "The Broken Wall",
+          "intro": "The wall at {adventure} has fallen again. Halvard picks up the banner.",
+          "outro": "He holds until morning. Nobody asks how."
+        },
+        {
+          "name": "Bleeding Banner",
+          "intro": "In {adventure} Halvard must fight hardest when the battle looks lost.",
+          "outro": "The worse it looked, the harder he fought. The order cheers his name."
+        },
+        {
+          "name": "The Deserter",
+          "intro": "A deserter from the order hides in {adventure}, ashamed of running.",
+          "outro": "Halvard hands him the banner for a moment. The deserter stands his ground."
+        },
+        {
+          "name": "The Last Light",
+          "intro": "Halvard carries the banner into {adventure}, where the order makes its final stand.",
+          "outro": "The order stands. Halvard's banner flies over the broken wall once more."
+        }
+      ]
     }
   ]
 }

@@ -473,7 +473,9 @@
             "masquerade",
             "knot",
             "duel",
-            "season"
+            "season",
+            "execute",
+            "swap_stats"
           ]
         },
         "target": {
@@ -507,7 +509,11 @@
             "weakest_other_ally",
             "enemy_reflections",
             "summoned",
-            "all_ally_masks"
+            "all_ally_masks",
+            "strongest_enemy_follower",
+            "weakest_enemy_follower",
+            "random_enemy_follower",
+            "weakest_ally_follower"
           ]
         },
         "into": {
@@ -601,7 +607,8 @@
             "hand_champions",
             "random_hand_card",
             "newest_hand_card",
-            "costliest_hand_card"
+            "costliest_hand_card",
+            "costliest_hand_unit"
           ]
         },
         "item": {
@@ -759,6 +766,29 @@
         },
         "keep": {
           "type": "boolean"
+        },
+        "until": {
+          "enum": [
+            "round_end"
+          ]
+        },
+        "per_kill": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "without_keyword": {
+          "$ref": "#/$defs/keyword"
+        },
+        "count_as": {
+          "type": "string"
+        },
+        "mark": {
+          "$ref": "#/$defs/keyword"
+        },
+        "within": {
+          "$ref": "#/$defs/value"
         }
       },
       "allOf": [
@@ -791,7 +821,8 @@
                   "inherit",
                   "capture",
                   "graft",
-                  "duel"
+                  "duel",
+                  "swap_stats"
                 ]
               }
             }
@@ -824,7 +855,8 @@
                   "toss",
                   "forge",
                   "foresee",
-                  "gain_gold"
+                  "gain_gold",
+                  "execute"
                 ]
               }
             }
@@ -1050,7 +1082,14 @@
             "ally_refuses_death",
             "on_beat",
             "drumroll",
-            "season_turns"
+            "season_turns",
+            "enemy_discards",
+            "hex_bursts",
+            "on_barrier_break",
+            "ally_barrier_breaks",
+            "nexus_damaged",
+            "nexus_overheals",
+            "you_invert"
           ]
         },
         "conditions": {
@@ -1379,6 +1418,9 @@
             "$ref": "#/$defs/effect"
           },
           "description": "Knot: effects used inside a Knot (spells: instead of their own; units: after the unit is summoned, target summoned)"
+        },
+        "hex": {
+          "type": "boolean"
         }
       },
       "allOf": [
@@ -1638,7 +1680,9 @@
                 "spell_mana",
                 "mana",
                 "gems",
-                "levelups"
+                "levelups",
+                "enemy_hand",
+                "attack_token"
               ]
             },
             "stat": {
@@ -1724,6 +1768,23 @@
             },
             "event_cost": {
               "const": true
+            },
+            "nexus_max": {
+              "enum": [
+                "own",
+                "enemy"
+              ]
+            },
+            "event_amount": {
+              "const": true
+            },
+            "mod": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              },
+              "minItems": 2,
+              "maxItems": 2
             }
           },
           "additionalProperties": false

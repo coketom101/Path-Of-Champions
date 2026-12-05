@@ -74,6 +74,9 @@ ALLOW = {
     "expansion1:wet_ink": "Orrin's sigil token: marks a sigil toward his payoffs",
     "expansion1:loaded_bone": "Wynn's Fortune token: one point toward her 21",
     "beyond:galvanic_battery": "a Spare Parts engine: every ally death feeds the champion's resource (1 mana)",
+    "astra_rev:final_toll": "deals the round number to the enemy Nexus: 7-10 when it is cast; the scorer guesses 3",
+    "astra_rev:turnabout": "swaps Power and Health on every unit: a board-wide swing the scorer cannot rate",
+    "astra_rev:hour_is_late": "Vaeth's spell deals the round number to a unit, usually 4-8; the scorer guesses 3",
 }
 
 # ---------------------------------------------------------------- weights
@@ -256,6 +259,8 @@ class Scorer:
             t = "chosen_ally"
         if t in OWN | {"chosen_ally"} and op in HARMFUL:
             return 0.0           # killing, stunning or hurting your own unit is a cost the rest of the card pays for
+        if t == "all_units" and e.get("without_keyword"):
+            t = "all_enemies"    # Entropy: the deck's own units carry the keyword that spares them
         dur = 0.5 if e.get("duration") == "round" else 1.0
         cond = CONDITION_FACTOR if e.get("conditions") else 1.0
         if op in UNRATED_OPS:
@@ -312,6 +317,19 @@ class Scorer:
             notes.add("counter")
             a = self.amount(e.get("amount", 1), notes)
             return (COUNTER if alone else 0.3) * max(a, 0) * cond
+        # Astralab court words (tools/astralab_court.py).
+        if op == "discard":
+            return 1.8 * self.amount(e.get("amount", 1), notes) * cond if e.get("side") == "enemy" else 0.0
+        if op == "shuffle_into_deck" and e.get("side") == "enemy":
+            return 1.2 * self.amount(e.get("count", 1), notes) * cond     # a Hex: 2 to their Nexus, some time later
+        if op == "steal_unit" and e.get("until"):
+            return 3.0 * cond                                              # borrowed for one round
+        if op == "execute":
+            return (3.0 + 0.5 * self.effects(e.get("per_kill", []), notes, depth)) * cond
+        if op == "swap_stats":
+            return 2.5 * (self.target_mult(t) if t in MANY else 1.0) * cond
+        if op == "transform" and t in ("weakest_enemy_follower", "strongest_enemy_follower"):
+            return (4.0 if t.startswith("weakest") else 6.0) * cond       # Petrify: the enemy unit becomes a 0|3 statue
         if op in PER_AMOUNT:
             a = self.amount(e.get("amount", e.get("count", 1)), notes)
             if op == "volley":

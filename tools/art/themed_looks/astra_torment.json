@@ -1,0 +1,100 @@
+{
+ "_about": "Reign of Torment court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (violet and crimson tyrant's court).",
+ "region": "Reign of Torment",
+ "prefix": "astra_torment:",
+ "style": "paint",
+ "theme": "dark fantasy tyrant's court theme, black iron and violet silk, cold purple torchlight with crimson glints, a cruel and gloomy throne realm",
+ "object_theme": "dark fantasy tyrant's court theme, black iron, violet and crimson glow",
+ "champions": {
+  "sorrowyn": {
+   "look": "a tall pale noblewoman in her forties with long silver-white hair under a black lace mourning veil, sorrowful violet eyes with a single glowing tear, wearing a high-collared black and deep violet mourning gown embroidered with silver thorns",
+   "forms": {
+    "sorrowyn": "standing in a dim violet throne hall holding a small crystal vial that catches a single falling tear, ghostly torn letters drifting to the floor around her",
+    "sorrowyn_2": "seated on a black chair in an empty banquet hall, long tables of untouched goblets and fallen cards around her, violet mist pouring from her veil",
+    "sorrowyn_3": "rising above a storm of torn pages and shattered keepsakes swirling into violet flame, her veil lifted by the wind, tears of light streaming upward"
+   }
+  },
+  "casimir": {
+   "look": "a slender smiling puppet-master man in his thirties with slicked-back black hair, a thin moustache and gleaming crimson eyes, wearing an elegant violet ringmaster's tailcoat with gold buttons, white gloves with glowing violet threads trailing from every fingertip",
+   "forms": {
+    "casimir": "bowing on a dark theatre stage under a single violet spotlight, glowing threads from his fingers rising up into the darkness",
+    "casimir_2": "on a grand stage pulling glowing strings attached to a hulking armoured soldier who dances helplessly, red velvet curtains behind",
+    "casimir_3": "towering over a miniature battlefield like a giant stage, dozens of glowing strings running from his hands to the soldiers below, crimson curtains framing the scene"
+   }
+  },
+  "ysgarde": {
+   "look": "a fierce scarred queen in her fifties with grey-streaked black hair, a crown of black iron thorns, hard crimson eyes and a thin scar across her lips, wearing spiked black plate armour over a torn violet gown",
+   "forms": {
+    "ysgarde": "standing on the cracked steps of a fortress throne room gripping a thorned sceptre, arrows broken against her armour, defiant",
+    "ysgarde_2": "on a burning rampart with cracks of crimson light running through the stones beneath her, raising her sceptre as the cracks spread toward the enemy",
+    "ysgarde_3": "standing alone on a shattered battlement wrapped in a thorned aura of crimson and violet fire, every wound glowing, fury in her eyes"
+   }
+  },
+  "grizelda": {
+   "look": "a wrinkled hunched old witch with a long crooked nose, wild grey hair stuck with feathers, one milky eye and one bright green eye, wearing layered patched violet and black shawls hung with charms, bones and tiny bells",
+   "forms": {
+    "grizelda": "stirring a bubbling black cauldron in a crooked hut, green smoke curling into the shapes of grinning curses, a crow on her shoulder",
+    "grizelda_2": "cackling in a moonlit swamp clearing, glowing violet curse runes spiralling out of her cauldron into the night",
+    "grizelda_3": "riding a storm of shrieking crows and violet curse smoke above a dark forest, a hex sigil blazing in the sky behind her"
+   }
+  },
+  "brask": {
+   "look": "a huge silent headsman with a black leather hood covering his whole face except cold grey eyes, bare scarred arms like tree trunks, a black iron collar and a long dark leather apron, carrying a great notched two-handed axe",
+   "forms": {
+    "brask": "standing beside a wooden scaffold in a grey castle courtyard, resting his great axe on his shoulder, crows watching from the walls",
+    "brask_2": "striding through a gloomy prison corridor lit by violet torches, axe dragging sparks along the floor",
+    "brask_3": "standing atop a high black scaffold under a blood-red moon, raising the great axe high, a crowd of shadows below"
+   }
+  }
+ },
+ "cards": {
+  "mourning_maid": "a young maid in a black mourning dress and veil holding a wilting violet lily, standing in a dim corridor",
+  "tear_collector": "a gaunt hooded figure gathering glowing tears into a belt of tiny crystal vials, violet candlelight",
+  "veiled_weeper": "a translucent weeping woman in a long black veil drifting through a misty cloister, half fading into shadow",
+  "grief_hound": "a gaunt black hound with glowing violet eyes and smoke for a tail, howling among broken gravestones",
+  "sorrows_grasp": "a ghostly violet hand reaching out of the dark to crush a soldier's held letters into dust",
+  "empty_hands": "two open pale hands with nothing in them, violet ash drifting away from the palms, dark background",
+  "hall_of_lament": "an empty vast dark marble hall seen from the entrance, weeping stone statues along the walls, violet candles and long black drapes, no people",
+  "weep": "glowing violet teardrops falling like rain from a dark stormy sky over an empty black courtyard, no people",
+  "marionette": "a wooden marionette knight with cracked violet paint dancing on glowing threads from above",
+  "hollow_jester": "a grinning jester with a hollow porcelain face mask and violet and black motley, juggling skulls of glass",
+  "crowd_pleaser": "a flamboyant masked herald on a theatre stage throwing roses to an unseen crowd, violet spotlights",
+  "sever": "a close-up of a pair of ornate black iron scissors cutting through glowing violet puppet strings, sparks flying, dark background, no people",
+  "velvet_curtain": "an enormous crimson and violet theatre curtain in a dark playhouse, glowing strings hanging from the rafters",
+  "ringmaster_of_chains": "a burly ringmaster in a violet coat cracking a whip made of chains, chained beasts behind him",
+  "curtain_call": "a dark stage with the curtain rising on a row of glowing-stringed soldiers frozen mid-bow",
+  "dance_puppet": "a soldier forced into a dance by glowing violet threads around his wrists and ankles, an empty stage",
+  "spiteful_page": "a sneering young page boy in black livery holding a spiked iron tray, crimson eyes",
+  "bitter_courtier": "a sour-faced courtier in violet silks with a thorned brooch, clutching a dagger behind his back",
+  "thorn_crowned_guard": "a palace guard in black plate with a helm ringed in iron thorns, holding a spiked tower shield",
+  "vengeful_knight": "a charging black knight with a cracked visor leaking crimson light, sword raised",
+  "open_the_gates": "huge black iron castle gates swinging open under a violet sky, crimson light pouring out",
+  "blood_price": "a black iron scale weighing a glowing crimson gem against a heap of gold coins, dark altar",
+  "hall_of_grievances": "an empty dim stone hall whose walls are covered in carved tablets of grudges, violet torchlight and black thorn banners, no people",
+  "grudge": "a long knotted black rope glowing crimson at each knot, coiled on a stone table",
+  "hex": "a small cursed rune stone carved with a twisted violet sigil, sickly green smoke rising from it",
+  "cauldron_imp": "a tiny warty imp climbing out of a bubbling cauldron, green smoke and glowing violet eyes",
+  "hags_familiar": "a large black toad with a crown of mushrooms and glowing green eyes on a mossy stone",
+  "witch_light": "a floating ball of violet and green will-o'-the-wisp light hovering over dark swamp water among dead trees, no people",
+  "crow_of_omens": "a large black crow with three glowing violet eyes perched on a gnarled branch under the moon",
+  "evil_eye": "a glowing carved evil eye amulet hanging on a cord, violet light streaming from its pupil",
+  "crones_hut": "a crooked witch's hut on chicken-like stilts in a dark swamp, green smoke from its chimney",
+  "coven_matron": "a tall stern witch in a black wide-brimmed hat leading a circle of hooded witches around a fire",
+  "brew_of_ill_luck": "a bubbling glass flask of purple potion with a skull-shaped cork, smoke curling into omens",
+  "axe_apprentice": "a young hooded headsman's apprentice carrying a small axe and a whetstone, nervous grin",
+  "cell_torturer": "a hunched jailer with a ring of keys and a lantern in a dungeon cell corridor, violet glow",
+  "notched_axe": "a heavy black axe with a notched blade buried in a wooden block, violet light on the edge",
+  "death_sentence": "a black scroll with a crimson wax seal unrolling in a dark judgment hall",
+  "headsmans_guard": "a hooded guard in black leather armour holding a long poleaxe at attention beside a scaffold",
+  "hooded_brute": "a gigantic hooded brute with chains wrapped around his fists, towering in a dark courtyard",
+  "the_scaffold": "a tall black wooden scaffold in an empty grey courtyard under a stormy violet sky, crows on the beams",
+  "the_block": "a heavy wooden chopping block with a great axe leaning on it, a single beam of violet light"
+ },
+ "relics": {
+  "relic_vial_of_tears": "a small crystal vial filled with glowing violet tears, sealed with black wax and a silver thorn",
+  "relic_gilded_crossbar": "a gilded wooden puppet crossbar with glowing violet strings dangling from it",
+  "relic_ledger_of_slights": "a thick black leather ledger bound with thorns, crimson writing glowing on its pages",
+  "relic_black_candle": "a melted black candle with a sickly green flame on an iron dish carved with hex runes",
+  "relic_executioners_hood": "a black leather executioner's hood resting on a dark wooden block"
+ }
+}

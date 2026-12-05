@@ -795,6 +795,11 @@ func _affected(c, p, e, target, source = -1):
 			ids = Effects._extreme(c, c.board_ids(p), spec == "strongest_ally")
 		"strongest_enemy", "weakest_enemy":
 			ids = Effects._extreme(c, c.board_ids(1 - p), spec == "strongest_enemy")
+		"strongest_enemy_follower", "weakest_enemy_follower", "weakest_ally_follower":
+			ids = Effects.targets(c, spec, {"player": p, "source": source})
+		"random_enemy_follower":
+			ids = Effects._followers(c, 1 - p)
+			share = 1.0 / max(1, ids.size())
 		"all_allies", "all_enemies", "all_units", "other_allies", "all_equipped_allies", "ally_champions":
 			ids = Effects.targets(c, spec, {"player": p, "source": source})
 	var out = []
@@ -805,6 +810,8 @@ func _affected(c, p, e, target, source = -1):
 		if u == null:
 			continue
 		if e.has("with_keyword") and not c.has_kw(u, e["with_keyword"]):
+			continue
+		if e.has("without_keyword") and c.has_kw(u, e["without_keyword"]):
 			continue
 		out.append({"u": u, "share": share})
 	return out
@@ -989,7 +996,26 @@ func _score_op(c, p, e, target, depth, source):
 		"steal_unit":
 			if u == null or mine or not c.has_room(p):
 				return -5.0
-			return 1.8 * _value(c, u)
+			# A borrowed unit goes home at Round End: worth a swing this round, not a unit for good.
+			return (0.9 if e.get("until", "") != "" else 1.8) * _value(c, u)
+		"swap_stats":
+			# Invert: a wall becomes a hammer. A 0-Power enemy dies.
+			var sw = 0.0
+			for h in _affected(c, p, e, target, source):
+				var su2 = h["u"]
+				var gain = 0.4 * (c.health_of(su2) - c.power_of(su2))
+				if su2["owner"] == p:
+					sw += h["share"] * (gain if c.power_of(su2) > 0 else -_value(c, su2))
+				else:
+					sw += h["share"] * (-gain + (_value(c, su2) if c.power_of(su2) <= 0 else 0.0))
+			return sw if sw != 0.0 else -1.0
+		"execute":
+			var ex = 0.0
+			for xid in c.board_ids(1 - p):
+				var xu = c.find_unit(xid)
+				if c.health_of(xu) <= _amount(c, p, e, target):
+					ex += _value(c, xu)
+			return ex
 		"duel":
 			# The fighter strikes first; a target it cannot kill strikes back.
 			var fl = Effects.targets(c, e.get("fighter", "self"), {"player": p, "source": source, "event_unit": source})
@@ -1102,13 +1128,15 @@ func _score_op(c, p, e, target, depth, source):
 		"lose_power":
 			return -1.0
 		"shuffle_into_deck":
-			return 0.3
+			return 0.8 * max(1, _amount(c, p, e, target, "count")) if e.get("side", "own") == "enemy" else 0.3
 		"reduce_cost", "buff_hand", "give_item":
 			var n2 = Effects.hand_indices_preview(c, e.get("cards", "hand"), p)
 			if op == "reduce_cost":
 				return 0.8 * n2 * max(1, _amount(c, p, e, target))
 			return 0.8 * n2
 		"discard":
+			if e.get("side", "own") == "enemy":
+				return 1.8 * min(c.players[1 - p]["hand"].size(), _amount(c, p, e, target))
 			var lost2 = min(c.players[p]["hand"].size(), _amount(c, p, e, target))
 			# Discard decks: discards that level a champion or set off discard abilities pay for themselves.
 			if _goal_counter(c, p, "cards_discarded"):
