@@ -22,14 +22,19 @@ The GitHub zip stays available for anyone who prefers it.
    test from the installed package. Download the `store-msix-<version>` artifact from that workflow run (Actions
    tab, needs a PC browser signed in to GitHub).
 2. Partner Center > the app > Start/Update submission:
-   - Packages: upload the `-store.msix`.
+   - Packages: unzip the downloaded artifact first (Right-click > Extract All; dragging a file straight out of the
+     zip uploads nothing and Partner Center shows "null Bytes / Paused"), then upload the `-store.msix` (398.7 MB for 1.34;
+     it uploaded fine on 2026-12-05).
    - Pricing: Free. Properties: category Games > Card & board; no data collected (the game is offline).
    - Age ratings: fill in the IARC questionnaire (fantasy violence, no online interaction, no purchases).
    - Store listing: description, at least one 1366x768 or larger screenshot (tools/screenshot.gd makes them),
      a 300x300 logo is optional.
    - Submit. Certification usually takes 1-3 days. Updates go through the same steps with a higher version.
-3. The full-trust capability (runFullTrust) is reviewed by Microsoft; for a game that only runs its own exe the
-   usual justification is "Desktop game packaged with MSIX; needs to run its game executable."
+3. Partner Center warns that the restricted capability runFullTrust needs approval: expected for every packaged
+   desktop app. Under Submission options > Restricted capabilities, give the reason, e.g. "Realmsworn is a Win32
+   desktop game built with the Godot engine and packaged as MSIX. runFullTrust is needed to run the game's own
+   executable. The game is fully offline, needs no account, and only reads its own install folder and writes its
+   saves to the user's app data folder."
 
 ## How the package is made
 - tools/windows/msix/make_msix_layout.py (tested by tests/test_msix_layout.py) copies the built game folder (exe,
