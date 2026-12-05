@@ -19,6 +19,7 @@ const SKY_BOTTOM = Color("#0a0b24")
 const GOOD = Color(0.45, 0.95, 0.60)
 const BAD = Color(1.0, 0.45, 0.45)
 const FONT_PATH = "res://assets/fonts/Cinzel.ttf"
+const SYMBOLS_PATH = "res://assets/fonts/DejaVuSans.ttf"
 
 static var _fonts = {}
 # Accessibility (settings, applied by main.apply_settings):
@@ -87,14 +88,38 @@ static func display(weight = 700, spacing = 1) -> Variant:
 static func _base_font() -> Variant:
 	if _fonts.has("base"):
 		return _fonts["base"]
-	var f = null
-	if ResourceLoader.exists(FONT_PATH):
-		f = load(FONT_PATH)
-	elif FileAccess.file_exists(FONT_PATH):
-		f = FontFile.new()
-		f.data = FileAccess.get_file_as_bytes(FONT_PATH)
+	var f = _font_file(FONT_PATH)
+	if f != null:
+		_with_symbols(f)
 	_fonts["base"] = f
 	return f
+
+static func _font_file(path) -> Variant:
+	if ResourceLoader.exists(path):
+		return load(path)
+	if FileAccess.file_exists(path):
+		var f = FontFile.new()
+		f.data = FileAccess.get_file_as_bytes(path)
+		return f
+	return null
+
+# The symbols font (DejaVu Sans, free licence, assets/fonts): the fallback for characters the display font and
+# the engine's text font lack, such as the diamond between a card's keywords, stars and the crossed swords.
+# Without it every text holding one made the engine search the device's own fonts each time the text was
+# measured (about a millisecond a time on a PC), and the symbol's look depended on the device.
+static func symbols() -> Variant:
+	if not _fonts.has("symbols"):
+		_fonts["symbols"] = _font_file(SYMBOLS_PATH)
+	return _fonts["symbols"]
+
+static func _with_symbols(font):
+	var sym = symbols()
+	if font == null or sym == null or font == sym:
+		return
+	var list = font.fallbacks
+	if not list.has(sym):
+		list.append(sym)
+		font.fallbacks = list
 
 static func box(bg, border, width = 1, radius = 8):
 	var s = StyleBoxFlat.new()
@@ -127,6 +152,7 @@ static func panel_box(radius = 12):
 
 static func build():
 	var t = Theme.new()
+	_with_symbols(ThemeDB.fallback_font)   # texts in the engine's own font find symbols here too
 	var btn_font = display(600, 1)
 	t.set_color("font_color", "Label", TEXT)
 	for cls in ["Button", "OptionButton", "CheckBox", "CheckButton"]:

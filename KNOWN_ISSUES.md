@@ -234,9 +234,10 @@
   store listing would need it to rise with each release.
 
 ## Speed (2026-12-05, list speed thread)
-- Sandbox Battle lab takes ~170 ms to open: its card pickers are OptionButtons with every card (1,500+ items each).
-- The first Codex visit builds the reverse index (~500 ms on desktop); later visits are quick.
-- Quests opens in ~350 ms (goal refresh and progress counting, not the list itself).
+- Sandbox Battle lab: its add lists fill when first opened (about 30-60 ms the first time a list opens).
+- The first Codex visit still builds the reverse index (~180 ms of its ~380 ms on desktop); later visits are quick.
+- Quests opens in ~100 ms; every battle move still rebuilds the whole battle screen (11-12 ms median on desktop,
+  most of it making card widgets and the hand). Start-up is still mostly script compiling (~1 s on desktop).
 - user://art_thumbs grows with every card picture seen (about 25-60 KB each); it is never pruned yet.
 - Big card previews decode on a worker thread: the first time a card is hovered its picture can appear a frame or two late.
 - The speed-ups were measured headless on a desktop CPU only; nobody has timed them on a phone yet.

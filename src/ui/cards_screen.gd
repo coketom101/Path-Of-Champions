@@ -25,12 +25,17 @@ var _search = null
 var tab = "library"      # "library" or "decks" (the deckbuilder)
 var decks = null
 
+var lib_cards = -1
+
 func _init(main_ui):
 	ui = main_ui
 
 func show():
 	ui.screen = "cards"
-	lib = CardLibrary.new(ui.db)
+	# one library per content database: typing in the search box rebuilds the screen, not the card order
+	if lib == null or not is_same(lib.db, ui.db) or lib_cards != ui.db.cards.size():
+		lib = CardLibrary.new(ui.db)
+		lib_cards = ui.db.cards.size()
 	var page = ui.menus._header("Cards")
 	var tabs = HBoxContainer.new()
 	page.add_child(tabs)

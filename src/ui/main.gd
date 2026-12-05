@@ -23,11 +23,7 @@ const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
-const StudioScreen = preload("res://src/ui/studio_screen.gd")
-const SandboxScreen = preload("res://src/ui/sandbox_screen.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
-const PacksScreen = preload("res://src/ui/packs_screen.gd")
-const CardsScreen = preload("res://src/ui/cards_screen.gd")
 const Sound = preload("res://src/ui/sound.gd")
 const MusicPlayer = preload("res://src/ui/music_player.gd")
 const MusicLibrary = preload("res://src/content/music_library.gd")
@@ -46,7 +42,14 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
-const SmokeTest = preload("res://src/build/smoke_test.gd")
+# Screens most visits never open are loaded the first time they are (load(), not preload), so their code is not
+# read and compiled at start-up: see "Start-up" in PROGRESS.md.
+const STUDIO_SCREEN = "res://src/ui/studio_screen.gd"
+const SANDBOX_SCREEN = "res://src/ui/sandbox_screen.gd"
+const PACKS_SCREEN = "res://src/ui/packs_screen.gd"
+const CARDS_SCREEN = "res://src/ui/cards_screen.gd"
+const SMOKE_TEST = "res://src/build/smoke_test.gd"
+const SMOKE_TEST_ARG = "--smoke-test"   # SmokeTest.ARG (a test keeps them equal)
 const Backgrounds = preload("res://src/content/backgrounds.gd")
 const Backdrop = preload("res://src/ui/backdrop.gd")
 const CentreLine = preload("res://src/ui/centre_line.gd")
@@ -120,7 +123,17 @@ var show_tools = false
 var show_state = false
 var replay_queue = []
 var inspect_panel = null
-var base_db               # base content only; the studio edits on top of this
+# Base content only; the studio edits on top of this. Built the first time something asks for it (the studio),
+# so start-up and every content reload read the base pack once instead of twice.
+var _base_db = null
+var base_db:
+	get:
+		if _base_db == null and db != null:
+			_base_db = CardDB.new()
+			_base_db.load_pack("res://content/base")
+		return _base_db
+	set(value):
+		_base_db = value
 var packs_root = "user://packs"   # tests point this elsewhere
 var bundled_packs_root = "res://content/packs"   # packs that ship with the game (read-only, can be disabled)
 var content_problems = []
@@ -157,7 +170,7 @@ func _ready():
 	screen_root = margin
 	if reload_content() == null:
 		_add_label(screen_root, "Content errors: " + str(db.errors))
-		if SmokeTest.wanted():
+		if _smoke_test_wanted():
 			_smoke_test.call_deferred()
 		return
 	saves = SaveSystem.new(save_root)
@@ -177,12 +190,15 @@ func _ready():
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
 	show_menu()
-	if SmokeTest.wanted():
+	if _smoke_test_wanted():
 		_smoke_test.call_deferred()
 
 # Exported-build check: `Realmsworn.exe --headless -- --smoke-test` (src/build/smoke_test.gd).
 func _smoke_test():
-	get_tree().quit(SmokeTest.new().run(self))
+	get_tree().quit(load(SMOKE_TEST).new().run(self))
+
+static func _smoke_test_wanted():
+	return Array(OS.get_cmdline_user_args()).has(SMOKE_TEST_ARG)
 
 func set_mood(mood):
 	if background != null:
@@ -198,12 +214,10 @@ func reload_content() -> Variant:
 	if not fresh.load_pack("res://content/base"):
 		db = fresh
 		return null
-	var base = CardDB.new()
-	base.load_pack("res://content/base")
 	packs = PackManager.new(packs_root, bundled_packs_root)
 	content_problems = packs.load_into(fresh)
 	db = fresh
-	base_db = base
+	_base_db = null
 	CardWidget.keyword_names = _all_keyword_names()
 	KeywordFx.learn(db.keywords)
 	music_lib = MusicLibrary.new(db)
@@ -228,7 +242,7 @@ func _all_keyword_names():
 
 func show_studio():
 	if studio == null:
-		studio = StudioScreen.new(self)
+		studio = load(STUDIO_SCREEN).new(self)
 	studio.show()
 
 # ---------- menu ----------
@@ -835,17 +849,17 @@ func handle_key(event) -> String:
 
 func show_packs():
 	if packs_ui == null:
-		packs_ui = PacksScreen.new(self)
+		packs_ui = load(PACKS_SCREEN).new(self)
 	packs_ui.show()
 
 func show_cards():
 	if cards_ui == null:
-		cards_ui = CardsScreen.new(self)
+		cards_ui = load(CARDS_SCREEN).new(self)
 	cards_ui.show()
 
 func show_sandbox():
 	if sandbox_ui == null:
-		sandbox_ui = SandboxScreen.new(self)
+		sandbox_ui = load(SANDBOX_SCREEN).new(self)
 	sandbox_ui.show()
 
 # ---------- sandbox tools in battle ----------
@@ -1584,6 +1598,23 @@ var mana_widgets = [null, null]
 var deck_piles = [null, null]
 var preview = {}        # CombatPreview.predict for the fight you are setting up (drawn by aim_layer.gd)
 
+# Battle redraws: the screen that was showing becomes the returned layer (on top, takes no clicks) and a new,
+# empty screen_root takes its place. Moving the old screen's contents to another parent instead made every
+# node leave and re-enter the tree, which cost about a third of each redraw.
+func _swap_screen_root() -> Control:
+	var old = screen_root
+	var fresh = MarginContainer.new()
+	fresh.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for edge in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		fresh.add_theme_constant_override(edge, old.get_theme_constant(edge))
+	add_child(fresh)
+	move_child(fresh, old.get_index())   # under the old screen, in its place among the layers
+	old.z_index = 30
+	old.modulate.a = 1.0
+	old.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	screen_root = fresh
+	return old
+
 func _refresh():
 	if screen != "combat":
 		return
@@ -1601,12 +1632,7 @@ func _refresh():
 	# so nothing jumps for a frame (dead units vanishing, survivors in their new slots).
 	var stale = null
 	if is_inside_tree() and effects_level() != "off" and not fx_before.is_empty() and is_same(fx_game, game):
-		stale = Control.new()
-		stale.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		stale.z_index = 30
-		add_child(stale)
-		for child in screen_root.get_children():
-			child.reparent(stale)
+		stale = _swap_screen_root()
 	preview = {} if watching else CombatPreview.predict(game, ME, attack_group, blocks)
 	_keep_fight_lane()
 	_clear_screen()
