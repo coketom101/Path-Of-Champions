@@ -13,6 +13,8 @@ const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HistoryScreen = preload("res://src/ui/history_screen.gd")
+const RunHistoryScreen = preload("res://src/ui/run_history_screen.gd")
+const CosmeticsScreen = preload("res://src/ui/cosmetics_screen.gd")
 const TournamentScreen = preload("res://src/ui/tournament_screen.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const SettingsScreen = preload("res://src/ui/settings_screen.gd")
@@ -209,8 +211,10 @@ func show_menu():
 	_menu_item(col, "CHAMPIONS", "", show_champions, "Levels, constellations, relics and loadouts")
 	_menu_item(col, "CARDS", "", ui.show_cards, "Every card with filters, and the deckbuilder for your own decks")
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
-	_menu_item(col, "QUESTS", "Legend %d%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else ""],
-		show_quests, "Legend level, daily, weekly and monthly quests, and achievements")
+	var looks = ui.cosmetics().unseen().size() if ui.cosmetics() != null else 0
+	_menu_item(col, "QUESTS", "Legend %d%s%s" % [ui.goals.legend_level() if ui.goals != null else 1, ("  -  %d ready to claim" % ready) if ready > 0 else "",
+		("  -  %d new cosmetic%s" % [looks, "" if looks == 1 else "s"]) if looks > 0 else ""],
+		show_quests, "Legend level, daily, weekly and monthly quests, achievements and the cosmetics they unlock")
 	_menu_item(col, "CACHE", _cache_caption(), show_cache, "The Weekly Cache: it fills as you play this week and opens when the week turns over")
 	_menu_item(col, "BATTLES", "", show_battles, "Play local: any two decks, vs the bot or hotseat. Simulation: bots play many games for win rates. Tournament: a bot round robin, or a bracket you can enter. History: your past battles, to watch again. Set battles: fixed fights")
 	_menu_item(col, "STUDIO", "", ui.show_studio, "Make your own cards, powers, relics, decks, battles and champions")
@@ -1406,6 +1410,11 @@ func show_quests():
 		var all_b = ui._add_button(row, "Claim all (%d)" % ready, _on_claim_all)
 		UITheme.primary(all_b)
 		all_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var new_looks = ui.cosmetics().unseen().size() if ui.cosmetics() != null else 0
+	var cos_b = ui._add_button(row, "Cosmetics (%d new)" % new_looks if new_looks > 0 else "Cosmetics", show_cosmetics)
+	cos_b.name = "CosmeticsButton"
+	cos_b.tooltip_text = "Card backs, board themes and Nexus styles your achievements unlock"
+	cos_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui._add_label(legend_box, "Legend XP comes from every adventure you finish and from quests. Battles, adventures, modes and tournaments all count.", 12, UITheme.FAINT)
 	# Rotating quests
 	var cols = HBoxContainer.new()
@@ -1613,10 +1622,23 @@ func _on_reroll(id):
 	show_quests()
 
 # ---------- single battles ----------
+# ---------- cosmetics ----------
+var cosmetics_screen = null
+
+func show_cosmetics():
+	ui.screen = "cosmetics"
+	var page = _header("Cosmetics", true, show_quests)
+	if cosmetics_screen == null:
+		cosmetics_screen = CosmeticsScreen.new(ui)
+	cosmetics_screen.show(page)
+	ui.message = ""
+	ui.render_count += 1
+
 var battles_tab = "local"
 var local = null
 var sim_screen = null
 var history_screen = null
+var run_history_screen = null
 var tournament_screen = null
 
 func tournament():
@@ -1629,7 +1651,7 @@ func show_battles():
 	var page = _header("Battles")
 	var tabs = HBoxContainer.new()
 	page.add_child(tabs)
-	for t in [["local", "Play local"], ["sim", "Simulation"], ["tournament", "Tournament"], ["history", "History"], ["set", "Set battles"]]:
+	for t in [["local", "Play local"], ["sim", "Simulation"], ["tournament", "Tournament"], ["history", "History"], ["runs", "Runs"], ["set", "Set battles"]]:
 		UITheme.tab(ui._add_button(tabs, t[1], func(): battles_tab = t[0]; show_battles()), battles_tab == t[0]).custom_minimum_size = Vector2(0, 36)
 	if battles_tab == "local":
 		if local == null:
@@ -1641,6 +1663,12 @@ func show_battles():
 		if history_screen == null:
 			history_screen = HistoryScreen.new(ui)
 		history_screen.show(page)
+		ui.render_count += 1
+		return
+	if battles_tab == "runs":
+		if run_history_screen == null:
+			run_history_screen = RunHistoryScreen.new(ui)
+		run_history_screen.show(page)
 		ui.render_count += 1
 		return
 	if battles_tab == "tournament":

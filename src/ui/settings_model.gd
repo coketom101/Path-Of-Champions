@@ -18,6 +18,7 @@ const CHOICES = {
 	"long_press": [["short", "Short"], ["normal", "Normal"], ["long", "Long"]],
 	"edge_margin": [["auto", "Automatic"], ["off", "None"], ["small", "Small"], ["medium", "Medium"], ["large", "Large"]],
 	"enemy_strength": [["much_weaker", "Much weaker (70%)"], ["weaker", "Weaker (85%)"], ["printed", "As printed"]],
+	"battle_speed": [["1x", "1x"], ["2x", "2x"], ["3x", "3x"]],
 }
 
 const DEFAULTS = {
@@ -26,7 +27,7 @@ const DEFAULTS = {
 	"screen_shake": true, "flashes": true, "anim_speed": "normal",
 	"window_mode": "windowed", "window_size": "1280x800", "vsync": true, "max_fps": 0,
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
-	"edge_margin": "auto", "enemy_strength": "weaker",
+	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 }
 
 # Windowed sizes offered on desktop (the layout is drawn for 1280x800 and stretches to any of them).
@@ -35,6 +36,9 @@ const WINDOW_SIZES = ["1280x800", "1366x768", "1440x900", "1600x900", "1680x1050
 const CARD_TEXT_SCALES = {"normal": 1.0, "large": 1.15, "larger": 1.3}
 const UI_TEXT_SCALES = {"small": 0.9, "normal": 1.0, "large": 1.12, "larger": 1.25}
 const ANIM_SPEEDS = {"slow": 0.7, "normal": 1.0, "fast": 1.5, "fastest": 2.2}
+# Battle speed (the 1x/2x/3x button in battle): multiplies the animation speed and divides the pause between
+# enemy moves. Which animations play (Battle effects, Reduce motion) does not change.
+const BATTLE_SPEEDS = {"1x": 1.0, "2x": 2.0, "3x": 3.0}
 const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 
 # Which settings each tab of the Settings screen resets with "Restore defaults".
@@ -43,7 +47,7 @@ const TAB_KEYS = {
 	"display": ["window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "undo_in_runs", "enemy_strength"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "undo_in_runs", "take_back", "enemy_strength", "battle_speed"],
 }
 
 static func default_of(key) -> Variant:
@@ -125,6 +129,15 @@ static func ui_text_scale(settings) -> float:
 # Animation speed multiplier (2.0 = animations take half as long).
 static func anim_speed(settings) -> float:
 	return ANIM_SPEEDS.get(value(settings, "anim_speed"), 1.0)
+
+static func battle_speed(settings) -> float:
+	return BATTLE_SPEEDS.get(value(settings, "battle_speed"), 1.0)
+
+# The next battle speed after `current` (the in-battle button cycles 1x, 2x, 3x).
+static func next_battle_speed(current) -> String:
+	var order = CHOICES["battle_speed"].map(func(c): return c[0])
+	var i = order.find(str(current))
+	return order[(i + 1) % order.size()]
 
 static func long_press_seconds(settings) -> float:
 	return LONG_PRESS_SECONDS.get(value(settings, "long_press"), 0.45)

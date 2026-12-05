@@ -32,6 +32,10 @@ const MusicPlayer = preload("res://src/ui/music_player.gd")
 const MusicLibrary = preload("res://src/content/music_library.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
+const RunHistory = preload("res://src/progression/run_history.gd")
+const RunRecap = preload("res://src/progression/run_recap.gd")
+const Cosmetics = preload("res://src/progression/cosmetics.gd")
+const UndoGuard = preload("res://src/ui/undo_guard.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const BattleJuice = preload("res://src/ui/battle_juice.gd")
@@ -108,6 +112,7 @@ var over_sounded = false
 var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
 var intro = {}           # {names, decks}: a "vs" splash shown once when a local battle starts
 var history = null       # MatchHistory of the current profile
+var run_history = null   # RunHistory of the current profile (finished and abandoned adventure runs)
 var watching = false     # true while a battle from the match history is being played back
 var skip_pending = false # Skip: the paced enemy moves run at once until it is your move
 var show_tools = false
@@ -162,6 +167,7 @@ func _ready():
 	goals.refresh(local_now())
 	modes = Modes.new(db, profile)
 	history = MatchHistory.new(saves, PROFILE)
+	run_history = RunHistory.new(saves, PROFILE)
 	apply_settings()
 	adventure_ui = AdventureScreens.new(self)
 	menus = MenuScreens.new(self)
@@ -394,6 +400,11 @@ func missing_content(state):
 	return out
 
 func abandon_run():
+	# an abandoned run still goes in the run history (once it has fought a battle)
+	var saved = saves.load_run(PROFILE)
+	if run_history != null and typeof(saved) == TYPE_DICTIONARY and not RunRecap.battles(saved).is_empty() and not saved.get("applied", false):
+		run_history.add(RunRecap.history_entry(saved, db, int(Time.get_unix_time_from_system()),
+			"" if str(saved.get("status", "")) in ["won", "lost"] else "abandoned"))
 	saves.delete_run(PROFILE)
 	run = null
 	show_menu()
@@ -440,6 +451,7 @@ func start_run_battle():
 	watching = false
 	skip_pending = false
 	redo_stack = []
+	undo_mark = {}
 	tutorial = null
 	# The Power Fantasy level is fixed per battle, so resuming and undo replay with the same numbers.
 	if not run.state["combat"].has("power_fantasy"):
@@ -474,6 +486,10 @@ func start_run_battle():
 	_advance()
 
 func _on_battle_done():
+	var node_type = ""
+	if run.current_node() != null:
+		node_type = str(run.current_node().get("type", ""))
+	RunRecap.add_battle(run.state, RunRecap.battle_summary(game, ME, battle_name, node_type))
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 else 0
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
 	save_run()
@@ -503,6 +519,8 @@ func _apply_run_result():
 	if run.state.has("mode_id"):
 		run.state["result"]["mode"] = modes.finish(run.state)
 	run.state["applied"] = true
+	if run_history != null:
+		run_history.add(RunRecap.history_entry(run.state, db, int(Time.get_unix_time_from_system())))
 	saves.save(PROFILE, profile)
 	save_run()
 
@@ -541,6 +559,7 @@ func start_config(enc, seed_value = -1):
 	watching = false
 	skip_pending = false
 	redo_stack = []
+	undo_mark = {}
 	encounter_id = ""
 	battle_config = enc
 	battle_effect = ""
@@ -598,6 +617,7 @@ func use_profile(name):
 	goals.refresh(local_now())
 	modes = Modes.new(db, profile)
 	history = MatchHistory.new(saves, PROFILE)
+	run_history = RunHistory.new(saves, PROFILE)
 	apply_settings()
 	run = null
 
@@ -611,6 +631,33 @@ func local_now():
 
 func save_profile():
 	saves.save(PROFILE, profile)
+
+# Cosmetics (src/progression/cosmetics.gd): card backs, board themes and Nexus styles unlocked by achievements.
+# Kept on the profile, so a fresh one is cheap; rebuilt when the profile or content changes.
+var _cosmetics = null
+func cosmetics() -> Variant:
+	if profile == null:
+		return null
+	if _cosmetics == null or _cosmetics.profile != profile or _cosmetics.goals != goals:
+		_cosmetics = Cosmetics.new(profile, goals)
+	return _cosmetics
+
+# The board theme you wear (empty in hotseat, the classic table).
+func board_look() -> Dictionary:
+	if not ai_enabled or cosmetics() == null:
+		return {}
+	return cosmetics().look("board")
+
+# Puts the card back you wear on every card back (CardWidget.back_style).
+func apply_cosmetics():
+	CardWidget.back_style = cosmetics().look("card_back") if cosmetics() != null else {}
+
+func equip_cosmetic(id):
+	if cosmetics() == null or not cosmetics().equip(id):
+		return false
+	save_profile()
+	apply_cosmetics()
+	return true
 
 # The Weekly Cache (src/progression/vault.gd); it keeps its state on the profile, so a fresh one is cheap.
 func vault():
@@ -632,7 +679,7 @@ func apply_settings():
 	UITheme.text_scale = SettingsModel.card_text_scale(settings)
 	UITheme.set_colour_mode(SettingsModel.value(settings, "colour_mode"))
 	UITheme.reduced_motion = SettingsModel.value(settings, "reduced_motion")
-	BattleFx.speed = SettingsModel.anim_speed(settings)
+	BattleFx.speed = SettingsModel.anim_speed(settings) * SettingsModel.battle_speed(settings)
 	BattleFx.shake = SettingsModel.value(settings, "screen_shake") and not UITheme.reduced_motion
 	BattleFx.flashes = SettingsModel.value(settings, "flashes")
 	KeywordFx.level = effects_level()
@@ -646,6 +693,7 @@ func apply_settings():
 		touch_input.configure(touch_now, SettingsModel.long_press_seconds(settings), SettingsModel.value(settings, "vibrate"))
 	_apply_window(settings)
 	apply_edges()
+	apply_cosmetics()
 
 var _window_size_applied = ""
 var edge_margins = [14, 14, 14, 14]   # the screen's margins now: left, top, right, bottom (tests read them)
@@ -789,6 +837,7 @@ func show_sandbox():
 # ---------- sandbox tools in battle ----------
 func sandbox_do(op, side, extra = {}):
 	redo_stack = []
+	undo_mark = {}
 	var action = {"type": "sandbox", "player": side, "op": op}
 	action.merge(extra)
 	if not game.apply(action):
@@ -950,9 +999,17 @@ func playback_speed():
 	var v = str(profile.get("settings", {}).get("enemy_pace", "normal"))
 	return v if SPEEDS.has(v) else "normal"
 
-# Seconds between enemy moves and between replay steps.
+# Seconds between enemy moves and between replay steps (shorter at a higher battle speed).
 func playback_delay():
-	return ENEMY_PACES.get(playback_speed(), 0.6)
+	return ENEMY_PACES.get(playback_speed(), 0.6) / battle_speed()
+
+# The battle speed multiplier (settings "battle_speed": 1x, 2x or 3x).
+func battle_speed() -> float:
+	return SettingsModel.battle_speed(profile.get("settings", {}))
+
+func cycle_battle_speed():
+	_set_setting("battle_speed", SettingsModel.next_battle_speed(SettingsModel.value(profile.get("settings", {}), "battle_speed")))
+	_refresh()
 
 # How much animation battles show: "full", "reduced" (no bounces or splash) or "off".
 func effects_level():
@@ -1024,6 +1081,10 @@ func _playback_buttons(bar):
 	var sp = _bar_button(bar, "Speed: " + playback_speed(), cycle_speed)
 	sp.custom_minimum_size = Vector2(116, 30)
 	sp.tooltip_text = "How fast enemy moves and replays play: slow, normal, fast or instant"
+	var bs = _bar_button(bar, str(SettingsModel.value(profile.get("settings", {}), "battle_speed")), cycle_battle_speed)
+	bs.name = "BattleSpeed"
+	bs.custom_minimum_size = Vector2(44, 30)
+	bs.tooltip_text = "Battle speed: 1x, 2x or 3x (animations and enemy moves)"
 	var sk = _bar_button(bar, "Skip", skip)
 	sk.custom_minimum_size = Vector2(58, 30)
 	sk.disabled = not can_skip()
@@ -1120,15 +1181,25 @@ func watch_match(m):
 
 # ---------- undo, redo and auto pass ----------
 var redo_stack = []    # your undone moves, newest last
+var undo_mark = {}     # the state just before your last move (UndoGuard.mark), for Take back in adventures
 
-# Undo works in free battles (Battles, Play local, sandbox, studio playtests), and in adventures only when
-# the "Undo in adventures" setting is on. It rebuilds the battle from its seed and replays every move but your last.
+# Undo works in free battles (Battles, Play local, sandbox, studio playtests), and in adventures when the
+# "Full undo in adventures" setting is on. It rebuilds the battle from its seed and replays every move but your last.
+# Otherwise adventures offer Take back (setting "take_back", on by default): one step, only while the move revealed
+# nothing and the enemy has not answered it (src/ui/undo_guard.gd).
 func undo_allowed():
-	if game == null or screen != "combat" or not replay_queue.is_empty():
+	if game == null or screen != "combat" or not replay_queue.is_empty() or watching:
 		return false
 	if run != null and not profile.get("settings", {}).get("undo_in_runs", false):
-		return false
+		return take_back_on() and UndoGuard.safe_index(game, undo_mark, ME) >= 0
 	return _last_own_action() >= 0
+
+# True when this battle uses the one-step Take back instead of full undo.
+func take_back_mode():
+	return run != null and not profile.get("settings", {}).get("undo_in_runs", false)
+
+func take_back_on():
+	return SettingsModel.value(profile.get("settings", {}), "take_back")
 
 func _is_own(action):
 	if action.get("type", "") == "sandbox" or not ai_enabled:
@@ -1145,16 +1216,18 @@ func undo():
 	if not undo_allowed():
 		return
 	var hist = game.history.duplicate(true)
-	var i = _last_own_action()
+	var i = UndoGuard.safe_index(game, undo_mark, ME) if take_back_mode() else _last_own_action()
 	redo_stack.append(hist[i])
 	_rebuild(hist.slice(0, i))
-	message = "Move undone."
+	undo_mark = {}   # one step: the move before this one stays played
+	message = "Move taken back." if take_back_mode() else "Move undone."
 	_advance()
 
 func redo():
 	if redo_stack.is_empty() or game == null:
 		return
 	var action = redo_stack.pop_back()
+	undo_mark = UndoGuard.mark(game, ME)
 	if game.apply(action):
 		message = ""
 		_reset_selection()
@@ -1269,6 +1342,7 @@ func _do(action):
 	if watching:
 		return
 	redo_stack = []
+	undo_mark = UndoGuard.mark(game, ME)
 	play_origin = {}
 	if action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
 		var hi = int(action.get("index", -1))
@@ -1559,10 +1633,11 @@ func _top_bar(box):
 	_bar_button(bar, "Save & quit" if run != null else "Menu", show_menu)
 	if run == null and game.phase != "over" and not watching:
 		_bar_button(bar, "Restart", start_config.bind(battle_config))
-	if not watching and (run == null or profile.get("settings", {}).get("undo_in_runs", false)):
-		var ub = _bar_button(bar, "Undo", undo)
+	if not watching and (not take_back_mode() or take_back_on()):
+		var ub = _bar_button(bar, "Take back" if take_back_mode() else "Undo", undo)
 		ub.disabled = not undo_allowed()
-		ub.tooltip_text = "Take back your last move"
+		ub.tooltip_text = ("Take back your last move: one step, before the enemy answers it and while it revealed nothing (no draws or random results)"
+			if take_back_mode() else "Take back your last move")
 		var rb = _bar_button(bar, "Redo", redo)
 		rb.disabled = redo_stack.is_empty()
 		rb.tooltip_text = "Play the move you took back again"
@@ -1719,6 +1794,10 @@ func _side_plate(box, side):
 func _nexus_orb(side):
 	var pl = game.players[side]
 	var orb = HudWidgets.nexus(pl["nexus"], pl["max_nexus"], side == FOE)
+	if side == ME and ai_enabled:   # your Nexus style (Cosmetics); hotseat keeps the two classic colours
+		var nl = cosmetics().look("nexus") if cosmetics() != null else {}
+		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
+		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
 	return orb
 
@@ -1739,6 +1818,8 @@ func _build_table(box):
 	_spacer(box, BAND_GAP)
 	var foe_lane = _board_zone(box, FOE, LANE_H, false)
 	var line = CentreLine.new().setup(game.round_num, not combat_pairs().is_empty())
+	if board_look().has("line"):
+		line.tint = Color(str(board_look()["line"]))
 	box.add_child(line)
 	var my_lane = _board_zone(box, ME, LANE_H, false)
 	_spacer(box, BAND_GAP)
@@ -1775,15 +1856,16 @@ func _enemy_hand(box):
 func _board_zone(box, side, height, back):
 	var panel = PanelContainer.new()
 	var s
+	var look = board_look()   # the board theme you wear (Cosmetics)
 	if back:
-		s = UITheme.box(Color(0.03, 0.05, 0.14, 0.45), Color(0.30, 0.38, 0.70, 0.35), 1, 14)
+		s = UITheme.box(Color(Color(str(look.get("back_bg", "#080d24"))), 0.45), Color(0.30, 0.38, 0.70, 0.35), 1, 14)
 		if side == ME:
-			s.border_color = Color(0.45, 0.55, 0.95, 0.5)
+			s.border_color = Color(Color(str(look.get("mine", "#7387f2"))), 0.5)
 		else:
-			s.border_color = Color(0.70, 0.40, 0.55, 0.42)
+			s.border_color = Color(Color(str(look.get("foe", "#b3668c"))), 0.42)
 	else:
 		s = StyleBoxFlat.new()
-		s.bg_color = Color(0.02, 0.03, 0.10, 0.14)
+		s.bg_color = Color(Color(str(look.get("lane_bg", "#05081a"))), 0.14 if look.is_empty() else 0.22)
 		s.set_corner_radius_all(10)
 	s.content_margin_top = 4
 	s.content_margin_bottom = 4
@@ -4035,6 +4117,35 @@ func screenshot_setup(scenario):
 			else:
 				saves.delete_run(PROFILE)
 				start_mode("base:mode_weekly", "base:champ_veyra", 5)
+		"cosmetics", "cosmetics_battle":
+			profile["goals"]["achievements"] = ["base:q_a_first", "base:q_a_ten", "base:q_a_strikes250", "base:q_a_b100", "base:q_a_nm1"]
+			goals = Goals.new(db, profile, progression)
+			if scenario == "cosmetics":
+				equip_cosmetic("back_ember")
+				menus.show_cosmetics()
+			else:
+				equip_cosmetic("back_frost")
+				equip_cosmetic("board_ember")
+				equip_cosmetic("nexus_ember")
+				start_game("base:enc_hours", 7)
+				game.apply({"type": "mulligan", "player": ME, "indices": []})
+				_advance()
+		"run_recap", "run_history":
+			saves.delete_run(PROFILE)
+			start_adventure("base:adv_ashen_road", "base:champ_veyra", 317)
+			var picks = db.powers.keys().filter(func(id): return db.powers[id].get("rarity", "") != "").slice(0, 4)
+			run.state["powers"] = picks
+			RunRecap.add_battle(run.state, {"name": "Roadside Ambush", "type": "normal", "won": true, "rounds": 5, "dealt": 22, "taken": 4, "best_hit": 7, "cards": 11, "kills": 6, "levelups": 1, "plays": {"base:spark": 3}})
+			RunRecap.add_battle(run.state, {"name": "The Ashen Warlord", "type": "boss", "won": true, "rounds": 8, "dealt": 30, "taken": 9, "best_hit": 12, "cards": 15, "kills": 8, "levelups": 1, "plays": {"base:spark": 2, "base:recruit": 1}})
+			run.state["stats"]["wins"] = 2
+			run.state["status"] = "won"
+			run.state["xp"] = 600
+			show_run()
+			if scenario == "run_history":
+				end_run()
+				menus.battles_tab = "runs"
+				menus.show_battles()
+				menus.run_history_screen.toggle(int(run_history.runs[0]["time"]))
 		"quests":
 			profile["goals"] = {}
 			goals = Goals.new(db, profile, progression)

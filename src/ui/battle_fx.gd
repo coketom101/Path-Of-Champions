@@ -36,7 +36,7 @@ static func _heal_colour() -> Color:
 # Every battle animation tween runs through here so the animation speed setting applies to all of them.
 static func _tween(node) -> Tween:
 	var t = node.create_tween()
-	t.set_speed_scale(clamp(speed, 0.25, 4.0))
+	t.set_speed_scale(clamp(speed, 0.25, 8.0))
 	return t
 
 # What the board looks like now, for the next plan().

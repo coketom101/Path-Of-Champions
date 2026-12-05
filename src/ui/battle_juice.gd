@@ -156,7 +156,7 @@ static func duration_of(anim) -> float:
 
 static func _tw(node) -> Tween:
 	var t = node.create_tween()
-	t.set_speed_scale(clamp(speed, 0.25, 4.0))
+	t.set_speed_scale(clamp(speed, 0.25, 8.0))
 	return t
 
 static func _local(layer, global_pos) -> Vector2:

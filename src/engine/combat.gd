@@ -731,9 +731,17 @@ func _note_play(p, id, uid = -1):
 		_broadcast(p, "knot_played", {"event_card": id, "event_unit": uid})
 	if din >= 0:
 		_add_din(p, din_of(id))
+	_recap_play(p, id)
 	var info = {"event_card": id, "event_unit": uid}
 	_broadcast(p, "card_played", info)
 	_broadcast(1 - p, "enemy_plays", info.duplicate())
+
+# Run recaps: how often each card (by its base id) was played this battle, in players[p]["plays"].
+func _recap_play(p, id):
+	var base = db.base_of(str(id))
+	if not players[p].has("plays"):
+		players[p]["plays"] = {}
+	players[p]["plays"][base] = int(players[p]["plays"].get(base, 0)) + 1
 
 func _cast(item):
 	var c = card(item["card"])
@@ -1948,6 +1956,8 @@ func damage_nexus(p, amount):
 	if dealt > 0:
 		_log("P%d: Nexus took %d damage" % [p, dealt])
 		players[p]["nexus_lost"] = int(players[p].get("nexus_lost", 0)) + dealt   # a flawless win has none (UI only)
+		# the biggest single hit on this Nexus (run recaps, src/progression/run_recap.gd)
+		players[p]["biggest_hit"] = max(int(players[p].get("biggest_hit", 0)), dealt)
 		# Boss phases: fires once per battle, the first time the Nexus is at half health or less.
 		var pl = players[p]
 		if not pl.get("half_fired", false) and pl["nexus"] > 0 and pl["nexus"] * 2 <= pl["max_nexus"]:

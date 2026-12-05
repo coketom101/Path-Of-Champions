@@ -1184,3 +1184,30 @@ walkthrough steps updated: 595 steps, 0 failures, 0 gaps).
 - Tests: tests/suites/guided_tutorial_codex.gd (data checks, the first-launch offer, a bot plays the whole guided run, Skip part-way,
   codex coverage of every entry incl. packs, where/lore rules, the screen's search/filters/links). Screens:
   `tools/screenshot.gd -- guided_offer|guided_map|guided_battle|guided_reward|codex|codex_boss|codex_keyword|codex_beyond`.
+## Run recaps, run history, cosmetics, Take back and battle speed (2026-12-05, branch claude/project-thread-ecec2x)
+Thomas approved the last three items of the coordinator's list: a recap after each run with a list of past runs, unlockable
+cosmetics, and a safe undo plus a battle speed option.
+- Run recap (src/progression/run_recap.gd, no UI, tested): main._on_battle_done sums up every adventure battle from the
+  finished Combat into run.state["recap"]["battles"] (result, rounds, Nexus damage dealt and taken, biggest single hit,
+  cards, spells, level-ups, enemies destroyed, plays per card by base id). Combat keeps players[p]["plays"] (_recap_play in
+  _note_play) and players[p]["biggest_hit"] (damage_nexus). The results screen adds four tiles (damage dealt, biggest hit,
+  cards played, enemies destroyed), "Best plays" (biggest hit, boss down, fastest win, onslaught, star card, level-ups,
+  flawless, reaper; up to five) and "Powers picked" by rarity.
+- Run history (src/progression/run_history.gd + src/ui/run_history_screen.gd, Battles > Runs): finished runs are added once in
+  main._apply_run_result, abandoned runs (with at least one battle) in main.abandon_run. Saved per profile in
+  "<profile>_runs.json", newest first, up to 60, with champion/result filters, totals and an open recap per run.
+- Cosmetics (src/progression/cosmetics.gd + src/ui/cosmetics_screen.gd, Quests > Cosmetics): 8 card backs, 6 board themes and
+  6 Nexus styles in assets/cosmetics/cosmetics.json, all drawn in code (no picture files, zero spend). Each is a default or
+  unlocked by an existing achievement being done (claimed or not) or a Legend level. Worn items live in
+  profile["cosmetics"]; CardWidget.back_style (every card back, sigils star/sun/moon/rune/leaf/wave/crown/eye, lattices
+  diagonal/grid/rings/dots), main.board_look (back rows, lanes, centre line), HudWidgets.shape (planet/sun/crystal/ring on
+  your Nexus). Hotseat keeps the classic table. Cosmetics.check validates the list against the quest ids (tested).
+- Take back (src/ui/undo_guard.gd): adventures now offer a one-step Take back by default (setting "take_back"). Your move can
+  be taken back only while only passes followed it and nothing hidden came out: the random stream, both decks and the enemy
+  hand are unchanged (no draws, random picks or enemy plays). Mulligans never. It rebuilds from the seed like Undo, so it
+  is deterministic; Redo plays it again. "Full undo in adventures" (the old undo_in_runs) still replaces it; free battles
+  keep full undo.
+- Battle speed (settings "battle_speed" 1x/2x/3x, the 1x button on the battle bar and Settings > Gameplay): multiplies
+  BattleFx/BattleJuice tween speed (clamp raised to 8) and divides the pause between enemy moves. Battle effects and Reduce
+  motion still decide what plays.
+- Screenshot scenarios: cosmetics, cosmetics_battle, run_recap, run_history. Tests: tests/suites/run_stats_cosmetics_undo.gd.

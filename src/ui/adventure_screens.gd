@@ -1358,6 +1358,30 @@ func show_end():
 	stats_panel.add_child(grid)
 	for t in result_stats(st):
 		_stat_tile(grid, t[0], t[1])
+	# the recap: damage dealt over the run, best plays and the powers picked (src/progression/run_recap.gd)
+	var tot = ui.RunRecap.totals(run().state)
+	if tot["battles"] > 0:
+		for t in recap_stats(tot):
+			_stat_tile(grid, t[0], t[1])
+	var best = ui.RunRecap.highlights(run().state, db())
+	if not best.is_empty():
+		var hp = _results_panel(body, "ResultsHighlights", "Best plays")
+		var hflow = HFlowContainer.new()
+		hflow.add_theme_constant_override("h_separation", 8)
+		hflow.add_theme_constant_override("v_separation", 8)
+		hp.add_child(hflow)
+		for h in best:
+			_result_chip(hflow, h["title"], h["text"], UITheme.GOLD_BRIGHT)
+	var picked = ui.RunRecap.powers_picked(run().state, db())
+	if not picked.is_empty():
+		var pp = _results_panel(body, "ResultsPowers", "Powers picked (%d)" % picked.size())
+		var pflow = HFlowContainer.new()
+		pflow.add_theme_constant_override("h_separation", 8)
+		pflow.add_theme_constant_override("v_separation", 8)
+		pp.add_child(pflow)
+		for pw in picked:
+			var chip_tag = pw["rarity"].to_upper() if pw["rarity"] != "" else "POWER"
+			_result_chip(pflow, chip_tag, "%s - %s" % [pw["name"], pw["text"]] if pw["text"] != "" else pw["name"], RECAP_RARITY.get(pw["rarity"], Color("#9fc6ff")))
 	# rewards: currencies, relics, the cache, legend, quests, worlds and modes
 	var lines = result_lines(result, run().state, won)
 	var relics = run().state.get("relics_found", []).filter(func(r): return db().relics.has(r))
@@ -1392,6 +1416,14 @@ static func xp_bar_plan(gained, levels, level_now, progress) -> Dictionary:
 	if not levels.is_empty():
 		caption = "Reached level %d!   " % int(levels[-1]) + caption
 	return {"level": level_now, "from": from, "to": to, "caption": caption}
+
+# Colours of the power rarities on the results screen.
+const RECAP_RARITY = {"common": Color("#b8c4d8"), "rare": Color("#6fb6ff"), "epic": Color("#d08cff"), "legendary": Color("#ffc65a")}
+
+# [[number text, caption]] for the recap tiles (run_recap.totals).
+static func recap_stats(tot) -> Array:
+	return [[str(int(tot.get("dealt", 0))), "Nexus damage dealt"], [str(int(tot.get("best_hit", 0))), "Biggest hit"],
+		[str(int(tot.get("cards", 0))), "Cards played"], [str(int(tot.get("kills", 0))), "Enemies destroyed"]]
 
 # [[number text, caption]] for the run's stat tiles.
 static func result_stats(st) -> Array:

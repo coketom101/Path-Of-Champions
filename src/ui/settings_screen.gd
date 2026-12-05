@@ -206,13 +206,16 @@ func _gameplay(v):
 	_choices(v, "Enemy AI", "ai_difficulty", AI_LEVELS, st.get("ai_difficulty", PowerFantasy.DEFAULT_AI))
 	_hint(v, "Easy sometimes misses plays and blocks. Hard tries its best moves ahead before it acts. Some battles set their own level.")
 	_choices(v, "Enemy turns", "enemy_pace", PACES, st.get("enemy_pace", "normal"))
+	_choices(v, "Battle speed", "battle_speed", SettingsModel.CHOICES["battle_speed"], SettingsModel.value(st, "battle_speed"))
+	_hint(v, "Speeds up every battle animation and the pause between enemy moves (also on the 1x button in battle). Reduce motion and Battle effects still decide what plays.")
 	_choices(v, "Battle effects", "effects", [["full", "Full"], ["reduced", "Reduced"], ["off", "Off"]], st.get("effects", "full"))
 	_choices(v, "Sandbox replay pace", "speed", SPEEDS, st.get("speed", "normal"))
 	for opt in [["auto_pass", "Auto pass", "Pass for me when I can't play a card or attack (blocking is always mine to choose)."],
-			["undo_in_runs", "Undo in adventures", "Allow Undo and Redo in adventure battles too. Free battles always have them."]]:
+			["take_back", "Take back in adventures", "One-step Take back of your last move in adventure battles, before the enemy answers it and only if it revealed nothing (no draws or random results)."],
+			["undo_in_runs", "Full undo in adventures", "Allow unlimited Undo and Redo in adventure battles too, like free battles. Replaces Take back."]]:
 		var row = _row(v, opt[1])
 		var cb = CheckBox.new()
-		cb.button_pressed = st.get(opt[0], false)
+		cb.button_pressed = bool(SettingsModel.value(st, opt[0])) if SettingsModel.DEFAULTS.has(opt[0]) else st.get(opt[0], false)
 		cb.toggled.connect(func(on): menus.set_setting(opt[0], on))
 		row.add_child(cb)
 		_hint(row, opt[2])

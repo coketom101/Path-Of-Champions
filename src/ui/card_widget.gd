@@ -35,9 +35,13 @@ const MARK_COLORS = {"playable": Color(0.40, 0.95, 0.55), "selected": Color("#e2
 	"committed": Color(1.0, 0.55, 0.18)}
 const VEIL = Color(0.02, 0.03, 0.09)
 
+# The card back you wear (Cosmetics card_back look: body, glow, frame colours, sigil, lattice); main.apply_cosmetics
+# sets it. Empty = the classic Starlit Sigil.
+static var back_style = {}
 static var keyword_names = []   # every loaded keyword's name, for highlighting rules text (main.reload_content)
 
 var info = {}
+var back_override = null   # a card back look for this card only (Cosmetics screen swatches)
 var mark = "none"
 var compact = false    # board units: no rules text, bigger stats
 var tile = false       # a board tile: picture, stats and keyword looks only (see the top of this file)
@@ -917,33 +921,23 @@ static func _dedupe(poly: PackedVector2Array) -> PackedVector2Array:
 # bottom edges too, so a card that only peeks into view (the enemy's hand at the top of the table) still reads
 # as a designed back. Drawn to scale from the 44 px deck pile to big previews.
 func _draw_back(rect):
+	var st = back_override if back_override != null else back_style
 	var s = max(rect.size.x / 112.0, 0.4)
-	var gold = UITheme.GOLD
+	var gold = Color(str(st.get("frame", "#c9a24a")))
+	var edge_col = Color(str(st.get("body", "#0a1238")))
+	var glow_col = Color(str(st.get("glow", "#1c2f88")))
 	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, 10), Rect2(3, 5, size.x, size.y))
-	draw_style_box(_rounded(Color("#0d1850"), Color("#c9a24a"), max(1, int(round(2 * s))), int(round(10 * s)) + 2), rect)
+	draw_style_box(_rounded(edge_col.lerp(glow_col, 0.3), gold.darkened(0.1), max(1, int(round(2 * s))), int(round(10 * s)) + 2), rect)
 	var inner = rect.grow(-max(3.0, 6.0 * s))
-	# Body: darker at the edges, a soft blue glow in the middle.
+	# Body: darker at the edges, a soft glow in the middle.
 	for i in range(10):
 		var t = float(i) / 10.0
 		var mid = 1.0 - abs(t - 0.5) * 2.0
 		draw_rect(Rect2(inner.position.x, inner.position.y + inner.size.y * t, inner.size.x, inner.size.y / 10.0 + 1),
-			Color("#0a1238").lerp(Color("#1c2f88"), mid * 0.8))
+			edge_col.lerp(glow_col, mid * 0.8))
 	var c = inner.get_center()
-	draw_circle(c, min(inner.size.x, inner.size.y) * 0.42, Color(0.35, 0.45, 1.0, 0.10))
-	# Lattice of fine diagonal lines.
-	var step = max(6.0, 12.0 * s)
-	var off = -inner.size.y
-	while off < inner.size.x:
-		var a = inner.position + Vector2(off, 0)
-		var b = a + Vector2(inner.size.y, inner.size.y)
-		var a2 = inner.position + Vector2(off + inner.size.y, 0)
-		var b2 = a2 + Vector2(-inner.size.y, inner.size.y)
-		for seg in [[a, b], [a2, b2]]:
-			var p0 = _clip_point(seg[0], seg[1], inner)
-			var p1 = _clip_point(seg[1], seg[0], inner)
-			if p0 != null and p1 != null:
-				draw_line(p0, p1, Color(0.80, 0.70, 0.40, 0.07), 1.0)
-		off += step
+	draw_circle(c, min(inner.size.x, inner.size.y) * 0.42, Color(glow_col.lightened(0.4), 0.10))
+	_draw_back_lattice(str(st.get("lattice", "diagonal")), inner, s, gold)
 	var lw = max(1.0, 1.4 * s)
 	# Inner frame line and corner brackets.
 	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(gold, 0.45), 1, int(round(6 * s))), inner)
@@ -962,21 +956,154 @@ func _draw_back(rect):
 		var d = 4.5 * s + 1.0
 		var diamond = PackedVector2Array([Vector2(c.x, edge - d), Vector2(c.x + d, edge), Vector2(c.x, edge + d), Vector2(c.x - d, edge)])
 		draw_colored_polygon(diamond, gold)
-	# The sigil: two rings and an eight-pointed star.
+	# The sigil inside two rings.
 	var r = min(inner.size.x, inner.size.y) * 0.24
-	draw_circle(c, r * 1.05, Color("#0a1238"))
+	draw_circle(c, r * 1.05, edge_col)
 	draw_arc(c, r * 1.05, 0, TAU, 48, gold, max(1.0, 2.0 * s), true)
 	draw_arc(c, r * 0.82, 0, TAU, 48, Color(gold, 0.55), lw * 0.8, true)
-	var star = PackedVector2Array()
-	for i in range(16):
-		var ang = -PI / 2 + TAU * i / 16.0
-		var rr = r * (0.72 if i % 4 == 0 else (0.46 if i % 2 == 0 else 0.22))
-		star.append(c + Vector2(cos(ang), sin(ang)) * rr)
-	draw_colored_polygon(star, Color(gold, 0.9))
-	draw_circle(c, r * 0.12, Color("#fff3c4"))
+	draw_back_sigil(self, str(st.get("sigil", "star")), c, r, gold, edge_col, lw)
 	for i in range(8):
 		var ang = TAU * i / 8.0 + PI / 8
 		draw_line(c + Vector2(cos(ang), sin(ang)) * r * 1.12, c + Vector2(cos(ang), sin(ang)) * r * 1.38, Color(gold, 0.7), lw * 0.8, true)
+
+# The faint pattern over a card back: diagonal (a lattice), grid, rings, dots or none.
+func _draw_back_lattice(kind, inner, s, gold):
+	var faint = Color(gold, 0.08)
+	var step = max(6.0, 12.0 * s)
+	match kind:
+		"grid":
+			var x = inner.position.x + step / 2
+			while x < inner.end.x:
+				draw_line(Vector2(x, inner.position.y), Vector2(x, inner.end.y), faint, 1.0)
+				x += step
+			var y = inner.position.y + step / 2
+			while y < inner.end.y:
+				draw_line(Vector2(inner.position.x, y), Vector2(inner.end.x, y), faint, 1.0)
+				y += step
+		"rings":
+			var c = inner.get_center()
+			var rr = step
+			while rr < inner.size.length() / 2:
+				_arc_in(c, rr, inner, faint)
+				rr += step
+		"dots":
+			var y = inner.position.y + step / 2
+			var row = 0
+			while y < inner.end.y:
+				var x = inner.position.x + step / 2 + (step / 2 if row % 2 == 1 else 0.0)
+				while x < inner.end.x:
+					draw_circle(Vector2(x, y), max(0.8, 1.1 * s), Color(gold, 0.14))
+					x += step
+				y += step
+				row += 1
+		"none":
+			pass
+		_:
+			var off = -inner.size.y
+			while off < inner.size.x:
+				var a = inner.position + Vector2(off, 0)
+				var b = a + Vector2(inner.size.y, inner.size.y)
+				var a2 = inner.position + Vector2(off + inner.size.y, 0)
+				var b2 = a2 + Vector2(-inner.size.y, inner.size.y)
+				for seg in [[a, b], [a2, b2]]:
+					var p0 = _clip_point(seg[0], seg[1], inner)
+					var p1 = _clip_point(seg[1], seg[0], inner)
+					if p0 != null and p1 != null:
+						draw_line(p0, p1, Color(gold, 0.07), 1.0)
+				off += step
+
+# A circle drawn only where it is inside `r` (short arcs, so rings stay inside the card).
+func _arc_in(c, radius, r, col):
+	var n = 48
+	var prev = null
+	for i in range(n + 1):
+		var p = c + Vector2(cos(TAU * i / n), sin(TAU * i / n)) * radius
+		if prev != null and r.has_point(p) and r.has_point(prev):
+			draw_line(prev, p, col, 1.0)
+		prev = p
+
+# The card back sigil: star, sun, moon, rune, leaf, wave, crown or eye. Static so the Cosmetics screen can draw
+# the same sigils on its own swatches (canvas: any CanvasItem inside its _draw).
+static func draw_back_sigil(canvas, kind, c, r, gold, dark, lw):
+	match kind:
+		"sun":
+			for i in range(12):
+				var ang = TAU * i / 12.0
+				var tip = c + Vector2(cos(ang), sin(ang)) * r * 0.78
+				var side = Vector2(-sin(ang), cos(ang)) * r * 0.09
+				canvas.draw_colored_polygon(PackedVector2Array([c + Vector2(cos(ang), sin(ang)) * r * 0.36 + side, tip, c + Vector2(cos(ang), sin(ang)) * r * 0.36 - side]), Color(gold, 0.9))
+			canvas.draw_circle(c, r * 0.36, Color(gold, 0.95))
+			canvas.draw_circle(c, r * 0.22, Color("#fff0c8"))
+		"moon":
+			canvas.draw_circle(c, r * 0.62, Color(gold, 0.95))
+			canvas.draw_circle(c + Vector2(r * 0.26, -r * 0.14), r * 0.52, dark)
+			for spot in [Vector2(0.55, 0.45), Vector2(0.4, -0.55), Vector2(-0.1, 0.7)]:
+				canvas.draw_circle(c + spot * r, r * 0.05 + 0.5, Color(gold, 0.8))
+		"rune":
+			for i in range(6):
+				var ang = TAU * i / 6.0 - PI / 2
+				var dir = Vector2(cos(ang), sin(ang))
+				var tip = c + dir * r * 0.7
+				canvas.draw_line(c, tip, gold, lw * 1.4, true)
+				var mid = c + dir * r * 0.45
+				var side = Vector2(-dir.y, dir.x) * r * 0.16
+				canvas.draw_line(mid, mid + dir * r * 0.14 + side, gold, lw, true)
+				canvas.draw_line(mid, mid + dir * r * 0.14 - side, gold, lw, true)
+			canvas.draw_circle(c, r * 0.12, Color("#ffffff"))
+		"leaf":
+			var pts = PackedVector2Array()
+			for i in range(25):
+				var t = float(i) / 24.0
+				var y = lerp(-0.72, 0.62, t)
+				var w = sin(t * PI) * 0.36
+				pts.append(c + Vector2(w, y) * r)
+			for i in range(24, -1, -1):
+				var t = float(i) / 24.0
+				var y = lerp(-0.72, 0.62, t)
+				var w = sin(t * PI) * 0.36
+				pts.append(c + Vector2(-w, y) * r)
+			canvas.draw_colored_polygon(pts, Color(gold, 0.9))
+			canvas.draw_line(c + Vector2(0, -0.6) * r, c + Vector2(0, 0.8) * r, dark, lw, true)
+			for k in range(3):
+				var y = -0.3 + k * 0.28
+				canvas.draw_line(c + Vector2(0, y) * r, c + Vector2(0.24, y - 0.16) * r, dark, lw * 0.7, true)
+				canvas.draw_line(c + Vector2(0, y) * r, c + Vector2(-0.24, y - 0.16) * r, dark, lw * 0.7, true)
+		"wave":
+			for k in range(3):
+				var y = (k - 1) * 0.3
+				var pts = PackedVector2Array()
+				for i in range(21):
+					var x = lerp(-0.7, 0.7, float(i) / 20.0)
+					pts.append(c + Vector2(x, y + sin(x * 6.0 + k) * 0.1) * r)
+				canvas.draw_polyline(pts, Color(gold, 0.95 - k * 0.15), lw * 1.6, true)
+		"crown":
+			var base_y = 0.35
+			var pts = PackedVector2Array([c + Vector2(-0.6, base_y) * r, c + Vector2(-0.62, -0.35) * r, c + Vector2(-0.3, 0.0) * r,
+				c + Vector2(0, -0.6) * r, c + Vector2(0.3, 0.0) * r, c + Vector2(0.62, -0.35) * r, c + Vector2(0.6, base_y) * r])
+			canvas.draw_colored_polygon(pts, Color(gold, 0.95))
+			canvas.draw_rect(Rect2(c + Vector2(-0.6, base_y + 0.06) * r, Vector2(1.2, 0.16) * r), Color(gold, 0.95))
+			for x in [-0.62, 0.0, 0.62]:
+				canvas.draw_circle(c + Vector2(x, -0.42 if x == 0.0 else -0.38) * r + Vector2(0, -r * 0.12), r * 0.08 + 0.4, Color("#fff0c8"))
+		"eye":
+			var pts = PackedVector2Array()
+			for i in range(21):
+				var x = lerp(-0.75, 0.75, float(i) / 20.0)
+				pts.append(c + Vector2(x, -sqrt(max(0.0, 0.5625 - x * x)) * 0.55) * r)
+			for i in range(20, -1, -1):
+				var x = lerp(-0.75, 0.75, float(i) / 20.0)
+				pts.append(c + Vector2(x, sqrt(max(0.0, 0.5625 - x * x)) * 0.55) * r)
+			canvas.draw_colored_polygon(pts, Color(gold, 0.9))
+			canvas.draw_circle(c, r * 0.3, dark)
+			canvas.draw_circle(c, r * 0.14, Color(gold, 0.95))
+			canvas.draw_circle(c + Vector2(-r * 0.08, -r * 0.08), r * 0.05 + 0.4, Color("#ffffff"))
+		_:
+			var star = PackedVector2Array()
+			for i in range(16):
+				var ang = -PI / 2 + TAU * i / 16.0
+				var rr = r * (0.72 if i % 4 == 0 else (0.46 if i % 2 == 0 else 0.22))
+				star.append(c + Vector2(cos(ang), sin(ang)) * rr)
+			canvas.draw_colored_polygon(star, Color(gold, 0.9))
+			canvas.draw_circle(c, r * 0.12, Color("#fff3c4"))
 
 # Moves `p` along the segment towards `q` until it is inside `r` (null if the segment misses `r`).
 func _clip_point(p, q, r) -> Variant:

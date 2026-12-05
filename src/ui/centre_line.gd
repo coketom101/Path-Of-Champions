@@ -5,6 +5,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 
 var round_num = 1
 var lit = false   # brighter while a fight is lined up in the lanes
+var tint = Color("#c8d6ff")   # the board theme's line colour (Cosmetics)
 
 func setup(round_value, fight_on):
 	round_num = round_value
@@ -22,7 +23,7 @@ func _draw():
 		var b = float(i + 1) / steps
 		# strongest in the middle, fading to nothing at the ends
 		var k = 1.0 - abs((a + b) - 1.0)
-		var col = UITheme.GOLD_BRIGHT.lerp(Color("#bcd6ff"), 0.45) if lit else Color("#c8d6ff")
+		var col = UITheme.GOLD_BRIGHT.lerp(tint, 0.45) if lit else tint
 		draw_line(Vector2(w * a, y), Vector2(w * b, y), Color(col, (0.55 if lit else 0.35) * k), 1.5)
 		draw_line(Vector2(w * a, y), Vector2(w * b, y), Color(col, 0.10 * k), 6.0)
 	var font = UITheme.display(700, 4)
