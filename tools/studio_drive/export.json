@@ -1,0 +1,112 @@
+[
+[
+"section",
+"Export: each champion, then the whole set as a content pack"
+],
+[
+"press",
+"Champions",
+{
+"exact": true
+}
+],
+[
+"press",
+"Tolliver Brask"
+],
+[
+"press",
+"Overview"
+],
+[
+"press",
+"Export champion"
+],
+[
+"expect",
+"Exported"
+],
+[
+"press",
+"Ysmay Candlewright"
+],
+[
+"press",
+"Overview"
+],
+[
+"press",
+"Export champion"
+],
+[
+"press",
+"Quillon Varr"
+],
+[
+"press",
+"Overview"
+],
+[
+"press",
+"Export champion"
+],
+[
+"press",
+"Save pack"
+],
+[
+"type",
+"PACK NAME",
+"Studio Champions"
+],
+[
+"press",
+"Export as pack",
+{
+"gap": "the studio could only export a file for another studio (pack id custom), which the Packs screen refuses"
+}
+],
+[
+"expect",
+"Exported the pack Studio Champions"
+],
+[
+"shot",
+"export_done"
+],
+[
+"press",
+"Back"
+],
+[
+"press",
+"PACKS"
+],
+[
+"type",
+"Pack file",
+"user://exports/studio_champions.json"
+],
+[
+"press",
+"Install",
+{
+"exact": true
+}
+],
+[
+"expect",
+"Installed pack studio_champions",
+{
+"gap": "the studio's export is not an installable content pack"
+}
+],
+[
+"shot",
+"packs_install"
+],
+[
+"expect",
+"3 champions"
+]
+]

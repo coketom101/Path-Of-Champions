@@ -1446,9 +1446,9 @@ func test_studio_screen_edit_save_playtest():
 	cid = s.selected
 	check(s.model.get_entry("cards", cid)["power"] == 6, "form edit reaches the model")
 	s.on_undo()
-	check(s.model.get_entry("cards", cid)["power"] == 2, "undo from the screen")
+	check(s.model.get_entry("cards", s.selected)["power"] == 2 and s.selected != cid, "undo from the screen (the rename moved the id back)")
 	s.on_redo()
-	check(s.working["power"] == 6, "redo resyncs the form")
+	check(s.working["power"] == 6 and s.selected == cid, "redo resyncs the form")
 	s.working["type"] = "spell"
 	s.commit()
 	check(s.working.get("speed", "") == "fast" and not s.working.has("power"), "changing type reshapes the card")

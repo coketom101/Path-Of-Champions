@@ -201,3 +201,11 @@
 - Overwhelm spill and Impact have no strike of their own: their Nexus hit now lands with the blows, with no streak to the Nexus.
 - Paying Toll from your own Nexus counts as Nexus damage, so it breaks a flawless victory.
 - Feel (slow-motion length, shake strength, heartbeat strength) was tuned from recorded frames in software rendering, not yet on a real phone or with a mouse.
+
+## Studio (2026-12-05, studio walkthrough)
+- Changing an ability's trigger keeps its effects as they were, so words that no longer fit (a Round Start effect aimed at
+  "your champions" moved to "When you equip an ally") have to be changed by hand.
+- Relics, powers and items cannot get a picture in the studio yet (cards can); custom keywords show no icon.
+- An exported studio pack installed beside the studio copy shows the same champions twice until one is disabled.
+- Lists of 1,000+ cards are long drop-downs: your own entries are on top and typing a letter jumps, but there is no search box.
+

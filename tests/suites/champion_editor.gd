@@ -203,7 +203,11 @@ func test_champion_page_every_tab_and_playtest():
 	check(s.model.get_entry("cards", cid)["power"] == 3, "undone")
 	s.working["name"] = "Ash Herald"
 	s.commit()
-	check(s.model.get_entry("champions", ch)["name"] == "Ash Herald", "name saved")
+	# a new champion's automatic id (and its parts' ids) follow the name
+	check(s.selected == "custom:ash_herald" and s.model.get_entry("champions", ch) == null, "id follows the new name: " + s.selected)
+	ch = s.selected
+	cid = s.working["card"]
+	check(s.model.get_entry("champions", ch)["name"] == "Ash Herald" and cid == "custom:ash_herald_card", "name saved, parts moved: " + cid)
 	# Forms: a second level-up form turns the rule into branching paths; an extra form joins the champion's cards.
 	page.new_form(page.sub("cards", cid), true)
 	var card = s.model.get_entry("cards", cid)

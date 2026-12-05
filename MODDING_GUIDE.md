@@ -69,15 +69,21 @@ Give it at a champion level: `{"level":13,"reward":{"items":[{"card":"base:veyra
 
 ## In-game studio (0.8)
 Main menu > Studio. Everything you make goes into your own pack at `user://packs/custom` (Windows: `%APPDATA%/Godot/app_userdata/Path of Champions - Offline Edition/packs/custom`). Ids start with `custom:`.
-- Tabs: Cards, Powers, Relics, Decks, Battles, Champions. Search, cost/type/rarity chips, the dashed + tile (new), Duplicate (also copies base content into your pack), Delete.
-- Rule builder: each ability is TRIGGER -> ONLY IF (conditions) -> EFFECTS -> LIMITS (per round / per battle / per adventure). Any number can be switched to an Expression such as `{"count":"allies"}` or `{"add":[1,{"round":true}]}`.
+- Tabs: Cards, Items, Powers, Relics, Decks, Battles, Champions, Stars, Maps, Rewards, Quests, Keywords. Search, cost/type/rarity chips, the dashed + tile (new), Duplicate (also copies base content into your pack), Delete.
+- Every list of cards, items, powers, relics, decks or champions shows names ("Patchwork Buckler  (custom:patchwork_buckler)"), with your own entries first. Things you made show up in these lists before you save.
+- A new entry's id follows its name while it is still the automatic one ("New Unit" is `custom:new_unit`; rename it "Supply Runner" and it becomes `custom:supply_runner`, references follow). Renaming a champion renames its card, forms, spell, deck, relic, star powers and constellation where they still carry the old name, and moves their automatic ids, as one undo step.
+- Rule builder: each ability is TRIGGER -> ONLY IF (conditions) -> EFFECTS -> LIMITS (per round / per battle / per adventure). "NOT" and "any of" conditions edit the conditions inside them. Every number can be a plain Number, a "Count of..." (your allies, cards in hand, equipped allies...), or a "Counter..." (your own counter, this battle or the whole adventure), times a multiplier plus a bonus; "Advanced" keeps any other expression, such as `{"max":[1,{"count":"allies"}]}`, as typed JSON.
+- Cards: any card of your pack can take a picture from the game's art ("Choose from game art") or a file on your computer; the picture is copied into your pack, shrunk to card size. Card text boxes take several lines.
+- Keywords tab: your own keywords, with a name, rules text, the abilities every unit with the keyword has ("me" is that unit), stacking (with Power/Health per stack), harmful (Cleanse removes it), how much the AI likes it, and a board look. Give one to a card with its chip on the Cards tab.
 - Preview shows the drawn card, the generated rules text and any problems. Undo/Redo cover every change (100 steps).
 - Save pack validates and reloads the game's content. Playtest: a card gets a test battle (6 copies in a basic deck); a battle starts as configured.
 - Export writes one JSON file (`{"format":"poc-pack", "content":{...}}`); Import adds entries from such a file after validating each one. Only `custom:` ids are accepted, base content cannot be overwritten, and nothing in a pack is ever run as code.
+- Export as pack (beside PACK NAME) writes everything you made as a content pack of its own: the pack id comes from the name ("Studio Champions" -> `studio_champions`), every `custom:` id becomes `studio_champions:`, and the cards' pictures travel inside the file. Install it on the Packs screen like any pack. While your studio copy is also loaded the game lists both, so disable one of them when you play.
+- Champion page: the champion spell takes up to three targets and opens in the full card editor; card item level rewards can go on any card of the starting deck; each form has a button that writes its card text from its rules.
 
 Stars tab (constellations) and Maps tab (adventures) use a drag-and-drop canvas: drag to move, double-click an empty spot to add, right-click a node (or switch Linking on) to link it to the selected node, Delete node removes it and its links. Constellation links are prerequisites; map links are routes. The editors check for prerequisite loops, routes that loop, stops that cannot be reached, unknown content and bad costs. "Playtest from here" saves and starts the adventure at the selected stop in the sandbox profile.
 
-Not yet available: reward table and card item editors.
+Reward tables (Rewards tab) and card items (Items tab) have their own editors.
 
 ## Content packs (0.9)
 Main menu > Packs. Each pack is a folder `user://packs/<pack id>/`:
@@ -88,7 +94,7 @@ Main menu > Packs. Each pack is a folder `user://packs/<pack id>/`:
 Rules:
 - Load order: base content, then enabled packs in the order shown (Up/Down), with dependencies always loaded before the packs that need them. A pack whose dependency is missing, disabled or circular is left out and reported.
 - Conflicts: when two packs change the same field of the same entry, the pack later in the load order wins and the conflict is listed on the Packs screen.
-- Pack files: Export writes one JSON bundle `{"format":"poc-pack","schema_version":1,"id":...,"manifest":{...},"content":{"cards":[...],...},"overrides":{...}}`. Install adds it as a new pack; Update replaces an installed pack with the same id after backing it up.
+- Pack files: Export writes one JSON bundle `{"format":"poc-pack","schema_version":1,"id":...,"manifest":{...},"content":{"cards":[...],...},"overrides":{...},"images":{"images/x.jpg":"<base64>"}}`. Install adds it as a new pack; Update replaces an installed pack with the same id after backing it up. Pictures in `images` (only `images/<name>.png|jpg|jpeg|webp`, at most 8 MB, only real pictures) are written into the pack folder.
 - Versions: every Update, Restore and Delete first copies the pack to `user://packs/_backups/<id>/<date>_v<version>` (the newest 10 are kept). Restore puts a backup back (the current files are backed up first). Saving in the studio backs up the `custom` pack too.
 - Saves: disabling a pack never edits saves. Relics from a disabled pack show as empty slots and come back when it is enabled; an adventure that needs a disabled pack is kept and can be continued once the pack is enabled again.
 - Nothing in a pack is ever run as code.

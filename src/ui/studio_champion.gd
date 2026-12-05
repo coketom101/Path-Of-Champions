@@ -82,6 +82,10 @@ func commit(old_id):
 	for a in adds:
 		changes.append([a[0], "", a[1]])
 	adds = []
+	# A new champion name carries over to the parts that still have the old one (and their ids, while automatic).
+	var before = model().get_entry("champions", old_id)
+	if before != null and str(before.get("name", "")) != str(s.working.get("name", "")) and s.working.get("id", old_id) == old_id:
+		kit.rename_changes(old_id, str(before.get("name", "")), str(s.working.get("name", "")), changes)
 	return model().batch(changes)
 
 # A new part, added with the next commit. Returns its id.
@@ -214,7 +218,7 @@ func _overview_tab(f, d):
 	s._option(row, regions, d.get("region", ""), func(v): d["region"] = v; s.commit())
 	s._text(f, "Own region name", d, "region").placeholder_text = "or type a new region"
 	s._text(f, "Homeland", d, "homeland").placeholder_text = "flavour: where in the region they come from"
-	s._text(f, "Description", d, "description")
+	s._text(f, "Description", d, "description", true)
 	_profile_fields(f, d)
 	_portrait(f, d)
 	s._section(f, "UNLOCK")
@@ -282,7 +286,7 @@ func _portrait(f, d):
 	if pic != "":
 		s._btn(bar, "Use the emblem instead", func(): kit.clear_picture(s.selected); s.note = "Picture removed."; s.show())
 	if gallery_open:
-		_gallery(f)
+		_gallery(f, use_picture)
 	var row = s._row(f, "Picture file")
 	var path = LineEdit.new()
 	path.text = picture_path
@@ -316,7 +320,8 @@ func browse_picture():
 	ui().add_child(dialog)
 	dialog.popup_centered_ratio(0.6)
 
-func _gallery(f):
+# The game-art gallery: a search box and pages of pictures; pressing one calls on_pick with its file.
+func _gallery(f, on_pick):
 	var row = s._row(f, "Search art")
 	var search = LineEdit.new()
 	search.text = gallery_search
@@ -345,7 +350,7 @@ func _gallery(f):
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.icon = _thumb(pick[1])
-		b.pressed.connect(func(): use_picture(pick[1]))
+		b.pressed.connect(func(): on_pick.call(pick[1]))
 		grid.add_child(b)
 
 static var _thumbs = {}
@@ -396,7 +401,7 @@ func _card_fields(f, card):
 		s._int(f, "Health", card, "health", 1, 99)
 	s._enum(f, "Rarity", [""] + Vocab.RARITIES, card, "rarity", "(champion)")
 	s._subtypes(f, card)
-	s._text(f, "Card text", card, "text")
+	s._text(f, "Card text", card, "text", true)
 	s._text(f, "Flavour text", card, "flavor").placeholder_text = "optional"
 	if card.get("type", "") == "unit":
 		s._keywords(f, card)
@@ -421,22 +426,25 @@ func _level_buttons(f, card):
 	var bar = HFlowContainer.new()
 	bar.add_theme_constant_override("h_separation", 6)
 	f.add_child(bar)
-	s._btn(bar, "Write card text from the rules", func():
-		var lines = []
-		var rules = Describe.entry_text(db(), card)
-		if rules != "":
-			lines.append(rules)
-		if card.has("level_up"):
-			lines.append(ChampionKit.level_text(card["level_up"]))
-		elif card.has("level_paths"):
-			var paths = []
-			for p in card["level_paths"]:
-				paths.append("%s: %d %s" % [CardView.path_name(p), int(p.get("at_least", 1)), CardView.counter_text(p.get("counter", ""))])
-			lines.append("Level up (first to finish): " + "; ".join(PackedStringArray(paths)) + ".")
-		card["text"] = "\n".join(PackedStringArray(lines))
-		s.commit())
+	s._btn(bar, "Write card text from the rules", func(): write_card_text(card))
 	s._btn(bar, "+ New level-up form", func(): new_form(card, true)).tooltip_text = "Adds a new levelled card and a level-up rule (or path) into it"
 	s._btn(bar, "+ New extra form", func(): new_form(card, false)).tooltip_text = "Adds a form outside the level-ups, for stances or transformations (use a Transform effect to switch)"
+
+# Card text from the card's rules: its keywords and abilities, then its level-up rule or paths.
+func write_card_text(card):
+	var lines = []
+	var rules = Describe.entry_text(db(), card)
+	if rules != "":
+		lines.append(rules)
+	if card.has("level_up"):
+		lines.append(ChampionKit.level_text(card["level_up"]))
+	elif card.has("level_paths"):
+		var paths = []
+		for p in card["level_paths"]:
+			paths.append("%s: %d %s" % [CardView.path_name(p), int(p.get("at_least", 1)), CardView.counter_text(p.get("counter", ""))])
+		lines.append("Level up (first to finish): " + "; ".join(PackedStringArray(paths)) + ".")
+	card["text"] = "\n".join(PackedStringArray(lines))
+	s.commit()
 
 # A new form starts as a copy of `from` with +1|+1, marked as a token so it never shows in decks.
 func new_form(from, levelled):
@@ -497,6 +505,7 @@ func _forms_section(f, d, card):
 			_card_fields(f, fd)
 			s._level_up(f, fd)
 			s._abilities_editor(f, fd)
+			s._btn(f, "Write this form's card text from the rules", func(): write_card_text(fd)).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if not extra.is_empty():
 		ui()._add_label(f, "Extra forms are reached with a Transform effect (for example in an ability or a spell) and count as the champion's cards.", 12, UITheme.DIM)
 	var row = s._row(f, "Add an existing form")
@@ -527,11 +536,12 @@ func _spell_section(f, d):
 		_copy_button(f, "cards", sid, "This spell is base content.")
 		return
 	var sp = sub("cards", sid)
+	s._btn(f, "Open in card editor", func(): s.open_part("cards", sid)).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	s._text(f, "Name", sp, "name")
 	s._int(f, "Mana cost", sp, "cost", 0, 100)
 	s._enum(f, "Speed", Vocab.SPEEDS, sp, "speed")
-	s._enum(f, "Spell target", [""] + Vocab.CARD_TARGETS, sp, "target", "(no target)")
-	s._text(f, "Card text", sp, "text")
+	s._spell_targets(f, sp)
+	s._text(f, "Card text", sp, "text", true)
 	s._btn(f, "Write card text from the rules", func(): sp["text"] = Describe.entry_text(db(), sp); s.commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	s._effects_editor(f, sp, "effects", 0)
 	var deck = sub("decks", str(d.get("starter_deck", "")))
@@ -692,8 +702,8 @@ func _add_reward(f, rewards):
 	var kinds = ChampionKit.REWARD_NUMBERS.keys() + ChampionKit.REWARD_LISTS.keys() + ["items"]
 	var labels = ChampionKit.REWARD_NUMBERS.duplicate()
 	labels.merge(ChampionKit.REWARD_LISTS)
-	labels["items"] = "Card item on a champion card"
-	s._labeled_option(row, kinds, labels, new_reward["kind"], func(v): new_reward["kind"] = v; new_reward["id"] = ""; s.show())
+	labels["items"] = "Card item on a starting-deck card"
+	s._labeled_option(row, kinds, labels, new_reward["kind"], func(v): new_reward["kind"] = v; new_reward["id"] = ""; new_reward["card"] = ""; s.show())
 	var k = new_reward["kind"]
 	var options = []
 	match k:
@@ -710,7 +720,13 @@ func _add_reward(f, rewards):
 		s._option(pick, [""] + options, new_reward["id"], func(v): new_reward["id"] = v, "(choose)")
 	if k == "items":
 		var on = s._row(f, "On card")
+		# the champion's own cards, then every other card in its starting deck
 		var cards = kit.forms_of(str(s.working.get("card", "")))
+		var deck = model().get_entry("decks", str(s.working.get("starter_deck", "")))
+		if deck != null:
+			var rest = deck.get("cards", {}).keys().filter(func(x): return not cards.has(x))
+			rest.sort()
+			cards.append_array(rest)
 		if new_reward["card"] == "" and not cards.is_empty():
 			new_reward["card"] = cards[0]
 		s._option(on, cards, new_reward["card"], func(v): new_reward["card"] = v)
@@ -901,7 +917,7 @@ func _power_editor(f, eff, pid):
 		return
 	var p = sub("powers", pid)
 	s._text(f, "  Name", p, "name")
-	s._text(f, "  Text", p, "text")
+	s._text(f, "  Text", p, "text", true)
 	s._btn(f, "Write text from the rules", func(): p["text"] = Describe.entry_text(db(), p); s.commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	s._abilities_editor(f, p)
 
@@ -980,7 +996,7 @@ func _relic_tab(f, d):
 	var r = sub("relics", rid)
 	s._text(f, "Name", r, "name")
 	s._enum(f, "Rarity", Vocab.RARITIES, r, "rarity")
-	s._text(f, "Text", r, "text")
+	s._text(f, "Text", r, "text", true)
 	var lock = s._row(f, "Only this champion")
 	var box = CheckBox.new()
 	box.button_pressed = r.get("champion", "") == s.selected
@@ -1137,7 +1153,7 @@ func card_info(id):
 	var info = {"id": id, "name": e.get("name", ""), "cost": e.get("cost", 0), "kind": "champion" if e.get("champion", false) else e.get("type", "unit"),
 		"type": e.get("type", "unit"), "text": e.get("text", ""), "keywords": [], "keyword_ids": e.get("keywords", []).duplicate()}
 	for kw in e.get("keywords", []):
-		info["keywords"].append(db().keywords[kw]["name"] if db().keywords.has(kw) else kw)
+		info["keywords"].append(str(s.keyword_entry(kw).get("name", kw)))
 	if e.has("art"):
 		info["art"] = e["art"]
 	var pic = kit.picture_of(id)

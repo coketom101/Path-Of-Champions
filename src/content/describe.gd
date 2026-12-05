@@ -146,6 +146,8 @@ static func condition(db, c) -> String:
 				shown = db.keywords[v]["name"] if db.keywords.has(v) else str(v)
 			"card":
 				shown = _card_name(db, v) if v != null else "any"
+			"compare":
+				shown = str(v) if v != null else ">="
 			"condition":
 				shown = condition(db, v if v != null else {})
 			"conditions":
