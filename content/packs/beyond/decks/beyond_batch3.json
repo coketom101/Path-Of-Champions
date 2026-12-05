@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_silas",
+      "name": "Last Shot (starter)",
+      "champion": "beyond:silas",
+      "format": "starter",
+      "cards": {
+        "beyond:silas": 2,
+        "beyond:deputy_gunhand": 3,
+        "beyond:reload": 3,
+        "beyond:ash_plains_sharpshooter": 2,
+        "beyond:ammunition_wagon": 1,
+        "beyond:fan_the_hammer": 2,
+        "beyond:dead_mans_volley": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_ada",
+      "name": "Ashfall Marshal (starter)",
+      "champion": "beyond:ada",
+      "format": "starter",
+      "cards": {
+        "beyond:ada": 2,
+        "beyond:wanted_poster": 3,
+        "beyond:tin_star_deputy": 3,
+        "beyond:bounty_hunter": 3,
+        "beyond:dead_or_alive": 2,
+        "beyond:marshals_office": 1,
+        "beyond:posse_ride": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_hettie",
+      "name": "Tonic Peddler (starter)",
+      "champion": "beyond:hettie",
+      "format": "starter",
+      "cards": {
+        "beyond:hettie": 2,
+        "beyond:travelling_barker": 3,
+        "beyond:tonic_tester": 3,
+        "beyond:rattlesnake_wrangler": 3,
+        "beyond:patent_remedy": 2,
+        "beyond:medicine_wagon": 1,
+        "beyond:miracle_cure": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

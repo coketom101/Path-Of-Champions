@@ -1361,6 +1361,346 @@
    "source": "Art Institute of Chicago",
    "license": "CC0 1.0 (public domain)",
    "page": "https://www.artic.edu/artworks/126981"
+  },
+  {
+   "picture": "cards/beyond:silas",
+   "id": "beyond:silas",
+   "title": "[Cowboy George R. Brown, Lagos, Mexico]",
+   "artist": "Maya y Sciandra",
+   "date": "1883",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/926182"
+  },
+  {
+   "picture": "cards/beyond:silas_2",
+   "id": "beyond:silas_2",
+   "title": "The Broncho Buster",
+   "artist": "Frederic Remington",
+   "date": "1895, cast 1918",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/11860"
+  },
+  {
+   "picture": "cards/beyond:silas_3",
+   "id": "beyond:silas_3",
+   "title": "Trooper of the Plains-1868",
+   "artist": "Frederic Remington (American, 1861–1909)",
+   "date": "modeled 1908, cast c. 1911",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1979.136"
+  },
+  {
+   "picture": "cards/beyond:deputy_gunhand",
+   "id": "beyond:deputy_gunhand",
+   "title": "[A Woman and Eight Carpenters Posed Outdoors]",
+   "artist": "Unknown",
+   "date": "1880s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291859"
+  },
+  {
+   "picture": "cards/beyond:reload",
+   "id": "beyond:reload",
+   "title": "Pocket Model Colt Revolver",
+   "artist": "",
+   "date": "1848",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/27572"
+  },
+  {
+   "picture": "cards/beyond:fan_the_hammer",
+   "id": "beyond:fan_the_hammer",
+   "title": "Colt Walker Percussion Revolver, serial no. 1017",
+   "artist": "Samuel Colt",
+   "date": "1847",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/24844"
+  },
+  {
+   "picture": "cards/beyond:ash_plains_sharpshooter",
+   "id": "beyond:ash_plains_sharpshooter",
+   "title": "Cowboy Singing",
+   "artist": "Thomas Eakins",
+   "date": "ca. 1892",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/10814"
+  },
+  {
+   "picture": "cards/beyond:ammunition_wagon",
+   "id": "beyond:ammunition_wagon",
+   "title": "Mount Washington",
+   "artist": "Winslow Homer (American, 1836–1910)",
+   "date": "1869",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/75957"
+  },
+  {
+   "picture": "cards/beyond:dead_mans_volley",
+   "id": "beyond:dead_mans_volley",
+   "title": "\"Peacemaker\" Colt Single-Action Army Revolver, serial no. 4519",
+   "artist": "Samuel Colt",
+   "date": "1874",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/24848"
+  },
+  {
+   "picture": "cards/beyond:ada",
+   "id": "beyond:ada",
+   "title": "Julia Jackson",
+   "artist": "Julia Margaret Cameron English, 1815–1879",
+   "date": "1867",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/29230"
+  },
+  {
+   "picture": "cards/beyond:ada_2",
+   "id": "beyond:ada_2",
+   "title": "Woman Holding an Accordion tintype",
+   "artist": "",
+   "date": "late 1860s",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/504132"
+  },
+  {
+   "picture": "cards/beyond:ada_3",
+   "id": "beyond:ada_3",
+   "title": "A Reconnaissance",
+   "artist": "Frederic Remington",
+   "date": "1902",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/752047"
+  },
+  {
+   "picture": "cards/beyond:wanted_poster",
+   "id": "beyond:wanted_poster",
+   "title": "Game of the cowboy smugglers (Los charros contrabandistas)",
+   "artist": "José Guadalupe Posada",
+   "date": "ca. 1900–1910",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/729667"
+  },
+  {
+   "picture": "cards/beyond:tin_star_deputy",
+   "id": "beyond:tin_star_deputy",
+   "title": "[Union Soldier with Colt Revolver, in Studio]",
+   "artist": "Unknown",
+   "date": "1861–65",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/301940"
+  },
+  {
+   "picture": "cards/beyond:bounty_hunter",
+   "id": "beyond:bounty_hunter",
+   "title": "Frederick Langenheim",
+   "artist": "W. & F. Langenheim",
+   "date": "ca. 1849–50",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/285739"
+  },
+  {
+   "picture": "cards/beyond:dead_or_alive",
+   "id": "beyond:dead_or_alive",
+   "title": "Coast of Maine",
+   "artist": "Winslow Homer (American, 1836–1910)",
+   "date": "1893",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/8971"
+  },
+  {
+   "picture": "cards/beyond:marshals_office",
+   "id": "beyond:marshals_office",
+   "title": "[A.S. Howard Building Under Construction]",
+   "artist": "Unknown",
+   "date": "1885",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/291927"
+  },
+  {
+   "picture": "cards/beyond:posse_ride",
+   "id": "beyond:posse_ride",
+   "title": "The Mexican Major",
+   "artist": "Frederic Remington (American, 1861–1909)",
+   "date": "1889",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/97912"
+  },
+  {
+   "picture": "cards/beyond:hettie",
+   "id": "beyond:hettie",
+   "title": "Peach Blossoms",
+   "artist": "Winslow Homer (American, 1836–1910)",
+   "date": "1878",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/55494"
+  },
+  {
+   "picture": "cards/beyond:hettie_2",
+   "id": "beyond:hettie_2",
+   "title": "The Baker's Cart",
+   "artist": "Jean Michelin",
+   "date": "1656",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/437082"
+  },
+  {
+   "picture": "cards/beyond:hettie_3",
+   "id": "beyond:hettie_3",
+   "title": "The Head Ache",
+   "artist": "George Cruikshank",
+   "date": "February 12, 1819",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/393320"
+  },
+  {
+   "picture": "cards/beyond:travelling_barker",
+   "id": "beyond:travelling_barker",
+   "title": "A Going! A Going!!!",
+   "artist": "Thomas Rowlandson",
+   "date": "[1809], reissued 1813",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/786169"
+  },
+  {
+   "picture": "cards/beyond:tonic_tester",
+   "id": "beyond:tonic_tester",
+   "title": "James Hyatt Inhaling Chlorine Gas",
+   "artist": "Peter Welling",
+   "date": "1850–55",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/285781"
+  },
+  {
+   "picture": "cards/beyond:rattlesnake_wrangler",
+   "id": "beyond:rattlesnake_wrangler",
+   "title": "The Rattlesnake",
+   "artist": "Frederic Remington (American, 1861–1909) Cast by Roman Bronze Works (American, founded 1897)",
+   "date": "Modeled 1905, cast 1918",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/184975"
+  },
+  {
+   "picture": "cards/beyond:patent_remedy",
+   "id": "beyond:patent_remedy",
+   "title": "Pharmacy Jar (Albarello)",
+   "artist": "",
+   "date": "c. 1475–80",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1941.550"
+  },
+  {
+   "picture": "cards/beyond:medicine_wagon",
+   "id": "beyond:medicine_wagon",
+   "title": "Apothecary Cabinet",
+   "artist": "Nicolaus I Kolb",
+   "date": "1617–18",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/823123"
+  },
+  {
+   "picture": "cards/beyond:miracle_cure",
+   "id": "beyond:miracle_cure",
+   "title": "Pharmacy Jar (Albarello)",
+   "artist": "",
+   "date": "c. 1510",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1965.553"
+  },
+  {
+   "picture": "cards/beyond:bitter_tonic",
+   "id": "beyond:bitter_tonic",
+   "title": "Bottle",
+   "artist": "",
+   "date": "9th–10th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/449657"
+  },
+  {
+   "picture": "cards/beyond:sweet_tonic",
+   "id": "beyond:sweet_tonic",
+   "title": "Bottle in the Form of a Pomegranate",
+   "artist": "",
+   "date": "ca. 1300–1080 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/544862"
+  },
+  {
+   "picture": "cards/beyond:fizzy_tonic",
+   "id": "beyond:fizzy_tonic",
+   "title": "Bottle in the Shape of a Pomegranate",
+   "artist": "",
+   "date": "ca. 1300–1080 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/546259"
+  },
+  {
+   "picture": "cards/beyond:smoky_tonic",
+   "id": "beyond:smoky_tonic",
+   "title": "Glass hexagonal bottle",
+   "artist": "",
+   "date": "1st half of 1st century CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/249472"
+  },
+  {
+   "picture": "relics/beyond:relic_lucky_cartridge",
+   "id": "beyond:relic_lucky_cartridge",
+   "title": "Gold-inlaid Colt Model 1849 Pocket Revolver (serial no. 63306)",
+   "artist": "Samuel Colt",
+   "date": "ca. 1853",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/788188"
+  },
+  {
+   "picture": "relics/beyond:relic_tarnished_tin_star",
+   "id": "beyond:relic_tarnished_tin_star",
+   "title": "Earflare with ritual procession",
+   "artist": "Chimú artist(s)",
+   "date": "1350–1470 CE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/316436"
+  },
+  {
+   "picture": "relics/beyond:relic_cracked_dosing_spoon",
+   "id": "beyond:relic_cracked_dosing_spoon",
+   "title": "Bottle",
+   "artist": "",
+   "date": "9th–10th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/449502"
   }
  ]
 }

@@ -1,0 +1,1417 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:deputy_gunhand",
+      "name": "Deputy Gunhand",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Load 2 (gain 2 Rounds).",
+      "art": {
+        "motif": "blade",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:reload",
+      "name": "Reload",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Load 3 on an ally. Draw 1.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "beyond:rounds",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:ash_plains_sharpshooter",
+      "name": "Ash-Plains Sharpshooter",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Load 3.",
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:ammunition_wagon",
+      "name": "Ammunition Wagon",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Load 1 on your strongest ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:fan_the_hammer",
+      "name": "Fan the Hammer",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Your allies fire every Round they hold.",
+      "effects": [
+        {
+          "op": "spend_stacks",
+          "target": "all_allies",
+          "keyword": "beyond:rounds",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": {
+                "spent": true
+              },
+              "effects": [
+                {
+                  "op": "damage",
+                  "target": "random_enemy",
+                  "amount": 1
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "shots_fired",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:dead_mans_volley",
+      "name": "Dead Man's Volley",
+      "type": "spell",
+      "cost": 4,
+      "speed": "burst",
+      "text": "Load 2 on every ally. Draw 1.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "beyond:rounds",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:silas",
+      "art": {
+        "motif": "blade",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:silas",
+      "name": "Silas Crowe",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Load 3 on me. Round Start: Load 2 on me. Level up: your units have fired 6 Rounds. (Rounds: when I attack or block, each one deals 1 to a random enemy.)",
+      "champion": true,
+      "level_up": {
+        "counter": "shots_fired",
+        "at_least": 6,
+        "into": "beyond:silas_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:silas_2",
+      "name": "Silas, Six Chambers",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Load 1 on every ally and 1 more on me. Level up: your units have fired 16 Rounds.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "shots_fired",
+        "at_least": 16,
+        "into": "beyond:silas_3"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:silas_3",
+      "name": "Silas, the Last Shot",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:rounds",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Load 2 on every ally.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:wanted_poster",
+      "name": "Wanted Poster",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Post a Bounty on an enemy (it gains Bounty and Vulnerable).",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:bounty",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "vulnerable",
+          "duration": "permanent"
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:tin_star_deputy",
+      "name": "Tin-Star Deputy",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Post a Bounty on the strongest enemy.",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:bounty_hunter",
+      "name": "Bounty Hunter",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "text": "When a Bounty enemy dies, grant me +1|+1.",
+      "art": {
+        "motif": "blade",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:dead_or_alive",
+      "name": "Dead or Alive",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Post a Bounty on an enemy and deal 2 to it.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:bounty",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "vulnerable",
+          "duration": "permanent"
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:marshals_office",
+      "name": "Marshal's Office",
+      "type": "landmark",
+      "cost": 3,
+      "text": "When a Bounty enemy dies, grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:posse_ride",
+      "name": "Posse Ride",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Rally. Post a Bounty on the strongest enemy.",
+      "effects": [
+        {
+          "op": "rally"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "strongest_enemy",
+          "keyword": "beyond:bounty",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "strongest_enemy",
+          "keyword": "vulnerable",
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:ada",
+      "art": {
+        "motif": "blade",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ada",
+      "name": "Ada Vance",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Post a Bounty on the strongest enemy. When a Bounty enemy dies, grant me +1|+1 and gain 1 gold. Level up: you've collected 3 Bounties.",
+      "champion": true,
+      "level_up": {
+        "counter": "bounties",
+        "at_least": 3,
+        "into": "beyond:ada_2"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ada_2",
+      "name": "Ada, Law of the Plains",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Post a Bounty on the strongest enemy. When a Bounty enemy dies, grant your allies +1|+1 and gain 1 gold. Level up: you've collected 7 Bounties.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "bounties",
+        "at_least": 7,
+        "into": "beyond:ada_3"
+      },
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:ada_3",
+      "name": "Ada, the Last Marshal",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "challenger",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:bounty",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "vulnerable",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bounty"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Post a Bounty on the strongest and the weakest enemy. When a Bounty enemy dies, grant your allies +1|+1, deal 1 to the enemy Nexus and gain 1 gold.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:bitter_tonic",
+      "name": "Bitter Tonic",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "tonics",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "token": true,
+      "subtypes": [
+        "tonic"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:sweet_tonic",
+      "name": "Sweet Tonic",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Heal your Nexus 2 and an ally 2.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        },
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "tonics",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "token": true,
+      "subtypes": [
+        "tonic"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:fizzy_tonic",
+      "name": "Fizzy Tonic",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Draw 1.",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "tonics",
+          "amount": 1
+        }
+      ],
+      "token": true,
+      "subtypes": [
+        "tonic"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:smoky_tonic",
+      "name": "Smoky Tonic",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Elusive and +1|+0 this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "tonics",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "token": true,
+      "subtypes": [
+        "tonic"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:travelling_barker",
+      "name": "Travelling Barker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Brew (create a random Tonic in hand).",
+      "art": {
+        "motif": "spiral",
+        "hue": 135
+      }
+    },
+    {
+      "id": "beyond:tonic_tester",
+      "name": "Tonic Tester",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            }
+          ]
+        }
+      ],
+      "text": "When you drink a Tonic, grant me +1|+1.",
+      "art": {
+        "motif": "helix",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:rattlesnake_wrangler",
+      "name": "Rattlesnake Wrangler",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            }
+          ]
+        }
+      ],
+      "text": "When you drink a Tonic, deal 1 to a random enemy.",
+      "art": {
+        "motif": "maw",
+        "hue": 135
+      }
+    },
+    {
+      "id": "beyond:patent_remedy",
+      "name": "Patent Remedy",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Brew twice.",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "beyond:bitter_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:sweet_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:fizzy_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:smoky_tonic"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "beyond:bitter_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:sweet_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:fizzy_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:smoky_tonic"
+              }
+            ]
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:medicine_wagon",
+      "name": "Medicine Wagon",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Brew.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:miracle_cure",
+      "name": "Miracle Cure",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "text": "Brew three times.",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "beyond:bitter_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:sweet_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:fizzy_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:smoky_tonic"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "beyond:bitter_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:sweet_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:fizzy_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:smoky_tonic"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "beyond:bitter_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:sweet_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:fizzy_tonic"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "beyond:smoky_tonic"
+              }
+            ]
+          ]
+        }
+      ],
+      "champion_spell_of": "beyond:hettie",
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:hettie",
+      "name": "Hettie Brine",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Brew (create a random Tonic in hand). Level up: you've drunk 6 Tonics.",
+      "champion": true,
+      "level_up": {
+        "counter": "tonics",
+        "at_least": 6,
+        "into": "beyond:hettie_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:hettie_2",
+      "name": "Hettie, Cure-All",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Brew. When you drink a Tonic, grant your weakest ally +1|+1. Level up: you've drunk 14 Tonics.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "tonics",
+        "at_least": 14,
+        "into": "beyond:hettie_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    },
+    {
+      "id": "beyond:hettie_3",
+      "name": "Hettie, the Elixir of Ash",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:bitter_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:sweet_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:fizzy_tonic"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:smoky_tonic"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tonic"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Brew twice. When you drink a Tonic, grant your allies +1|+0 and heal your Nexus 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 140
+      }
+    }
+  ]
+}
