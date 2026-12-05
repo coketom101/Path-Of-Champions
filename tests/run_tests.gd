@@ -537,7 +537,7 @@ func test_undo_redo_and_auto_pass():
 	g.players[0]["hand"] = []
 	g.players[0]["board"] = []
 	g.players[0]["deck"] = []
-	check(ui._auto_pass_due() == false, "auto pass is off by default")
+	check(ui._auto_pass_due() == false, "auto pass does nothing while switched off")
 	var n = g.history.size()
 	ui.set_auto_pass(true)
 	check(ui.game.history.size() > n, "auto pass passed for me")

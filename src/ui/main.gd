@@ -492,6 +492,8 @@ func start_run_battle():
 	_advance()
 
 func _on_battle_done():
+	if run == null or run.state.get("status", "") != "combat":
+		return   # already done (CONTINUE pressed while the run was about to go on by itself)
 	var node_type = ""
 	if run.current_node() != null:
 		node_type = str(run.current_node().get("type", ""))
@@ -536,6 +538,11 @@ func end_run():
 		saves.delete_run(PROFILE)
 	run = null
 	show_menu()
+
+# From a finished run's results straight to the adventure list.
+func end_run_to_adventures():
+	end_run()
+	menus.show_adventures()
 
 # ---------- game flow ----------
 func _reset_animation_memory():
@@ -977,8 +984,10 @@ func _advance():
 			continue
 		break
 	skip_pending = false
+	var won_run_battle = false
 	if game.phase == "over" and not recorded:
 		recorded = true
+		won_run_battle = run != null and game.winner == ME and not watching
 		if not game.sandbox and ai_enabled and tutorial == null:
 			if game.winner == 0:
 				profile["wins"] += 1
@@ -996,6 +1005,30 @@ func _advance():
 		run.record_combat(game.history)
 		save_run()
 	_refresh()
+	if won_run_battle:
+		_queue_auto_continue()
+
+# After a won adventure battle the run carries on by itself (to the rewards, then the map) once the victory has
+# shown: the battle's last animations, then WIN_PAUSE seconds (shorter at a higher battle speed). Settings >
+# Gameplay "Go on after a win" switches it off; CONTINUE on the round ring still goes on at once.
+const WIN_PAUSE = 2.0
+
+func auto_continue_on():
+	return SettingsModel.value(profile.get("settings", {}), "auto_continue")
+
+func auto_continue_delay():
+	var fx = min(BattleFx.duration(last_fx_plan), 3.0) if not last_fx_plan.is_empty() and effects_level() != "off" else 0.0
+	return fx + WIN_PAUSE / battle_speed()
+
+func _queue_auto_continue():
+	if not is_inside_tree() or not auto_continue_on():
+		return
+	get_tree().create_timer(auto_continue_delay()).timeout.connect(_auto_continue.bind(battle_serial))
+
+func _auto_continue(serial):
+	if serial != battle_serial or screen != "combat" or run == null or game == null or game.phase != "over" or game.winner != ME:
+		return
+	_on_battle_done()
 
 # ---------- playback: speed, skip, effects, sound ----------
 const SPEEDS = ["slow", "normal", "fast", "instant"]
@@ -1258,7 +1291,7 @@ func _rebuild(actions):
 	_reset_selection()
 
 func auto_pass_on():
-	return profile.get("settings", {}).get("auto_pass", false)
+	return SettingsModel.value(profile.get("settings", {}), "auto_pass")
 
 func set_auto_pass(on):
 	profile["settings"]["auto_pass"] = on
@@ -2783,13 +2816,13 @@ func _prompt():
 			return "Choose target %d of %d (blue border) for %s." % [picked_targets.size() + 1, picks, chosen["name"]]
 		return "Choose a target (blue border) for %s." % chosen["name"]
 	if _defending():
-		return "Enemy attack! Click your unit, then the attacker it should block."
+		return "Enemy attack! Drag a unit up across from an attacker to block it, or tap your unit, then the attacker."
 	if not game.stack.is_empty():
 		return "A spell is waiting. Respond with a green card, or let it resolve."
 	if game.phase == "combat_response":
 		return "Blocks are set. Play a combat spell, or start the fight."
 	if game.can_attack(ME):
-		return "Your turn: play a green card, choose attackers, or pass."
+		return "Your turn: drag units up to attack, play a green card, or pass."
 	return "Your turn: play a green card, or pass."
 
 func _pass_text():
@@ -2956,6 +2989,7 @@ func _on_unit_input(event, uid, side, w):
 			w.held = true
 			w.z_index = 30
 			w.scale = Vector2(1.05, 1.05)
+			_show_drop_zone(uid)
 		w.global_position = pos - unit_drag["grab"]
 
 func _unit_draggable(uid):
@@ -2963,11 +2997,49 @@ func _unit_draggable(uid):
 		return true
 	return game.phase == "main" and game.can_attack(ME) and game.stack.is_empty()
 
+# While you drag a unit, your lane lights up and says what a drop there does (attack, block or stay home).
+func _show_drop_zone(uid):
+	var row = lane_rows[ME] if lane_rows.size() > ME else null
+	if row == null or not is_instance_valid(row) or not is_instance_valid(row.get_parent()):
+		return
+	var zone = Panel.new()
+	zone.name = "DropZone"
+	zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box = StyleBoxFlat.new()
+	box.bg_color = Color(UITheme.GOLD, 0.08)
+	box.border_color = Color(UITheme.GOLD_BRIGHT, 0.75)
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(10)
+	zone.add_theme_stylebox_override("panel", box)
+	var label = Label.new()
+	label.text = drop_zone_text(uid)
+	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	label.offset_top = 6
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UITheme.heading(label, 12, Color(UITheme.GOLD_BRIGHT, 0.9), 4, 700)
+	zone.add_child(label)
+	row.get_parent().add_child(zone)
+
+# What the lighted lane says while you drag unit uid.
+func drop_zone_text(uid):
+	if _defending():
+		var blocking = blocks.values().has(uid)
+		return "DROP ACROSS FROM AN ATTACKER TO BLOCK" + ("  -  DRAG DOWN TO STOP BLOCKING" if blocking else "")
+	if attack_group.has(uid):
+		return "DRAG DOWN TO YOUR ROW TO KEEP IT HOME"
+	return "DROP HERE TO ATTACK"
+
+# How far into your back row (share of its height, from its top) a drop still counts as a drop into the lanes:
+# on a phone the finger covers the card, so a unit that is mostly out of its row counts as moved up.
+const DROP_SLACK = 0.35
+
 # What dropping your unit at a point does: works out where it landed, then drop_unit_on decides.
 func _drop_unit(uid, at):
 	var back_top = INF
 	if is_instance_valid(board_rows[ME]) and is_instance_valid(board_rows[ME].get_parent()):
-		back_top = board_rows[ME].get_parent().get_global_rect().position.y
+		var r = board_rows[ME].get_parent().get_global_rect()
+		back_top = r.position.y + r.size.y * DROP_SLACK
 	var into_lanes = at.y < back_top
 	return drop_unit_on(uid, into_lanes, _unit_at(at, FOE) if into_lanes else -1, _attacker_at(at) if into_lanes else -1)
 
