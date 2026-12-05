@@ -1,0 +1,329 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "expansion1:mark_wynn",
+   "name": "Mark of the Knucklebone",
+   "champion": "expansion1:champ_wynn",
+   "power": "expansion1:power_mark_wynn",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She is never wrong about the odds."
+  },
+  {
+   "id": "expansion1:mark_twins",
+   "name": "Mark of the Broken Crown",
+   "champion": "expansion1:champ_twins",
+   "power": "expansion1:power_mark_twins",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One half guards the gate, one half rides out."
+  },
+  {
+   "id": "expansion1:mark_orrin",
+   "name": "Mark of the Half-Drawn Door",
+   "champion": "expansion1:champ_orrin",
+   "power": "expansion1:power_mark_orrin",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nobody knows what is on the other side. That is the point."
+  },
+  {
+   "id": "expansion1:mark_severine",
+   "name": "Mark of the Small Print",
+   "champion": "expansion1:champ_severine",
+   "power": "expansion1:power_mark_severine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She always reads it aloud. Nobody listens."
+  },
+  {
+   "id": "expansion1:mark_nim",
+   "name": "Mark of the Borrowed Face",
+   "champion": "expansion1:champ_nim",
+   "power": "expansion1:power_mark_nim",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It has no face of its own, so it borrows."
+  },
+  {
+   "id": "expansion1:mark_sola",
+   "name": "Mark of the Sixfold Tree",
+   "champion": "expansion1:champ_sola",
+   "power": "expansion1:power_mark_sola",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Cut clean, bind tight, and wait."
+  },
+  {
+   "id": "expansion1:mark_dagny",
+   "name": "Mark of the Second Charge",
+   "champion": "expansion1:champ_dagny",
+   "power": "expansion1:power_mark_dagny",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The second charge is for the songs."
+  },
+  {
+   "id": "expansion1:mark_quenna",
+   "name": "Mark of the Wanted Poster",
+   "champion": "expansion1:champ_quenna",
+   "power": "expansion1:power_mark_quenna",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Never the wrong name."
+  },
+  {
+   "id": "expansion1:mark_juniper",
+   "name": "Mark of the Mouthful of Screws",
+   "champion": "expansion1:champ_juniper",
+   "power": "expansion1:power_mark_juniper",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Both hands, no time at all."
+  },
+  {
+   "id": "expansion1:mark_gilda",
+   "name": "Mark of the Stall",
+   "champion": "expansion1:champ_gilda",
+   "power": "expansion1:power_mark_gilda",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Half the army wears her work."
+  },
+  {
+   "id": "expansion1:mark_peregrine",
+   "name": "Mark of the Lucky Hem",
+   "champion": "expansion1:champ_peregrine",
+   "power": "expansion1:power_mark_peregrine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nobody knows what a charm will do until it is found."
+  },
+  {
+   "id": "expansion1:mark_agathe",
+   "name": "Mark of the Marsh Lantern",
+   "champion": "expansion1:champ_agathe",
+   "power": "expansion1:power_mark_agathe",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "They just change sides."
+  },
+  {
+   "id": "expansion1:mark_dorrit",
+   "name": "Mark of the Mirror Pane",
+   "champion": "expansion1:champ_dorrit",
+   "power": "expansion1:power_mark_dorrit",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Breaking them is the whole point."
+  },
+  {
+   "id": "expansion1:mark_wenna",
+   "name": "Mark of the Quiet Step",
+   "champion": "expansion1:champ_wenna",
+   "power": "expansion1:power_mark_wenna",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The loudest sound is always someone else's."
+  },
+  {
+   "id": "expansion1:mark_corisande",
+   "name": "Mark of the Called Shot",
+   "champion": "expansion1:champ_corisande",
+   "power": "expansion1:power_mark_corisande",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Right far more often than is comfortable."
+  },
+  {
+   "id": "expansion1:mark_tessaly",
+   "name": "Mark of the Sailor's Hitch",
+   "champion": "expansion1:champ_tessaly",
+   "power": "expansion1:power_mark_tessaly",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Two things that should never have met."
+  },
+  {
+   "id": "expansion1:mark_sabine",
+   "name": "Mark of the Third Face",
+   "champion": "expansion1:champ_sabine",
+   "power": "expansion1:power_mark_sabine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nobody was sure which Sabine they were talking to."
+  },
+  {
+   "id": "expansion1:mark_kesh",
+   "name": "Mark of the Pit Drum",
+   "champion": "expansion1:champ_kesh",
+   "power": "expansion1:power_mark_kesh",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Hit it three times running and nothing stops them."
+  },
+  {
+   "id": "expansion1:mark_almer",
+   "name": "Mark of the Early Winter",
+   "champion": "expansion1:champ_almer",
+   "power": "expansion1:power_mark_almer",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Winter arrives a little early for his enemies."
+  },
+  {
+   "id": "expansion1:mark_tansy",
+   "name": "Mark of the Thank-You Note",
+   "champion": "expansion1:champ_tansy",
+   "power": "expansion1:power_mark_tansy",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Always to someone poorer than the owner."
+  },
+  {
+   "id": "expansion1:mark_seren",
+   "name": "Mark of the Frozen Lake",
+   "champion": "expansion1:champ_seren",
+   "power": "expansion1:power_mark_seren",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every swing leaves its own light behind."
+  },
+  {
+   "id": "expansion1:mark_brannoc",
+   "name": "Mark of the Reset Jaw",
+   "champion": "expansion1:champ_brannoc",
+   "power": "expansion1:power_mark_brannoc",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Hit it until it agrees."
+  },
+  {
+   "id": "expansion1:mark_oriel",
+   "name": "Mark of the Two-Way Garden",
+   "champion": "expansion1:champ_oriel",
+   "power": "expansion1:power_mark_oriel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "What she loves comes back stronger."
+  },
+  {
+   "id": "expansion1:mark_dain",
+   "name": "Mark of the Nine Generations",
+   "champion": "expansion1:champ_dain",
+   "power": "expansion1:power_mark_dain",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He hates everyone on the Ashbys' behalf too."
+  },
+  {
+   "id": "expansion1:mark_vessa",
+   "name": "Mark of the Hive Box",
+   "champion": "expansion1:champ_vessa",
+   "power": "expansion1:power_mark_vessa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The family stayed."
+  },
+  {
+   "id": "expansion1:mark_hallam",
+   "name": "Mark of the Disbanded Order",
+   "champion": "expansion1:champ_hallam",
+   "power": "expansion1:power_mark_hallam",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nobody told him, so he kept recruiting."
+  },
+  {
+   "id": "expansion1:mark_ebba",
+   "name": "Mark of the Market Bell",
+   "champion": "expansion1:champ_ebba",
+   "power": "expansion1:power_mark_ebba",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A company from a market crowd, in one bell."
+  }
+ ]
+}

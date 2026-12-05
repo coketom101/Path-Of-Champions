@@ -1,0 +1,77 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "astra_torment:mark_torment_king",
+   "name": "Mark of the Rack",
+   "champion": "astra_torment:champ_torment_king",
+   "power": "astra_torment:power_mark_torment_king",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every move they make tightens the ropes."
+  },
+  {
+   "id": "astra_torment:mark_sorrowyn",
+   "name": "Mark of the Glass Vials",
+   "champion": "astra_torment:champ_sorrowyn",
+   "power": "astra_torment:power_mark_sorrowyn",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She keeps whatever they let go of."
+  },
+  {
+   "id": "astra_torment:mark_casimir",
+   "name": "Mark of the Marionette",
+   "champion": "astra_torment:champ_casimir",
+   "power": "astra_torment:power_mark_casimir",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The cast is always new. Borrowed, of course."
+  },
+  {
+   "id": "astra_torment:mark_ysgarde",
+   "name": "Mark of the Ledger",
+   "champion": "astra_torment:champ_ysgarde",
+   "power": "astra_torment:power_mark_ysgarde",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Strike first, and now she may answer."
+  },
+  {
+   "id": "astra_torment:mark_grizelda",
+   "name": "Mark of the Bog Hex",
+   "champion": "astra_torment:champ_grizelda",
+   "power": "astra_torment:power_mark_grizelda",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Her curses wait in the cards you have not drawn."
+  },
+  {
+   "id": "astra_torment:mark_brask",
+   "name": "Mark of the Headsman",
+   "champion": "astra_torment:champ_brask",
+   "power": "astra_torment:power_mark_brask",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He tires them out first. Then he does his work."
+  }
+ ]
+}

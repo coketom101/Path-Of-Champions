@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: screens of the Weekly Cache, world chapters, upgrade choices, the shop upgrade ware and relic upgrades.
-# xvfb-run -a godot --path . --audio-driver Dummy -s tools/systems_shots.gd -- <cache|chapter|checkpoint|upgrade|shop|relics> <out.png>
+# xvfb-run -a godot --path . --audio-driver Dummy -s tools/systems_shots.gd -- <cache|chapter|checkpoint|upgrade|shop|relics|marks> <out.png>
 var ui
 var frames = 0
 var scenario = "cache"
@@ -94,6 +94,17 @@ func _setup():
 			ui.progression.equip_relic("base:champ_veyra", 0, "base:relic_ember_coal")
 			ui.menus.champion_tab = "relics"
 			ui.menus.show_champions("base:champ_veyra")
+		"marks":
+			var champ = "base:champ_veyra"
+			var c = ui.progression.active_constellation(champ)
+			ui.progression.profile["constellations"][c] = ui.db.constellations[c]["nodes"].filter(func(nd): return nd["kind"] == "star" and int(nd.get("star", 0)) <= 3).map(func(nd): return nd["id"])
+			ui.progression.add_currency("gemstones", 400)
+			ui.progression.add_currency("stardust", 400)
+			var m = load("res://src/progression/marks.gd").new(ui.db, ui.progression)
+			m.buy(m.own_mark(champ))
+			m.bind(champ, m.own_mark(champ))
+			ui.menus.champion_tab = "marks"
+			ui.menus.show_champions(champ)
 		"modes":
 			ui.profile["adventures"]["won"] = 5
 			ui.menus.show_modes()

@@ -120,6 +120,8 @@ func validate(kind, entry, extra = {}) -> Array:
 			_curse(entry, extra)
 		"duos":
 			_duo(entry, extra)
+		"marks":
+			_mark(entry, extra)
 		"keywords":
 			_image_field(entry)
 			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
@@ -1169,6 +1171,25 @@ func _curse(c, extra):
 			_err("unlock only knows adventures_won (0-999)")
 	if c.get("mutators", {}).is_empty() and c.get("start", {}).is_empty() and c.get("run", {}).is_empty():
 		_err("a curse needs mutators, start or run changes")
+
+# Champion Marks (src/progression/marks.gd): {id, name, power, stars?, cost?, text?, champion?}.
+func _mark(m, extra):
+	for k in m:
+		if not ["id", "name", "power", "stars", "cost", "text", "champion"].has(k):
+			_err("unknown field " + str(k))
+	if not _has(null, str(m.get("power", "")), extra, "powers"):
+		_err("unknown power " + str(m.get("power", "")))
+	if m.has("champion") and not _has(null, str(m["champion"]), extra, "champions"):
+		_err("unknown champion " + str(m["champion"]))
+	if not _int_range(m.get("stars", 3), 0, 6):
+		_err("stars must be 0 to 6")
+	var cost = m.get("cost", {})
+	if typeof(cost) != TYPE_DICTIONARY:
+		_err("cost must be {currency: amount}")
+	else:
+		for k in cost:
+			if not Vocab.CURRENCIES.has(k) or not _int_range(cost[k], 0, 100000):
+				_err("cost: unknown currency or bad amount " + str(k))
 
 func _duo(d, extra):
 	for k in d:

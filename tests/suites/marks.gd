@@ -21,8 +21,9 @@ func _set_stars(prog, n):
 func test_marks_buy_bind_and_power():
 	var prog = _prog()
 	var m = Marks.new(db, prog)
-	check(m.ids().size() >= 12, "twelve marks load")
-	var mid = "base:mark_warden"
+	check(m.ids().size() >= 52, "the shared marks and the champions' own marks load")
+	var mid = m.own_mark(CHAMP)
+	check(mid == "base:mark_veyra", "Veyra has a mark of her own: " + mid)
 	check(m.why_cannot_buy(mid).begins_with("Not enough"), "marks cost currency")
 	prog.profile["currencies"]["stardust"] = 1000
 	prog.profile["currencies"]["gemstones"] = 1000
@@ -37,16 +38,35 @@ func test_marks_buy_bind_and_power():
 	check(not prog.start_bonuses(CHAMP, {"stars": 0})["powers"].has(db.marks[mid]["power"]), "trials with fixed stars leave it out")
 	m.unbind(CHAMP)
 	check(not prog.start_bonuses(CHAMP)["powers"].has(db.marks[mid]["power"]), "unbinding removes it")
+	check(m.why_cannot_bind("base:champ_kael", mid).begins_with("Only Veyra"), "only Veyra can carry Veyra's mark: " + m.why_cannot_bind("base:champ_kael", mid))
+	completed = true
+
+func test_shared_marks_are_kept_but_no_longer_sold():
+	var prog = _prog()
+	var m = Marks.new(db, prog)
 	prog.profile["currencies"]["stardust"] = 5000
-	m.buy("base:mark_ascent")
-	check(m.why_cannot_bind(CHAMP, "base:mark_ascent") == "Needs 6 stars.", "great marks need six stars")
+	prog.profile["currencies"]["gemstones"] = 5000
+	check(m.why_cannot_buy("base:mark_warden") == "Shared marks are no longer sold.", "shared marks are not for sale")
+	check(m.ids_for(CHAMP) == [m.own_mark(CHAMP)], "a champion sees only its own mark")
+	# an old save that bought a shared great mark keeps it, and it still works on any champion with the stars
+	m.data()["owned"].append("base:mark_ascent")
+	check(m.ids_for(CHAMP) == [m.own_mark(CHAMP), "base:mark_ascent"], "owned shared marks are listed after the champion's own")
+	check(m.why_cannot_bind(CHAMP, "base:mark_ascent") == "Needs 6 stars.", "great marks still need six stars")
+	_set_stars(prog, 6)
+	check(m.bind(CHAMP, "base:mark_ascent") and m.power_for(CHAMP) == db.marks["base:mark_ascent"]["power"], "and still give their power")
+	# a champion mark bound to another champion's slot by an edited save gives nothing
+	m.data()["owned"].append("base:mark_kael")
+	m.data()["bound"][CHAMP] = "base:mark_kael"
+	check(m.power_for(CHAMP) == "", "another champion's mark does nothing in this slot")
 	completed = true
 
 func test_marks_tab_draws():
 	var ui = make_ui(6)
 	ui.menus.champion_tab = "marks"
 	ui.menus.show_champions(CHAMP)
-	check(_named(ui, "Mark_base_mark_warden") != null, "the Marks tab lists the marks")
+	check(_named(ui, "Mark_base_mark_veyra") != null, "the Marks tab shows the champion's own mark")
+	check(_named(ui, "Mark_base_mark_warden") == null, "and no shared marks it does not own")
+	check(_named(ui, "MarkIcon") != null, "with its seal picture")
 	ui.menus.champion_tab = "relics"
 	completed = true
 

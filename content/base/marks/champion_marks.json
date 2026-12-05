@@ -1,0 +1,485 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "base:mark_veyra",
+   "name": "Mark of the Red Vow",
+   "champion": "base:champ_veyra",
+   "power": "base:power_mark_veyra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every cut is a promise kept."
+  },
+  {
+   "id": "base:mark_orla",
+   "name": "Mark of the Forge Warden",
+   "champion": "base:champ_orla",
+   "power": "base:power_mark_orla",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A blade fits best in the hand that waited for it."
+  },
+  {
+   "id": "base:mark_kael",
+   "name": "Mark of the Pit",
+   "champion": "base:champ_kael",
+   "power": "base:power_mark_kael",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The crowd only remembers the last one standing."
+  },
+  {
+   "id": "base:mark_ysolde",
+   "name": "Mark of the Rime",
+   "champion": "base:champ_ysolde",
+   "power": "base:power_mark_ysolde",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The cold never stops at the skin."
+  },
+  {
+   "id": "base:mark_tamsin",
+   "name": "Mark of the Mainspring",
+   "champion": "base:champ_tamsin",
+   "power": "base:power_mark_tamsin",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Wind it tight and let it go."
+  },
+  {
+   "id": "base:mark_corvin",
+   "name": "Mark of the Fen Lantern",
+   "champion": "base:champ_corvin",
+   "power": "base:power_mark_corvin",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The fen keeps every name it is given."
+  },
+  {
+   "id": "base:mark_nerra",
+   "name": "Mark of the Riptide",
+   "champion": "base:champ_nerra",
+   "power": "base:power_mark_nerra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Each wave pulls the next one in."
+  },
+  {
+   "id": "base:mark_kaito",
+   "name": "Mark of the Long Road",
+   "champion": "base:champ_kaito",
+   "power": "base:power_mark_kaito",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every step is training."
+  },
+  {
+   "id": "base:mark_varek",
+   "name": "Mark of the Ashen Duel",
+   "champion": "base:champ_varek",
+   "power": "base:power_mark_varek",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Choose your opponent, then choose your moment."
+  },
+  {
+   "id": "base:mark_gorm",
+   "name": "Mark of the Gullet",
+   "champion": "base:champ_gorm",
+   "power": "base:power_mark_gorm",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "There is always room for one more."
+  },
+  {
+   "id": "base:mark_sorvane",
+   "name": "Mark of the Endless Legion",
+   "champion": "base:champ_sorvane",
+   "power": "base:power_mark_sorvane",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "For every soldier that falls, two step forward."
+  },
+  {
+   "id": "base:mark_specimen_v",
+   "name": "Mark of the Vat",
+   "champion": "base:champ_specimen_v",
+   "power": "base:power_mark_specimen_v",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing grown in the vat is ever wasted."
+  },
+  {
+   "id": "base:mark_grask",
+   "name": "Mark of the Red Mist",
+   "champion": "base:champ_grask",
+   "power": "base:power_mark_grask",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He stops counting the wounds after the first one."
+  },
+  {
+   "id": "base:mark_velzhar",
+   "name": "Mark of the Rift",
+   "champion": "base:champ_velzhar",
+   "power": "base:power_mark_velzhar",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The rift is patient. It only needs a crack."
+  },
+  {
+   "id": "base:mark_hessa",
+   "name": "Mark of the Temper",
+   "champion": "base:champ_hessa",
+   "power": "base:power_mark_hessa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Heat, hammer, water, again."
+  },
+  {
+   "id": "base:mark_mirela",
+   "name": "Mark of the Ninth Star",
+   "champion": "base:champ_mirela",
+   "power": "base:power_mark_mirela",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The star that answers is the one you were not watching."
+  },
+  {
+   "id": "base:mark_lio",
+   "name": "Mark of the Second Voice",
+   "champion": "base:champ_lio",
+   "power": "base:power_mark_lio",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Say it once to be heard, twice to be believed."
+  },
+  {
+   "id": "base:mark_rhoswen",
+   "name": "Mark of the Last Watch",
+   "champion": "base:champ_rhoswen",
+   "power": "base:power_mark_rhoswen",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The wall stands while one guard does."
+  },
+  {
+   "id": "base:mark_tova",
+   "name": "Mark of the Front Rank",
+   "champion": "base:champ_tova",
+   "power": "base:power_mark_tova",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Shoulder to shoulder, nobody falls alone."
+  },
+  {
+   "id": "base:mark_skarn",
+   "name": "Mark of the Scrap Heap",
+   "champion": "base:champ_skarn",
+   "power": "base:power_mark_skarn",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One person's junk is a better weapon."
+  },
+  {
+   "id": "base:mark_oren",
+   "name": "Mark of the Carved Wood",
+   "champion": "base:champ_oren",
+   "power": "base:power_mark_oren",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The mask chooses the beast; the beast chooses the fight."
+  },
+  {
+   "id": "base:mark_brisa",
+   "name": "Mark of the Hearth",
+   "champion": "base:champ_brisa",
+   "power": "base:power_mark_brisa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Someone has to keep the fire lit."
+  },
+  {
+   "id": "base:mark_idris",
+   "name": "Mark of the Torn Page",
+   "champion": "base:champ_idris",
+   "power": "base:power_mark_idris",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Some chapters were never worth reading."
+  },
+  {
+   "id": "base:mark_sefa",
+   "name": "Mark of the Undying Lantern",
+   "champion": "base:champ_sefa",
+   "power": "base:power_mark_sefa",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One more lantern than company, just in case."
+  },
+  {
+   "id": "base:mark_hollis",
+   "name": "Mark of the Cairn",
+   "champion": "base:champ_hollis",
+   "power": "base:power_mark_hollis",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The moor remembers every road."
+  },
+  {
+   "id": "base:mark_vesna",
+   "name": "Mark of the Kiln",
+   "champion": "base:champ_vesna",
+   "power": "base:power_mark_vesna",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "What burns, teaches."
+  },
+  {
+   "id": "base:mark_caius",
+   "name": "Mark of the Perfect Lens",
+   "champion": "base:champ_caius",
+   "power": "base:power_mark_caius",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A spell seen through clear glass never quite ends."
+  },
+  {
+   "id": "base:mark_tibbet",
+   "name": "Mark of the Hedge-Burrow",
+   "champion": "base:champ_tibbet",
+   "power": "base:power_mark_tibbet",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Small, quick and never alone."
+  },
+  {
+   "id": "base:mark_rosalind",
+   "name": "Mark of the Two Keys",
+   "champion": "base:champ_rosalind",
+   "power": "base:power_mark_rosalind",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A major key for the living, a minor one for the dead."
+  },
+  {
+   "id": "base:mark_hesper",
+   "name": "Mark of the Lightning Rod",
+   "champion": "base:champ_hesper",
+   "power": "base:power_mark_hesper",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The lamp is full. Somebody should duck."
+  },
+  {
+   "id": "base:mark_garrow",
+   "name": "Mark of the Lone Cairn",
+   "champion": "base:champ_garrow",
+   "power": "base:power_mark_garrow",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Three hundred names, one voice to answer them."
+  },
+  {
+   "id": "base:mark_ilse",
+   "name": "Mark of the Morning Bell",
+   "champion": "base:champ_ilse",
+   "power": "base:power_mark_ilse",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The first note decides the day."
+  },
+  {
+   "id": "base:mark_kettu",
+   "name": "Mark of the Walking Hill",
+   "champion": "base:champ_kettu",
+   "power": "base:power_mark_kettu",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "When the hill walks, the maps follow."
+  },
+  {
+   "id": "base:mark_aldous",
+   "name": "Mark of the Ferryman's Coin",
+   "champion": "base:champ_aldous",
+   "power": "base:power_mark_aldous",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every toll paid buys a little more road."
+  },
+  {
+   "id": "base:mark_mordaunt",
+   "name": "Mark of the Night Herd",
+   "champion": "base:champ_mordaunt",
+   "power": "base:power_mark_mordaunt",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The nightmares follow the one who walks them home."
+  },
+  {
+   "id": "base:mark_corra",
+   "name": "Mark of the Pawnshop",
+   "champion": "base:champ_corra",
+   "power": "base:power_mark_corra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every keepsake is a favour owed."
+  },
+  {
+   "id": "base:mark_liesl",
+   "name": "Mark of the Loom",
+   "champion": "base:champ_liesl",
+   "power": "base:power_mark_liesl",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "By morning the tapestry has walked off the frame."
+  },
+  {
+   "id": "base:mark_maren",
+   "name": "Mark of the Scalding Spring",
+   "champion": "base:champ_maren",
+   "power": "base:power_mark_maren",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The water closes wounds and opens others."
+  },
+  {
+   "id": "base:mark_anselm",
+   "name": "Mark of the Flood Tide",
+   "champion": "base:champ_anselm",
+   "power": "base:power_mark_anselm",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Out on the ebb, home on the flood."
+  },
+  {
+   "id": "base:mark_oswin",
+   "name": "Mark of the Drowned Bell",
+   "champion": "base:champ_oswin",
+   "power": "base:power_mark_oswin",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Down where the bell still rings, the tide is strongest."
+  }
+ ]
+}

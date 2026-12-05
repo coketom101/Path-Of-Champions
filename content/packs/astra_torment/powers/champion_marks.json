@@ -1,0 +1,152 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "astra_torment:power_mark_torment_king",
+   "name": "Mark of the Rack",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your opponent plays a card, deal 1 to the enemy Nexus. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_sorrowyn",
+   "name": "Mark of the Glass Vials",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Game Start: Your opponent discards a random card. When your opponent discards a card, draw 1 (once per round).",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "discard",
+       "amount": 1,
+       "pick": "random",
+       "side": "enemy"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_discards",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_casimir",
+   "name": "Mark of the Marionette",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: From round 4, take the weakest enemy follower until Round End.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "steal_unit",
+       "target": "weakest_enemy_follower",
+       "until": "round_end"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_ysgarde",
+   "name": "Mark of the Ledger",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your Nexus takes damage, deal 1 to the strongest enemy. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_grizelda",
+   "name": "Mark of the Bog Hex",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Hex you planted goes off, grant a random ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "hex_bursts",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "random_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_torment:power_mark_brask",
+   "name": "Mark of the Headsman",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Deal 1 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1131,39 +1131,60 @@ func _journey_tab(body, id):
 		if not leg["done"] and leg["why"] == "":
 			UITheme.primary(ui._add_button(row, "Set out", ui.start_journey.bind(id, leg["index"]))).custom_minimum_size.x = 140
 
-# Champion Marks (src/progression/marks.gd): buy a mark once, bind one to each champion with enough stars.
+# Champion Marks (src/progression/marks.gd): every champion has a mark of its own (tools/champion_marks.py), bought
+# once and bound once the slot opens. Shared marks bought before 2026-12-05 are listed under it.
 func _marks_tab(body, id):
+	var Medallion = preload("res://src/ui/mark_medallion.gd")
 	var m = Marks.new(db(), prog())
 	var cur = m.bound(id)
+	var need = m.slot_stars(id)
 	var head = "Mark slot: %s" % (db().marks[cur]["name"] if cur != "" else "empty")
-	if prog().stars(id) < m.slot_stars():
-		head = "The mark slot opens at %d stars." % m.slot_stars()
+	if prog().stars(id) < need:
+		head = "The mark slot opens at %d stars (%d now)." % [need, prog().stars(id)]
 	UITheme.heading(ui._add_label(body, head.to_upper(), 14), 14, UITheme.GOLD_BRIGHT, 1, 700)
-	ui._add_label(body, "Marks are bought once for every champion. A bound mark gives its power at the start of every adventure.", 12, UITheme.DIM)
-	for mid in m.ids():
+	ui._add_label(body, "Each champion has a mark of its own that bends its game plan. Buy it once; while it is bound, its power is with this champion from the start of every adventure.", 12, UITheme.DIM)
+	var shared_shown = false
+	for mid in m.ids_for(id):
 		var mk = db().marks[mid]
+		if m.is_shared(mid) and not shared_shown:
+			shared_shown = true
+			UITheme.heading(ui._add_label(body, "SHARED MARKS YOU OWN", 13), 13, UITheme.GOLD_DIM, 1, 700)
 		var row = HBoxContainer.new()
 		row.name = "Mark_" + mid.replace(":", "_")
-		row.add_theme_constant_override("separation", 12)
+		row.add_theme_constant_override("separation", 16)
 		body.add_child(row)
+		var own = not m.is_shared(mid)
+		var pic = db().art_file(db().champions[id]["card"]) if own else ""
+		var medal = Medallion.new().setup(pic, m.owned(mid) and prog().stars(id) >= int(mk.get("stars", 3)), 92 if own else 64)
+		medal.name = "MarkIcon"
+		medal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(medal)
 		var col = VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", 4)
 		row.add_child(col)
 		var pw = db().powers[mk["power"]]
-		UITheme.heading(ui._add_label(col, "%s  (%d★)" % [mk["name"].to_upper(), int(mk.get("stars", 3))], 13), 13, UITheme.GOLD if mid == cur else UITheme.TEXT, 1, 700)
-		ui._add_label(col, "%s  %s" % [pw.get("text", ""), str(mk.get("text", ""))], 12, UITheme.DIM)
+		UITheme.heading(ui._add_label(col, "%s  (%d★)" % [mk["name"].to_upper(), int(mk.get("stars", 3))], 15 if own else 13), 15 if own else 13,
+			UITheme.GOLD if mid == cur else UITheme.TEXT, 1, 700)
+		ui._add_label(col, str(pw.get("text", "")), 13, UITheme.TEXT)
+		if str(mk.get("text", "")) != "":
+			ui._add_label(col, "\"%s\"" % str(mk["text"]), 12, UITheme.FAINT)
+		var state = "Bound to this champion." if mid == cur else ("Owned." if m.owned(mid) else "Costs " + _bundle_cost_text(mk.get("cost", {})) + ".")
+		ui._add_label(col, state, 11, UITheme.GOLD_DIM)
 		if not m.owned(mid):
 			var why = m.why_cannot_buy(mid)
 			var b = ui._add_button(row, "Buy: " + _bundle_cost_text(mk.get("cost", {})), _on_buy_mark.bind(id, mid))
 			b.disabled = why != ""
 			b.tooltip_text = why
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		elif mid == cur:
-			ui._add_button(row, "Unbind", _on_unbind_mark.bind(id))
+			ui._add_button(row, "Unbind", _on_unbind_mark.bind(id)).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		else:
 			var why = m.why_cannot_bind(id, mid)
 			var b = ui._add_button(row, "Bind", _on_bind_mark.bind(id, mid))
 			b.disabled = why != ""
 			b.tooltip_text = why
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 func _bundle_cost_text(cost) -> String:
 	var bits = []

@@ -1,0 +1,152 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "astra_rev:power_mark_rev_eternus",
+   "name": "Mark of the Long Awakening",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Your Eternus cards cost 3 less, in hand and deck.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand",
+       "amount": 3,
+       "card": "astra_rev:rev_eternus",
+       "deck": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_ilyth",
+   "name": "Mark of the Patient Star",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant the units in your hand +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_azrakel",
+   "name": "Mark of the Grey Verdict",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy dies, deal 1 to the enemy Nexus. Twice per round.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_vaeth",
+   "name": "Mark of the Last Hour",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: From round 5, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_thessilune",
+   "name": "Mark of the Upturned Sky",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Invert an ally, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "you_invert",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_ally"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra_rev:power_mark_morvath",
+   "name": "Mark of the After",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: From round 3, deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
