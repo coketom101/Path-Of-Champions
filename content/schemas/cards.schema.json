@@ -750,6 +750,9 @@
           "items": {
             "$ref": "#/$defs/effect"
           }
+        },
+        "keep": {
+          "type": "boolean"
         }
       },
       "allOf": [

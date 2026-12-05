@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:star_morwen_1",
+      "name": "First Invitation I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Nightborn Courtier in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:nightborn_courtier"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_morwen"
+    },
+    {
+      "id": "beyond:star_morwen_2",
+      "name": "Sanguine Toast",
+      "rarity": "legendary",
+      "text": "When you summon an Ephemeral ally, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_morwen"
+    },
+    {
+      "id": "beyond:star_morwen_3",
+      "name": "First Invitation III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Nightborn Courtier and a Velvet Kiss in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:nightborn_courtier"
+            },
+            {
+              "op": "create",
+              "card": "beyond:velvet_kiss"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_morwen"
+    },
+    {
+      "id": "beyond:star_morwen_4",
+      "name": "Midnight Feast",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_morwen"
+    },
+    {
+      "id": "beyond:star_morwen_5",
+      "name": "Blood Oath",
+      "rarity": "legendary",
+      "text": "When you summon an Ephemeral ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_morwen"
+    },
+    {
+      "id": "beyond:star_morwen_6",
+      "name": "The Ball Never Ends",
+      "rarity": "legendary",
+      "text": "When an enemy follower dies, raise it as an Ephemeral thrall (once a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "summon_copy",
+              "ephemeral": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "thralls",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_morwen"
+    },
+    {
+      "id": "beyond:star_ottilie_1",
+      "name": "First Sitting I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Veiled Mourner in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:veiled_mourner"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ottilie"
+    },
+    {
+      "id": "beyond:star_ottilie_2",
+      "name": "Kind Spirits",
+      "rarity": "legendary",
+      "text": "When an ally dies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ottilie"
+    },
+    {
+      "id": "beyond:star_ottilie_3",
+      "name": "First Sitting III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Veiled Mourner and a Planchette in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:veiled_mourner"
+            },
+            {
+              "op": "create",
+              "card": "beyond:planchette"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ottilie"
+    },
+    {
+      "id": "beyond:star_ottilie_4",
+      "name": "Thin Veil",
+      "rarity": "legendary",
+      "text": "Round Start: Hold a Seance.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1,
+              "ephemeral": true,
+              "keep": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "ghosts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ottilie"
+    },
+    {
+      "id": "beyond:star_ottilie_5",
+      "name": "Restless Dead",
+      "rarity": "legendary",
+      "text": "When an ally dies, deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ottilie"
+    },
+    {
+      "id": "beyond:star_ottilie_6",
+      "name": "The Open Door",
+      "rarity": "legendary",
+      "text": "When you summon an Ephemeral ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_ottilie"
+    },
+    {
+      "id": "beyond:star_pike_1",
+      "name": "Fresh Supplies I",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Lab Assistant in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:lab_assistant"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_pike"
+    },
+    {
+      "id": "beyond:star_pike_2",
+      "name": "Bedside Manner",
+      "rarity": "legendary",
+      "text": "When an ally dies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_pike"
+    },
+    {
+      "id": "beyond:star_pike_3",
+      "name": "Fresh Supplies III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Lab Assistant and a Lightning Rod in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:lab_assistant"
+            },
+            {
+              "op": "create",
+              "card": "beyond:lightning_rod"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_pike"
+    },
+    {
+      "id": "beyond:star_pike_4",
+      "name": "Spare Organs",
+      "rarity": "legendary",
+      "text": "Game Start: Add 2 Spare Parts.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_pike"
+    },
+    {
+      "id": "beyond:star_pike_5",
+      "name": "Overcharge",
+      "rarity": "legendary",
+      "text": "When you summon a Patchwork Horror, grant it Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:patchwork_horror"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_pike"
+    },
+    {
+      "id": "beyond:star_pike_6",
+      "name": "It Walks Among Us",
+      "rarity": "legendary",
+      "text": "Round Start: If 4 or more allies have died this game, summon a Patchwork Horror (once a game).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:patchwork_horror",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "beyond:champ_pike"
+    }
+  ]
+}

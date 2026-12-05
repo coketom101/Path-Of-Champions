@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_morwen",
+      "name": "Velvet Countess (starter)",
+      "champion": "beyond:morwen",
+      "format": "starter",
+      "cards": {
+        "beyond:morwen": 2,
+        "beyond:bat_swarm": 3,
+        "beyond:nightborn_courtier": 3,
+        "beyond:velvet_kiss": 3,
+        "beyond:crimson_seneschal": 2,
+        "beyond:crimson_chalice": 1,
+        "beyond:the_long_night": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_ottilie",
+      "name": "Medium (starter)",
+      "champion": "beyond:ottilie",
+      "format": "starter",
+      "cards": {
+        "beyond:ottilie": 2,
+        "beyond:veiled_mourner": 3,
+        "beyond:candle_widow": 3,
+        "beyond:planchette": 3,
+        "beyond:ectoplasm": 2,
+        "beyond:spirit_cabinet": 1,
+        "beyond:grand_seance": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_pike",
+      "name": "Galvanist (starter)",
+      "champion": "beyond:pike",
+      "format": "starter",
+      "cards": {
+        "beyond:pike": 2,
+        "beyond:lab_assistant": 3,
+        "beyond:grave_robber": 3,
+        "beyond:lightning_rod": 3,
+        "beyond:galvanic_battery": 1,
+        "beyond:it_lives": 2,
+        "beyond:veiled_mourner": 2,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

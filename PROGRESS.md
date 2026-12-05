@@ -954,3 +954,13 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
 - Content: tools/expansion1_batch8.py -> content/packs/expansion1/<kind>/expansion1_batch8.json. Art: 31 OpenAI pictures ($0.93).
 - Balance (Ashen Road level 10, 60 runs): Kesh 20, Almer 17 (first runs 16 and 8: Kesh +1|+1 per Beat and levels at 5; Almer 3|4, grows when the Wheel turns, levels at 3/7 turns, supports got a baseline).
 - Tests: tests/suites/expansion1_batch8.gd (9 tests).
+## Worlds Beyond batch 4: The Gaslit Veil (2026-12-05, tools/beyond_batch4.py)
+- A fifth themed set (region "The Gaslit Veil": gothic horror in a fog-bound city of lamplight), three original champions with
+  two level-ups, champion spell, six star powers, signature relic and support cards each:
+  Morwen Ashgrave (Embrace: when an enemy follower dies it rises on your side as an Ephemeral thrall, once a round per unit;
+  her final form makes thralls permanent), Madame Ottilie Grisewood (seances: dead allies return as Ephemeral ghosts while
+  staying in the grave), Dr. Ignatius Pike (Spare Parts from any death stitch Patchwork Horrors that grow with your dead).
+- Engine: revive takes keep (a ghost revive; the card stays in the grave). Schema, vocabulary and EFFECT_ENGINE.md updated.
+- Art: 30 public-domain museum pictures (Goya, Fuseli, Doré, Redon, Munch, Church; a Roman cameo, a hair-work mourning brooch,
+  an 18th-century sundial), rows in tools/art/beyond_art.json, credits regenerated. No AI spend.
+- Sims (Ashen Road L10, 60 runs; roster median 27): Morwen 33, Pike 26, Ottilie 24. Tests: tests/suites/worlds_beyond4.gd.

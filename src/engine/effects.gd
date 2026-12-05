@@ -404,12 +404,18 @@ static func run(c, effect, ctx, depth = 0):
 		"gain_spell_mana":
 			c.players[p]["spell_mana"] = min(c.MAX_SPELL_MANA, c.players[p]["spell_mana"] + amount)
 		"revive":
-			# Summons the most recently dead allies, newest first.
+			# Summons the most recently dead allies, newest first. ephemeral: they come back Ephemeral.
+			# keep: a ghost; the dead card stays in the grave (the same ally can haunt again).
 			var dead = c.players[p]["dead"]
+			var keep = effect.get("keep", false)
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
-				if dead.is_empty():
+				if dead.is_empty() or (keep and i >= dead.size()):
 					break
-				c.summon(p, dead.pop_back())
+				var rid = dead[dead.size() - 1 - i] if keep else dead.pop_back()
+				if effect.get("ephemeral", false):
+					c.summon_copy(p, rid, true, "")
+				else:
+					c.summon(p, rid)
 		"add_counter":
 			if effect.get("scope", "game") == "adventure":
 				var store = c.players[p]["persist"]["counters"]
