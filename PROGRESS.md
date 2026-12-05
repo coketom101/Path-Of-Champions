@@ -1277,3 +1277,6 @@ cosmetics, and a safe undo plus a battle speed option.
   store_identity.json, build_msix.ps1) makes the Store upload and a test-signed copy; Build Windows and release.yml
   install the test copy on a Windows runner and run the smoke test through its app execution alias. Steps for
   Thomas in docs/MICROSOFT_STORE.md; store_identity.json waits for his Partner Center values.
+- Store identity filled in (2026-12-05): tools/windows/msix/store_identity.json holds Thomas's Partner Center values
+  (LastBitOfColaProductions.Realmsworn, Store ID 9NDJ8Z3NR4TS), so Build Windows and release.yml now also make the
+  unsigned -store.msix for upload.
