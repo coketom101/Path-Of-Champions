@@ -249,3 +249,12 @@
 - The automatic picture cut (CardWidget.art_focus) is a heuristic: on museum pictures with a lot of paper margin or
   text, or busy scenes, it can pick a band without the face. There is no per-card override yet.
 - Not felt on a real phone yet; checked at 1280x800 and the 1778x800 touch layout in screenshots only.
+
+## Release 0.35 (2026-12-05, polish thread)
+- The APK is 92.8 MB (88.5 MiB). Pictures are now about 60% of what can still be cut without it showing (cards are 240 px wide on
+  phones, big previews are softer than on PC); the next large art batch should re-encode the music instead (23 MB of
+  Ogg in the APK; needs ffmpeg in the build) or split art into a separate download.
+- The Store .msix is built by release.yml but nobody has installed it from the Store yet (Thomas uploads it in Partner
+  Center).
+- As before, nothing here was checked on a real phone or a Windows PC: the playtests run in the cloud with software
+  rendering.

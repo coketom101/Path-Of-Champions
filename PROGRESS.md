@@ -1436,3 +1436,13 @@ and icons; nothing copied.
   constellation index, claimable quests, symbols font, still cards, lazy screens, the screen swap, base content on
   demand, Battle lab lists).
 
+## Release 0.35, the first as Realmsworn (2026-12-05, polish thread)
+- Version 0.35 (main.VERSION + project.godot), notes in docs/releases/0.35.md: everything since 0.34 (PRs 90-102: rename
+  and logo, install-warning work and the Store package, Thomas's playtest fixes, faster lists, the privacy policy,
+  full-art lane cards, themed AI art, the speed sweep).
+- Release checks on the finished main: 27,015 checks, 0 failures (the count fell from 28,388 because the themed art PR
+  replaced the per-picture museum credit checks); validator and pytest pass; tools/playtest.gd at PC and phone (with a
+  0.33 save) 0 errors; tools/studio_drive.gd 596 steps, 0 failures; tools/monkey.gd 2,000 steps on PC and phone, 0 errors.
+- Android: the themed art made a 98 MB APK (AI pictures hold more detail than the museum ones, and 360 star power
+  icons are new), so tools/android/stage_project.py MOBILE_WIDTH is now cards 240 (the width of a full-art lane card),
+  relics 256, powers 176: 92.8 MB (88.5 MiB).
