@@ -1,6 +1,6 @@
 """Worlds Beyond, batch 17: the last three champions for The Gilded Necropolis (ten in all, Thomas 2026-12-05).
-All original characters (invented names, no real gods or pharaohs); public-domain museum art only
-(tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and writes content/packs/beyond/<kind>/beyond_batch17.json.
+All original characters (invented names, no real gods or pharaohs); themed AI art
+(tools/art/themed_looks/). Builds on tools/beyond_batch1.py and writes content/packs/beyond/<kind>/beyond_batch17.json.
 No engine changes.
 
   Hekau, the Riddling Sphinx (Riddle: when summoned, Foresee 2).

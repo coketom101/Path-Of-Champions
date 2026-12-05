@@ -1,0 +1,34 @@
+{
+ "region": "Boss loot",
+ "prefix": "base:",
+ "style": "paint",
+ "theme": "legendary treasure, blazing golden glow",
+ "object_theme": "",
+ "champions": {},
+ "cards": {
+  "loot_heartsblood_chalice": "fantasy item study of an ornate blood-red crystal chalice bound in black iron thorns, filled with glowing crimson liquid, resting on dark stone under a dramatic spotlight",
+  "loot_sanguine_reaver": "a towering pit champion in spiked crimson plate armour with a horned helm, swinging a huge serrated greatsword trailing red light, a roaring arena crowd in torchlight behind",
+  "loot_iron_crown_banner": "wide environment painting of a huge black and gold war banner bearing an iron crown crest planted on a fortress battlement, ranks of armoured soldiers below, storm sky",
+  "loot_warlords_decree": "an armoured gauntlet slamming a sealed iron-bound scroll onto a war table, shockwaves of gold light running out to rows of saluting soldiers",
+  "loot_hoarfrost_tyrant": "a colossal frost giant king with a crown of jagged ice and a beard of icicles seated on a frozen throne, frost creeping outward over kneeling warriors",
+  "loot_still_sea_shard": "a floating shard of perfectly clear blue ice holding a frozen wave inside it, frost spreading through the air around it over a silent frozen sea",
+  "loot_perpetual_engine": "wide environment painting of a vast brass clockwork engine of turning rings and pistons filling an underground hall, a blue-white core burning at its centre",
+  "loot_colossus_core": "fantasy item study of a barrel-sized heart of brass and glass with glowing amber fluid pumping through pipes, resting on dark stone under a dramatic spotlight",
+  "loot_ashborn_phoenix": "a great phoenix of molten gold and ember-red feathers bursting upward out of a heap of ash, wings spread, sparks raining",
+  "loot_great_forge_heart": "a white-hot heart-shaped ingot held in giant tongs over a volcanic forge, a hammer of light striking it, sparks flying to waiting blades",
+  "loot_drowned_lantern": "wide environment painting of an old barnacled iron lantern hanging on a post rising from black marsh water, its green flame lighting pale figures rising from below",
+  "loot_marsh_sovereign": "an ancient swamp king, a huge moss-covered figure of roots, reeds and antlers with glowing green eyes rising from fen water, plants withering around armoured enemies",
+  "loot_leviathan_tooth": "fantasy item study of a huge curved sea-monster tooth carved into a dagger with a coral and rope hilt, sea mist around it, resting on dark stone under a dramatic spotlight",
+  "loot_stormcallers_conch": "a giant spiral conch shell blown by a sea priest on a cliff, a waterspout and forked lightning crashing down on ships below",
+  "loot_last_star_chart": "an ancient star chart unrolled on an observatory table, its constellations lifting off the parchment as glowing lines into the night sky",
+  "loot_orrery_guardian": "a tall guardian construct of silver and midnight-blue enamel with rings of orbiting planets turning around its body and a star for a face, standing in an observatory",
+  "loot_heartwood_seed": "a large glowing golden-green seed cradled in open hands, small roots and a bright leaf sprouting from it, an ancient forest behind",
+  "loot_ancient_briarlord": "a colossal ancient tree-lord of thorned briars and oak with a mossy bearded face and a crown of branches striding through a forest, smaller creatures growing stronger at its feet"
+ },
+ "relics": {
+  "relic_pit_hunters_fang": "a great curved beast fang capped in bronze and hung on a leather cord with red arena beads"
+ },
+ "powers": {
+  "power_treasure_hunters_hook": "a barbed iron grappling hook on a coil of rope snagging a glowing golden treasure chest"
+ }
+}

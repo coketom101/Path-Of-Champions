@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 14: three more champions for The Gaslit Veil (toward ten, Thomas 2026-12-05).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch14.json. No engine changes.
 
   Linnet Hargreave, the Dollmaker (Cursed Dolls: she gives the enemy dolls that can't block, are Vulnerable and carry

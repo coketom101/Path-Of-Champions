@@ -1,0 +1,182 @@
+{
+ "region": "Hikari Academy",
+ "style": "anime",
+ "theme": "magical modern academy theme, young adult students in navy and gold school uniforms, glowing spirit magic, sunset and neon light",
+ "object_theme": "magical modern academy theme",
+ "champions": {
+  "hoshi": {
+   "look": "a bookish academy student, a young woman of eighteen with a short dark-teal bob, round glasses and ink-stained fingers, wearing a dark navy academy blazer with gold trim, a long charcoal scarf and a ring of old library keys at her belt, framed from the waist up",
+   "forms": {
+    "hoshi": "holding up a fan of glowing paper talisman slips with brush-written seals in a dusty old library, a small mischievous spirit of blue light darting between the shelves behind her",
+    "hoshi_2": "standing calm in the library aisle as dozens of glowing paper seals orbit her in a ring, a large wind spirit being drawn into one slip she holds out",
+    "hoshi_3": "floating at the centre of the great library with a starry sky showing through the broken ceiling, hundreds of paper seals forming constellations around her, her scarf and hair lifted by light"
+   }
+  },
+  "haru": {
+   "look": "a cheerful ordinary academy student, a young man of eighteen with messy chestnut hair and a wide open grin, wearing a dark navy academy blazer unbuttoned over a white shirt, a loosened red tie and a red ribbon tied round his wrist, framed from the waist up",
+   "forms": {
+    "haru": "calling out with one hand cupped to his mouth and the other waving on a school rooftop at sunset, the silhouettes of friends running up the stairs behind him",
+    "haru_2": "standing at the front of a group of classmates with his fist raised, all of them linked by faint threads of warm golden light",
+    "haru_3": "charging forward shoulder to shoulder with a whole class of students, a great banner of golden light streaming above them, every hand joined to the next"
+   }
+  },
+  "kaiden": {
+   "look": "a sleepy-looking academy student, a young man of eighteen with untidy black hair with one pale gold streak and tired warm brown eyes, wearing a dark navy academy blazer with gold trim, tie askew, a small crystal pendant glowing at his collar, framed from the waist up",
+   "forms": {
+    "kaiden": "running late along the city wall at daybreak with a piece of toast in his mouth and his bag flying, the crystal at his collar starting to shine",
+    "kaiden_2": "standing on the wall with his hand closed round the blazing crystal, a huge outline of dawn-coloured light rising behind him like a second self",
+    "kaiden_3": "wrapped in pillars of rose-gold sunrise light on the wall above the city, eyes glowing gold, the crystal burning like a small sun in his raised fist"
+   }
+  },
+  "kaiden_giant": {
+   "own_looks": true,
+   "look": "an original guardian giant of light, a towering faceless humanoid figure made of translucent dawn-coloured light, rose-gold and pale blue like a sunrise seen through stained glass, a smooth blank head crowned with a ring of sun rays, no armour and no suit",
+   "forms": {
+    "kaiden_giant": "standing knee-deep among academy city rooftops at dawn, one glowing hand raised to shield the wall, tiny students watching from below",
+    "kaiden_2_giant": "taller than the clock tower with wings of sunrise light unfolding from its shoulders, striding over the city wall as dark storm clouds break apart around it",
+    "kaiden_3_giant": "colossal above the whole city with the rising sun as its halo, body blazing gold and white, arms spread, the night sky driven back behind it"
+   }
+  },
+  "koharu": {
+   "look": "an athletic academy student, a young woman of eighteen with a short dark-red ponytail, bright amber eyes and a determined smile, wearing a navy and gold team tracksuit jacket with the sleeves pushed up and a striped lucky wristband, framed from the waist up",
+   "forms": {
+    "koharu": "waiting on her toes at the edge of a floodlit sports field at dusk, eyes following a ball passed between teammates, faint motion lines of light gathering round her feet",
+    "koharu_2": "sprinting down the field with a captain's armband, trailing streaks of golden light, teammates passing the ball toward her path",
+    "koharu_3": "bursting through a line of defenders in a blaze of gold light like a comet, the whole stadium a blur of speed lines behind her"
+   }
+  },
+  "takumi": {
+   "look": "an inventive academy student, a young man of eighteen with short tousled ash-blond hair, brown eyes, brass goggles pushed up on his forehead and an oil smudge on his chin, wearing a grey mechanic's jumpsuit tied at the waist over a white school shirt, a big wrench in hand, framed from the waist up",
+   "forms": {
+    "takumi": "grinning in a cluttered club workshop in front of a blocky rounded training robot in navy and gold with a single wide visor, sparks and blueprints everywhere",
+    "takumi_2": "standing on a hangar gantry pointing forward with his wrench, a squad of four sturdy navy-and-gold robots with wide visors lined up behind him",
+    "takumi_3": "seated in the open cockpit of a towering white-and-gold guardian robot with a glowing lantern-like core in its chest and a ring of light behind its head, hands on the controls, hangar doors opening to the sunrise"
+   }
+  },
+  "tokiko": {
+   "look": "a composed, slightly weary academy student, a young woman of eighteen with long dark-blue hair in a side braid and knowing grey eyes, wearing a dark navy academy blazer with gold trim and a pocket watch chain, framed from the waist up",
+   "forms": {
+    "tokiko": "standing under the school clock tower holding a stopped pocket watch, faint ghostly afterimages of herself walking the same path behind her",
+    "tokiko_2": "calmly stepping aside from a falling flowerpot she already knew about, clock hands of light turning backward in the air around her",
+    "tokiko_3": "standing inside the great clock face itself with its giant hands held still at her fingertips, a dozen translucent versions of the same day fanned out around her like pages"
+   }
+  },
+  "ayame": {
+   "look": "a stern immaculate academy prefect, a young woman of eighteen with a sleek black bob with a straight fringe and narrow dark eyes behind thin rectangular glasses, wearing a perfectly pressed dark navy academy blazer with a black-and-white committee armband, a small black notebook in hand, framed from the waist up",
+   "forms": {
+    "ayame": "writing a name in her little black book in a school corridor without looking up, a troublemaker freezing mid-step behind her as a faint grey seal of light closes round his feet",
+    "ayame_2": "holding the open black book out at arm's length, lines of glowing script flowing from its pages down a corridor toward a line of startled delinquents",
+    "ayame_3": "standing at the school gates with arms folded, a great grid of grey light locking the whole courtyard into ordered squares behind her, glasses flashing"
+   }
+  },
+  "kyo": {
+   "look": "a quiet watchful academy student, a young man of eighteen with pale lavender-grey hair falling over one eye and calm pale eyes, headphones round his neck, wearing a dark navy academy blazer over a charcoal hoodie, framed from the waist up",
+   "forms": {
+    "kyo": "sitting at the back desk of a classroom by the window with a bent spoon floating above his open palm, faint ripples of violet light spreading from his temple",
+    "kyo_2": "standing in a dim club room with desks, chairs and books floating in a slow circle around him, his visible eye glowing violet",
+    "kyo_3": "hovering above the school courtyard at night in a sphere of violet light, a bully's thrown punches curving harmlessly away, a vast web of thought-lines spreading over the whole academy"
+   }
+  },
+  "reiko": {
+   "look": "a poised student council president, a young woman of eighteen with long straight silver-white hair, sharp violet eyes and a small confident smile, wearing a dark navy academy blazer with gold trim, a red council armband and a pleated skirt with dark tights",
+   "forms": {
+    "reiko": "holding a wooden gavel wrapped in golden light, standing at the head of a long council table in a sunset-lit council room, tall windows behind her",
+    "reiko_2": "seated in the chair at the head of the council table with fingers steepled, her council members standing in a disciplined row behind her, golden light from the gavel on the table, framed from the waist up",
+    "reiko_3": "standing on the academy balcony above a courtyard of cheering students with a mantle of golden light on her shoulders like a royal cloak, gavel raised like a sceptre, framed from the waist up"
+   }
+  },
+  "rin": {
+   "look": "a calm thoughtful academy student, a young woman of eighteen with long straight black hair with a blunt fringe and steady dark-green eyes, wearing a dark navy academy blazer with gold trim and a moss-green ribbon tie, framed from the waist up",
+   "forms": {
+    "rin": "kneeling at a low wooden board game table in a quiet club room holding one five-sided wooden game piece between two fingers, a faint grid of light spreading over the floor",
+    "rin_2": "standing over a glowing game board whose pieces have become small ghostly soldiers, three shining move-lines already drawn ahead of them",
+    "rin_3": "seated calmly above a battlefield laid out as a vast glowing game board, students in formation on its squares turning gold as they cross the far line"
+   }
+  }
+ },
+ "cards": {
+  "sealing_apprentice": "a nervous junior library aide in academy uniform holding a single glowing paper seal slip out in front of her with both hands, a small spark spirit hovering just out of reach",
+  "binding_circle": "a ring of glowing brush-written seal characters closing on a library floor around a struggling spirit of blue light",
+  "card_wardens_owl": "a round fluffy grey owl wearing a tiny librarian's key on a ribbon, perched on a stack of old books, one paper seal slip in its beak, eyes glowing gold",
+  "library_golem": "a tall golem built from stacked books, shelves and brass ladder rails with a lantern for a head, standing guard in a library aisle",
+  "release_the_seal": "a paper seal slip tearing in half in a burst of light, a spirit streaming out of it like wind and stars",
+  "hall_of_sealed_cards": "a vast vaulted library hall whose walls are covered with thousands of softly glowing paper seal slips fluttering like leaves",
+  "wardens_decree": "a large paper scroll stamped with a blazing red seal mark unrolling in mid-air over a library reading room, light pouring from the mark",
+  "transfer_student": "a shy new student in a slightly different grey uniform standing at the front of a classroom clutching a schoolbag, classmates smiling at her",
+  "club_president": "a confident student in a blazer and trousers with a megaphone and a club sash rallying members with one fist raised, framed from the waist up, colourful club banners behind",
+  "rooftop_promise": "two students linking little fingers on a school rooftop at sunset, a soft thread of gold light tying their hands",
+  "rival_turned_friend": "a tall confident male student of eighteen with spiky dark hair and a plaster on his cheek, academy jacket slung over one shoulder, grinning and holding out a fist for a fist bump, a wooden practice sword strapped to his back, on a school rooftop at sunset with a chain-link fence behind him",
+  "power_of_friendship": "a circle of students' hands stacked together in the centre, a burst of warm golden light shining up between their fingers",
+  "class_3b_homeroom": "a sunlit classroom with rows of wooden desks, a blank chalkboard with chalk drawings of stars, bags and jackets left on chairs, cherry blossom at the open window",
+  "all_together_now": "a whole class of students charging forward down a school corridor together shouting, wreathed in golden light, blazers flying",
+  "defence_force_cadet": "a young cadet in a white-and-gold academy defence uniform and beret saluting on the city wall at dawn, a signal lamp at his belt",
+  "light_signal": "a signal lamp on the city wall flashing a bright beam of dawn-coloured light into a dark sky",
+  "beam_of_dawn": "a blazing lance of rose-gold light fired from a distant city wall cutting across a dark sky and striking a huge shadowy monster in the chest, seen from far away, no people in the foreground",
+  "patrol_mech": "a squat two-legged patrol robot in white and gold with a single round blue lens and a searchlight, walking the city wall at dusk",
+  "dawn_vanguard": "a determined defence officer in white-and-gold armour over an academy uniform holding a tall shield of light on the wall, cape blowing",
+  "dawn_observatory": "a domed observatory on the academy hilltop with its roof open to a pink dawn sky, a great crystal lens gathering the first light",
+  "transformation_device": "a palm-sized crystal prism in a gold clasp held up in a raised fist, light bursting out of it in rays",
+  "first_year_runner": "an eager first-year student in a tracksuit crouched at the starting line of a running track, eyes fixed ahead",
+  "quick_pass": "a ball mid-flight between two running students on a sports field, a short streak of golden light behind it",
+  "warm_up": "students in tracksuits stretching in a row on a field at sunrise, breath steaming, soft gold light rising off them",
+  "track_captain": "a tall team captain with a captain's armband and a whistle sprinting round a track bend, leaving a streak of light",
+  "star_forward": "a powerful student athlete in a navy and gold team shirt leaping high to strike a ball, stadium lights flaring behind",
+  "school_stadium": "a floodlit school stadium at dusk with empty stands, banners in navy and gold, and a glowing pitch",
+  "final_whistle": "a team of students leaping and hugging in celebration under stadium lights as confetti falls",
+  "cadet_pilot": "a keen young pilot cadet in a flight suit and helmet under one arm, standing beside the leg of a training robot",
+  "training_frame": "a blocky rounded training robot in navy and gold with a wide single visor and padded armour, kneeling in a hangar bay",
+  "hangar_mechanic": "a cheerful mechanic student in a jumpsuit and cap sliding out from under a robot's foot on a creeper board, spanner in hand",
+  "assault_frame": "a heavy broad-shouldered combat robot in dark navy with gold trim, a wide single visor and a huge armoured gauntlet, striding out of a hangar",
+  "ace_pilot": "a cool confident pilot with a scarf and mirrored visor sitting on the shoulder of her robot, arms folded",
+  "mecha_hangar": "a cavernous school robot hangar with gantries, cranes and three robots in maintenance bays, sunlight through high windows",
+  "hikari_prime": "a towering sleek white-and-gold guardian robot with a glowing lantern-like core in its chest, a ring of light behind its head and broad shield-like shoulder plates, standing in dawn light",
+  "launch_sequence": "a robot rising on a launch platform through opening roof doors, steam and warning lights, crew waving it off",
+  "deja_vu_girl": "a puzzled student pausing mid-step in a corridor, a faint identical afterimage of herself a pace ahead doing the same thing",
+  "clockwork_cat": "a sleek brass clockwork cat with visible gears, a winding key on its back and glowing blue eyes, mid-pounce on a clock tower ledge",
+  "hourglass_flip": "a hand turning over a glowing hourglass, the sand flowing upward",
+  "loop_knight": "a student in old-fashioned drama-club knight armour with a wooden shield, standing up again with a wry smile as a clock ring of light resets around him",
+  "clock_tower_keeper": "an elderly caretaker in a waistcoat with a ring of keys and an oil can standing among the huge turning gears inside a clock tower",
+  "old_clock_tower": "a tall old brick school clock tower at twilight, its lit clock face showing hands running backward, birds circling",
+  "one_more_time": "a fallen student being pulled back to his feet as shattered pieces of a scene fly backward into place around him, clock hands of light spinning in reverse",
+  "hall_monitor": "a brisk student with a hall monitor sash and a clipboard holding up a hand to stop someone in a corridor",
+  "late_slip": "a small official paper slip stamped with a red mark fluttering down onto a late student's desk",
+  "strict_prefect": "a tall stern prefect with an armband and a wooden pointer standing squarely in a doorway, glasses glinting",
+  "stern_lecture": "a prefect in a long blazer and trousers wagging a finger at a slumped dazed student, spiral dizzy marks of grey light over his head, both framed from the waist up in a school corridor",
+  "committee_enforcer": "a big broad-shouldered committee member in a perfectly buttoned uniform with a black-and-white armband, cracking his knuckles calmly",
+  "disciplinary_office": "a tidy severe office with a heavy desk, a tall filing cabinet, a ticking wall clock and one hard chair facing the desk",
+  "school_lockdown": "steel shutters slamming down over school windows and gates at once, red warning lamps turning, grey seals of light on every door",
+  "psychic_novice": "a small first-year squeezing his eyes shut in concentration, a pencil wobbling an inch above his desk",
+  "spoon_bender": "a grinning student holding up a spoon that is bending itself into a knot, more bent cutlery floating behind her",
+  "mind_over_matter": "a heavy armoured fist stopped in mid-air an inch from a student's calm raised palm, rings of violet light between them",
+  "mind_reader": "a soft-spoken student with closed eyes and two fingers at her temple, faint glowing thought-bubbles of other people drifting toward her",
+  "telekinetic_senior": "a tall senior student with arms spread lifting desks, lockers and a vending machine into the air around him in violet light",
+  "psychic_research_club": "a dim after-school club room with blackout curtains, a round table with candles and a crystal ball, star charts and zener symbol posters without words",
+  "psychic_storm": "a whirlwind of violet lightning and flying books, chairs and papers tearing through a school courtyard at night",
+  "council_treasurer": "a neat small student with an abacus and a cash box counting coins at a council desk, sleeve garters on",
+  "council_secretary": "a brisk student with a ponytail and a stack of folders taking notes on a clipboard at the council table",
+  "motion_carried": "a row of raised hands at a council table as a gavel strikes, a ring of golden light spreading from the blow",
+  "council_vice_president": "a tall reserved student with a gold council armband standing guard at the president's shoulder, arms behind his back",
+  "council_auditor": "a sharp-eyed student in a waistcoat running a finger down a long ledger scroll, a monocle of light over one eye",
+  "council_room": "a grand student council room with a long polished table, high-backed chairs, tall arched windows and navy and gold banners",
+  "unanimous_vote": "every council member standing with one hand raised at the long table, a crown of golden light forming above the head chair",
+  "first_year_pawn": "a small determined first-year student carrying a wooden practice spear twice his height, standing on a glowing square of a board-patterned floor",
+  "lance_runner": "a swift student dashing straight forward along a glowing line on a board-patterned floor with a long practice lance levelled",
+  "knights_leap": "a student in a blazer and trousers vaulting in an L-shaped arc high over a glowing board-patterned floor, a horse-head crest of light above him, framed from the waist up",
+  "silver_general": "a composed senior student in a silver-trimmed kendo breastplate over uniform, holding a silver war fan, standing guard on a glowing board square",
+  "shogi_club_room": "a quiet tatami club room with low wooden game boards and five-sided wooden pieces, afternoon sun through paper screens",
+  "endgame_study": "a student studying a game board late at night under a desk lamp, glowing lines of possible moves branching above the pieces",
+  "opening_move": "a hand placing the first five-sided wooden piece on an empty board with a sharp click, a ripple of light crossing the grid"
+ },
+ "relics": {
+  "relic_wardens_bookmark": "a long silk bookmark with a brass key charm and a glowing brush-written seal mark",
+  "relic_class_ribbon": "a red class ribbon tied in a bow with a tiny gold star pin, threads of warm light trailing from its ends",
+  "relic_dawn_gate_crystal": "a rose-gold crystal prism in a gold clasp glowing like a sunrise",
+  "relic_lucky_wristband": "a striped navy and gold sports wristband with a small four-leaf charm, sparkling",
+  "relic_club_wrench": "a big well-used steel wrench with a navy and gold grip tape and a club sticker shaped like a gear",
+  "relic_stopped_watch": "an old brass pocket watch with a cracked glass, its hands stopped, faint blue light leaking from the crack",
+  "relic_black_book": "a small black notebook with a ribbon marker and a silver pen clipped to it, a grey seal glowing on the cover",
+  "relic_bent_spoon": "a silver spoon bent into a spiral, floating in a faint violet glow",
+  "relic_council_gavel": "a polished wooden gavel with a gold band on its block, wrapped in golden light",
+  "relic_folding_shogi_board": "a small folding wooden game board with a few five-sided wooden pieces, one glowing gold"
+ }
+}

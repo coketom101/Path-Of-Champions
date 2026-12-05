@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 15: the last four champions for The Gaslit Veil (ten in all, Thomas 2026-12-05).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch15.json. No engine changes.
 
   Aisling, the Keening Banshee (Wail: when I die, deal 1 to all enemies).

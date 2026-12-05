@@ -1,6 +1,6 @@
 """Worlds Beyond, batch 16: four more champions for The Gilded Necropolis (toward ten, Thomas 2026-12-05).
-All original characters (invented names, no real gods or pharaohs); public-domain museum art only
-(tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and writes content/packs/beyond/<kind>/beyond_batch16.json.
+All original characters (invented names, no real gods or pharaohs); themed AI art
+(tools/art/themed_looks/). Builds on tools/beyond_batch1.py and writes content/packs/beyond/<kind>/beyond_batch16.json.
 No engine changes.
 
   Mereku, the Jar-Keeper (Canopic: when I die, create a Canopic Jar in hand, a 0-cost spell that grants +2|+1).

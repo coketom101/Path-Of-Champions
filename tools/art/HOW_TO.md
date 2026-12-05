@@ -43,6 +43,18 @@ python tools/art/generate_art.py --backend openai --sample 10 --dry-run   (list 
 - A refused key or an empty account stops the run at once, so you are never charged for a run of failures. Busy answers are retried with growing waits.
 - Pictures you already have (in any format) are skipped, the same as with ComfyUI. `--redo <id>` replaces one.
 
+### Big runs: openai_batch.py (parallel, with a spending cap)
+- `python tools/art/openai_batch.py --csv tools/art/art_list/art_list.csv --out <folder> --ids-file ids.txt --quality medium --cap 30`
+  makes six pictures side by side, writes `<folder>/<kind>/<id>.jpg` and adds one line per picture (with its real cost from
+  the API's token count) to a ledger. It stops before the ledger total passes `--cap` dollars and skips pictures the ledger
+  already has (`--redo` to remake them, `--dry-run` to see what would be made).
+- Measured prices (gpt-image-2.6-flare, Dec 2026): card 896x1152 high about $0.042, medium $0.035; square 1024 medium
+  $0.044, low $0.025.
+- Themed sets: the Worlds Beyond pack and boss loot take their prompts from `tools/art/themed_looks/*.json` (a look per
+  champion form, a subject per card and relic, the set's theme and style) and star power emblems from
+  `tools/art/themed_star_motifs.json`. Add a row there for every new card in those sets.
+- Then shrink into the game with `python tools/art/shrink_art.py <folder> --ids a,b --redo`.
+
 ## 3. See it in the game
 
 Go to Settings > Art > **Reload art** (or restart the game). Settings > Art also shows how many pictures were found and opens the folder.

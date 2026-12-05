@@ -1534,11 +1534,13 @@ static func clear_art_cache():
 	_focus.clear()
 
 # ---------- saved thumbnails (user://art_thumbs) ----------
-# Named after the picture's path, size and change time, so a changed picture gets a new thumbnail.
+# Named after the picture's path, size and change time, so a changed picture gets a new thumbnail. Imported pictures
+# (phones) have no file to stamp, so they carry the game version: a new build that replaces pictures (the themed art
+# of 2026-12-05 did) makes new thumbnails instead of showing the old ones.
 static var _stamps = {}
 static func _thumb_path(path, tier) -> String:
 	if not _stamps.has(path):
-		var stamp = "imported"
+		var stamp = "imported_" + str(ProjectSettings.get_setting("application/config/version", ""))
 		if FileAccess.file_exists(path):
 			stamp = "%d_%d" % [FileAccess.get_modified_time(path), FileAccess.get_size(path)]
 		_stamps[path] = stamp

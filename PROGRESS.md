@@ -1085,6 +1085,34 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   Tests: tests/suites/worlds_beyond16.gd, worlds_beyond17.gd. Gotcha: the champion() level-5 card and the fourth
   extra_items card must be units (they get unit items).
 
+## Themed AI art for Worlds Beyond and boss loot (2026-12-05, branch claude/project-thread-hge5id)
+- Thomas raised the art budget to $50 and asked for every royalty-free/museum picture to be replaced with AI art that
+  fits each set's theme while keeping the game's look. All 1,042 pictures are new: 602 Worlds Beyond cards (every
+  champion form, follower, spell, landmark and token), 60 Worlds Beyond relics, 360 Worlds Beyond star power icons (were
+  drawn placeholders), the 18 boss loot cards, Pit Hunter's Fang and Treasure Hunter's Hook.
+- Styles: The Starfall alien science-fantasy (crashed sky-ship, bioluminescent teal/violet), The Moonward Isles feudal
+  samurai/shinobi/spirits under moonlight, Hikari Academy anime (a modern magic academy, adult students), The Ashfall
+  Frontier weird west under volcanic ash, The Gaslit Veil gothic horror (fog, sickly gaslight), The Gilded Necropolis an
+  invented tomb kingdom (gold, lapis, torchlit halls). All share the dark painted lighting. Thomas approved a 12-picture
+  test sheet first. Every look is hand-written per card from its name and text (tools/art/themed_looks/<set>.json,
+  boss_loot.json; star emblems tools/art/themed_star_motifs.json) and kept original: no franchise lookalikes (seal-card
+  magical girl, silver/red giant hero, famous robots, deerstalker detective, flat-head neck-bolt monster were steered
+  away from in the wording).
+- Tools: tools/art/openai_batch.py (parallel generation with a dollar --cap and a ledger of each picture's real cost),
+  make_art_list.py reads the themed looks and builds star power emblem prompts (motif + effect cue + rim by star tier),
+  tools/art/themed_cards_shot.gd screenshots the real Cards library per set. Every contact sheet was checked by eye;
+  20 pictures were remade (wrong framing, people in relic icons, a figure that leaned towards a known anime hero, four
+  prompts the image filter refused). Spend: $35.60 of the $50 cap (ledger
+  /mnt/project-files/art/openai_run/themed_ledger.jsonl, spend_log.csv).
+- Removed: tools/art/beyond_art.py/.json, boss_loot_art.py/.json, art/LICENSES_BEYOND.md, LICENSES_BOSS_LOOT.md and
+  assets/credits/art_*.json (the Credits screen now says every picture was made for the game; it still lists found
+  art if a future art_*.json appears). Pack description updated.
+- Phones: thumbnails of imported pictures (no file to stamp) now carry the game version in their cache name, so a new
+  build that replaces pictures makes new thumbnails instead of showing the old museum ones.
+- Tests: tests/test_themed_art.py (a look for every card/relic/loot id, looks name only real content, star emblem
+  prompts and icons, no museum tools/credits left, openai_batch dry run skips ledgered pictures),
+  tests/suites/themed_art.gd (loot pictures, phone thumbnail stamp), worlds_beyond.gd art/credits tests rewritten.
+
 ## Boss loot, relic sets, signature relic slot and Journey stories (2026-12-05, branch claude/project-thread-1skip3)
 - Boss loot: 18 legendary boss-only cards (2 per region, tools/boss_loot_batch1.py -> content/base/cards/boss_loot.json,
   card field `loot: true`). Every boss carries one under its deck (Combat side "bottom": appended after the shuffle, so it

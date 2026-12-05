@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 8: three more champions for The Moonward Isles (toward ten, Thomas 2026-12-05).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch8.json. No engine changes.
 
   Sumi, the Ink Sage (Inked: grows each time you cast a spell; spells paint Ink Sketches).
