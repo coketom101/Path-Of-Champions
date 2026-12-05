@@ -1499,3 +1499,26 @@ and icons; nothing copied.
 - Engine: draw takes "unless_in_hand" (with "champion": true the draw is skipped while a champion is in hand).
 - Tests: tests/suites/champion_in_hand.gd (draws the champion, no second copy, once per battle, every bundled
   champion gets it at level 15 and it works with its own starting deck, the level screen names it).
+- Balance (tools/simulate_adventure.gd, level 10, 0 stars, enemy=weaker, 12 runs per champion, with the reward against
+  without): Frostmere Crossing 73% -> 72% (39 champions), Crown of Ash 64% -> 71% (130), The Blood Pits 47% -> 50%
+  (130). A few points, no enemy tuning. One icon was generated for the power (4 cents, in the spend log).
+
+## Shop wares fit one page (polish thread, 2026-12-05)
+- Thomas sent a 0.35 phone screenshot: a shop with eight wares (four cards, two powers, an item, a two-version
+  upgrade) ran off the right edge of the screen and took Leave shop with it. PR 105 had made the wares wrap; he asked
+  for everything on one page.
+- AdventureScreens._fit_wares builds the shelf as one row and measures the row's own minimum size: full size if it
+  fits, else the largest size between 1 and WARE_SCALE_MIN (0.55) that fits ware_room() (width of the shelf, and the
+  page height left after the title bar, one row of removal chips and Leave shop). Cards, version cards, item icons,
+  gaps and price chips (coin and number only when small) all follow the size. If the wares would be smaller than
+  0.85 the run panel is put away and the shelf takes its width (not in the guided adventure, whose coach lives
+  there). A shelf too full even at the smallest size wraps.
+- Removal chips now pop up the card itself on hover or long press (they used to write to the run panel's Details).
+- Measured sizes: Thomas's shop at his screen (1433x800 layout) 0.87; nine wares 0.76 there and 0.66 at 1280x800; the
+  usual six wares 1.0 at 1280 and on a 20:9 phone.
+- Godot notes: a wrapping Label reports one word per line until it has a width, and Label.set_autowrap_mode does not
+  refresh the cached minimum size, so _settle_labels gives labels their column width and calls
+  update_minimum_size() before the row is measured.
+- tools/shop_check.gd takes wares=C,P,I,U and checks that every ware is on the page without scrolling; tests in
+  tests/suites/fullscreen_map_pan.gd (test_shop_wares_fit_one_page).
+

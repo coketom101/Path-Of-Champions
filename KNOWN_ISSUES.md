@@ -269,6 +269,7 @@
 - Other screens than the battle keep the layout they were built with when the window changes shape while they are
   open; containers reflow, but anything sized once (a few fixed-width panels) only catches up on the next screen.
 - The map's zoom and place are kept while the game runs, not saved with the adventure.
-- Shop at 1280 wide: six wares with a two-version upgrade wrap onto a second row, so the removal list starts below the
-  fold (scroll the shelf); Leave shop is always visible.
+- Shop: with many wares (eight or nine) on a 1280 wide screen the cards are drawn at about two thirds size so the
+  row fits; hover or long press shows the card large. The run panel (deck list, powers) is hidden in the shop when the
+  wares need its width.
 

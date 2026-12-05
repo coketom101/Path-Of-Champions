@@ -821,23 +821,24 @@ func _on_give_up():
 	ui.show_run()
 
 # An item offer: the card as it would look with the item, with the item's name and text above it.
-func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable"):
+func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable", icon_side = 72):
 	var it = db().items[item_id]
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
 	parent.add_child(col)
-	item_icon(col, item_id, 72)
+	item_icon(col, item_id, icon_side)
 	var title = ui._add_label(col, it["name"].to_upper(), 14)
 	UITheme.heading(title, 14, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 2, 800)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var sub = ui._add_label(col, it["text"], 12, UITheme.DIM)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.custom_minimum_size.x = card_size.x
+	sub.custom_minimum_size.x = max(card_size.x, 110.0)   # a small card keeps readable lines of text above it
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var preview = db().with_item(card_id, item_id)
 	var shown = preview if preview != "" else card_id
 	var detail = "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown)]
 	var b = ui._card_widget(col, ui._card_info(shown), mark, card_size, false, on_press, detail)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER   # the card keeps its shape when the text above it is wider
 	_hover(b, detail)
 	return b
 
@@ -877,11 +878,11 @@ func _on_reward(i):
 # An upgrade offer: one framed group per card with each upgraded version side by side; clicking a version takes it.
 # Returns the first version's card (the reward reveal flips it).
 const UPGRADE_CARD = Vector2(150, 210)
-func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE_CARD, can = true):
+func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE_CARD, can = true, icon_side = 72):
 	var versions = AdventureRunScript.upgrade_versions(option)
 	if versions.size() <= 1:
 		var press = on_pick.bind(0) if on_pick.is_valid() else _on_reward.bind(i)
-		return _item_offer(parent, versions[0], option["card"], press, card_size if on_pick.is_valid() else Vector2(204, 286), "playable" if can else "none")
+		return _item_offer(parent, versions[0], option["card"], press, card_size if on_pick.is_valid() else Vector2(204, 286), "playable" if can else "none", icon_side)
 	var panel = PanelContainer.new()
 	panel.name = "UpgradeChoice"
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
@@ -892,6 +893,8 @@ func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE
 	var title = ui._add_label(col, db().cards.get(option["card"], {}).get("name", "Card").to_upper(), 14)
 	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.custom_minimum_size.x = card_size.x * 2   # a long card name wraps between words, not wider than its versions
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD
 	var sub = ui._add_label(col, "Choose one version", 12, UITheme.DIM)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row = HBoxContainer.new()
@@ -900,7 +903,7 @@ func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE
 	var first = null
 	for v in range(versions.size()):
 		var press = on_pick.bind(v) if on_pick.is_valid() else _on_upgrade.bind(i, v)
-		var b = _item_offer(row, versions[v], option["card"], press, card_size, "playable" if can else "none")
+		var b = _item_offer(row, versions[v], option["card"], press, card_size, "playable" if can else "none", icon_side)
 		b.name = "Version%d" % v
 		if not can:
 			b.dim = true
@@ -948,39 +951,16 @@ func show_shop():
 	ware_box.add_theme_constant_override("separation", 8)
 	counter.add_child(ware_box)
 	ware_box.add_child(UITheme.SectionTitle.new("For sale", str(offer["items"].filter(func(x): return not x["sold"]).size())))
-	# a flow, not a row: six wares with a two-version upgrade among them are wider than a 1280 screen's column,
-	# and a row that cannot wrap pushed the run panel and the right end of the page off the screen
-	var row = HFlowContainer.new()
-	row.name = "Wares"
-	row.alignment = FlowContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("h_separation", 22)
-	row.add_theme_constant_override("v_separation", 12)
-	ware_box.add_child(row)
-	for i in range(offer["items"].size()):
-		var item = offer["items"][i]
-		var why = run().why_cannot_buy(i)
-		var price = "SOLD" if item["sold"] else "%d gold" % item["price"]
-		var is_card = item["kind"] == "card"
-		var col = VBoxContainer.new()
-		row.add_child(col)
-		var b
-		if item["kind"] == "upgrade":
-			b = _upgrade_offer(col, item, i, _on_buy_version.bind(i), Vector2(120, 168), why == "")
-		elif item["kind"] == "item":
-			b = _item_offer(col, item["id"], item["card"], _on_buy.bind(i), Vector2(150, 210), "playable" if why == "" else "none")
-		else:
-			# Same header height as an item offer, so every card in the row lines up.
-			var head = ui._add_label(col, ("CARD" if is_card else "POWER"), 14)
-			UITheme.heading(head, 14, UITheme.FAINT, 2, 800)
-			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			ui._add_label(col, " ", 12)
-			var info = ui._card_info(item["id"]) if is_card else power_info(item["id"])
-			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
-			b = ui._card_widget(col, info, "playable" if why == "" else "none", Vector2(150, 210), false, _on_buy.bind(i), detail)
-			_hover(b, detail)
-		col.add_child(_price_chip(price.to_upper(), why == "", item["sold"]))
-		if why != "":
-			b.dim = true
+	# Everything for sale fits on one page (Thomas, 0.35: eight wares ran off the right edge of his phone and took
+	# Leave shop with them). The wares are made as large as the room allows; when that would leave them small, the
+	# run panel gives its width to the shelf (the title bar keeps the run's numbers, the removal list names the deck).
+	var side_panel = parts[1].get_parent()
+	var fit = _fit_wares(ware_box, offer, ware_room(true))
+	if fit[1] < WARE_PANEL_SCALE and not run().state.has("guided"):   # the guided adventure's coach lives in that panel
+		_drop_wares(fit[0])
+		side_panel.visible = false
+		fit = _fit_wares(ware_box, offer, ware_room(false))
+	ware_scale = fit[1]
 	var removed = offer["removed"]
 	main.add_child(UITheme.SectionTitle.new("Card removal: already used here" if removed else
 		"Remove a card for %d gold" % offer["removal_price"]))
@@ -997,8 +977,140 @@ func show_shop():
 			var b = ui._add_button(flow, "%s  x%d" % [db().cards[deck[i]]["name"], deck.count(deck[i])], _on_remove.bind(i))
 			UITheme.chip(b, false)
 			b.disabled = run().why_cannot_remove(i) != ""
-			_hover(b, CardView.card_info(db(), deck[i]))
+			# the card itself pops up beside the chip, as for the wares (the Details panel may be put away)
+			b.mouse_entered.connect(ui._show_inspect.bind(CardView.card_info(db(), deck[i]), b, ui._card_info(deck[i])))
+			b.mouse_exited.connect(ui._hide_inspect)
 	ui.render_count += 1
+
+const WARE_CARD = Vector2(150, 210)      # a card or power for sale at full size
+const WARE_VERSION = Vector2(120, 168)   # each card of an upgrade offer
+const WARE_SCALE_MIN = 0.55
+const WARE_PANEL_SCALE = 0.85            # wares smaller than this: the run panel makes room for them
+const WARE_PAGE_REST = 305               # the shop page's height around the wares (title bar, titles, one row of
+                                         # removal chips, Leave shop), without the screen's edge margins
+var ware_scale = 1.0                     # the size the shop's wares were last drawn at (tests and tools read it)
+
+# The room the wares have: Vector2(width, height) of the shelf, with or without the run panel beside it.
+func ware_room(with_panel) -> Vector2:
+	var m = ui.edge_margins
+	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
+	var w = ui._content_w() - UITheme.glass().get_minimum_size().x - ((270 + 14) if with_panel else 0)
+	var h = page_h - m[1] - m[3] - WARE_PAGE_REST - (26 if ui.message != "" else 0)
+	return Vector2(max(w, 200.0), max(h, 200.0))
+
+func _drop_wares(row):
+	if row != null and is_instance_valid(row):
+		if row.get_parent() != null:
+			row.get_parent().remove_child(row)
+		row.queue_free()
+
+# Builds the wares at the largest size (1 down to WARE_SCALE_MIN) at which one row fits `room`; if even the smallest
+# is too wide, the row wraps. Returns [the row, the scale]. The row's own minimum size is the measure, so the fit
+# follows whatever is for sale (cards, powers, items, upgrades with one or two versions).
+func _fit_wares(parent, offer, room) -> Array:
+	var row = _build_wares(parent, offer, 1.0, false)
+	var full = row.get_combined_minimum_size()
+	if full.x <= room.x and full.y <= room.y:
+		return [row, 1.0]
+	_drop_wares(row)
+	row = _build_wares(parent, offer, WARE_SCALE_MIN, false)
+	var least = row.get_combined_minimum_size()
+	if least.x > room.x:
+		_drop_wares(row)
+		return [_build_wares(parent, offer, WARE_SCALE_MIN, true), WARE_SCALE_MIN]
+	# the size grows about evenly between the two measured scales: take the scale that just fits, then check it
+	var s = 1.0
+	for axis in [0, 1]:
+		var per = (full[axis] - least[axis]) / (1.0 - WARE_SCALE_MIN)
+		if full[axis] > room[axis] and per > 0.0:
+			s = min(s, WARE_SCALE_MIN + (room[axis] - least[axis]) / per)
+	s = clamp(snappedf(s - 0.005, 0.01), WARE_SCALE_MIN, 1.0)
+	while s > WARE_SCALE_MIN:
+		_drop_wares(row)
+		row = _build_wares(parent, offer, s, false)
+		var need = row.get_combined_minimum_size()
+		if need.x <= room.x and need.y <= room.y + 1.0:
+			return [row, s]
+		s = max(WARE_SCALE_MIN, s - 0.04)
+	_drop_wares(row)
+	return [_build_wares(parent, offer, WARE_SCALE_MIN, false), WARE_SCALE_MIN]
+
+func _build_wares(parent, offer, scale, wrap):
+	var row = HFlowContainer.new() if wrap else HBoxContainer.new()
+	row.name = "Wares"
+	row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
+	var gap = int(round(lerp(8.0, 22.0, inverse_lerp(WARE_SCALE_MIN, 1.0, scale))))
+	if wrap:
+		row.add_theme_constant_override("h_separation", gap)
+		row.add_theme_constant_override("v_separation", 12)
+	else:
+		row.add_theme_constant_override("separation", gap)
+	parent.add_child(row)
+	var card = (WARE_CARD * scale).round()
+	var version = (WARE_VERSION * scale).round()
+	var icon = int(round(72 * scale))
+	var short_price = scale < 0.9   # a narrow ware shows the coin and the number only
+	for i in range(offer["items"].size()):
+		var item = offer["items"][i]
+		var why = run().why_cannot_buy(i)
+		var price = "SOLD" if item["sold"] else (str(int(item["price"])) if short_price else "%d gold" % item["price"])
+		var is_card = item["kind"] == "card"
+		var col = VBoxContainer.new()
+		col.name = "Ware%d" % i
+		row.add_child(col)
+		var b
+		if item["kind"] == "upgrade":
+			b = _upgrade_offer(col, item, i, _on_buy_version.bind(i), version, why == "", icon)
+		elif item["kind"] == "item":
+			b = _item_offer(col, item["id"], item["card"], _on_buy.bind(i), card, "playable" if why == "" else "none", icon)
+		else:
+			# Same header height as an item offer, so every card in the row lines up.
+			var head = ui._add_label(col, ("CARD" if is_card else "POWER"), 14)
+			UITheme.heading(head, 14, UITheme.FAINT, 2, 800)
+			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			if scale >= 0.9:
+				ui._add_label(col, " ", 12)
+			var info = ui._card_info(item["id"]) if is_card else power_info(item["id"])
+			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
+			b = ui._card_widget(col, info, "playable" if why == "" else "none", card, false, _on_buy.bind(i), detail)
+			_hover(b, detail)
+		col.add_child(_price_chip(price.to_upper(), why == "", item["sold"]))
+		if why != "":
+			b.dim = true
+	_settle_labels(row)
+	return row
+
+# A wrapping label only knows its height once it has a width, and before the first layout it has none (it would
+# report one word per line). Gives every wrapping label under `node` the width its column will have, so the row's
+# minimum size can be measured at once. Returns the width of `node` with those labels left out.
+func _settle_labels(node) -> float:
+	var own = node.custom_minimum_size.x
+	if node is Label and node.autowrap_mode != TextServer.AUTOWRAP_OFF:
+		return own
+	if not (node is Container):
+		if node is Label:
+			node.update_minimum_size()   # turning wrapping off (UITheme.heading) leaves the old size cached
+		return max(own, node.get_combined_minimum_size().x)
+	var widest = 0.0
+	var total = 0.0
+	var count = 0
+	for c in node.get_children():
+		if not (c is Control) or not c.visible:
+			continue
+		var w = _settle_labels(c)
+		widest = max(widest, w)
+		total += w
+		count += 1
+	var inner = widest
+	if node is HBoxContainer:
+		inner = total + node.get_theme_constant("separation") * max(0, count - 1)
+	for c in node.get_children():
+		if c is Label and c.autowrap_mode != TextServer.AUTOWRAP_OFF:
+			c.size.x = max(c.custom_minimum_size.x, inner, 40.0)
+			c.update_minimum_size()
+	if node is PanelContainer:
+		inner += node.get_theme_stylebox("panel").get_minimum_size().x
+	return max(own, inner)
 
 # A price under a ware: a gold coin and the price in a dark capsule (faint when it cannot be bought, SOLD when gone).
 func _price_chip(text, can_buy, sold):

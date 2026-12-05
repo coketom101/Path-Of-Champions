@@ -228,7 +228,62 @@ func test_shop_leave_button_is_pinned():
 		check(scroll.find_child("ShopCounter", true, false) != null and scroll.find_child("RemovalList", true, false) != null, "the wares and the removal list scroll together")
 		check(scroll.get_parent() == leave.get_parent().get_parent() and leave.get_parent().get_index() > scroll.get_index(), "and Leave sits right under them")
 		check(scroll.find_child("RemovalList", true, false).get_child_count() >= 50, "however long the list is")
-		check(scroll.find_child("Wares", true, false) is HFlowContainer, "the wares wrap instead of making the page wider than the screen")
+		var shelf = scroll.find_child("Wares", true, false)
+		check(shelf != null and shelf.get_child_count() == ui.run.state["offer"]["items"].size(), "every ware is on the shelf")
 		leave.pressed.emit()
 		check(ui.run.state["status"] != "shop", "Leave shop leaves")
+	completed = true
+
+func _shop(ui, cards, powers, items, upgrades):
+	ui.run.state["offer"] = ui.run._make_shop({"cards": cards, "powers": powers, "items": items, "upgrades": upgrades})
+	ui.show_run()
+	return ui.screen_root.find_children("Wares", "", true, false)[-1]
+
+func test_shop_wares_fit_one_page():
+	# Thomas (0.35, phone): eight wares ran off the right edge of the screen and took Leave shop with them. The
+	# wares are sized so one row fits the shelf (tools/shop_check.gd checks the real layout at phone and PC sizes).
+	SaveSystem.new("user://test_adv_profiles").delete_run("default")
+	var ui = runner.make_adventure_ui()
+	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 317)
+	ui.screenshot_setup("shop")
+	var screens = ui.adventure_ui
+	var with_panel = screens.ware_room(true)
+	var without = screens.ware_room(false)
+	check(without.x == with_panel.x + 284 and with_panel.x < ui._content_w() and with_panel.y > 300 and with_panel.y < 600,
+		"the shelf's room: %s beside the run panel, %s without it" % [with_panel, without])
+	# a small shop: full size, the run panel stays
+	var row = _shop(ui, 2, 1, 0, 0)
+	var panel = ui.screen_root.find_children("RunPanel", "", true, false)[-1]
+	check(row.get_child_count() == 3 and screens.ware_scale == 1.0 and panel.visible, "three wares are full size beside the run panel")
+	check(row.get_combined_minimum_size().x <= with_panel.x, "and fit the shelf")
+	# a big shop: one row that fits, smaller wares, the run panel makes room
+	row = _shop(ui, 5, 2, 1, 1)
+	panel = ui.screen_root.find_children("RunPanel", "", true, false)[-1]
+	var n = ui.run.state["offer"]["items"].size()
+	check(n >= 8 and row.get_child_count() == n, "a big shop shows all %d wares" % n)
+	check(not panel.visible, "the run panel makes room for them")
+	check(screens.ware_scale < 1.0 and screens.ware_scale >= screens.WARE_SCALE_MIN, "they are drawn smaller (%.2f)" % screens.ware_scale)
+	var need = row.get_combined_minimum_size()
+	check(row is HFlowContainer or (need.x <= without.x and need.y <= without.y + 1), "and the row fits the page (%s in %s)" % [need, without])
+	check(row.find_children("Price", "", true, false).size() == n, "each with its price")
+	var short = row.find_children("Price", "", true, false)[0].find_children("*", "Label", true, false)[0].text
+	check(not short.contains("GOLD"), "a small ware's price is the coin and the number (%s)" % short)
+	# far too many wares for one row: they wrap, nothing is pushed off the page
+	row = _shop(ui, 14, 2, 1, 1)
+	check(row is HFlowContainer and screens.ware_scale == screens.WARE_SCALE_MIN, "a shelf too full for one row wraps at the smallest size")
+	# the guided adventure keeps its coach panel
+	ui.run.state["guided"] = {}
+	row = _shop(ui, 5, 2, 1, 1)
+	panel = ui.screen_root.find_children("RunPanel", "", true, false)[-1]
+	check(panel.visible and row.get_child_count() == ui.run.state["offer"]["items"].size(), "a guided run keeps the run panel and still shows every ware")
+	ui.run.state.erase("guided")
+	# buying still works on the fitted shelf
+	row = _shop(ui, 5, 2, 1, 1)
+	ui.run.state["gold"] = 500
+	var deck = ui.run.state["deck"].size()
+	screens._on_buy(0)
+	check(ui.run.state["deck"].size() == deck + 1 and ui.run.state["offer"]["items"][0]["sold"], "a ware can be bought")
+	var leave = ui.screen_root.find_children("LeaveShop", "", true, false)[-1]
+	leave.pressed.emit()
+	check(ui.run.state["status"] != "shop", "and Leave shop leaves")
 	completed = true
