@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "astra_torment:champ_sorrowyn",
+      "name": "Lady Sorrowyn",
+      "card": "astra_torment:sorrowyn",
+      "region": "Reign of Torment",
+      "homeland": "The Hall of Lament",
+      "description": "Lady Sorrowyn keeps the court's sorrows in glass vials along the walls of her hall. She never raises her voice. She only looks at her enemies until they let go of whatever they were holding, and then she keeps that too.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_torment:starter_sorrowyn",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_vial_of_tears",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:mourning_maid",
+        "astra_torment:sorrows_grasp"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:mourning_maid",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Mourning Maids start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:grief_hound"
+            ]
+          },
+          "text": "Add a Grief Hound to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:empty_hands",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Empty Hands start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_vial_of_tears"
+            ]
+          },
+          "text": "Unlock the Vial of Tears relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:tear_collector",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Tear Collectors start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:sorrowyn",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:sorrows_grasp",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sorrow's Grasps start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:veiled_weeper",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Veiled Weepers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:champ_casimir",
+      "name": "Casimir",
+      "card": "astra_torment:casimir",
+      "region": "Reign of Torment",
+      "homeland": "The Theatre of Strings",
+      "description": "Casimir's theatre has played the same show for three hundred years, and the cast is always new. He only borrows his actors, he says. They are always returned. Mostly in one piece.",
+      "playstyle": "tempo",
+      "themes": [
+        "removal",
+        "sacrifice"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "astra_torment:starter_casimir",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_gilded_crossbar",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:marionette",
+        "astra_torment:sever"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:marionette",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Marionettes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:ringmaster_of_chains"
+            ]
+          },
+          "text": "Add a Ringmaster of Chains to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:dance_puppet",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Dance, Puppets start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_gilded_crossbar"
+            ]
+          },
+          "text": "Unlock the Gilded Crossbar relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:hollow_jester",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Hollow Jesters start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:casimir",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:sever",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sever the Strings start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:crowd_pleaser",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Crowd-Pleasers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:champ_ysgarde",
+      "name": "Ysgarde",
+      "card": "astra_torment:ysgarde",
+      "region": "Reign of Torment",
+      "homeland": "The Hall of Grievances",
+      "description": "Queen Ysgarde remembers every slight. She keeps a ledger of them, written in the blood of whoever made the mistake of striking first. Attack her and she smiles: now she may answer.",
+      "playstyle": "midrange",
+      "themes": [
+        "sacrifice",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_torment:starter_ysgarde",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_ledger_of_slights",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:spiteful_page",
+        "astra_torment:open_the_gates"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:spiteful_page",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Spiteful Pages start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:vengeful_knight"
+            ]
+          },
+          "text": "Add a Vengeful Knight to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:open_the_gates",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Open the Gates start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_ledger_of_slights"
+            ]
+          },
+          "text": "Unlock the Ledger of Slights relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:thorn_crowned_guard",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Thorn-Crowned Guards start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:ysgarde",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:blood_price",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Blood Prices start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:bitter_courtier",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bitter Courtiers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:champ_grizelda",
+      "name": "Grizelda",
+      "card": "astra_torment:grizelda",
+      "region": "Reign of Torment",
+      "homeland": "The Bog of Black Candles",
+      "description": "Grizelda lives where the tyrant's road sinks into the bog, and every lord of the court has paid her for a curse at least once. Her hexes are patient. They wait in the cards you have not drawn yet.",
+      "playstyle": "control",
+      "themes": [
+        "engine",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_torment:starter_grizelda",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_black_candle",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:cauldron_imp",
+        "astra_torment:witch_light"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:cauldron_imp",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Cauldron Imps start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:coven_matron"
+            ]
+          },
+          "text": "Add a Coven Matron to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:evil_eye",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Evil Eyes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_black_candle"
+            ]
+          },
+          "text": "Unlock the Black Candle relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:hags_familiar",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Hag's Familiars start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:grizelda",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:witch_light",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Witch-Lights start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:crow_of_omens",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Crows of Omens start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:champ_brask",
+      "name": "Brask",
+      "card": "astra_torment:brask",
+      "region": "Reign of Torment",
+      "homeland": "The Tyrant's Scaffold",
+      "description": "Brask has never once swung his axe in anger. He waits until the end of the day, when the wounded are tired and the sentence is read, and then he does his work. He is very good at his work.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "astra_torment:starter_brask",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_torment:relic_executioners_hood",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_torment:axe_apprentice",
+        "astra_torment:notched_axe"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:axe_apprentice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Axe Apprentices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_torment:hooded_brute"
+            ]
+          },
+          "text": "Add a Hooded Brute to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:notched_axe",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Notched Axes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_torment:relic_executioners_hood"
+            ]
+          },
+          "text": "Unlock the Executioner's Hood relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:cell_torturer",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Cell Torturers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:brask",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:death_sentence",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Death Sentences start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_torment:headsmans_guard",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Headsman's Guards start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

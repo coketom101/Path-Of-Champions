@@ -1,0 +1,1713 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "astra_elight:celestine",
+      "name": "Mother Celestine",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "astra_elight:anoint"
+      ],
+      "abilities": [],
+      "text": "Level up: you have Anointed 6 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "anoints",
+        "at_least": 6,
+        "into": "astra_elight:celestine_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "astra_elight:celestine_2",
+      "name": "Mother Celestine, Voice of the Chrism",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "astra_elight:anoint"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "anoints",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the units in your hand +1|+1. Level up: you have Anointed 14 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "anoints",
+        "at_least": 14,
+        "into": "astra_elight:celestine_3"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "astra_elight:celestine_3",
+      "name": "Mother Celestine, the Living Altar",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "astra_elight:anoint",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "anoints",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the units in your hand +1|+1, and the costliest one costs 1 less.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "astra_elight:acolyte_of_oils",
+      "name": "Acolyte of Oils",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "astra_elight:anoint"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "astra_elight:chrism_bearer",
+      "name": "Chrism Bearer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "astra_elight:anoint"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "astra_elight:templar_of_the_vigil",
+      "name": "Templar of the Vigil",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 0,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the units in your hand +0|+1.",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "astra_elight:elder_of_the_order",
+      "name": "Elder of the Order",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "astra_elight:anoint",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "astra_elight:chrism_giant",
+      "name": "Chrism Giant",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "astra_elight:pour_the_oil",
+      "name": "Pour the Oil",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Grant the units in your hand +1|+1. Draw 1.",
+      "effects": [
+        {
+          "op": "buff_hand",
+          "cards": "hand_units",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "anoints",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "astra_elight:grand_reliquary",
+      "name": "Grand Reliquary",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Grant the costliest unit in your hand +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "anoints",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "astra_elight:holy_oil",
+      "name": "Holy Oil",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant the costliest unit in your hand +2|+2. Draw 1.",
+      "effects": [
+        {
+          "op": "buff_hand",
+          "cards": "costliest_hand_unit",
+          "power": 2,
+          "health": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "anoints",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "astra_elight:celestine",
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "astra_elight:aldwin",
+      "name": "Ser Aldwin",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "astra_elight:aegis",
+        "barrier"
+      ],
+      "abilities": [],
+      "text": "Level up: Barriers have broken 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "barriers_broken",
+        "at_least": 4,
+        "into": "astra_elight:aldwin_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "astra_elight:aldwin_2",
+      "name": "Ser Aldwin, Shield of the Order",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "astra_elight:aegis"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "astra_elight:aegis"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Your allies have Aegis. Round Start: Grant your weakest ally Barrier. Level up: Barriers have broken 10 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "barriers_broken",
+        "at_least": 10,
+        "into": "astra_elight:aldwin_3"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "astra_elight:aldwin_3",
+      "name": "Ser Aldwin, the Unbroken Wall",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "astra_elight:aegis",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "astra_elight:aegis"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Your allies have Aegis. Round Start: Grant me and your weakest ally Barrier.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "astra_elight:shieldbearer_squire",
+      "name": "Shieldbearer Squire",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "astra_elight:aegis",
+        "barrier"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "astra_elight:aegis_adept",
+      "name": "Aegis Adept",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest other ally Barrier.",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "astra_elight:bulwark_knight",
+      "name": "Bulwark Knight",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "astra_elight:aegis",
+        "barrier",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 205
+      }
+    },
+    {
+      "id": "astra_elight:holy_ward",
+      "name": "Holy Ward",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally Barrier this round. Draw 1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "astra_elight:shield_wall",
+      "name": "Shield Wall",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant your allies +0|+2 this round and your two weakest allies Barrier.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "weakest_ally",
+          "keyword": "barrier",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "weakest_other_ally",
+          "keyword": "barrier",
+          "duration": "permanent"
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "astra_elight:aegis_rampart",
+      "name": "Aegis Rampart",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Grant your strongest ally Barrier.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 205
+      }
+    },
+    {
+      "id": "astra_elight:paladin_of_the_aegis",
+      "name": "Paladin of the Aegis",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "astra_elight:aegis",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me Barrier.",
+      "art": {
+        "motif": "banner",
+        "hue": 210
+      }
+    },
+    {
+      "id": "astra_elight:raise_the_shield",
+      "name": "Raise the Shield",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "text": "Grant your allies Barrier this round.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "barrier",
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "astra_elight:aldwin",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "astra_elight:mirabel",
+      "name": "Sister Mirabel",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "astra_elight:vow"
+      ],
+      "abilities": [],
+      "text": "Level up: you have kept your Vow 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "vows_kept",
+        "at_least": 4,
+        "into": "astra_elight:mirabel_2"
+      },
+      "art": {
+        "motif": "lantern",
+        "hue": 35
+      }
+    },
+    {
+      "id": "astra_elight:mirabel_2",
+      "name": "Sister Mirabel, Who Gave Everything",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "astra_elight:vow"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If your hand has 2 or fewer cards, grant your allies +1|+1 this round and your hand costs 1 less. Level up: you have kept your Vow 12 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "vows_kept",
+        "at_least": 12,
+        "into": "astra_elight:mirabel_3"
+      },
+      "art": {
+        "motif": "lantern",
+        "hue": 35
+      }
+    },
+    {
+      "id": "astra_elight:mirabel_3",
+      "name": "Sister Mirabel, Saint of Empty Hands",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "astra_elight:vow",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If your hand has 2 or fewer cards, grant your allies +1|+1 this round, your hand costs 1 less and draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 35
+      }
+    },
+    {
+      "id": "astra_elight:barefoot_novice",
+      "name": "Barefoot Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "astra_elight:vow"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "lantern",
+        "hue": 35
+      }
+    },
+    {
+      "id": "astra_elight:beggar_pilgrim",
+      "name": "Beggar Pilgrim",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If your hand is empty, draw 1.",
+      "art": {
+        "motif": "lantern",
+        "hue": 40
+      }
+    },
+    {
+      "id": "astra_elight:almoner",
+      "name": "Almoner",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "astra_elight:vow",
+        "lifesteal"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "lantern",
+        "hue": 30
+      }
+    },
+    {
+      "id": "astra_elight:last_coin",
+      "name": "Last Coin",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Grant an ally +1|+1. If your hand is empty, draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "lantern",
+        "hue": 35
+      }
+    },
+    {
+      "id": "astra_elight:hospice_of_mercy",
+      "name": "Hospice of Mercy",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: If your hand has 2 or fewer cards, heal your Nexus 2, heal your allies 1 and grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 40
+      }
+    },
+    {
+      "id": "astra_elight:mendicant_knight",
+      "name": "Mendicant Knight",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "astra_elight:vow",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "lantern",
+        "hue": 30
+      }
+    },
+    {
+      "id": "astra_elight:saints_march",
+      "name": "Saint's March",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Grant your allies +1|+1. If your hand is empty, Rally.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "rally",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 35
+      }
+    },
+    {
+      "id": "astra_elight:alms",
+      "name": "Alms",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Discard your hand. Draw 2 and heal your Nexus 3.",
+      "effects": [
+        {
+          "op": "discard",
+          "amount": {
+            "count": "hand"
+          },
+          "pick": "random"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        }
+      ],
+      "champion_spell_of": "astra_elight:mirabel",
+      "art": {
+        "motif": "lantern",
+        "hue": 40
+      }
+    },
+    {
+      "id": "astra_elight:seraphine",
+      "name": "Seraphine",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "astra_elight:radiance"
+      ],
+      "abilities": [],
+      "text": "Level up: your Radiance has burst once.",
+      "champion": true,
+      "level_up": {
+        "counter": "radiance_bursts",
+        "at_least": 1,
+        "into": "astra_elight:seraphine_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "astra_elight:seraphine_2",
+      "name": "Seraphine, Morning Star",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "radiance_spent",
+              "amount": 4
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "radiance_bursts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "sub": [
+                  {
+                    "counter": "nexus_overhealed"
+                  },
+                  {
+                    "counter": "radiance_spent"
+                  }
+                ]
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal your Nexus 2. My Radiance bursts at 4 (deal 3 to all enemies). Level up: your Radiance has burst 3 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "radiance_bursts",
+        "at_least": 3,
+        "into": "astra_elight:seraphine_3"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "astra_elight:seraphine_3",
+      "name": "Seraphine, Noon Eternal",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "lifesteal",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "radiance_spent",
+              "amount": 4
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 4
+            },
+            {
+              "op": "add_counter",
+              "counter": "radiance_bursts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "sub": [
+                  {
+                    "counter": "nexus_overhealed"
+                  },
+                  {
+                    "counter": "radiance_spent"
+                  }
+                ]
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal your Nexus 2. My Radiance bursts at 4: deal 4 to all enemies.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "astra_elight:lamp_bearer",
+      "name": "Lamp-Bearer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 2.",
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "astra_elight:font_keeper",
+      "name": "Keeper of the Font",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "astra_elight:radiance",
+        "lifesteal"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 60
+      }
+    },
+    {
+      "id": "astra_elight:dawn_chorister",
+      "name": "Dawn Chorister",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal your Nexus 2.",
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "astra_elight:mercy",
+      "name": "Mercy",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Heal your Nexus 3. Draw 1.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "astra_elight:sunburst",
+      "name": "Sunburst",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 1 to all enemies. Heal your allies 1 and your Nexus 1 for each enemy.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": {
+            "count": "enemies"
+          }
+        },
+        {
+          "op": "heal",
+          "target": "all_allies",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 60
+      }
+    },
+    {
+      "id": "astra_elight:overflowing_chalice",
+      "name": "Overflowing Chalice",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Heal your Nexus 2 and your allies 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 50
+      }
+    },
+    {
+      "id": "astra_elight:choir_angel",
+      "name": "Choir Angel",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "astra_elight:radiance",
+        "lifesteal",
+        "spellshield"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 55
+      }
+    },
+    {
+      "id": "astra_elight:overflow",
+      "name": "Overflow",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Heal your Nexus 5. Draw 1.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 5
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "astra_elight:seraphine",
+      "art": {
+        "motif": "sun",
+        "hue": 60
+      }
+    },
+    {
+      "id": "astra_elight:halvard",
+      "name": "Halvard",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "astra_elight:valor"
+      ],
+      "abilities": [],
+      "text": "Level up: you have attacked 3 times with your Nexus at half health or less.",
+      "champion": true,
+      "level_up": {
+        "counter": "valor",
+        "at_least": 3,
+        "into": "astra_elight:halvard_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_elight:halvard_2",
+      "name": "Halvard, Banner Unbowed",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "astra_elight:valor",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "own"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "own"
+              }
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When another ally attacks while your Nexus is at half health or less, grant it +1|+0 and Lifesteal this round. Level up: you have attacked 8 times with your Nexus at half health or less.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "valor",
+        "at_least": 8,
+        "into": "astra_elight:halvard_3"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_elight:halvard_3",
+      "name": "Halvard, the Last Light",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "astra_elight:valor",
+        "lifesteal",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "own"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "own"
+              }
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When another ally attacks while your Nexus is at half health or less, grant it +2|+1 and Lifesteal this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_elight:banner_page",
+      "name": "Banner Page",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "astra_elight:valor"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_elight:oathsworn_militia",
+      "name": "Oathsworn Militia",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "astra_elight:valor"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 25
+      }
+    },
+    {
+      "id": "astra_elight:blood_oath",
+      "name": "Blood Oath",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Deal 3 to your Nexus. Draw 2.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "own_nexus",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 15
+      }
+    },
+    {
+      "id": "astra_elight:grim_standard",
+      "name": "Grim Standard",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: If your Nexus is at half health or less, grant your allies +1|+1 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "own"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "own"
+              }
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_elight:last_stand",
+      "name": "Last Stand",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Grant an ally +3|+3 this round. If your Nexus is at half health or less, also grant it Barrier.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 3,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "own"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "own"
+              }
+            }
+          ]
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "banner",
+        "hue": 25
+      }
+    },
+    {
+      "id": "astra_elight:siege_veteran",
+      "name": "Veteran of the Siege",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "astra_elight:valor",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 15
+      }
+    },
+    {
+      "id": "astra_elight:unbroken_line",
+      "name": "The Unbroken Line",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "astra_elight:valor",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_elight:rally_to_the_banner",
+      "name": "Rally to the Banner",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Heal your Nexus 3. If your Nexus is at half health or less, Rally.",
+      "effects": [
+        {
+          "op": "rally",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "own"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "own"
+              }
+            }
+          ]
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        }
+      ],
+      "champion_spell_of": "astra_elight:halvard",
+      "art": {
+        "motif": "banner",
+        "hue": 25
+      }
+    }
+  ]
+}

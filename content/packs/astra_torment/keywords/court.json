@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "astra_torment:despair",
+      "name": "Despair",
+      "text": "When summoned: Your opponent discards a random card.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discard",
+              "side": "enemy",
+              "amount": 1,
+              "pick": "random"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:puppet",
+      "name": "Puppet",
+      "text": "Borrowed from the enemy. It goes home at Round End.",
+      "abilities": []
+    },
+    {
+      "id": "astra_torment:strings",
+      "name": "Strings",
+      "text": "When summoned: Take the weakest enemy follower until Round End. It fights for you.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "astra_torment:puppet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:spite",
+      "name": "Spite",
+      "text": "When your Nexus takes damage, deal 1 to the enemy Nexus (3 times a round).",
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:hexcraft",
+      "name": "Hex",
+      "text": "When summoned: Plant 2 Hexes in your opponent's deck. A Hex deals 2 to their Nexus when they draw it.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:execute",
+      "name": "Execute",
+      "text": "Round End: Kill each enemy with 1 Health or less.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

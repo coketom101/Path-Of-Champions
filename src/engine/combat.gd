@@ -1237,6 +1237,20 @@ func draw_card(p, quiet = false, wanted = ""):
 		Effects.run_list(self, card(id).get("effects", []), {"player": p, "source": -1, "event_card": id}, 1)
 		draw_card(p, quiet, wanted)
 		return
+	# Hex cards (card field "hex") planted by the opponent go off when drawn: their effects run for the player who
+	# planted them (the opponent of the drawer), then the drawer draws again. Opening hands put them at the bottom.
+	if card(id).get("hex", false):
+		if quiet:
+			pl["deck"].append(id)
+			if pl["deck"].any(func(x): return not card(x).get("hex", false)):
+				draw_card(p, quiet, wanted)
+			return
+		_count(1 - p, "hexes_burst", 1)
+		_log("P%d draws a Hex: %s" % [p, card(id)["name"]])
+		Effects.run_list(self, card(id).get("effects", []), {"player": 1 - p, "source": -1, "event_card": id}, 1)
+		_broadcast(1 - p, "hex_bursts", {"event_card": id})
+		draw_card(p, quiet, wanted)
+		return
 	if pl["hand"].size() < MAX_HAND:
 		pl["hand"].append(id)
 		if not quiet:
@@ -1303,7 +1317,9 @@ func discard(p, amount, pick = "cheapest"):
 		hand.remove_at(i)
 		_log("P%d: discarded %s" % [p, card(id)["name"]])
 		_count(p, "cards_discarded", 1)
+		_count(1 - p, "enemy_discards", 1)
 		_broadcast(p, "card_discarded", {"event_card": db.strip_mods(id)})
+		_broadcast(1 - p, "enemy_discards", {"event_card": db.strip_mods(id)})
 
 # Toss: obliterates non-champion cards from the bottom of the deck.
 func toss(p, amount):
@@ -1453,9 +1469,16 @@ func graft(donor, receiver):
 	_broadcast(p, "ally_grafted", {"event_unit": receiver["uid"]})
 
 # Seize: takes control of an enemy unit (it keeps its stats, damage and equipment).
-func steal_unit(p, u):
+func steal_unit(p, u, until = "", mark = ""):
 	if u == null or u["owner"] == p or not has_room(p):
 		return
+	if mark != "" and not u["keywords_temp"].has(mark):
+		u["keywords_temp"].append(mark)
+	# Borrowed (Strings): the unit goes home at Round End (return_borrowed). Counter units_borrowed.
+	if until == "round_end":
+		if not u.has("borrowed_from"):
+			u["borrowed_from"] = u["owner"]
+		_count(p, "units_borrowed", 1)
 	players[u["owner"]]["board"].erase(u)
 	remove_from_combat(u["uid"])
 	u["owner"] = p
@@ -1466,6 +1489,41 @@ func steal_unit(p, u):
 	_count(p, "cards_stolen", 1)
 	_log("P%d: seized %s" % [p, card(u["card"])["name"]])
 	_broadcast(p, "you_steal", {"event_unit": u["uid"], "event_card": u["card"]})
+
+# Round End: borrowed units go back to the side they were taken from (a unit with no room there is lost).
+func return_borrowed():
+	for p in range(2):
+		for u in players[p]["board"].duplicate():
+			if not u.has("borrowed_from"):
+				continue
+			var home = int(u["borrowed_from"])
+			u.erase("borrowed_from")
+			if home == p:
+				continue
+			players[p]["board"].erase(u)
+			remove_from_combat(u["uid"])
+			u["rival"] = -1
+			if players[home]["board"].size() + players[home]["landmarks"].size() >= MAX_BOARD:
+				_log("%s has nowhere to go home to" % card(u["card"])["name"])
+				players[home]["dead"].append(u["card"])
+				continue
+			u["owner"] = home
+			players[home]["board"].append(u)
+			_log("%s goes home" % card(u["card"])["name"])
+
+# Invert: Power and Health trade places. Damage is healed first and this round's buffs fold into the new
+# numbers (counter inverts for the player who did it; trigger you_invert). A 0-Power unit becomes 0 Health and dies.
+func swap_stats(u, p):
+	var pw = power_of(u)
+	var hp = health_of(u)
+	u["damage"] = 0
+	u["power_temp"] = 0
+	u["health_temp"] = 0
+	u["power"] += hp - power_of(u)
+	u["health"] += pw - health_of(u)
+	_count(p, "inverts", 1)
+	_log("%s is inverted (%d|%d)" % [card(u["card"])["name"], power_of(u), health_of(u)])
+	_broadcast(p, "you_invert", {"event_unit": u["uid"]})
 
 # Moves a unit to the other side of the board (Fickle). Fires ally_joins for its new side.
 func switch_side(u):
@@ -1481,6 +1539,18 @@ func switch_side(u):
 	_count(to, "units_joined", 1)
 	_log("P%d: %s crosses over" % [to, card(u["card"])["name"]])
 	_broadcast(to, "ally_joins", {"event_unit": u["uid"], "event_card": u["card"]})
+
+# Gestate: at Round Start each card in hand with a keyword that has "hand_growth" {power, health, counter}
+# grows (a hand change, CardDB.with_mods). The counter (default "gestated") counts each growth.
+func _grow_hand(p):
+	var hand = players[p]["hand"]
+	for i in range(hand.size()):
+		for kw in card(hand[i]).get("keywords", []):
+			var grow = db.keywords.get(kw, {}).get("hand_growth", {})
+			if grow.is_empty():
+				continue
+			change_hand_card(p, i, int(grow.get("cost", 0)), int(grow.get("power", 0)), int(grow.get("health", 0)))
+			_count(p, str(grow.get("counter", "gestated")), 1)
 
 # Fickle: at Round Start each Fickle unit crosses to the other side if that side has fewer units, and stops being
 # Fickle (a unit defects once). A side with a unit whose card has "fickle_anchor" keeps its own Fickle units.
@@ -1934,6 +2004,10 @@ func damage_unit(u, amount, noncombat):
 		return 0
 	if has_kw(u, "barrier"):
 		_remove_kw(u, "barrier")
+		# Aegis and friends: a Barrier that breaks is an event of its own (counter barriers_broken).
+		_count(u["owner"], "barriers_broken", 1)
+		_queue_unit(u, "on_barrier_break", {"event_unit": u["uid"]})
+		_broadcast(u["owner"], "ally_barrier_breaks", {"event_unit": u["uid"]})
 		return 0
 	if has_kw(u, "tough"):
 		amount -= 1
@@ -1958,6 +2032,10 @@ func damage_nexus(p, amount):
 		players[p]["nexus_lost"] = int(players[p].get("nexus_lost", 0)) + dealt   # a flawless win has none (UI only)
 		# the biggest single hit on this Nexus (run recaps, src/progression/run_recap.gd)
 		players[p]["biggest_hit"] = max(int(players[p].get("biggest_hit", 0)), dealt)
+		# Spite: each hit is an event for the side that took it (counters nexus_hits, nexus_hits_round).
+		_count(p, "nexus_hits", 1)
+		_count(p, "nexus_hits_round", 1)
+		_broadcast(p, "nexus_damaged", {"amount": dealt})
 		# Boss phases: fires once per battle, the first time the Nexus is at half health or less.
 		var pl = players[p]
 		if not pl.get("half_fired", false) and pl["nexus"] > 0 and pl["nexus"] * 2 <= pl["max_nexus"]:
@@ -1967,7 +2045,13 @@ func damage_nexus(p, amount):
 	return dealt
 
 func heal_nexus(p, amount):
+	var room = players[p]["max_nexus"] - players[p]["nexus"]
 	players[p]["nexus"] = min(players[p]["max_nexus"], players[p]["nexus"] + max(0, amount))
+	# Radiance: healing past full is counted (nexus_overhealed) and fires nexus_overheals with the extra.
+	var extra = max(0, amount) - max(0, room)
+	if extra > 0 and players[p]["nexus"] > 0:
+		_count(p, "nexus_overhealed", extra)
+		_broadcast(p, "nexus_overheals", {"amount": extra})
 
 func _remove_kw(u, kw):
 	u["keywords"].erase(kw)
@@ -2364,7 +2448,7 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round"]:
+		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round"]:
 			pl["counters"].erase(key)
 		pl["song_last"] = pl.get("song", [])
 		pl["song"] = []
@@ -2373,6 +2457,7 @@ func _start_round():
 			if has_kw(u, "regeneration"):
 				u["damage"] = 0
 		draw_card(p)
+		_grow_hand(p)
 	# Corrupted units take 1 damage at Round Start (after healing, so Regeneration does not undo it).
 	for p in range(2):
 		for u in players[p]["board"].duplicate():
@@ -2415,6 +2500,7 @@ func _end_round():
 			_queue_landmark(l, "round_end", {})
 		_fire_powers(p, "round_end", {})
 	_resolve_events()
+	return_borrowed()
 	for p in range(2):
 		var pl = players[p]
 		pl["spell_mana"] = min(MAX_SPELL_MANA, pl["spell_mana"] + pl["mana"])

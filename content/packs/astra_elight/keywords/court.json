@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "astra_elight:anoint",
+      "name": "Anoint",
+      "text": "When summoned: Grant the costliest unit in your hand +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "anoints",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:aegis",
+      "name": "Aegis",
+      "text": "When my Barrier breaks, deal 2 to the enemy Nexus and grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_barrier_break",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:vow",
+      "name": "Vow",
+      "text": "Round Start: If your hand has 2 or fewer cards, grant me +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "vows_kept",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:radiance",
+      "name": "Radiance",
+      "text": "Healing your Nexus past full stores Radiance. At 5 Radiance it bursts: deal 3 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "radiance_spent",
+              "amount": 5
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "radiance_bursts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "sub": [
+                  {
+                    "counter": "nexus_overhealed"
+                  },
+                  {
+                    "counter": "radiance_spent"
+                  }
+                ]
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:valor",
+      "name": "Valor",
+      "text": "When I attack, grant me +1|+0 this round, or +2|+2 if your Nexus is at half health or less.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "compare",
+                "left": {
+                  "mul": [
+                    {
+                      "nexus": "own"
+                    },
+                    2
+                  ]
+                },
+                "op": "<=",
+                "right": {
+                  "nexus_max": "own"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "valor",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "own"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "own"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

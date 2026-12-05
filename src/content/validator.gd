@@ -146,7 +146,7 @@ func validate(kind, entry, extra = {}) -> Array:
 # id, name, text, abilities; stacking (a count on the unit), harmful (Cleanse removes it),
 # ai_value (how much the AI likes one, per stack; negative for curses), stat_per_stack ({power, health}),
 # board_fx (the look a unit with it shows on the board, src/ui/keyword_fx.gd).
-const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image"]
+const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image", "hand_growth"]
 
 func _is_keyword(kw, extra):
 	return keyword_ids.has(kw) or db.keywords.has(kw) or extra.get("keywords", {}).has(kw)
@@ -1414,6 +1414,9 @@ func _param(kind, v, extra, depth):
 		"knot_pick":
 			if not Vocab.KNOT_PICKS.has(v):
 				_err("pick must be one of " + str(Vocab.KNOT_PICKS.keys()))
+		"until":
+			if v != "round_end":
+				_err("until must be round_end")
 		"summon_side":
 			if not Vocab.SUMMON_SIDES.has(v):
 				_err("side must be one of " + str(Vocab.SUMMON_SIDES.keys()))
@@ -1430,7 +1433,7 @@ func _param(kind, v, extra, depth):
 			if not _is_power(v, extra):
 				_err("unknown power or relic " + str(v))
 
-const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost"]
+const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod"]
 
 func _value(v, depth):
 	if _is_int(v):
@@ -1455,10 +1458,10 @@ func _value(v, depth):
 		"stacks":
 			if not _is_keyword(v["stacks"], _extra):
 				_err("unknown keyword " + str(v["stacks"]))
-		"nexus":
-			if not v["nexus"] in ["own", "enemy"]:
-				_err("nexus must be own or enemy")
-		"add", "mul", "min", "max", "sub", "div", "random":
+		"nexus", "nexus_max":
+			if not v[key] in ["own", "enemy"]:
+				_err("%s must be own or enemy" % key)
+		"add", "mul", "min", "max", "sub", "div", "random", "mod":
 			if typeof(v[key]) != TYPE_ARRAY or v[key].is_empty():
 				_err("%s needs a list" % key)
 			else:

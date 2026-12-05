@@ -27,6 +27,141 @@
           "outro": "The Reign of Torment is unchallenged. Even the crows on the castle wall are quiet."
         }
       ]
+    },
+    {
+      "id": "astra_torment:journey_sorrowyn",
+      "name": "The Journey of Lady Sorrowyn",
+      "champion": "astra_torment:champ_sorrowyn",
+      "story": [
+        {
+          "name": "The Empty Vial",
+          "intro": "One of Lady Sorrowyn's vials of tears was stolen and carried to {adventure}.",
+          "outro": "The thief lets go of the vial, and of everything else they held. Sorrowyn takes it all home."
+        },
+        {
+          "name": "Nothing to Hold",
+          "intro": "In {adventure} Sorrowyn must strip her enemies of every answer before they use it.",
+          "outro": "Her enemies stand with empty hands. The court whispers that she has never lost a duel of wills."
+        },
+        {
+          "name": "The Joyful Knight",
+          "intro": "A knight in {adventure} has sworn that no sorrow can touch him.",
+          "outro": "The knight weeps at last. Sorrowyn adds his tears to the wall."
+        },
+        {
+          "name": "Queen of Ashen Tears",
+          "intro": "Sorrowyn walks into {adventure} to collect the last sorrow of the rebellion.",
+          "outro": "Every vial on her wall is full. She orders more glass."
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:journey_casimir",
+      "name": "The Journey of Casimir",
+      "champion": "astra_torment:champ_casimir",
+      "story": [
+        {
+          "name": "Auditions",
+          "intro": "Casimir's theatre needs a new cast, and {adventure} is full of promising actors.",
+          "outro": "The actors play their parts beautifully, then go home. Mostly in one piece."
+        },
+        {
+          "name": "The Borrowed Army",
+          "intro": "In {adventure} Casimir must win with soldiers who belong to his enemy.",
+          "outro": "The enemy's own army defeats them. Casimir bows to an empty house."
+        },
+        {
+          "name": "Cut Strings",
+          "intro": "A puppet in {adventure} has cut its strings and raised a rebellion of its own.",
+          "outro": "Casimir ties new strings, tighter ones. The rebel dances one last time."
+        },
+        {
+          "name": "The Grand Performance",
+          "intro": "Casimir stages his greatest show in {adventure}, with the whole battlefield as his stage.",
+          "outro": "The applause never stops. Neither, it is said, do the performers."
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:journey_ysgarde",
+      "name": "The Journey of Ysgarde",
+      "champion": "astra_torment:champ_ysgarde",
+      "story": [
+        {
+          "name": "The First Slight",
+          "intro": "Someone in {adventure} struck at Ysgarde's banner. She has written their name in her ledger.",
+          "outro": "The debt is repaid, with interest. Ysgarde turns the page."
+        },
+        {
+          "name": "Every Blow Remembered",
+          "intro": "In {adventure} Ysgarde must take every hit and answer each one.",
+          "outro": "Her enemies learn that hurting her is the most expensive thing they can do."
+        },
+        {
+          "name": "The Unpaid Debt",
+          "intro": "An old enemy in {adventure} has owed Ysgarde a grudge for twenty years.",
+          "outro": "The grudge is settled. Ysgarde crosses out the oldest line in her ledger."
+        },
+        {
+          "name": "The Unforgiving",
+          "intro": "Ysgarde rides on {adventure}, where every rebel who ever wronged her has gathered.",
+          "outro": "The ledger is closed. Ysgarde smiles for the first time in years."
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:journey_grizelda",
+      "name": "The Journey of Grizelda",
+      "champion": "astra_torment:champ_grizelda",
+      "story": [
+        {
+          "name": "A Paid Curse",
+          "intro": "A lord of the court paid Grizelda to curse a rival hiding in {adventure}.",
+          "outro": "The rival draws one bad card after another. Grizelda collects her fee."
+        },
+        {
+          "name": "Patient Hexes",
+          "intro": "In {adventure} Grizelda must hide her curses in the cards her enemy has not drawn yet.",
+          "outro": "Every draw is a gamble her enemy loses. The bog grows quieter."
+        },
+        {
+          "name": "The Hedge Witch",
+          "intro": "A rival witch in {adventure} claims she can break any curse.",
+          "outro": "She cannot break Grizelda's. She leaves the tyrant's lands by night."
+        },
+        {
+          "name": "The Black Crone",
+          "intro": "Grizelda brews her blackest curse for the rebels gathered in {adventure}.",
+          "outro": "The rebellion falls apart one unlucky hand at a time. The candles in the bog burn black."
+        }
+      ]
+    },
+    {
+      "id": "astra_torment:journey_brask",
+      "name": "The Journey of Brask",
+      "champion": "astra_torment:champ_brask",
+      "story": [
+        {
+          "name": "The Morning List",
+          "intro": "Brask has a list of names, and the first of them is hiding in {adventure}.",
+          "outro": "At the end of the day the sentence is read. Brask does his work."
+        },
+        {
+          "name": "Wounded Men",
+          "intro": "In {adventure} Brask must wear his enemies down until the axe can finish them.",
+          "outro": "Not one wounded enemy is left standing at sundown."
+        },
+        {
+          "name": "The Pardon",
+          "intro": "In {adventure} a rebel carries a forged pardon from the king.",
+          "outro": "Brask reads the pardon carefully. Then he reads the sentence."
+        },
+        {
+          "name": "Lord of the Block",
+          "intro": "Brask carries his axe to {adventure} for the last sentence of the rebellion.",
+          "outro": "The scaffold is quiet. The tyrant gives Brask the day off."
+        }
+      ]
     }
   ]
 }

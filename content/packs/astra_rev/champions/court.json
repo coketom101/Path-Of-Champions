@@ -1,0 +1,583 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "astra_rev:champ_ilyth",
+      "name": "Ilyth",
+      "card": "astra_rev:ilyth",
+      "region": "The Final Revelation",
+      "homeland": "The Nursery of Worlds",
+      "description": "Ilyth carries the next world inside her, and the one after that. Every star she hatches was once something small she was willing to wait for. She is very, very patient, and so are her children.",
+      "playstyle": "ramp",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_rev:starter_ilyth",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_cosmic_egg",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:nebula_larva",
+        "astra_rev:hatch"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:nebula_larva",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Nebula Larvae start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:moon_leviathan"
+            ]
+          },
+          "text": "Add a Moon Leviathan to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:hatch",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hatches start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_cosmic_egg"
+            ]
+          },
+          "text": "Unlock the Cosmic Egg relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:comet_hatchling",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Comet Hatchlings start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:ilyth",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:hatch",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hatches start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:void_shepherd",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Void Shepherds start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:champ_azrakel",
+      "name": "Azrakel",
+      "card": "astra_rev:azrakel",
+      "region": "The Final Revelation",
+      "homeland": "The Court of Cinders",
+      "description": "At the end of all things, someone must read the verdict. Azrakel has been rehearsing it for an age. Those he judges do not die. They simply stop, grey and silent, waiting for the wind to take them.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "astra_rev:starter_azrakel",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_cinder_gavel",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:cinder_herald",
+        "astra_rev:stone_gaze"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:cinder_herald",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Cinder Heralds start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:pillar_colossus"
+            ]
+          },
+          "text": "Add a Pillar Colossus to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:stone_gaze",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Stone Gazes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_cinder_gavel"
+            ]
+          },
+          "text": "Unlock the Cinder Gavel relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:urn_bearer",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Urn-Bearers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:azrakel",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:stone_gaze",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Stone Gazes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:ash_warden",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ash Wardens start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:champ_vaeth",
+      "name": "Vaeth",
+      "card": "astra_rev:vaeth",
+      "region": "The Final Revelation",
+      "homeland": "The Clock at the End of the World",
+      "description": "Vaeth has already seen how every battle ends, and she is in no hurry to get there. She only has to wait. Every hour that passes is one hour closer to the last one, and the last hour belongs to her.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_rev:starter_vaeth",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_cracked_hourglass",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:sand_seer",
+        "astra_rev:long_night"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:sand_seer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Sand Seers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:patient_doomsayer"
+            ]
+          },
+          "text": "Add a Patient Doomsayer to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:long_night",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Long Nights start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_cracked_hourglass"
+            ]
+          },
+          "text": "Unlock the Cracked Hourglass relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:hourwatch_sentinel",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Hourwatch Sentinels start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:vaeth",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:long_night",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Long Nights start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:patient_doomsayer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Patient Doomsayers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:champ_thessilune",
+      "name": "Thessilune",
+      "card": "astra_rev:thessilune",
+      "region": "The Final Revelation",
+      "homeland": "The Sky Below",
+      "description": "Thessilune fell upward. Where she shines, rivers run up the mountains and the strong find their strength has turned to bone-deep stillness, while the meek wake up with hammers in their hands.",
+      "playstyle": "combo",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "astra_rev:starter_thessilune",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_upturned_prism",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:upturned_wisp",
+        "astra_rev:topple"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:upturned_wisp",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Upturned Wisps start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:mirror_knight"
+            ]
+          },
+          "text": "Add a Mirror Knight to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:topple",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Topples start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_upturned_prism"
+            ]
+          },
+          "text": "Unlock the Upturned Prism relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:upside_sentinel",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Upside Sentinels start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:thessilune",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:topple",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Topples start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:sky_anchor",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Sky Anchors start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:champ_morvath",
+      "name": "Morvath",
+      "card": "astra_rev:morvath",
+      "region": "The Final Revelation",
+      "homeland": "The Place Where Things End",
+      "description": "Morvath is not cruel. She is what happens after cruelty, after kindness, after everything. Stone crumbles near her and stars go cold. Only the things that have learned to endure are still there when she has passed.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "astra_rev:starter_morvath",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_rev:relic_cold_star",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_rev:eternal_ember",
+        "astra_rev:entropic_wave"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:eternal_ember",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Eternal Embers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_rev:ageless_watcher"
+            ]
+          },
+          "text": "Add a Ageless Watcher to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:entropic_wave",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Entropic Waves start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_rev:relic_cold_star"
+            ]
+          },
+          "text": "Unlock the Cold Star relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:void_monk",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Void Monks start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:morvath",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:entropic_wave",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Entropic Waves start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_rev:stillness_warden",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Stillness Wardens start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

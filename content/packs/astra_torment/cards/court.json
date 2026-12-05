@@ -1,0 +1,1601 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "astra_torment:sorrowyn",
+      "name": "Lady Sorrowyn",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "astra_torment:despair"
+      ],
+      "abilities": [],
+      "text": "Level up: your opponent has discarded 4 cards.",
+      "champion": true,
+      "level_up": {
+        "counter": "enemy_discards",
+        "at_least": 4,
+        "into": "astra_torment:sorrowyn_2"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 280
+      }
+    },
+    {
+      "id": "astra_torment:sorrowyn_2",
+      "name": "Lady Sorrowyn, Mistress of Despair",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "astra_torment:despair"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discard",
+              "side": "enemy",
+              "amount": 1,
+              "pick": "random"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your opponent discards a random card. When they discard, drain 1 from their Nexus. Level up: your opponent has discarded 12 cards.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "enemy_discards",
+        "at_least": 12,
+        "into": "astra_torment:sorrowyn_3"
+      },
+      "art": {
+        "motif": "eye",
+        "hue": 280
+      }
+    },
+    {
+      "id": "astra_torment:sorrowyn_3",
+      "name": "Lady Sorrowyn, Queen of Ashen Tears",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "astra_torment:despair",
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discard",
+              "side": "enemy",
+              "amount": 1,
+              "pick": "random"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your opponent discards a random card. When they discard, drain 1 from their Nexus and grant me +1|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 280
+      }
+    },
+    {
+      "id": "astra_torment:mourning_maid",
+      "name": "Mourning Maid",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "astra_torment:despair"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 280
+      }
+    },
+    {
+      "id": "astra_torment:tear_collector",
+      "name": "Tear Collector",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When your opponent discards, grant me +1|+1.",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "astra_torment:veiled_weeper",
+      "name": "Veiled Weeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "astra_torment:despair",
+        "elusive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "astra_torment:grief_hound",
+      "name": "Grief Hound",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When your opponent discards, deal 1 to a random enemy.",
+      "art": {
+        "motif": "maw",
+        "hue": 280
+      }
+    },
+    {
+      "id": "astra_torment:sorrows_grasp",
+      "name": "Sorrow's Grasp",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy unit. Your opponent discards a random card.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "discard",
+          "side": "enemy",
+          "amount": 1,
+          "pick": "random"
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "astra_torment:empty_hands",
+      "name": "Empty Hands",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Your opponent discards 2 random cards. Draw 1.",
+      "effects": [
+        {
+          "op": "discard",
+          "side": "enemy",
+          "amount": 2,
+          "pick": "random"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 280
+      }
+    },
+    {
+      "id": "astra_torment:hall_of_lament",
+      "name": "Hall of Lament",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Your opponent draws 1, then discards a random card.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "side": "enemy",
+              "amount": 1
+            },
+            {
+              "op": "discard",
+              "side": "enemy",
+              "amount": 1,
+              "pick": "random"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "astra_torment:weep",
+      "name": "Weep",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Your opponent draws 1, then discards 2 random cards.",
+      "effects": [
+        {
+          "op": "draw",
+          "side": "enemy",
+          "amount": 1
+        },
+        {
+          "op": "discard",
+          "side": "enemy",
+          "amount": 2,
+          "pick": "random"
+        }
+      ],
+      "champion_spell_of": "astra_torment:sorrowyn",
+      "art": {
+        "motif": "eye",
+        "hue": 285
+      }
+    },
+    {
+      "id": "astra_torment:casimir",
+      "name": "Casimir",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "astra_torment:strings"
+      ],
+      "abilities": [],
+      "text": "Level up: you have taken 4 enemy units.",
+      "champion": true,
+      "level_up": {
+        "counter": "units_borrowed",
+        "at_least": 4,
+        "into": "astra_torment:casimir_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "astra_torment:casimir_2",
+      "name": "Casimir, Master of Strings",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "astra_torment:strings"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "strongest_enemy_follower",
+              "until": "round_end",
+              "mark": "astra_torment:puppet"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:puppet"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Take the strongest enemy follower until Round End. When a Puppet dies on your side, draw 1. Level up: you have taken 10 enemy units.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "units_borrowed",
+        "at_least": 10,
+        "into": "astra_torment:casimir_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "astra_torment:casimir_3",
+      "name": "Casimir, the Grand Marionettist",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "astra_torment:strings",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "strongest_enemy_follower",
+              "until": "round_end",
+              "mark": "astra_torment:puppet"
+            }
+          ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:puppet"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Take the strongest enemy follower until Round End. When you take an enemy unit, grant it +2|+0 this round. When a Puppet dies on your side, draw 1 and deal 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "astra_torment:marionette",
+      "name": "Marionette",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "astra_torment:strings"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "astra_torment:hollow_jester",
+      "name": "Hollow Jester",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally dies, grant me +1|+1.",
+      "art": {
+        "motif": "spiral",
+        "hue": 305
+      }
+    },
+    {
+      "id": "astra_torment:crowd_pleaser",
+      "name": "Crowd-Pleaser",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:puppet"
+            }
+          ]
+        }
+      ],
+      "text": "When a Puppet attacks for you, grant it +2|+0 this round.",
+      "art": {
+        "motif": "spiral",
+        "hue": 295
+      }
+    },
+    {
+      "id": "astra_torment:sever",
+      "name": "Sever the Strings",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal damage equal to an ally's Power to the enemy Nexus, then kill it. Draw 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": {
+            "stat": "power",
+            "of": "chosen"
+          }
+        },
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 300
+      }
+    },
+    {
+      "id": "astra_torment:velvet_curtain",
+      "name": "Velvet Curtain",
+      "type": "landmark",
+      "cost": 4,
+      "text": "Round Start: Take the weakest enemy follower until Round End. Round End: Before your Puppets go home, deal 2 to each of them.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "astra_torment:puppet"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_allies",
+              "amount": 2,
+              "with_keyword": "astra_torment:puppet"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 305
+      }
+    },
+    {
+      "id": "astra_torment:ringmaster_of_chains",
+      "name": "Ringmaster of Chains",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "astra_torment:strings",
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 295
+      }
+    },
+    {
+      "id": "astra_torment:curtain_call",
+      "name": "Curtain Call",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "text": "Take the strongest and the weakest enemy followers until Round End. Rally.",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "strongest_enemy_follower",
+          "until": "round_end",
+          "mark": "astra_torment:puppet"
+        },
+        {
+          "op": "steal_unit",
+          "target": "weakest_enemy_follower",
+          "until": "round_end",
+          "mark": "astra_torment:puppet"
+        },
+        {
+          "op": "rally"
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "astra_torment:dance_puppet",
+      "name": "Dance, Puppet",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Take an enemy unit until Round End and grant it +1|+0 this round.",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "chosen",
+          "until": "round_end",
+          "mark": "astra_torment:puppet"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "target": "enemy_unit",
+      "champion_spell_of": "astra_torment:casimir",
+      "art": {
+        "motif": "spiral",
+        "hue": 300
+      }
+    },
+    {
+      "id": "astra_torment:ysgarde",
+      "name": "Ysgarde",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "astra_torment:spite",
+        "tough"
+      ],
+      "abilities": [],
+      "text": "Level up: your Nexus has been hit 6 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "nexus_hits",
+        "at_least": 6,
+        "into": "astra_torment:ysgarde_2"
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 345
+      }
+    },
+    {
+      "id": "astra_torment:ysgarde_2",
+      "name": "Ysgarde, Crown of Grudges",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "astra_torment:spite",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "text": "When your Nexus takes damage, grant your allies +1|+0 this round and deal 1 to the strongest enemy (3 times a round). Level up: your Nexus has been hit 15 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "nexus_hits",
+        "at_least": 15,
+        "into": "astra_torment:ysgarde_3"
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 345
+      }
+    },
+    {
+      "id": "astra_torment:ysgarde_3",
+      "name": "Ysgarde, the Unforgiving",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "astra_torment:spite",
+        "tough",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "text": "When your Nexus takes damage, grant your allies +1|+0 this round and deal 2 to the strongest enemy (3 times a round).",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 345
+      }
+    },
+    {
+      "id": "astra_torment:spiteful_page",
+      "name": "Spiteful Page",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "astra_torment:spite"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 345
+      }
+    },
+    {
+      "id": "astra_torment:bitter_courtier",
+      "name": "Bitter Courtier",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "text": "When your Nexus takes damage, grant me +1|+0 (twice a round).",
+      "art": {
+        "motif": "crown",
+        "hue": 350
+      }
+    },
+    {
+      "id": "astra_torment:thorn_crowned_guard",
+      "name": "Thorn-Crowned Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "astra_torment:spite",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 340
+      }
+    },
+    {
+      "id": "astra_torment:vengeful_knight",
+      "name": "Vengeful Knight",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "astra_torment:spite",
+        "quick_attack"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 345
+      }
+    },
+    {
+      "id": "astra_torment:open_the_gates",
+      "name": "Open the Gates",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Deal 2 to your Nexus. Draw 2.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "own_nexus",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 350
+      }
+    },
+    {
+      "id": "astra_torment:blood_price",
+      "name": "Blood Price",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 1 to your Nexus. Deal 4 to an enemy unit.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "own_nexus",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 345
+      }
+    },
+    {
+      "id": "astra_torment:hall_of_grievances",
+      "name": "Hall of Grievances",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Deal 1 to your Nexus and grant your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 340
+      }
+    },
+    {
+      "id": "astra_torment:grudge",
+      "name": "Grudge",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal damage to an enemy unit equal to 2 plus the times your Nexus was hit this round.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              2,
+              {
+                "counter": "nexus_hits_round"
+              }
+            ]
+          }
+        }
+      ],
+      "target": "enemy_unit",
+      "champion_spell_of": "astra_torment:ysgarde",
+      "art": {
+        "motif": "crown",
+        "hue": 345
+      }
+    },
+    {
+      "id": "astra_torment:hex",
+      "name": "Hex",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Planted in your opponent's deck. When they draw it, it deals 2 to their Nexus and they draw another card.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        }
+      ],
+      "hex": true,
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 110
+      }
+    },
+    {
+      "id": "astra_torment:grizelda",
+      "name": "Grizelda",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "astra_torment:hexcraft"
+      ],
+      "abilities": [],
+      "text": "Level up: your Hexes have gone off 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "hexes_burst",
+        "at_least": 4,
+        "into": "astra_torment:grizelda_2"
+      },
+      "art": {
+        "motif": "skull",
+        "hue": 110
+      }
+    },
+    {
+      "id": "astra_torment:grizelda_2",
+      "name": "Grizelda, Mother of Curses",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "astra_torment:hexcraft"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "random_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Plant 2 Hexes. When a Hex goes off, Stun a random enemy. Level up: your Hexes have gone off 10 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "hexes_burst",
+        "at_least": 10,
+        "into": "astra_torment:grizelda_3"
+      },
+      "art": {
+        "motif": "skull",
+        "hue": 110
+      }
+    },
+    {
+      "id": "astra_torment:grizelda_3",
+      "name": "Grizelda, the Black Crone",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "astra_torment:hexcraft",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "random_enemy"
+            },
+            {
+              "op": "damage",
+              "target": "stunned_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Plant 3 Hexes. When a Hex goes off, Stun a random enemy, then deal 1 to each Stunned enemy.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "skull",
+        "hue": 110
+      }
+    },
+    {
+      "id": "astra_torment:cauldron_imp",
+      "name": "Cauldron Imp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "astra_torment:hexcraft"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "skull",
+        "hue": 105
+      }
+    },
+    {
+      "id": "astra_torment:hags_familiar",
+      "name": "Hag's Familiar",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Hex goes off, grant me +1|+1.",
+      "art": {
+        "motif": "claw",
+        "hue": 110
+      }
+    },
+    {
+      "id": "astra_torment:witch_light",
+      "name": "Witch-Light",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Plant 2 Hexes in your opponent's deck. Your opponent draws 1.",
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "astra_torment:hex",
+          "count": 2
+        },
+        {
+          "op": "draw",
+          "side": "enemy",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 115
+      }
+    },
+    {
+      "id": "astra_torment:crow_of_omens",
+      "name": "Crow of Omens",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "astra_torment:hexcraft",
+        "elusive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "astra_torment:evil_eye",
+      "name": "Evil Eye",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Stun an enemy unit. Plant a Hex in your opponent's deck.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "astra_torment:hex",
+          "count": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "eye",
+        "hue": 110
+      }
+    },
+    {
+      "id": "astra_torment:crones_hut",
+      "name": "Crone's Hut",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Plant a Hex in your opponent's deck. Your opponent draws 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 1
+            },
+            {
+              "op": "draw",
+              "side": "enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 115
+      }
+    },
+    {
+      "id": "astra_torment:coven_matron",
+      "name": "Coven Matron",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "astra_torment:hexcraft"
+      ],
+      "abilities": [
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When a Hex goes off, deal 1 to the enemy Nexus.",
+      "art": {
+        "motif": "skull",
+        "hue": 105
+      }
+    },
+    {
+      "id": "astra_torment:brew_of_ill_luck",
+      "name": "Brew of Ill Luck",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Plant 4 Hexes in your opponent's deck. Your opponent draws 1.",
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "astra_torment:hex",
+          "count": 4
+        },
+        {
+          "op": "draw",
+          "side": "enemy",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "astra_torment:grizelda",
+      "art": {
+        "motif": "skull",
+        "hue": 110
+      }
+    },
+    {
+      "id": "astra_torment:brask",
+      "name": "Brask",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "astra_torment:execute"
+      ],
+      "abilities": [],
+      "text": "Level up: you have executed 4 enemies.",
+      "champion": true,
+      "level_up": {
+        "counter": "executions",
+        "at_least": 4,
+        "into": "astra_torment:brask_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "astra_torment:brask_2",
+      "name": "Brask, the High Executioner",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": 2,
+              "per_kill": [
+                {
+                  "op": "drain",
+                  "target": "enemy_nexus",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Kill each enemy with 2 Health or less, and drain 1 from the enemy Nexus for each. Level up: you have executed 10 enemies.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "executions",
+        "at_least": 10,
+        "into": "astra_torment:brask_3"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "astra_torment:brask_3",
+      "name": "Brask, Lord of the Block",
+      "type": "unit",
+      "cost": 5,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "fearsome",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "execute",
+              "amount": 3,
+              "per_kill": [
+                {
+                  "op": "drain",
+                  "target": "enemy_nexus",
+                  "amount": 1
+                },
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 1,
+                  "health": 0,
+                  "duration": "permanent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Kill each enemy with 3 Health or less, and drain 1 from the enemy Nexus and grant me +1|+0 for each.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "astra_torment:axe_apprentice",
+      "name": "Axe Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "art": {
+        "motif": "blade",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_torment:cell_torturer",
+      "name": "Cell Torturer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "astra_torment:notched_axe",
+      "name": "Notched Axe",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Deal 1 to an enemy unit, 1 to the weakest enemy and 1 to the enemy Nexus.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "weakest_enemy",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_torment:death_sentence",
+      "name": "Death Sentence",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy unit. Kill each enemy with 1 Health or less.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "execute",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "skull",
+        "hue": 15
+      }
+    },
+    {
+      "id": "astra_torment:headsmans_guard",
+      "name": "Headsman's Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "astra_torment:execute"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_torment:hooded_brute",
+      "name": "Hooded Brute",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "astra_torment:execute",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "astra_torment:the_scaffold",
+      "name": "The Scaffold",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Deal 1 to the strongest enemy and 1 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 20
+      }
+    },
+    {
+      "id": "astra_torment:the_block",
+      "name": "The Block",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Deal 1 to all enemy units, then kill each enemy with 1 Health or less.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "execute",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "astra_torment:brask",
+      "art": {
+        "motif": "skull",
+        "hue": 15
+      }
+    }
+  ]
+}

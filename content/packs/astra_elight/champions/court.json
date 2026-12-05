@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "astra_elight:champ_celestine",
+      "name": "Mother Celestine",
+      "card": "astra_elight:celestine",
+      "region": "Order of the Eternal Light",
+      "homeland": "The Chapel of Holy Oils",
+      "description": "Mother Celestine anoints every knight of the order before their first battle, and she has never once hurried. A knight who waits for her blessing walks out of the chapel a little taller than they walked in.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_elight:starter_celestine",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_ampulla",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:acolyte_of_oils",
+        "astra_elight:holy_oil"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:acolyte_of_oils",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Acolytes of Oils start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:elder_of_the_order"
+            ]
+          },
+          "text": "Add a Elder of the Order to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:pour_the_oil",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pour the Oils start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_ampulla"
+            ]
+          },
+          "text": "Unlock the Golden Ampulla relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:chrism_bearer",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Chrism Bearers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:celestine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:holy_oil",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Holy Oils start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:chrism_giant",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Chrism Giants start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:champ_aldwin",
+      "name": "Ser Aldwin",
+      "card": "astra_elight:aldwin",
+      "region": "Order of the Eternal Light",
+      "homeland": "The Shield Hall of the Order",
+      "description": "Ser Aldwin carries the oldest shield of the order, and the order says it has never broken. That is not true. It breaks all the time. It is just that every time it does, whoever broke it regrets it.",
+      "playstyle": "aggro",
+      "themes": [
+        "defence",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "astra_elight:starter_aldwin",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_first_shield",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:shieldbearer_squire",
+        "astra_elight:holy_ward"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:shieldbearer_squire",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Shieldbearer Squires start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:paladin_of_the_aegis"
+            ]
+          },
+          "text": "Add a Paladin of the Aegis to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:holy_ward",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Holy Wards start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_first_shield"
+            ]
+          },
+          "text": "Unlock the The First Shield relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:aegis_adept",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Aegis Adepts start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:aldwin",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:shield_wall",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Shield Walls start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:bulwark_knight",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bulwark Knights start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:champ_mirabel",
+      "name": "Sister Mirabel",
+      "card": "astra_elight:mirabel",
+      "region": "Order of the Eternal Light",
+      "homeland": "The Road of Alms",
+      "description": "Sister Mirabel gave away her shoes, her cloak and her bread on the road, and then she gave away the road. The order calls her a saint. She calls herself light: there is nothing left to weigh her down.",
+      "playstyle": "aggro",
+      "themes": [
+        "growth",
+        "swarm"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_elight:starter_mirabel",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_wooden_bowl",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:barefoot_novice",
+        "astra_elight:last_coin"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:barefoot_novice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Barefoot Novices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:mendicant_knight"
+            ]
+          },
+          "text": "Add a Mendicant Knight to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:alms",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Alms start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_wooden_bowl"
+            ]
+          },
+          "text": "Unlock the Wooden Bowl relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:beggar_pilgrim",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Beggar Pilgrims start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:mirabel",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:saints_march",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Saint's Marches start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:almoner",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Almoners start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:champ_seraphine",
+      "name": "Seraphine",
+      "card": "astra_elight:seraphine",
+      "region": "Order of the Eternal Light",
+      "homeland": "The Well of Morning",
+      "description": "Seraphine was the first light the order ever saw, and she has never learned to give only as much as is needed. Her mercy fills every cup to the brim, and whatever spills over burns like the dawn.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_elight:starter_seraphine",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_brimming_cup",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:lamp_bearer",
+        "astra_elight:mercy"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:lamp_bearer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Lamp-Bearers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:choir_angel"
+            ]
+          },
+          "text": "Add a Choir Angel to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:mercy",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Mercies start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_brimming_cup"
+            ]
+          },
+          "text": "Unlock the Brimming Cup relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:font_keeper",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Keepers of the Font start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:seraphine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:sunburst",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sunbursts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:dawn_chorister",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dawn Choristers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "astra_elight:champ_halvard",
+      "name": "Halvard",
+      "card": "astra_elight:halvard",
+      "region": "Order of the Eternal Light",
+      "homeland": "The Broken Wall",
+      "description": "When the wall fell, Halvard was the only one left standing on it, holding the order's banner in one hand and his own blood in the other. He held both until morning. The order has never asked how.",
+      "playstyle": "aggro",
+      "themes": [
+        "sacrifice",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "astra_elight:starter_halvard",
+      "progression": "base:default_levels",
+      "signature_relic": "astra_elight:relic_torn_banner",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "astra_elight:banner_page",
+        "astra_elight:last_stand"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:banner_page",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Banner Pages start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "astra_elight:siege_veteran"
+            ]
+          },
+          "text": "Add a Veteran of the Siege to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:blood_oath",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Blood Oaths start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "astra_elight:relic_torn_banner"
+            ]
+          },
+          "text": "Unlock the Torn Banner relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:oathsworn_militia",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Oathsworn Militia start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:halvard",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:last_stand",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Last Stands start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "astra_elight:siege_veteran",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Veterans of the Siege start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

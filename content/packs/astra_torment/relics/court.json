@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "astra_torment:relic_vial_of_tears",
+      "name": "Vial of Tears",
+      "rarity": "epic",
+      "text": "Sorrowyn only. Game Start: Your opponent discards a random card.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "discard",
+              "side": "enemy",
+              "amount": 1,
+              "pick": "random"
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_sorrowyn"
+    },
+    {
+      "id": "astra_torment:relic_gilded_crossbar",
+      "name": "Gilded Crossbar",
+      "rarity": "epic",
+      "text": "Casimir only. Game Start: You have already taken 2 enemy units.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "units_borrowed",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_casimir"
+    },
+    {
+      "id": "astra_torment:relic_ledger_of_slights",
+      "name": "Ledger of Slights",
+      "rarity": "epic",
+      "text": "Ysgarde only. Game Start: Your Nexus has already been hit 3 times.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nexus_hits",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_ysgarde"
+    },
+    {
+      "id": "astra_torment:relic_black_candle",
+      "name": "Black Candle",
+      "rarity": "epic",
+      "text": "Grizelda only. Game Start: Plant 3 Hexes in your opponent's deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_grizelda"
+    },
+    {
+      "id": "astra_torment:relic_executioners_hood",
+      "name": "Executioner's Hood",
+      "rarity": "epic",
+      "text": "Brask only. Game Start: You have already executed 2 enemies.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "executions",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "astra_torment:champ_brask"
+    }
+  ]
+}

@@ -33,6 +33,10 @@ const TRIGGERS = {
 	"season_turns": "When the Wheel of seasons starts or turns",
 	"mask_shatters": "When one of your Masks shatters (that unit is its real unit)", "knot_played": "When you play a Knot",
 	"wyrm_wakes_on_enemy": "When the Wyrm wakes on your opponent (the Din reached 20 on their card)", "gambit_pays": "When one of your Gambits comes true (at Round End)",
+	"enemy_discards": "When your opponent discards a card", "hex_bursts": "When a Hex you planted goes off",
+	"on_barrier_break": "When my Barrier breaks", "ally_barrier_breaks": "When an ally's Barrier breaks (that unit)",
+	"nexus_damaged": "When your Nexus takes damage", "nexus_overheals": "When you heal your Nexus past full",
+	"you_invert": "When you Invert a unit (swap its Power and Health; that unit)",
 }
 
 const TARGETS = {
@@ -44,6 +48,8 @@ const TARGETS = {
 	"frostbitten_enemies": "each Frostbitten enemy", "stunned_enemies": "each Stunned enemy",
 	"attacking_allies": "your attacking allies", "enemy_reflections": "your Reflections on the enemy's board",
 	"summoned": "the unit just summoned", "all_ally_masks": "your Masks",
+	"strongest_enemy_follower": "the strongest enemy follower", "weakest_enemy_follower": "the weakest enemy follower",
+	"random_enemy_follower": "a random enemy follower", "weakest_ally_follower": "your weakest follower",
 	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
 }
 
@@ -53,7 +59,8 @@ const SPEEDS = ["burst", "focus", "fast", "slow"]
 const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
-	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned"]
+	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
+	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -64,6 +71,7 @@ const HAND_CARDS = {
 	"hand": "the cards in your hand", "hand_units": "the units in your hand", "hand_spells": "the spells in your hand",
 	"hand_champions": "the champions in your hand", "random_hand_card": "a random card in your hand",
 	"newest_hand_card": "the newest card in your hand", "costliest_hand_card": "the costliest card in your hand",
+	"costliest_hand_unit": "the costliest unit in your hand",
 }
 # Which card a discard takes (param kind "pick").
 # Where a summon goes (param kind "summon_side").
@@ -77,10 +85,10 @@ const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at 
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {
-	"damage": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
+	"damage": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
 	"heal": {"params": {"target": "target", "amount": "value", "with_keyword": "keyword"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
 	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
-	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
+	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
 	"set_stats": {"params": {"target": "target", "power": "value", "health": "value"}, "required": ["target"], "text": "Set {target} to {power}|{health}"},
 	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
 	"remove_keyword": {"params": {"target": "target", "keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
@@ -97,7 +105,7 @@ const OPS = {
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "unit_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},
 	"create": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Create {count} {card} in hand"},
-	"shuffle_into_deck": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into your deck"},
+	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck"},
 	"revive": {"params": {"count": "value", "ephemeral": "bool", "keep": "bool"}, "required": [], "text": "Revive your {count} most recently dead allies"},
 	"mill": {"params": {"amount": "value", "side": "side"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
 	"rally": {"params": {}, "required": [], "text": "Rally"},
@@ -116,7 +124,9 @@ const OPS = {
 	"lose_power": {"params": {"power_id": "power"}, "required": [], "text": "Lose the power {power_id}"},
 	"buff_hand": {"params": {"cards": "hand", "power": "value", "health": "value"}, "required": ["cards"], "text": "Grant {cards} +{power}|+{health}"},
 	"give_item": {"params": {"cards": "hand", "item": "item"}, "required": ["cards", "item"], "text": "Give {cards} the item {item}"},
-	"discard": {"params": {"amount": "value", "pick": "pick"}, "required": ["amount"], "text": "Discard {amount} card(s) from your hand ({pick})"},
+	"discard": {"params": {"amount": "value", "pick": "pick", "side": "side"}, "required": ["amount"], "text": "Discard {amount} card(s) from {side} hand ({pick})"},
+	"execute": {"params": {"amount": "value", "per_kill": "effects"}, "required": ["amount"], "text": "Execute: kill each enemy with {amount} Health or less, then for each: {per_kill}"},
+	"swap_stats": {"params": {"target": "target"}, "required": ["target"], "text": "Invert {target} (swap its Power and Health)"},
 	"toss": {"params": {"amount": "value"}, "required": ["amount"], "text": "Toss {amount} (obliterate non-champion cards from the bottom of your deck)"},
 	"forge": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Forge {target} by {amount}"},
 	"copy_spell": {"params": {}, "required": [], "text": "Cast a copy of that spell"},
@@ -129,7 +139,7 @@ const OPS = {
 	"gain_gold": {"params": {"amount": "value"}, "required": ["amount"], "text": "Gain {amount} adventure gold (paid if you win the battle)"},
 	"graft": {"params": {"target": "target", "into": "target"}, "required": ["target"], "text": "Graft {target} into {into} (it keeps their Power, Health and keywords)"},
 	"inherit": {"params": {"target": "target"}, "required": ["target"], "text": "{target} take the keywords and stacks of the unit that died"},
-	"steal_unit": {"params": {"target": "target"}, "required": ["target"], "text": "Seize {target} (take control of it)"},
+	"steal_unit": {"params": {"target": "target", "until": "until", "mark": "keyword"}, "required": ["target"], "text": "Seize {target} (take control of it) {until}"},
 	"capture": {"params": {"target": "target", "holder": "target"}, "required": ["target"], "text": "{holder} captures {target} (it comes back when {holder} leaves play)"},
 	"duel": {"params": {"target": "target", "fighter": "target", "on_win": "effects"}, "required": ["target"], "text": "{fighter} duels {target}: strikes first, and if {target} lives it strikes back"},
 	"steal_card": {"params": {"from": "zone", "amount": "value"}, "required": [], "text": "Filch {amount}: steal from {from} into your hand"},
@@ -286,6 +296,8 @@ static func default_param(kind) -> Variant:
 			return "base:item_whetstone"
 		"compare":
 			return ">="
+		"until":
+			return "round_end"
 		"bool":
 			return true
 		"power":

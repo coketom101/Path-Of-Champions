@@ -1592,7 +1592,14 @@ func _param_editor(form, d, name, kind_name, depth, required):
 		"scope":
 			_option(row, ["game", "adventure"], d.get(name, "game"), func(x): d[name] = x; commit())
 		"side":
-			_option(row, ["enemy", "own"], d.get(name, "own" if d.get("op", "") == "draw" else "enemy"), func(x): d[name] = x; commit())
+			_option(row, ["enemy", "own"], d.get(name, "own" if d.get("op", "") in ["draw", "discard", "shuffle_into_deck"] else "enemy"), func(x): d[name] = x; commit())
+		"until":
+			_option(row, ["", "round_end"], d.get(name, ""), func(x):
+				if x == "":
+					d.erase(name)
+				else:
+					d[name] = x
+				commit(), "(for good)")
 		"card_type":
 			if required:
 				_option(row, Vocab.CARD_TYPES, d.get(name, "unit"), func(x): d[name] = x; commit())

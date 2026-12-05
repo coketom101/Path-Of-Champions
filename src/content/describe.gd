@@ -24,7 +24,11 @@ static func value(db, v) -> String:
 		return "[cost of that card]"
 	if v.has("nexus"):
 		return "[%s Nexus health]" % ("your" if v["nexus"] == "own" else "enemy")
-	var symbols = {"add": " + ", "mul": " x ", "sub": " - ", "div": " / "}
+	if v.has("nexus_max"):
+		return "[%s Nexus maximum]" % ("your" if v["nexus_max"] == "own" else "enemy")
+	if v.has("event_amount"):
+		return "[that amount]"
+	var symbols = {"add": " + ", "mul": " x ", "sub": " - ", "div": " / ", "mod": " mod "}
 	for op in symbols:
 		if v.has(op):
 			var parts = []
@@ -99,7 +103,9 @@ static func effect(db, e) -> String:
 			"duration":
 				shown = "this round" if v == "round" or (v == null and e["op"] == "buff") else ""
 			"side":
-				shown = "your" if v == "own" else "the enemy's"
+				shown = "your" if v == "own" or (v == null and e["op"] in ["draw", "discard", "shuffle_into_deck"]) else "the enemy's"
+			"until":
+				shown = "until Round End" if v == "round_end" else ""
 			"effects":
 				shown = effects(db, v if v != null else [])
 			"options":

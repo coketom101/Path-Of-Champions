@@ -134,6 +134,31 @@ for _key, (_style, _themes, _level) in BEYOND.items():
         DIFFICULTY[_level].append("beyond:champ_" + _key)
 
 
+# Astralab court champions (tools/astralab_court.py keeps the same values in its champion() calls).
+COURT = {
+    "astra_torment:champ_sorrowyn": ("control", ["removal", "engine"], "intermediate"),
+    "astra_torment:champ_casimir": ("tempo", ["removal", "sacrifice"], "expert"),
+    "astra_torment:champ_ysgarde": ("midrange", ["sacrifice", "defence"], "intermediate"),
+    "astra_torment:champ_grizelda": ("control", ["engine", "removal"], "intermediate"),
+    "astra_torment:champ_brask": ("control", ["removal"], "beginner"),
+    "astra_elight:champ_celestine": ("midrange", ["growth", "engine"], "intermediate"),
+    "astra_elight:champ_aldwin": ("aggro", ["defence", "growth"], "beginner"),
+    "astra_elight:champ_mirabel": ("aggro", ["growth", "swarm"], "intermediate"),
+    "astra_elight:champ_seraphine": ("control", ["defence", "removal"], "intermediate"),
+    "astra_elight:champ_halvard": ("aggro", ["sacrifice", "growth"], "intermediate"),
+    "astra_rev:champ_ilyth": ("ramp", ["growth"], "intermediate"),
+    "astra_rev:champ_azrakel": ("control", ["removal"], "beginner"),
+    "astra_rev:champ_vaeth": ("control", ["defence", "growth"], "intermediate"),
+    "astra_rev:champ_thessilune": ("combo", ["removal", "growth"], "expert"),
+    "astra_rev:champ_morvath": ("control", ["removal", "defence"], "expert"),
+}
+for _cid, (_style, _themes, _level) in COURT.items():
+    PLAYSTYLE[_style].append(_cid)
+    THEMES[_cid] = _themes
+    if _level != "intermediate":
+        DIFFICULTY[_level].append(_cid)
+
+
 def profile_of(cid):
     style = next((s for s, ids in PLAYSTYLE.items() if cid in ids), None)
     if style is None:

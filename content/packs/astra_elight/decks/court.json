@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "astra_elight:starter_celestine",
+      "name": "the Anointer (starter)",
+      "champion": "astra_elight:celestine",
+      "format": "starter",
+      "cards": {
+        "astra_elight:celestine": 3,
+        "astra_elight:acolyte_of_oils": 3,
+        "astra_elight:chrism_bearer": 3,
+        "astra_elight:templar_of_the_vigil": 2,
+        "astra_elight:elder_of_the_order": 3,
+        "astra_elight:chrism_giant": 3,
+        "astra_elight:pour_the_oil": 2,
+        "astra_elight:grand_reliquary": 2,
+        "astra_elight:holy_oil": 1,
+        "astra_elight:elight_initiate": 3,
+        "astra_elight:elight_shield": 3,
+        "astra_elight:elight_oracle": 3,
+        "astra_elight:elight_divine_blessing": 3,
+        "astra_elight:elight_light": 2,
+        "astra_elight:elight_herald": 2,
+        "astra_elight:elight_arbiter": 2
+      }
+    },
+    {
+      "id": "astra_elight:starter_aldwin",
+      "name": "of the Aegis (starter)",
+      "champion": "astra_elight:aldwin",
+      "format": "starter",
+      "cards": {
+        "astra_elight:aldwin": 3,
+        "astra_elight:shieldbearer_squire": 3,
+        "astra_elight:aegis_adept": 3,
+        "astra_elight:bulwark_knight": 3,
+        "astra_elight:holy_ward": 3,
+        "astra_elight:shield_wall": 2,
+        "astra_elight:aegis_rampart": 2,
+        "astra_elight:paladin_of_the_aegis": 2,
+        "astra_elight:raise_the_shield": 1,
+        "astra_elight:elight_shield": 3,
+        "astra_elight:elight_initiate": 3,
+        "astra_elight:elight_inquisitor": 3,
+        "astra_elight:elight_divine_blessing": 3,
+        "astra_elight:elight_mark": 3,
+        "astra_elight:elight_blade": 1,
+        "astra_elight:elight_protection": 2
+      }
+    },
+    {
+      "id": "astra_elight:starter_mirabel",
+      "name": "the Barefoot Saint (starter)",
+      "champion": "astra_elight:mirabel",
+      "format": "starter",
+      "cards": {
+        "astra_elight:mirabel": 3,
+        "astra_elight:barefoot_novice": 3,
+        "astra_elight:beggar_pilgrim": 3,
+        "astra_elight:almoner": 3,
+        "astra_elight:last_coin": 3,
+        "astra_elight:hospice_of_mercy": 2,
+        "astra_elight:mendicant_knight": 3,
+        "astra_elight:saints_march": 2,
+        "astra_elight:alms": 1,
+        "astra_elight:elight_initiate": 3,
+        "astra_elight:elight_shield": 3,
+        "astra_elight:elight_inquisitor": 3,
+        "astra_elight:elight_mark": 3,
+        "astra_elight:elight_divine_blessing": 3,
+        "astra_elight:elight_blade": 2
+      }
+    },
+    {
+      "id": "astra_elight:starter_seraphine",
+      "name": "Dawn of Mercy (starter)",
+      "champion": "astra_elight:seraphine",
+      "format": "starter",
+      "cards": {
+        "astra_elight:seraphine": 3,
+        "astra_elight:lamp_bearer": 3,
+        "astra_elight:font_keeper": 3,
+        "astra_elight:dawn_chorister": 3,
+        "astra_elight:mercy": 3,
+        "astra_elight:sunburst": 2,
+        "astra_elight:overflowing_chalice": 2,
+        "astra_elight:choir_angel": 2,
+        "astra_elight:overflow": 1,
+        "astra_elight:elight_initiate": 3,
+        "astra_elight:elight_light": 3,
+        "astra_elight:elight_shield": 3,
+        "astra_elight:elight_herald": 3,
+        "astra_elight:elight_final": 1,
+        "astra_elight:elight_retribution": 3,
+        "astra_elight:elight_oracle": 2
+      }
+    },
+    {
+      "id": "astra_elight:starter_halvard",
+      "name": "the Last Banner (starter)",
+      "champion": "astra_elight:halvard",
+      "format": "starter",
+      "cards": {
+        "astra_elight:halvard": 3,
+        "astra_elight:banner_page": 3,
+        "astra_elight:oathsworn_militia": 3,
+        "astra_elight:blood_oath": 3,
+        "astra_elight:grim_standard": 2,
+        "astra_elight:last_stand": 3,
+        "astra_elight:siege_veteran": 3,
+        "astra_elight:unbroken_line": 2,
+        "astra_elight:rally_to_the_banner": 1,
+        "astra_elight:elight_initiate": 2,
+        "astra_elight:elight_shield": 3,
+        "astra_elight:elight_inquisitor": 3,
+        "astra_elight:elight_blade": 3,
+        "astra_elight:elight_herald": 3,
+        "astra_elight:elight_mark": 3
+      }
+    }
+  ]
+}
