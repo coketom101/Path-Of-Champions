@@ -1,0 +1,1096 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:greenhorn_gunslinger",
+      "name": "Greenhorn Gunslinger",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:quickdraw"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:trick_shooter",
+      "name": "Trick Shooter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:quickdraw"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:rapid_fire",
+      "name": "Rapid Fire",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 1 to three random enemies. Draw 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:dead_eye_duelist",
+      "name": "Dead-Eye Duelist",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:quickdraw",
+        "quick_attack"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:stagecoach_guard",
+      "name": "Stagecoach Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:quickdraw",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:shooting_gallery",
+      "name": "Shooting Gallery",
+      "type": "landmark",
+      "cost": 1,
+      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:high_noon",
+      "name": "High Noon",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Deal 2 to the strongest enemy, then 1 to all enemies. Draw 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "strongest_enemy",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:mae",
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:mae",
+      "name": "Mae Holloway",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:quickdraw"
+      ],
+      "abilities": [],
+      "text": "Level up: Quickdraw has fired 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "shots",
+        "at_least": 4,
+        "into": "beyond:mae_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:mae_2",
+      "name": "Mae, Fastest in the Ashfall",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:quickdraw"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "shots",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:quickdraw"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another Quickdraw ally, it fires twice. Level up: Quickdraw has fired 10 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "shots",
+        "at_least": 10,
+        "into": "beyond:mae_3"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:mae_3",
+      "name": "Mae, the Legend of High Noon",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "beyond:quickdraw",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "shots",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:quickdraw"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another Quickdraw ally, it fires twice and I deal 1 to the enemy Nexus.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 25
+      }
+    },
+    {
+      "id": "beyond:unbroken_colt",
+      "name": "Unbroken Colt",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:stampede"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "horns",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:wild_mustang",
+      "name": "Wild Mustang",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:stampede"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:spur_on",
+      "name": "Spur On",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +2|+1 this round. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "horns",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:longhorn_bull",
+      "name": "Longhorn Bull",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:stampede",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:trail_boss",
+      "name": "Trail Boss",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:stampede"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +1|+0.",
+      "art": {
+        "motif": "horns",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:horse_corral",
+      "name": "Horse Corral",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:thundering_herd",
+      "name": "Thundering Herd",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Summon two Wild Mustangs. Grant your allies +1|+0. Rally.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:wild_mustang",
+          "count": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "rally"
+        }
+      ],
+      "champion_spell_of": "beyond:wren",
+      "art": {
+        "motif": "horns",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:wren",
+      "name": "Wren Calloway",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:stampede"
+      ],
+      "abilities": [],
+      "text": "Level up: Stampede has charged 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "stampedes",
+        "at_least": 3,
+        "into": "beyond:wren_2"
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:wren_2",
+      "name": "Wren, Leader of the Herd",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:stampede"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, attacking allies also get +0|+1 this round. Level up: Stampede has charged 8 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "stampedes",
+        "at_least": 8,
+        "into": "beyond:wren_3"
+      },
+      "art": {
+        "motif": "horns",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:wren_3",
+      "name": "Wren, Thunder of the Plains",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:stampede",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "attacking_allies",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, attacking allies also get +1|+1 and Overwhelm this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:rattler",
+      "name": "Rattler",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Venom.",
+      "art": {
+        "motif": "claw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:snakebite",
+      "name": "Snakebite",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Give an enemy 2 Venom. Draw 1.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "beyond:venom",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "envenomed",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "claw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "beyond:sidewinder",
+      "name": "Sidewinder",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the weakest enemy 2 Venom.",
+      "art": {
+        "motif": "claw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:charmed_cobra",
+      "name": "Charmed Cobra",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "claw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "beyond:diamondback",
+      "name": "Diamondback",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "beyond:venom",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give all enemies 1 Venom.",
+      "art": {
+        "motif": "claw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:snake_pit",
+      "name": "Snake Pit",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Give the strongest enemy 1 Venom.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "beyond:den_of_vipers",
+      "name": "Den of Vipers",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Give all enemies 2 Venom. Draw 1.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_enemies",
+          "keyword": "beyond:venom",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "envenomed",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:odessa",
+      "art": {
+        "motif": "claw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:odessa",
+      "name": "Odessa Wick",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 2 Venom. Level up: you've given 6 Venom.",
+      "champion": true,
+      "level_up": {
+        "counter": "envenomed",
+        "at_least": 6,
+        "into": "beyond:odessa_2"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:odessa_2",
+      "name": "Odessa, Mistress of Serpents",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give the strongest enemy 1 Venom. Level up: you've given 14 Venom.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "envenomed",
+        "at_least": 14,
+        "into": "beyond:odessa_3"
+      },
+      "art": {
+        "motif": "claw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:odessa_3",
+      "name": "Odessa, Queen of the Den",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "beyond:venom",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "envenomed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give all enemies 1 Venom.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:rail_worker",
+      "name": "Rail Worker",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:rails"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:survey_crew",
+      "name": "Survey Crew",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:rails"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:golden_spike",
+      "name": "Golden Spike",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "The costliest card in your hand costs 2 less. Draw 1.",
+      "effects": [
+        {
+          "op": "reduce_cost",
+          "cards": "costliest_hand_card",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:express_car",
+      "name": "Express Car",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:rails",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:iron_horse",
+      "name": "Iron Horse",
+      "type": "unit",
+      "cost": 7,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:railway_depot",
+      "name": "Railway Depot",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: The costliest card in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "track",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:transcontinental",
+      "name": "Transcontinental",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Create an Iron Horse in hand. It costs 3 less. Draw 1.",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:iron_horse"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:hosea",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:hosea",
+      "name": "Hosea Grant",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:rails"
+      ],
+      "abilities": [],
+      "text": "Level up: you've laid 4 track.",
+      "champion": true,
+      "level_up": {
+        "counter": "track",
+        "at_least": 4,
+        "into": "beyond:hosea_2"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:hosea_2",
+      "name": "Hosea, Master of the Line",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:rails"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Draw 1 if your hand has 3 or fewer cards. Level up: you've laid 10 track.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "track",
+        "at_least": 10,
+        "into": "beyond:hosea_3"
+      },
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:hosea_3",
+      "name": "Hosea, Baron of the Ashfall",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:rails"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:iron_horse"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create an Iron Horse in hand and the costliest card in your hand costs 2 less.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    }
+  ]
+}

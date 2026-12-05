@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_mae",
+      "name": "the Quickdraw (starter)",
+      "champion": "beyond:mae",
+      "format": "starter",
+      "cards": {
+        "beyond:mae": 2,
+        "beyond:greenhorn_gunslinger": 3,
+        "beyond:trick_shooter": 3,
+        "beyond:rapid_fire": 3,
+        "beyond:stagecoach_guard": 3,
+        "beyond:dead_eye_duelist": 2,
+        "beyond:shooting_gallery": 1,
+        "beyond:high_noon": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_wren",
+      "name": "the Horse Breaker (starter)",
+      "champion": "beyond:wren",
+      "format": "starter",
+      "cards": {
+        "beyond:wren": 2,
+        "beyond:unbroken_colt": 3,
+        "beyond:wild_mustang": 3,
+        "beyond:spur_on": 3,
+        "beyond:longhorn_bull": 3,
+        "beyond:trail_boss": 2,
+        "beyond:horse_corral": 1,
+        "beyond:thundering_herd": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_odessa",
+      "name": "the Snake Charmer (starter)",
+      "champion": "beyond:odessa",
+      "format": "starter",
+      "cards": {
+        "beyond:odessa": 2,
+        "beyond:rattler": 3,
+        "beyond:snakebite": 3,
+        "beyond:sidewinder": 3,
+        "beyond:charmed_cobra": 3,
+        "beyond:diamondback": 2,
+        "beyond:snake_pit": 1,
+        "beyond:den_of_vipers": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_hosea",
+      "name": "the Railroad Baron (starter)",
+      "champion": "beyond:hosea",
+      "format": "starter",
+      "cards": {
+        "beyond:hosea": 2,
+        "beyond:rail_worker": 3,
+        "beyond:survey_crew": 3,
+        "beyond:golden_spike": 3,
+        "beyond:express_car": 3,
+        "beyond:iron_horse": 2,
+        "beyond:railway_depot": 1,
+        "beyond:transcontinental": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:lockup",
+      "name": "Lockup",
+      "text": "When summoned: Capture the weakest enemy until I leave play.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:fuse",
+      "name": "Fuse",
+      "text": "Round Start: I lose 1 Fuse. When the last one burns out, I explode: I deal my Power to the strongest enemy and the enemy Nexus, then I'm gone.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:fuse",
+              "amount": -1
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "self"
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stacks": "beyond:fuse"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "stat": "power",
+                "of": "self"
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stacks": "beyond:fuse"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "blasts",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stacks": "beyond:fuse"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            },
+            {
+              "op": "kill",
+              "target": "self",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stacks": "beyond:fuse"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "stacking": true
+    },
+    {
+      "id": "beyond:prospect",
+      "name": "Prospect",
+      "text": "Round Start: I dig up a Gold Nugget (0 mana: Refill 1 mana. Grant an ally +1|+0 this round).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            },
+            {
+              "op": "add_counter",
+              "counter": "nuggets",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

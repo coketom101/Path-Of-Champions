@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_ezra",
+      "name": "Ezra Thorne",
+      "card": "beyond:ezra",
+      "region": "The Ashfall Frontier",
+      "homeland": "Cinder Gulch Jailhouse",
+      "description": "Ezra has kept the peace in Cinder Gulch for twenty years with one cell, one key and no patience at all. Outlaws who ride into town usually leave again, eventually, after a long talk through the bars.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_ezra",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_sheriffs_star",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:town_deputy",
+        "beyond:iron_bars"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:town_deputy",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Town Deputies start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:prison_wagon"
+            ]
+          },
+          "text": "Add a Prison Wagon to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:iron_bars",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Iron Bars start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_sheriffs_star"
+            ]
+          },
+          "text": "Unlock the Sheriff's Star relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:posse_rider",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Posse Riders start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ezra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:iron_bars",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Iron Bars start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:jail_deputy",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Jail Deputies start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_grady",
+      "name": "Grady Burke",
+      "card": "beyond:grady",
+      "region": "The Ashfall Frontier",
+      "homeland": "Hollow Tooth Mine",
+      "description": "Grady opened the Hollow Tooth mine with one stick of powder and closed three rival claims the same way. His eyebrows have never grown back, and he says he doesn't miss them.",
+      "playstyle": "aggro",
+      "themes": [
+        "sacrifice",
+        "removal"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_grady",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_lucky_detonator",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:powder_monkey",
+        "beyond:light_the_fuse"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:powder_monkey",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Powder Monkeys start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:demolition_foreman"
+            ]
+          },
+          "text": "Add a Demolition Foreman to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:big_bang",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Big Bangs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_lucky_detonator"
+            ]
+          },
+          "text": "Unlock the Lucky Detonator relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tnt_crate",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Crates of Blasting Powder start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:grady",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:big_bang",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Big Bangs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:runaway_mine_cart",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Runaway Mine Carts start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_jed",
+      "name": "Jed Cole",
+      "card": "beyond:jed",
+      "region": "The Ashfall Frontier",
+      "homeland": "Lucky Strike Claim",
+      "description": "Jed has been digging in the ash hills for forty years and has struck gold eleven times. He spent it all ten times. He's still deciding about the eleventh, and he keeps digging while he thinks.",
+      "playstyle": "ramp",
+      "themes": [
+        "spells",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_jed",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_gold_pan",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:claim_staker",
+        "beyond:pan_for_gold"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:claim_staker",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Claim Stakers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:boomtown_brawler"
+            ]
+          },
+          "text": "Add a Boomtown Brawler to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:pan_for_gold",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pans for Gold start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_gold_pan"
+            ]
+          },
+          "text": "Unlock the Battered Gold Pan relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:pack_mule",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Pack Mules start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:jed",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:pan_for_gold",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pans for Gold start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sluice_digger",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Sluice Diggers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

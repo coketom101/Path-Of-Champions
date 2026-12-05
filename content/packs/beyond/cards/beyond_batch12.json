@@ -1,0 +1,852 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:town_deputy",
+      "name": "Town Deputy",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:jail_deputy",
+      "name": "Jail Deputy",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:lockup"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:iron_bars",
+      "name": "Iron Bars",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant an ally +0|+3 this round. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:posse_rider",
+      "name": "Posse Rider",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:prison_wagon",
+      "name": "Prison Wagon",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "beyond:lockup",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:frontier_jailhouse",
+      "name": "Frontier Jailhouse",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Create an Iron Bars in hand. When you capture an enemy, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:iron_bars"
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 35
+      }
+    },
+    {
+      "id": "beyond:long_arm_of_the_law",
+      "name": "Long Arm of the Law",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Your strongest ally captures the strongest enemy. Grant your allies +1|+0.",
+      "effects": [
+        {
+          "op": "capture",
+          "target": "strongest_enemy",
+          "holder": "strongest_ally"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:ezra",
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:ezra",
+      "name": "Ezra Thorne",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:lockup"
+      ],
+      "abilities": [],
+      "text": "Level up: you've captured 3 enemies.",
+      "champion": true,
+      "level_up": {
+        "counter": "units_captured",
+        "at_least": 3,
+        "into": "beyond:ezra_2"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:ezra_2",
+      "name": "Ezra, Keeper of the Keys",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:lockup"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, capture the weakest enemy. Level up: you've captured 6 enemies.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "units_captured",
+        "at_least": 6,
+        "into": "beyond:ezra_3"
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:ezra_3",
+      "name": "Ezra, the Law of the Ashfall",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:lockup",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, capture the weakest enemy. When you capture an enemy, grant your allies +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "banner",
+        "hue": 30
+      }
+    },
+    {
+      "id": "beyond:powder_monkey",
+      "name": "Powder Monkey",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:fuse"
+      ],
+      "abilities": [],
+      "text": "I start with Fuse 1.",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:tnt_crate",
+      "name": "Crate of Blasting Powder",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:fuse"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:fuse",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "I start with Fuse 2.",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:light_the_fuse",
+      "name": "Light the Fuse",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Grant an ally +1|+0 and Fuse 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "beyond:fuse",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "flame",
+        "hue": 20
+      }
+    },
+    {
+      "id": "beyond:runaway_mine_cart",
+      "name": "Runaway Mine Cart",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:fuse",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "text": "I start with Fuse 1.",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:demolition_foreman",
+      "name": "Demolition Foreman",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "other_allies",
+              "keyword": "beyond:fuse",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies Fuse 1 and +1|+0.",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:blasting_shed",
+      "name": "Blasting Shed",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Create a Light the Fuse in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:light_the_fuse"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 20
+      }
+    },
+    {
+      "id": "beyond:big_bang",
+      "name": "Big Bang",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Deal 2 to all enemies and the enemy Nexus. Draw 1.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:grady",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:grady",
+      "name": "Grady Burke",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_other_ally",
+              "keyword": "beyond:fuse",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:light_the_fuse"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest other ally Fuse 1 and create a Light the Fuse in hand. Level up: 2 allies have exploded.",
+      "champion": true,
+      "level_up": {
+        "counter": "blasts",
+        "at_least": 2,
+        "into": "beyond:grady_2"
+      },
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:grady_2",
+      "name": "Grady, Master Blaster",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:light_the_fuse"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Light the Fuse in hand. Level up: 5 allies have exploded.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "blasts",
+        "at_least": 5,
+        "into": "beyond:grady_3"
+      },
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:grady_3",
+      "name": "Grady, the Mountain Breaker",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:light_the_fuse"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Light the Fuse in hand and grant your strongest ally +1|+1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:gold_nugget",
+      "name": "Gold Nugget",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "text": "Refill 1 mana. Grant an ally +1|+0 this round.",
+      "effects": [
+        {
+          "op": "refill_mana",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:claim_staker",
+      "name": "Claim Staker",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:prospect"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:pan_for_gold",
+      "name": "Pan for Gold",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Create a Gold Nugget in hand. Draw 1.",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:gold_nugget"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:pack_mule",
+      "name": "Pack Mule",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:prospect"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:sluice_digger",
+      "name": "Sluice Digger",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:prospect",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:boomtown_brawler",
+      "name": "Boomtown Brawler",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a Gold Nugget, I get +1|+0.",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:assay_office",
+      "name": "Assay Office",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Create a Gold Nugget in hand. When you play a Gold Nugget, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:mother_lode",
+      "name": "Mother Lode",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Create 3 Gold Nuggets in hand. Draw 1.",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:gold_nugget"
+        },
+        {
+          "op": "create",
+          "card": "beyond:gold_nugget"
+        },
+        {
+          "op": "create",
+          "card": "beyond:gold_nugget"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:jed",
+      "art": {
+        "motif": "sun",
+        "hue": 40
+      }
+    },
+    {
+      "id": "beyond:jed",
+      "name": "Jed Cole",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:prospect"
+      ],
+      "abilities": [],
+      "text": "Level up: you've dug up 4 Gold Nuggets.",
+      "champion": true,
+      "level_up": {
+        "counter": "nuggets",
+        "at_least": 4,
+        "into": "beyond:jed_2"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:jed_2",
+      "name": "Jed, Struck It Rich",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:prospect"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a Gold Nugget, I get +1|+0. Level up: you've dug up 9 Gold Nuggets.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "nuggets",
+        "at_least": 9,
+        "into": "beyond:jed_3"
+      },
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:jed_3",
+      "name": "Jed, King of the Ash Hills",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:prospect"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a Gold Nugget, grant your allies +1|+0. Round Start: dig up an extra Gold Nugget.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 45
+      }
+    }
+  ]
+}

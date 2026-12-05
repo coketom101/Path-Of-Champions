@@ -1026,7 +1026,7 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
 
 ## Worlds Beyond batches 10-11: Hikari Academy complete (2026-12-05, tools/beyond_batch10.py, beyond_batch11.py)
 - Six more Hikari Academy champions (the set now has 10), each with its own pack keyword:
-  Koharu Ibuki (Momentum: when summoned, +1|+1 for each other card you played this round),
+  Koharu Ibuki (Tempo: when summoned, +1|+1 for each other card you played this round),
   Takumi Seno (Pilot: when equipped, +1|+1 and draw 1; Mecha Frames are equipment),
   Tokiko Minase (Rewind: when a Rewind ally dies, a copy returns to your hand, eight Rewinds a game),
   Ayame Kurosawa (Detention: harmful; at Round Start the unit is Stunned and loses Detention),
@@ -1037,6 +1037,22 @@ The two extra pipeline-3 champions Thomas asked for if art credit remained.
   balls, ukiyo-e and Mucha. No AI spend.
 - Sims (Ashen Road L10, 60 runs): Koharu 23, Takumi 28, Tokiko 22, Ayame 28, Kyo 20, Reiko 23.
   Tests: tests/suites/worlds_beyond10.gd, worlds_beyond11.gd.
+
+## Worlds Beyond batches 12-13: The Ashfall Frontier complete (2026-12-05, tools/beyond_batch12.py, beyond_batch13.py)
+- Seven more Ashfall Frontier champions (the set now has 10), each with its own pack keyword:
+  Ezra Thorne (Lockup: when summoned, capture the weakest enemy until I leave play; levels on units_captured),
+  Grady Burke (Fuse: stacking; loses 1 each Round Start and the unit explodes at 0 for its Power on the strongest enemy and
+  the enemy Nexus; Light the Fuse turns any ally into a bomb), Jed Cole (Prospect: Round Start, dig up a 0-cost Gold
+  Nugget), Mae Holloway (Quickdraw: when summoned, deal 1 to the weakest enemy), Wren Calloway (Stampede: attacking allies
+  get +1|+0), Odessa Wick (Venom: harmful and stacking, the unit takes 1 per Venom when it attacks or blocks) and Hosea
+  Grant (Rails: Round Start, the costliest hand card costs 1 less). No engine changes. Note: a printed stacking keyword
+  already brings one stack, so "start with Fuse N" adds N-1 on summon; effects may carry their own "conditions" (checked
+  when that effect runs, used for the Fuse blast).
+- Art: 78 public-domain pictures (Met, Cleveland, AIC): Remington bronzes and paintings, Winslow Homer, Rosa Bonheur
+  horses, tintypes and daguerreotypes, Colt revolvers, railroad photographs, powder horns and snake jewellery. No AI spend.
+- Sims (Ashen Road L10, 60 runs): Ezra 28, Grady 24, Jed 31, Mae 25, Wren 19, Odessa 27, Hosea 24.
+  Tests: tests/suites/worlds_beyond12.gd, worlds_beyond13.gd.
+- Koharu's keyword is now called Tempo (id beyond:momentum kept) so it no longer shares a name with the base Momentum.
 
 ## Boss loot, relic sets, signature relic slot and Journey stories (2026-12-05, branch claude/project-thread-1skip3)
 - Boss loot: 18 legendary boss-only cards (2 per region, tools/boss_loot_batch1.py -> content/base/cards/boss_loot.json,

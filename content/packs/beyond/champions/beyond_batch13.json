@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_mae",
+      "name": "Mae Holloway",
+      "card": "beyond:mae",
+      "region": "The Ashfall Frontier",
+      "homeland": "Dry Creek Saloon",
+      "description": "Nobody has ever seen Mae draw. They hear the shot, they see the smoke, and her pistol is already back in its holster. She charges a dollar a lesson and has never had a student come back for a second.",
+      "playstyle": "aggro",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_mae",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_silver_spurs",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:greenhorn_gunslinger",
+        "beyond:rapid_fire"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:greenhorn_gunslinger",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Greenhorn Gunslingers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:dead_eye_duelist"
+            ]
+          },
+          "text": "Add a Dead-Eye Duelist to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rapid_fire",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rapid Fires start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_silver_spurs"
+            ]
+          },
+          "text": "Unlock the Silver Spurs relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:trick_shooter",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Trick Shooters start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:mae",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rapid_fire",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rapid Fires start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:stagecoach_guard",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Stagecoach Guards start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_wren",
+      "name": "Wren Calloway",
+      "card": "beyond:wren",
+      "region": "The Ashfall Frontier",
+      "homeland": "Calloway Ranch",
+      "description": "Wren can break any horse on the plains in an afternoon, and she has never once used a whip. The herd follows her because she runs out in front, and nothing on four legs wants to be left behind.",
+      "playstyle": "aggro",
+      "themes": [
+        "swarm"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_wren",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_braided_lasso",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:unbroken_colt",
+        "beyond:spur_on"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:unbroken_colt",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Unbroken Colts start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:trail_boss"
+            ]
+          },
+          "text": "Add a Trail Boss to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spur_on",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spur Ons start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_braided_lasso"
+            ]
+          },
+          "text": "Unlock the Braided Lasso relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wild_mustang",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Wild Mustangs start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:wren",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spur_on",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Spur Ons start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:longhorn_bull",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Longhorn Bulls start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_odessa",
+      "name": "Odessa Wick",
+      "card": "beyond:odessa",
+      "region": "The Ashfall Frontier",
+      "homeland": "Wick's Travelling Menagerie",
+      "description": "Odessa's wagon carries forty snakes, one flute and no antidote. Outlaws who try to rob the menagerie find out very quickly that the snakes like her a great deal more than they like strangers.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_odessa",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_charmers_flute",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:rattler",
+        "beyond:snakebite"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rattler",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rattlers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:diamondback"
+            ]
+          },
+          "text": "Add a Diamondback to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:snakebite",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Snakebites start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_charmers_flute"
+            ]
+          },
+          "text": "Unlock the Charmer's Flute relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sidewinder",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Sidewinders start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:odessa",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:snakebite",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Snakebites start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:charmed_cobra",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Charmed Cobras start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_hosea",
+      "name": "Hosea Grant",
+      "card": "beyond:hosea",
+      "region": "The Ashfall Frontier",
+      "homeland": "Ashfall & Western Railroad",
+      "description": "Hosea is laying a railroad across the Ashfall, one mile a day, and he means to reach the far coast before he dies. Everything gets cheaper where the rails go, and the rails go wherever Hosea points.",
+      "playstyle": "ramp",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_hosea",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_pocket_timetable",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:rail_worker",
+        "beyond:golden_spike"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:rail_worker",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rail Workers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:iron_horse"
+            ]
+          },
+          "text": "Add a Iron Horse to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:golden_spike",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Golden Spikes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_pocket_timetable"
+            ]
+          },
+          "text": "Unlock the Pocket Timetable relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:survey_crew",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Survey Crews start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hosea",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:golden_spike",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Golden Spikes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:express_car",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Express Cars start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}
