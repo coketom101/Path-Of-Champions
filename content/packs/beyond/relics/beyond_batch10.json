@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_lucky_wristband",
+      "name": "Lucky Wristband",
+      "rarity": "epic",
+      "text": "Koharu only. Round Start: Create a Quick Pass in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:quick_pass"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_koharu"
+    },
+    {
+      "id": "beyond:relic_club_wrench",
+      "name": "Club Wrench",
+      "rarity": "epic",
+      "text": "Takumi only. When you equip an ally, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_takumi"
+    },
+    {
+      "id": "beyond:relic_stopped_watch",
+      "name": "Stopped Pocket Watch",
+      "rarity": "epic",
+      "text": "Tokiko only. When a Rewind ally dies, heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_tokiko"
+    }
+  ]
+}

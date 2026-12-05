@@ -891,6 +891,168 @@
           "outro": "He will not live to see it grown. He tends it anyway, and his students promise to keep cutting."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_koharu",
+      "name": "The Journey of Koharu Ibuki",
+      "champion": "beyond:champ_koharu",
+      "story": [
+        {
+          "name": "The Away Match",
+          "intro": "Hikari's football team travels to {adventure} for a match nobody expects them to win.",
+          "outro": "Koharu scores in the last minute. The home crowd goes quiet, then claps anyway."
+        },
+        {
+          "name": "Pass, Pass, Run",
+          "intro": "In {adventure} Koharu must trust her team to move the ball before she makes her run.",
+          "outro": "Five passes, one sprint, one goal. The first-years finally understand why she waits."
+        },
+        {
+          "name": "The Iron Defence",
+          "intro": "A team in {adventure} has never let in a goal. Koharu takes that personally.",
+          "outro": "It takes her the whole match, but the record falls."
+        },
+        {
+          "name": "Captain's Armband",
+          "intro": "The old captain leaves Koharu her armband before the final in {adventure}.",
+          "outro": "Koharu leads from the front, and the whole team runs faster than she does."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_takumi",
+      "name": "The Journey of Takumi Seno",
+      "champion": "beyond:champ_takumi",
+      "story": [
+        {
+          "name": "Field Test",
+          "intro": "The robotics club takes its first war machine to {adventure} for a field test.",
+          "outro": "It walks, it fights, and only one leg falls off. Takumi calls it a success."
+        },
+        {
+          "name": "Spare Parts Run",
+          "intro": "In {adventure} Takumi scavenges parts for a second frame.",
+          "outro": "He comes back with enough for three, and a scrapyard owner who wants to join the club."
+        },
+        {
+          "name": "The Rival Club",
+          "intro": "A rival school's machine is stomping through {adventure}.",
+          "outro": "Takumi's squadron brings it down without a scratch on its pilot. He offers them a seat in the club."
+        },
+        {
+          "name": "Hikari Prime",
+          "intro": "Takumi rolls the club's masterpiece out of the hangar for its first sortie, over {adventure}.",
+          "outro": "Forty feet of steel and paint, and the whole school on the roof to watch it fly."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_tokiko",
+      "name": "The Journey of Tokiko Minase",
+      "champion": "beyond:champ_tokiko",
+      "story": [
+        {
+          "name": "The First Tuesday",
+          "intro": "Tokiko wakes up on the same Tuesday again and follows the trouble to {adventure}.",
+          "outro": "She gets it wrong. She gets it wrong again. On the third try she gets it right."
+        },
+        {
+          "name": "Lessons in Loops",
+          "intro": "In {adventure} Tokiko must use every failed try to learn the next move.",
+          "outro": "Her friends never remember the bad loops. She remembers all of them, and is kind anyway."
+        },
+        {
+          "name": "The Stopped Clock",
+          "intro": "The clock tower in {adventure} has stopped, and the day will not end.",
+          "outro": "Tokiko winds it by hand. The bells ring, and tomorrow finally comes."
+        },
+        {
+          "name": "Wednesday",
+          "intro": "Tokiko faces one last fight in {adventure} with no way to go back if it goes wrong.",
+          "outro": "It goes right. For the first time in months, she wakes up on a Wednesday."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_ayame",
+      "name": "The Journey of Ayame Kurosawa",
+      "champion": "beyond:champ_ayame",
+      "story": [
+        {
+          "name": "A Name in the Book",
+          "intro": "Someone from Hikari has been causing trouble in {adventure}. Ayame goes to write down their name.",
+          "outro": "She finds them, writes it down, and tells them where to be tomorrow. They are there early."
+        },
+        {
+          "name": "Rules Are Rules",
+          "intro": "In {adventure} Ayame must keep the worst offenders out of the fight, one round at a time.",
+          "outro": "Nobody breaks a rule twice in front of her. Most don't break one once."
+        },
+        {
+          "name": "The Unruly Hall",
+          "intro": "A whole school in {adventure} has thrown out its teachers.",
+          "outro": "Ayame restores order by lunchtime. The students are surprised to find they prefer it."
+        },
+        {
+          "name": "The Last Page",
+          "intro": "Ayame's little black book has one page left. She takes it to {adventure}.",
+          "outro": "She writes one more name and closes the book for good. Her successor gets a new one."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_kyo",
+      "name": "The Journey of Kyo Amane",
+      "champion": "beyond:champ_kyo",
+      "story": [
+        {
+          "name": "A Voice in the Noise",
+          "intro": "Kyo hears a cry for help from {adventure} that nobody else can hear.",
+          "outro": "He follows it, finds a lost first-year, and walks them home without saying a word."
+        },
+        {
+          "name": "Quiet Strength",
+          "intro": "In {adventure} Kyo must turn the strongest enemy's power against them.",
+          "outro": "Their punches slow, then stop. Kyo never touches them once."
+        },
+        {
+          "name": "Too Many Thoughts",
+          "intro": "The crowd in {adventure} is so loud in Kyo's head that he can barely stand.",
+          "outro": "He learns to listen to one mind at a time. The noise becomes a choir."
+        },
+        {
+          "name": "Open Mind",
+          "intro": "Kyo lets his whole power go for the first time, in {adventure}.",
+          "outro": "The whole valley goes still. Then, for the first time, he laughs out loud."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_reiko",
+      "name": "The Journey of Reiko Shirogane",
+      "champion": "beyond:champ_reiko",
+      "story": [
+        {
+          "name": "Campaign Trail",
+          "intro": "The council election is next week, and Reiko is canvassing votes in {adventure}.",
+          "outro": "She wins every one, including her rival's. Her rival is now her treasurer."
+        },
+        {
+          "name": "Committee Work",
+          "intro": "In {adventure} Reiko must build a council where every member makes the others stronger.",
+          "outro": "The secretary takes the minutes, the treasurer counts the coins, and together they are frightening."
+        },
+        {
+          "name": "A Vote of No Confidence",
+          "intro": "A rival council in {adventure} wants Reiko removed from office.",
+          "outro": "She calls a vote. It is unanimous, as usual."
+        },
+        {
+          "name": "Queen of Hikari",
+          "intro": "Reiko's last term ends with one final session, held in {adventure}.",
+          "outro": "She hands the gavel to a first-year and walks out to a standing ovation."
+        }
+      ]
     }
   ]
 }

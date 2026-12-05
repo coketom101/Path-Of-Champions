@@ -1,0 +1,837 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:hall_monitor",
+      "name": "Hall Monitor",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:detention"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the weakest enemy Detention.",
+      "art": {
+        "motif": "blade",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:late_slip",
+      "name": "Late Slip",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Give an enemy Detention. Draw 1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:detention"
+        },
+        {
+          "op": "add_counter",
+          "counter": "detentions",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 5
+      }
+    },
+    {
+      "id": "beyond:strict_prefect",
+      "name": "Strict Prefect",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "blade",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:stern_lecture",
+      "name": "Stern Lecture",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "text": "Stun an enemy. Draw 1.",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 5
+      }
+    },
+    {
+      "id": "beyond:committee_enforcer",
+      "name": "Committee Enforcer",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy Detention.",
+      "art": {
+        "motif": "blade",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:disciplinary_office",
+      "name": "Disciplinary Office",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Give the weakest enemy Detention.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:detention"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 5
+      }
+    },
+    {
+      "id": "beyond:school_lockdown",
+      "name": "School Lockdown",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Give all enemies Detention. Draw 1.",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_enemies",
+          "keyword": "beyond:detention"
+        },
+        {
+          "op": "add_counter",
+          "counter": "detentions",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:ayame",
+      "art": {
+        "motif": "blade",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:ayame",
+      "name": "Ayame Kurosawa",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy Detention. Level up: you've given 3 Detentions.",
+      "champion": true,
+      "level_up": {
+        "counter": "detentions",
+        "at_least": 3,
+        "into": "beyond:ayame_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:ayame_2",
+      "name": "Ayame, Keeper of the Black Book",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, give the strongest enemy Detention. Level up: you've given 7 Detentions.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "detentions",
+        "at_least": 7,
+        "into": "beyond:ayame_3"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:ayame_3",
+      "name": "Ayame, Iron Rule",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention"
+            },
+            {
+              "op": "add_counter",
+              "counter": "detentions",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack, give the strongest enemy Detention and grant your allies +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:psychic_novice",
+      "name": "Psychic Novice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:psi"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 290
+      }
+    },
+    {
+      "id": "beyond:spoon_bender",
+      "name": "Spoon Bender",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:psi"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 295
+      }
+    },
+    {
+      "id": "beyond:mind_over_matter",
+      "name": "Mind over Matter",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "An enemy gets -3|-0 this round. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 290
+      }
+    },
+    {
+      "id": "beyond:mind_reader",
+      "name": "Mind Reader",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:psi",
+        "elusive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 295
+      }
+    },
+    {
+      "id": "beyond:telekinetic_senior",
+      "name": "Telekinetic Senior",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "beyond:psi",
+        "overwhelm"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 290
+      }
+    },
+    {
+      "id": "beyond:psychic_research_club",
+      "name": "Psychic Research Club",
+      "type": "landmark",
+      "cost": 1,
+      "text": "Round Start: The strongest enemy gets -1|-0 this round. Heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 295
+      }
+    },
+    {
+      "id": "beyond:psychic_storm",
+      "name": "Psychic Storm",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "All enemies get -2|-0 this round. Stun the strongest enemy. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_enemies",
+          "power": -2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "stun",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:kyo",
+      "art": {
+        "motif": "spiral",
+        "hue": 290
+      }
+    },
+    {
+      "id": "beyond:kyo",
+      "name": "Kyo Amane",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:psi"
+      ],
+      "abilities": [],
+      "text": "Level up: you've used Psi 4 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "psi",
+        "at_least": 4,
+        "into": "beyond:kyo_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 290
+      }
+    },
+    {
+      "id": "beyond:kyo_2",
+      "name": "Kyo, the Open Mind",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:psi"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:psi"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a Psi ally, deal 1 to the strongest enemy. Level up: you've used Psi 9 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "psi",
+        "at_least": 9,
+        "into": "beyond:kyo_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 290
+      }
+    },
+    {
+      "id": "beyond:kyo_3",
+      "name": "Kyo, Mind Unbound",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "beyond:psi"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:psi"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a Psi ally, deal 2 to the strongest enemy. Round Start: The strongest enemy gets -2|-0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 290
+      }
+    },
+    {
+      "id": "beyond:council_treasurer",
+      "name": "Council Treasurer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:council"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:council_secretary",
+      "name": "Council Secretary",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:council"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:motion_carried",
+      "name": "Motion Carried",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Grant your allies +1|+0 this round. Draw 1.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:council_vice_president",
+      "name": "Council Vice-President",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:council",
+        "tough"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:council_auditor",
+      "name": "Council Auditor",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:council"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:council_room",
+      "name": "Council Room",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Create a Council Treasurer in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:council_treasurer"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:unanimous_vote",
+      "name": "Unanimous Vote",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "text": "Summon a Council Treasurer and a Council Secretary. Grant your allies +1|+1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:council_treasurer",
+          "count": 1
+        },
+        {
+          "op": "summon",
+          "card": "beyond:council_secretary",
+          "count": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:reiko",
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:reiko",
+      "name": "Reiko Shirogane",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:council"
+      ],
+      "abilities": [],
+      "text": "Level up: your Council allies have grown 5 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "votes",
+        "at_least": 5,
+        "into": "beyond:reiko_2"
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:reiko_2",
+      "name": "Reiko, Chair of the Council",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:council"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:council_treasurer"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Council Treasurer in hand. Level up: your Council allies have grown 12 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "votes",
+        "at_least": 12,
+        "into": "beyond:reiko_3"
+      },
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:reiko_3",
+      "name": "Reiko, Queen of Hikari",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:council"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:council_treasurer"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:council"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Council Treasurer in hand. When you summon another Council ally, grant your other allies +1|+0.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 45
+      }
+    }
+  ]
+}

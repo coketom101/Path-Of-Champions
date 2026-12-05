@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_ayame",
+      "name": "Ayame Kurosawa",
+      "card": "beyond:ayame",
+      "region": "Hikari Academy",
+      "homeland": "Hikari Disciplinary Committee",
+      "description": "Ayame has never raised her voice. She doesn't need to. When she writes a name in the little black book, that student spends tomorrow in a quiet room, thinking about what they did.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_ayame",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_black_book",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:hall_monitor",
+        "beyond:late_slip"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hall_monitor",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Hall Monitors start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:committee_enforcer"
+            ]
+          },
+          "text": "Add a Committee Enforcer to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:late_slip",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Late Slips start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_black_book"
+            ]
+          },
+          "text": "Unlock the Little Black Book relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:strict_prefect",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Strict Prefects start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ayame",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:late_slip",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Late Slips start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:committee_enforcer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Committee Enforcers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_kyo",
+      "name": "Kyo Amane",
+      "card": "beyond:kyo",
+      "region": "Hikari Academy",
+      "homeland": "Hikari Occult Research Club",
+      "description": "Kyo sits at the back of the class and hears everything, including the things nobody says out loud. He keeps most of it to himself. The rest he uses to make sure the bullies' punches never quite land.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_kyo",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_bent_spoon",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:psychic_novice",
+        "beyond:mind_over_matter"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:psychic_novice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Psychic Novices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:telekinetic_senior"
+            ]
+          },
+          "text": "Add a Telekinetic Senior to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:mind_over_matter",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Minds over Matter start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_bent_spoon"
+            ]
+          },
+          "text": "Unlock the Bent Spoon relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spoon_bender",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Spoon Benders start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:kyo",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:mind_over_matter",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Minds over Matter start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:mind_reader",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Mind Readers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_reiko",
+      "name": "Reiko Shirogane",
+      "card": "beyond:reiko",
+      "region": "Hikari Academy",
+      "homeland": "Hikari Student Council",
+      "description": "Reiko won the election with every single vote, including her rival's. She runs the council like a clock and the school like a kingdom, and every member she appoints gets a little more dangerous.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_reiko",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_council_gavel",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:council_treasurer",
+        "beyond:motion_carried"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:council_treasurer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Council Treasurers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:council_auditor"
+            ]
+          },
+          "text": "Add a Council Auditor to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:motion_carried",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Motions Carried start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_council_gavel"
+            ]
+          },
+          "text": "Unlock the Council Gavel relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:council_secretary",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Council Secretaries start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:reiko",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:motion_carried",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Motions Carried start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:council_vice_president",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Council Vice-Presidents start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

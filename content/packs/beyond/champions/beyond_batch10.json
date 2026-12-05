@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_koharu",
+      "name": "Koharu Ibuki",
+      "card": "beyond:koharu",
+      "region": "Hikari Academy",
+      "homeland": "Hikari Athletics Field",
+      "description": "Koharu is never the first to the ball, and never the last to score. She waits for her team to move it, pass by pass, and when she finally runs, nobody on the field can keep up.",
+      "playstyle": "tempo",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_koharu",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_lucky_wristband",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:first_year_runner",
+        "beyond:quick_pass"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:first_year_runner",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your First-Year Runners start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:star_forward"
+            ]
+          },
+          "text": "Add a Star Forward to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:warm_up",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Warm-Ups start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_lucky_wristband"
+            ]
+          },
+          "text": "Unlock the Lucky Wristband relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:track_captain",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Track Captains start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:koharu",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:warm_up",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Warm-Ups start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:star_forward",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Star Forwards start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_takumi",
+      "name": "Takumi Seno",
+      "card": "beyond:takumi",
+      "region": "Hikari Academy",
+      "homeland": "Hikari Robotics Club",
+      "description": "The robotics club was supposed to build a lawnmower. Takumi built a forty-foot war machine instead, and then four more. The headmaster has stopped asking, because the school has never been safer.",
+      "playstyle": "midrange",
+      "themes": [
+        "equipment"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_takumi",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_club_wrench",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:cadet_pilot",
+        "beyond:training_frame"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:cadet_pilot",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Cadet Pilots start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:ace_pilot"
+            ]
+          },
+          "text": "Add a Ace Pilot to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:training_frame",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Training Frames start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_club_wrench"
+            ]
+          },
+          "text": "Unlock the Club Wrench relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hangar_mechanic",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Hangar Mechanics start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:takumi",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:launch_sequence",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Launch Sequences start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ace_pilot",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ace Pilots start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_tokiko",
+      "name": "Tokiko Minase",
+      "card": "beyond:tokiko",
+      "region": "Hikari Academy",
+      "homeland": "Hikari Clock Tower",
+      "description": "Tokiko has lived this Tuesday eleven times. She knows what the teacher will ask, where the ball will land and exactly how the fight on the roof will go. She keeps going back until it goes right.",
+      "playstyle": "midrange",
+      "themes": [
+        "death",
+        "engine"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_tokiko",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_stopped_watch",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:deja_vu_girl",
+        "beyond:hourglass_flip"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:deja_vu_girl",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Déjà-Vu Girls start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:loop_knight"
+            ]
+          },
+          "text": "Add a Loop Knight to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hourglass_flip",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hourglass Flips start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_stopped_watch"
+            ]
+          },
+          "text": "Unlock the Stopped Pocket Watch relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:clockwork_cat",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Clockwork Cats start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tokiko",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hourglass_flip",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Hourglass Flips start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:loop_knight",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Loop Knights start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}
