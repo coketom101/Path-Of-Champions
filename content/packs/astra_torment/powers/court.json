@@ -3,16 +3,23 @@
   "powers": [
     {
       "id": "astra_torment:star_sorrowyn_1",
-      "name": "First Tears I",
+      "name": "Veiled Grief I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Mourning Maid in hand.",
+      "text": "When you summon a champion, grant it Elusive.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_torment:mourning_maid"
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -22,21 +29,31 @@
     },
     {
       "id": "astra_torment:star_sorrowyn_2",
-      "name": "Steadfast Court",
+      "name": "Taste of Ash",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When your opponent discards, deal 1 to the enemy Nexus (3 times a round).",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
+              "op": "gain_gem",
+              "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",
@@ -44,53 +61,26 @@
     },
     {
       "id": "astra_torment:star_sorrowyn_3",
-      "name": "First Tears III",
+      "name": "Veiled Grief III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Mourning Maid and a Sorrow's Grasp in hand.",
+      "text": "When you summon a champion, grant it Elusive. When your opponent discards, grant your strongest ally +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_torment:mourning_maid"
-            },
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
             {
-              "op": "create",
-              "card": "astra_torment:sorrows_grasp"
+              "type": "event_unit_is_champion"
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_torment:champ_sorrowyn"
-    },
-    {
-      "id": "astra_torment:star_sorrowyn_4",
-      "name": "Old Grief",
-      "rarity": "legendary",
-      "text": "Game Start: Your opponent counts as having discarded 2 cards.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "enemy_discards",
-              "amount": 2
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_torment:champ_sorrowyn"
-    },
-    {
-      "id": "astra_torment:star_sorrowyn_5",
-      "name": "Nothing to Hold",
-      "rarity": "legendary",
-      "text": "When your opponent discards, grant your strongest ally +1|+0.",
-      "abilities": [
+        },
         {
           "trigger": "enemy_discards",
           "effects": [
@@ -108,10 +98,73 @@
       "champion": "astra_torment:champ_sorrowyn"
     },
     {
+      "id": "astra_torment:star_sorrowyn_4",
+      "name": "Empty Chairs",
+      "rarity": "legendary",
+      "text": "Round Start: If your opponent has 1 or fewer cards in hand, Rally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_hand"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_torment:champ_sorrowyn"
+    },
+    {
+      "id": "astra_torment:star_sorrowyn_5",
+      "name": "Weight of Sorrow",
+      "rarity": "legendary",
+      "text": "Game Start: Lady Sorrowyn costs 1 less this battle. When your opponent discards, the cards in their hand cost 1 more (once a round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_torment:sorrowyn",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "hand",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_torment:champ_sorrowyn"
+    },
+    {
       "id": "astra_torment:star_sorrowyn_6",
       "name": "Endless Mourning",
       "rarity": "legendary",
-      "text": "Round Start: If your opponent has 4 or more cards in hand, they discard a random card.",
+      "text": "Round Start: Your opponent discards a random card. If their hand is then empty, deal 3 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -121,16 +174,21 @@
               "side": "enemy",
               "amount": 1,
               "pick": "random"
-            }
-          ],
-          "conditions": [
+            },
             {
-              "type": "compare",
-              "left": {
-                "count": "enemy_hand"
-              },
-              "op": ">=",
-              "right": 4
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemy_hand"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
             }
           ]
         }
@@ -159,19 +217,27 @@
     },
     {
       "id": "astra_torment:star_casimir_2",
-      "name": "Steadfast Court",
+      "name": "Strings Attached",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you take an enemy unit, grant it Challenger this round.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "buff",
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "grant_keyword",
               "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
+              "keyword": "challenger",
+              "duration": "round"
             }
           ]
         }
@@ -183,7 +249,7 @@
       "id": "astra_torment:star_casimir_3",
       "name": "Opening Act III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Marionette and a Sever the Strings in hand.",
+      "text": "Game Start: Create a Marionette in hand. When you take an enemy unit, grant your allies +1|+0 this round (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -191,49 +257,18 @@
             {
               "op": "create",
               "card": "astra_torment:marionette"
-            },
-            {
-              "op": "create",
-              "card": "astra_torment:sever"
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_torment:champ_casimir"
-    },
-    {
-      "id": "astra_torment:star_casimir_4",
-      "name": "Old Repertoire",
-      "rarity": "legendary",
-      "text": "Game Start: You have already taken 1 enemy unit.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "units_borrowed",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_torment:champ_casimir"
-    },
-    {
-      "id": "astra_torment:star_casimir_5",
-      "name": "Stage Fright",
-      "rarity": "legendary",
-      "text": "When you take an enemy unit, Stun the strongest enemy.",
-      "abilities": [
+        },
         {
           "trigger": "you_steal",
           "effects": [
             {
-              "op": "stun",
-              "target": "strongest_enemy"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
             }
           ],
           "restriction": {
@@ -245,10 +280,10 @@
       "champion": "astra_torment:champ_casimir"
     },
     {
-      "id": "astra_torment:star_casimir_6",
+      "id": "astra_torment:star_casimir_4",
       "name": "Encore",
       "rarity": "legendary",
-      "text": "When a Puppet dies on your side, deal 1 to the enemy Nexus.",
+      "text": "When a Puppet dies on your side, deal 2 to the enemy Nexus and draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -256,6 +291,10 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
+              "op": "draw",
               "amount": 1
             }
           ],
@@ -263,6 +302,78 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "astra_torment:puppet"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_torment:champ_casimir"
+    },
+    {
+      "id": "astra_torment:star_casimir_5",
+      "name": "Curtain Rises",
+      "rarity": "legendary",
+      "text": "Game Start: Casimir costs 1 less this battle. When you summon a champion, take the strongest enemy follower until Round End.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_torment:casimir",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "strongest_enemy_follower",
+              "until": "round_end",
+              "mark": "astra_torment:puppet"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_torment:champ_casimir"
+    },
+    {
+      "id": "astra_torment:star_casimir_6",
+      "name": "Grand Production",
+      "rarity": "legendary",
+      "text": "Round Start: Take the strongest enemy follower until Round End. The whole show is yours.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "strongest_enemy_follower",
+              "until": "round_end",
+              "mark": "astra_torment:puppet"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -272,16 +383,23 @@
     },
     {
       "id": "astra_torment:star_ysgarde_1",
-      "name": "First Slight I",
+      "name": "Iron Crown I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Spiteful Page in hand.",
+      "text": "When you summon a champion, grant it Lifesteal.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_torment:spiteful_page"
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -291,21 +409,30 @@
     },
     {
       "id": "astra_torment:star_ysgarde_2",
-      "name": "Steadfast Court",
+      "name": "Grievance Ledger",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When your Nexus takes damage, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
+              "op": "gain_gem",
+              "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -313,53 +440,26 @@
     },
     {
       "id": "astra_torment:star_ysgarde_3",
-      "name": "First Slight III",
+      "name": "Iron Crown III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Spiteful Page and a Open the Gates in hand.",
+      "text": "When you summon a champion, grant it Lifesteal. When your Nexus takes damage, grant your weakest ally +1|+1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_torment:spiteful_page"
-            },
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
             {
-              "op": "create",
-              "card": "astra_torment:open_the_gates"
+              "type": "event_unit_is_champion"
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_torment:champ_ysgarde"
-    },
-    {
-      "id": "astra_torment:star_ysgarde_4",
-      "name": "Long Memory",
-      "rarity": "legendary",
-      "text": "Game Start: Your Nexus has already been hit 2 times.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "nexus_hits",
-              "amount": 2
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_torment:champ_ysgarde"
-    },
-    {
-      "id": "astra_torment:star_ysgarde_5",
-      "name": "Thorned Walls",
-      "rarity": "legendary",
-      "text": "When your Nexus takes damage, grant your weakest ally +1|+1 (once a round).",
-      "abilities": [
+        },
         {
           "trigger": "nexus_damaged",
           "effects": [
@@ -380,11 +480,50 @@
       "champion": "astra_torment:champ_ysgarde"
     },
     {
-      "id": "astra_torment:star_ysgarde_6",
+      "id": "astra_torment:star_ysgarde_4",
+      "name": "Old Wounds",
+      "rarity": "legendary",
+      "text": "Round Start: Deal 1 to your Nexus and grant your strongest ally +2|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_torment:champ_ysgarde"
+    },
+    {
+      "id": "astra_torment:star_ysgarde_5",
       "name": "Answer in Kind",
       "rarity": "legendary",
-      "text": "When your Nexus takes damage, deal 1 to the strongest enemy (once a round).",
+      "text": "Game Start: Ysgarde costs 1 less this battle. When your Nexus takes damage, deal 1 to the strongest enemy (once a round).",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_torment:ysgarde",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "nexus_damaged",
           "effects": [
@@ -403,17 +542,45 @@
       "champion": "astra_torment:champ_ysgarde"
     },
     {
-      "id": "astra_torment:star_grizelda_1",
-      "name": "First Curse I",
+      "id": "astra_torment:star_ysgarde_6",
+      "name": "Mirror of Hate",
       "rarity": "legendary",
-      "text": "Game Start: Create a Cauldron Imp in hand.",
+      "text": "When your Nexus takes damage, deal the same amount to the enemy Nexus (twice a round).",
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "event_amount": true
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_torment:champ_ysgarde"
+    },
+    {
+      "id": "astra_torment:star_grizelda_1",
+      "name": "Black Cat I",
+      "rarity": "legendary",
+      "text": "Game Start: Plant 2 Hexes in your opponent's deck.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_torment:cauldron_imp"
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 2,
+              "within": 6
             }
           ]
         }
@@ -423,17 +590,26 @@
     },
     {
       "id": "astra_torment:star_grizelda_2",
-      "name": "Steadfast Court",
+      "name": "Familiar's Gift",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When a Hex goes off, grant your weakest ally +1|+1.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "hex_bursts",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 0,
+              "target": "weakest_ally",
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -445,22 +621,33 @@
     },
     {
       "id": "astra_torment:star_grizelda_3",
-      "name": "First Curse III",
+      "name": "Black Cat III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Cauldron Imp and a Witch-Light in hand.",
+      "text": "Game Start: Plant 2 Hexes in your opponent's deck. When a Hex goes off, Stun the strongest enemy (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_torment:cauldron_imp"
-            },
-            {
-              "op": "create",
-              "card": "astra_torment:witch_light"
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 2,
+              "within": 6
             }
           ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -468,17 +655,19 @@
     },
     {
       "id": "astra_torment:star_grizelda_4",
-      "name": "Old Curses",
+      "name": "Bubbling Cauldron",
       "rarity": "legendary",
-      "text": "Game Start: Your Hexes have already gone off 1 time.",
+      "text": "Round Start: Plant a Hex among the top 3 cards of your opponent's deck.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "hexes_burst",
-              "amount": 1
+              "op": "shuffle_into_deck",
+              "side": "enemy",
+              "card": "astra_torment:hex",
+              "count": 1,
+              "within": 3
             }
           ]
         }
@@ -488,18 +677,29 @@
     },
     {
       "id": "astra_torment:star_grizelda_5",
-      "name": "Bad Luck",
+      "name": "Hexed Doll",
       "rarity": "legendary",
-      "text": "Game Start: Plant 2 Hexes in your opponent's deck.",
+      "text": "Game Start: Grizelda costs 1 less this battle. When a Hex goes off, deal 1 more to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "shuffle_into_deck",
-              "side": "enemy",
-              "card": "astra_torment:hex",
-              "count": 2
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_torment:grizelda",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ]
         }
@@ -509,19 +709,22 @@
     },
     {
       "id": "astra_torment:star_grizelda_6",
-      "name": "Curse Breaker",
+      "name": "Witching Hour",
       "rarity": "legendary",
-      "text": "When a Hex goes off, heal your Nexus 1.",
+      "text": "When a Hex goes off, deal 1 to all enemies (twice a round).",
       "abilities": [
         {
           "trigger": "hex_bursts",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
+              "op": "damage",
+              "target": "all_enemies",
               "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -529,16 +732,16 @@
     },
     {
       "id": "astra_torment:star_brask_1",
-      "name": "First Sentence I",
+      "name": "Waiting Guard I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Axe Apprentice in hand.",
+      "text": "Game Start: Summon a Headsman's Guard.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_torment:axe_apprentice"
+              "op": "summon",
+              "card": "astra_torment:headsmans_guard"
             }
           ]
         }
@@ -548,21 +751,33 @@
     },
     {
       "id": "astra_torment:star_brask_2",
-      "name": "Steadfast Court",
+      "name": "Grim Tally",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When an enemy dies, grant your champions +1|+0 (twice a round).",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",
@@ -570,22 +785,31 @@
     },
     {
       "id": "astra_torment:star_brask_3",
-      "name": "First Sentence III",
+      "name": "Waiting Guard III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Axe Apprentice and a Notched Axe in hand.",
+      "text": "Game Start: Summon a Headsman's Guard. When an enemy dies, deal 1 to the enemy Nexus (3 times a round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_torment:axe_apprentice"
-            },
-            {
-              "op": "create",
-              "card": "astra_torment:notched_axe"
+              "op": "summon",
+              "card": "astra_torment:headsmans_guard"
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
         }
       ],
       "kind": "star_power",
@@ -593,17 +817,29 @@
     },
     {
       "id": "astra_torment:star_brask_4",
-      "name": "Old Sentences",
+      "name": "Chopping Block",
       "rarity": "legendary",
-      "text": "Game Start: You have already executed 1 enemy.",
+      "text": "Round Start: Deal 2 to the weakest enemy and 1 to the strongest enemy. Grant your champions +2|+0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "executions",
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
             }
           ]
         }
@@ -613,17 +849,33 @@
     },
     {
       "id": "astra_torment:star_brask_5",
-      "name": "Whetted Edge",
+      "name": "Dreaded Name",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "text": "Game Start: Brask costs 1 less this battle. When you summon a champion, Stun the strongest enemy.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "damage",
-              "target": "weakest_enemy",
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_torment:brask",
+              "deck": true,
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -635,14 +887,21 @@
       "id": "astra_torment:star_brask_6",
       "name": "Final Sentence",
       "rarity": "legendary",
-      "text": "Round End: Kill each enemy with 1 Health or less.",
+      "text": "Round End: Kill each enemy with 2 Health or less. Each one killed deals 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
               "op": "execute",
-              "amount": 1
+              "amount": 2,
+              "per_kill": [
+                {
+                  "op": "damage",
+                  "target": "enemy_nexus",
+                  "amount": 1
+                }
+              ]
             }
           ]
         }

@@ -85,7 +85,7 @@
     {
       "id": "astra_elight:radiance",
       "name": "Radiance",
-      "text": "Healing your Nexus past full stores Radiance. At 5 Radiance it bursts: deal 3 to all enemies.",
+      "text": "Healing your Nexus past full stores Radiance. At 5 Radiance it bursts: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "nexus_overheals",
@@ -98,7 +98,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 3
+              "amount": 2
             },
             {
               "op": "add_counter",
@@ -129,7 +129,7 @@
     {
       "id": "astra_elight:valor",
       "name": "Valor",
-      "text": "When I attack, grant me +1|+0 this round, or +2|+2 if your Nexus is at half health or less.",
+      "text": "When I attack, grant me +1|+1 this round, or +2|+2 if your Nexus is at half health or less.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -138,7 +138,7 @@
               "op": "buff",
               "target": "self",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ],

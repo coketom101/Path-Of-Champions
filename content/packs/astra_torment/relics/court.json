@@ -72,7 +72,8 @@
               "op": "shuffle_into_deck",
               "side": "enemy",
               "card": "astra_torment:hex",
-              "count": 3
+              "count": 3,
+              "within": 6
             }
           ]
         }

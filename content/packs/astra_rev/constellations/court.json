@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Born Hungry",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Growth",
+          "name": "4 Stars: Starlight Feeding",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Warm Nest",
+          "name": "5 Stars: Birth Cry",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -116,7 +116,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Firstborn",
+          "name": "6 Stars: Cosmic Womb",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -226,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Verdict I",
+          "name": "1 Star: Gaze of Ash I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -243,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Ash on the Wind",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -263,7 +263,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Verdict III",
+          "name": "3 Stars: Gaze of Ash III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Verdicts",
+          "name": "4 Stars: Grey Rain",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -310,7 +310,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Brittle Stone",
+          "name": "5 Stars: Petrified Watch",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -333,7 +333,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Ash on the Wind",
+          "name": "6 Stars: Stone Gallery",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -443,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Hour I",
+          "name": "1 Star: First Watch I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -460,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Slow Sand",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -480,7 +480,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Hour III",
+          "name": "3 Stars: First Watch III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Long Watch",
+          "name": "4 Stars: Late Hour",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -527,7 +527,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Slow Sand",
+          "name": "5 Stars: Dread Clockwork",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Late Hour",
+          "name": "6 Stars: The Final Hour",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -677,7 +677,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Soft Landing",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -718,7 +718,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Reversals",
+          "name": "4 Stars: Falling Stars",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -744,7 +744,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Soft Landing",
+          "name": "5 Stars: Mirror Sight",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -767,7 +767,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Hard Landing",
+          "name": "6 Stars: World Upturned",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -877,7 +877,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Silence I",
+          "name": "1 Star: Still Sentry I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -894,7 +894,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Dust to Dust",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -914,7 +914,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Silence III",
+          "name": "3 Stars: Still Sentry III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -935,7 +935,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Dust",
+          "name": "4 Stars: Event Horizon",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -961,7 +961,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Unshaken",
+          "name": "5 Stars: Unfading",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -984,7 +984,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Slow Collapse",
+          "name": "6 Stars: The Long Cold",
           "kind": "star",
           "star": 6,
           "x": 5,

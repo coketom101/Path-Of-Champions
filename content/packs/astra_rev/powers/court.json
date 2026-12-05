@@ -5,111 +5,6 @@
       "id": "astra_rev:star_ilyth_1",
       "name": "First Seed I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Nebula Larva in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "astra_rev:nebula_larva"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_ilyth"
-    },
-    {
-      "id": "astra_rev:star_ilyth_2",
-      "name": "Steadfast Court",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_ilyth"
-    },
-    {
-      "id": "astra_rev:star_ilyth_3",
-      "name": "First Seed III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Nebula Larva and a Hatch in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "astra_rev:nebula_larva"
-            },
-            {
-              "op": "create",
-              "card": "astra_rev:hatch"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_ilyth"
-    },
-    {
-      "id": "astra_rev:star_ilyth_4",
-      "name": "Old Growth",
-      "rarity": "legendary",
-      "text": "Game Start: Your Gestate units have already grown 3 times.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "gestated",
-              "amount": 3
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_ilyth"
-    },
-    {
-      "id": "astra_rev:star_ilyth_5",
-      "name": "Warm Nest",
-      "rarity": "legendary",
-      "text": "Round Start: Grant the costliest unit in your hand +1|+1.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff_hand",
-              "cards": "costliest_hand_unit",
-              "power": 1,
-              "health": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_ilyth"
-    },
-    {
-      "id": "astra_rev:star_ilyth_6",
-      "name": "Firstborn",
-      "rarity": "legendary",
       "text": "Game Start: Create a Star-Seed in hand.",
       "abilities": [
         {
@@ -126,17 +21,187 @@
       "champion": "astra_rev:champ_ilyth"
     },
     {
-      "id": "astra_rev:star_azrakel_1",
-      "name": "First Verdict I",
+      "id": "astra_rev:star_ilyth_2",
+      "name": "Born Hungry",
       "rarity": "legendary",
-      "text": "Game Start: Create a Cinder Herald in hand.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Gestate, grant it Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_rev:gestate"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_ilyth"
+    },
+    {
+      "id": "astra_rev:star_ilyth_3",
+      "name": "First Seed III",
+      "rarity": "legendary",
+      "text": "Game Start: Create a Star-Seed in hand. When you summon an ally with 5 or more Power, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "create",
-              "card": "astra_rev:cinder_herald"
+              "card": "astra_rev:star_seed"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_ilyth"
+    },
+    {
+      "id": "astra_rev:star_ilyth_4",
+      "name": "Starlight Feeding",
+      "rarity": "legendary",
+      "text": "When you summon a champion, grant the units in your hand +2|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 2,
+              "health": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_ilyth"
+    },
+    {
+      "id": "astra_rev:star_ilyth_5",
+      "name": "Birth Cry",
+      "rarity": "legendary",
+      "text": "Game Start: Ilyth costs 1 less this battle. When you summon an ally with Gestate, deal 1 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_rev:ilyth",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_rev:gestate"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_ilyth"
+    },
+    {
+      "id": "astra_rev:star_ilyth_6",
+      "name": "Cosmic Womb",
+      "rarity": "legendary",
+      "text": "Round Start: Grant the units in your hand +1|+1. Everything you hold keeps growing.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_ilyth"
+    },
+    {
+      "id": "astra_rev:star_azrakel_1",
+      "name": "Gaze of Ash I",
+      "rarity": "legendary",
+      "text": "When you summon a champion, grant it Fearsome.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "fearsome",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -146,95 +211,19 @@
     },
     {
       "id": "astra_rev:star_azrakel_2",
-      "name": "Steadfast Court",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_azrakel"
-    },
-    {
-      "id": "astra_rev:star_azrakel_3",
-      "name": "First Verdict III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Cinder Herald and a Stone Gaze in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "astra_rev:cinder_herald"
-            },
-            {
-              "op": "create",
-              "card": "astra_rev:stone_gaze"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_azrakel"
-    },
-    {
-      "id": "astra_rev:star_azrakel_4",
-      "name": "Old Verdicts",
-      "rarity": "legendary",
-      "text": "Game Start: You have already made 1 Ash Statue.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "petrified",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_azrakel"
-    },
-    {
-      "id": "astra_rev:star_azrakel_5",
-      "name": "Brittle Stone",
-      "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the weakest enemy.",
-      "abilities": [
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_azrakel"
-    },
-    {
-      "id": "astra_rev:star_azrakel_6",
       "name": "Ash on the Wind",
       "rarity": "legendary",
-      "text": "When an enemy dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an enemy dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -250,82 +239,61 @@
       "champion": "astra_rev:champ_azrakel"
     },
     {
-      "id": "astra_rev:star_vaeth_1",
-      "name": "First Hour I",
+      "id": "astra_rev:star_azrakel_3",
+      "name": "Gaze of Ash III",
       "rarity": "legendary",
-      "text": "Game Start: Create a Sand Seer in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "astra_rev:sand_seer"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_vaeth"
-    },
-    {
-      "id": "astra_rev:star_vaeth_2",
-      "name": "Steadfast Court",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "When you summon a champion, grant it Fearsome. When you summon an ally with Petrify, grant it Tough.",
       "abilities": [
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
+              "op": "grant_keyword",
               "target": "event_unit",
-              "power": 0,
-              "health": 1,
+              "keyword": "fearsome",
               "duration": "permanent"
             }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_vaeth"
-    },
-    {
-      "id": "astra_rev:star_vaeth_3",
-      "name": "First Hour III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Sand Seer and a The Long Night in hand.",
-      "abilities": [
+        },
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_rev:sand_seer"
-            },
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
             {
-              "op": "create",
-              "card": "astra_rev:long_night"
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_rev:petrify"
             }
           ]
         }
       ],
       "kind": "star_power",
-      "champion": "astra_rev:champ_vaeth"
+      "champion": "astra_rev:champ_azrakel"
     },
     {
-      "id": "astra_rev:star_vaeth_4",
-      "name": "Long Watch",
+      "id": "astra_rev:star_azrakel_4",
+      "name": "Grey Rain",
       "rarity": "legendary",
-      "text": "Round Start: On even rounds, heal your Nexus 2.",
+      "text": "Round Start: On even rounds, deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -346,14 +314,120 @@
         }
       ],
       "kind": "star_power",
+      "champion": "astra_rev:champ_azrakel"
+    },
+    {
+      "id": "astra_rev:star_azrakel_5",
+      "name": "Petrified Watch",
+      "rarity": "legendary",
+      "text": "Game Start: Azrakel costs 1 less this battle. When you summon an ally with Petrify, Stun the strongest enemy (once a round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_rev:azrakel",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_rev:petrify"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_azrakel"
+    },
+    {
+      "id": "astra_rev:star_azrakel_6",
+      "name": "Stone Gallery",
+      "rarity": "legendary",
+      "text": "When you summon a champion, turn the strongest enemy follower into an Ash Statue.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "strongest_enemy_follower",
+              "card": "astra_rev:ash_statue"
+            },
+            {
+              "op": "add_counter",
+              "counter": "petrified",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_azrakel"
+    },
+    {
+      "id": "astra_rev:star_vaeth_1",
+      "name": "First Watch I",
+      "rarity": "legendary",
+      "text": "Game Start: Summon an Hourwatch Sentinel.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:hourwatch_sentinel"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
       "champion": "astra_rev:champ_vaeth"
     },
     {
-      "id": "astra_rev:star_vaeth_5",
+      "id": "astra_rev:star_vaeth_2",
       "name": "Slow Sand",
       "rarity": "legendary",
-      "text": "Round Start: From round 4, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: From round 4, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -375,10 +449,48 @@
       "champion": "astra_rev:champ_vaeth"
     },
     {
-      "id": "astra_rev:star_vaeth_6",
+      "id": "astra_rev:star_vaeth_3",
+      "name": "First Watch III",
+      "rarity": "legendary",
+      "text": "Game Start: Summon an Hourwatch Sentinel. Round Start: Until round 4, Stun the strongest enemy. Time stands still while you wait.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:hourwatch_sentinel"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "round": true
+              },
+              "op": "<=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_vaeth"
+    },
+    {
+      "id": "astra_rev:star_vaeth_4",
       "name": "Late Hour",
       "rarity": "legendary",
-      "text": "Round Start: From round 6, grant your allies +1|+0.",
+      "text": "Round Start: From round 5, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -387,14 +499,80 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
           "conditions": [
             {
               "type": "round_at_least",
-              "value": 6
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_vaeth"
+    },
+    {
+      "id": "astra_rev:star_vaeth_5",
+      "name": "Dread Clockwork",
+      "rarity": "legendary",
+      "text": "Game Start: Vaeth costs 1 less this battle. When you summon an ally with Doom, grant it +0|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_rev:vaeth",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_rev:doom"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_vaeth"
+    },
+    {
+      "id": "astra_rev:star_vaeth_6",
+      "name": "The Final Hour",
+      "rarity": "legendary",
+      "text": "Round Start: From round 7, deal 4 to the enemy Nexus. The end is no longer coming. It is here.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 4
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 7
             }
           ]
         }
@@ -406,56 +584,11 @@
       "id": "astra_rev:star_thessilune_1",
       "name": "First Fall I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Upturned Wisp in hand.",
+      "text": "Game Start: Create a Turn the Sky in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
-            {
-              "op": "create",
-              "card": "astra_rev:upturned_wisp"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_thessilune"
-    },
-    {
-      "id": "astra_rev:star_thessilune_2",
-      "name": "Steadfast Court",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_thessilune"
-    },
-    {
-      "id": "astra_rev:star_thessilune_3",
-      "name": "First Fall III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Upturned Wisp and a Turn the Sky in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "astra_rev:upturned_wisp"
-            },
             {
               "op": "create",
               "card": "astra_rev:turn_the_sky"
@@ -467,38 +600,27 @@
       "champion": "astra_rev:champ_thessilune"
     },
     {
-      "id": "astra_rev:star_thessilune_4",
-      "name": "Old Reversals",
+      "id": "astra_rev:star_thessilune_2",
+      "name": "Soft Landing",
       "rarity": "legendary",
-      "text": "Game Start: You have already swapped 2 times.",
+      "text": "Game Start: Gain 1 mana gem. When you swap an ally's Power and Health, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "inverts",
-              "amount": 2
+              "op": "gain_gem",
+              "amount": 1
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_thessilune"
-    },
-    {
-      "id": "astra_rev:star_thessilune_5",
-      "name": "Soft Landing",
-      "rarity": "legendary",
-      "text": "When you swap a unit's Power and Health, grant it +0|+1 if it's your ally.",
-      "abilities": [
+        },
         {
           "trigger": "you_invert",
           "effects": [
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -514,11 +636,20 @@
       "champion": "astra_rev:champ_thessilune"
     },
     {
-      "id": "astra_rev:star_thessilune_6",
-      "name": "Hard Landing",
+      "id": "astra_rev:star_thessilune_3",
+      "name": "First Fall III",
       "rarity": "legendary",
-      "text": "When you swap an enemy's Power and Health, deal 1 to it.",
+      "text": "Game Start: Create a Turn the Sky in hand. When you swap an enemy's Power and Health, deal 1 to it.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_rev:turn_the_sky"
+            }
+          ]
+        },
         {
           "trigger": "you_invert",
           "effects": [
@@ -542,17 +673,110 @@
       "champion": "astra_rev:champ_thessilune"
     },
     {
-      "id": "astra_rev:star_morvath_1",
-      "name": "First Silence I",
+      "id": "astra_rev:star_thessilune_4",
+      "name": "Falling Stars",
       "rarity": "legendary",
-      "text": "Game Start: Create a Eternal Ember in hand.",
+      "text": "When you swap an enemy's Power and Health, Stun it (twice a round).",
+      "abilities": [
+        {
+          "trigger": "you_invert",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "event_unit"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_thessilune"
+    },
+    {
+      "id": "astra_rev:star_thessilune_5",
+      "name": "Mirror Sight",
+      "rarity": "legendary",
+      "text": "Game Start: Thessilune costs 1 less this battle. When you swap a unit's Power and Health, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_rev:eternal_ember"
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_rev:thessilune",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_invert",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_thessilune"
+    },
+    {
+      "id": "astra_rev:star_thessilune_6",
+      "name": "World Upturned",
+      "rarity": "legendary",
+      "text": "Round Start: Swap the Power and Health of every enemy. Their world turns over every round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "swap_stats",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_thessilune"
+    },
+    {
+      "id": "astra_rev:star_morvath_1",
+      "name": "Still Sentry I",
+      "rarity": "legendary",
+      "text": "Game Start: Summon a Stillness Warden.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:stillness_warden"
             }
           ]
         }
@@ -562,18 +786,58 @@
     },
     {
       "id": "astra_rev:star_morvath_2",
-      "name": "Steadfast Court",
+      "name": "Dust to Dust",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When an enemy dies, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_rev:champ_morvath"
+    },
+    {
+      "id": "astra_rev:star_morvath_3",
+      "name": "Still Sentry III",
+      "rarity": "legendary",
+      "text": "Game Start: Summon a Stillness Warden. Round End: The strongest enemy gets -2|-0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:stillness_warden"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
               "duration": "permanent"
             }
           ]
@@ -583,41 +847,43 @@
       "champion": "astra_rev:champ_morvath"
     },
     {
-      "id": "astra_rev:star_morvath_3",
-      "name": "First Silence III",
+      "id": "astra_rev:star_morvath_4",
+      "name": "Event Horizon",
       "rarity": "legendary",
-      "text": "Game Start: Create a Eternal Ember and a Entropic Wave in hand.",
+      "text": "Round End: Deal 2 to the enemy Nexus, or 4 if your opponent has no units.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_rev:eternal_ember"
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
             },
             {
-              "op": "create",
-              "card": "astra_rev:entropic_wave"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_rev:champ_morvath"
-    },
-    {
-      "id": "astra_rev:star_morvath_4",
-      "name": "Old Dust",
-      "rarity": "legendary",
-      "text": "Game Start: Entropy has already worn down 3 units.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "entropy",
-              "amount": 3
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 4,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ]
             }
           ]
         }
@@ -627,17 +893,29 @@
     },
     {
       "id": "astra_rev:star_morvath_5",
-      "name": "Unshaken",
+      "name": "Unfading",
       "rarity": "legendary",
-      "text": "When you summon an ally with Endure, grant it +0|+1.",
+      "text": "Game Start: Morvath costs 1 less this battle. When you summon an ally with Endure, grant it +1|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_rev:morvath",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -655,19 +933,21 @@
     },
     {
       "id": "astra_rev:star_morvath_6",
-      "name": "Slow Collapse",
+      "name": "The Long Cold",
       "rarity": "legendary",
-      "text": "Round End: The strongest enemy gets -1|-0.",
+      "text": "Round End: Every enemy without Endure gets -1|-1 (on top of Entropy).",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_enemy",
+              "target": "all_enemies",
               "power": -1,
-              "health": 0,
-              "duration": "permanent"
+              "health": -1,
+              "duration": "permanent",
+              "without_keyword": "astra_rev:endure",
+              "count_as": "entropy"
             }
           ]
         }

@@ -215,7 +215,7 @@ Any stolen loot card is remembered in the thief's persist `loot_stolen`, and an 
 
 ## The Astralab court (tools/astralab_court.py, 2026-12-05)
 Words added for the fifteen court champions of the Torment, Eternal Light and Revelation packs (tests/suites/court_engine.gd):
-- `discard` and `shuffle_into_deck` take `side: "enemy"`: your opponent discards (counter `enemy_discards` for you, trigger `enemy_discards`), or the cards go into their deck.
+- `discard` and `shuffle_into_deck` take `side: "enemy"`: your opponent discards (counter `enemy_discards` for you, trigger `enemy_discards`), or the cards go into their deck. `shuffle_into_deck` `within: N` puts each card among the top N.
 - `steal_unit` with `until: "round_end"` borrows a unit: it fights for you and goes home at Round End (`Combat.return_borrowed`; a unit with no room at home is lost). Counter `units_borrowed`. `mark`: a keyword the unit wears this round (Puppet).
 - Follower targets: `strongest_enemy_follower`, `weakest_enemy_follower`, `random_enemy_follower`, `weakest_ally_follower` (never champions).
 - `nexus_damaged` fires for the side whose Nexus took damage, with `{"event_amount": true}` = the damage. Counters `nexus_hits` and `nexus_hits_round`.

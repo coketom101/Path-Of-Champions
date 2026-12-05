@@ -5,56 +5,11 @@
       "id": "astra_elight:star_celestine_1",
       "name": "First Blessing I",
       "rarity": "legendary",
-      "text": "Game Start: Create a Acolyte of Oils in hand.",
+      "text": "Game Start: Create a Holy Oil in hand.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
-            {
-              "op": "create",
-              "card": "astra_elight:acolyte_of_oils"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_celestine"
-    },
-    {
-      "id": "astra_elight:star_celestine_2",
-      "name": "Steadfast Court",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_celestine"
-    },
-    {
-      "id": "astra_elight:star_celestine_3",
-      "name": "First Blessing III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Acolyte of Oils and a Holy Oil in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "astra_elight:acolyte_of_oils"
-            },
             {
               "op": "create",
               "card": "astra_elight:holy_oil"
@@ -66,31 +21,20 @@
       "champion": "astra_elight:champ_celestine"
     },
     {
-      "id": "astra_elight:star_celestine_4",
-      "name": "Old Blessings",
+      "id": "astra_elight:star_celestine_2",
+      "name": "Patient Faith",
       "rarity": "legendary",
-      "text": "Game Start: You have already Anointed 2 times.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant the costliest unit in your hand +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "anoints",
-              "amount": 2
+              "op": "gain_gem",
+              "amount": 1
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_celestine"
-    },
-    {
-      "id": "astra_elight:star_celestine_5",
-      "name": "Patient Faith",
-      "rarity": "legendary",
-      "text": "Round Start: Grant the costliest unit in your hand +1|+1.",
-      "abilities": [
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -112,11 +56,20 @@
       "champion": "astra_elight:champ_celestine"
     },
     {
-      "id": "astra_elight:star_celestine_6",
-      "name": "Consecrated",
+      "id": "astra_elight:star_celestine_3",
+      "name": "First Blessing III",
       "rarity": "legendary",
-      "text": "When you summon a unit that costs 5 or more, grant it Barrier.",
+      "text": "Game Start: Create a Holy Oil in hand. When you summon a unit that costs 5 or more, grant it Barrier.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "astra_elight:holy_oil"
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -144,17 +97,123 @@
       "champion": "astra_elight:champ_celestine"
     },
     {
-      "id": "astra_elight:star_aldwin_1",
-      "name": "First Oath I",
+      "id": "astra_elight:star_celestine_4",
+      "name": "Reliquary",
       "rarity": "legendary",
-      "text": "Game Start: Create a Shieldbearer Squire in hand.",
+      "text": "Round Start: The costliest unit in your hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_celestine"
+    },
+    {
+      "id": "astra_elight:star_celestine_5",
+      "name": "Oil Lamp",
+      "rarity": "legendary",
+      "text": "Game Start: Mother Celestine costs 1 less this battle. When you summon an ally with Anoint, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_elight:shieldbearer_squire"
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_elight:celestine",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:anoint"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_celestine"
+    },
+    {
+      "id": "astra_elight:star_celestine_6",
+      "name": "Crowned in Light",
+      "rarity": "legendary",
+      "text": "When you summon a unit that costs 6 or more, grant it Overwhelm and your other allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_celestine"
+    },
+    {
+      "id": "astra_elight:star_aldwin_1",
+      "name": "Shining Plate I",
+      "rarity": "legendary",
+      "text": "When you summon a champion, grant it Challenger.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -164,75 +223,19 @@
     },
     {
       "id": "astra_elight:star_aldwin_2",
-      "name": "Steadfast Court",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_aldwin"
-    },
-    {
-      "id": "astra_elight:star_aldwin_3",
-      "name": "First Oath III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Shieldbearer Squire and a Holy Ward in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "astra_elight:shieldbearer_squire"
-            },
-            {
-              "op": "create",
-              "card": "astra_elight:holy_ward"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_aldwin"
-    },
-    {
-      "id": "astra_elight:star_aldwin_4",
-      "name": "Old Dents",
-      "rarity": "legendary",
-      "text": "Game Start: Barriers have already broken 2 times.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "barriers_broken",
-              "amount": 2
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_aldwin"
-    },
-    {
-      "id": "astra_elight:star_aldwin_5",
       "name": "Tempered Shields",
       "rarity": "legendary",
-      "text": "When an ally's Barrier breaks, grant it +1|+0.",
+      "text": "Game Start: Gain 1 mana gem. When an ally's Barrier breaks, grant it +1|+0.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_barrier_breaks",
           "effects": [
@@ -250,7 +253,45 @@
       "champion": "astra_elight:champ_aldwin"
     },
     {
-      "id": "astra_elight:star_aldwin_6",
+      "id": "astra_elight:star_aldwin_3",
+      "name": "Shining Plate III",
+      "rarity": "legendary",
+      "text": "When you summon a champion, grant it Challenger. When an ally's Barrier breaks, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_aldwin"
+    },
+    {
+      "id": "astra_elight:star_aldwin_4",
       "name": "Bright Shields",
       "rarity": "legendary",
       "text": "Round Start: Grant your strongest ally Barrier.",
@@ -271,17 +312,87 @@
       "champion": "astra_elight:champ_aldwin"
     },
     {
-      "id": "astra_elight:star_mirabel_1",
-      "name": "First Gift I",
+      "id": "astra_elight:star_aldwin_5",
+      "name": "Holy Bulwark",
       "rarity": "legendary",
-      "text": "Game Start: Create a Barefoot Novice in hand.",
+      "text": "Game Start: Ser Aldwin costs 1 less this battle. When you summon an ally with Aegis, grant it +1|+2.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_elight:barefoot_novice"
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_elight:aldwin",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:aegis"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_aldwin"
+    },
+    {
+      "id": "astra_elight:star_aldwin_6",
+      "name": "Shatterlight",
+      "rarity": "legendary",
+      "text": "When an ally's Barrier breaks, deal 1 to all enemies (twice a round).",
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_aldwin"
+    },
+    {
+      "id": "astra_elight:star_mirabel_1",
+      "name": "Light Pack I",
+      "rarity": "legendary",
+      "text": "When you summon a champion, grant it Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -291,75 +402,19 @@
     },
     {
       "id": "astra_elight:star_mirabel_2",
-      "name": "Steadfast Court",
+      "name": "Nothing Held Back",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_mirabel"
-    },
-    {
-      "id": "astra_elight:star_mirabel_3",
-      "name": "First Gift III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Barefoot Novice and a Last Coin in hand.",
+      "text": "Game Start: Gain 1 mana gem. When you play your last card in hand, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_elight:barefoot_novice"
-            },
-            {
-              "op": "create",
-              "card": "astra_elight:last_coin"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_mirabel"
-    },
-    {
-      "id": "astra_elight:star_mirabel_4",
-      "name": "Old Vows",
-      "rarity": "legendary",
-      "text": "Game Start: You have already kept your Vow 1 time.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "vows_kept",
+              "op": "gain_gem",
               "amount": 1
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_mirabel"
-    },
-    {
-      "id": "astra_elight:star_mirabel_5",
-      "name": "Nothing Held Back",
-      "rarity": "legendary",
-      "text": "When you play your last card in hand, draw 1 (once a round).",
-      "abilities": [
+        },
         {
           "trigger": "card_played",
           "effects": [
@@ -387,11 +442,27 @@
       "champion": "astra_elight:champ_mirabel"
     },
     {
-      "id": "astra_elight:star_mirabel_6",
-      "name": "Light Feet",
+      "id": "astra_elight:star_mirabel_3",
+      "name": "Light Pack III",
       "rarity": "legendary",
-      "text": "Round Start: If your hand has 2 or fewer cards, grant your strongest ally +1|+1.",
+      "text": "When you summon a champion, grant it Quick Attack. Round Start: If your hand has 2 or fewer cards, grant your strongest ally +1|+1.",
       "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -419,17 +490,126 @@
       "champion": "astra_elight:champ_mirabel"
     },
     {
-      "id": "astra_elight:star_seraphine_1",
-      "name": "First Light I",
+      "id": "astra_elight:star_mirabel_4",
+      "name": "Full Heart",
       "rarity": "legendary",
-      "text": "Game Start: Create a Lamp-Bearer in hand.",
+      "text": "Round End: If your hand is empty, grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_mirabel"
+    },
+    {
+      "id": "astra_elight:star_mirabel_5",
+      "name": "Holy Poverty",
+      "rarity": "legendary",
+      "text": "Game Start: Sister Mirabel costs 1 less this battle. When you summon an ally with Vow, grant it Lifesteal.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_elight:lamp_bearer"
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_elight:mirabel",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:vow"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_mirabel"
+    },
+    {
+      "id": "astra_elight:star_mirabel_6",
+      "name": "Pilgrim's March",
+      "rarity": "legendary",
+      "text": "When you play your last card in hand, Rally (once a round).",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_mirabel"
+    },
+    {
+      "id": "astra_elight:star_seraphine_1",
+      "name": "Halo I",
+      "rarity": "legendary",
+      "text": "When you summon a champion, grant it Spellshield.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -439,75 +619,19 @@
     },
     {
       "id": "astra_elight:star_seraphine_2",
-      "name": "Steadfast Court",
-      "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_seraphine"
-    },
-    {
-      "id": "astra_elight:star_seraphine_3",
-      "name": "First Light III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Lamp-Bearer and a Mercy in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "astra_elight:lamp_bearer"
-            },
-            {
-              "op": "create",
-              "card": "astra_elight:mercy"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_seraphine"
-    },
-    {
-      "id": "astra_elight:star_seraphine_4",
-      "name": "Morning Glow",
-      "rarity": "legendary",
-      "text": "Game Start: Store 2 Radiance.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "nexus_overhealed",
-              "amount": 2
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_seraphine"
-    },
-    {
-      "id": "astra_elight:star_seraphine_5",
       "name": "Warm Light",
       "rarity": "legendary",
-      "text": "Round Start: Heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -523,11 +647,27 @@
       "champion": "astra_elight:champ_seraphine"
     },
     {
-      "id": "astra_elight:star_seraphine_6",
-      "name": "Spilled Grace",
+      "id": "astra_elight:star_seraphine_3",
+      "name": "Halo III",
       "rarity": "legendary",
-      "text": "When you heal your Nexus past full, grant your allies +1|+0 this round (once a round).",
+      "text": "When you summon a champion, grant it Spellshield. When you heal your Nexus past full, grant your allies +1|+0 this round (once a round).",
       "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        },
         {
           "trigger": "nexus_overheals",
           "effects": [
@@ -548,17 +688,119 @@
       "champion": "astra_elight:champ_seraphine"
     },
     {
-      "id": "astra_elight:star_halvard_1",
-      "name": "First Charge I",
+      "id": "astra_elight:star_seraphine_4",
+      "name": "Burning Halo",
       "rarity": "legendary",
-      "text": "Game Start: Create a Banner Page in hand.",
+      "text": "When you heal your Nexus past full, deal 2 to the enemy Nexus (once a round).",
+      "abilities": [
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_seraphine"
+    },
+    {
+      "id": "astra_elight:star_seraphine_5",
+      "name": "Grace Received",
+      "rarity": "legendary",
+      "text": "Game Start: Seraphine costs 1 less this battle. When you summon an ally with Radiance, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_elight:banner_page"
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_elight:seraphine",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:radiance"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_seraphine"
+    },
+    {
+      "id": "astra_elight:star_seraphine_6",
+      "name": "Dawnbreak",
+      "rarity": "legendary",
+      "text": "Round Start: If your Nexus is at full health, grant your allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": ">=",
+              "right": {
+                "nexus_max": "own"
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_seraphine"
+    },
+    {
+      "id": "astra_elight:star_halvard_1",
+      "name": "Scarred Banner I",
+      "rarity": "legendary",
+      "text": "When you summon a champion, grant it Fury.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "fury",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }
@@ -568,75 +810,19 @@
     },
     {
       "id": "astra_elight:star_halvard_2",
-      "name": "Steadfast Court",
+      "name": "Second Wind",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
-      "abilities": [
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_halvard"
-    },
-    {
-      "id": "astra_elight:star_halvard_3",
-      "name": "First Charge III",
-      "rarity": "legendary",
-      "text": "Game Start: Create a Banner Page and a Last Stand in hand.",
+      "text": "Game Start: Gain 1 mana gem. The first time your Nexus falls to half health, draw 2.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
-              "op": "create",
-              "card": "astra_elight:banner_page"
-            },
-            {
-              "op": "create",
-              "card": "astra_elight:last_stand"
-            }
-          ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_halvard"
-    },
-    {
-      "id": "astra_elight:star_halvard_4",
-      "name": "Old Wounds",
-      "rarity": "legendary",
-      "text": "Game Start: You have already attacked 1 time with your Nexus at half health or less.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "valor",
+              "op": "gain_gem",
               "amount": 1
             }
           ]
-        }
-      ],
-      "kind": "star_power",
-      "champion": "astra_elight:champ_halvard"
-    },
-    {
-      "id": "astra_elight:star_halvard_5",
-      "name": "Second Wind",
-      "rarity": "legendary",
-      "text": "The first time your Nexus falls to half health, draw 2.",
-      "abilities": [
+        },
         {
           "trigger": "nexus_half",
           "effects": [
@@ -651,11 +837,27 @@
       "champion": "astra_elight:champ_halvard"
     },
     {
-      "id": "astra_elight:star_halvard_6",
-      "name": "Stand Together",
+      "id": "astra_elight:star_halvard_3",
+      "name": "Scarred Banner III",
       "rarity": "legendary",
-      "text": "Round Start: If your Nexus is at half health or less, grant your allies +1|+0 this round.",
+      "text": "When you summon a champion, grant it Fury. Round Start: If your Nexus is at half health or less, grant your allies +1|+0 this round.",
       "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "fury",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -665,6 +867,106 @@
               "power": 1,
               "health": 0,
               "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "own"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "own"
+              }
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_halvard"
+    },
+    {
+      "id": "astra_elight:star_halvard_4",
+      "name": "Banner Held High",
+      "rarity": "legendary",
+      "text": "When an ally with Valor attacks, grant it Quick Attack this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:valor"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_halvard"
+    },
+    {
+      "id": "astra_elight:star_halvard_5",
+      "name": "Undying Charge",
+      "rarity": "legendary",
+      "text": "Game Start: Halvard costs 1 less this battle. When an ally with Valor dies, deal 2 to the enemy Nexus.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "card": "astra_elight:halvard",
+              "deck": true,
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:valor"
+            }
+          ]
+        }
+      ],
+      "kind": "star_power",
+      "champion": "astra_elight:champ_halvard"
+    },
+    {
+      "id": "astra_elight:star_halvard_6",
+      "name": "No Retreat",
+      "rarity": "legendary",
+      "text": "Round Start: If your Nexus is at half health or less, Rally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rally"
             }
           ],
           "conditions": [

@@ -1,0 +1,99 @@
+{
+ "_about": "Order of the Eternal Light court champions (tools/astralab_court.py): themed looks matching Thomas's Astralab pack (white and gold cathedral light).",
+ "region": "Order of the Eternal Light",
+ "prefix": "astra_elight:",
+ "style": "paint",
+ "theme": "holy high fantasy theme, white marble cathedrals and gold filigree, radiant sunlight beams and soft blue sky, a shining paladin order",
+ "object_theme": "holy high fantasy theme, white marble and gold, radiant sunlight",
+ "champions": {
+  "celestine": {
+   "look": "a serene elderly abbess in her seventies with kind lined brown skin and grey eyes, wearing white and gold layered vestments, a tall golden mitre and a golden chain with a small oil flask",
+   "forms": {
+    "celestine": "anointing a kneeling young knight's brow with glowing golden oil in a sunlit white chapel",
+    "celestine_2": "walking down a cathedral aisle as golden oil lamps light one by one along the pews, her hands glowing",
+    "celestine_3": "standing at a high altar beneath a great rose window, golden light pouring from her open hands onto a row of kneeling giants in armour"
+   }
+  },
+  "aldwin": {
+   "look": "a broad steadfast knight in his forties with a short brown beard and calm blue eyes, wearing polished white plate armour with gold trim and carrying a large round golden shield shaped like a sunburst",
+   "forms": {
+    "aldwin": "raising his sunburst shield as a dome of golden light forms around him and his squire on a white stone bridge",
+    "aldwin_2": "standing at the head of a shield wall of white-armoured knights, golden barriers shimmering in front of each shield",
+    "aldwin_3": "his shield shattering into blazing golden shards that fly outward like a sunburst, the light hammering a dark army before him"
+   }
+  },
+  "mirabel": {
+   "look": "a barefoot young nun in her twenties with short auburn hair and freckles, bright joyful green eyes, wearing a plain patched grey-white habit with a simple wooden sun pendant, empty-handed",
+   "forms": {
+    "mirabel": "handing her last loaf of bread to a beggar child on sunlit cathedral steps, smiling",
+    "mirabel_2": "walking barefoot along a white mountain road with a crowd of pilgrims behind her, golden light around her open hands",
+    "mirabel_3": "standing with empty arms spread wide on a high mountain shrine, a blazing halo of sunlight behind her and golden petals falling"
+   }
+  },
+  "seraphine": {
+   "look": "a radiant winged angel woman with warm dark skin, flowing golden hair and calm golden eyes, six soft white wings and a gentle halo, wearing white and pale gold robes",
+   "forms": {
+    "seraphine": "pouring glowing light from a golden pitcher into an overflowing marble fountain in a cloister garden",
+    "seraphine_2": "hovering over a white city with wings spread, a river of golden light spilling from her hands down the streets",
+    "seraphine_3": "blazing in the sky like a second sun, her six wings made of pure light, a ring of golden radiance bursting outward across the clouds"
+   }
+  },
+  "halvard": {
+   "look": "a battered grizzled old standard-bearer in his sixties with a white beard, an eyepatch and a scarred face, wearing dented gold-trimmed white plate with a torn tabard, carrying a tattered sunburst war banner on a long pole",
+   "forms": {
+    "halvard": "planting his tattered sunburst banner on a muddy hill in a ruined battlefield, wounded but standing tall",
+    "halvard_2": "charging up a broken rampart waving the banner, golden light trailing from it and soldiers rallying behind",
+    "halvard_3": "kneeling with one hand on the planted banner pole as it erupts into a pillar of golden light, a whole army of knights surging past him"
+   }
+  }
+ },
+ "cards": {
+  "acolyte_of_oils": "a young acolyte in white robes carrying a small golden oil lamp along a sunny cloister",
+  "chrism_bearer": "a robed monk carrying a large ornate golden flask of holy oil with both hands, light glowing from its spout",
+  "templar_of_the_vigil": "a white-armoured templar knight kneeling in prayer before a candlelit altar at night",
+  "elder_of_the_order": "an old bearded priest-knight in white and gold robes leaning on a staff topped with a sun",
+  "chrism_giant": "a giant knight in white and gold armour glowing with golden oil runes, towering over a cathedral courtyard",
+  "pour_the_oil": "a golden ewer pouring a stream of glowing holy oil over a row of open hands",
+  "grand_reliquary": "a great golden reliquary shrine with crystal windows and glowing relics inside, in a marble hall",
+  "holy_oil": "a small ornate golden oil flask on a white marble altar, a beam of sunlight falling on it",
+  "shieldbearer_squire": "a young squire proudly holding up a round golden shield bigger than himself, a bright training yard",
+  "aegis_adept": "a priestess drawing a shimmering golden dome of light over a wounded knight",
+  "bulwark_knight": "a heavily armoured knight behind a great white tower shield, a golden barrier glowing in front of it",
+  "holy_ward": "a glowing golden rune circle shielding a kneeling soldier from falling arrows",
+  "shield_wall": "a line of white and gold shields locked together, golden light linking them",
+  "aegis_rampart": "a white stone rampart topped with glowing golden shields along its battlements",
+  "paladin_of_the_aegis": "a tall paladin in gleaming white plate raising a sword, a golden barrier shimmering around her",
+  "raise_the_shield": "many golden shields raised to the sky at once by an army of knights, sun flaring off them",
+  "barefoot_novice": "a barefoot young novice monk in a plain robe sweeping temple steps, sunlit",
+  "beggar_pilgrim": "an old pilgrim in rags with a walking staff and an empty bowl on a white mountain road",
+  "almoner": "a kind priest handing out bread and coins from a basket to a crowd at a cathedral door",
+  "last_coin": "a single worn gold coin glowing in an open weathered palm",
+  "hospice_of_mercy": "a white hospice building with golden domes and gardens where nuns tend the sick, warm sunlight",
+  "mendicant_knight": "a knight in simple worn armour with a bare wooden shield and a begging bowl tied at his belt",
+  "saints_march": "a procession of barefoot monks and knights marching up a sunlit mountain road behind a golden icon",
+  "alms": "a wooden alms box overflowing with glowing golden light at a chapel door",
+  "lamp_bearer": "a robed girl holding a tall glowing lantern on a pole at dawn, golden light around her",
+  "font_keeper": "a priest standing beside a white marble baptismal font overflowing with glowing water",
+  "dawn_chorister": "a young chorister singing with golden musical notes of light rising from her mouth, cathedral choir loft",
+  "mercy": "a gentle glowing hand of light reaching down from the clouds to lift a fallen soldier",
+  "sunburst": "a blinding burst of golden sunlight exploding over a battlefield, enemies thrown back",
+  "overflowing_chalice": "a golden chalice on an altar overflowing with liquid light that spills down the marble steps",
+  "choir_angel": "an angel with white wings singing in the clouds, golden light flowing from her open arms",
+  "overflow": "a marble fountain overflowing with glowing golden water flooding a white courtyard",
+  "banner_page": "a young page boy proudly carrying a sunburst banner on a pole across a muddy field",
+  "oathsworn_militia": "a band of farmers in mismatched armour with spears and a sunburst banner, determined",
+  "blood_oath": "a knight pressing a gauntlet to a wound on her chest, swearing an oath on a golden sword",
+  "grim_standard": "a torn white and gold war standard planted on a battlefield of broken weapons, glowing",
+  "last_stand": "a lone wounded knight surrounded by enemies, holding her ground with a blazing golden sword",
+  "siege_veteran": "a scarred veteran knight with a dented helm leaning on a great hammer on a breached wall",
+  "unbroken_line": "a line of white-armoured knights holding fast against a charging dark tide, golden light along the shields",
+  "rally_to_the_banner": "soldiers rushing to gather around a glowing sunburst banner raised high on a hill"
+ },
+ "relics": {
+  "relic_ampulla": "a small golden ampulla flask of holy oil with a jewelled stopper, glowing softly",
+  "relic_first_shield": "an old battered round golden shield with a sunburst emblem, glowing with a faint barrier of light",
+  "relic_wooden_bowl": "a simple worn wooden begging bowl filled with warm golden light",
+  "relic_brimming_cup": "a golden cup brimming over with liquid light that spills down its sides",
+  "relic_torn_banner": "a torn white and gold sunburst banner on a broken pole, glowing at the frayed edges"
+ }
+}

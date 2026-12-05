@@ -59,7 +59,7 @@
               "op": "buff_hand",
               "cards": "hand_units",
               "power": 1,
-              "health": 1
+              "health": 0
             },
             {
               "op": "add_counter",
@@ -69,7 +69,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant the units in your hand +1|+1. Level up: your Gestate units have grown 20 times.",
+      "text": "Round Start: Grant the units in your hand +1|+0. Level up: your Gestate units have grown 20 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -701,14 +701,14 @@
                   {
                     "round": true
                   },
-                  2
+                  3
                 ]
               }
             }
           ]
         }
       ],
-      "text": "Round Start: Deal damage equal to half the round number to the enemy Nexus. Level up: start 4 rounds from round 6 on with me on the board.",
+      "text": "Round Start: Deal damage equal to a third of the round number to the enemy Nexus. Level up: start 4 rounds from round 6 on with me on the board.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -978,8 +978,8 @@
       "name": "Thessilune",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 2,
+      "health": 7,
       "keywords": [
         "astra_rev:invert"
       ],
@@ -1001,23 +1001,48 @@
       "name": "Thessilune, Mirror of Heaven",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
-      "keywords": [],
+      "power": 3,
+      "health": 8,
+      "keywords": [
+        "astra_rev:invert"
+      ],
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "swap_stats",
+              "target": "other_allies",
+              "without_keyword": "astra_rev:invert"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "astra_rev:upturned",
+              "duration": "round",
+              "without_keyword": "astra_rev:invert"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attack_token"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 0,
+              "health": 2,
               "duration": "permanent"
-            },
-            {
-              "op": "swap_stats",
-              "target": "weakest_ally"
             }
           ]
         },
@@ -1040,7 +1065,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your weakest ally +1|+1 and swap its Power and Health. When you swap an enemy's Power and Health, deal 1 to it. Level up: you have swapped 16 times.",
+      "text": "Your other allies have Invert. Round Start: Grant your weakest ally +0|+2. When you swap an enemy's Power and Health, deal 1 to it. Level up: you have swapped 16 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1058,9 +1083,10 @@
       "name": "Thessilune, the Sky Below",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 4,
+      "health": 9,
       "keywords": [
+        "astra_rev:invert",
         "spellshield"
       ],
       "abilities": [
@@ -1068,15 +1094,38 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "op": "swap_stats",
+              "target": "other_allies",
+              "without_keyword": "astra_rev:invert"
             },
             {
-              "op": "swap_stats",
-              "target": "weakest_ally"
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "astra_rev:upturned",
+              "duration": "round",
+              "without_keyword": "astra_rev:invert"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attack_token"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         },
@@ -1099,7 +1148,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your weakest ally +2|+2 and swap its Power and Health. When you swap an enemy's Power and Health, deal 2 to it.",
+      "text": "Your other allies have Invert. Round Start: Grant your weakest ally +1|+2. When you swap an enemy's Power and Health, deal 2 to it.",
       "champion": true,
       "token": true,
       "art": {
@@ -1113,7 +1162,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 3,
+      "health": 4,
       "keywords": [
         "astra_rev:invert"
       ],
@@ -1128,7 +1177,7 @@
       "name": "Upside Sentinel",
       "type": "unit",
       "cost": 2,
-      "power": 0,
+      "power": 1,
       "health": 6,
       "keywords": [],
       "abilities": [
@@ -1155,7 +1204,7 @@
       "type": "unit",
       "cost": 3,
       "power": 2,
-      "health": 5,
+      "health": 6,
       "keywords": [
         "astra_rev:invert"
       ],
@@ -1428,7 +1477,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 3,
+      "health": 4,
       "keywords": [
         "astra_rev:endure"
       ],

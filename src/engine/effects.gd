@@ -92,6 +92,7 @@ static func count(c, what, p):
 		"enemies": return c.players[1 - p]["board"].size()
 		"hand": return c.players[p]["hand"].size()
 		"enemy_hand": return c.players[1 - p]["hand"].size()
+		"attack_token": return 1 if c.players[p]["attack_token"] else 0
 		"deck": return c.players[p]["deck"].size()
 		"enemy_deck": return c.players[1 - p]["deck"].size()
 		"enemy_hand": return c.players[1 - p]["hand"].size()
@@ -408,11 +409,14 @@ static func run(c, effect, ctx, depth = 0):
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.create_in_hand(p, effect["card"])
 		"shuffle_into_deck":
-			# side "enemy": into the opponent's deck (Hexes and other curse cards).
+			# side "enemy": into the opponent's deck (Hexes and other curse cards). within N: among the top N cards.
 			var into_side = 1 - p if effect.get("side", "own") == "enemy" else p
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				var deck = c.players[into_side]["deck"]
-				deck.insert(c.rng.next_int(deck.size() + 1), effect["card"])
+				var span = deck.size() + 1
+				if effect.has("within"):
+					span = clamp(value(c, effect["within"], ctx), 1, deck.size() + 1)
+				deck.insert(c.rng.next_int(span), effect["card"])
 		"rally":
 			c.players[p]["attack_token"] = true
 		"mill":

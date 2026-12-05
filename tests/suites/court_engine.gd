@@ -150,3 +150,23 @@ func test_court_hand_growth_and_costliest_unit():
 	db.keywords.erase("test:gestate")
 	db.cards.erase("test:egg")
 	completed = true
+
+func test_court_packs_load_without_problems():
+	# The in-game pack loader drops any entry it can't validate (a missing vocabulary param is enough),
+	# which the Python validator does not see. Every court champion must survive it.
+	for p in ["astra_torment", "astra_elight", "astra_rev"]:
+		var d = CardDB.new()
+		d.load_pack("res://content/base")
+		var problems = d.load_user_pack("res://content/packs/" + p, p + ":")
+		check(problems.is_empty(), "%s loads cleanly: %s" % [p, problems])
+	var d2 = CardDB.new()
+	d2.load_pack("res://content/base")
+	for p in ["astra_torment", "astra_elight", "astra_rev"]:
+		d2.load_user_pack("res://content/packs/" + p, p + ":")
+	for id in ["astra_torment:champ_sorrowyn", "astra_torment:champ_casimir", "astra_torment:champ_ysgarde",
+			"astra_torment:champ_grizelda", "astra_torment:champ_brask", "astra_elight:champ_celestine",
+			"astra_elight:champ_aldwin", "astra_elight:champ_mirabel", "astra_elight:champ_seraphine",
+			"astra_elight:champ_halvard", "astra_rev:champ_ilyth", "astra_rev:champ_azrakel", "astra_rev:champ_vaeth",
+			"astra_rev:champ_thessilune", "astra_rev:champ_morvath"]:
+		check(d2.champions.has(id), id + " is in the game")
+	completed = true

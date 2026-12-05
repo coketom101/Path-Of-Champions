@@ -64,7 +64,7 @@ const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "a
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
-const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks", "season", "attackers", "enemy_hand"]
+const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks", "season", "attackers", "enemy_hand", "attack_token"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
@@ -90,7 +90,7 @@ const OPS = {
 	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
 	"buff": {"params": {"target": "target", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "without_keyword": "keyword", "count_as": "counter"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
 	"set_stats": {"params": {"target": "target", "power": "value", "health": "value"}, "required": ["target"], "text": "Set {target} to {power}|{health}"},
-	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
+	"grant_keyword": {"params": {"target": "target", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword", "without_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
 	"remove_keyword": {"params": {"target": "target", "keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
 	"frostbite": {"params": {"target": "target"}, "required": ["target"], "text": "Frostbite {target}"},
 	"stun": {"params": {"target": "target"}, "required": ["target"], "text": "Stun {target}"},
@@ -105,7 +105,7 @@ const OPS = {
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "unit_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},
 	"create": {"params": {"card": "card", "count": "value"}, "required": ["card"], "text": "Create {count} {card} in hand"},
-	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck"},
+	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side", "within": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck (among the top {within})"},
 	"revive": {"params": {"count": "value", "ephemeral": "bool", "keep": "bool"}, "required": [], "text": "Revive your {count} most recently dead allies"},
 	"mill": {"params": {"amount": "value", "side": "side"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
 	"rally": {"params": {}, "required": [], "text": "Rally"},
@@ -126,7 +126,7 @@ const OPS = {
 	"give_item": {"params": {"cards": "hand", "item": "item"}, "required": ["cards", "item"], "text": "Give {cards} the item {item}"},
 	"discard": {"params": {"amount": "value", "pick": "pick", "side": "side"}, "required": ["amount"], "text": "Discard {amount} card(s) from {side} hand ({pick})"},
 	"execute": {"params": {"amount": "value", "per_kill": "effects"}, "required": ["amount"], "text": "Execute: kill each enemy with {amount} Health or less, then for each: {per_kill}"},
-	"swap_stats": {"params": {"target": "target"}, "required": ["target"], "text": "Invert {target} (swap its Power and Health)"},
+	"swap_stats": {"params": {"target": "target", "without_keyword": "keyword"}, "required": ["target"], "text": "Invert {target} (swap its Power and Health)"},
 	"toss": {"params": {"amount": "value"}, "required": ["amount"], "text": "Toss {amount} (obliterate non-champion cards from the bottom of your deck)"},
 	"forge": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Forge {target} by {amount}"},
 	"copy_spell": {"params": {}, "required": [], "text": "Cast a copy of that spell"},

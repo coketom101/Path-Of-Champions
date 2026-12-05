@@ -100,7 +100,7 @@ def extra_items(a, b, c, d):
 def champion(pack, key, name, title2, homeland, desc, forms, cards, starter, relic, stars, level5_card, star4_item,
              star5_card, support, level20, items, profile):
     """A champion with its three forms, own cards, a 40-card starter deck (own cards + the pack's originals), a
-    signature relic, six star powers (the 3-star replaces the 1-star) and the usual level rewards."""
+    signature relic, six star powers (the 3-star upgrades and replaces the 1-star) and the usual level rewards."""
     L = pack.lists
     cid = "base:champ_" + key
     card1 = forms[0]
@@ -198,6 +198,7 @@ def round_div(n):
 HAND_LOW = [cmp({"count": "hand"}, "<=", 2)]
 HAND_EMPTY = [cmp({"count": "hand"}, "<=", 0)]
 NEXUS_LOW = [cmp({"mul": [{"nexus": "own"}, 2]}, "<=", {"nexus_max": "own"})]
+HAS_FOLLOWER = [cmp({"count": "enemies"}, ">=", 1)]
 ROUND_EVEN = [cmp({"mod": [{"round": True}, 2]}, "==", 0)]
 
 
@@ -209,8 +210,9 @@ def borrow(target):
     return {"op": "steal_unit", "target": target, "until": "round_end", "mark": "base:puppet"}
 
 
-def plant(card, n):
-    return {"op": "shuffle_into_deck", "side": "enemy", "card": card, "count": n}
+def plant(card, n, within=6):
+    """Hexes go among the top cards of the enemy deck, so they go off within a few rounds."""
+    return {"op": "shuffle_into_deck", "side": "enemy", "card": card, "count": n, "within": within}
 
 
 def execute(n, per_kill=None):
@@ -248,16 +250,233 @@ def rally():
     return {"op": "rally"}
 
 
-def stars_basic(key, first_card, first_name, second_card, second_name, head_counter, head_n, head_text, s5, s6):
-    """The usual six: 1 and 3 create cards at Game Start, 2 toughens summons, 4 a head start on the level-up
-    counter, 5 and 6 are the champion's own (power(...) entries)."""
-    return [power("star_%s_1" % key, "%s I" % first_name, "Game Start: Create a %s in hand." % first_card[1],
-                  game_start_create(first_card[0])),
-            power("star_%s_2" % key, "Steadfast Court", "When you summon an ally, grant it +0|+1.", [summoned([perm("event_unit", 0, 1)])]),
-            power("star_%s_3" % key, "%s III" % first_name, "Game Start: Create a %s and a %s in hand." % (first_card[1], second_card[1]),
-                  game_start_create(first_card[0], second_card[0])),
-            power("star_%s_4" % key, second_name, head_text, [ab("game_start", [counter(head_counter, head_n)])]),
-            s5, s6]
+# ---------- Star powers: six different ideas per champion (Thomas, 2026-12-05: no star may repeat another star's
+# effect or clog the hand with the same card; 4- and 6-stars are big; the 6-star changes how the champion plays). ----------
+IS_CHAMP = [{"type": "event_unit_is_champion"}]
+ONCE = {"per_round": 1}
+
+
+def champ_gets(kw):
+    """When you summon a champion, grant it a keyword."""
+    return [summoned([gkw("event_unit", kw)], conditions=IS_CHAMP)]
+
+
+def court_stars(key):
+    """The six star powers of a court champion, as (name, text, abilities)."""
+    k = globals()
+    S = {
+        "sorrowyn": lambda: [
+            ("Veiled Grief", "When you summon a champion, grant it Elusive.", champ_gets("elusive")),
+            ("Taste of Ash", "When your opponent discards, deal 1 to the enemy Nexus (3 times a round).",
+             [ab("enemy_discards", [dmg("enemy_nexus", 1)], restriction={"per_round": 3})]),
+            ("Nothing to Hold", "When your opponent discards, grant your strongest ally +1|+0.",
+             [ab("enemy_discards", [perm("strongest_ally", 1, 0)])]),
+            ("Empty Chairs", "Round Start: If your opponent has 1 or fewer cards in hand, Rally.",
+             [ab("round_start", [rally()], conditions=[cmp({"count": "enemy_hand"}, "<=", 1)])]),
+            ("Weight of Sorrow", "When your opponent discards, the cards in their hand cost 1 more (once a round).",
+             [ab("enemy_discards", [{"op": "tax", "cards": "hand", "amount": 1}], restriction=ONCE)]),
+            ("Endless Mourning", "Round Start: Your opponent discards a random card. If their hand is then empty, deal 3 to "
+             "the enemy Nexus.",
+             [ab("round_start", [enemy_discard(1), when(dmg("enemy_nexus", 3), [cmp({"count": "enemy_hand"}, "<=", 0)])])]),
+        ],
+        "casimir": lambda: [
+            ("Opening Act", "Game Start: Create a Marionette in hand.", game_start_create("base:marionette")),
+            ("Strings Attached", "When you take an enemy unit, grant it Challenger this round.",
+             [ab("you_steal", [gkw("event_unit", "challenger", "round")])]),
+            ("Applause", "When you take an enemy unit, grant your allies +1|+0 this round (once a round).",
+             [ab("you_steal", [temp("all_allies", 1, 0)], restriction=ONCE)]),
+            ("Encore", "When a Puppet dies on your side, deal 2 to the enemy Nexus and draw 1 (once a round).",
+             [ab("ally_dies", [dmg("enemy_nexus", 2), draw(1)], conditions=k["PUPPET_DIES"], restriction=ONCE)]),
+            ("Curtain Rises", "When you summon a champion, take the strongest enemy follower until Round End.",
+             [summoned([borrow("strongest_enemy_follower")], conditions=IS_CHAMP)]),
+            ("Grand Production", "Round Start: Take the strongest enemy follower until Round End. The whole show is yours.",
+             [ab("round_start", [borrow("strongest_enemy_follower")], conditions=HAS_FOLLOWER)]),
+        ],
+        "ysgarde": lambda: [
+            ("Iron Crown", "When you summon a champion, grant it Lifesteal.", champ_gets("lifesteal")),
+            ("Grievance Ledger", "When your Nexus takes damage, draw 1 (once a round).",
+             [ab("nexus_damaged", [draw(1)], restriction=ONCE)]),
+            ("Thorned Walls", "When your Nexus takes damage, grant your weakest ally +1|+1 (once a round).",
+             [ab("nexus_damaged", [perm("weakest_ally", 1, 1)], restriction=ONCE)]),
+            ("Old Wounds", "Round Start: Deal 1 to your Nexus and grant your strongest ally +2|+1.",
+             [ab("round_start", [dmg("own_nexus", 1), perm("strongest_ally", 2, 1)])]),
+            ("Answer in Kind", "When your Nexus takes damage, deal 1 to the strongest enemy (once a round).",
+             [ab("nexus_damaged", [dmg("strongest_enemy", 1)], restriction=ONCE)]),
+            ("Mirror of Hate", "When your Nexus takes damage, deal the same amount to the enemy Nexus (twice a round).",
+             [ab("nexus_damaged", [dmg("enemy_nexus", {"event_amount": True})], restriction={"per_round": 2})]),
+        ],
+        "grizelda": lambda: [
+            ("Black Cat", "Game Start: Plant 2 Hexes in your opponent's deck.", [ab("game_start", [plant(k["HEX"], 2)])]),
+            ("Familiar's Gift", "When a Hex goes off, grant your weakest ally +1|+1.",
+             [ab("hex_bursts", [perm("weakest_ally", 1, 1)])]),
+            ("Evil Eye", "When a Hex goes off, Stun the strongest enemy (once a round).",
+             [ab("hex_bursts", [stun("strongest_enemy")], restriction=ONCE)]),
+            ("Bubbling Cauldron", "Round Start: Plant a Hex among the top 3 cards of your opponent's deck.",
+             [ab("round_start", [plant(k["HEX"], 1, within=3)])]),
+            ("Hexed Doll", "When a Hex goes off, deal 1 more to the enemy Nexus.", [ab("hex_bursts", [dmg("enemy_nexus", 1)])]),
+            ("Witching Hour", "When a Hex goes off, deal 1 to all enemies (twice a round).",
+             [ab("hex_bursts", [dmg("all_enemies", 1)], restriction={"per_round": 2})]),
+        ],
+        "brask": lambda: [
+            ("Waiting Guard", "Game Start: Summon a Headsman's Guard.", [ab("game_start", [summon("base:headsmans_guard")])]),
+            ("Grim Tally", "When an enemy dies, grant your champions +1|+0 (twice a round).",
+             [ab("enemy_dies", [perm("ally_champions", 1, 0)], restriction={"per_round": 2})]),
+            ("Gallows Hum", "When an enemy dies, deal 1 to the enemy Nexus (3 times a round).",
+             [ab("enemy_dies", [dmg("enemy_nexus", 1)], restriction={"per_round": 3})]),
+            ("Chopping Block", "Round Start: Deal 2 to the weakest enemy and 1 to the strongest enemy. Grant your champions "
+             "+2|+0 this round.",
+             [ab("round_start", [dmg("weakest_enemy", 2), dmg("strongest_enemy", 1), temp("ally_champions", 2, 0)])]),
+            ("Dreaded Name", "When you summon a champion, Stun the strongest enemy.",
+             [summoned([stun("strongest_enemy")], conditions=IS_CHAMP)]),
+            ("Final Sentence", "Round End: Kill each enemy with 2 Health or less. Each one killed deals 1 to the enemy Nexus.",
+             [ab("round_end", [execute(2, per_kill=[dmg("enemy_nexus", 1)])])]),
+        ],
+        "celestine": lambda: [
+            ("First Blessing", "Game Start: Create a Holy Oil in hand.", game_start_create("base:holy_oil")),
+            ("Patient Faith", "Round Start: Grant the costliest unit in your hand +1|+1.", [ab("round_start", k["ANOINT_FX"])]),
+            ("Consecrated", "When you summon a unit that costs 5 or more, grant it Barrier.",
+             [summoned([gkw("event_unit", "barrier")], conditions=[cmp({"stat": "cost", "of": "event_unit"}, ">=", 5)])]),
+            ("Reliquary", "Round Start: The costliest unit in your hand costs 1 less.",
+             [ab("round_start", [{"op": "reduce_cost", "cards": "costliest_hand_unit", "amount": 1}])]),
+            ("Oil Lamp", "When you summon an ally with Anoint, draw 1 (once a round).",
+             [summoned([draw(1)], conditions=[has_kw(k["ANOINT"])], restriction=ONCE)]),
+            ("Crowned in Light", "When you summon a unit that costs 6 or more, grant it Overwhelm and your other allies +1|+1.",
+             [summoned([gkw("event_unit", "overwhelm"), perm("other_allies", 1, 1)],
+                       conditions=[cmp({"stat": "cost", "of": "event_unit"}, ">=", 6)])]),
+        ],
+        "aldwin": lambda: [
+            ("Shining Plate", "When you summon a champion, grant it Challenger.", champ_gets("challenger")),
+            ("Tempered Shields", "When an ally's Barrier breaks, grant it +1|+0.",
+             [ab("ally_barrier_breaks", [perm("event_unit", 1, 0)])]),
+            ("Shield Brothers", "When an ally's Barrier breaks, draw 1 (once a round).",
+             [ab("ally_barrier_breaks", [draw(1)], restriction=ONCE)]),
+            ("Bright Shields", "Round Start: Grant your strongest ally Barrier.", [ab("round_start", [gkw("strongest_ally", "barrier")])]),
+            ("Holy Bulwark", "When you summon an ally with Aegis, grant it +1|+2.",
+             [summoned([perm("event_unit", 1, 2)], conditions=[has_kw(k["AEGIS"])])]),
+            ("Shatterlight", "When an ally's Barrier breaks, deal 1 to all enemies (twice a round).",
+             [ab("ally_barrier_breaks", [dmg("all_enemies", 1)], restriction={"per_round": 2})]),
+        ],
+        "mirabel": lambda: [
+            ("Light Pack", "When you summon a champion, grant it Quick Attack.", champ_gets("quick_attack")),
+            ("Nothing Held Back", "When you play your last card in hand, draw 1 (once a round).",
+             [ab("card_played", [draw(1)], conditions=HAND_EMPTY, restriction=ONCE)]),
+            ("Light Feet", "Round Start: If your hand has 2 or fewer cards, grant your strongest ally +1|+1.",
+             [ab("round_start", [perm("strongest_ally", 1, 1)], conditions=HAND_LOW)]),
+            ("Full Heart", "Round End: If your hand is empty, grant your allies +1|+1.",
+             [ab("round_end", [perm("all_allies", 1, 1)], conditions=HAND_EMPTY)]),
+            ("Holy Poverty", "When you summon an ally with Vow, grant it Lifesteal.",
+             [summoned([gkw("event_unit", "lifesteal")], conditions=[has_kw(k["VOW"])])]),
+            ("Pilgrim's March", "When you play your last card in hand, Rally (once a round).",
+             [ab("card_played", [rally()], conditions=HAND_EMPTY, restriction=ONCE)]),
+        ],
+        "seraphine": lambda: [
+            ("Halo", "When you summon a champion, grant it Spellshield.", champ_gets("spellshield")),
+            ("Warm Light", "Round Start: Heal your Nexus 1.", [ab("round_start", [heal("own_nexus", 1)])]),
+            ("Spilled Grace", "When you heal your Nexus past full, grant your allies +1|+0 this round (once a round).",
+             [ab("nexus_overheals", [temp("all_allies", 1, 0)], restriction=ONCE)]),
+            ("Burning Halo", "When you heal your Nexus past full, deal 2 to the enemy Nexus (once a round).",
+             [ab("nexus_overheals", [dmg("enemy_nexus", 2)], restriction=ONCE)]),
+            ("Grace Received", "When you summon an ally with Radiance, heal your Nexus 3.",
+             [summoned([heal("own_nexus", 3)], conditions=[has_kw(k["RADIANCE"])])]),
+            ("Dawnbreak", "Round Start: If your Nexus is at full health, grant your allies +1|+1.",
+             [ab("round_start", [perm("all_allies", 1, 1)], conditions=[cmp({"nexus": "own"}, ">=", {"nexus_max": "own"})])]),
+        ],
+        "halvard": lambda: [
+            ("Scarred Banner", "When you summon a champion, grant it Fury.", champ_gets("fury")),
+            ("Second Wind", "The first time your Nexus falls to half health, draw 2.", [ab("nexus_half", [draw(2)])]),
+            ("Stand Together", "Round Start: If your Nexus is at half health or less, grant your allies +1|+0 this round.",
+             [ab("round_start", [temp("all_allies", 1, 0)], conditions=NEXUS_LOW)]),
+            ("Banner Held High", "When an ally with Valor attacks, grant it Quick Attack this round.",
+             [ab("ally_attacks", [gkw("event_unit", "quick_attack", "round")], conditions=[has_kw(k["VALOR"])])]),
+            ("Undying Charge", "When an ally with Valor dies, deal 2 to the enemy Nexus.",
+             [ab("ally_dies", [dmg("enemy_nexus", 2)], conditions=[has_kw(k["VALOR"])])]),
+            ("No Retreat", "Round Start: If your Nexus is at half health or less, Rally.",
+             [ab("round_start", [rally()], conditions=NEXUS_LOW)]),
+        ],
+        "ilyth": lambda: [
+            ("First Seed", "Game Start: Create a Star-Seed in hand.", game_start_create("base:star_seed")),
+            ("Born Hungry", "When you summon an ally with Gestate, grant it Overwhelm.",
+             [summoned([gkw("event_unit", "overwhelm")], conditions=[has_kw(k["GESTATE"])])]),
+            ("Brood Mother", "When you summon an ally with 5 or more Power, draw 1 (once a round).",
+             [summoned([draw(1)], conditions=[cmp({"stat": "power", "of": "event_unit"}, ">=", 5)], restriction=ONCE)]),
+            ("Starlight Feeding", "When you summon a champion, grant the units in your hand +2|+2.",
+             [summoned([grow_hand("hand_units", 2, 2)], conditions=IS_CHAMP)]),
+            ("Birth Cry", "When you summon an ally with Gestate, deal 1 to the strongest enemy.",
+             [summoned([dmg("strongest_enemy", 1)], conditions=[has_kw(k["GESTATE"])])]),
+            ("Cosmic Womb", "Round Start: Grant the units in your hand +1|+1. Everything you hold keeps growing.",
+             [ab("round_start", [grow_hand("hand_units", 1, 1)])]),
+        ],
+        "azrakel": lambda: [
+            ("Gaze of Ash", "When you summon a champion, grant it Fearsome.", champ_gets("fearsome")),
+            ("Ash on the Wind", "When an enemy dies, heal your Nexus 1.", [ab("enemy_dies", [heal("own_nexus", 1)])]),
+            ("Stone Skin", "When you summon an ally with Petrify, grant it Tough.",
+             [summoned([gkw("event_unit", "tough")], conditions=[has_kw(k["PETRIFY"])])]),
+            ("Grey Rain", "Round Start: On even rounds, deal 1 to all enemies.",
+             [ab("round_start", [dmg("all_enemies", 1)], conditions=ROUND_EVEN)]),
+            ("Petrified Watch", "When you summon an ally with Petrify, Stun the strongest enemy (once a round).",
+             [summoned([stun("strongest_enemy")], conditions=[has_kw(k["PETRIFY"])], restriction=ONCE)]),
+            ("Stone Gallery", "When you summon a champion, turn the strongest enemy follower into an Ash Statue.",
+             [summoned([transform("strongest_enemy_follower", k["STATUE"]), counter("petrified", 1)],
+                       conditions=IS_CHAMP + HAS_FOLLOWER)]),
+        ],
+        "vaeth": lambda: [
+            ("First Watch", "Game Start: Summon an Hourwatch Sentinel.", [ab("game_start", [summon("base:hourwatch_sentinel")])]),
+            ("Slow Sand", "Round Start: From round 4, heal your Nexus 1.",
+             [ab("round_start", [heal("own_nexus", 1)], conditions=[{"type": "round_at_least", "value": 4}])]),
+            ("Frozen Clock", "Round Start: Until round 4, Stun the strongest enemy. Time stands still while you wait.",
+             [ab("round_start", [stun("strongest_enemy")], conditions=[cmp({"round": True}, "<=", 4)])]),
+            ("Late Hour", "Round Start: From round 5, grant your allies +1|+1.",
+             [ab("round_start", [perm("all_allies", 1, 1)], conditions=[{"type": "round_at_least", "value": 5}])]),
+            ("Dread Clockwork", "When you summon an ally with Doom, grant it +0|+2.",
+             [summoned([perm("event_unit", 0, 2)], conditions=[has_kw(k["DOOM"])])]),
+            ("The Final Hour", "Round Start: From round 7, deal 4 to the enemy Nexus. The end is no longer coming. It is here.",
+             [ab("round_start", [dmg("enemy_nexus", 4)], conditions=[{"type": "round_at_least", "value": 7}])]),
+        ],
+        "thessilune": lambda: [
+            ("First Fall", "Game Start: Create a Turn the Sky in hand.", game_start_create("base:turn_the_sky")),
+            ("Soft Landing", "When you swap an ally's Power and Health, grant it +1|+1.",
+             [ab("you_invert", [perm("event_unit", 1, 1)], conditions=[{"type": "event_unit_is_ally"}])]),
+            ("Hard Landing", "When you swap an enemy's Power and Health, deal 1 to it.",
+             [ab("you_invert", [dmg("event_unit", 1)], conditions=k["NOT_ALLY"])]),
+            ("Falling Stars", "When you swap an enemy's Power and Health, Stun it (twice a round).",
+             [ab("you_invert", [stun("event_unit")], conditions=k["NOT_ALLY"], restriction={"per_round": 2})]),
+            ("Mirror Sight", "When you swap a unit's Power and Health, draw 1 (once a round).",
+             [ab("you_invert", [draw(1)], restriction=ONCE)]),
+            ("World Upturned", "Round Start: Swap the Power and Health of every enemy. Their world turns over every round.",
+             [ab("round_start", [invert("all_enemies")], conditions=HAS_FOLLOWER)]),
+        ],
+        "morvath": lambda: [
+            ("Still Sentry", "Game Start: Summon a Stillness Warden.", [ab("game_start", [summon("base:stillness_warden")])]),
+            ("Dust to Dust", "When an enemy dies, draw 1 (once a round).", [ab("enemy_dies", [draw(1)], restriction=ONCE)]),
+            ("Slow Collapse", "Round End: The strongest enemy gets -2|-0.", [ab("round_end", [perm("strongest_enemy", -2, 0)])]),
+            ("Event Horizon", "Round End: Deal 2 to the enemy Nexus, or 4 if your opponent has no units.",
+             [ab("round_end", [when(dmg("enemy_nexus", 2), HAS_FOLLOWER),
+                               when(dmg("enemy_nexus", 4), [cmp({"count": "enemies"}, "<=", 0)])])]),
+            ("Unfading", "When you summon an ally with Endure, grant it +1|+1.",
+             [summoned([perm("event_unit", 1, 1)], conditions=[has_kw(k["ENDURE"])])]),
+            ("The Long Cold", "Round End: Every enemy without Endure gets -1|-1 (on top of Entropy).",
+             [ab("round_end", [dict(k["ENTROPY"], target="all_enemies")])]),
+        ],
+    }[key]()
+    # The roster's usual chassis on top (tools/star_powers_rework.py): the 2-star brings a mana gem, the 5-star makes
+    # the champion cheaper (the champion draw itself is a level 15 reward since PR 106). Without them the court fell
+    # far behind the roster at max stars (Nightmare sims, 2026-12-05).
+    # The 3-star replaces the 1-star (the roster rule, tests/suites/star_rework.gd): it keeps the 1-star's effect and
+    # adds its own, so nothing is lost and nothing stacks twice.
+    n1, t1, a1 = S[0]
+    n3, t3, a3 = S[2]
+    S[0] = (n1 + " I", t1, a1)
+    S[2] = (n1 + " III", t1 + " " + t3, a1 + a3)
+    n2, t2, a2 = S[1]
+    S[1] = (n2, "Game Start: Gain 1 mana gem. " + t2, [ab("game_start", [{"op": "gain_gem", "amount": 1}])] + a2)
+    n5, t5, a5 = S[4]
+    me = "base:" + key
+    S[4] = (n5, "Game Start: %s costs 1 less this battle. %s" % (CHAMP_NAMES[key], t5),
+            [ab("game_start", [{"op": "reduce_cost", "cards": "hand", "card": me, "deck": True, "amount": 1}])] + a5)
+    return [power("star_%s_%d" % (key, i + 1), n, t, a) for i, (n, t, a) in enumerate(S)]
+
+
+CHAMP_NAMES = {'sorrowyn': 'Lady Sorrowyn', 'casimir': 'Casimir', 'ysgarde': 'Ysgarde', 'grizelda': 'Grizelda', 'brask': 'Brask', 'celestine': 'Mother Celestine', 'aldwin': 'Ser Aldwin', 'mirabel': 'Sister Mirabel', 'seraphine': 'Seraphine', 'halvard': 'Halvard', 'ilyth': 'Ilyth', 'azrakel': 'Azrakel', 'vaeth': 'Vaeth', 'thessilune': 'Thessilune', 'morvath': 'Morvath'}
 
 
 # =====================================================================================================================
@@ -276,14 +495,14 @@ RETRIBUTION, TEMPLE, THRONE = "astra_torment:torment_retribution", "astra_tormen
 DESPAIR = keyword(T, "despair", "Despair", "When summoned: Your opponent discards a random card.",
                   [ab("on_summon", [enemy_discard(1)])])
 SORROWYN_CARDS = [
-    art(unit("mourning_maid", "Mourning Maid", 1, 1, 2, "", kw=[DESPAIR]), "eye", 280),
-    art(unit("tear_collector", "Tear Collector", 2, 2, 3, "When your opponent discards, grant me +1|+1.",
+    art(unit("mourning_maid", "Mourning Maid", 1, 2, 2, "", kw=[DESPAIR]), "eye", 280),
+    art(unit("tear_collector", "Tear Collector", 2, 2, 4, "When your opponent discards, grant me +1|+1.",
              abilities=[ab("enemy_discards", [perm("self", 1, 1)])]), "eye", 285),
-    art(unit("veiled_weeper", "Veiled Weeper", 3, 3, 3, "", kw=[DESPAIR, "elusive"]), "eye", 275),
-    art(unit("grief_hound", "Grief Hound", 4, 4, 4, "When your opponent discards, deal 1 to a random enemy.", kw=["fearsome"],
+    art(unit("veiled_weeper", "Veiled Weeper", 3, 3, 4, "", kw=[DESPAIR, "elusive"]), "eye", 275),
+    art(unit("grief_hound", "Grief Hound", 4, 4, 5, "When your opponent discards, deal 1 to a random enemy.", kw=["fearsome"],
              abilities=[ab("enemy_discards", [dmg("random_enemy", 1)])]), "maw", 280),
-    art(spell("sorrows_grasp", "Sorrow's Grasp", 2, "fast", "Deal 2 to an enemy unit. Your opponent discards a random card.",
-              [dmg("chosen", 2), enemy_discard(1)], "enemy_unit"), "eye", 285),
+    art(spell("sorrows_grasp", "Sorrow's Grasp", 2, "fast", "Deal 3 to an enemy unit. Your opponent discards a random card.",
+              [dmg("chosen", 3), enemy_discard(1)], "enemy_unit"), "eye", 285),
     art(spell("empty_hands", "Empty Hands", 4, "slow", "Your opponent discards 2 random cards. Draw 1.",
               [enemy_discard(2), draw(1)]), "eye", 280),
     art(landmark("hall_of_lament", "Hall of Lament", 3, "Round Start: Your opponent draws 1, then discards a random card.",
@@ -296,7 +515,7 @@ champion(T, "sorrowyn", "Lady Sorrowyn", "the Despair-Bringer", "The Hall of Lam
          "voice. She only looks at her enemies until they let go of whatever they were holding, and then she keeps "
          "that too.",
          forms("sorrowyn", ["Lady Sorrowyn", "Lady Sorrowyn, Mistress of Despair", "Lady Sorrowyn, Queen of Ashen Tears"], 4,
-               [(3, 5), (5, 6), (6, 7)],
+               [(4, 5), (5, 7), (6, 8)],
                [[DESPAIR], [DESPAIR], [DESPAIR, "fearsome"]],
                ["Level up: your opponent has discarded 4 cards.",
                 "Round Start: Your opponent discards a random card. When they discard, drain 1 from their Nexus. "
@@ -312,13 +531,7 @@ champion(T, "sorrowyn", "Lady Sorrowyn", "the Despair-Bringer", "The Hall of Lam
           ACOLYTE: 3, WARDEN: 3, COLLECTOR: 3, TOLL: 3, CHAINS: 3, THRONE: 1, PUNISHER: 2},
          power("relic_vial_of_tears", "Vial of Tears", "Sorrowyn only. Game Start: Your opponent discards a random card.",
                [ab("game_start", [enemy_discard(1)])], rarity="epic"),
-         stars_basic("sorrowyn", ("base:mourning_maid", "Mourning Maid"), "First Tears", ("base:sorrows_grasp", "Sorrow's Grasp"),
-                     "Old Grief", "enemy_discards", 2, "Game Start: Your opponent counts as having discarded 2 cards.",
-                     power("star_sorrowyn_5", "Nothing to Hold", "When your opponent discards, grant your strongest ally +1|+0.",
-                           [ab("enemy_discards", [perm("strongest_ally", 1, 0)])]),
-                     power("star_sorrowyn_6", "Endless Mourning", "Round Start: If your opponent has 4 or more cards in hand, they "
-                           "discard a random card.", [ab("round_start", [enemy_discard(1)],
-                                                         conditions=[cmp({"count": "enemy_hand"}, ">=", 4)])])),
+         court_stars("sorrowyn"),
          "base:grief_hound", ("base:item_padded_vest", "Padded Vest (+0|+3) on Sorrowyn"), "base:weep",
          ["base:mourning_maid", "base:sorrows_grasp"],
          ("base:sorrows_grasp", "base:item_thrift_rune", "Your Sorrow's Grasps start with Thrift Rune (cost 1 less)"),
@@ -332,7 +545,7 @@ STRINGS = keyword(T, "strings", "Strings", "When summoned: Take the weakest enem
                   [ab("on_summon", [borrow("weakest_enemy_follower")])])
 PUPPET_DIES = [has_kw(PUPPET)]
 CASIMIR_CARDS = [
-    art(unit("marionette", "Marionette", 1, 1, 1, "", kw=[STRINGS]), "spiral", 300),
+    art(unit("marionette", "Marionette", 1, 1, 2, "", kw=[STRINGS]), "spiral", 300),
     art(unit("hollow_jester", "Hollow Jester", 2, 2, 3, "When an ally dies, grant me +1|+1.",
              abilities=[ab("ally_dies", [perm("self", 1, 1)])]), "spiral", 305),
     art(unit("crowd_pleaser", "Crowd-Pleaser", 3, 2, 4, "When a Puppet attacks for you, grant it +2|+0 this round.",
@@ -354,7 +567,7 @@ champion(T, "casimir", "Casimir", "the Puppeteer", "The Theatre of Strings",
          "Casimir's theatre has played the same show for three hundred years, and the cast is always new. He only "
          "borrows his actors, he says. They are always returned. Mostly in one piece.",
          forms("casimir", ["Casimir", "Casimir, Master of Strings", "Casimir, the Grand Marionettist"], 4,
-               [(3, 5), (5, 6), (6, 7)],
+               [(4, 5), (5, 6), (6, 7)],
                [[STRINGS], [STRINGS], [STRINGS, "elusive"]],
                ["Level up: you have taken 4 enemy units.",
                 "Round Start: Take the strongest enemy follower until Round End. When a Puppet dies on your side, draw 1. "
@@ -371,12 +584,7 @@ champion(T, "casimir", "Casimir", "the Puppeteer", "The Theatre of Strings",
           ACOLYTE: 3, WARDEN: 3, INQUISITOR: 3, CHAINS: 3, HARVESTER: 2, PUNISHER: 2, TOLL: 3},
          power("relic_gilded_crossbar", "Gilded Crossbar", "Casimir only. Game Start: You have already taken 2 enemy units.",
                [ab("game_start", [counter("units_borrowed", 2)])], rarity="epic"),
-         stars_basic("casimir", ("base:marionette", "Marionette"), "Opening Act", ("base:sever", "Sever the Strings"),
-                     "Old Repertoire", "units_borrowed", 1, "Game Start: You have already taken 1 enemy unit.",
-                     power("star_casimir_5", "Stage Fright", "When you take an enemy unit, Stun the strongest enemy.",
-                           [ab("you_steal", [stun("strongest_enemy")], restriction={"per_round": 1})]),
-                     power("star_casimir_6", "Encore", "When a Puppet dies on your side, deal 1 to the enemy Nexus.",
-                           [ab("ally_dies", [dmg("enemy_nexus", 1)], conditions=PUPPET_DIES)])),
+         court_stars("casimir"),
          "base:ringmaster_of_chains", ("base:item_padded_vest", "Padded Vest (+0|+3) on Casimir"), "base:curtain_call",
          ["base:marionette", "base:sever"],
          ("base:sever", "base:item_thrift_rune", "Your Sever the Strings start with Thrift Rune (cost 1 less)"),
@@ -424,12 +632,7 @@ champion(T, "ysgarde", "Ysgarde", "the Spiteful Crown", "The Hall of Grievances"
           ACOLYTE: 3, WARDEN: 3, HARVESTER: 3, CHAINS: 3, COLOSSUS: 2, TOLL: 3},
          power("relic_ledger_of_slights", "Ledger of Slights", "Ysgarde only. Game Start: Your Nexus has already been hit 3 times.",
                [ab("game_start", [counter("nexus_hits", 3)])], rarity="epic"),
-         stars_basic("ysgarde", ("base:spiteful_page", "Spiteful Page"), "First Slight", ("base:open_the_gates", "Open the Gates"),
-                     "Long Memory", "nexus_hits", 2, "Game Start: Your Nexus has already been hit 2 times.",
-                     power("star_ysgarde_5", "Thorned Walls", "When your Nexus takes damage, grant your weakest ally +1|+1 "
-                           "(once a round).", [ab("nexus_damaged", [perm("weakest_ally", 1, 1)], restriction={"per_round": 1})]),
-                     power("star_ysgarde_6", "Answer in Kind", "When your Nexus takes damage, deal 1 to the strongest enemy (once a "
-                           "round).", [ab("nexus_damaged", [dmg("strongest_enemy", 1)], restriction={"per_round": 1})])),
+         court_stars("ysgarde"),
          "base:vengeful_knight", ("base:item_padded_vest", "Padded Vest (+0|+3) on Ysgarde"), "base:grudge",
          ["base:spiteful_page", "base:open_the_gates"],
          ("base:blood_price", "base:item_thrift_rune", "Your Blood Prices start with Thrift Rune (cost 1 less)"),
@@ -440,22 +643,23 @@ champion(T, "ysgarde", "Ysgarde", "the Spiteful Crown", "The Hall of Grievances"
 # ---------- Grizelda, the Hexwife: a cursed deck ----------
 HEX = "base:hex"
 T.lists["cards"].append(art(spell("hex", "Hex", 0, "burst", "Planted in your opponent's deck. When they draw it, it deals 2 "
-                                  "to their Nexus and they draw another card.", [dmg("enemy_nexus", 2)], hex=True, token=True),
+                                  "to their Nexus and 1 to a random unit of theirs, and they draw another card.",
+                                  [dmg("enemy_nexus", 2), dmg("random_enemy", 1)], hex=True, token=True),
                             "skull", 110))
-HEXCRAFT = keyword(T, "hexcraft", "Hex", "When summoned: Plant 2 Hexes in your opponent's deck. A Hex deals 2 to their Nexus "
-                   "when they draw it.", [ab("on_summon", [plant(HEX, 2)])])
+HEXCRAFT = keyword(T, "hexcraft", "Hex", "When summoned: Plant 2 Hexes among the top 6 cards of your opponent's deck. A Hex deals 2 "
+                   "to their Nexus and 1 to a random unit of theirs when they draw it.", [ab("on_summon", [plant(HEX, 2)])])
 GRIZELDA_CARDS = [
-    art(unit("cauldron_imp", "Cauldron Imp", 1, 1, 1, "", kw=[HEXCRAFT]), "skull", 105),
+    art(unit("cauldron_imp", "Cauldron Imp", 1, 1, 2, "", kw=[HEXCRAFT]), "skull", 105),
     art(unit("hags_familiar", "Hag's Familiar", 2, 2, 3, "When a Hex goes off, grant me +1|+1.",
              abilities=[ab("hex_bursts", [perm("self", 1, 1)])]), "claw", 110),
     art(spell("witch_light", "Witch-Light", 2, "fast", "Plant 2 Hexes in your opponent's deck. Your opponent draws 1.",
               [plant(HEX, 2), enemy_draws(1)]), "lantern", 115),
-    art(unit("crow_of_omens", "Crow of Omens", 3, 2, 3, "", kw=[HEXCRAFT, "elusive"]), "claw", 105),
+    art(unit("crow_of_omens", "Crow of Omens", 3, 3, 3, "", kw=[HEXCRAFT, "elusive"]), "claw", 105),
     art(spell("evil_eye", "Evil Eye", 2, "fast", "Stun an enemy unit. Plant a Hex in your opponent's deck.",
               [stun("chosen"), plant(HEX, 1)], "enemy_unit"), "eye", 110),
     art(landmark("crones_hut", "Crone's Hut", 3, "Round Start: Plant a Hex in your opponent's deck. Your opponent draws 1.",
                  [ab("round_start", [plant(HEX, 1), enemy_draws(1)])]), "skull", 115),
-    art(unit("coven_matron", "Coven Matron", 5, 4, 6, "When a Hex goes off, deal 1 to the enemy Nexus.", kw=[HEXCRAFT],
+    art(unit("coven_matron", "Coven Matron", 5, 5, 6, "When a Hex goes off, deal 1 to the enemy Nexus.", kw=[HEXCRAFT],
              abilities=[ab("hex_bursts", [dmg("enemy_nexus", 1)])]), "skull", 105),
     art(spell("brew_of_ill_luck", "Brew of Ill Luck", 3, "slow", "Plant 4 Hexes in your opponent's deck. Your opponent draws 1.",
               [plant(HEX, 4), enemy_draws(1)], champion_spell_of="base:grizelda"), "skull", 110),
@@ -464,27 +668,22 @@ champion(T, "grizelda", "Grizelda", "the Hexwife", "The Bog of Black Candles",
          "Grizelda lives where the tyrant's road sinks into the bog, and every lord of the court has paid her for a "
          "curse at least once. Her hexes are patient. They wait in the cards you have not drawn yet.",
          forms("grizelda", ["Grizelda", "Grizelda, Mother of Curses", "Grizelda, the Black Crone"], 4,
-               [(3, 5), (5, 6), (6, 7)],
+               [(4, 5), (5, 7), (6, 8)],
                [[HEXCRAFT], [HEXCRAFT], [HEXCRAFT, "spellshield"]],
-               ["Level up: your Hexes have gone off 4 times.",
+               ["Level up: your Hexes have gone off 3 times.",
                 "Round Start: Plant 2 Hexes. When a Hex goes off, Stun a random enemy. Level up: your Hexes have gone off "
-                "10 times.",
+                "9 times.",
                 "Round Start: Plant 3 Hexes. When a Hex goes off, Stun a random enemy, then deal 1 to each Stunned enemy."],
                [[], [ab("round_start", [plant(HEX, 2)]), ab("hex_bursts", [stun("random_enemy")])],
                 [ab("round_start", [plant(HEX, 3)]), ab("hex_bursts", [stun("random_enemy"), dmg("stunned_enemies", 1)])]],
-               [("hexes_burst", 4), ("hexes_burst", 10)], "skull", 110, "brew_of_ill_luck"),
+               [("hexes_burst", 3), ("hexes_burst", 9)], "skull", 110, "brew_of_ill_luck"),
          GRIZELDA_CARDS,
          {"base:grizelda": 3, "base:cauldron_imp": 3, "base:hags_familiar": 3, "base:witch_light": 3, "base:crow_of_omens": 3,
           "base:evil_eye": 3, "base:crones_hut": 2, "base:coven_matron": 2, "base:brew_of_ill_luck": 1,
           ACOLYTE: 3, COLLECTOR: 3, TOLL: 3, DECISION: 3, TEMPLE: 2, WARDEN: 3},
          power("relic_black_candle", "Black Candle", "Grizelda only. Game Start: Plant 3 Hexes in your opponent's deck.",
                [ab("game_start", [plant(HEX, 3)])], rarity="epic"),
-         stars_basic("grizelda", ("base:cauldron_imp", "Cauldron Imp"), "First Curse", ("base:witch_light", "Witch-Light"),
-                     "Old Curses", "hexes_burst", 1, "Game Start: Your Hexes have already gone off 1 time.",
-                     power("star_grizelda_5", "Bad Luck", "Game Start: Plant 2 Hexes in your opponent's deck.",
-                           [ab("game_start", [plant(HEX, 2)])]),
-                     power("star_grizelda_6", "Curse Breaker", "When a Hex goes off, heal your Nexus 1.",
-                           [ab("hex_bursts", [heal("own_nexus", 1)])])),
+         court_stars("grizelda"),
          "base:coven_matron", ("base:item_padded_vest", "Padded Vest (+0|+3) on Grizelda"), "base:brew_of_ill_luck",
          ["base:cauldron_imp", "base:witch_light"],
          ("base:witch_light", "base:item_thrift_rune", "Your Witch-Lights start with Thrift Rune (cost 1 less)"),
@@ -495,9 +694,9 @@ champion(T, "grizelda", "Grizelda", "the Hexwife", "The Bog of Black Candles",
 # ---------- Brask, the Headsman: execution ----------
 EXECUTE = keyword(T, "execute", "Execute", "Round End: Kill each enemy with 1 Health or less.", [ab("round_end", [execute(1)])])
 BRASK_CARDS = [
-    art(unit("axe_apprentice", "Axe Apprentice", 1, 1, 2, "When summoned: Deal 1 to the weakest enemy.",
+    art(unit("axe_apprentice", "Axe Apprentice", 1, 2, 2, "When summoned: Deal 1 to the weakest enemy.",
              abilities=[ab("on_summon", [dmg("weakest_enemy", 1)])]), "blade", 20),
-    art(unit("cell_torturer", "Cell Torturer", 2, 2, 3, "Round Start: Deal 1 to the weakest enemy.",
+    art(unit("cell_torturer", "Cell Torturer", 2, 2, 4, "Round Start: Deal 1 to the weakest enemy.",
              abilities=[ab("round_start", [dmg("weakest_enemy", 1)])]), "blade", 15),
     art(spell("notched_axe", "Notched Axe", 1, "burst", "Deal 1 to an enemy unit, 1 to the weakest enemy and 1 to the enemy Nexus.",
               [dmg("chosen", 1), dmg("weakest_enemy", 1), dmg("enemy_nexus", 1)], "enemy_unit"), "blade", 20),
@@ -514,27 +713,22 @@ champion(T, "brask", "Brask", "the Headsman", "The Tyrant's Scaffold",
          "Brask has never once swung his axe in anger. He waits until the end of the day, when the wounded are tired "
          "and the sentence is read, and then he does his work. He is very good at his work.",
          forms("brask", ["Brask", "Brask, the High Executioner", "Brask, Lord of the Block"], 5,
-               [(5, 5), (6, 6), (7, 7)],
+               [(5, 6), (6, 7), (7, 8)],
                [[EXECUTE], ["fearsome"], ["fearsome", "overwhelm"]],
-               ["Level up: you have executed 4 enemies.",
+               ["Level up: you have executed 3 enemies.",
                 "Round End: Kill each enemy with 2 Health or less, and drain 1 from the enemy Nexus for each. Level up: you have "
-                "executed 10 enemies.",
+                "executed 9 enemies.",
                 "Round End: Kill each enemy with 3 Health or less, and drain 1 from the enemy Nexus and grant me +1|+0 for each."],
                [[], [ab("round_end", [execute(2, [drain("enemy_nexus", 1)])])],
                 [ab("round_end", [execute(3, [drain("enemy_nexus", 1), perm("self", 1, 0)])])]],
-               [("executions", 4), ("executions", 10)], "blade", 15, "the_block"),
+               [("executions", 3), ("executions", 9)], "blade", 15, "the_block"),
          BRASK_CARDS,
          {"base:brask": 3, "base:axe_apprentice": 3, "base:cell_torturer": 3, "base:notched_axe": 3, "base:death_sentence": 3,
           "base:headsmans_guard": 3, "base:hooded_brute": 2, "base:the_scaffold": 2, "base:the_block": 1,
           WARDEN: 3, INQUISITOR: 3, CHAINS: 3, PUNISHER: 2, RETRIBUTION: 2, ACOLYTE: 3, TOLL: 1},
          power("relic_executioners_hood", "Executioner's Hood", "Brask only. Game Start: You have already executed 2 enemies.",
                [ab("game_start", [counter("executions", 2)])], rarity="epic"),
-         stars_basic("brask", ("base:axe_apprentice", "Axe Apprentice"), "First Sentence", ("base:notched_axe", "Notched Axe"),
-                     "Old Sentences", "executions", 1, "Game Start: You have already executed 1 enemy.",
-                     power("star_brask_5", "Whetted Edge", "Round Start: Deal 1 to the weakest enemy.",
-                           [ab("round_start", [dmg("weakest_enemy", 1)])]),
-                     power("star_brask_6", "Final Sentence", "Round End: Kill each enemy with 1 Health or less.",
-                           [ab("round_end", [execute(1)])])),
+         court_stars("brask"),
          "base:hooded_brute", ("base:item_padded_vest", "Padded Vest (+0|+3) on Brask"), "base:the_block",
          ["base:axe_apprentice", "base:notched_axe"],
          ("base:death_sentence", "base:item_thrift_rune", "Your Death Sentences start with Thrift Rune (cost 1 less)"),
@@ -591,12 +785,7 @@ champion(E, "celestine", "Mother Celestine", "the Anointer", "The Chapel of Holy
           INITIATE: 3, L_SHIELD: 3, ORACLE: 3, L_BLESSING: 3, L_LIGHT: 2, L_HERALD: 2, ARBITER: 2},
          power("relic_ampulla", "Golden Ampulla", "Celestine only. Game Start: Grant the units in your hand +1|+1.",
                [ab("game_start", [grow_hand("hand_units", 1, 1), counter("anoints", 1)])], rarity="epic"),
-         stars_basic("celestine", ("base:acolyte_of_oils", "Acolyte of Oils"), "First Blessing", ("base:holy_oil", "Holy Oil"),
-                     "Old Blessings", "anoints", 2, "Game Start: You have already Anointed 2 times.",
-                     power("star_celestine_5", "Patient Faith", "Round Start: Grant the costliest unit in your hand +1|+1.",
-                           [ab("round_start", ANOINT_FX)]),
-                     power("star_celestine_6", "Consecrated", "When you summon a unit that costs 5 or more, grant it Barrier.",
-                           [summoned([gkw("event_unit", "barrier")], conditions=[cmp({"stat": "cost", "of": "event_unit"}, ">=", 5)])])),
+         court_stars("celestine"),
          "base:elder_of_the_order", ("base:item_padded_vest", "Padded Vest (+0|+3) on Celestine"), "base:pour_the_oil",
          ["base:acolyte_of_oils", "base:holy_oil"],
          ("base:holy_oil", "base:item_thrift_rune", "Your Holy Oils start with Thrift Rune (cost 1 less)"),
@@ -610,7 +799,7 @@ AEGIS = keyword(E, "aegis", "Aegis", "When my Barrier breaks, deal 2 to the enem
                 [ab("on_barrier_break", AEGIS_FX)])
 ALLIES_AEGIS = ab("ally_barrier_breaks", [dmg("enemy_nexus", 2), perm("event_unit", 1, 1)], conditions=[not_(has_kw(AEGIS))])
 ALDWIN_CARDS = [
-    art(unit("shieldbearer_squire", "Shieldbearer Squire", 1, 1, 2, "", kw=[AEGIS, "barrier"]), "banner", 210),
+    art(unit("shieldbearer_squire", "Shieldbearer Squire", 1, 2, 2, "", kw=[AEGIS, "barrier"]), "banner", 210),
     art(unit("aegis_adept", "Aegis Adept", 2, 2, 3, "When summoned: Grant your weakest other ally Barrier.",
              abilities=[ab("on_summon", [gkw("weakest_other_ally", "barrier")])]), "banner", 215),
     art(unit("bulwark_knight", "Bulwark Knight", 3, 2, 5, "", kw=[AEGIS, "barrier", "tough"]), "banner", 205),
@@ -643,12 +832,7 @@ champion(E, "aldwin", "Ser Aldwin", "of the Aegis", "The Shield Hall of the Orde
           L_SHIELD: 3, INITIATE: 3, L_INQUISITOR: 3, L_BLESSING: 3, L_MARK: 3, L_BLADE: 1, L_PROTECTION: 2},
          power("relic_first_shield", "The First Shield", "Aldwin only. Round Start: Grant your weakest ally Barrier.",
                [ab("round_start", [gkw("weakest_ally", "barrier")])], rarity="epic"),
-         stars_basic("aldwin", ("base:shieldbearer_squire", "Shieldbearer Squire"), "First Oath", ("base:holy_ward", "Holy Ward"),
-                     "Old Dents", "barriers_broken", 2, "Game Start: Barriers have already broken 2 times.",
-                     power("star_aldwin_5", "Tempered Shields", "When an ally's Barrier breaks, grant it +1|+0.",
-                           [ab("ally_barrier_breaks", [perm("event_unit", 1, 0)])]),
-                     power("star_aldwin_6", "Bright Shields", "Round Start: Grant your strongest ally Barrier.",
-                           [ab("round_start", [gkw("strongest_ally", "barrier")])])),
+         court_stars("aldwin"),
          "base:paladin_of_the_aegis", ("base:item_padded_vest", "Padded Vest (+0|+3) on Aldwin"), "base:raise_the_shield",
          ["base:shieldbearer_squire", "base:holy_ward"],
          ("base:shield_wall", "base:item_thrift_rune", "Your Shield Walls start with Thrift Rune (cost 1 less)"),
@@ -661,17 +845,17 @@ VOW = keyword(E, "vow", "Vow", "Round Start: If your hand has 2 or fewer cards, 
               [ab("round_start", [perm("self", 1, 1), counter("vows_kept", 1)], conditions=HAND_LOW)])
 MIRA_FX = [temp("all_allies", 1, 1), {"op": "reduce_cost", "cards": "hand", "amount": 1}]
 MIRABEL_CARDS = [
-    art(unit("barefoot_novice", "Barefoot Novice", 1, 2, 1, "", kw=[VOW]), "lantern", 35),
-    art(unit("beggar_pilgrim", "Beggar Pilgrim", 2, 2, 2, "When summoned: If your hand is empty, draw 1.",
+    art(unit("barefoot_novice", "Barefoot Novice", 1, 2, 2, "", kw=[VOW]), "lantern", 35),
+    art(unit("beggar_pilgrim", "Beggar Pilgrim", 2, 2, 3, "When summoned: If your hand is empty, draw 1.",
              abilities=[ab("on_summon", [draw(1)], conditions=HAND_EMPTY)]), "lantern", 40),
-    art(unit("almoner", "Almoner", 3, 3, 3, "", kw=[VOW, "lifesteal"]), "lantern", 30),
+    art(unit("almoner", "Almoner", 3, 3, 4, "", kw=[VOW, "lifesteal"]), "lantern", 30),
     art(spell("last_coin", "Last Coin", 0, "burst", "Grant an ally +1|+1. If your hand is empty, draw 1.",
               [perm("chosen", 1, 1), when(draw(1), HAND_EMPTY)], "ally_unit"), "lantern", 35),
     art(landmark("hospice_of_mercy", "Hospice of Mercy", 2, "Round Start: If your hand has 2 or fewer cards, heal your Nexus "
                  "2, heal your allies 1 and grant your strongest ally +1|+0.",
                  [ab("round_start", [heal("own_nexus", 2), heal("all_allies", 1), perm("strongest_ally", 1, 0)], conditions=HAND_LOW)]),
         "lantern", 40),
-    art(unit("mendicant_knight", "Mendicant Knight", 4, 4, 4, "", kw=[VOW, "challenger"]), "lantern", 30),
+    art(unit("mendicant_knight", "Mendicant Knight", 4, 4, 5, "", kw=[VOW, "challenger"]), "lantern", 30),
     art(spell("saints_march", "Saint's March", 4, "slow", "Grant your allies +1|+1. If your hand is empty, Rally.",
               [perm("all_allies", 1, 1), when(rally(), HAND_EMPTY)]), "banner", 35),
     art(spell("alms", "Alms", 2, "burst", "Discard your hand. Draw 2 and heal your Nexus 3.",
@@ -682,7 +866,7 @@ champion(E, "mirabel", "Sister Mirabel", "the Barefoot Saint", "The Road of Alms
          "Sister Mirabel gave away her shoes, her cloak and her bread on the road, and then she gave away the road. The "
          "order calls her a saint. She calls herself light: there is nothing left to weigh her down.",
          forms("mirabel", ["Sister Mirabel", "Sister Mirabel, Who Gave Everything", "Sister Mirabel, Saint of Empty Hands"], 3,
-               [(3, 4), (4, 5), (5, 6)],
+               [(3, 5), (4, 6), (5, 7)],
                [[VOW], [VOW], [VOW, "quick_attack"]],
                ["Level up: you have kept your Vow 4 times.",
                 "Round Start: If your hand has 2 or fewer cards, grant your allies +1|+1 this round and your hand costs 1 less. "
@@ -698,12 +882,7 @@ champion(E, "mirabel", "Sister Mirabel", "the Barefoot Saint", "The Road of Alms
           INITIATE: 3, L_SHIELD: 3, L_INQUISITOR: 3, L_MARK: 3, L_BLESSING: 3, L_BLADE: 2},
          power("relic_wooden_bowl", "Wooden Bowl", "Mirabel only. Game Start: You have already kept your Vow 2 times.",
                [ab("game_start", [counter("vows_kept", 2)])], rarity="epic"),
-         stars_basic("mirabel", ("base:barefoot_novice", "Barefoot Novice"), "First Gift", ("base:last_coin", "Last Coin"),
-                     "Old Vows", "vows_kept", 1, "Game Start: You have already kept your Vow 1 time.",
-                     power("star_mirabel_5", "Nothing Held Back", "When you play your last card in hand, draw 1 (once a round).",
-                           [ab("card_played", [draw(1)], conditions=HAND_EMPTY, restriction={"per_round": 1})]),
-                     power("star_mirabel_6", "Light Feet", "Round Start: If your hand has 2 or fewer cards, grant your strongest ally "
-                           "+1|+1.", [ab("round_start", [perm("strongest_ally", 1, 1)], conditions=HAND_LOW)])),
+         court_stars("mirabel"),
          "base:mendicant_knight", ("base:item_padded_vest", "Padded Vest (+0|+3) on Mirabel"), "base:saints_march",
          ["base:barefoot_novice", "base:last_coin"],
          ("base:saints_march", "base:item_thrift_rune", "Your Saint's Marches start with Thrift Rune (cost 1 less)"),
@@ -720,8 +899,8 @@ def radiance_burst(at, n):
               conditions=[cmp(STORED, ">=", at)])
 
 
-RADIANCE = keyword(E, "radiance", "Radiance", "Healing your Nexus past full stores Radiance. At 5 Radiance it bursts: deal 3 to "
-                   "all enemies.", [radiance_burst(5, 3)])
+RADIANCE = keyword(E, "radiance", "Radiance", "Healing your Nexus past full stores Radiance. At 5 Radiance it bursts: deal 2 to "
+                   "all enemies.", [radiance_burst(5, 2)])
 SERAPHINE_CARDS = [
     art(unit("lamp_bearer", "Lamp-Bearer", 1, 1, 3, "When summoned: Heal your Nexus 2.",
              abilities=[ab("on_summon", [heal("own_nexus", 2)])]), "sun", 55),
@@ -744,11 +923,11 @@ champion(E, "seraphine", "Seraphine", "Dawn of Mercy", "The Well of Morning",
                [(3, 5), (5, 6), (6, 7)],
                [[RADIANCE], ["lifesteal"], ["lifesteal", "spellshield"]],
                ["Level up: your Radiance has burst once.",
-                "Round Start: Heal your Nexus 2. My Radiance bursts at 4 (deal 3 to all enemies). Level up: your Radiance has "
+                "Round Start: Heal your Nexus 2. My Radiance bursts at 4 (deal 2 to all enemies). Level up: your Radiance has "
                 "burst 3 times.",
-                "Round Start: Heal your Nexus 2. My Radiance bursts at 4: deal 4 to all enemies."],
-               [[], [ab("round_start", [heal("own_nexus", 2)]), radiance_burst(4, 3)],
-                [ab("round_start", [heal("own_nexus", 2)]), radiance_burst(4, 4)]],
+                "Round Start: Heal your Nexus 2. My Radiance bursts at 4: deal 3 to all enemies."],
+               [[], [ab("round_start", [heal("own_nexus", 2)]), radiance_burst(4, 2)],
+                [ab("round_start", [heal("own_nexus", 2)]), radiance_burst(4, 3)]],
                [("radiance_bursts", 1), ("radiance_bursts", 3)], "sun", 55, "overflow"),
          SERAPHINE_CARDS,
          {"base:seraphine": 3, "base:lamp_bearer": 3, "base:font_keeper": 3, "base:dawn_chorister": 3, "base:mercy": 3,
@@ -756,11 +935,7 @@ champion(E, "seraphine", "Seraphine", "Dawn of Mercy", "The Well of Morning",
           INITIATE: 3, L_LIGHT: 3, L_SHIELD: 3, L_HERALD: 3, L_FINAL: 1, L_RETRIBUTION: 3, ORACLE: 2},
          power("relic_brimming_cup", "Brimming Cup", "Seraphine only. Game Start: Store 3 Radiance.",
                [ab("game_start", [counter("nexus_overhealed", 3)])], rarity="epic"),
-         stars_basic("seraphine", ("base:lamp_bearer", "Lamp-Bearer"), "First Light", ("base:mercy", "Mercy"),
-                     "Morning Glow", "nexus_overhealed", 2, "Game Start: Store 2 Radiance.",
-                     power("star_seraphine_5", "Warm Light", "Round Start: Heal your Nexus 1.", [ab("round_start", [heal("own_nexus", 1)])]),
-                     power("star_seraphine_6", "Spilled Grace", "When you heal your Nexus past full, grant your allies +1|+0 this "
-                           "round (once a round).", [ab("nexus_overheals", [temp("all_allies", 1, 0)], restriction={"per_round": 1})])),
+         court_stars("seraphine"),
          "base:choir_angel", ("base:item_padded_vest", "Padded Vest (+0|+3) on Seraphine"), "base:overflow",
          ["base:lamp_bearer", "base:mercy"],
          ("base:sunburst", "base:item_thrift_rune", "Your Sunbursts start with Thrift Rune (cost 1 less)"),
@@ -769,11 +944,11 @@ champion(E, "seraphine", "Seraphine", "Dawn of Mercy", "The Well of Morning",
          ("control", ["defence", "removal"], "intermediate"))
 
 # ---------- Halvard, the Last Banner: the last stand ----------
-VALOR = keyword(E, "valor", "Valor", "When I attack, grant me +1|+0 this round, or +2|+2 if your Nexus is at half health or less.",
-                [ab("on_attack", [temp("self", 1, 0)], conditions=[not_(NEXUS_LOW[0])]),
+VALOR = keyword(E, "valor", "Valor", "When I attack, grant me +1|+1 this round, or +2|+2 if your Nexus is at half health or less.",
+                [ab("on_attack", [temp("self", 1, 1)], conditions=[not_(NEXUS_LOW[0])]),
                  ab("on_attack", [temp("self", 2, 2), counter("valor", 1)], conditions=NEXUS_LOW)])
 HALVARD_CARDS = [
-    art(unit("banner_page", "Banner Page", 1, 2, 1, "", kw=[VALOR]), "banner", 20),
+    art(unit("banner_page", "Banner Page", 1, 2, 2, "", kw=[VALOR]), "banner", 20),
     art(unit("oathsworn_militia", "Oathsworn Militia", 2, 2, 3, "", kw=[VALOR]), "banner", 25),
     art(spell("blood_oath", "Blood Oath", 1, "burst", "Deal 3 to your Nexus. Draw 2.", [dmg("own_nexus", 3), draw(2)]), "banner", 15),
     art(landmark("grim_standard", "Grim Standard", 2, "Round Start: If your Nexus is at half health or less, grant your allies "
@@ -792,7 +967,7 @@ champion(E, "halvard", "Halvard", "the Last Banner", "The Broken Wall",
          "When the wall fell, Halvard was the only one left standing on it, holding the order's banner in one hand and "
          "his own blood in the other. He held both until morning. The order has never asked how.",
          forms("halvard", ["Halvard", "Halvard, Banner Unbowed", "Halvard, the Last Light"], 4,
-               [(4, 5), (5, 6), (6, 7)],
+               [(5, 5), (6, 6), (7, 7)],
                [[VALOR], [VALOR, "lifesteal"], [VALOR, "lifesteal", "overwhelm"]],
                ["Level up: you have attacked 3 times with your Nexus at half health or less.",
                 "When another ally attacks while your Nexus is at half health or less, grant it +1|+0 and Lifesteal this round. "
@@ -806,12 +981,7 @@ champion(E, "halvard", "Halvard", "the Last Banner", "The Broken Wall",
           INITIATE: 2, L_SHIELD: 3, L_INQUISITOR: 3, L_BLADE: 3, L_HERALD: 3, L_MARK: 3},
          power("relic_torn_banner", "Torn Banner", "Halvard only. Game Start: You have already attacked 2 times with your Nexus at "
                "half health or less.", [ab("game_start", [counter("valor", 2)])], rarity="epic"),
-         stars_basic("halvard", ("base:banner_page", "Banner Page"), "First Charge", ("base:last_stand", "Last Stand"),
-                     "Old Wounds", "valor", 1, "Game Start: You have already attacked 1 time with your Nexus at half health or less.",
-                     power("star_halvard_5", "Second Wind", "The first time your Nexus falls to half health, draw 2.",
-                           [ab("nexus_half", [draw(2)])]),
-                     power("star_halvard_6", "Stand Together", "Round Start: If your Nexus is at half health or less, grant your "
-                           "allies +1|+0 this round.", [ab("round_start", [temp("all_allies", 1, 0)], conditions=NEXUS_LOW)])),
+         court_stars("halvard"),
          "base:siege_veteran", ("base:item_padded_vest", "Padded Vest (+0|+3) on Halvard"), "base:rally_to_the_banner",
          ["base:banner_page", "base:last_stand"],
          ("base:last_stand", "base:item_thrift_rune", "Your Last Stands start with Thrift Rune (cost 1 less)"),
@@ -856,9 +1026,9 @@ champion(R, "ilyth", "Ilyth", "the Star-Mother", "The Nursery of Worlds",
                [(3, 4), (5, 5), (6, 6)],
                [[GESTATE], [GESTATE], [GESTATE, "spellshield"]],
                ["Level up: your Gestate units have grown 8 times.",
-                "Round Start: Grant the units in your hand +1|+1. Level up: your Gestate units have grown 20 times.",
+                "Round Start: Grant the units in your hand +1|+0. Level up: your Gestate units have grown 20 times.",
                 "Round Start: Grant the units in your hand +1|+1, and the costliest one costs 1 less."],
-               [[], [ab("round_start", [grow_hand("hand_units", 1, 1), counter("gestated", 1)])],
+               [[], [ab("round_start", [grow_hand("hand_units", 1, 0), counter("gestated", 1)])],
                 [ab("round_start", [grow_hand("hand_units", 1, 1), counter("gestated", 1),
                                     {"op": "reduce_cost", "cards": "costliest_hand_unit", "amount": 1}])]],
                [("gestated", 8), ("gestated", 20)], "helix", 270, "star_seed_spell"),
@@ -868,11 +1038,7 @@ champion(R, "ilyth", "Ilyth", "the Star-Mother", "The Nursery of Worlds",
           DISCIPLE: 3, GUARDIAN: 3, KEEPER: 3, R_PROTECTION: 2, SCRIPTURES: 3, INTERVENTION: 3, CATACLYSM: 2},
          power("relic_cosmic_egg", "Cosmic Egg", "Ilyth only. Game Start: Create a Star-Seed in hand that has already grown twice.",
                [ab("game_start", [create("base:star_seed"), grow_hand("newest_hand_card", 2, 2)])], rarity="epic"),
-         stars_basic("ilyth", ("base:nebula_larva", "Nebula Larva"), "First Seed", ("base:hatch", "Hatch"),
-                     "Old Growth", "gestated", 3, "Game Start: Your Gestate units have already grown 3 times.",
-                     power("star_ilyth_5", "Warm Nest", "Round Start: Grant the costliest unit in your hand +1|+1.",
-                           [ab("round_start", [grow_hand("costliest_hand_unit", 1, 1)])]),
-                     power("star_ilyth_6", "Firstborn", "Game Start: Create a Star-Seed in hand.", game_start_create("base:star_seed"))),
+         court_stars("ilyth"),
          "base:moon_leviathan", ("base:item_padded_vest", "Padded Vest (+0|+3) on Ilyth"), "base:star_seed_spell",
          ["base:nebula_larva", "base:hatch"],
          ("base:hatch", "base:item_thrift_rune", "Your Hatches start with Thrift Rune (cost 1 less)"),
@@ -885,7 +1051,6 @@ STATUE = "base:ash_statue"
 R.lists["cards"].append(art(unit("ash_statue", "Ash Statue", 0, 0, 3, "Immobile. When I die, deal 2 to my Nexus.", kw=["immobile"],
                                  abilities=[ab("on_death", [dmg("own_nexus", 2)])], token=True), "skull", 30))
 PETRIFY_FX = [transform("weakest_enemy_follower", STATUE), counter("petrified", 1)]
-HAS_FOLLOWER = [cmp({"count": "enemies"}, ">=", 1)]
 PETRIFY = keyword(R, "petrify", "Petrify", "When summoned: Turn the weakest enemy follower into an Ash Statue (0|3, Immobile; "
                   "when it dies, its owner's Nexus takes 2).", [ab("on_summon", PETRIFY_FX, conditions=HAS_FOLLOWER)])
 AZRAKEL_CARDS = [
@@ -922,12 +1087,7 @@ champion(R, "azrakel", "Azrakel", "the Ashen Judge", "The Court of Cinders",
           DISCIPLE: 3, GUARDIAN: 3, KEEPER: 3, INTERVENTION: 3, SACRIFICIAL: 3, CRUSADER: 3},
          power("relic_cinder_gavel", "Cinder Gavel", "Azrakel only. Game Start: You have already made 2 Ash Statues.",
                [ab("game_start", [counter("petrified", 2)])], rarity="epic"),
-         stars_basic("azrakel", ("base:cinder_herald", "Cinder Herald"), "First Verdict", ("base:stone_gaze", "Stone Gaze"),
-                     "Old Verdicts", "petrified", 1, "Game Start: You have already made 1 Ash Statue.",
-                     power("star_azrakel_5", "Brittle Stone", "Round Start: Deal 1 to the weakest enemy.",
-                           [ab("round_start", [dmg("weakest_enemy", 1)])]),
-                     power("star_azrakel_6", "Ash on the Wind", "When an enemy dies, heal your Nexus 1.",
-                           [ab("enemy_dies", [heal("own_nexus", 1)])])),
+         court_stars("azrakel"),
          "base:pillar_colossus", ("base:item_padded_vest", "Padded Vest (+0|+3) on Azrakel"), "base:grey_rain",
          ["base:cinder_herald", "base:stone_gaze"],
          ("base:stone_gaze", "base:item_thrift_rune", "Your Stone Gazes start with Thrift Rune (cost 1 less)"),
@@ -957,12 +1117,6 @@ VAETH_CARDS = [
     art(spell("hour_is_late", "The Hour Is Late", 3, "fast", "Deal damage equal to the round number to an enemy unit.",
               [dmg("chosen", {"round": True})], "enemy_unit", champion_spell_of="base:vaeth"), "moon", 220),
 ]
-def vaeth_stars(stars):
-    stars[3] = power("star_vaeth_4", "Long Watch", "Round Start: On even rounds, heal your Nexus 2.",
-                     [ab("round_start", [heal("own_nexus", 2)], conditions=ROUND_EVEN)])
-    return stars
-
-
 champion(R, "vaeth", "Vaeth", "Oracle of the Last Hour", "The Clock at the End of the World",
          "Vaeth has already seen how every battle ends, and she is in no hurry to get there. She only has to wait. Every "
          "hour that passes is one hour closer to the last one, and the last hour belongs to her.",
@@ -970,10 +1124,10 @@ champion(R, "vaeth", "Vaeth", "Oracle of the Last Hour", "The Clock at the End o
                [(2, 5), (3, 6), (4, 7)],
                [[DOOM], [DOOM], [DOOM, "spellshield"]],
                ["Level up: start round 6 or later with me on the board.",
-                "Round Start: Deal damage equal to half the round number to the enemy Nexus. Level up: start 4 rounds from "
-                "round 6 on with me on the board.",
+                "Round Start: Deal damage equal to a third of the round number to the enemy Nexus. Level up: start 4 rounds "
+                "from round 6 on with me on the board.",
                 "Round Start: Deal damage equal to half the round number to the enemy Nexus and 1 to all enemies."],
-               [[HOUR], [HOUR, ab("round_start", [dmg("enemy_nexus", round_div(2))])],
+               [[HOUR], [HOUR, ab("round_start", [dmg("enemy_nexus", round_div(3))])],
                 [HOUR, ab("round_start", [dmg("enemy_nexus", round_div(2)), dmg("all_enemies", 1)])]],
                [("doom_hour", 1), ("doom_hour", 4)], "moon", 225, "hour_is_late"),
          VAETH_CARDS,
@@ -983,12 +1137,7 @@ champion(R, "vaeth", "Vaeth", "Oracle of the Last Hour", "The Clock at the End o
          power("relic_cracked_hourglass", "Cracked Hourglass", "Vaeth only. Round Start: From round 4, grant your allies with "
                "Doom +1|+0.", [ab("round_start", [dict(perm("all_allies", 1, 0), with_keyword=DOOM)],
                                   conditions=[{"type": "round_at_least", "value": 4}])], rarity="epic"),
-         vaeth_stars(stars_basic("vaeth", ("base:sand_seer", "Sand Seer"), "First Hour", ("base:long_night", "The Long Night"),
-                     "Old Hours", "doom_hour", 0, "",
-                     power("star_vaeth_5", "Slow Sand", "Round Start: From round 4, heal your Nexus 1.",
-                           [ab("round_start", [heal("own_nexus", 1)], conditions=[{"type": "round_at_least", "value": 4}])]),
-                     power("star_vaeth_6", "Late Hour", "Round Start: From round 6, grant your allies +1|+0.",
-                           [ab("round_start", [perm("all_allies", 1, 0)], conditions=[{"type": "round_at_least", "value": 6}])]))),
+         court_stars("vaeth"),
          "base:patient_doomsayer", ("base:item_padded_vest", "Padded Vest (+0|+3) on Vaeth"), "base:final_toll",
          ["base:sand_seer", "base:long_night"],
          ("base:long_night", "base:item_thrift_rune", "Your Long Nights start with Thrift Rune (cost 1 less)"),
@@ -997,12 +1146,18 @@ champion(R, "vaeth", "Vaeth", "Oracle of the Last Hour", "The Clock at the End o
          ("control", ["defence", "growth"], "intermediate"))
 
 # ---------- Thessilune, the Inverted Star: upside down ----------
-INVERT = keyword(R, "invert", "Invert", "Round Start: Swap my Power and Health.", [ab("round_start", [invert("self")])])
+UPTURNED = keyword(R, "upturned", "Upturned", "My Power and Health are swapped. Round End: Swap them back and grant me +1|+1.",
+                   [ab("round_end", [invert("self"), perm("self", 1, 1)])])
+MY_ATTACK = [cmp({"count": "attack_token"}, ">=", 1)]
+INVERT = keyword(R, "invert", "Invert", "Round Start: If you have the attack token, swap my Power and Health until Round End.",
+                 [ab("round_start", [invert("self"), gkw("self", UPTURNED, "round")], conditions=MY_ATTACK)])
+ALLY_INVERT = ab("round_start", [dict(invert("other_allies"), without_keyword=INVERT),
+                                 dict(gkw("other_allies", UPTURNED, "round"), without_keyword=INVERT)], conditions=MY_ATTACK)
 NOT_ALLY = [not_({"type": "event_unit_is_ally"})]
 THESS_CARDS = [
-    art(unit("upturned_wisp", "Upturned Wisp", 1, 1, 3, "", kw=[INVERT]), "mirror", 190),
-    art(unit("upside_sentinel", "Upside Sentinel", 2, 0, 6, "When summoned: Deal 1 to the strongest enemy.", abilities=[ab("on_summon", [dmg("strongest_enemy", 1)])]), "mirror", 195),
-    art(unit("mirror_knight", "Mirror Knight", 3, 2, 5, "", kw=[INVERT]), "mirror", 185),
+    art(unit("upturned_wisp", "Upturned Wisp", 1, 1, 4, "", kw=[INVERT]), "mirror", 190),
+    art(unit("upside_sentinel", "Upside Sentinel", 2, 1, 6, "When summoned: Deal 1 to the strongest enemy.", abilities=[ab("on_summon", [dmg("strongest_enemy", 1)])]), "mirror", 195),
+    art(unit("mirror_knight", "Mirror Knight", 3, 2, 6, "", kw=[INVERT]), "mirror", 185),
     art(spell("topple", "Topple", 2, "fast", "Swap an enemy unit's Power and Health, then deal 1 to it.",
               [invert("chosen"), dmg("chosen", 1)], "enemy_unit"), "mirror", 190),
     art(unit("sky_anchor", "Sky Anchor", 5, 2, 9, "", kw=["tough"]), "mirror", 195),
@@ -1016,16 +1171,16 @@ champion(R, "thessilune", "Thessilune", "the Inverted Star", "The Sky Below",
          "Thessilune fell upward. Where she shines, rivers run up the mountains and the strong find their strength has "
          "turned to bone-deep stillness, while the meek wake up with hammers in their hands.",
          forms("thessilune", ["Thessilune", "Thessilune, Mirror of Heaven", "Thessilune, the Sky Below"], 3,
-               [(3, 5), (4, 6), (5, 7)],
-               [[INVERT], [], ["spellshield"]],
+               [(2, 7), (3, 8), (4, 9)],
+               [[INVERT], [INVERT], [INVERT, "spellshield"]],
                ["Level up: you have swapped Power and Health 6 times.",
-                "Round Start: Grant your weakest ally +1|+1 and swap its Power and Health. When you swap an enemy's Power and "
+                "Your other allies have Invert. Round Start: Grant your weakest ally +0|+2. When you swap an enemy's Power and "
                 "Health, deal 1 to it. Level up: you have swapped 16 times.",
-                "Round Start: Grant your weakest ally +2|+2 and swap its Power and Health. When you swap an enemy's Power and "
+                "Your other allies have Invert. Round Start: Grant your weakest ally +1|+2. When you swap an enemy's Power and "
                 "Health, deal 2 to it."],
-               [[], [ab("round_start", [perm("weakest_ally", 1, 1), invert("weakest_ally")]),
+               [[], [ALLY_INVERT, ab("round_start", [perm("weakest_ally", 0, 2)]),
                      ab("you_invert", [dmg("event_unit", 1)], conditions=NOT_ALLY)],
-                [ab("round_start", [perm("weakest_ally", 2, 2), invert("weakest_ally")]),
+                [ALLY_INVERT, ab("round_start", [perm("weakest_ally", 1, 2)]),
                  ab("you_invert", [dmg("event_unit", 2)], conditions=NOT_ALLY)]],
                [("inverts", 6), ("inverts", 16)], "mirror", 190, "turn_the_sky"),
          THESS_CARDS,
@@ -1034,12 +1189,7 @@ champion(R, "thessilune", "Thessilune", "the Inverted Star", "The Sky Below",
           DISCIPLE: 3, GUARDIAN: 3, KEEPER: 3, SACRIFICIAL: 3, R_PROTECTION: 2, SCRIPTURES: 3, PRAYER: 2},
          power("relic_upturned_prism", "Upturned Prism", "Thessilune only. Game Start: You have already swapped 2 times.",
                [ab("game_start", [counter("inverts", 2)])], rarity="epic"),
-         stars_basic("thessilune", ("base:upturned_wisp", "Upturned Wisp"), "First Fall", ("base:turn_the_sky", "Turn the Sky"),
-                     "Old Reversals", "inverts", 2, "Game Start: You have already swapped 2 times.",
-                     power("star_thessilune_5", "Soft Landing", "When you swap a unit's Power and Health, grant it +0|+1 if it's "
-                           "your ally.", [ab("you_invert", [perm("event_unit", 0, 1)], conditions=[{"type": "event_unit_is_ally"}])]),
-                     power("star_thessilune_6", "Hard Landing", "When you swap an enemy's Power and Health, deal 1 to it.",
-                           [ab("you_invert", [dmg("event_unit", 1)], conditions=NOT_ALLY)])),
+         court_stars("thessilune"),
          "base:mirror_knight", ("base:item_padded_vest", "Padded Vest (+0|+3) on Thessilune"), "base:turnabout",
          ["base:upturned_wisp", "base:topple"],
          ("base:topple", "base:item_thrift_rune", "Your Topples start with Thrift Rune (cost 1 less)"),
@@ -1053,7 +1203,7 @@ ENTROPY = {"op": "buff", "target": "all_units", "power": -1, "health": -1, "dura
            "count_as": "entropy"}
 MORVATH_CARDS = [
     art(unit("eternal_ember", "Eternal Ember", 1, 1, 2, "", kw=[ENDURE]), "spiral", 255),
-    art(unit("void_monk", "Void Monk", 2, 2, 3, "", kw=[ENDURE]), "spiral", 260),
+    art(unit("void_monk", "Void Monk", 2, 2, 4, "", kw=[ENDURE]), "spiral", 260),
     art(unit("stillness_warden", "Stillness Warden", 3, 2, 5, "", kw=[ENDURE, "tough"]), "spiral", 250),
     art(unit("ageless_watcher", "Ageless Watcher", 4, 3, 6, "Round End: Heal your Nexus 1.", kw=[ENDURE],
              abilities=[ab("round_end", [heal("own_nexus", 1)])]), "spiral", 255),
@@ -1087,12 +1237,7 @@ champion(R, "morvath", "Morvath", "the Unmaking", "The Place Where Things End",
           PRAYER: 3, SCRIPTURES: 3, INTERVENTION: 3, CATACLYSM: 2, R_TIME: 2, R_PROTECTION: 2, GUARDIAN: 2},
          power("relic_cold_star", "Cold Star", "Morvath only. Game Start: Entropy has already worn down 4 units.",
                [ab("game_start", [counter("entropy", 4)])], rarity="epic"),
-         stars_basic("morvath", ("base:eternal_ember", "Eternal Ember"), "First Silence", ("base:entropic_wave", "Entropic Wave"),
-                     "Old Dust", "entropy", 3, "Game Start: Entropy has already worn down 3 units.",
-                     power("star_morvath_5", "Unshaken", "When you summon an ally with Endure, grant it +0|+1.",
-                           [summoned([perm("event_unit", 0, 1)], conditions=[has_kw(ENDURE)])]),
-                     power("star_morvath_6", "Slow Collapse", "Round End: The strongest enemy gets -1|-0.",
-                           [ab("round_end", [perm("strongest_enemy", -1, 0)])])),
+         court_stars("morvath"),
          "base:ageless_watcher", ("base:item_padded_vest", "Padded Vest (+0|+3) on Morvath"), "base:heat_death",
          ["base:eternal_ember", "base:entropic_wave"],
          ("base:entropic_wave", "base:item_thrift_rune", "Your Entropic Waves start with Thrift Rune (cost 1 less)"),

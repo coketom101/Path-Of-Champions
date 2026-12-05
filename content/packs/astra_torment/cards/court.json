@@ -6,7 +6,7 @@
       "name": "Lady Sorrowyn",
       "type": "unit",
       "cost": 4,
-      "power": 3,
+      "power": 4,
       "health": 5,
       "keywords": [
         "astra_torment:despair"
@@ -30,7 +30,7 @@
       "type": "unit",
       "cost": 4,
       "power": 5,
-      "health": 6,
+      "health": 7,
       "keywords": [
         "astra_torment:despair"
       ],
@@ -76,7 +76,7 @@
       "type": "unit",
       "cost": 4,
       "power": 6,
-      "health": 7,
+      "health": 8,
       "keywords": [
         "astra_torment:despair",
         "fearsome"
@@ -124,7 +124,7 @@
       "name": "Mourning Maid",
       "type": "unit",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 2,
       "keywords": [
         "astra_torment:despair"
@@ -141,7 +141,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {
@@ -169,7 +169,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "keywords": [
         "astra_torment:despair",
         "elusive"
@@ -186,7 +186,7 @@
       "type": "unit",
       "cost": 4,
       "power": 4,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "fearsome"
       ],
@@ -214,12 +214,12 @@
       "type": "spell",
       "cost": 2,
       "speed": "fast",
-      "text": "Deal 2 to an enemy unit. Your opponent discards a random card.",
+      "text": "Deal 3 to an enemy unit. Your opponent discards a random card.",
       "effects": [
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         },
         {
           "op": "discard",
@@ -318,7 +318,7 @@
       "name": "Casimir",
       "type": "unit",
       "cost": 4,
-      "power": 3,
+      "power": 4,
       "health": 5,
       "keywords": [
         "astra_torment:strings"
@@ -457,7 +457,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 1,
+      "health": 2,
       "keywords": [
         "astra_torment:strings"
       ],
@@ -975,12 +975,17 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Planted in your opponent's deck. When they draw it, it deals 2 to their Nexus and they draw another card.",
+      "text": "Planted in your opponent's deck. When they draw it, it deals 2 to their Nexus and 1 to a random unit of theirs, and they draw another card.",
       "effects": [
         {
           "op": "damage",
           "target": "enemy_nexus",
           "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 1
         }
       ],
       "hex": true,
@@ -995,17 +1000,17 @@
       "name": "Grizelda",
       "type": "unit",
       "cost": 4,
-      "power": 3,
+      "power": 4,
       "health": 5,
       "keywords": [
         "astra_torment:hexcraft"
       ],
       "abilities": [],
-      "text": "Level up: your Hexes have gone off 4 times.",
+      "text": "Level up: your Hexes have gone off 3 times.",
       "champion": true,
       "level_up": {
         "counter": "hexes_burst",
-        "at_least": 4,
+        "at_least": 3,
         "into": "astra_torment:grizelda_2"
       },
       "art": {
@@ -1019,7 +1024,7 @@
       "type": "unit",
       "cost": 4,
       "power": 5,
-      "health": 6,
+      "health": 7,
       "keywords": [
         "astra_torment:hexcraft"
       ],
@@ -1031,7 +1036,8 @@
               "op": "shuffle_into_deck",
               "side": "enemy",
               "card": "astra_torment:hex",
-              "count": 2
+              "count": 2,
+              "within": 6
             }
           ]
         },
@@ -1045,12 +1051,12 @@
           ]
         }
       ],
-      "text": "Round Start: Plant 2 Hexes. When a Hex goes off, Stun a random enemy. Level up: your Hexes have gone off 10 times.",
+      "text": "Round Start: Plant 2 Hexes. When a Hex goes off, Stun a random enemy. Level up: your Hexes have gone off 9 times.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "hexes_burst",
-        "at_least": 10,
+        "at_least": 9,
         "into": "astra_torment:grizelda_3"
       },
       "art": {
@@ -1064,7 +1070,7 @@
       "type": "unit",
       "cost": 4,
       "power": 6,
-      "health": 7,
+      "health": 8,
       "keywords": [
         "astra_torment:hexcraft",
         "spellshield"
@@ -1077,7 +1083,8 @@
               "op": "shuffle_into_deck",
               "side": "enemy",
               "card": "astra_torment:hex",
-              "count": 3
+              "count": 3,
+              "within": 6
             }
           ]
         },
@@ -1110,7 +1117,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 1,
+      "health": 2,
       "keywords": [
         "astra_torment:hexcraft"
       ],
@@ -1160,7 +1167,8 @@
           "op": "shuffle_into_deck",
           "side": "enemy",
           "card": "astra_torment:hex",
-          "count": 2
+          "count": 2,
+          "within": 6
         },
         {
           "op": "draw",
@@ -1178,7 +1186,7 @@
       "name": "Crow of Omens",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "keywords": [
         "astra_torment:hexcraft",
@@ -1206,7 +1214,8 @@
           "op": "shuffle_into_deck",
           "side": "enemy",
           "card": "astra_torment:hex",
-          "count": 1
+          "count": 1,
+          "within": 6
         }
       ],
       "target": "enemy_unit",
@@ -1229,7 +1238,8 @@
               "op": "shuffle_into_deck",
               "side": "enemy",
               "card": "astra_torment:hex",
-              "count": 1
+              "count": 1,
+              "within": 6
             },
             {
               "op": "draw",
@@ -1249,7 +1259,7 @@
       "name": "Coven Matron",
       "type": "unit",
       "cost": 5,
-      "power": 4,
+      "power": 5,
       "health": 6,
       "keywords": [
         "astra_torment:hexcraft"
@@ -1284,7 +1294,8 @@
           "op": "shuffle_into_deck",
           "side": "enemy",
           "card": "astra_torment:hex",
-          "count": 4
+          "count": 4,
+          "within": 6
         },
         {
           "op": "draw",
@@ -1304,16 +1315,16 @@
       "type": "unit",
       "cost": 5,
       "power": 5,
-      "health": 5,
+      "health": 6,
       "keywords": [
         "astra_torment:execute"
       ],
       "abilities": [],
-      "text": "Level up: you have executed 4 enemies.",
+      "text": "Level up: you have executed 3 enemies.",
       "champion": true,
       "level_up": {
         "counter": "executions",
-        "at_least": 4,
+        "at_least": 3,
         "into": "astra_torment:brask_2"
       },
       "art": {
@@ -1327,7 +1338,7 @@
       "type": "unit",
       "cost": 5,
       "power": 6,
-      "health": 6,
+      "health": 7,
       "keywords": [
         "fearsome"
       ],
@@ -1349,12 +1360,12 @@
           ]
         }
       ],
-      "text": "Round End: Kill each enemy with 2 Health or less, and drain 1 from the enemy Nexus for each. Level up: you have executed 10 enemies.",
+      "text": "Round End: Kill each enemy with 2 Health or less, and drain 1 from the enemy Nexus for each. Level up: you have executed 9 enemies.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "executions",
-        "at_least": 10,
+        "at_least": 9,
         "into": "astra_torment:brask_3"
       },
       "art": {
@@ -1368,7 +1379,7 @@
       "type": "unit",
       "cost": 5,
       "power": 7,
-      "health": 7,
+      "health": 8,
       "keywords": [
         "fearsome",
         "overwhelm"
@@ -1411,7 +1422,7 @@
       "name": "Axe Apprentice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 2,
       "keywords": [],
       "abilities": [
@@ -1438,7 +1449,7 @@
       "type": "unit",
       "cost": 2,
       "power": 2,
-      "health": 3,
+      "health": 4,
       "keywords": [],
       "abilities": [
         {

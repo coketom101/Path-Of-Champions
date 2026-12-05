@@ -26,7 +26,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Patient Faith",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Blessings",
+          "name": "4 Stars: Reliquary",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -93,7 +93,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Patient Faith",
+          "name": "5 Stars: Oil Lamp",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -116,7 +116,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Consecrated",
+          "name": "6 Stars: Crowned in Light",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -226,7 +226,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Oath I",
+          "name": "1 Star: Shining Plate I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -243,7 +243,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Tempered Shields",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -263,7 +263,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Oath III",
+          "name": "3 Stars: Shining Plate III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Dents",
+          "name": "4 Stars: Bright Shields",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -310,7 +310,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Tempered Shields",
+          "name": "5 Stars: Holy Bulwark",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -333,7 +333,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Bright Shields",
+          "name": "6 Stars: Shatterlight",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -443,7 +443,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Gift I",
+          "name": "1 Star: Light Pack I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -460,7 +460,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Nothing Held Back",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -480,7 +480,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Gift III",
+          "name": "3 Stars: Light Pack III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Vows",
+          "name": "4 Stars: Full Heart",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -527,7 +527,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Nothing Held Back",
+          "name": "5 Stars: Holy Poverty",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Light Feet",
+          "name": "6 Stars: Pilgrim's March",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -660,7 +660,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Light I",
+          "name": "1 Star: Halo I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -677,7 +677,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Warm Light",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -697,7 +697,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Light III",
+          "name": "3 Stars: Halo III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -718,7 +718,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Morning Glow",
+          "name": "4 Stars: Burning Halo",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -744,7 +744,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Warm Light",
+          "name": "5 Stars: Grace Received",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -767,7 +767,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Spilled Grace",
+          "name": "6 Stars: Dawnbreak",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -877,7 +877,7 @@
       "nodes": [
         {
           "id": "s1",
-          "name": "1 Star: First Charge I",
+          "name": "1 Star: Scarred Banner I",
           "kind": "star",
           "star": 1,
           "x": 0,
@@ -894,7 +894,7 @@
         },
         {
           "id": "s2",
-          "name": "2 Stars: Steadfast Court",
+          "name": "2 Stars: Second Wind",
           "kind": "star",
           "star": 2,
           "x": 1,
@@ -914,7 +914,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Charge III",
+          "name": "3 Stars: Scarred Banner III",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -935,7 +935,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Old Wounds",
+          "name": "4 Stars: Banner Held High",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -961,7 +961,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Second Wind",
+          "name": "5 Stars: Undying Charge",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -984,7 +984,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Stand Together",
+          "name": "6 Stars: No Retreat",
           "kind": "star",
           "star": 6,
           "x": 5,
