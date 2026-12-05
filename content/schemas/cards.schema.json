@@ -1828,6 +1828,12 @@
         "upgrades_to": {
           "$ref": "#/$defs/id",
           "description": "Hone: the item this becomes at the next rarity"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^images/[a-z0-9_-]+\\.(png|jpg|jpeg|webp)$",
+          "description": "Optional. A picture inside the pack's images folder (packs and the studio only)."
         }
       }
     }

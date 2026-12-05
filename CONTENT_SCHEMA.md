@@ -136,6 +136,7 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 
 ## 0.23
 - Cards: cost 0-100. `art.image`: "images/<name>.png|jpg|jpeg|webp" inside the card's pack (packs only).
+- Relics, powers, card items and keywords (2026-12-05): optional `image`: "images/<name>.png|jpg|jpeg|webp" inside their pack (packs only); a drop-in art folder picture still wins.
 - keywords.json in packs: {id, name, text, abilities?}.
 - Powers may carry `token: true` (made by cards, not offered as rewards unless a pool names them).
 - Effects: see EFFECT_ENGINE.md (draw side/card, reduce_cost card/deck, gain_power, lose_power; triggers card_played, enemy_plays, enemy_draws, enemy_overdraws; condition event_unit_is_ally).

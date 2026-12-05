@@ -332,7 +332,7 @@ func export_as_pack(path, name, version = "1.0.0", description = ""):
 		var list = []
 		for eid in ids:
 			list.append(pack[kind][eid])
-			var img = image_of(pack[kind][eid]) if kind == "cards" else ""
+			var img = image_of(pack[kind][eid])
 			if img != "" and FileAccess.file_exists("%s/%s" % [dir(), img]):
 				images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [dir(), img]))
 		bundle["content"][kind] = list
@@ -357,7 +357,10 @@ static func pack_id_for(name):
 		return "" if out == "" else out + "_pack"
 	return out
 
+# The pack picture an entry names: a card's art.image, or "image" on relics, powers, items and keywords.
 static func image_of(card):
+	if typeof(card.get("image")) == TYPE_STRING:
+		return card["image"]
 	var look = card.get("art", {})
 	return str(look.get("image", "")) if typeof(look) == TYPE_DICTIONARY else ""
 

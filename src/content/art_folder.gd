@@ -12,6 +12,20 @@ const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "
 
 static var _found = {}          # "kind|id" -> path ("" when there is none)
 static var roots_override = []  # tests point this at their own folders
+# Pictures that content packs name with "image" (relics, powers, card items, keywords): "kind|id" -> path.
+# A drop-in picture in an art folder still wins. CardDB fills this as packs load.
+const PACK_PICTURE_KINDS = ["relics", "powers", "items", "keywords"]
+static var pack_pictures = {}
+
+static func add_pack_picture(kind, id, path):
+	var key = "%s|%s" % [kind, id]
+	pack_pictures[key] = str(path)
+	_found.erase(key)
+
+static func remove_pack_picture(kind, id):
+	var key = "%s|%s" % [kind, id]
+	pack_pictures.erase(key)
+	_found.erase(key)
 
 static func roots():
 	if not roots_override.is_empty():
@@ -78,6 +92,8 @@ static func find(kind, id) -> String:
 				break
 		if hit != "":
 			break
+	if hit == "" and pack_pictures.has(key) and FileAccess.file_exists(pack_pictures[key]):
+		hit = pack_pictures[key]
 	_found[key] = hit
 	return hit
 
