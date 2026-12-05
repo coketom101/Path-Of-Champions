@@ -203,9 +203,9 @@
 - Feel (slow-motion length, shake strength, heartbeat strength) was tuned from recorded frames in software rendering, not yet on a real phone or with a mouse.
 
 ## Studio (2026-12-05, studio walkthrough)
-- Changing an ability's trigger keeps its effects as they were, so words that no longer fit (a Round Start effect aimed at
-  "your champions" moved to "When you equip an ally") have to be changed by hand.
-- Relics, powers and items cannot get a picture in the studio yet (cards can); custom keywords show no icon.
+- Fixed (second studio pass): trigger changes now fix words that no longer fit, relics/powers/items take pictures, custom
+  keywords take icons, and long drop-downs have a Find box.
+- After a trigger change the studio only offers "that unit" for effects aimed at groups of allies; other targets (enemies,
+  your Nexus) are left as they are, and hand-written card text only has the trigger's name swapped.
 - An exported studio pack installed beside the studio copy shows the same champions twice until one is disabled.
-- Lists of 1,000+ cards are long drop-downs: your own entries are on top and typing a letter jumps, but there is no search box.
 

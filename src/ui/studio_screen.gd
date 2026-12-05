@@ -18,6 +18,7 @@ const GraphCanvas = preload("res://src/ui/graph_canvas.gd")
 const AdventureStructure = preload("res://src/adventure/adventure_structure.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const StudioChampion = preload("res://src/ui/studio_champion.gd")
+const RuleFit = preload("res://src/studio/rule_fit.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -44,6 +45,7 @@ var canvas = null       # the graph editor on screen (tests drive it)
 var champ = null        # the champion workshop page (src/ui/studio_champion.gd)
 var return_to = []      # [kind, id] to go back to after opening a champion's part in its own editor
 var id_moves = {}       # id -> id for renames that moved an entry (both ways), so undo/redo keep it selected
+var fit_hint = {}       # after a trigger change: {"key": the ability as JSON, "notes": [...]} (RuleFit)
 
 func _init(main_ui):
 	ui = main_ui
@@ -53,10 +55,20 @@ func _init(main_ui):
 func db():
 	return ui.db
 
+# Lets generated rules text name your unsaved cards, items and keywords instead of showing their ids.
+func _share_names():
+	var names = {}
+	for k in ["cards", "items", "keywords"]:
+		names[k] = {}
+		for id in model.pack.get(k, {}):
+			names[k][id] = str(model.pack[k][id].get("name", id))
+	Describe.extra_names = names
+
 # ---------- screen ----------
 func show():
 	ui.screen = "studio"
 	_names_cache = {}
+	_share_names()
 	ui._clear_screen()
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 8)
@@ -363,7 +375,7 @@ func _preview_info(e):
 	else:
 		info["subtitle"] = str(e.get("rarity", "common")).capitalize() + {"relics": " relic", "items": " item"}.get(kind, " power")
 		if kind in ArtFolder.KINDS:
-			info["art_file"] = ArtFolder.find(kind, e.get("id", ""))
+			info["art_file"] = champ.kit.entry_picture(kind, e.get("id", "")) if kind in champ.kit.ENTRY_PICTURE_WIDTH else ArtFolder.find(kind, e.get("id", ""))
 	return info
 
 # ---------- actions ----------
@@ -381,6 +393,7 @@ func select_kind(k):
 func select_entry(id):
 	selected = id
 	graph_node = ""
+	fit_hint = {}
 	working = model.get_entry(kind, id).duplicate(true)
 	note = ""
 	show()
@@ -668,7 +681,96 @@ func _option(parent, options, current, on_pick, none_label = ""):
 	pick.select(at if at >= 0 else 0)
 	pick.item_selected.connect(func(i): on_pick.call(pick.get_item_metadata(i)))
 	parent.add_child(pick)
+	_add_search(parent, pick, on_pick)
 	return pick
+
+# ---------- search in long drop-downs ----------
+# A drop-down with more than SEARCH_AT choices gets a "Find" button: a box where typing part of a name (or id)
+# narrows the list; Enter or a click picks. search_popup is the open box (tests drive it).
+const SEARCH_AT = 20
+const SEARCH_SHOWN = 200
+var search_popup = null
+
+func _add_search(parent, pick, on_pick):
+	if pick.item_count <= SEARCH_AT:
+		return
+	var find = _btn(parent, "Find", func(): open_search(pick, on_pick))
+	find.tooltip_text = "Search this list of %d by name" % pick.item_count
+
+# Indexes of the labels that hold every word of the query (case ignored), in list order.
+static func search_matches(labels, query) -> Array:
+	var words = str(query).to_lower().split(" ", false)
+	var out = []
+	for i in range(labels.size()):
+		var l = str(labels[i]).to_lower()
+		var ok = true
+		for w in words:
+			if not l.contains(w):
+				ok = false
+				break
+		if ok:
+			out.append(i)
+	return out
+
+func open_search(pick, on_pick):
+	close_search()
+	var labels = []
+	for i in range(pick.item_count):
+		labels.append(pick.get_item_text(i))
+	var popup = PopupPanel.new()
+	popup.name = "SearchPopup"
+	var v = VBoxContainer.new()
+	v.custom_minimum_size = Vector2(420, 360)
+	popup.add_child(v)
+	var box = LineEdit.new()
+	box.name = "SearchBox"
+	box.placeholder_text = "type part of a name, then Enter"
+	v.add_child(box)
+	var list = ItemList.new()
+	list.name = "SearchList"
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(list)
+	var count = Label.new()
+	count.add_theme_font_size_override("font_size", 12)
+	v.add_child(count)
+	var fill = func(q):
+		list.clear()
+		var hits = search_matches(labels, q)
+		for i in hits.slice(0, SEARCH_SHOWN):
+			list.add_item(labels[i])
+			list.set_item_metadata(list.item_count - 1, i)
+		count.text = "%d of %d" % [hits.size(), labels.size()] + (" (first %d shown)" % SEARCH_SHOWN if hits.size() > SEARCH_SHOWN else "")
+	var choose = func(row):
+		if row < 0 or row >= list.item_count:
+			return
+		var i = int(list.get_item_metadata(row))
+		close_search()
+		pick.select(i)
+		on_pick.call(pick.get_item_metadata(i))
+	fill.call("")
+	box.text_changed.connect(func(t): fill.call(t))
+	box.text_submitted.connect(func(_t): choose.call(0))
+	list.item_activated.connect(func(row): choose.call(row))
+	list.item_clicked.connect(func(row, _at, _button): choose.call(row))
+	popup.popup_hide.connect(func():
+		if search_popup == popup:
+			search_popup = null
+		popup.queue_free())
+	pick.add_child(popup)
+	search_popup = popup
+	if pick.is_inside_tree():
+		popup.popup(Rect2i(Vector2i(pick.get_screen_position()) + Vector2i(0, int(pick.size.y)), Vector2i(420, 360)))
+		box.grab_focus.call_deferred()
+	return popup
+
+func close_search():
+	if search_popup != null and is_instance_valid(search_popup):
+		var p = search_popup
+		search_popup = null
+		if p.visible:
+			p.hide()
+		else:
+			p.queue_free()
 
 func _bool(form, label, d, key):
 	var row = _row(form, label)
@@ -852,6 +954,56 @@ func _card_picture(form, d):
 	frow.add_child(path)
 	_btn(frow, "Use", func(): use_card_picture(card_picture_path))
 
+# A picture for a relic, power, card item or keyword of your pack (ChampionKit.set_entry_picture).
+var entry_picture_path = ""
+func _entry_picture(form):
+	var label = "Icon" if kind == "keywords" else "Picture"
+	var pic = StudioModel.image_of(model.pack[kind].get(selected, {}))
+	var row = _row(form, label)
+	var shown = champ.kit.entry_picture(kind, selected)
+	if shown != "":
+		var tex = load("res://src/ui/card_widget.gd").texture(shown)
+		if tex != null:
+			var icon = TextureRect.new()
+			icon.texture = tex
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.custom_minimum_size = Vector2(40, 40)
+			row.add_child(icon)
+	var none = "(none: a plain diamond)" if kind == "keywords" else "(none: the painted emblem)"
+	var what = ui._add_label(row, pic.get_file() if pic != "" else (none if shown == "" else "(from the art folder)"), 13)
+	what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	what.clip_text = true
+	what.custom_minimum_size.x = 40
+	_btn(row, "Close the gallery" if champ.gallery_open else ("Keyword icons" if kind == "keywords" else "Game art"), func(): champ.gallery_open = not champ.gallery_open; show())
+	if pic != "":
+		_btn(row, "Remove", func():
+			champ.kit.clear_entry_picture(kind, selected)
+			_resync()
+			note = label + " removed."
+			show())
+	if champ.gallery_open:
+		champ._gallery(form, use_entry_picture, champ.kit.PICTURE_POOLS[kind])
+	var frow = _row(form, label + " file")
+	var path = LineEdit.new()
+	path.text = entry_picture_path
+	path.placeholder_text = "a .png, .jpg or .webp on this computer"
+	path.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	path.text_changed.connect(func(t): entry_picture_path = t)
+	path.text_submitted.connect(func(t): entry_picture_path = t; use_entry_picture(t))
+	frow.add_child(path)
+	_btn(frow, "Use", func(): use_entry_picture(entry_picture_path))
+
+func use_entry_picture(path):
+	var err = champ.kit.set_entry_picture(kind, selected, path)
+	load("res://src/ui/card_widget.gd")._textures.erase(champ.kit.entry_picture(kind, selected))
+	_resync()
+	note = ("Icon set." if kind == "keywords" else "Picture set.") if err == "" else err
+	if err == "":
+		champ.gallery_open = false
+	show()
+	return err
+
 func use_card_picture(path):
 	var err = champ.kit.set_card_picture([selected], path)
 	load("res://src/ui/card_widget.gd")._textures.erase(champ.kit.picture_of(selected))
@@ -1013,6 +1165,8 @@ func _keyword_form(form):
 	_text(form, "Name", d, "name")
 	_text(form, "Rules text", d, "text", true)
 	_btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	if model.is_custom(kind, selected):
+		_entry_picture(form)
 	_bool(form, "Stacks (shows a count)", d, "stacking")
 	_bool(form, "Harmful (Cleanse removes it)", d, "harmful")
 	_int_signed(form, "AI likes it (per stack)", d, "ai_value")
@@ -1037,6 +1191,8 @@ func _power_form(form):
 	_enum(form, "Rarity", Vocab.RARITIES, d, "rarity")
 	_text(form, "Text", d, "text", true)
 	_btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	if model.is_custom(kind, selected):
+		_entry_picture(form)
 	if kind == "relics":
 		_enum(form, "Only for champion", [""] + _ids_of("champions"), d, "champion", "(any champion)")
 	_abilities_editor(form, d)
@@ -1050,6 +1206,8 @@ func _item_form(form):
 	_enum(form, "Rarity", Vocab.RARITIES, d, "rarity")
 	_text(form, "Text", d, "text", true)
 	_btn(form, "Use generated rules text", func(): d["text"] = Describe.entry_text(db(), d); commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	if model.is_custom(kind, selected):
+		_entry_picture(form)
 	_section(form, "GOES ON")
 	var slots = d.get("applies_to", [])
 	d["applies_to"] = slots
@@ -1237,7 +1395,9 @@ func _abilities_editor(form, d):
 		_btn(head, "Remove ability", func(): list.remove_at(i); commit())
 		var trig = _row(box, "Trigger")
 		var trigger_ids = Vocab.TRIGGERS.keys()
-		_labeled_option(trig, trigger_ids, Vocab.TRIGGERS, a.get("trigger", ""), func(t): a["trigger"] = t; commit())
+		_labeled_option(trig, trigger_ids, Vocab.TRIGGERS, a.get("trigger", ""), func(t): change_trigger(d, a, t))
+		if not fit_hint.is_empty() and fit_hint.get("key", "") == JSON.stringify(a):
+			_fit_panel(box, d, a)
 		_conditions_editor(box, a, "conditions", 0)
 		ui._add_label(box, "Effects", 13, UITheme.DIM)
 		_effects_editor(box, a, "effects", 0)
@@ -1268,6 +1428,40 @@ func _abilities_editor(form, d):
 			list.append({"trigger": t, "effects": [{"op": "draw", "amount": 1}]})
 			commit(), "(choose a trigger)")
 
+# Changing a trigger fixes words that no longer fit (RuleFit) and shows what changed.
+func change_trigger(d, a, t):
+	if t == a.get("trigger", ""):
+		return
+	var fit = RuleFit.retrigger(db(), d, a, t, str(d.get("type", "")) == "unit")
+	fit_hint = {}
+	if not fit["notes"].is_empty() or not fit["suggest"].is_empty():
+		fit_hint = {"key": JSON.stringify(a), "notes": fit["notes"]}
+	commit()
+
+func _fit_panel(box, d, a):
+	var panel = PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.22, 0.18, 0.06, 0.9), Color(0.8, 0.65, 0.25), 1, 6))
+	box.add_child(panel)
+	var v = VBoxContainer.new()
+	panel.add_child(v)
+	ui._add_label(v, "Trigger changed", 13, UITheme.GOLD)
+	for n in fit_hint.get("notes", []):
+		ui._add_label(v, n, 12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for path in RuleFit.suggestions(a):
+		var row = HBoxContainer.new()
+		v.add_child(row)
+		var l = ui._add_label(row, RuleFit.describe_suggestion(a, path), 12)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_btn(row, "Aim at that unit", func():
+			var before = Describe.ability(db(), a)
+			RuleFit.aim_at_unit(a, path)
+			if typeof(d.get("text")) == TYPE_STRING:
+				d["text"] = str(d["text"]).replace(before, Describe.ability(db(), a))
+			fit_hint["key"] = JSON.stringify(a)
+			commit())
+	_btn(v, "OK", func(): fit_hint = {}; show()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
 func _labeled_option(parent, ids, labels, current, on_pick, none_label = ""):
 	var pick = OptionButton.new()
 	pick.add_theme_font_override("font", ThemeDB.fallback_font)
@@ -1283,6 +1477,7 @@ func _labeled_option(parent, ids, labels, current, on_pick, none_label = ""):
 	pick.select(at if at >= 0 else 0)
 	pick.item_selected.connect(func(i): on_pick.call(pick.get_item_metadata(i)))
 	parent.add_child(pick)
+	_add_search(parent, pick, on_pick)
 	return pick
 
 func _effects_editor(form, owner, key, depth):

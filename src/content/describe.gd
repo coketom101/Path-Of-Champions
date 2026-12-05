@@ -16,7 +16,7 @@ static func value(db, v) -> String:
 	if v.has("round"):
 		return "[round number]"
 	if v.has("stacks"):
-		var kw = db.keywords[v["stacks"]]["name"] if db.keywords.has(v["stacks"]) else str(v["stacks"])
+		var kw = _kw_name(db, v["stacks"])
 		return "[%s on %s]" % [kw, Vocab.TARGETS.get(v.get("of", "self"), "?")]
 	if v.has("spent"):
 		return "[N spent]"
@@ -39,8 +39,18 @@ static func value(db, v) -> String:
 			return "%s(%s)" % [{"min": "lowest of", "max": "highest of", "random": "random from"}[op], ", ".join(PackedStringArray(parts))]
 	return "?"
 
+# Names of entries the game has not loaded yet (the studio's unsaved cards, items and keywords): kind -> {id: name}.
+# The studio refreshes it as it draws; anything the db knows wins.
+static var extra_names = {}
+
 static func _card_name(db, id):
-	return db.cards[id]["name"] if db.cards.has(id) else str(id)
+	return db.cards[id]["name"] if db.cards.has(id) else _extra("cards", id)
+
+static func _extra(kind, id) -> String:
+	return str(extra_names.get(kind, {}).get(id, id))
+
+static func _kw_name(db, id) -> String:
+	return db.keywords[id]["name"] if db.keywords.has(id) else _extra("keywords", id)
 
 static func effect(db, e) -> String:
 	if not Vocab.OPS.has(e.get("op", "")):
@@ -60,9 +70,9 @@ static func effect(db, e) -> String:
 				shown = Vocab.TARGETS.get(v, "?")
 				var only = str(e.get("with_keyword", ""))
 				if only != "":
-					shown += " with " + (db.keywords[only]["name"] if db.keywords.has(only) else only)
+					shown += " with " + _kw_name(db, only)
 			"keyword":
-				shown = db.keywords[v]["name"] if db.keywords.has(v) else str(v)
+				shown = _kw_name(db, v)
 			"card", "unit_card":
 				shown = _card_name(db, v)
 			"hand":
@@ -80,7 +90,7 @@ static func effect(db, e) -> String:
 			"summon_side":
 				shown = "" if v == null or v == "own" else "for " + Vocab.SUMMON_SIDES.get(v, "?")
 			"item":
-				shown = db.items[v]["name"] if db.items.has(v) else str(v)
+				shown = (db.items[v]["name"] if db.items.has(v) else _extra("items", v))
 			"power":
 				var src = db.ability_source(v) if v != null else null
 				shown = src["name"] if src != null else str(v)
@@ -143,7 +153,7 @@ static func condition(db, c) -> String:
 			"value":
 				shown = value(db, v)
 			"keyword":
-				shown = db.keywords[v]["name"] if db.keywords.has(v) else str(v)
+				shown = _kw_name(db, v)
 			"card":
 				shown = _card_name(db, v) if v != null else "any"
 			"compare":
@@ -202,7 +212,7 @@ static func item_text(db, it) -> String:
 		parts.append("Countdown %d %s." % [abs(cd), "less" if cd < 0 else "more"])
 	var kws = []
 	for kw in it.get("keywords", []):
-		kws.append(db.keywords[kw]["name"] if db.keywords.has(kw) else kw)
+		kws.append(_kw_name(db, kw))
 	if not kws.is_empty():
 		parts.append(", ".join(PackedStringArray(kws)) + ".")
 	if it.get("cast_again", false):

@@ -222,6 +222,13 @@ func _apply_overrides(db, order):
 					problems.append("[%s] override for %s rejected: %s" % [pid, id, errs[0]])
 
 # ---------- import / export / duplicate / delete ----------
+# The pack picture an entry names: a card's art.image, or "image" on relics, powers, items and keywords.
+static func image_of(e) -> String:
+	if typeof(e.get("image")) == TYPE_STRING:
+		return e["image"]
+	var look = e.get("art", {})
+	return str(look.get("image", "")) if typeof(look) == TYPE_DICTIONARY else ""
+
 func export_pack(id, path):
 	var bundle = {"format": "poc-pack", "schema_version": 1, "id": id, "manifest": manifest(id), "content": {}}
 	for kind in KINDS:
@@ -231,11 +238,11 @@ func export_pack(id, path):
 	if typeof(ov) == TYPE_DICTIONARY:
 		bundle["overrides"] = ov
 	var images = {}
-	for card in bundle["content"].get("cards", []):
-		var look = card.get("art", {}) if typeof(card) == TYPE_DICTIONARY else {}
-		var img = str(look.get("image", "")) if typeof(look) == TYPE_DICTIONARY else ""
-		if img != "" and Validator.valid_image_path(img) and FileAccess.file_exists("%s/%s" % [pack_dir(id), img]):
-			images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [pack_dir(id), img]))
+	for kind in bundle["content"]:
+		for e in bundle["content"][kind]:
+			var img = image_of(e) if typeof(e) == TYPE_DICTIONARY else ""
+			if img != "" and Validator.valid_image_path(img) and FileAccess.file_exists("%s/%s" % [pack_dir(id), img]):
+				images[img] = Marshalls.raw_to_base64(FileAccess.get_file_as_bytes("%s/%s" % [pack_dir(id), img]))
 	if not images.is_empty():
 		bundle["images"] = images
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())

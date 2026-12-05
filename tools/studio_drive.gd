@@ -327,6 +327,33 @@ func _run(step) -> String:
 			for i in range(min(p.item_count, 12)):
 				some.append(p.get_item_text(i))
 			return "drop-down '%s' has no item '%s' (%d items, first: %s)" % [step[1], step[2], p.item_count, ", ".join(PackedStringArray(some))]
+		"find":
+			# ["find", row label, query]: the drop-down's Find button, type the query, Enter picks the first match
+			var fp = _find_in_row(step[1], OptionButton, opts)
+			if fp == null:
+				return "no drop-down in row '%s'" % step[1]
+			var fb = null
+			var sibs = fp.get_parent().get_children()
+			for i in range(sibs.find(fp) + 1, sibs.size()):
+				if sibs[i] is Button and sibs[i].text == "Find":
+					fb = sibs[i]
+					break
+			if fb == null:
+				return "drop-down '%s' has no Find button (%d items)" % [step[1], fp.item_count]
+			fb.pressed.emit()
+			var pop = ui.studio.search_popup
+			if pop == null:
+				return "Find opened no search box"
+			var sb = pop.find_child("SearchBox", true, false)
+			var sl = pop.find_child("SearchList", true, false)
+			sb.text = str(step[2])
+			sb.text_changed.emit(sb.text)
+			if sl.item_count == 0:
+				ui.studio.close_search()
+				return "searching '%s' in '%s' found nothing" % [step[2], step[1]]
+			_log("     find '%s': %d matches, picks %s" % [step[2], sl.item_count, sl.get_item_text(0)])
+			sb.text_submitted.emit(sb.text)
+			return ""
 		"spin":
 			var sp = _find_in_row(step[1], SpinBox, opts)
 			if sp == null:

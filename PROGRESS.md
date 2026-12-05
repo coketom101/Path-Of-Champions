@@ -1128,3 +1128,20 @@ Thomas asked for the studio to be tested by making three champions with nothing 
   (ChampionKit.set_card_picture, the gallery is shared); a Keywords tab (StudioModel.KINDS has "keywords"); Export as pack
   (StudioModel.export_as_pack renames custom: ids, carries pictures; PackManager.import_pack/export_pack carry `images`).
 
+## Studio walkthrough, second pass: the four open gaps (2026-12-05, branch claude/project-thread-9lw6o7)
+Thomas asked for every gap the walkthrough found to be built, so the four left open are done (tests in tests/suites/studio_gaps2.gd,
+walkthrough steps updated: 595 steps, 0 failures, 0 gaps).
+- Trigger changes fit the words (src/studio/rule_fit.gd, no UI): changing a trigger drops "that unit"/"that card" conditions the new
+  trigger can't meet (inside NOT too), re-aims effects at "that unit" when the new trigger has none (me on a unit, else your
+  strongest ally; nested effects and random choices included), and rewrites the card text (the whole generated sentence when the text
+  holds it, else the old trigger's name). The studio shows a "Trigger changed" box listing each change and an "Aim at that unit" button
+  for effects aimed at a group of allies when the new trigger names a unit. EVENT_UNIT/EVENT_CARD list which triggers name a unit or card.
+- Pictures for relics, powers and card items, icons for keywords: entries take `"image": "images/<name>.png"` in their pack (validator,
+  schema for items). CardDB registers them with ArtFolder.add_pack_picture as packs load, so ArtFolder.find / keyword_icon show them
+  everywhere (drop-in art still wins). Studio: Game art / Keyword icons gallery (ChampionKit.picture_choices with kinds, PICTURE_POOLS)
+  or a file; ChampionKit.set_entry_picture / save_entry_picture / clear_entry_picture (512 wide, keyword icons 128 png). The champion
+  page's signature relic and star powers have the same row. Exported packs carry every kind's pictures.
+- Find in long drop-downs: any drop-down with more than 20 choices gets a Find button (StudioScreen.open_search, search_matches: every
+  word must match the name or id; Enter or a click picks). The driver has a `find` step.
+- Rules text names your unsaved cards, items and keywords (Describe.extra_names, refreshed by the studio) instead of their ids.
+

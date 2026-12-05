@@ -11,6 +11,7 @@ const ChampionKit = preload("res://src/studio/champion_kit.gd")
 const StudioModel = preload("res://src/studio/studio_model.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
 const Describe = preload("res://src/content/describe.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
@@ -321,15 +322,15 @@ func browse_picture():
 	dialog.popup_centered_ratio(0.6)
 
 # The game-art gallery: a search box and pages of pictures; pressing one calls on_pick with its file.
-func _gallery(f, on_pick):
+func _gallery(f, on_pick, kinds = ["cards"]):
 	var row = s._row(f, "Search art")
 	var search = LineEdit.new()
 	search.text = gallery_search
-	search.placeholder_text = "card name"
+	search.placeholder_text = "card name" if kinds == ["cards"] else "name"
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	search.text_submitted.connect(func(t): gallery_search = t; gallery_page = 0; s.show())
 	row.add_child(search)
-	var choices = kit.picture_choices(gallery_search)
+	var choices = kit.picture_choices(gallery_search, kinds)
 	var pages = max(1, int(ceil(choices.size() / float(GALLERY_PAGE))))
 	gallery_page = clamp(gallery_page, 0, pages - 1)
 	var nav = HBoxContainer.new()
@@ -345,8 +346,8 @@ func _gallery(f, on_pick):
 	for i in range(gallery_page * GALLERY_PAGE, min(choices.size(), (gallery_page + 1) * GALLERY_PAGE)):
 		var pick = choices[i]
 		var b = Button.new()
-		b.custom_minimum_size = Vector2(92, 120)
-		b.tooltip_text = db().cards[pick[0]]["name"]
+		b.custom_minimum_size = Vector2(92, 120) if kinds == ["cards"] else Vector2(92, 92)
+		b.tooltip_text = pick[2]
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.icon = _thumb(pick[1])
@@ -919,6 +920,7 @@ func _power_editor(f, eff, pid):
 	s._text(f, "  Name", p, "name")
 	s._text(f, "  Text", p, "text", true)
 	s._btn(f, "Write text from the rules", func(): p["text"] = Describe.entry_text(db(), p); s.commit()).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_part_picture(f, "powers", pid, p)
 	s._abilities_editor(f, p)
 
 func new_star_power(n):
@@ -1020,7 +1022,41 @@ func _relic_tab(f, d):
 	else:
 		ui()._add_label(f, "Players don't get it yet: unlock it with a level reward.", 12, UITheme.GOLD)
 		s._btn(f, "Unlock it at level 9", func(): add_reward(9, "relics", rid)).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_part_picture(f, "relics", rid, r)
 	s._abilities_editor(f, r)
+
+# A picture for a relic or star power held on this page (a working copy): borrowed game art or a file.
+var picture_for = ""   # "kind|id" whose art gallery is open
+func _part_picture(f, kind, id, entry):
+	var key = "%s|%s" % [kind, id]
+	var row = s._row(f, "  Picture")
+	var img = str(entry.get("image", ""))
+	var what = ui()._add_label(row, img.get_file() if img != "" else "(none: the painted emblem)", 13)
+	what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	what.clip_text = true
+	what.custom_minimum_size.x = 40
+	s._btn(row, "Close the gallery" if picture_for == key else "Game art", func():
+		picture_for = "" if picture_for == key else key
+		s.show())
+	if img != "":
+		s._btn(row, "Remove", func():
+			entry.erase("image")
+			ArtFolder.remove_pack_picture(kind, id)
+			s.commit())
+	if picture_for == key:
+		_gallery(f, func(path): use_part_picture(kind, id, entry, path), kit.PICTURE_POOLS[kind])
+
+func use_part_picture(kind, id, entry, path):
+	var saved = kit.save_entry_picture(kind, id, path)
+	if saved["error"] != "":
+		s.note = saved["error"]
+		s.show()
+		return saved["error"]
+	entry["image"] = saved["image"]
+	picture_for = ""
+	s.note = "Picture set."
+	s.commit()
+	return ""
 
 func new_relic():
 	var d = s.working

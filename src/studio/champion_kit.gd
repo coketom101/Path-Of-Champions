@@ -657,15 +657,88 @@ func clear_card_picture(ids):
 	return model.batch(changes)
 
 # Cards whose art can be borrowed: [card id, picture path], filtered by name, sorted by name.
-func picture_choices(search = ""):
+# Pictures to borrow: [id, path, name] for every entry of `kinds` that has one, sorted by name.
+func picture_choices(search = "", kinds = ["cards"]):
 	var out = []
 	var needle = str(search).to_lower()
-	for id in db().content_card_ids():
-		var c = db().cards[id]
-		if needle != "" and not str(c.get("name", "")).to_lower().contains(needle):
-			continue
-		var path = db().art_file(id)
-		if path != "":
-			out.append([id, path])
-	out.sort_custom(func(a, b): return str(db().cards[a[0]]["name"]) < str(db().cards[b[0]]["name"]))
+	for k in kinds:
+		var ids = db().content_card_ids() if k == "cards" else db().get(k).keys()
+		for id in ids:
+			var e = db().get(k)[id]
+			var name = str(e.get("name", id))
+			if needle != "" and not name.to_lower().contains(needle):
+				continue
+			var path = db().art_file(id) if k == "cards" else (ArtFolder.keyword_icon(id) if k == "keywords" else ArtFolder.find(k, id))
+			if path != "":
+				out.append([id, path, name])
+	out.sort_custom(func(a, b): return a[2] < b[2])
 	return out
+
+# ---------- pictures for relics, powers, card items and keywords ----------
+# Saved as images/<kind>-<name>.<ext> in the pack and named by the entry's "image" (ArtFolder shows them).
+const ENTRY_PICTURE_WIDTH = {"relics": 512, "powers": 512, "items": 512, "keywords": 128}
+# Where to borrow pictures from for each kind (the studio's gallery).
+const PICTURE_POOLS = {"relics": ["relics", "powers", "items"], "powers": ["powers", "relics", "items"], "items": ["items", "relics", "powers"], "keywords": ["keywords"]}
+
+func set_entry_picture(kind, id, src_path):
+	if not kind in ENTRY_PICTURE_WIDTH:
+		return "Only relics, powers, card items and keywords take a picture here."
+	if not model.is_custom(kind, id):
+		return "That is base content: make an editable copy first."
+	var saved = save_entry_picture(kind, id, src_path)
+	if saved["error"] != "":
+		return saved["error"]
+	var e = model.pack[kind][id].duplicate(true)
+	e["image"] = saved["image"]
+	model.update(kind, id, e)
+	return ""
+
+# Copies a picture into the pack for an entry (no content change): {"error", "image" (pack path), "full"}.
+# The champion page uses it for parts it holds as working copies, then sets their "image" itself.
+func save_entry_picture(kind, id, src_path):
+	var out = {"error": "", "image": "", "full": ""}
+	if not str(id).begins_with(StudioModel.PACK_ID + ":"):
+		out["error"] = "That is base content: make an editable copy first."
+		return out
+	var ext = str(src_path).get_extension().to_lower()
+	if not ext in ["png", "jpg", "jpeg", "webp"]:
+		out["error"] = "Pick a .png, .jpg or .webp picture."
+		return out
+	var img = ArtFolder.load_image(src_path)
+	if img == null:
+		out["error"] = "Could not read that picture."
+		return out
+	var width = ENTRY_PICTURE_WIDTH.get(kind, 512)
+	if img.get_width() > width:
+		img.resize(width, int(round(img.get_height() * float(width) / img.get_width())), Image.INTERPOLATE_LANCZOS)
+	# keyword icons keep their see-through background, so they stay png
+	var png = ext == "png" or kind == "keywords"
+	var name = "images/%s-%s.%s" % [kind.trim_suffix("s"), slug(str(id).get_slice(":", 1)).replace("_", "-"), "png" if png else "jpg"]
+	DirAccess.make_dir_recursive_absolute("%s/images" % model.dir())
+	var full = "%s/%s" % [model.dir(), name]
+	var err = img.save_png(full) if png else img.save_jpg(full, 0.88)
+	if err != OK:
+		out["error"] = "Could not save the picture into the pack."
+		return out
+	ArtFolder.add_pack_picture(kind, id, full)
+	load("res://src/ui/card_widget.gd")._textures.erase(full)
+	out["image"] = name
+	out["full"] = full
+	return out
+
+func clear_entry_picture(kind, id):
+	if not model.is_custom(kind, id) or not model.pack[kind][id].has("image"):
+		return
+	var e = model.pack[kind][id].duplicate(true)
+	e.erase("image")
+	model.update(kind, id, e)
+	ArtFolder.remove_pack_picture(kind, id)
+
+# The picture an entry shows: its pack picture, else drop-in art ("" when it has none).
+func entry_picture(kind, id):
+	var e = get_entry(kind, id)
+	if e != null:
+		var img = StudioModel.image_of(e)
+		if img != "" and FileAccess.file_exists("%s/%s" % [model.dir(), img]):
+			return "%s/%s" % [model.dir(), img]
+	return ArtFolder.keyword_icon(id) if kind == "keywords" else ArtFolder.find(kind, id)

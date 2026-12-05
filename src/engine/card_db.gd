@@ -137,6 +137,10 @@ func load_user_pack(dir_path, prefix = "") -> Array:
 				var look = incoming[kind][id].get("art", {})
 				if kind == "cards" and typeof(look) == TYPE_DICTIONARY and look.has("image"):
 					art_files[id] = "%s/%s" % [dir_path, look["image"]]
+				if kind in ArtFolder.PACK_PICTURE_KINDS and typeof(incoming[kind][id].get("image")) == TYPE_STRING:
+					ArtFolder.add_pack_picture(kind, id, "%s/%s" % [dir_path, incoming[kind][id]["image"]])
+				elif kind in ArtFolder.PACK_PICTURE_KINDS:
+					ArtFolder.remove_pack_picture(kind, id)
 				if kind == "music":
 					music_files[id] = "%s/%s" % [dir_path, incoming[kind][id]["file"]]
 			else:

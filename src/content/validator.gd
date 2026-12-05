@@ -90,12 +90,14 @@ func validate(kind, entry, extra = {}) -> Array:
 			_card(entry, extra)
 		"items":
 			_item(entry, extra)
+			_image_field(entry)
 		"economy":
 			_economy(entry, extra)
 		"quests":
 			_quest(entry, extra)
 		"powers", "relics":
 			_power(entry, extra)
+			_image_field(entry)
 		"decks":
 			_deck(entry, extra)
 		"encounters":
@@ -119,6 +121,7 @@ func validate(kind, entry, extra = {}) -> Array:
 		"duos":
 			_duo(entry, extra)
 		"keywords":
+			_image_field(entry)
 			# Pack keywords: a name, rules text and optional abilities that every unit with the keyword has.
 			if typeof(entry.get("text")) != TYPE_STRING:
 				_err("needs text")
@@ -143,7 +146,7 @@ func validate(kind, entry, extra = {}) -> Array:
 # id, name, text, abilities; stacking (a count on the unit), harmful (Cleanse removes it),
 # ai_value (how much the AI likes one, per stack; negative for curses), stat_per_stack ({power, health}),
 # board_fx (the look a unit with it shows on the board, src/ui/keyword_fx.gd).
-const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx"]
+const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image"]
 
 func _is_keyword(kw, extra):
 	return keyword_ids.has(kw) or db.keywords.has(kw) or extra.get("keywords", {}).has(kw)
@@ -487,8 +490,13 @@ func _item(it, extra):
 	if it.has("champion") and not _has(null, it["champion"], extra, "champions"):
 		_err("unknown champion " + str(it["champion"]))
 	for key in it:
-		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to"]:
+		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to", "image"]:
 			_err("unknown field " + str(key))
+
+# Relics, powers, card items and keywords may name a picture in the pack: "image": "images/<name>.png".
+func _image_field(e):
+	if e.has("image") and not valid_image_path(e["image"]):
+		_err("image must be a .png, .jpg or .webp file inside the pack's images folder")
 
 func _power(p, extra):
 	if not Vocab.RARITIES.has(p.get("rarity", "common")):
