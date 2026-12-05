@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Clear Channel",
+          "name": "4 Stars: Relay Network",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Catalogue",
+          "name": "4 Stars: Tractor Beam",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Apex Strain",
+          "name": "4 Stars: Contagious Genes",
           "kind": "star",
           "star": 4,
           "x": 3,

@@ -243,6 +243,105 @@ star("beyond:star_reiko_6", "Unanimous", "When you summon a Council ally, draw 1
       ab("round_end", [op("win_game", reason="a unanimous vote")], [at_least("votes", 30)])])
 
 
+# ============================================================================================== The Starfall
+def crush(target):
+    """Vel-Orrun's Crush: -1 Power for good; at 0 Power the unit collapses and dies."""
+    return op("sequence", effects=[
+        buff(target, -1, 0), counter("crushed", 1),
+        op("sequence", conditions=[cmp({"stat": "power", "of": target}, "<=", 0)],
+           effects=[op("kill", target=target), counter("collapsed", 1)])])
+
+
+MUTAGEN = ["tough", "quick_attack", "overwhelm", "lifesteal", "regeneration", "spellshield", "challenger"]
+
+# Ixa Thrumm (countdowns)
+star("beyond:star_ixa_2", "Carrier Wave", "Game Start: Gain 1 mana gem. When an allied countdown ends, draw 1.",
+     [gem_game_start(), ab("ally_countdown_completes", [draw(1)])])
+star("beyond:star_ixa_4", "Relay Network", "When you play a landmark, advance all your landmarks 1 and draw 1 (once a "
+     "round).", [ab("card_played", [op("advance_countdown", target="all_ally_landmarks", amount=1), draw(1)],
+                    [{"type": "event_card_type", "card_type": "landmark"}], per_round=1)])
+star("beyond:star_ixa_6", "The Ark Answers", "When an allied countdown ends, summon an Ark Sentinel (once a round). "
+     "Your sixth countdown of a battle calls down the Ark Herald itself.",
+     [ab("ally_countdown_completes", [summon("beyond:ark_sentinel")], per_round=1),
+      ab("ally_countdown_completes", [summon("beyond:ark_herald")], [cmp(C("countdowns_completed"), "==", 6)])])
+# Quorra-Vel (Abduct: capture)
+star("beyond:star_quorra_2", "Field Notes", "Game Start: Gain 1 mana gem. When you capture a unit, heal your Nexus 2.",
+     [gem_game_start(), ab("you_capture", [heal("own_nexus", 2)])])
+star("beyond:star_quorra_4", "Tractor Beam", "The first time you capture each round, a Hull Drone beams down to help "
+     "(summon one; it captures too).", [ab("you_capture", [summon("beyond:hull_drone")], per_round=1)])
+star("beyond:star_quorra_6", "The Grand Collection", "Round Start: Your strongest ally captures the weakest enemy. When "
+     "you have captured 10 units in a battle, the collection is complete: you win.",
+     [ab("round_start", [op("capture", target="weakest_enemy", holder="strongest_ally")], [cmp(N("enemies"), ">=", 1)]),
+      ab("you_capture", [op("win_game", reason="the collection is complete")], [at_least("units_captured", 10)])])
+# Nnel the Many (Mutagen)
+star("beyond:star_nnel_2", "Hardy Strain", "Game Start: Gain 1 mana gem. Round Start: Mutate your weakest ally.",
+     [gem_game_start(), ab("round_start", [op("choose_random", options=[[grant("weakest_ally", k)] for k in MUTAGEN])])])
+star("beyond:star_nnel_4", "Contagious Genes", "When you summon an ally, mutate it (it gains a random keyword).",
+     [ab("ally_summoned", [op("choose_random", only_valid=True, options=[[grant("event_unit", k)] for k in MUTAGEN])])])
+star("beyond:star_nnel_6", "Perfect Organism", "When your champion levels up, it completes itself: grant it Tough, Quick "
+     "Attack, Overwhelm, Lifesteal, Regeneration, SpellShield and Challenger.",
+     [ab("champion_levels_up", [grant("ally_champions", k) for k in MUTAGEN])])
+# Kessa-9 (Ephemeral clones)
+star("beyond:star_kessa_2", "Recycled Matter", "Game Start: Gain 1 mana gem. When an Ephemeral ally dies, heal your "
+     "Nexus 1.", [gem_game_start(), ab("ally_dies", [heal("own_nexus", 1)], [has_kw("ephemeral")])])
+star("beyond:star_kessa_5", "Overflowing Vats", "The first time you summon an Ephemeral ally each round, summon another "
+     "Ephemeral copy of it.", [ab("ally_summoned", [op("summon_copy", ephemeral=True)], [has_kw("ephemeral")], per_round=1)])
+star("beyond:star_kessa_6", "Clone Army", "Your clones are real: when you summon an Ephemeral ally, it loses Ephemeral "
+     "(twice a round).", [ab("ally_summoned", [op("remove_keyword", target="event_unit", keyword="ephemeral")],
+                             [has_kw("ephemeral")], per_round=2)])
+# Oxx (Hunger: unspent mana)
+star("beyond:star_oxx_2", "Slow Digestion", "Game Start: Gain 1 mana gem. Round End: If you have unspent mana, heal "
+     "your Nexus 1.", [gem_game_start(), ab("round_end", [heal("own_nexus", 1)], [cmp(N("mana"), ">=", 1)])])
+star("beyond:star_oxx_4", "Event Horizon", "Round End: Unspent mana falls into the void: deal 1 to the enemy Nexus for "
+     "each (up to 3).", [ab("round_end", [dmg("enemy_nexus", {"min": [N("mana"), 3]})], [cmp(N("mana"), ">=", 1)])])
+star("beyond:star_oxx_6", "Eat the Sun", "Round End: If you left 4 or more mana unspent, Oxx swallows the strongest "
+     "enemy whole (kill it).", [ab("round_end", [op("kill", target="strongest_enemy")],
+                                   [cmp(N("mana"), ">=", 4), cmp(N("enemies"), ">=", 1)])])
+# Vel-Orrun (Crush)
+star("beyond:star_velorrun_2", "Tidal Pull", "Game Start: Gain 1 mana gem. When an enemy collapses, heal your Nexus 2.",
+     [gem_game_start(), ab("enemy_dies", [heal("own_nexus", 2)], [cmp({"stat": "power", "of": "event_unit"}, "<=", 0)])])
+star("beyond:star_velorrun_4", "Accretion", "When an enemy collapses, its mass is yours: grant your allies +1|+1.",
+     [ab("enemy_dies", [buff("all_allies", 1, 1)], [cmp({"stat": "power", "of": "event_unit"}, "<=", 0)])])
+star("beyond:star_velorrun_6", "Black Hole", "When an enemy dies with 0 Power, the pull deepens: deal 2 to the enemy "
+     "Nexus and Crush the strongest enemy (chain reactions welcome).",
+     [ab("enemy_dies", [dmg("enemy_nexus", 2), crush("strongest_enemy")],
+         [cmp({"stat": "power", "of": "event_unit"}, "<=", 0)], per_round=4)])
+# Ul-Shen (Study)
+star("beyond:star_ulshen_2", "Careful Notes", "Game Start: Gain 1 mana gem. Round End: If you've Studied 3 or more "
+     "enemies, heal your Nexus 1.", [gem_game_start(), ab("round_end", [heal("own_nexus", 1)], [at_least("studied", 3)])])
+star("beyond:star_ulshen_4", "Dissection Notes", "When you create a unit card, it costs 1 less.",
+     [ab("card_created", [op("reduce_cost", cards="newest_hand_card", amount=1)],
+         [{"type": "event_card_type", "card_type": "unit"}])])
+star("beyond:star_ulshen_6", "Know Thy Enemy", "Round Start: Silence the strongest enemy and Study it; the copy costs 0.",
+     [ab("round_start", [op("silence", target="strongest_enemy"), op("create_copy", target="strongest_enemy"),
+                         counter("studied", 1), op("reduce_cost", cards="newest_hand_card", amount=9)],
+         [cmp(N("enemies"), ">=", 1)])])
+# Vrell (Hive)
+star("beyond:star_vrell_2", "Royal Jelly", "Game Start: Gain 1 mana gem. When you summon a Hive ally, grant it +0|+1.",
+     [gem_game_start(), ab("ally_summoned", [buff("event_unit", 0, 1)], [has_kw("beyond:hive")])])
+star("beyond:star_vrell_4", "One Mind", "When you summon an ally, grant it Hive (when it dies, every ally inherits its "
+     "keywords).", [ab("ally_summoned", [grant("event_unit", "beyond:hive")], [not_(has_kw("beyond:hive"))])])
+star("beyond:star_vrell_6", "Swarm Tide", "When a Hive ally dies, summon a Spine Drone and grant your allies +1|+0 "
+     "(three times a round).", [ab("ally_dies", [summon("beyond:spine_drone"), buff("all_allies", 1, 0)],
+                                   [has_kw("beyond:hive")], per_round=3)])
+# Aunee (Ascend)
+star("beyond:star_aunee_2", "Gentle Light", "Game Start: Gain 1 mana gem. Round End: If your strongest ally has 6+ "
+     "Power, heal your Nexus 2.", [gem_game_start(), ab("round_end", [heal("own_nexus", 2)],
+                                                         [cmp({"stat": "power", "of": "strongest_ally"}, ">=", 6)])])
+star("beyond:star_aunee_5", "Constellation", "Round End: If your strongest ally has 6+ Power, its light spreads: grant "
+     "your allies +1|+1.", [ab("round_end", [buff("all_allies", 1, 1)],
+                                [cmp({"stat": "power", "of": "strongest_ally"}, ">=", 6)])])
+star("beyond:star_aunee_6", "Shooting Star", "Round End: If your strongest ally has 8 or more Power, it shines down on "
+     "the enemy: deal damage equal to its Power to the enemy Nexus.",
+     [ab("round_end", [dmg("enemy_nexus", {"stat": "power", "of": "strongest_ally"})],
+         [cmp({"stat": "power", "of": "strongest_ally"}, ">=", 8)])])
+# Seskra the Seeder (Infest)
+star("beyond:star_seskra_2", "Compost", "Game Start: Gain 1 mana gem. When an infested enemy dies, heal your Nexus 1.",
+     [gem_game_start(), ab("enemy_dies", [heal("own_nexus", 1)], [has_kw("beyond:infest")])])
+star("beyond:star_seskra_6", "Spore Burst", "When an infested enemy dies, it bursts: deal 1 to every enemy (three times "
+     "a round). Plagues spread.", [ab("enemy_dies", [dmg("all_enemies", 1)], [has_kw("beyond:infest")], per_round=3)])
+
+
 # ------------------------------------------------------------------------------------------------- apply
 def _files(kind):
     out = []

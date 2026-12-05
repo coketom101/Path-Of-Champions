@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Dense Core",
+          "name": "4 Stars: Accretion",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -116,7 +116,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Nothing Escapes",
+          "name": "6 Stars: Black Hole",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Gravid Hunger",
+          "name": "4 Stars: Event Horizon",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -333,7 +333,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Born of a Sun",
+          "name": "6 Stars: Eat the Sun",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -527,7 +527,7 @@
         },
         {
           "id": "s5",
-          "name": "5 Stars: Spare Kessa",
+          "name": "5 Stars: Overflowing Vats",
           "kind": "star",
           "star": 5,
           "x": 4,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Perfect Copy",
+          "name": "6 Stars: Clone Army",
           "kind": "star",
           "star": 6,
           "x": 5,

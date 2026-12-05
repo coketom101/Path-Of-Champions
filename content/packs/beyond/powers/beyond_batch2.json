@@ -24,8 +24,17 @@
       "id": "beyond:star_seskra_2",
       "name": "Compost",
       "rarity": "legendary",
-      "text": "When an infested enemy dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an infested enemy dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -118,17 +127,17 @@
     },
     {
       "id": "beyond:star_seskra_6",
-      "name": "The Garden Blooms",
+      "name": "Spore Burst",
       "rarity": "legendary",
-      "text": "When an infested enemy dies, summon another Skitterling (once a round).",
+      "text": "When an infested enemy dies, it bursts: deal 1 to every enemy (three times a round). Plagues spread.",
       "abilities": [
         {
           "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:skitterling",
-              "count": 1
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -138,7 +147,7 @@
             }
           ],
           "restriction": {
-            "per_round": 1
+            "per_round": 3
           }
         }
       ],

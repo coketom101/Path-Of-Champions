@@ -24,8 +24,17 @@
       "id": "beyond:star_velorrun_2",
       "name": "Tidal Pull",
       "rarity": "legendary",
-      "text": "When an enemy collapses, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem. When an enemy collapses, heal your Nexus 2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -76,54 +85,30 @@
     },
     {
       "id": "beyond:star_velorrun_4",
-      "name": "Dense Core",
+      "name": "Accretion",
       "rarity": "legendary",
-      "text": "When you summon Vel-Orrun, Crush the strongest enemy.",
+      "text": "When an enemy collapses, its mass is yours: grant your allies +1|+1.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "enemy_dies",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_enemy",
-              "power": -1,
-              "health": 0,
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
-            },
-            {
-              "op": "add_counter",
-              "counter": "crushed",
-              "amount": 1
-            },
-            {
-              "op": "sequence",
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "stat": "power",
-                    "of": "strongest_enemy"
-                  },
-                  "op": "<=",
-                  "right": 0
-                }
-              ],
-              "effects": [
-                {
-                  "op": "kill",
-                  "target": "strongest_enemy"
-                },
-                {
-                  "op": "add_counter",
-                  "counter": "collapsed",
-                  "amount": 1
-                }
-              ]
             }
           ],
           "conditions": [
             {
-              "type": "event_card_is_champion"
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 0
             }
           ]
         }
@@ -188,39 +173,75 @@
     },
     {
       "id": "beyond:star_velorrun_6",
-      "name": "Nothing Escapes",
+      "name": "Black Hole",
       "rarity": "legendary",
-      "text": "Round Start: The weakest enemy collapses if it has 0 Power.",
+      "text": "When an enemy dies with 0 Power, the pull deepens: deal 2 to the enemy Nexus and Crush the strongest enemy (chain reactions welcome).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
               "op": "sequence",
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "stat": "power",
-                    "of": "weakest_enemy"
-                  },
-                  "op": "<=",
-                  "right": 0
-                }
-              ],
               "effects": [
                 {
-                  "op": "kill",
-                  "target": "weakest_enemy"
+                  "op": "buff",
+                  "target": "strongest_enemy",
+                  "power": -1,
+                  "health": 0,
+                  "duration": "permanent"
                 },
                 {
                   "op": "add_counter",
-                  "counter": "collapsed",
+                  "counter": "crushed",
                   "amount": 1
+                },
+                {
+                  "op": "sequence",
+                  "conditions": [
+                    {
+                      "type": "compare",
+                      "left": {
+                        "stat": "power",
+                        "of": "strongest_enemy"
+                      },
+                      "op": "<=",
+                      "right": 0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "op": "kill",
+                      "target": "strongest_enemy"
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "collapsed",
+                      "amount": 1
+                    }
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ],
+          "restriction": {
+            "per_round": 4
+          }
         }
       ],
       "kind": "star_power",
@@ -249,8 +270,17 @@
       "id": "beyond:star_oxx_2",
       "name": "Slow Digestion",
       "rarity": "legendary",
-      "text": "Round End: If you have unspent mana, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round End: If you have unspent mana, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_end",
           "effects": [
@@ -300,17 +330,34 @@
     },
     {
       "id": "beyond:star_oxx_4",
-      "name": "Gravid Hunger",
+      "name": "Event Horizon",
       "rarity": "legendary",
-      "text": "Game Start: Oxx has already eaten 3 mana.",
+      "text": "Round End: Unspent mana falls into the void: deal 1 to the enemy Nexus for each (up to 3).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "hunger",
-              "amount": 3
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "min": [
+                  {
+                    "count": "mana"
+                  },
+                  3
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -352,27 +399,36 @@
     },
     {
       "id": "beyond:star_oxx_6",
-      "name": "Born of a Sun",
+      "name": "Eat the Sun",
       "rarity": "legendary",
-      "text": "Round 3 Start: Gain a mana gem.",
+      "text": "Round End: If you left 4 or more mana unspent, Oxx swallows the strongest enemy whole (kill it).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "gain_gem",
-              "amount": 1
+              "op": "kill",
+              "target": "strongest_enemy"
             }
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 3
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 4
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
-          ],
-          "restriction": {
-            "per_game": 1
-          }
+          ]
         }
       ],
       "kind": "star_power",
@@ -401,8 +457,17 @@
       "id": "beyond:star_kessa_2",
       "name": "Recycled Matter",
       "rarity": "legendary",
-      "text": "When an Ephemeral ally dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an Ephemeral ally dies, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
@@ -476,19 +541,27 @@
     },
     {
       "id": "beyond:star_kessa_5",
-      "name": "Spare Kessa",
+      "name": "Overflowing Vats",
       "rarity": "legendary",
-      "text": "Game Start: You've already made 2 clones.",
+      "text": "The first time you summon an Ephemeral ally each round, summon another Ephemeral copy of it.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "clones",
-              "amount": 2
+              "op": "summon_copy",
+              "ephemeral": true
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -496,19 +569,28 @@
     },
     {
       "id": "beyond:star_kessa_6",
-      "name": "Perfect Copy",
+      "name": "Clone Army",
       "rarity": "legendary",
-      "text": "Round End: Your strongest ally loses Ephemeral.",
+      "text": "Your clones are real: when you summon an Ephemeral ally, it loses Ephemeral (twice a round).",
       "abilities": [
         {
-          "trigger": "round_end",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "remove_keyword",
-              "target": "strongest_ally",
+              "target": "event_unit",
               "keyword": "ephemeral"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",

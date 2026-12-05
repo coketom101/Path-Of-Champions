@@ -24,8 +24,17 @@
       "id": "beyond:star_ixa_2",
       "name": "Carrier Wave",
       "rarity": "legendary",
-      "text": "When an allied countdown ends, draw 1.",
+      "text": "Game Start: Gain 1 mana gem. When an allied countdown ends, draw 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_countdown_completes",
           "effects": [
@@ -64,19 +73,32 @@
     },
     {
       "id": "beyond:star_ixa_4",
-      "name": "Clear Channel",
+      "name": "Relay Network",
       "rarity": "legendary",
-      "text": "Round Start: Advance your landmarks 1.",
+      "text": "When you play a landmark, advance all your landmarks 1 and draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_played",
           "effects": [
             {
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
               "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "landmark"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -113,20 +135,38 @@
       "id": "beyond:star_ixa_6",
       "name": "The Ark Answers",
       "rarity": "legendary",
-      "text": "When an allied countdown ends, summon an Ark Sentinel (once a round).",
+      "text": "When an allied countdown ends, summon an Ark Sentinel (once a round). Your sixth countdown of a battle calls down the Ark Herald itself.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
           "effects": [
             {
               "op": "summon",
-              "card": "beyond:ark_sentinel",
-              "count": 1
+              "card": "beyond:ark_sentinel"
             }
           ],
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ark_herald"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "countdowns_completed"
+              },
+              "op": "==",
+              "right": 6
+            }
+          ]
         }
       ],
       "kind": "star_power",
@@ -155,8 +195,17 @@
       "id": "beyond:star_quorra_2",
       "name": "Field Notes",
       "rarity": "legendary",
-      "text": "When you capture a unit, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem. When you capture a unit, heal your Nexus 2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "you_capture",
           "effects": [
@@ -196,16 +245,16 @@
     },
     {
       "id": "beyond:star_quorra_4",
-      "name": "Catalogue",
+      "name": "Tractor Beam",
       "rarity": "legendary",
-      "text": "When you capture a unit, draw 1 (once a round).",
+      "text": "The first time you capture each round, a Hull Drone beams down to help (summon one; it captures too).",
       "abilities": [
         {
           "trigger": "you_capture",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "summon",
+              "card": "beyond:hull_drone"
             }
           ],
           "restriction": {
@@ -242,7 +291,7 @@
       "id": "beyond:star_quorra_6",
       "name": "The Grand Collection",
       "rarity": "legendary",
-      "text": "Round Start: If you have captured 4 or more units, your strongest ally captures the weakest enemy.",
+      "text": "Round Start: Your strongest ally captures the weakest enemy. When you have captured 10 units in a battle, the collection is complete: you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -255,9 +304,28 @@
           ],
           "conditions": [
             {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the collection is complete"
+            }
+          ],
+          "conditions": [
+            {
               "type": "counter_at_least",
               "counter": "units_captured",
-              "value": 4
+              "value": 10
             }
           ]
         }
@@ -288,8 +356,17 @@
       "id": "beyond:star_nnel_2",
       "name": "Hardy Strain",
       "rarity": "legendary",
-      "text": "Round Start: Mutate your weakest ally.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Mutate your weakest ally.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -353,11 +430,6 @@
                   }
                 ]
               ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "mutations",
-              "amount": 1
             }
           ]
         }
@@ -390,19 +462,74 @@
     },
     {
       "id": "beyond:star_nnel_4",
-      "name": "Apex Strain",
+      "name": "Contagious Genes",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "text": "When you summon an ally, mutate it (it gains a random keyword).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "choose_random",
+              "only_valid": true,
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
             }
           ]
         }
@@ -498,76 +625,52 @@
       "id": "beyond:star_nnel_6",
       "name": "Perfect Organism",
       "rarity": "legendary",
-      "text": "Round Start: Mutate your champions.",
+      "text": "When your champion levels up, it completes itself: grant it Tough, Quick Attack, Overwhelm, Lifesteal, Regeneration, SpellShield and Challenger.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "champion_levels_up",
           "effects": [
             {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "tough",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "quick_attack",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "overwhelm",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "lifesteal",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "regeneration",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "spellshield",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "ally_champions",
-                    "keyword": "challenger",
-                    "duration": "permanent"
-                  }
-                ]
-              ]
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "tough",
+              "duration": "permanent"
             },
             {
-              "op": "add_counter",
-              "counter": "mutations",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "lifesteal",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "challenger",
+              "duration": "permanent"
             }
           ]
         }
