@@ -1,0 +1,1097 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:probe_drone",
+      "name": "Probe Drone",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:study"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "gear",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:sample_capsule",
+      "name": "Sample Capsule",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Study an enemy: create a copy of it in hand. It costs 1 less.",
+      "effects": [
+        {
+          "op": "create_copy",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "studied",
+          "amount": 1
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:xenologist",
+      "name": "Xenologist",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "studied",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you've Studied 3 or more enemies, draw 1.",
+      "art": {
+        "motif": "spiral",
+        "hue": 205
+      }
+    },
+    {
+      "id": "beyond:grey_attendant",
+      "name": "Grey Attendant",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:study"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:archive_of_worlds",
+      "name": "Archive of Worlds",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: The newest card in your hand costs 1 less. If you've Studied 3 or more enemies, draw 1 too.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "studied",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 215
+      }
+    },
+    {
+      "id": "beyond:total_comprehension",
+      "name": "Total Comprehension",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Study the strongest and the weakest enemy. Both copies cost 1 less. Draw 1.",
+      "effects": [
+        {
+          "op": "create_copy",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "add_counter",
+          "counter": "studied",
+          "amount": 1
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 1
+        },
+        {
+          "op": "create_copy",
+          "target": "weakest_enemy"
+        },
+        {
+          "op": "add_counter",
+          "counter": "studied",
+          "amount": 1
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:ulshen",
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:ulshen",
+      "name": "Ul-Shen",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:study"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Study again. Level up: you've Studied 4 enemies.",
+      "champion": true,
+      "level_up": {
+        "counter": "studied",
+        "at_least": 4,
+        "into": "beyond:ulshen_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:ulshen_2",
+      "name": "Ul-Shen, Keeper of Specimens",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Study the strongest enemy; the copy costs 1 less. Level up: you've Studied 9 enemies.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "studied",
+        "at_least": 9,
+        "into": "beyond:ulshen_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:ulshen_3",
+      "name": "Ul-Shen, Who Knows All Things",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "create_copy",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Study the strongest and the weakest enemy; both copies cost 1 less.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 210
+      }
+    },
+    {
+      "id": "beyond:spine_drone",
+      "name": "Spine Drone",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack",
+        "beyond:hive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:carapace_drone",
+      "name": "Carapace Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "tough",
+        "beyond:hive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "maw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "beyond:leech_drone",
+      "name": "Leech Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "lifesteal",
+        "beyond:hive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "maw",
+        "hue": 90
+      }
+    },
+    {
+      "id": "beyond:brute_drone",
+      "name": "Brute Drone",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "overwhelm",
+        "beyond:hive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:pheromone_call",
+      "name": "Pheromone Call",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Summon a Spine Drone. Grant your allies +0|+1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:spine_drone",
+          "count": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 100
+      }
+    },
+    {
+      "id": "beyond:brood_spire",
+      "name": "Brood Spire",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Summon a Spine Drone.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:spine_drone",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:swarm_mind",
+      "name": "Swarm Mind",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Summon a Spine Drone, a Carapace Drone and a Leech Drone. Grant your allies +1|+0.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:spine_drone",
+          "count": 1
+        },
+        {
+          "op": "summon",
+          "card": "beyond:carapace_drone",
+          "count": 1
+        },
+        {
+          "op": "summon",
+          "card": "beyond:leech_drone",
+          "count": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:vrell",
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:vrell",
+      "name": "Vrell",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:hive"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "inherit",
+              "target": "all_allies"
+            },
+            {
+              "op": "add_counter",
+              "counter": "inherited",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "text": "When a Hive ally dies, every ally inherits its keywords (twice a round). Level up: allies have inherited 3 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "inherited",
+        "at_least": 3,
+        "into": "beyond:vrell_2"
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:vrell_2",
+      "name": "Vrell, the Thousand-Eyed",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:hive"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "inherit",
+              "target": "all_allies"
+            },
+            {
+              "op": "add_counter",
+              "counter": "inherited",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        }
+      ],
+      "text": "When a Hive ally dies, every ally inherits its keywords and gets +1|+0 (three times a round). Level up: allies have inherited 8 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "inherited",
+        "at_least": 8,
+        "into": "beyond:vrell_3"
+      },
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:vrell_3",
+      "name": "Vrell, the Endless Comb",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:hive"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "inherit",
+              "target": "all_allies"
+            },
+            {
+              "op": "add_counter",
+              "counter": "inherited",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:hive"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:spine_drone",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When a Hive ally dies, every ally inherits its keywords and gets +1|+1. Round Start: Summon a Spine Drone.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 95
+      }
+    },
+    {
+      "id": "beyond:star_acolyte",
+      "name": "Star Acolyte",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest ally +1|+0.",
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:lift_up",
+      "name": "Lift Up",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Grant an ally +3|+0 this round and +1|+0 for good.",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 55
+      }
+    },
+    {
+      "id": "beyond:radiant_pilgrim",
+      "name": "Radiant Pilgrim",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me +1|+0.",
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:choir_of_light",
+      "name": "Choir of Light",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your allies +1|+0.",
+      "art": {
+        "motif": "spiral",
+        "hue": 45
+      }
+    },
+    {
+      "id": "beyond:pillar_of_dawn",
+      "name": "Pillar of Dawn",
+      "type": "landmark",
+      "cost": 2,
+      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:apotheosis",
+      "name": "Apotheosis",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Grant an ally +4|+0. It Ascends now (Elusive and +0|+2).",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 4,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:ascended",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "ascended",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "champion_spell_of": "beyond:aunee",
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:aunee",
+      "name": "Aunee",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_ally"
+                  },
+                  "op": ">=",
+                  "right": 6
+                }
+              ],
+              "effects": [
+                {
+                  "op": "grant_keyword",
+                  "target": "strongest_ally",
+                  "keyword": "elusive",
+                  "duration": "permanent"
+                },
+                {
+                  "op": "grant_keyword",
+                  "target": "strongest_ally",
+                  "keyword": "beyond:ascended",
+                  "duration": "permanent"
+                },
+                {
+                  "op": "buff",
+                  "target": "strongest_ally",
+                  "power": 0,
+                  "health": 2,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "ascended",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest ally +1|+0. Round End: if your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). Level up: 2 Ascensions.",
+      "champion": true,
+      "level_up": {
+        "counter": "ascended",
+        "at_least": 2,
+        "into": "beyond:aunee_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:aunee_2",
+      "name": "Aunee, Lantern of the Shoal",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_ally"
+                  },
+                  "op": ">=",
+                  "right": 6
+                }
+              ],
+              "effects": [
+                {
+                  "op": "grant_keyword",
+                  "target": "strongest_ally",
+                  "keyword": "elusive",
+                  "duration": "permanent"
+                },
+                {
+                  "op": "grant_keyword",
+                  "target": "strongest_ally",
+                  "keyword": "beyond:ascended",
+                  "duration": "permanent"
+                },
+                {
+                  "op": "buff",
+                  "target": "strongest_ally",
+                  "power": 0,
+                  "health": 2,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "ascended",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your allies +1|+0. Round End: if your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). Level up: 5 Ascensions.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "ascended",
+        "at_least": 5,
+        "into": "beyond:aunee_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    },
+    {
+      "id": "beyond:aunee_3",
+      "name": "Aunee, Light Between Stars",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_ally"
+                  },
+                  "op": ">=",
+                  "right": 6
+                }
+              ],
+              "effects": [
+                {
+                  "op": "grant_keyword",
+                  "target": "strongest_ally",
+                  "keyword": "elusive",
+                  "duration": "permanent"
+                },
+                {
+                  "op": "grant_keyword",
+                  "target": "strongest_ally",
+                  "keyword": "beyond:ascended",
+                  "duration": "permanent"
+                },
+                {
+                  "op": "buff",
+                  "target": "strongest_ally",
+                  "power": 0,
+                  "health": 2,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "ascended",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "strongest_ally"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your allies +1|+0. Round End: if your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). When an ally Ascends, draw 1.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 50
+      }
+    }
+  ]
+}

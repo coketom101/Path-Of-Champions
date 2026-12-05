@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "beyond:starter_ulshen",
+      "name": "The Grey Envoy (starter)",
+      "champion": "beyond:ulshen",
+      "format": "starter",
+      "cards": {
+        "beyond:ulshen": 2,
+        "beyond:probe_drone": 3,
+        "beyond:sample_capsule": 3,
+        "beyond:xenologist": 3,
+        "beyond:grey_attendant": 2,
+        "beyond:archive_of_worlds": 1,
+        "beyond:total_comprehension": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_vrell",
+      "name": "The Hive Overmind (starter)",
+      "champion": "beyond:vrell",
+      "format": "starter",
+      "cards": {
+        "beyond:vrell": 2,
+        "beyond:spine_drone": 3,
+        "beyond:carapace_drone": 3,
+        "beyond:leech_drone": 3,
+        "beyond:brute_drone": 2,
+        "beyond:pheromone_call": 2,
+        "beyond:brood_spire": 1,
+        "beyond:swarm_mind": 1,
+        "base:recruit": 1,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    },
+    {
+      "id": "beyond:starter_aunee",
+      "name": "The Ascendant (starter)",
+      "champion": "beyond:aunee",
+      "format": "starter",
+      "cards": {
+        "beyond:aunee": 2,
+        "beyond:star_acolyte": 3,
+        "beyond:lift_up": 3,
+        "beyond:radiant_pilgrim": 3,
+        "beyond:choir_of_light": 2,
+        "beyond:pillar_of_dawn": 1,
+        "beyond:apotheosis": 1,
+        "base:recruit": 3,
+        "base:shieldbearer": 3,
+        "base:duelist": 3,
+        "base:troll": 2,
+        "base:bolt": 3
+      }
+    }
+  ]
+}

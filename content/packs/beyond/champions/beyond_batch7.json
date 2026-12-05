@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_ulshen",
+      "name": "Ul-Shen",
+      "card": "beyond:ulshen",
+      "region": "The Starfall",
+      "homeland": "The Quiet Ship",
+      "description": "Ul-Shen came to learn. It learns by looking at a thing until it understands it completely, and then by making another one. Its hosts find the visits polite, thorough and deeply unsettling.",
+      "playstyle": "tempo",
+      "themes": [
+        "engine",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_ulshen",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_listening_shell",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:probe_drone",
+        "beyond:sample_capsule"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:probe_drone",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Probe Drones start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:grey_attendant"
+            ]
+          },
+          "text": "Add a Grey Attendant to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sample_capsule",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sample Capsules start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_listening_shell"
+            ]
+          },
+          "text": "Unlock the Listening Shell relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:grey_attendant",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Grey Attendants start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:ulshen",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:sample_capsule",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sample Capsules start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:xenologist",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Xenologists start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_vrell",
+      "name": "Vrell",
+      "card": "beyond:vrell",
+      "region": "The Starfall",
+      "homeland": "The Singing Comb",
+      "description": "Vrell is ten thousand drones thinking one thought. When a drone dies, nothing it learned is lost: its sharpness, its armour and its hunger flow back into the swarm, and the swarm remembers.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "death"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_vrell",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_queens_comb",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:spine_drone",
+        "beyond:carapace_drone"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:spine_drone",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Spine Drones start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:brute_drone"
+            ]
+          },
+          "text": "Add a Brute Drone to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:pheromone_call",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pheromone Calls start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_queens_comb"
+            ]
+          },
+          "text": "Unlock the Queen's Comb relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:brute_drone",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Brute Drones start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:vrell",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:pheromone_call",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Pheromone Calls start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:leech_drone",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Leech Drones start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_aunee",
+      "name": "Aunee",
+      "card": "beyond:aunee",
+      "region": "The Starfall",
+      "homeland": "The Bright Shoal",
+      "description": "Aunee's people do not die. When they have grown as great as a body can hold, they simply let go of it and rise into the light between the stars. Aunee walks among other peoples teaching them how, one step at a time.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "defence"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_aunee",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_halo_shard",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:star_acolyte",
+        "beyond:lift_up"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:star_acolyte",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Star Acolytes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:choir_of_light"
+            ]
+          },
+          "text": "Add a Choir of Light to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lift_up",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Lift Ups start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_halo_shard"
+            ]
+          },
+          "text": "Unlock the Halo Shard relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:radiant_pilgrim",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Radiant Pilgrims start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:aunee",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lift_up",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Lift Ups start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:choir_of_light",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Choirs of Light start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}
