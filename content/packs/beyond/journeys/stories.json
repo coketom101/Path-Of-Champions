@@ -648,6 +648,249 @@
           "outro": "The vats stretch to the horizon. Each one hums a little tune she taught it, and none of them is ever empty."
         }
       ]
+    },
+    {
+      "id": "beyond:journey_ulshen",
+      "name": "The Journey of Ul-Shen",
+      "champion": "beyond:champ_ulshen",
+      "story": [
+        {
+          "name": "A Polite Visit",
+          "intro": "The Quiet Ship has anchored above {adventure}. Ul-Shen steps down to learn everything about the people there.",
+          "outro": "It leaves with a full notebook and a copy of everyone it met. Nobody was harmed. Everyone is uneasy."
+        },
+        {
+          "name": "Field Notes",
+          "intro": "In {adventure} Ul-Shen must study every enemy it faces before it beats them.",
+          "outro": "Each foe is beaten by a perfect copy of itself. The notebook grows thicker."
+        },
+        {
+          "name": "The Other Visitor",
+          "intro": "In {adventure} a rival collector is taking specimens without asking.",
+          "outro": "Ul-Shen studies the rival very carefully. Then it makes another one, who is much better behaved."
+        },
+        {
+          "name": "The Complete Catalogue",
+          "intro": "Ul-Shen comes to {adventure} to write the last page.",
+          "outro": "The catalogue is finished. Ul-Shen reads it once, closes it, and asks politely if it may stay."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_vrell",
+      "name": "The Journey of Vrell",
+      "champion": "beyond:champ_vrell",
+      "story": [
+        {
+          "name": "A Silent Comb",
+          "intro": "One of Vrell's combs near {adventure} has stopped singing. The Overmind sends ten thousand drones to listen.",
+          "outro": "The comb sings again. What killed it is now part of the song."
+        },
+        {
+          "name": "Nothing Is Lost",
+          "intro": "In {adventure} every drone that falls must pass its strength on to the swarm.",
+          "outro": "The swarm ends the battle stronger than it began. Vrell remembers every one of them."
+        },
+        {
+          "name": "The Rival Queen",
+          "intro": "In {adventure} another hive mind claims the same sky.",
+          "outro": "Two swarms meet. One thought wins, and it is a very large thought."
+        },
+        {
+          "name": "The Endless Comb",
+          "intro": "Vrell builds a new hive at {adventure}.",
+          "outro": "The comb stretches over the hills and hums all night. Travellers say it sounds like a lullaby."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_aunee",
+      "name": "The Journey of Aunee",
+      "champion": "beyond:champ_aunee",
+      "story": [
+        {
+          "name": "The First Lesson",
+          "intro": "Aunee has come to {adventure} to teach its people how to grow great.",
+          "outro": "Her first student stands taller than anyone thought possible, and is a little frightened of it."
+        },
+        {
+          "name": "Rising",
+          "intro": "In {adventure} Aunee's allies must grow strong enough to Ascend.",
+          "outro": "Two of them rise into light. The rest want to follow, and practise every morning."
+        },
+        {
+          "name": "The Grounded",
+          "intro": "In {adventure} a warlord wants the secret of Ascension for himself alone.",
+          "outro": "He grows strong, but not wise. The light will not take him. Aunee takes his army's swords instead."
+        },
+        {
+          "name": "Light Between Stars",
+          "intro": "Aunee climbs the highest peak of {adventure} for her own Ascension.",
+          "outro": "She does not rise. Not yet. There are still students waiting, and she walks back down to them."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_sumi",
+      "name": "The Journey of Sumi Kurogane",
+      "champion": "beyond:champ_sumi",
+      "story": [
+        {
+          "name": "Dry Ink",
+          "intro": "Sumi's ink has gone dry for the first time in forty years. She follows the drought to {adventure}.",
+          "outro": "A thief stole the colour from the river. Sumi paints it back, stroke by stroke."
+        },
+        {
+          "name": "Every Stroke",
+          "intro": "In {adventure} Sumi must win with brush and spell together.",
+          "outro": "Her ink tigers grow bolder with every line. The hermitage hangs the battle on its wall."
+        },
+        {
+          "name": "The Blank Scroll",
+          "intro": "In {adventure} a rival painter wipes everything he touches back to blank paper.",
+          "outro": "Sumi paints faster than he can erase. When the scroll is full, he has nothing left to wipe."
+        },
+        {
+          "name": "The Living Scroll",
+          "intro": "Sumi unrolls her last great scroll across {adventure}.",
+          "outro": "Cranes, clouds and tigers step off the paper and stay. The island has more wildlife than it used to."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_daigo",
+      "name": "The Journey of Daigo Raikō",
+      "champion": "beyond:champ_daigo",
+      "story": [
+        {
+          "name": "The Silent Drum",
+          "intro": "The great drum at Ikazuchi Shrine will not sound. Daigo carries his sticks to {adventure} to learn why.",
+          "outro": "Someone stole the storm's voice. Daigo beats it back out of them."
+        },
+        {
+          "name": "The March",
+          "intro": "In {adventure} Daigo must drive every ally forward to his rhythm.",
+          "outro": "They hit like thunder and never break step. The shrine drum sounds again on its own."
+        },
+        {
+          "name": "The Counter-Beat",
+          "intro": "In {adventure} a rival drummer plays every beat a half-step behind, and soldiers stumble.",
+          "outro": "Daigo plays louder, then faster, then simply better. The rival puts down his sticks and listens."
+        },
+        {
+          "name": "The Thunder Itself",
+          "intro": "Daigo climbs to the summit of {adventure} as the storm breaks.",
+          "outro": "He plays, and the thunder plays back. On the island they say the storms now keep time."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_hisoka",
+      "name": "The Journey of Hisoka Tsumuji",
+      "champion": "beyond:champ_hisoka",
+      "story": [
+        {
+          "name": "A Lost Kite",
+          "intro": "Hisoka's best kite broke its line and blew toward {adventure}. She goes after it.",
+          "outro": "She finds the kite tangled in a siege tower. One tug, and the tower goes too."
+        },
+        {
+          "name": "The Gale",
+          "intro": "In {adventure} Hisoka must blow every invader back the way they came.",
+          "outro": "The enemy spends all day marching up to her, and all day being carried back."
+        },
+        {
+          "name": "The Still Air",
+          "intro": "In {adventure} a sorcerer has stopped the wind over the whole island.",
+          "outro": "Hisoka runs until her kites catch the last breath of air. The wind remembers her, and returns."
+        },
+        {
+          "name": "Sky Roads",
+          "intro": "Hisoka flies her largest kite over {adventure}.",
+          "outro": "From up there she can see every road on the island. She draws a map, and the merchants pay well for it."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_tsubaki",
+      "name": "The Journey of Tsubaki",
+      "champion": "beyond:champ_tsubaki",
+      "story": [
+        {
+          "name": "Lanterns in the Rain",
+          "intro": "A fox wedding has gone missing on its way through {adventure}. Tsubaki lights a lantern and follows.",
+          "outro": "She finds the procession held up by bandits. The bandits' sleeves are still smouldering."
+        },
+        {
+          "name": "Foxfire",
+          "intro": "In {adventure} Tsubaki must set her enemies alight and let them burn slowly.",
+          "outro": "One by one they flicker out. The woods smell of cedar smoke for a week."
+        },
+        {
+          "name": "The Hunter",
+          "intro": "In {adventure} a fox-hunter has come for Tsubaki's nine tails.",
+          "outro": "He follows her lanterns deep into the woods, and does not find the way back for a very long time."
+        },
+        {
+          "name": "Nine Tails Burning",
+          "intro": "Tsubaki leads the great wedding procession through {adventure}.",
+          "outro": "Every lantern burns white. The woods belong to the foxes again, and travellers know to bow."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_hanae",
+      "name": "The Journey of Hanae Shizuka",
+      "champion": "beyond:champ_hanae",
+      "story": [
+        {
+          "name": "An Empty Cup",
+          "intro": "The tea house at Koyo has run out of water. Hanae walks to {adventure} to find the spring.",
+          "outro": "Someone dammed it to cut the island off. Hanae waits them out, then sends them home with a cup of tea."
+        },
+        {
+          "name": "Patience",
+          "intro": "In {adventure} Hanae must win by waiting, and let the enemy tire itself out.",
+          "outro": "They attack until they can attack no more. Her guests have barely spilled a drop."
+        },
+        {
+          "name": "The Hurried Guest",
+          "intro": "In {adventure} a general demands to be served first, and quickly.",
+          "outro": "He is served last, and slowly. By the end of it he has forgotten why he came."
+        },
+        {
+          "name": "The Long Ceremony",
+          "intro": "Hanae holds one last great ceremony at {adventure}.",
+          "outro": "Both armies sit down to drink. It takes all afternoon, and by evening nobody wants to fight."
+        }
+      ]
+    },
+    {
+      "id": "beyond:journey_kenzo",
+      "name": "The Journey of Kenzo Matsuda",
+      "champion": "beyond:champ_kenzo",
+      "story": [
+        {
+          "name": "A Wilting Pine",
+          "intro": "Kenzo's sixty-year pine has begun to wilt. He goes to {adventure} to find the cause.",
+          "outro": "A blight in the soil. Kenzo cuts it out, root and all, and the pine stands straight again."
+        },
+        {
+          "name": "Careful Cuts",
+          "intro": "In {adventure} Kenzo must make his allies stronger by hurting them just enough.",
+          "outro": "Every cut heals stronger. His students complain loudly and win easily."
+        },
+        {
+          "name": "The Overgrown",
+          "intro": "In {adventure} a wild forest has swallowed a village and keeps growing.",
+          "outro": "Kenzo trims it back for three days and nights. The forest is still there, but it is a garden now."
+        },
+        {
+          "name": "Who Shapes the Forest",
+          "intro": "Kenzo plants a new seedling at the heart of {adventure}.",
+          "outro": "He will not live to see it grown. He tends it anyway, and his students promise to keep cutting."
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "beyond:relic_ink_stone",
+      "name": "Grinding Stone",
+      "rarity": "epic",
+      "text": "Sumi only. Round Start: Create a Flowing Stroke in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:flowing_stroke"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_sumi"
+    },
+    {
+      "id": "beyond:relic_storm_drumstick",
+      "name": "Storm Drumstick",
+      "rarity": "epic",
+      "text": "Daigo only. When an ally attacks, Beat 1 on your weakest ally (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "beyond:champ_daigo"
+    },
+    {
+      "id": "beyond:relic_kite_line",
+      "name": "Silk Kite Line",
+      "rarity": "epic",
+      "text": "Hisoka only. Round Start: Grant your weakest ally Elusive this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champion": "beyond:champ_hisoka"
+    }
+  ]
+}

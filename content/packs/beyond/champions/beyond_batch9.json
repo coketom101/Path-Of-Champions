@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "beyond:champ_tsubaki",
+      "name": "Tsubaki",
+      "card": "beyond:tsubaki",
+      "region": "The Moonward Isles",
+      "homeland": "Kitsunebi Woods",
+      "description": "On rainy evenings when the sun still shines, a wedding procession of lanterns winds through the cedar woods. Tsubaki leads it in white. Those who follow the lights home find their sleeves smouldering by morning.",
+      "playstyle": "control",
+      "themes": [
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "beyond:starter_tsubaki",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_fox_mask",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:fox_kit",
+        "beyond:will_o_wisp"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:fox_kit",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Fox Kits start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:nine_tailed_matron"
+            ]
+          },
+          "text": "Add a Nine-Tailed Matron to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:will_o_wisp",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Will-o'-Wisps start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_fox_mask"
+            ]
+          },
+          "text": "Unlock the White Fox Mask relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:lantern_procession",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Lantern Processions start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tsubaki",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:will_o_wisp",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Will-o'-Wisps start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:nine_tailed_matron",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Nine-Tailed Matrons start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_hanae",
+      "name": "Hanae Shizuka",
+      "card": "beyond:hanae",
+      "region": "The Moonward Isles",
+      "homeland": "Kōyō Tea House",
+      "description": "War has come to the island four times in Hanae's long life, and four times she has kept the tea house open. Soldiers who sit with her leave calmer, steadier and very much harder to kill.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "beyond:starter_hanae",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_tea_bowl",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:tea_server",
+        "beyond:whisked_matcha"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:tea_server",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Tea Servers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:stone_lantern_guard"
+            ]
+          },
+          "text": "Add a Stone-Lantern Guard to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:whisked_matcha",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Whisked Matchas start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_tea_bowl"
+            ]
+          },
+          "text": "Unlock the Cracked Tea Bowl relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:garden_sweeper",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Garden Sweepers start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:hanae",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:whisked_matcha",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Whisked Matchas start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:stone_lantern_guard",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Stone-Lantern Guards start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    },
+    {
+      "id": "beyond:champ_kenzo",
+      "name": "Kenzo Matsuda",
+      "card": "beyond:kenzo",
+      "region": "The Moonward Isles",
+      "homeland": "Matsuda Garden",
+      "description": "Kenzo has tended the same pine for sixty years. A snip here, a wire there: every cut hurts the tree a little, and every cut makes it stronger. He tends his students exactly the same way.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "beyond:starter_kenzo",
+      "progression": "base:default_levels",
+      "signature_relic": "beyond:relic_bonsai_shears",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "beyond:seedling",
+        "beyond:careful_cut"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:seedling",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Seedlings start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "beyond:master_gardener"
+            ]
+          },
+          "text": "Add a Master Gardener to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:careful_cut",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Careful Cuts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "beyond:relic_bonsai_shears"
+            ]
+          },
+          "text": "Unlock the Bonsai Shears relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:garden_apprentice",
+                "item": "base:item_ward_charm"
+              }
+            ]
+          },
+          "text": "Your Garden Apprentices start with Ward Charm (Barrier)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:kenzo",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:careful_cut",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Careful Cuts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:old_pine",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Old Pines start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ]
+    }
+  ]
+}

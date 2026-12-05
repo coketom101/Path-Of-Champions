@@ -91,7 +91,9 @@
       "cost": 2,
       "power": 2,
       "health": 3,
-      "keywords": [],
+      "keywords": [
+        "beyond:signal"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -132,7 +134,10 @@
       "art": {
         "motif": "spiral",
         "hue": 220
-      }
+      },
+      "keywords": [
+        "beyond:signal"
+      ]
     },
     {
       "id": "beyond:starwake_choir",
@@ -188,7 +193,10 @@
       "art": {
         "motif": "sun",
         "hue": 220
-      }
+      },
+      "keywords": [
+        "beyond:signal"
+      ]
     },
     {
       "id": "beyond:call_from_above",
@@ -212,7 +220,10 @@
       "art": {
         "motif": "eye",
         "hue": 210
-      }
+      },
+      "keywords": [
+        "beyond:signal"
+      ]
     },
     {
       "id": "beyond:ixa",
@@ -221,7 +232,9 @@
       "cost": 3,
       "power": 3,
       "health": 4,
-      "keywords": [],
+      "keywords": [
+        "beyond:signal"
+      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -279,7 +292,9 @@
       "cost": 3,
       "power": 4,
       "health": 6,
-      "keywords": [],
+      "keywords": [
+        "beyond:signal"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -324,7 +339,9 @@
       "cost": 3,
       "power": 6,
       "health": 8,
-      "keywords": [],
+      "keywords": [
+        "beyond:signal"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -2997,7 +3014,9 @@
       "cost": 1,
       "power": 1,
       "health": 2,
-      "keywords": [],
+      "keywords": [
+        "beyond:kindle"
+      ],
       "abilities": [
         {
           "trigger": "on_death",
@@ -3037,7 +3056,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "keywords": [
+        "beyond:kindle"
+      ]
     },
     {
       "id": "beyond:beam_of_dawn",
@@ -3062,7 +3084,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "keywords": [
+        "beyond:kindle"
+      ]
     },
     {
       "id": "beyond:patrol_mech",
@@ -3072,7 +3097,8 @@
       "power": 3,
       "health": 3,
       "keywords": [
-        "tough"
+        "tough",
+        "beyond:kindle"
       ],
       "abilities": [
         {
@@ -3100,7 +3126,8 @@
       "power": 4,
       "health": 4,
       "keywords": [
-        "grudge"
+        "grudge",
+        "beyond:kindle"
       ],
       "abilities": [
         {
@@ -3141,7 +3168,10 @@
       "art": {
         "motif": "sun",
         "hue": 45
-      }
+      },
+      "keywords": [
+        "beyond:kindle"
+      ]
     },
     {
       "id": "beyond:transformation_device",
@@ -3167,7 +3197,10 @@
       "art": {
         "motif": "sun",
         "hue": 40
-      }
+      },
+      "keywords": [
+        "beyond:kindle"
+      ]
     },
     {
       "id": "beyond:kaiden_giant",
@@ -3368,7 +3401,9 @@
       "cost": 4,
       "power": 3,
       "health": 5,
-      "keywords": [],
+      "keywords": [
+        "beyond:kindle"
+      ],
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -3460,7 +3495,9 @@
       "cost": 4,
       "power": 5,
       "health": 6,
-      "keywords": [],
+      "keywords": [
+        "beyond:kindle"
+      ],
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -3543,7 +3580,9 @@
       "cost": 4,
       "power": 7,
       "health": 8,
-      "keywords": [],
+      "keywords": [
+        "beyond:kindle"
+      ],
       "abilities": [
         {
           "trigger": "spell_cast",

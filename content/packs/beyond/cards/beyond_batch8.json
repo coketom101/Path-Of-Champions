@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:ink_sketch",
+      "name": "Ink Sketch",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:inked"
+      ],
+      "abilities": [],
+      "token": true,
+      "collectible": false,
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:brush_apprentice",
+      "name": "Brush Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:inked"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:flowing_stroke",
+      "name": "Flowing Stroke",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "text": "Summon an Ink Sketch. Grant an ally +1|+0 this round.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:ink_sketch",
+          "count": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:splash_of_ink",
+      "name": "Splash of Ink",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "text": "Deal 2 to an enemy. Summon an Ink Sketch.",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "summon",
+          "card": "beyond:ink_sketch",
+          "count": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:scroll_painter",
+      "name": "Scroll Painter",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:inked"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ink_sketch",
+              "count": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you cast a spell, summon an Ink Sketch (once a round).",
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:ink_tiger",
+      "name": "Ink Tiger",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:inked",
+        "quick_attack"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "maw",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:inkstone_hermitage",
+      "name": "Inkstone Hermitage",
+      "type": "landmark",
+      "cost": 3,
+      "text": "Round Start: Create a Flowing Stroke in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:flowing_stroke"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:living_scroll",
+      "name": "Living Scroll",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Summon two Ink Sketches. Grant your allies +1|+1.",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:ink_sketch",
+          "count": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "champion_spell_of": "beyond:sumi",
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:sumi",
+      "name": "Sumi Kurogane",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:inked"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ink_sketch",
+              "count": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you cast a spell, summon an Ink Sketch (once a round). Level up: Inked allies have grown 8 times.",
+      "champion": true,
+      "level_up": {
+        "counter": "ink_grown",
+        "at_least": 8,
+        "into": "beyond:sumi_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:sumi_2",
+      "name": "Sumi, Mistress of the Brush",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:inked"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ink_sketch",
+              "count": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 2
+          }
+        }
+      ],
+      "text": "When you cast a spell, summon an Ink Sketch (twice a round). Level up: Inked allies have grown 20 times.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "ink_grown",
+        "at_least": 20,
+        "into": "beyond:sumi_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:sumi_3",
+      "name": "Sumi, the Living Scroll",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:inked"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ink_sketch",
+              "count": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 3
+          }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:flowing_stroke"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell, summon an Ink Sketch (three times a round). Round Start: Create a Flowing Stroke in hand.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 0
+      }
+    },
+    {
+      "id": "beyond:taiko_apprentice",
+      "name": "Taiko Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Beat 2 on me (gain 2 Drumbeats).",
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:festival_dancer",
+      "name": "Festival Dancer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Beat 1 on every ally.",
+      "art": {
+        "motif": "spiral",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:rolling_thunder",
+      "name": "Rolling Thunder",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "text": "Beat 3 on an ally. Draw 1.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "beyond:drumbeat",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "ally_unit",
+      "art": {
+        "motif": "blade",
+        "hue": 20
+      }
+    },
+    {
+      "id": "beyond:oni_drummer",
+      "name": "Oni Drummer",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Beat 2 on me.",
+      "art": {
+        "motif": "maw",
+        "hue": 10
+      }
+    },
+    {
+      "id": "beyond:thunder_gate",
+      "name": "Thunder Gate",
+      "type": "landmark",
+      "cost": 1,
+      "text": "Round Start: Beat 1 on your strongest ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 20
+      }
+    },
+    {
+      "id": "beyond:war_drum_bearer",
+      "name": "War-Drum Bearer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [],
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally attacks, grant me +1|+0 for good (once a round).",
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:thunder_finale",
+      "name": "Thunder Finale",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Beat 2 on every ally. Rally.",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "beyond:drumbeat",
+          "amount": 2
+        },
+        {
+          "op": "rally"
+        }
+      ],
+      "champion_spell_of": "beyond:daigo",
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:daigo",
+      "name": "Daigo Raikō",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "beyond:drumbeat"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Beat 1 on every ally and 1 more on me. Level up: your allies have spent 8 Drumbeats.",
+      "champion": true,
+      "level_up": {
+        "counter": "beats_spent",
+        "at_least": 8,
+        "into": "beyond:daigo_2"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:daigo_2",
+      "name": "Daigo, Voice of the Storm",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "beyond:drumbeat"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Beat 2 on every ally. Level up: your allies have spent 22 Drumbeats.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "beats_spent",
+        "at_least": 22,
+        "into": "beyond:daigo_3"
+      },
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:daigo_3",
+      "name": "Daigo, the Thunder Itself",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 6,
+      "keywords": [
+        "beyond:drumbeat",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:drumbeat",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Beat 2 on every ally and 2 more on me.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "blade",
+        "hue": 15
+      }
+    },
+    {
+      "id": "beyond:paper_kite",
+      "name": "Paper Kite",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:kite_runner",
+      "name": "Kite Runner",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:gust"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 195
+      }
+    },
+    {
+      "id": "beyond:updraft",
+      "name": "Updraft",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "text": "Gust an enemy: return it to its owner's hand. Draw 1.",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "gusted",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "target": "enemy_unit",
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:sky_dancer",
+      "name": "Sky Dancer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "gusted",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you've Gusted 2 or more enemies, draw 1.",
+      "art": {
+        "motif": "spiral",
+        "hue": 190
+      }
+    },
+    {
+      "id": "beyond:wind_monk",
+      "name": "Wind Monk",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:gust"
+      ],
+      "abilities": [],
+      "art": {
+        "motif": "spiral",
+        "hue": 195
+      }
+    },
+    {
+      "id": "beyond:gale_shrine",
+      "name": "Gale Shrine",
+      "type": "landmark",
+      "cost": 4,
+      "text": "Round Start: Create an Updraft in hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:updraft"
+            }
+          ]
+        }
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 200
+      }
+    },
+    {
+      "id": "beyond:great_typhoon",
+      "name": "Great Typhoon",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "text": "Gust the strongest and the weakest enemy. Draw 1.",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "add_counter",
+          "counter": "gusted",
+          "amount": 1
+        },
+        {
+          "op": "recall",
+          "target": "weakest_enemy"
+        },
+        {
+          "op": "add_counter",
+          "counter": "gusted",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "champion_spell_of": "beyond:hisoka",
+      "art": {
+        "motif": "spiral",
+        "hue": 195
+      }
+    },
+    {
+      "id": "beyond:hisoka",
+      "name": "Hisoka Tsumuji",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "elusive",
+        "beyond:gust"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally +1|+0 this round. Level up: you've Gusted 5 enemies.",
+      "champion": true,
+      "level_up": {
+        "counter": "gusted",
+        "at_least": 5,
+        "into": "beyond:hisoka_2"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 195
+      }
+    },
+    {
+      "id": "beyond:hisoka_2",
+      "name": "Hisoka, Rider of the Gale",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "elusive",
+        "beyond:gust"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recall",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "gusted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gust. Level up: you've Gusted 9 enemies.",
+      "champion": true,
+      "token": true,
+      "level_up": {
+        "counter": "gusted",
+        "at_least": 9,
+        "into": "beyond:hisoka_3"
+      },
+      "art": {
+        "motif": "spiral",
+        "hue": 195
+      }
+    },
+    {
+      "id": "beyond:hisoka_3",
+      "name": "Hisoka, Master of the Sky Roads",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "elusive",
+        "beyond:gust"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recall",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "gusted",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gust and draw 1, then grant your allies +1|+0 this round.",
+      "champion": true,
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 195
+      }
+    }
+  ]
+}

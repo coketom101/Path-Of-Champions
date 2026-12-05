@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "beyond:foxfire",
+      "name": "Foxfire",
+      "text": "Stacking, harmful. Round End: I take 1 damage for each Foxfire, then one Foxfire goes out.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": {
+                "stacks": "beyond:foxfire"
+              }
+            },
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:foxfire",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "harmful": true
+    },
+    {
+      "id": "beyond:serenity",
+      "name": "Serenity",
+      "text": "Round End: If you didn't attack this round, I get +0|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "serene",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "counter_at_least",
+                "counter": "attacks_round",
+                "value": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:prune",
+      "name": "Prune",
+      "text": "When summoned: Prune your weakest other ally (deal 1 to it, then grant it +1|+2).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_other_ally",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "pruned",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

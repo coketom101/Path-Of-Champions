@@ -2941,6 +2941,676 @@
    "source": "Cleveland Museum of Art",
    "license": "CC0 1.0",
    "page": "https://clevelandart.org/art/2015.1"
+  },
+  {
+   "picture": "cards/beyond:sumi",
+   "id": "beyond:sumi",
+   "title": "Murasaki Shikibu, from the series \"Ukiyo-e Genji\"",
+   "artist": "Okumura Masanobu Japanese, 1686-1764",
+   "date": "Edo period (1615–1868), about 1710",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/19584"
+  },
+  {
+   "picture": "cards/beyond:sumi_2",
+   "id": "beyond:sumi_2",
+   "title": "Ink Landscape",
+   "artist": "Attributed to Kano Motonobu Japanese, 1476-1559",
+   "date": "17th century",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/80072"
+  },
+  {
+   "picture": "cards/beyond:sumi_3",
+   "id": "beyond:sumi_3",
+   "title": "Bamboo-Covered Stream in Spring Rain",
+   "artist": "Xia Chang (Chinese, 1388-1470)",
+   "date": "Ming dynasty (1368–1644), dated 1441",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/68041"
+  },
+  {
+   "picture": "cards/beyond:ink_sketch",
+   "id": "beyond:ink_sketch",
+   "title": "Tiger",
+   "artist": "Hokusai School",
+   "date": "19th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/57300"
+  },
+  {
+   "picture": "cards/beyond:brush_apprentice",
+   "id": "beyond:brush_apprentice",
+   "title": "Portrait of Duli Xingyi",
+   "artist": "Kita Genki (Japanese, active c. 1664–98); Duli Xingyi (Chinese, 1596–1672)",
+   "date": "1671",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1965.31"
+  },
+  {
+   "picture": "cards/beyond:flowing_stroke",
+   "id": "beyond:flowing_stroke",
+   "title": "Calligraphy in Semi-Cursive Style (xing-caoshu)",
+   "artist": "Yueshan Daozong (Chinese, 1629–1709)",
+   "date": "c. 1660–1709",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2003.353"
+  },
+  {
+   "picture": "cards/beyond:splash_of_ink",
+   "id": "beyond:splash_of_ink",
+   "title": "Sacred Name of Tenjin",
+   "artist": "Sakugen Shūryō (Japanese, 1501–1579)",
+   "date": "1500s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2015.508"
+  },
+  {
+   "picture": "cards/beyond:scroll_painter",
+   "id": "beyond:scroll_painter",
+   "title": "Calligraphy and Painting Party",
+   "artist": "Kawanabe Kyōsai (Japanese, 1831–1889); Others (Japanese)",
+   "date": "1880",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1983.88"
+  },
+  {
+   "picture": "cards/beyond:ink_tiger",
+   "id": "beyond:ink_tiger",
+   "title": "Tiger",
+   "artist": "Meisō",
+   "date": "early 18th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/44762"
+  },
+  {
+   "picture": "cards/beyond:inkstone_hermitage",
+   "id": "beyond:inkstone_hermitage",
+   "title": "Village Among the Trees",
+   "artist": "Unknown artist Flemish, active in Antwerp, mid-16th century",
+   "date": "c. 1560",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/23119"
+  },
+  {
+   "picture": "cards/beyond:living_scroll",
+   "id": "beyond:living_scroll",
+   "title": "Dragon and Tiger",
+   "artist": "Maruyama Ōkyo",
+   "date": "1770",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/897122"
+  },
+  {
+   "picture": "cards/beyond:daigo",
+   "id": "beyond:daigo",
+   "title": "The Actor Ichikawa Ebizo III as the Thunder God, an Incarnation of Sugawara Michizane, in the Play Sugawara Denju Tenarai Kagami, Performed at the Ichimura Theater in the Eighth Month, 1776",
+   "artist": "Katsukawa Shunsho 勝川 春章 Japanese, 1726-1792",
+   "date": "c. 1776",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/31898"
+  },
+  {
+   "picture": "cards/beyond:daigo_2",
+   "id": "beyond:daigo_2",
+   "title": "The Actor Nakamura Nakazo I as the Thunder God, an Incarnation of Kan Shojo, in the Play Sugawara Denju Tenarai Kagami, Performed at the Morita Theater in the Third Month, 1780",
+   "artist": "Katsukawa Shunsho 勝川 春章 Japanese, 1726-1792",
+   "date": "c. 1780",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/77416"
+  },
+  {
+   "picture": "cards/beyond:daigo_3",
+   "id": "beyond:daigo_3",
+   "title": "Flowers of a Hundred Worlds (Momoyogusa): God of Thunder (Raijin)",
+   "artist": "Kamisaka Sekka (Japanese, 1866–1942)",
+   "date": "1909",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1989.85.1"
+  },
+  {
+   "picture": "cards/beyond:taiko_apprentice",
+   "id": "beyond:taiko_apprentice",
+   "title": "Young Man Playing a Noh Drum",
+   "artist": "Suzuki Harunobu",
+   "date": "",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/55790"
+  },
+  {
+   "picture": "cards/beyond:festival_dancer",
+   "id": "beyond:festival_dancer",
+   "title": "Woman by a Plum Tree Matched with the Wisteria Maiden (from a series of women compared to figures from Otsu paintings)",
+   "artist": "Yanagawa Shigenobu (Japanese, 1787–1832)",
+   "date": "c. early 1830s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1921.319"
+  },
+  {
+   "picture": "cards/beyond:rolling_thunder",
+   "id": "beyond:rolling_thunder",
+   "title": "Sudden Shower over Shin Ohashi Bridge and Atake (Ohashi Atake no yudachi), from the series \"One Hundred Famous Views of Edo (Meisho Edo hyakkei)\"",
+   "artist": "Utagawa Hiroshige 歌川 広重 Japanese, 1797-1858",
+   "date": "1857",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/64447"
+  },
+  {
+   "picture": "cards/beyond:oni_drummer",
+   "id": "beyond:oni_drummer",
+   "title": "The Actor Sawamura Sōjūrō III in the Role of Shimada Jūzaburō, from the series \"Image of Actors on Stage\"",
+   "artist": "Utagawa Toyokuni I",
+   "date": "ca. 1795",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/56989"
+  },
+  {
+   "picture": "cards/beyond:thunder_gate",
+   "id": "beyond:thunder_gate",
+   "title": "O-daiko",
+   "artist": "Kodenji Hayashi",
+   "date": "ca. 1873",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/501802"
+  },
+  {
+   "picture": "cards/beyond:war_drum_bearer",
+   "id": "beyond:war_drum_bearer",
+   "title": "Ōtsu-e of a Youth Holding Irises (Yarō)",
+   "artist": "",
+   "date": "17th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/36114"
+  },
+  {
+   "picture": "cards/beyond:thunder_finale",
+   "id": "beyond:thunder_finale",
+   "title": "Utagawa's Lifetime Masterpiece, from the Japanese version of the Shuihu Zhuan",
+   "artist": "Utagawa Kunisada",
+   "date": "1863 (5th month)",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/55543"
+  },
+  {
+   "picture": "cards/beyond:hisoka",
+   "id": "beyond:hisoka",
+   "title": "Kite Flying",
+   "artist": "Suzuki Harunobu",
+   "date": "ca. 1766",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/54541"
+  },
+  {
+   "picture": "cards/beyond:hisoka_2",
+   "id": "beyond:hisoka_2",
+   "title": "A Rishi Stirring Up a Storm",
+   "artist": "John La Farge (American, 1835–1910)",
+   "date": "1897",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1939.267"
+  },
+  {
+   "picture": "cards/beyond:hisoka_3",
+   "id": "beyond:hisoka_3",
+   "title": "Clearing Weather at Awazu",
+   "artist": "Utagawa Hiroshige",
+   "date": "ca. 1832",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/56894"
+  },
+  {
+   "picture": "cards/beyond:paper_kite",
+   "id": "beyond:paper_kite",
+   "title": "Actor on Kite",
+   "artist": "Sato Hodai Japanese, c. 1845-1875 Utagawa Yoshitaki Japanese, 1841-1899",
+   "date": "1865",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/42589"
+  },
+  {
+   "picture": "cards/beyond:kite_runner",
+   "id": "beyond:kite_runner",
+   "title": "Plate 13: Bertoldino with birds carried off by a kite, from \"Bertoldo, Bertoldino, and Cacasenno\"",
+   "artist": "Giuseppe Maria Crespi",
+   "date": "1705–15",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/828862"
+  },
+  {
+   "picture": "cards/beyond:updraft",
+   "id": "beyond:updraft",
+   "title": "Ejiri in Suruga Province (Sunshū Ejiri), from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)",
+   "artist": "Katsushika Hokusai",
+   "date": "ca. 1830–32",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/55735"
+  },
+  {
+   "picture": "cards/beyond:sky_dancer",
+   "id": "beyond:sky_dancer",
+   "title": "Cranes on snow-covered pine",
+   "artist": "Katsushika Hokusai 葛飾 北斎 Japanese, 1760-1849",
+   "date": "c. 1834",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/21720"
+  },
+  {
+   "picture": "cards/beyond:wind_monk",
+   "id": "beyond:wind_monk",
+   "title": "Poem by Emperor Tenchi, from the series One Hundred Poems by One Hundred Poets Explained by the Nurse",
+   "artist": "Katsushika Hokusai (Japanese, 1760–1849)",
+   "date": "1835–36",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1916.1164"
+  },
+  {
+   "picture": "cards/beyond:gale_shrine",
+   "id": "beyond:gale_shrine",
+   "title": "Hara, from the series \"\"Fifty-three Stations of the Tokaido (Tokaido gojusan tsugi)\"\"",
+   "artist": "Katsushika Hokusai 葛飾 北斎 Japanese, 1760-1849",
+   "date": "c. 1806",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/2914"
+  },
+  {
+   "picture": "cards/beyond:great_typhoon",
+   "id": "beyond:great_typhoon",
+   "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjūrokkei)\"",
+   "artist": "Katsushika Hokusai 葛飾 北斎 Japanese, 1760-1849",
+   "date": "1830/33",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/24645"
+  },
+  {
+   "picture": "relics/beyond:relic_ink_stone",
+   "id": "beyond:relic_ink_stone",
+   "title": "Inkstone",
+   "artist": "",
+   "date": "",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/41869"
+  },
+  {
+   "picture": "relics/beyond:relic_storm_drumstick",
+   "id": "beyond:relic_storm_drumstick",
+   "title": "Taiko",
+   "artist": "Nambuya Keikichi, Tokyo, Asakuja, Kamejima-cho",
+   "date": "19th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/500653"
+  },
+  {
+   "picture": "relics/beyond:relic_kite_line",
+   "id": "beyond:relic_kite_line",
+   "title": "Two Children Flying Kite and a Woman",
+   "artist": "Yanagawa Shigenobu Japanese, 1787–1832",
+   "date": "1824",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/81328"
+  },
+  {
+   "picture": "cards/beyond:tsubaki",
+   "id": "beyond:tsubaki",
+   "title": "Dancer as Kuzunoha, Fox Spirit Disguised as a Woman",
+   "artist": "Katsukawa Shunei (Japanese, 1762–1819)",
+   "date": "c. 1795",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1921.350"
+  },
+  {
+   "picture": "cards/beyond:tsubaki_2",
+   "id": "beyond:tsubaki_2",
+   "title": "A Courtesan and Her Attendants with a Revolving Shadow Lantern",
+   "artist": "Okumura Masanobu",
+   "date": "ca. 1715–20",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/835821"
+  },
+  {
+   "picture": "cards/beyond:tsubaki_3",
+   "id": "beyond:tsubaki_3",
+   "title": "Fox Fires on New Year's Eve at the Changing Tree in Oji (Oji shozoku enoki omisoka no kitsunebi), from the series \"One Hundred Famous Views of Edo (Meisho Edo hyakkei)\"",
+   "artist": "Utagawa Hiroshige 歌川 広重 Japanese, 1797-1858",
+   "date": "1857",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/13183"
+  },
+  {
+   "picture": "cards/beyond:fox_kit",
+   "id": "beyond:fox_kit",
+   "title": "Dancing Fox",
+   "artist": "Ohara Koson (Japanese, 1877–1945)",
+   "date": "1900–1910s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2016.546"
+  },
+  {
+   "picture": "cards/beyond:will_o_wisp",
+   "id": "beyond:will_o_wisp",
+   "title": "Osen of the Kagiya Teahouse",
+   "artist": "Suzuki Harunobu",
+   "date": "ca. 1769",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/45089"
+  },
+  {
+   "picture": "cards/beyond:lantern_procession",
+   "id": "beyond:lantern_procession",
+   "title": "People with Lanterns in Procession",
+   "artist": "Kubo Shunman",
+   "date": "19th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/54109"
+  },
+  {
+   "picture": "cards/beyond:nine_tailed_matron",
+   "id": "beyond:nine_tailed_matron",
+   "title": "Osen Waiting on a Young Samurai",
+   "artist": "Suzuki Harunobu",
+   "date": "ca. 1770",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/40991"
+  },
+  {
+   "picture": "cards/beyond:fox_wedding_rain",
+   "id": "beyond:fox_wedding_rain",
+   "title": "Playing the \"Hand Game\"",
+   "artist": "Hasegawa Yasumasa (Japanese)",
+   "date": "c. 1760",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1985.258"
+  },
+  {
+   "picture": "cards/beyond:shrine_of_lanterns",
+   "id": "beyond:shrine_of_lanterns",
+   "title": "Osen of the Kagiya Teahouse at Kasamori Shrine with a View of Nippori in Yanaka",
+   "artist": "Suzuki Harunobu",
+   "date": "ca. 1768",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/56507"
+  },
+  {
+   "picture": "cards/beyond:foxfire_bloom",
+   "id": "beyond:foxfire_bloom",
+   "title": "Mishima: Morning Mist (Mishima, asagiri), from the series \"Fifty-three Stations of the Tokaido Road (Tokaido gojusan tsugi no uchi),\" also known as the Hoeido Tokaido",
+   "artist": "Utagawa Hiroshige 歌川 広重 Japanese, 1797-1858",
+   "date": "c. 1833/34",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/10926"
+  },
+  {
+   "picture": "cards/beyond:hanae",
+   "id": "beyond:hanae",
+   "title": "Women in a Tea House",
+   "artist": "Kubo Shunman (Japanese, 1757–1820)",
+   "date": "late 1780s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1930.208"
+  },
+  {
+   "picture": "cards/beyond:hanae_2",
+   "id": "beyond:hanae_2",
+   "title": "The Shika Teahouse",
+   "artist": "Utagawa Toyokuni (Japanese, 1769–1825)",
+   "date": "early 1790s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1916.1113.b"
+  },
+  {
+   "picture": "cards/beyond:hanae_3",
+   "id": "beyond:hanae_3",
+   "title": "The Third Segawa Kikunojo as a Courtesan Standing in the Snow",
+   "artist": "Katsukawa Shunshō 勝川春章",
+   "date": "probably 1775",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/36886"
+  },
+  {
+   "picture": "cards/beyond:tea_server",
+   "id": "beyond:tea_server",
+   "title": "The Shika Teahouse",
+   "artist": "Utagawa Toyokuni (Japanese, 1769–1825)",
+   "date": "early 1790s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1916.1113.a"
+  },
+  {
+   "picture": "cards/beyond:garden_sweeper",
+   "id": "beyond:garden_sweeper",
+   "title": "The Shika Teahouse",
+   "artist": "Utagawa Toyokuni (Japanese, 1769–1825)",
+   "date": "early 1790s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1916.1113.c"
+  },
+  {
+   "picture": "cards/beyond:whisked_matcha",
+   "id": "beyond:whisked_matcha",
+   "title": "Tea Ceremony Apparatus",
+   "artist": "Shibata Zeshin",
+   "date": "",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/57205"
+  },
+  {
+   "picture": "cards/beyond:stone_lantern_guard",
+   "id": "beyond:stone_lantern_guard",
+   "title": "The Daikokuya at Mukojima",
+   "artist": "Utagawa Hiroshige",
+   "date": "ca. 1835–42",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/45309"
+  },
+  {
+   "picture": "cards/beyond:tea_house",
+   "id": "beyond:tea_house",
+   "title": "Tea House Beside the Kamo River in Kyoto",
+   "artist": "Nishimura Shigenaga (Japanese, 1697(?)-1756)",
+   "date": "1740s",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1920.515"
+  },
+  {
+   "picture": "cards/beyond:still_water",
+   "id": "beyond:still_water",
+   "title": "Two Beauties at Spring Garden with a Pond",
+   "artist": "Toyohara Kunichika",
+   "date": "ca. 2nd month, 1864",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/58258"
+  },
+  {
+   "picture": "cards/beyond:the_long_ceremony",
+   "id": "beyond:the_long_ceremony",
+   "title": "The Courtesan Takihime and Attendants (from the series New Patterns of Young Greens)",
+   "artist": "Chōbunsai Eishi (Japanese, 1756–1829)",
+   "date": "1795",
+   "source": "Cleveland Museum of Art",
+   "license": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1921.363"
+  },
+  {
+   "picture": "cards/beyond:kenzo",
+   "id": "beyond:kenzo",
+   "title": "Writing Box (Suzuribako) with Woodcutter",
+   "artist": "Hon'ami Kōetsu",
+   "date": "18th or early 19th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/45562"
+  },
+  {
+   "picture": "cards/beyond:kenzo_2",
+   "id": "beyond:kenzo_2",
+   "title": "First Tea Gathering of the New Year",
+   "artist": "Ryūryūkyo Shinsai",
+   "date": "ca. 1820",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/54159"
+  },
+  {
+   "picture": "cards/beyond:kenzo_3",
+   "id": "beyond:kenzo_3",
+   "title": "Lacquer Paintings of Various Subjects: Bonsai",
+   "artist": "Shibata Zeshin",
+   "date": "1882",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/57185"
+  },
+  {
+   "picture": "cards/beyond:seedling",
+   "id": "beyond:seedling",
+   "title": "Miscellaneous Studies",
+   "artist": "Chen Hongshou",
+   "date": "one leaf dated 1619",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/37395"
+  },
+  {
+   "picture": "cards/beyond:garden_apprentice",
+   "id": "beyond:garden_apprentice",
+   "title": "The Month of February: Man Pruning a Tree",
+   "artist": "Erasmus Hornick",
+   "date": "16th century",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/336028"
+  },
+  {
+   "picture": "cards/beyond:careful_cut",
+   "id": "beyond:careful_cut",
+   "title": "Bonsai Plum, Compass, and Pocket Sundial with Design of Calendar, from Spring Rain Surimono Album (Harusame surimono-jō, vol. 3)",
+   "artist": "Ryūryūkyo Shinsai",
+   "date": "1806",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/54068"
+  },
+  {
+   "picture": "cards/beyond:old_pine",
+   "id": "beyond:old_pine",
+   "title": "A Bat Flying near a Pine Tree",
+   "artist": "Isshō Japanese, active 19th century",
+   "date": "19th century",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/41357"
+  },
+  {
+   "picture": "cards/beyond:master_gardener",
+   "id": "beyond:master_gardener",
+   "title": "Kakemono of Monkey, Wine Cup and Potted Plants",
+   "artist": "Keisai Eisen",
+   "date": "probably 1812",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/53986"
+  },
+  {
+   "picture": "cards/beyond:moss_garden",
+   "id": "beyond:moss_garden",
+   "title": "Autumn Maples with Poem Slips",
+   "artist": "Tosa Mitsuoki Japanese, 1617-1691",
+   "date": "c. 1675",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/127644"
+  },
+  {
+   "picture": "cards/beyond:thousand_year_tree",
+   "id": "beyond:thousand_year_tree",
+   "title": "Alpine Scene",
+   "artist": "Gustave Doré (French, 1832–1883)",
+   "date": "1865",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/28146"
+  },
+  {
+   "picture": "relics/beyond:relic_fox_mask",
+   "id": "beyond:relic_fox_mask",
+   "title": "Terracotta mask in the shape of the head of a fox, dog, or bat",
+   "artist": "",
+   "date": "ca. 600–480 BCE",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/241316"
+  },
+  {
+   "picture": "relics/beyond:relic_tea_bowl",
+   "id": "beyond:relic_tea_bowl",
+   "title": "Raku Ware Tea Bowl",
+   "artist": "Raku Ryōnyū Japanese, 1756–1834",
+   "date": "18th century",
+   "source": "Art Institute of Chicago",
+   "license": "CC0 1.0 (public domain)",
+   "page": "https://www.artic.edu/artworks/8585"
+  },
+  {
+   "picture": "relics/beyond:relic_bonsai_shears",
+   "id": "beyond:relic_bonsai_shears",
+   "title": "Set of seven pruning tools",
+   "artist": "",
+   "date": "1575–1600",
+   "source": "The Metropolitan Museum of Art",
+   "license": "CC0 1.0 (Open Access)",
+   "page": "https://www.metmuseum.org/art/collection/search/203954"
   }
  ]
 }
