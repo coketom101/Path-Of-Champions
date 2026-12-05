@@ -12,14 +12,68 @@ var step = 0
 var finished = false
 var _mark = {}     # the battle as it was when the current step began
 
-static func lessons():
+static func _data() -> Dictionary:
 	var f = FileAccess.open(PATH, FileAccess.READ)
 	if f == null:
-		return []
+		return {}
 	var data = JSON.parse_string(f.get_as_text())
-	if typeof(data) != TYPE_DICTIONARY:
-		return []
-	return data.get("lessons", [])
+	return data if typeof(data) == TYPE_DICTIONARY else {}
+
+static func lessons():
+	return _data().get("lessons", [])
+
+# ---------- the guided adventure ----------
+# tutorials.json "guided": a short adventure (its map inline, played as a generated run) with a coach.
+# "tips" are keyed "<run status>:<last stop finished>" (":start" before the first stop), falling back to the
+# status alone; "battles" holds lesson steps for a battle stop, by stop id. The run is marked state["guided"].
+static func guided() -> Dictionary:
+	var g = _data().get("guided", {})
+	return g if typeof(g) == TYPE_DICTIONARY else {}
+
+static func guided_tip(g, status, position) -> String:
+	var tips = g.get("tips", {})
+	var key = "%s:%s" % [status, position if str(position) != "" else "start"]
+	return str(tips.get(key, tips.get(status, "")))
+
+# The lesson for a battle stop of the guided adventure, or null when the stop has no steps.
+static func guided_lesson(g, node_id) -> Variant:
+	var steps = g.get("battles", {}).get(node_id, [])
+	if steps.is_empty():
+		return null
+	var name = node_id
+	for n in g.get("adventure", {}).get("nodes", []):
+		if n.get("id", "") == node_id:
+			name = n.get("name", node_id)
+	return {"id": "%s:%s" % [g.get("id", "guided"), node_id], "name": name, "guided": true, "steps": steps}
+
+# Problems in the guided adventure data (tests run this).
+static func check_guided(g, db):
+	var out = []
+	if not db.champions.has(g.get("champion", "")):
+		out.append("unknown champion " + str(g.get("champion", "")))
+	var adv = g.get("adventure", {})
+	var ids = {}
+	for n in adv.get("nodes", []):
+		ids[n.get("id", "")] = n
+	for n in adv.get("nodes", []):
+		for nxt in n.get("next", []):
+			if not ids.has(nxt):
+				out.append("%s leads to unknown stop %s" % [n["id"], nxt])
+		var foe = n.get("enemy", {})
+		for id in foe.get("cards", []):
+			if not db.cards.has(id):
+				out.append("%s: unknown card %s" % [n["id"], id])
+		if str(foe.get("effect", "none")) != "none" and db.ability_source(foe["effect"]) == null:
+			out.append("%s: unknown effect %s" % [n["id"], foe["effect"]])
+	for kind in ["cards", "powers"]:
+		for id in adv.get("pools", {}).get(kind, []):
+			if (kind == "cards" and not db.cards.has(id)) or (kind == "powers" and not db.powers.has(id)):
+				out.append("pool %s: unknown %s" % [kind, id])
+	for id in g.get("battles", {}):
+		if not ids.has(id):
+			out.append("steps for unknown stop " + id)
+		out.append_array(check({"battle": {}, "steps": g["battles"][id]}, db))
+	return out
 
 static func find(id) -> Variant:
 	for l in lessons():
@@ -94,6 +148,9 @@ func advance(game):
 func _met(game, s):
 	if s.is_empty():
 		return false
+	# The guided adventure's battles end with the battle: a win completes whatever steps were left.
+	if lesson.get("guided", false) and game.phase == "over" and game.winner == 0:
+		return true
 	if s.has("skip_at_round") and game.round_num >= int(s["skip_at_round"]):
 		return true
 	var c = game.players[0]["counters"]

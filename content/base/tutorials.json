@@ -493,5 +493,371 @@
         }
       ]
     }
-  ]
+  ],
+  "guided": {
+    "id": "first_path",
+    "name": "The Proving Path",
+    "description": "A short guided adventure that teaches the map, rewards, shops and healers along with battles: mana, attacking, blocking, keywords, spells and level-ups.",
+    "champion": "base:champ_kael",
+    "seed": 4242,
+    "adventure": {
+      "id": "tutorial:first_path",
+      "name": "The Proving Path",
+      "difficulty": 0,
+      "region": "Crimson Reach",
+      "description": "A guided first adventure: three battles, a reward after each, a power, and a fork between a shop and a healer.",
+      "any_champion": true,
+      "champions": [],
+      "start": {
+        "nexus": 20,
+        "gold": 0,
+        "revives": 3,
+        "nodes": [
+          "g1"
+        ]
+      },
+      "healer_amount": 10,
+      "prices": {
+        "card_base": 10,
+        "card_per_mana": 3,
+        "power_common": 25,
+        "power_rare": 40,
+        "power_epic": 55,
+        "removal": 20
+      },
+      "power_weights": {
+        "common": 6,
+        "rare": 3,
+        "epic": 1,
+        "legendary": 0
+      },
+      "pools": {
+        "cards": [
+          "base:shieldbearer",
+          "base:duelist",
+          "base:ranger",
+          "base:moth",
+          "base:skirmisher",
+          "base:leech",
+          "base:horror",
+          "base:troll",
+          "base:scribe",
+          "base:brute",
+          "base:mourner",
+          "base:bolt",
+          "base:spark",
+          "base:ward",
+          "base:chill",
+          "base:warcry",
+          "base:iron_edge"
+        ],
+        "powers": [
+          "base:power_vanguard",
+          "base:power_ember",
+          "base:power_deep_roots",
+          "base:power_kindling",
+          "base:power_quick_study",
+          "base:power_war_banner"
+        ]
+      },
+      "universal_powers": false,
+      "node_effects": false,
+      "boss_loot": false,
+      "treasury_chance": 0,
+      "stop_tiers": false,
+      "enemy_scaling": {
+        "per_power": 0,
+        "per_support": 0,
+        "per_item": 0,
+        "max": 0
+      },
+      "xp": {
+        "per_win": 0,
+        "completion": 0
+      },
+      "art": {
+        "motif": "banner",
+        "hue": 20
+      },
+      "nodes": [
+        {
+          "id": "g1",
+          "type": "encounter",
+          "name": "Training Yard",
+          "x": 0,
+          "y": 1,
+          "next": [
+            "g2"
+          ],
+          "description": "A sparring match against recruits. Learn to summon units, spend mana and attack.",
+          "enemy": {
+            "cards": [
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:scribe",
+              "base:scribe",
+              "base:scribe",
+              "base:scribe"
+            ],
+            "nexus": 8,
+            "personality": "defensive",
+            "ai_level": "easy",
+            "effect": "none"
+          },
+          "reward": {
+            "gold": 30,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "g2",
+          "type": "power",
+          "name": "Mentor's Gift",
+          "x": 1,
+          "y": 1,
+          "next": [
+            "g3a",
+            "g3b"
+          ],
+          "description": "Your mentor offers a power that lasts for the rest of the adventure.",
+          "reward": {
+            "choose": "power"
+          }
+        },
+        {
+          "id": "g3a",
+          "type": "shop",
+          "name": "Quartermaster",
+          "x": 2,
+          "y": 0,
+          "next": [
+            "g4"
+          ],
+          "description": "Spend your gold on cards or a power, or pay to remove a card.",
+          "shop": {
+            "cards": 3,
+            "powers": 1
+          }
+        },
+        {
+          "id": "g3b",
+          "type": "healer",
+          "name": "Field Medic",
+          "x": 2,
+          "y": 2,
+          "next": [
+            "g4"
+          ],
+          "description": "Restore some of your Nexus health.",
+          "heal": 10
+        },
+        {
+          "id": "g4",
+          "type": "encounter",
+          "name": "Shieldwall Drill",
+          "x": 3,
+          "y": 1,
+          "next": [
+            "g5"
+          ],
+          "description": "The drill squad attacks with keyword units. Learn to block and to read keywords.",
+          "enemy": {
+            "cards": [
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:skirmisher",
+              "base:moth",
+              "base:moth",
+              "base:moth",
+              "base:moth",
+              "base:horror",
+              "base:horror",
+              "base:horror",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit"
+            ],
+            "nexus": 10,
+            "personality": "aggressive",
+            "ai_level": "easy",
+            "effect": "none"
+          },
+          "reward": {
+            "gold": 20,
+            "choose": "card"
+          }
+        },
+        {
+          "id": "g5",
+          "type": "boss",
+          "name": "The Drillmaster",
+          "x": 4,
+          "y": 1,
+          "next": [],
+          "description": "Boss: the yard's master. Her allies grow tougher every round.",
+          "enemy": {
+            "cards": [
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:shieldbearer",
+              "base:troll",
+              "base:troll",
+              "base:troll",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:duelist",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:recruit",
+              "base:brute",
+              "base:brute",
+              "base:spark",
+              "base:spark",
+              "base:spark"
+            ],
+            "nexus": 14,
+            "personality": "midrange",
+            "ai_level": "easy",
+            "effect": "base:power_thick_hide"
+          },
+          "reward": {}
+        }
+      ]
+    },
+    "tips": {
+      "map:start": "This is the adventure map. Stops are linked from left to right, and the glowing ones are open. Hover over a stop (long-press on a phone) to see what waits there. Your first stop is a battle: choose Training Yard.",
+      "map:g1": "Well fought! Next comes a power stop. Powers change the rules in your favour for the whole adventure. Choose Mentor's Gift.",
+      "map:g2": "The road forks. The Quartermaster sells cards and powers for the gold you won. The Field Medic heals your Nexus. Both roads lead to the next battle, so choose what you need most.",
+      "map:g3a": "Your Nexus health carries over from battle to battle, so watch it. Next: Shieldwall Drill, a battle about blocking and keywords.",
+      "map:g3b": "Your Nexus health carries over from battle to battle, so watch it. Next: Shieldwall Drill, a battle about blocking and keywords.",
+      "map:g4": "Only the boss is left. Bosses have more Nexus health and powers of their own. Beat the Drillmaster to finish the adventure.",
+      "map": "Choose a glowing stop to move on.",
+      "reward:g1": "Rewards! After a battle you pick one of three cards to add to your deck. Hover over each one to read it, then click the one you want. Your deck grows as the adventure goes on.",
+      "reward:g2": "Choose a power. It works in every battle for the rest of this adventure. The run panel on the right lists the powers you hold.",
+      "reward:g4": "Another card. Think about what your deck needs: cheap units hold the line early, spells deal with big threats.",
+      "reward": "Choose one of the offers.",
+      "shop": "In a shop you spend gold on cards and powers, or pay to remove a weak card from your deck. Gold comes from battles. Press Leave when you are done.",
+      "healer": "The Field Medic restores Nexus health. Heal up, then the road goes on.",
+      "defeated": "You lost this battle, but a revive lets you try it again from the same Nexus health. Use it to retry.",
+      "won": "You finished the guided adventure! Real adventures work the same way, with more stops: elite battles, events, support champions, items and relics. Choose one from Adventure on the main menu.",
+      "lost": "This run is over. You can play the guided adventure again any time from Tutorial on the main menu."
+    },
+    "battles": {
+      "g1": [
+        {
+          "text": "Your first battle! It starts with the mulligan: click any starting cards you want to swap for new ones, then press the button on the round ring. Keeping them all is fine too.",
+          "wait": "round",
+          "value": 1
+        },
+        {
+          "text": "Mana: you gain a mana gem every round, up to 10, and your mana refills each round. A card's cost is the number in its top-left corner, and cards you can afford glow green. Up to 3 unspent mana is saved as spell mana, for spells only.",
+          "wait": "continue"
+        },
+        {
+          "text": "Drag a glowing unit from your hand onto the board, or click it, to summon it.",
+          "wait": "play_unit",
+          "skip_at_round": 4
+        },
+        {
+          "text": "When you are done, press Pass on the round ring to hand the move to your opponent. When both players pass in a row, the round ends.",
+          "wait": "pass",
+          "skip_at_round": 4
+        },
+        {
+          "text": "Each round one side holds the attack token: the moon beside your mana glows gold with a sword when it is yours, and then you may attack. Wait for a round where it is yours.",
+          "wait": "round",
+          "value": 2
+        },
+        {
+          "text": "Attack! Drag your units up into the lane, or click them and press Attack on the ring. Units the enemy does not block strike the enemy Nexus.",
+          "wait": "attack",
+          "skip_at_round": 7
+        },
+        {
+          "text": "Every hit on the enemy Nexus counts. Bring it to 0 to win.",
+          "wait": "nexus_damage",
+          "skip_at_round": 8
+        },
+        {
+          "text": "Keep going: summon units, attack whenever you hold the token, and finish the enemy Nexus.",
+          "wait": "win"
+        }
+      ],
+      "g4": [
+        {
+          "text": "Keywords are the small icons on a card. Hover over any card (long-press on a phone) to read what each keyword does. Kael has Challenger: when he attacks, he picks which enemy unit must block him.",
+          "wait": "continue"
+        },
+        {
+          "text": "Watch these enemy keywords. Elusive units can only be blocked by Elusive units. Fearsome units can't be blocked by units with less than 3 Power. Quick Attack strikes before the blocker does.",
+          "wait": "continue"
+        },
+        {
+          "text": "This squad attacks a lot. When the enemy attacks, click your unit, then the attacker it should block, and press the ring to confirm. A blocked attacker can't hit your Nexus.",
+          "wait": "block",
+          "skip_at_round": 7
+        },
+        {
+          "text": "Units hit each other at the same time. A unit dies when the damage it takes reaches its Health. Destroy an enemy unit, in a block or an attack.",
+          "wait": "kill",
+          "skip_at_round": 8
+        },
+        {
+          "text": "Good. Win the drill: block what would hurt you and strike back when you hold the token.",
+          "wait": "win"
+        }
+      ],
+      "g5": [
+        {
+          "text": "A boss! Bosses have more Nexus health and powers of their own. The purple chip at the top shows this boss's effect (hover over it to read it): the Drillmaster's allies grow tougher every round.",
+          "wait": "continue"
+        },
+        {
+          "text": "Spells: Burst spells happen at once, Fast spells can be answered by the enemy, and Slow spells can't be cast in combat. Cast a spell, such as Cinder Bolt on an enemy unit.",
+          "wait": "play_spell",
+          "skip_at_round": 8
+        },
+        {
+          "text": "Champions level up. Kael levels up once he has made 2 kills: he grows stronger and you choose a path for him. Hover over Kael to see his progress.",
+          "wait": "level_up",
+          "skip_at_round": 10
+        },
+        {
+          "text": "Beat the Drillmaster to finish the adventure.",
+          "wait": "win"
+        }
+      ]
+    }
+  }
 }

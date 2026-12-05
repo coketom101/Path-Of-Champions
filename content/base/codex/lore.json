@@ -1,0 +1,445 @@
+{
+ "schema_version": 1,
+ "regions": {
+  "Crimson Reach": {
+   "lore": "A red country of fighting pits and blood oaths. In the Reach a wound is a down payment: what you bleed today you are owed tomorrow, with interest.",
+   "unit": [
+    "Pit fighters say the first scar is free. The rest are earned.",
+    "Raised on the steppe, sworn in the pits, buried with the blade still warm.",
+    "In the Reach you are judged by the scars you chose, not the ones you were given.",
+    "The crowd cheers loudest for the ones still standing at dusk."
+   ],
+   "spell": [
+    "Every rite in the Reach starts with a cut and ends with a promise.",
+    "Blood spent in anger is wasted. Blood spent with purpose comes back doubled.",
+    "The pit masters keep a ledger of every drop. So do the old gods."
+   ],
+   "other": [
+    "The sand of the old arena is more rust than stone."
+   ]
+  },
+  "Iron Dominion": {
+   "lore": "An empire of drilled ranks and polished banners. The Dominion believes a thousand ordinary soldiers in step will beat any hero, and it has usually been right.",
+   "unit": [
+    "Every soldier of the Dominion learns to march before they learn to read.",
+    "The banner goes first. The soldier follows. The empire follows the soldier.",
+    "In the Dominion a duel is not a brawl: it is paperwork settled with steel.",
+    "Rank is earned on the drill field and kept on the battlefield."
+   ],
+   "spell": [
+    "Orders travel down the line faster than any messenger can ride.",
+    "The drill sergeants call it discipline. The enemy calls it a wall.",
+    "Every campaign of the Dominion begins with a speech and ends with a census."
+   ],
+   "other": [
+    "The gates of Harrowgate have never been opened from the outside."
+   ]
+  },
+  "Frostmere": {
+   "lore": "A land of long winters, barrow mounds and frozen passes. Frostmere does not hurry. It waits for the cold to finish what the spear began.",
+   "unit": [
+    "In Frostmere the patient outlive the brave.",
+    "The wardens of the pass have names older than the kingdoms below.",
+    "Snow covers every track. The wardens remember them anyway.",
+    "Giants sleep under the barrow hills, and the hills are slowly waking."
+   ],
+   "spell": [
+    "Frost does not kill quickly. It does not need to.",
+    "The old songs of Frostmere are sung slowly, so the cold can hear them.",
+    "A breath held in Frostmere becomes a blade of ice by morning."
+   ],
+   "other": [
+    "The cairns mark the dead and warn the living."
+   ]
+  },
+  "Gearhaven": {
+   "lore": "A city of workshops, vats and humming archives. Gearhaven treats every problem as a machine that has not been built yet.",
+   "unit": [
+    "Built in the Vatworks, tested in the field, improved by the survivors.",
+    "Every automaton in Gearhaven has a serial number and an opinion.",
+    "The scrap heaps of Scraphollow are the city's richest mine.",
+    "Inventors here sign their work in small print, in case it explodes."
+   ],
+   "spell": [
+    "Theory says it should work. The workshop says try it twice.",
+    "Every spark in Gearhaven is filed, numbered and eventually reused.",
+    "The Hushed Stacks hold a copy of every idea the city ever threw away."
+   ],
+   "other": [
+    "The great clock of Gearhaven has run fast for a century, and nobody dares fix it."
+   ]
+  },
+  "Cinderholt": {
+   "lore": "A holdfast of anvils and banked fires, carved into the side of a sleeping volcano. Cinderholt smiths say a blade is only finished when the war is.",
+   "unit": [
+    "Hammered in Anvil Hold and quenched in the river that steams all winter.",
+    "Every Cinderholt guard carries a coal from the hearth they swore to defend.",
+    "The forge never goes out. The smiths take shifts to make sure of it.",
+    "They learned to fight from the mountain: slowly, then all at once."
+   ],
+   "spell": [
+    "Fire forgets nothing it has touched.",
+    "The kiln takes what you give it and returns something harder.",
+    "In Cinderholt a curse and a blessing are made in the same furnace."
+   ],
+   "other": [
+    "A Cinderholt weapon is handed down until the hilt wears through, then rehilted."
+   ]
+  },
+  "Hollowfen": {
+   "lore": "A drowned marsh where the dead do not stay down and the fog has a voice. People of the Fen bury their kin with a lantern, just in case.",
+   "unit": [
+    "Something in the Fen is always watching. It is usually hungry.",
+    "Drowned once, risen twice, and not finished yet.",
+    "The bog keeps everything: boots, coins, grudges, people.",
+    "Fen-folk never whistle at night. Something might whistle back."
+   ],
+   "spell": [
+    "The rot spreads slowly, then everywhere.",
+    "A whisper over still water carries further than a scream.",
+    "In the Fen even a prayer leaves a stain."
+   ],
+   "other": [
+    "The old graves of the Fen are shallow on purpose."
+   ]
+  },
+  "Saltspire": {
+   "lore": "A port of crooked towers, salt winds and smugglers' bells. In Saltspire every cargo has two manifests and every captain has three names.",
+   "unit": [
+    "Gone before the harbour watch finished counting the boats.",
+    "Saltspire sailors trust the tide, the wind and nobody else.",
+    "The deep remembers every ship it ever took, and sometimes returns them.",
+    "If you can see the raider, it has already left with your purse."
+   ],
+   "spell": [
+    "The tide comes in, the tide goes out, and something always changes hands.",
+    "A good plan in Saltspire has an escape route and a spare escape route.",
+    "Every storm off the Spire is somebody's opportunity."
+   ],
+   "other": [
+    "Magpie Row sells anything, as long as you don't ask where it came from."
+   ]
+  },
+  "Starweald": {
+   "lore": "A mountain monastery under the clearest skies in the world. The Starweald reads the heavens like a ledger and fights with the calm of those who know the ending.",
+   "unit": [
+    "The monks rise before the stars set, to say goodbye.",
+    "Trained in Mirrorvale, where every lesson is taught twice.",
+    "A Starweald disciple strikes once with the hand and once with the heart.",
+    "The stars promised this warrior a long life. The warrior intends to collect."
+   ],
+   "spell": [
+    "Written in the stars, read aloud by those patient enough to wait.",
+    "A mirror shows what is. A Starweald mirror shows what will be.",
+    "Light from a distant star arrives long after the star has decided."
+   ],
+   "other": [
+    "The observatory on Skyreach has never once closed its shutters."
+   ]
+  },
+  "Thornwild": {
+   "lore": "Hedgerows, hearths and deep woods. Thornwild villages are small, stubborn and fiercely loyal, and the wild around them seems to agree.",
+   "unit": [
+    "Raised on porridge and stubbornness, like everyone in the Thornwild.",
+    "Burrow-folk dig a tunnel for every friend they make.",
+    "The wild does not take sides. Except, sometimes, it does.",
+    "The village elk has right of way. Everyone knows this."
+   ],
+   "spell": [
+    "Every hearth in the Thornwild keeps a spare bowl for a stranger.",
+    "When the thorn blooms, the village marches.",
+    "Plant it in spring, defend it in summer, feast on it in autumn."
+   ],
+   "other": [
+    "The old stones at the crossroads are older than the roads."
+   ]
+  },
+  "The Starfall": {
+   "lore": "When the sky-ship broke above the world, its passengers fell with it: gardeners, hunters, scholars and things in jars. They have not stopped arriving.",
+   "unit": [
+    "Not of this world, and slowly making it theirs.",
+    "Some of the Starfall came to conquer. Most of them came by accident.",
+    "It fell from the sky burning, and it has been curious ever since."
+   ],
+   "spell": [
+    "The sky-ship's systems still hum, somewhere below the crater.",
+    "A signal from very far away, answered from very close by."
+   ]
+  },
+  "The Moonward Isles": {
+   "lore": "Islands of pine, rain and lantern-lit shrines, where duels are settled at dawn and the spirits of the old trees keep score.",
+   "unit": [
+    "Rain on the pass, a hand on the hilt, and all the patience in the world.",
+    "On the Isles a blade is polished every morning, whether it is used or not.",
+    "The shrine keepers say the trees remember every promise made beneath them."
+   ],
+   "spell": [
+    "Ink, wind and paper: on the Isles that is enough to win a war.",
+    "The drum on the shrine steps calls storms, soldiers and sometimes both."
+   ]
+  },
+  "Hikari Academy": {
+   "lore": "An academy for gifted students, where club rivalries are fierce, exams are fiercer, and the old seal-cards in the library are not supposed to work.",
+   "unit": [
+    "Top of the class in at least one subject nobody else has heard of.",
+    "Club meetings at Hikari often end with property damage.",
+    "Every student has a secret talent. Some of them have several."
+   ],
+   "spell": [
+    "Not on the syllabus, but definitely on the exam.",
+    "The student council has a form for this. It is twelve pages long."
+   ]
+  },
+  "The Ashfall Frontier": {
+   "lore": "Grey plains under a sky of falling ash, dotted with rail towns, saloons and wanted posters. Out here the law rides in on whoever got there first.",
+   "unit": [
+    "Fast on the draw, slow to trust, and never without a spare round.",
+    "The ash plains ask one question: are you still standing?",
+    "Every frontier town has a sheriff, a doctor, and someone pretending to be both."
+   ],
+   "spell": [
+    "Shake well before use. Results not guaranteed.",
+    "A bounty on the board is a promise the town intends to keep."
+   ]
+  },
+  "The Gaslit Veil": {
+   "lore": "Fog-choked streets lit by hissing lamps, where ballrooms never close and the dead keep appointments. The Veil is thin here, and some people like it that way.",
+   "unit": [
+    "Invited to every ball, and never seen to arrive.",
+    "The gaslamps flicker whenever someone in the Veil tells the truth.",
+    "In the Veil the fog is polite: it waits until you are alone."
+   ],
+   "spell": [
+    "The seance begins at midnight. Refunds are not available to the departed.",
+    "Every lamp in the Veil burns a little longer than it should."
+   ]
+  },
+  "The Gilded Necropolis": {
+   "lore": "A city of tombs under a burning sun, run by priests, viziers and queens who saw no reason to stop ruling simply because they had died.",
+   "unit": [
+    "Wrapped for eternity, and impatient about it.",
+    "The Necropolis keeps its servants long after their contracts end.",
+    "Gold does not tarnish here. Neither do grudges."
+   ],
+   "spell": [
+    "The scribes record every tax, every tribute and every curse, in that order.",
+    "Sealed with wax, gold and a promise of terrible consequences."
+   ]
+  },
+  "Order of the Eternal Light": {
+   "lore": "A holy order that believes every darkness can be judged, weighed and set right by a patient and unbending light.",
+   "unit": [
+    "Sworn to the light, and to the long watch that comes with it."
+   ],
+   "spell": [
+    "Judgement is slow, but it always arrives."
+   ]
+  },
+  "The Final Revelation": {
+   "lore": "A strange and silent faith that waits for the moment when every cost falls away and only the truth is left.",
+   "unit": [
+    "It waits for the end with perfect patience."
+   ],
+   "spell": [
+    "Every price is paid, sooner or later."
+   ]
+  },
+  "Reign of Torment": {
+   "lore": "A dark dominion ruled through punishment, where every defiance is answered and nothing is ever forgiven.",
+   "unit": [
+    "Pain is the only law it has ever needed."
+   ],
+   "spell": [
+    "Every defiance has its price, and the Reign collects."
+   ]
+  },
+  "Gallowmere": {
+   "lore": "A town of locks, keys and people who know how to open both. Gallowmere's thieves' guild has better records than its council.",
+   "unit": [],
+   "spell": []
+  },
+  "Veilspire": {
+   "lore": "A frozen tower where swordplay is taught by reflection, and every student fights their own shadow before anyone else's.",
+   "unit": [],
+   "spell": []
+  },
+  "Cinderforge": {
+   "lore": "A smithing town at the edge of the fire country, where an ingot can make or break a fortune, or a jaw.",
+   "unit": [],
+   "spell": []
+  },
+  "Thornhollow": {
+   "lore": "A garden at the edge of the woods where things grow in both directions, and the gardeners are never quite sure which way is up.",
+   "unit": [],
+   "spell": []
+  },
+  "Varrow Marches": {
+   "lore": "Border hills held by old families with older feuds. In the Marches a grudge is an heirloom.",
+   "unit": [],
+   "spell": []
+  },
+  "Mirelight Fens": {
+   "lore": "Lantern-lit wetlands humming with bees, moths and stranger things, all of them busy.",
+   "unit": [],
+   "spell": []
+  },
+  "Oakhallow": {
+   "lore": "A forest village guarded by knights of an order that may or may not still exist. Its oaths outlived its masters.",
+   "unit": [],
+   "spell": []
+  },
+  "Greywall": {
+   "lore": "A market town behind a grey stone wall, where a company can be raised from a crowd before the bell stops ringing.",
+   "unit": [],
+   "spell": []
+  }
+ },
+ "neutral": {
+  "lore": "Not every traveller belongs to a single land. These cards turn up wherever there is a road, a fight and a reason to join it.",
+  "unit": [
+   "A sellsword who has fought under every banner, and kept none of them.",
+   "Wherever the road goes, someone like this is already waiting at the inn.",
+   "Owes nothing to any land, and a little money to most of them."
+  ],
+  "spell": [
+   "Every land has its own name for this trick, and every one of them works.",
+   "Taught in no school, learned on every road."
+  ],
+  "other": [
+   "Left behind by someone who did not need it any more."
+  ]
+ },
+ "token": [
+  "Here for one fight, and making the most of it.",
+  "Summoned, not born, and fighting all the harder for it."
+ ],
+ "keyword_lines": [
+  "Veterans can read this on a card at a glance.",
+  "A trick every captain learns to respect, and to exploit."
+ ],
+ "relic": {
+  "common": [
+   "A small keepsake that has seen more battles than its owner.",
+   "Worn smooth by many hands, and lucky for most of them.",
+   "Every traveller carries something like this. Few know what it does."
+  ],
+  "rare": [
+   "Carried by a champion once, and still warm with it.",
+   "Its maker signed it in a script nobody can read.",
+   "Some relics choose their owner. This one is still deciding."
+  ],
+  "epic": [
+   "Wars have been fought over lesser treasures.",
+   "It hums faintly when danger is near, which is often.",
+   "Legends say it was forged for one battle and refused to stop."
+  ],
+  "legendary": [
+   "Only one exists, and everyone wants it.",
+   "Older than the kingdoms that claim it."
+  ]
+ },
+ "power": {
+  "common": [
+   "A small blessing for a long road.",
+   "The road gives, and the wise accept."
+  ],
+  "rare": [
+   "A gift from the road, for those who walk it well.",
+   "The stars lean a little closer for this one."
+  ],
+  "epic": [
+   "Power like this changes the shape of a journey.",
+   "Few travellers are offered this. Fewer refuse it."
+  ],
+  "legendary": [
+   "A turning point, written into the stars.",
+   "This is how legends begin."
+  ]
+ },
+ "star": [
+  "One of the stars in this champion's constellation, earned through long practice.",
+  "Each star is a lesson the champion learned the hard way."
+ ],
+ "enemy_power": [
+  "The enemy's own advantage. Learn it, then plan around it.",
+  "Bosses do not fight fair. This is how."
+ ],
+ "boss": [
+  "Stands at the end of the road, and has never been moved by asking politely.",
+  "Many travellers have reached this stop. Few have walked past it.",
+  "It knows the road well, because every road here ends at its feet.",
+  "The locals leave offerings at the crossroads, hoping it stays where it is.",
+  "Defeat it and the songs will carry your name. Lose, and they will carry its.",
+  "It has guarded this place so long the place has started to resemble it.",
+  "A warden, a tyrant or a test: it depends on who is telling the story.",
+  "Every scar on it is a lesson some champion paid for."
+ ],
+ "keywords": {
+  "challenger": "Pit fighters point their blade at the one they want. The crowd makes sure the other one answers.",
+  "vulnerable": "Some units stand where everyone can reach them, by bad luck or worse planning.",
+  "overwhelm": "A shield can stop a blow. It cannot stop everything behind it.",
+  "quick_attack": "The fastest blade in the duel rarely needs a second swing.",
+  "double_attack": "Starweald monks call it one strike with two answers.",
+  "tough": "Thick hide, thick armour, or simply too stubborn to notice.",
+  "barrier": "A single shimmering moment where nothing can touch you.",
+  "spellshield": "Wardens of the old schools wear the first curse aimed at them like a cloak.",
+  "regeneration": "Cut it at dusk, and by dawn it has forgotten the wound.",
+  "lifesteal": "What the blade takes, the Nexus keeps.",
+  "elusive": "You only see them when they want to be seen.",
+  "fearsome": "Smaller soldiers step aside without being told.",
+  "ephemeral": "Here for one fight, and burning brightly while it lasts.",
+  "last_breath": "The Fen teaches that dying is only the second-to-last thing you do.",
+  "fury": "Every victory makes it hungrier.",
+  "scout": "Light feet and quick eyes: in, out, and ready to go again.",
+  "immobile": "It stays where it was put, and the battle has to come to it.",
+  "cant_block": "Some were never trained to stand in the way of anything.",
+  "deep": "Saltspire crews dump the cargo, then the ballast, then the fear, and sink to where the real monsters live.",
+  "attune": "A quiet mind leaves room for one more spell.",
+  "hallowed": "When the blessed fall, their comrades feel it as a rush of strength.",
+  "impact": "Every charge leaves a crack in the enemy's walls.",
+  "fated": "The stars take an interest in those your spells reach.",
+  "corrupted": "The rot works slowly, and it never takes a day off.",
+  "formidable": "A wall does not swing. It simply stands, and you break against it.",
+  "titanic": "Too big to freeze, too heavy to drag, too proud to be told where to stand.",
+  "brash": "It only respects foes who can take a hit.",
+  "deathless": "It refused to die once. It is still deciding about the second time.",
+  "spirit": "The dead see what the living miss, including the ones who hide.",
+  "gloom": "Despair is a weapon, and some soldiers sharpen it.",
+  "augment": "Every invention makes the inventor a little more dangerous.",
+  "evolve": "Watch long enough, borrow enough tricks, and become something new.",
+  "lurk": "Waiting in the dark, counting every attack, until the moment comes.",
+  "support": "In the Dominion nobody fights alone. The soldier on your left makes sure of it.",
+  "oathbound": "Sworn to the champion, and never more than a step behind.",
+  "rivalry": "Some feuds are older than the families fighting them.",
+  "legacy": "Heroes fall. What they learned is handed down.",
+  "sunder": "Each blow is aimed past the soldier, at the walls behind.",
+  "bloom": "Plant it, wait, and watch it grow into a problem.",
+  "wither": "The curse does not kill. It simply takes a little more every dawn.",
+  "ember": "A Cinderholt fighter banks the coals, then spends them all in one blow.",
+  "brood": "Kill one and a dozen more crawl out.",
+  "pickpocket": "Saltspire thieves can lift a purse in the middle of a sword fight.",
+  "muster": "One soldier arrives and the rest of the company follows.",
+  "herald": "Trumpets sound, and the champion is never far behind.",
+  "echo_of_legend": "When a hero rises, the whole company stands taller.",
+  "mantle": "When the champion falls, someone has to pick up the banner.",
+  "warcry": "The champion charges, and the whole line roars with them.",
+  "afterimage": "Strike it down and its shadow keeps fighting for a while.",
+  "brimming": "Full hands, full pockets, full of confidence.",
+  "undertow": "The tide takes small things back to where they came from.",
+  "grudge": "Every fallen comrade adds a name to the list.",
+  "momentum": "Once it starts moving, it only gets harder to stop.",
+  "thorns": "Touch it and you will remember.",
+  "martyr": "Some soldiers fall so that a champion can stand.",
+  "scavenger": "Every fallen enemy leaves something worth taking.",
+  "omen": "The future is a road, and some can see a few steps ahead.",
+  "spellbound": "Magic in the air makes some fighters giddy, and dangerous.",
+  "ascendant": "Each time a champion rises, so do they.",
+  "inspire": "A single word from the right soldier steadies a champion's hand.",
+  "fickle": "Loyal to whichever side looks lonelier.",
+  "reflect": "Every mirror in the Starweald holds a second soldier.",
+  "hushed": "Footsteps so soft the sleeping Wyrm never stirs.",
+  "clamour": "Bells, drums, shouting: anything to wake the deep things.",
+  "masquerade": "Three faces, one fighter, and only you know which.",
+  "mask": "An empty face that shatters at a touch."
+ }
+}

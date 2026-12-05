@@ -458,6 +458,10 @@ func start_run_battle():
 			break
 	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"), ai_level(cfg["enemy"]), cfg["enemy"].get("ai_weights", {}))
 	ai_token += 1
+	if run.state.has("guided"):   # the guided adventure coaches its battles like lessons
+		var lesson = Tutorial.guided_lesson(Tutorial.guided(), run.state["node"])
+		if lesson != null:
+			tutorial = Tutorial.new(lesson)
 	battle_name = cfg["name"]
 	battle_effect = str(cfg.get("node_effect", ""))
 	encounter_id = ""
@@ -479,6 +483,16 @@ func _on_battle_done():
 # so quitting on the results screen and coming back does not apply them twice.
 func _apply_run_result():
 	if run.state.get("applied", false):
+		return
+	if run.state.has("guided"):   # the guided adventure only marks itself done: no XP, relics or quests
+		if run.state["status"] == "won":
+			if not profile.has("tutorials"):
+				profile["tutorials"] = {}
+			profile["tutorials"][run.state["guided"]] = true
+		run.state["result"] = {}
+		run.state["applied"] = true
+		saves.save(PROFILE, profile)
+		save_run()
 		return
 	run.state["result"] = progression.apply_run(run.state)
 	var g = goals.record_run(run.state, run.state["result"].get("levels", []).size(), local_now())
@@ -2179,6 +2193,33 @@ func _fit_inspect(row):
 	inspect_panel.position.y = max(0.0, min(inspect_panel.position.y, 772 - h))
 
 # ---------- tutorial ----------
+# The guided adventure (tutorials.json "guided"): a short run on its own map, with a coach on every screen.
+# It needs the run slot, takes no unlocks, and pays nothing (see _apply_run_result).
+func start_guided_tutorial():
+	var guide = Tutorial.guided()
+	if guide.is_empty() or not db.champions.has(guide.get("champion", "")):
+		return
+	profile["tutorial_prompted"] = true
+	saves.save(PROFILE, profile)
+	if saves.load_run(PROFILE) != null:
+		message = "Finish or abandon your current adventure first."
+		show_menu()
+		return
+	run = AdventureRun.new(db)
+	run.start(guide["adventure"].duplicate(true), guide["champion"], int(guide.get("seed", 1)))
+	run.state["guided"] = str(guide.get("id", "guided"))
+	save_run()
+	show_run()
+
+# Skips the guided adventure: from the first-launch offer, or by ending a guided run part-way.
+func skip_guided_tutorial():
+	profile["tutorial_prompted"] = true
+	if run != null and run.state.has("guided"):
+		saves.delete_run(PROFILE)
+		run = null
+	saves.save(PROFILE, profile)
+	show_menu()
+
 func start_tutorial(id):
 	var lesson = Tutorial.find(id)
 	if lesson == null:
@@ -2201,7 +2242,8 @@ func on_tutorial_continue():
 # The lesson card at the top left: lesson name, step count, the tip, and Continue when the step asks for it.
 func _tutorial_panel():
 	tutorial.update(game)
-	if tutorial.finished and not profile.get("tutorials", {}).has(tutorial.lesson["id"]):
+	var guided = tutorial.lesson.get("guided", false)
+	if tutorial.finished and not guided and not profile.get("tutorials", {}).has(tutorial.lesson["id"]):
 		if not profile.has("tutorials"):
 			profile["tutorials"] = {}
 		profile["tutorials"][tutorial.lesson["id"]] = true
@@ -2228,7 +2270,10 @@ func _tutorial_panel():
 	var n = tutorial.steps().size()
 	_add_label(head, "%d/%d" % [min(tutorial.step + 1, n), n], 12, UITheme.DIM)
 	if tutorial.finished:
-		_add_label(v, "Lesson complete!", 15, UITheme.GOOD).custom_minimum_size.x = 300
+		_add_label(v, "Battle won!" if guided else "Lesson complete!", 15, UITheme.GOOD).custom_minimum_size.x = 300
+		if guided:
+			_add_label(v, "Press Continue on the round ring to move on.", 13, UITheme.DIM).custom_minimum_size.x = 300
+			return
 		var row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		v.add_child(row)
@@ -2236,6 +2281,9 @@ func _tutorial_panel():
 		if next != "":
 			UITheme.primary(_bar_button(row, "Next lesson", start_tutorial.bind(next)))
 		_bar_button(row, "Lessons", menus.show_tutorials)
+		return
+	if tutorial.lost(game) and guided:
+		_add_label(v, "Not this time. Press Results on the round ring: a revive lets you try this battle again.", 14, UITheme.BAD).custom_minimum_size.x = 300
 		return
 	if tutorial.lost(game):
 		_add_label(v, "Not this time. Try the lesson again?", 14, UITheme.BAD).custom_minimum_size.x = 300
@@ -2247,12 +2295,22 @@ func _tutorial_panel():
 		return
 	var tip = _add_label(v, str(tutorial.current().get("text", "")), 14)
 	tip.custom_minimum_size.x = 306
+	var foot = HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 8)
+	v.add_child(foot)
 	if tutorial.current().get("wait", "") == "continue":
-		var b = _bar_button(v, "Continue", on_tutorial_continue)
+		var b = _bar_button(foot, "Continue", on_tutorial_continue)
 		UITheme.primary(b)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	else:
-		_add_label(v, "Do it to go on.", 11, UITheme.FAINT)
+		_add_label(foot, "Do it to go on.", 11, UITheme.FAINT).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if guided:
+		var gap = Control.new()
+		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		foot.add_child(gap)
+		var sk = _bar_button(foot, "Skip tutorial", skip_guided_tutorial)
+		sk.name = "SkipTutorial"
+		sk.tooltip_text = "End the guided adventure. You can play it again from Tutorial on the main menu."
 
 # The "vs" splash: both sides' names, decks and champions, then it fades away (or on a click).
 func _show_intro(info):
@@ -3461,10 +3519,47 @@ func fx_demo_step(n):
 	profile["settings"]["enemy_pace"] = pace
 
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
+func _guided_codex_shot(scenario):
+	saves.delete_run(PROFILE)
+	match scenario:
+		"guided_offer":
+			profile.erase("tutorials")
+			profile.erase("tutorial_prompted")
+			profile["adventures"]["started"] = 0
+			show_menu()
+		"guided_map", "guided_battle", "guided_reward":
+			start_guided_tutorial()
+			if scenario != "guided_map":
+				run.enter("g1")
+				show_run()
+				game.apply({"type": "mulligan", "player": 0, "indices": []})
+				_refresh()
+			if scenario == "guided_reward":
+				run.state["combat"] = {"seed": 1, "history": []}
+				run.finish_combat(0, run.state["nexus"])
+				show_run()
+		"codex", "codex_boss", "codex_keyword", "codex_beyond":
+			menus.show_codex()
+			var cs = menus.codex_screen
+			match scenario:
+				"codex":
+					cs.open("cards", "base:kael")
+				"codex_boss":
+					cs.set_kind("bosses")
+					cs.open("bosses", "base:adv_ashen_road/f1")
+				"codex_keyword":
+					cs.set_kind("keywords")
+					cs.open("keywords", "challenger")
+				"codex_beyond":
+					cs.toggle("sets", "beyond")
+
 func screenshot_setup(scenario):
 	if scenario.begins_with("settings_"):   # settings_display, settings_accessibility, ...: one Settings tab
 		menus.show_settings()
 		menus.settings_screen.set_tab(scenario.trim_prefix("settings_"))
+		return
+	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
+		_guided_codex_shot(scenario)
 		return
 	match scenario:
 		"tournament_setup", "tournament_bracket", "tournament_rr", "sandbox_setup":

@@ -11,6 +11,7 @@ const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
+const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -89,6 +90,7 @@ func _layout(title):
 	side_panel.add_child(side)
 	if ui.message != "":
 		ui._add_label(main, ui.message, 15, ui.PROMPT_COLOR)
+	_guide_box(side)
 	_build_sidebar(side)
 	# Hovering a card on these screens shows it large with its keywords and items (main._show_inspect).
 	var hover = Control.new()
@@ -101,6 +103,33 @@ func _layout(title):
 	ui.inspect_panel = hover
 	ui.inspect_label = null
 	return [main, side]
+
+# The guided adventure's coach: a tip for this screen at the top of the run panel, and a way out.
+func _guide_box(side):
+	if not run().state.has("guided"):
+		return
+	var tip = Tutorial.guided_tip(Tutorial.guided(), run().state["status"], run().state.get("node", ""))
+	if tip == "":
+		return
+	var box = PanelContainer.new()
+	box.name = "GuideTip"
+	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.97), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 10))
+	side.add_child(box)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	box.add_child(v)
+	UITheme.heading(ui._add_label(v, "GUIDE", 12), 12, UITheme.GOLD, 3, 700)
+	var text = ui._add_label(v, tip, 13)
+	text.custom_minimum_size.x = 240
+	text.name = "GuideText"
+	if not run().is_over():
+		var skip = ui._add_button(v, "Skip tutorial", ui.skip_guided_tutorial)
+		skip.name = "SkipTutorial"
+		skip.flat = true
+		skip.add_theme_font_size_override("font_size", 12)
+		skip.add_theme_color_override("font_color", UITheme.FAINT)
+		skip.size_flags_horizontal = Control.SIZE_SHRINK_END
+		skip.tooltip_text = "End the guided adventure. You can play it again from Tutorial on the main menu."
 
 func _pill(parent, name, value, color):
 	var p = PanelContainer.new()
