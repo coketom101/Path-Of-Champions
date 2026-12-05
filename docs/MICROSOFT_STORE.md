@@ -14,6 +14,7 @@ The GitHub zip stays available for anyone who prefers it.
    - `Package/Identity/Publisher` -> `publisher` (looks like `CN=1A2B3C4D-...`)
    - `Package/Properties/PublisherDisplayName` -> `publisher_display_name`
    These are not secrets; they are printed in every Store package.
+   Done 2026-12-05: Realmsworn, publisher "Last Bit Of Cola Productions", Store ID 9NDJ8Z3NR4TS.
 
 ## Each release
 1. The Release workflow (release.yml) builds the Windows zip as before, plus a job "Microsoft Store package" that
@@ -39,6 +40,8 @@ The GitHub zip stays available for anyone who prefers it.
   with -TestInstall, installs it, runs `<Game>.exe --headless --log-file ... -- --smoke-test` through its app
   execution alias and uninstalls it. The Build Windows workflow does this on every pull request that touches the
   Windows build.
+- The Build Windows workflow (on demand from the Actions tab, or on a pull request that touches the Windows build)
+  also uploads the Store package as its `store-msix` artifact, for a Store upload between releases.
 - Until store_identity.json is filled in, only the test package is built (identity Realmsworn.Test,
   CN=RealmswornTest), which the Store would refuse.
 

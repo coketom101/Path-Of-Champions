@@ -1,9 +1,11 @@
 {
-	"_comment": "Microsoft Store identity for the MSIX package. Copy the three values from Partner Center > the app > Product management > Product identity. Empty values build a test package (identity Realmsworn.Test, publisher CN=RealmswornTest) that CI signs with a throwaway certificate only to check that it installs and runs. See docs/MICROSOFT_STORE.md.",
-	"identity_name": "",
-	"publisher": "",
-	"publisher_display_name": "",
+	"_comment": "Microsoft Store identity for the MSIX package, from Partner Center > Realmsworn > Product identity (Thomas, 2026-12-05). store_id and package_family_name are for reference only. See docs/MICROSOFT_STORE.md.",
+	"identity_name": "LastBitOfColaProductions.Realmsworn",
+	"publisher": "CN=BF739BC7-1F6A-4CFB-A4E2-9AB6D2A8BEFB",
+	"publisher_display_name": "Last Bit Of Cola Productions",
 	"display_name": "Realmsworn",
 	"description": "A single-player roguelike card adventure. Fully offline.",
-	"background_color": "#14101c"
+	"background_color": "#14101c",
+	"store_id": "9NDJ8Z3NR4TS",
+	"package_family_name": "LastBitOfColaProductions.Realmsworn_h15n1k719vg00"
 }
