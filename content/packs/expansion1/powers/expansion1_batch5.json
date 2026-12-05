@@ -24,8 +24,17 @@
       "id": "expansion1:star_agathe_2",
       "name": "Hearth Light",
       "rarity": "legendary",
-      "text": "When a unit crosses over to your side, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When a unit crosses over to your side, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_joins",
           "effects": [
@@ -110,7 +119,7 @@
       "id": "expansion1:star_agathe_6",
       "name": "The Long Procession",
       "rarity": "legendary",
-      "text": "Round Start: If the enemy has 3 or more units more than you, take their weakest unit.",
+      "text": "Round Start: If the enemy has more units than you, their weakest unit wanders over to your side (take it).",
       "abilities": [
         {
           "trigger": "round_start",
@@ -126,14 +135,9 @@
               "left": {
                 "count": "enemies"
               },
-              "op": ">=",
+              "op": ">",
               "right": {
-                "add": [
-                  {
-                    "count": "allies"
-                  },
-                  3
-                ]
+                "count": "allies"
               }
             }
           ]
@@ -165,8 +169,17 @@
       "id": "expansion1:star_dorrit_2",
       "name": "Cold Glass",
       "rarity": "legendary",
-      "text": "When one of your Reflections shatters, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem. When one of your Reflections shatters, heal your Nexus 2.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "reflection_shatters",
           "effects": [

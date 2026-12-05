@@ -1278,7 +1278,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Game Start: Gain 1 mana gem and summon a Lab Drone.",
+      "text": "Game Start: Gain 1 mana gem. The first time an ally dies each round, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1290,13 +1290,17 @@
           ]
         },
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "summon",
-              "card": "base:lab_drone"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -4082,7 +4086,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Game Start: Gain 1 mana gem and create a Loose Thread in hand.",
+      "text": "Game Start: Gain 1 mana gem. The first time you create a card each round, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4094,13 +4098,17 @@
           ]
         },
         {
-          "trigger": "game_start",
+          "trigger": "card_created",
           "effects": [
             {
-              "op": "create",
-              "card": "base:loose_thread"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -4110,17 +4118,8 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Round End: Create a Loose Thread in hand. When you create a card, grant your champions +1|+0 (twice each round).",
+      "text": "When you create a card, grant your champions +1|+0 and deal 1 to the enemy Nexus (twice each round).",
       "abilities": [
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "create",
-              "card": "base:loose_thread"
-            }
-          ]
-        },
         {
           "trigger": "card_created",
           "effects": [
@@ -4130,6 +4129,11 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ],
           "restriction": {

@@ -72,7 +72,7 @@
       "id": "expansion1:star_dagny_6",
       "name": "Endless Charge",
       "rarity": "legendary",
-      "text": "When an ally attacks in your second attack of a round, grant it +1|+1.",
+      "text": "When an ally attacks in your second attack of a round, grant it +2|+1 and Overwhelm. The first time an ally strikes the enemy Nexus each round, add 1 Gallop.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -80,8 +80,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
               "duration": "permanent"
             }
           ],
@@ -95,6 +101,19 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gallops",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -295,7 +314,7 @@
       "id": "expansion1:star_juniper_6",
       "name": "Perpetual Motion",
       "rarity": "legendary",
-      "text": "When you play your 4th card in a round, refill 2 mana (once a round).",
+      "text": "When you play your 4th card in a round, refill 2 mana and grant your allies +1|+1 (once a round). The clock never winds down.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -303,6 +322,13 @@
             {
               "op": "refill_mana",
               "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
           "conditions": [

@@ -659,15 +659,102 @@ star("beyond:star_abaket_6", "Hunting Season", "When an ally with Pounce attacks
 # ============================================================================== Hikari Academy: Rin Kagehara
 star("beyond:star_rin_4", "Castling", "When you summon an ally, grant it Promote (once a round).",
      [ab("ally_summoned", [grant("event_unit", "beyond:promote")], [not_(has_kw("beyond:promote"))], per_round=1)])
-star("beyond:star_rin_6", "Checkmate", "When an ally strikes the enemy Nexus, deal 1 more to it. Once your units have "
+star("beyond:star_rin_6", "Endgame", "When an ally strikes the enemy Nexus, deal 1 more to it. Once your units have "
      "promoted 12 times, you win.",
      [ab("ally_strikes_nexus", [dmg("enemy_nexus", 1)]),
-      ab("round_end", [op("win_game", reason="checkmate")], [at_least("promotions", 12)])])
+      ab("round_end", [op("win_game", reason="the endgame is won")], [at_least("promotions", 12)])])
 
 # The 2-star mana gem for every champion whose 2-star lacks it (the base rework gave every base champion one). Their
 # themed perk stays; apply() puts "Game Start: Gain 1 mana gem." in front.
 ADD_GEM = ["beyond:star_%s_2" % k for k in ("kenzo", "teremun", "nefrekka", "takharu", "mereku", "ashenti", "nebkhet",
                                              "saphiri", "wren", "rin", "grady", "hekau", "ourin", "abaket")]
+
+
+# ============================================================================== Expansion 1 (pipeline 3 champions)
+# Their stars were already themed; the 2-stars get the mana gem (ADD_GEM_E1 below) and four capstones that repeated a
+# levelled form or did little get rebuilt.
+star("expansion1:star_gilda_6", "Masterwork", "When an item on an ally is Honed to legendary, grant that ally +2|+2 and "
+     "Overwhelm, and the whole workshop cheers: Hone every ally's items once more (twice a round).",
+     [ab("ally_honed", [buff("event_unit", 2, 2), grant("event_unit", "overwhelm"),
+                        op("hone", target="all_allies", amount=1, each=True)],
+         [{"type": "event_rarity_at_least", "rarity": "legendary"}], per_round=2)])
+star("expansion1:star_agathe_6", "The Long Procession", "Round Start: If the enemy has more units than you, their weakest "
+     "unit wanders over to your side (take it).",
+     [ab("round_start", [op("steal_unit", target="weakest_enemy")], [cmp(N("enemies"), ">", N("allies"))])])
+star("expansion1:star_corisande_6", "Three Moves Ahead", "Round Start: Make one more Gambit. If it comes true, deal 2 to "
+     "the enemy's strongest unit and draw 1.",
+     [ab("round_start", [op("gambit", pay=[dmg("strongest_enemy", 2), draw(1)])])])
+star("expansion1:star_almer_6", "Year-Keeper", "Every time the Wheel turns, grant your allies +1|+1.",
+     [ab("season_turns", [buff("all_allies", 1, 1)])])
+
+# ============================================================================= base and Expansion 1 repeat fixes
+# Anselm: his levelled forms already make a Turning Tide every Round End.
+star("base:star_anselm_6", "Full Tide", "When you summon an ally, grant it +1|+1 for every 2 Returns you have (up to "
+     "+3|+3) and Elusive this round: the tide carries it past the guards.",
+     [ab("ally_summoned", [buff("event_unit", {"min": [3, {"div": [C("returns"), 2]}]}, {"min": [3, {"div": [C("returns"), 2]}]}),
+                           grant("event_unit", "elusive", "round")], [at_least("returns", 2)])])
+# Hollis: no more Waymarker Stones every round (his own card makes them).
+star("base:star_hollis_6", "The City Rises", "Round Start: Refill 1 mana for each landmark you have (up to 3). When you "
+     "play a landmark, grant all allies +0|+1. When you have played 5 landmarks in a battle, the city is built: you win.",
+     [ab("round_start", [op("refill_mana", amount={"min": [N("landmarks"), 3]})], [cmp(N("landmarks"), ">=", 1)]),
+      ab("card_played", [counter("city_stones", 1), buff("all_allies", 0, 1)],
+         [{"type": "event_card_type", "card_type": "landmark"}]),
+      ab("card_played", [op("win_game", reason="the city is built")],
+         [{"type": "event_card_type", "card_type": "landmark"}, at_least("city_stones", 5)])])
+# Liesl: the 1-star and her final form make Loose Threads; the 2- and 4-stars don't any more.
+star("base:star_liesl_2", "Spare Spool", "Game Start: Gain 1 mana gem. The first time you create a card each round, "
+     "heal your Nexus 1.",
+     [gem_game_start(), ab("card_created", [heal("own_nexus", 1)], per_round=1)])
+star("base:star_liesl_4", "Endless Weave", "When you create a card, grant your champions +1|+0 and deal 1 to the enemy "
+     "Nexus (twice each round).",
+     [ab("card_created", [buff("ally_champions", 1, 0), dmg("enemy_nexus", 1)], per_round=2)])
+# Orla: her own card makes the Iron Edges.
+star("base:star_orla_6", "Proving Strike", "When you equip an ally, grant it Overwhelm and Tough, and it proves the "
+     "blade at once: it deals damage equal to its Power to the weakest enemy (twice each round).",
+     [ab("ally_equipped", [grant("event_unit", "overwhelm"), grant("event_unit", "tough")]),
+      ab("ally_equipped", [dmg("weakest_enemy", {"stat": "power", "of": "event_unit"})], [cmp(N("enemies"), ">=", 1)],
+         per_round=2)])
+# Tamsin: her levelled forms make Ticking Shards when she casts.
+star("base:star_tamsin_3", "Wind-Up III", "Game Start: Count 2 spells toward Tamsin's level-up and create a Ticking "
+     "Shard in hand. The first spell you cast each round draws 1.",
+     [ab("game_start", [counter("spells_cast", 2), create("base:ticking_shard")]),
+      ab("spell_cast", [draw(1)], per_round=1)])
+# Juniper: one Spare Cog star (the 1-star, replaced by the 3-star).
+star("expansion1:star_juniper_2", "Oiled Gears", "Game Start: Gain 1 mana gem and add 1 Flurry.",
+     [gem_game_start(counter("flurries", 1))])
+star("expansion1:star_juniper_6", "Perpetual Motion", "When you play your 4th card in a round, refill 2 mana and grant "
+     "your allies +1|+1 (once a round). The clock never winds down.",
+     [ab("card_played", [op("refill_mana", amount=2), buff("all_allies", 1, 1)],
+         [cmp(C("cards_played_round"), ">=", 4)], per_round=1)])
+# Severine and Wynn: the 2-star no longer repeats the 1-/3-star card.
+star("expansion1:star_severine_2", "Fine Print", "Game Start: Gain 1 mana gem. The first time an ally dies each round, "
+     "the debt is collected: deal 1 to the enemy Nexus.",
+     [gem_game_start(), ab("ally_dies", [dmg("enemy_nexus", 1)], per_round=1)])
+star("expansion1:star_wynn_2", "Pocket Dice", "Game Start: Gain 1 mana gem. The first time you play a card each round, "
+     "heal your Nexus 1.", [gem_game_start(), ab("card_played", [heal("own_nexus", 1)], per_round=1)])
+
+# Skarn: a capstone worth the climb.
+star("base:star_skarn_6", "Junk to Treasure", "When you discard a unit, it crawls out of the heap: summon a copy of it "
+     "(once a round). When you discard a spell, the costliest card in your hand costs 1 less (twice a round).",
+     [ab("card_discarded", [op("summon_copy")], [{"type": "event_card_type", "card_type": "unit"}], per_round=1),
+      ab("card_discarded", [op("reduce_cost", cards="costliest_hand_card", amount=1)],
+         [{"type": "event_card_type", "card_type": "spell"}], per_round=2)])
+# Dagny: the second charge hits like the first.
+star("expansion1:star_dagny_6", "Endless Charge", "When an ally attacks in your second attack of a round, grant it "
+     "+2|+1 and Overwhelm. The first time an ally strikes the enemy Nexus each round, add 1 Gallop.",
+     [ab("ally_attacks", [buff("event_unit", 2, 1), grant("event_unit", "overwhelm")],
+         [cmp(C("attacks_round"), ">=", 2)]),
+      ab("ally_strikes_nexus", [counter("gallops", 1)], per_round=1)])
+
+# Specimen V: the 4-star summons the Lab Drones, so the 2-star doesn't.
+star("base:star_specimen_v_2", "Spare Parts", "Game Start: Gain 1 mana gem. The first time an ally dies each round, "
+     "heal your Nexus 1.", [gem_game_start(), ab("ally_dies", [heal("own_nexus", 1)], per_round=1)])
+# Nell: the 6-star dives every Round Start, so the 5-star feeds on deaths instead.
+star("beyond:star_nell_5", "Carrion Feast", "When an enemy dies, grant your strongest ally +1|+0 (twice a round).",
+     [ab("enemy_dies", [buff("strongest_ally", 1, 0)], per_round=2)])
+
+ADD_GEM += ["expansion1:star_%s_2" % k for k in ("gilda", "peregrine", "agathe", "dorrit", "wenna", "corisande",
+                                                  "tessaly", "sabine", "kesh", "almer")]
 
 
 # ------------------------------------------------------------------------------------------------- apply

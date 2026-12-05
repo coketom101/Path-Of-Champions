@@ -173,7 +173,7 @@
       "id": "base:star_anselm_6",
       "name": "Full Tide",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +1|+1 for every 2 Returns you have (up to +3|+3). Round End: Create a Turning Tide in hand.",
+      "text": "When you summon an ally, grant it +1|+1 for every 2 Returns you have (up to +3|+3) and Elusive this round: the tide carries it past the guards.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -208,6 +208,12 @@
                 ]
               },
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "round"
             }
           ],
           "conditions": [
@@ -215,15 +221,6 @@
               "type": "counter_at_least",
               "counter": "returns",
               "value": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_end",
-          "effects": [
-            {
-              "op": "create",
-              "card": "base:turning_tide"
             }
           ]
         }

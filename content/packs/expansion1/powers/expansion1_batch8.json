@@ -24,8 +24,17 @@
       "id": "expansion1:star_kesh_2",
       "name": "Steady Rhythm",
       "rarity": "legendary",
-      "text": "When you play a card On the Beat, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When you play a card On the Beat, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_beat",
           "effects": [
@@ -147,8 +156,17 @@
       "id": "expansion1:star_almer_2",
       "name": "Mild Weather",
       "rarity": "legendary",
-      "text": "When the Wheel turns, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When the Wheel turns, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "season_turns",
           "effects": [
@@ -239,7 +257,7 @@
       "id": "expansion1:star_almer_6",
       "name": "Year-Keeper",
       "rarity": "legendary",
-      "text": "When the Wheel turns to Spring, grant your allies +1|+1.",
+      "text": "Every time the Wheel turns, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "season_turns",
@@ -250,12 +268,6 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "season_is",
-              "season": "spring"
             }
           ]
         }

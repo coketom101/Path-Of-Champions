@@ -306,3 +306,58 @@ func test_stars_rin_checkmate():
 	gm._settle()
 	check(gm.winner == 0, "6-star: 12 promotions is checkmate")
 	completed = true
+
+func test_stars_base_repeat_fixes():
+	var d = runner.bundled_db()
+	# Orla: an equipped ally proves the blade on the weakest enemy.
+	var gm = game(d, ["base:star_orla_6"])
+	var knight = put(gm, 0, "base:duelist")
+	var foe = put(gm, 1, "base:recruit")
+	check(play(gm, "base:iron_edge", knight["uid"]), "Iron Edge equipped")
+	gm._settle()
+	check(gm.find_unit(foe["uid"]) == null, "6-star: the equipped ally struck the weakest enemy")
+	check(gm.has_kw(knight, "overwhelm") and gm.has_kw(knight, "tough"), "6-star: Overwhelm and Tough")
+	check(count_in_hand(gm, "base:iron_edge") == 0, "6-star: no Iron Edge made")
+	# Hollis: landmarks refill mana at Round Start; no Waymarker Stone.
+	gm = game(d, ["base:star_hollis_6"])
+	check(play(gm, "base:waymarker_stone"), "landmark played")
+	gm._settle()
+	gm.players[0]["hand"] = []
+	runner.end_round(gm)
+	gm._settle()
+	check(count_in_hand(gm, "base:waymarker_stone") == 0, "6-star: no Waymarker Stone made")
+	# Skarn: a discarded unit crawls out of the heap.
+	gm = game(d, ["base:star_skarn_6"])
+	gm.players[0]["hand"] = ["base:duelist"]
+	gm.discard(0, 1)
+	gm._settle()
+	check(gm.players[0]["board"].any(func(u): return gm.db.base_of(u["card"]) == "base:duelist"), "6-star: the discarded unit was summoned")
+	completed = true
+
+func test_stars_expansion1_capstones():
+	var d = runner.bundled_db()
+	# Agathe: a bigger enemy board loses its weakest unit to you.
+	var gm = game(d, ["expansion1:star_agathe_6"])
+	var a = put(gm, 1, "base:recruit")
+	put(gm, 1, "base:duelist")
+	runner.end_round(gm)
+	gm._settle()
+	check(gm.players[0]["board"].any(func(u): return u["uid"] == a["uid"]), "6-star: the weakest enemy wandered over")
+	# Juniper: the 4th card refills 2 mana and grows everyone.
+	gm = game(d, ["expansion1:star_juniper_6"])
+	var ally = put(gm, 0, "base:duelist")
+	var pw = gm.power_of(ally)
+	for i in range(4):
+		check(play(gm, "base:recruit"), "card %d" % (i + 1))
+		gm._settle()
+	check(gm.power_of(ally) == pw + 1, "6-star: +1|+1 on the 4th card: " + str(gm.power_of(ally) - pw))
+	# Almer: every turn of the Wheel grows the team.
+	gm = game(d, ["expansion1:star_almer_6"])
+	ally = put(gm, 0, "base:duelist")
+	pw = gm.power_of(ally)
+	check(play(gm, "expansion1:turn_of_the_year"), "Turn of the Year")
+	if not gm.stack.is_empty():
+		gm.apply({"type": "pass", "player": 1})
+	gm._settle()
+	check(gm.power_of(ally) == pw + 1, "6-star: the Wheel started and the team grew: " + str(gm.power_of(ally) - pw))
+	completed = true

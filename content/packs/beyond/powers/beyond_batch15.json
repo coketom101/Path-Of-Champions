@@ -417,19 +417,24 @@
     },
     {
       "id": "beyond:star_nell_5",
-      "name": "Sharp Beaks",
+      "name": "Carrion Feast",
       "rarity": "legendary",
-      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "text": "When an enemy dies, grant your strongest ally +1|+0 (twice a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 1
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 2
+          }
         }
       ],
       "kind": "star_power",

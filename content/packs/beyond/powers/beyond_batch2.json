@@ -428,7 +428,7 @@
     },
     {
       "id": "beyond:star_rin_6",
-      "name": "Checkmate",
+      "name": "Endgame",
       "rarity": "legendary",
       "text": "When an ally strikes the enemy Nexus, deal 1 more to it. Once your units have promoted 12 times, you win.",
       "abilities": [
@@ -447,7 +447,7 @@
           "effects": [
             {
               "op": "win_game",
-              "reason": "checkmate"
+              "reason": "the endgame is won"
             }
           ],
           "conditions": [
