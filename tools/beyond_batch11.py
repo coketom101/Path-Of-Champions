@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 11: the last three champions for Hikari Academy (ten in all, Thomas 2026-12-05).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch11.json. No engine changes.
 
   Ayame Kurosawa, Head of Discipline (Detention: a harmful keyword; at Round Start the unit is Stunned and loses it).

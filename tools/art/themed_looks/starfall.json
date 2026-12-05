@@ -1,0 +1,169 @@
+{
+ "region": "The Starfall",
+ "style": "paint",
+ "theme": "alien science-fantasy theme, wreckage of a crashed sky-ship, eerie bioluminescent teal and violet glow, strange original alien biology",
+ "champions": {
+  "ixa": {
+   "look": "an original alien signal-keeper, a small wiry female alien with slate-blue skin, wide amber eyes, one large fan-shaped ear frill that glows softly and a scarred stub where the other was torn away, wearing a scorched pilot's harness strung with shards of green crater glass",
+   "forms": {
+    "ixa": "crouching on the rim of a glassy impact crater at night with one hand cupped to her glowing ear frill, a thin spire of crater glass humming with light beside her, a burning sky-ship wreck far behind",
+    "ixa_2": "standing with arms raised among three tall humming glass spires whose light joins into one beam into the night sky, her ear frill blazing, an armoured sentinel descending in the beam",
+    "ixa_3": "floating above the crater wrapped in rings of starlight, her skin shot through with glowing glass veins, a colossal ark-ship lowering through the clouds above her like a second moon"
+   }
+  },
+  "quorra": {
+   "look": "an original alien archivist, a tall slender female alien with smooth pearl-grey skin faintly banded in violet, a long swept-back head crest like a nautilus shell, four small calm glowing teal eyes and long three-fingered hands, wearing a high-collared robe of dark iridescent scale-cloth hung with brass specimen tags",
+   "forms": {
+    "quorra": "holding up a small glass sphere with a tiny armoured knight floating inside it, in the dim silent hull of a sky-ship lined with softly glowing specimen jars",
+    "quorra_2": "walking down an endless gallery of tall glass cylinders each holding a sleeping warrior or beast, a tractor beam of pale light lifting a new specimen into place at her gesture",
+    "quorra_3": "enthroned at the centre of a vast spherical vault whose every wall is specimen jars glowing like stars, dozens of small glass spheres orbiting her raised hands"
+   }
+  },
+  "nnel": {
+   "look": "an original alien colony creature, a hunched many-limbed being of overlapping chitin plates in mottled green and bone-white, a cluster of mismatched glowing yellow eyes, small new claws and feelers budding from its shoulders, tiny larvae clinging to its back",
+   "forms": {
+    "nnel": "rising out of a shattered glass containment jar in a steaming hollow, proudly cradling a handful of wriggling larvae in two of its claws",
+    "nnel_2": "towering over a brood pool with a dozen snapping mouths opening along its arms and chest, its children swarming and changing shape around its feet",
+    "nnel_3": "a vast ever-shifting mass of shells, wings, claws and eyes filling a cavern, new limbs unfolding as others dissolve, a whole changing swarm pouring from it"
+   }
+  },
+  "seskra": {
+   "look": "an original alien gardener, a willowy female alien with bark-brown skin, a crown of pale root-like tendrils instead of hair, soft green glowing eyes and long gentle fingers, wearing a mossy gardener's apron hung with glowing seed pods",
+   "forms": {
+    "seskra": "kneeling in ash-grey soil pressing a glowing seed into the ground with a small smile, pale sprouts with tiny legs already hatching around her, broken greenhouse ribs of a sky-ship behind",
+    "seskra_2": "standing with arms spread as a swarm of small skittering seed-creatures pours from her apron, glowing vines sprouting from the armour of fallen soldiers around her",
+    "seskra_3": "half merged with an enormous luminous alien tree that grows through the hull of the wrecked sky-ship, her tendrils become branches, a whole glowing garden spreading over a battlefield"
+   }
+  },
+  "velorrun": {
+   "look": "an original alien being that is a walking fold in space, a tall faceless humanoid silhouette of pure black edged with a bright ring of bent orange and blue light, stars and landscape warping around its outline, small stones orbiting it",
+   "forms": {
+    "velorrun": "striding slowly across a cracked plain at night, the ground bending toward its feet, a soldier in front of it bowed to his knees by invisible weight",
+    "velorrun_2": "looming huge with a blazing ring of light around its black body, shattered armour and broken spears spiralling into it, two moons stretched into arcs behind",
+    "velorrun_3": "a colossal black figure filling the sky itself, the whole horizon and its stars folded and curved around it like cloth, tiny armies collapsing below"
+   }
+  },
+  "oxx": {
+   "look": "an original alien star-eater, a great drifting creature like a deep-sea ray made of dark smoke-black flesh, a wide lipless mouth with an ember-orange glow deep in its throat, a scatter of tiny hungry white eyes and trailing shadow fins",
+   "forms": {
+    "oxx": "hovering patiently behind a line of marching soldiers at dusk, drinking thin streams of blue light that drift up from their unused magic",
+    "oxx_2": "swollen huge with a small blazing sun visible through the skin of its belly, jaws wide as it swallows a river of blue and gold light",
+    "oxx_3": "an immense shadow blotting out the sky above a battlefield, a dying star caught between its jaws, every light below bending toward its mouth"
+   }
+  },
+  "kessa": {
+   "look": "an original alien vat-keeper, a slim female alien with pale mint-green translucent skin, large dark almond eyes, a smooth bald head marked with a small glowing number nine sigil of dots, wearing a white ribbed lab smock with coiled tubes and vials at her belt",
+   "forms": {
+    "kessa": "standing between two tall glowing growth vats, a perfect copy of herself stepping out of one still dripping, both tilting their heads the same way",
+    "kessa_2": "walking down a long hall of glowing vats with a dozen identical copies of herself and of armoured soldiers following in neat rows behind her",
+    "kessa_3": "at the centre of a vast ring-shaped vat hall, hundreds of identical copies of herself stretching away in every direction, all raising one hand in perfect unison"
+   }
+  },
+  "ulshen": {
+   "look": "an original alien scholar, a very tall thin alien with smooth ash-grey skin, a long narrow head, large unblinking pale silver eyes and no visible mouth, long delicate hands folded politely, wearing a plain dark floor-length mantle with a single glowing shell pendant",
+   "forms": {
+    "ulshen": "leaning forward to study a frightened knight very closely, a small floating probe projecting a glowing blue wireframe copy of the knight between them",
+    "ulshen_2": "standing calmly in a dark ship's chamber surrounded by perfect translucent blue copies of warriors and beasts, each labelled with a floating glyph",
+    "ulshen_3": "seated in the air at the heart of an immense archive of light, endless glowing copies of creatures from many worlds spiralling up around it into darkness"
+   }
+  },
+  "vrell": {
+   "look": "an original alien hive-mind avatar, a tall insectoid figure built from hundreds of interlocked amber-and-black drones, a faceted head of many small glowing gold eyes, four thin arms, wings of overlapping drone bodies, honeycomb patterns across its chest",
+   "forms": {
+    "vrell": "standing in a waxy alien comb tunnel as drones crawl in and out of its body, one arm reaching out to catch the golden glow rising from a fallen drone",
+    "vrell_2": "risen higher on a throne of living comb, its head now a great cluster of a thousand glowing eyes, streams of drones orbiting it in formation",
+    "vrell_3": "a towering swarm-giant whose body trails away into an endless honeycomb sky, countless drones pouring out across a battlefield in golden rivers"
+   }
+  },
+  "aunee": {
+   "look": "an original alien guide of light, a serene androgynous alien with luminous pearl-white skin, a smooth featureless face with two soft golden eyes, a floating halo of small bright shards behind the head, slender body wrapped in drifting translucent veils",
+   "forms": {
+    "aunee": "walking barefoot across dark water that glows where it steps, gently lifting the chin of a kneeling soldier whose outline starts to shine",
+    "aunee_2": "holding up a lantern of pure light on a dark shore, a line of shining pilgrims rising slowly into the air behind it",
+    "aunee_3": "a vast radiant figure dissolving into the night sky, its veils become rivers of stars, tiny glowing warriors ascending through it toward the light"
+   }
+  }
+ },
+ "cards": {
+  "ark_sentinel": "a tall alien war-construct of dark ribbed metal and green crater glass with a single glowing teal eye-slit, standing guard with a heavy shield arm in a column of descending light",
+  "ark_herald": "a colossal alien war-machine like a walking cathedral of black metal and glowing green glass stepping down out of the clouds, tiny soldiers fleeing beneath its legs",
+  "signal_spire": "a slender twisting spire of fused green crater glass rising from a scorched crater at night, a pulse of light running up it into the stars",
+  "descent_beacon": "a great ring of standing glass pylons on a hilltop projecting a blinding column of light into storm clouds, the shadow of a huge ship circling above",
+  "listening_drone": "a small hovering alien drone shaped like a metal seed pod with a wide glowing dish ear and three dangling antennae, drifting over glassy rocks",
+  "tuning_shard": "an alien hand striking a splinter of green crater glass like a tuning fork, rings of visible sound and light spreading from it",
+  "starwake_choir": "three robed aliens with glowing throat sacs singing upward in a crater, beams of starlight answering from the night sky",
+  "starlight_relay": "a chain of small floating mirrors of alien metal passing a beam of starlight from one to the next across a dark valley",
+  "call_from_above": "a huge beam of pale light stabbing down from a hidden ship through the clouds onto a glass spire, dust and stones lifting into the air",
+  "hull_drone": "a small round alien drone of dark iridescent metal with one teal eye and a dangling collecting claw, floating down a ship's corridor",
+  "tractor_saucer": "a squat alien saucer craft of dark ribbed metal hovering low over a night field, a pale teal tractor beam lifting a startled armoured soldier off the ground, three glowing portholes",
+  "specimen_jar": "a tall sealed glass jar with brass fittings and a neat tag, a tiny furious knight trapped floating inside in pale blue fluid",
+  "probe_technician": "a short four-armed alien technician in a grey smock holding thin glowing instruments, examining a floating helmet under a cone of light",
+  "study_chamber": "a round alien laboratory chamber with an examination slab under a ring of hovering lights and walls of softly glowing specimen jars",
+  "collectors_beam": "two wide beams of teal light dragging a pair of struggling soldiers up into the open belly of a vast dark ship overhead",
+  "spore_larva": "a plump pale alien grub with stubby legs and a ring of tiny glowing spots, rearing up on a wet rock, small new feelers budding from its back",
+  "gene_weaver": "a spindly six-limbed alien weaving glowing strands of living thread between its fingers, reshaping the shell of a smaller creature in front of it",
+  "rapid_evolution": "an alien creature caught mid-change, one side soft and small, the other bursting into armour plates, spines and a great claw, green light flaring",
+  "hive_sire": "a massive armoured alien brood-father with a ridged crest and four heavy arms, glowing spores drifting off its shoulders onto smaller creatures around it",
+  "adaptive_carapace": "thick overlapping plates of glistening chitin growing over a creature's back in seconds, deflecting a sword blow in a shower of sparks",
+  "brood_pool": "a steaming pool of glowing green fluid in a dark hollow, half-formed creatures with new limbs climbing out over its rim",
+  "final_form_serum": "a clawed alien hand crushing a glass vial of blazing violet fluid, the liquid racing up its arm in glowing veins",
+  "skitterling": "a tiny quick alien seedling creature with a sprout body, thorn legs and one glowing green eye, scuttling over ash-grey soil",
+  "seed_spitter": "a squat plant-like alien with a bulbous pod head, cheeks puffed, spitting a glowing seed across a battlefield",
+  "spore_lance": "a long thorned spear of living wood trailing glowing spores as it strikes a soldier's breastplate, small roots already spreading from the hit",
+  "brood_gardener": "a stooped alien gardener with root-like tendrils and a watering vessel, tending pale sprouts that grow from an abandoned suit of armour",
+  "host_carrier": "a lumbering beast of burden with a swollen back covered in glowing seed pods ready to burst, trudging through fog",
+  "hatching_ground": "a field of ash-grey soil dotted with glowing cracked seed pods, small skittering creatures emerging, ribs of a wrecked greenhouse ship above",
+  "spore_tide": "a rolling wave of glowing green spores sweeping across a line of soldiers, tiny sprouts taking root in every shield and helm",
+  "graviton_sentry": "a hovering alien sentry of black metal rings turning around a small dark core, stones and dust pulled into orbit around it",
+  "orbiting_debris": "a slowly turning cluster of broken rock and twisted hull plates held together in mid-air by an invisible pull, faint orange light at its centre",
+  "event_horizon": "a perfect black sphere ringed with bent orange light hanging over a battlefield, a soldier's sword and shield stretching toward it",
+  "tidal_lurker": "a heavy eyeless alien beast with dark tidal-wave shaped armour plates, the ground cracking and sagging under it as it braces to block",
+  "accretion_ring": "a vast glowing ring of dust and fire turning in the night sky above a ruined plain, everything below leaning toward it",
+  "singularity": "a blinding point of light at the centre of a spiral of darkness swallowing a whole battlefield, soldiers and banners stretched thin as they fall inward",
+  "void_larva": "a small smoke-black alien grub with a faint ember glow in its belly and tiny white eyes, nibbling at a drifting mote of blue light",
+  "cosmic_grazer": "a broad gentle alien creature like a floating manta of dark flesh, grazing on drifting streams of blue light above a night plain",
+  "hold_the_feast": "an alien claw closing gently over a glowing blue orb to save it for later, more orbs waiting on a dark table",
+  "starving_maw": "a huge gaunt shadow-beast that is almost all jaws, ember light pouring from its throat as it lunges, ribs showing through smoke-dark skin",
+  "dying_star": "a swollen red dying star low over an alien horizon, long streamers of its light being drawn down into dark shapes on the ground",
+  "devour_a_star": "enormous shadowy jaws closing around a small blazing sun in the black of space, light bursting between the teeth",
+  "vat_tender": "a small mint-green alien worker in a white smock adjusting a valve on a glowing vat with a long tool, a half-grown shape floating inside",
+  "vat_tender_clone": "a faintly translucent dripping copy of a small mint-green alien worker in a white smock stepping out of an open vat, glowing fluid running off it",
+  "gene_sculptor": "a calm alien scientist with long thin fingers shaping a floating strand of glowing code like clay, a translucent figure forming beneath its hands",
+  "growth_serum": "a glass syringe of bright green fluid being pressed into a tube, a small creature in the vat beyond swelling with sudden muscle",
+  "prime_specimen": "a towering perfect alien warrior with smooth pale armour-like skin and a calm blank face, standing in front of its opened vat, cables falling away",
+  "prime_specimen_clone": "a translucent flickering copy of a towering pale alien warrior, half-finished with light showing through its chest, stepping forward through vat mist",
+  "cloning_vats": "a long vaulted hall lined with rows of tall glowing green vats, identical shadowy figures floating in each one",
+  "the_hundredfold": "a hundred vat lids opening at once in a vast hall, rows of identical soldiers stepping out together through rolling mist",
+  "probe_drone": "a tiny silver teardrop-shaped drone with a single blue lens hovering close to a sleeping soldier's face, scanning it with a thin line of light",
+  "sample_capsule": "a sealed crystal capsule held in long grey fingers, a tiny perfect glowing copy of a warhorse turning slowly inside it",
+  "xenologist": "a thin grey alien scholar holding a floating slate of glowing notes, calmly sketching a snarling beast that stands frozen in a cone of light",
+  "grey_attendant": "a tall silent grey alien attendant with large silver eyes in a plain dark mantle, standing with hands folded, a faint blue copy of itself beside it",
+  "archive_of_worlds": "an immense dark library hall inside a ship where the shelves hold glowing miniature worlds and creatures instead of books",
+  "total_comprehension": "a giant silver eye of light opening above a battlefield, every soldier below outlined in glowing blue diagram lines",
+  "spine_drone": "a sleek wasp-like alien drone with amber-and-black plates and a long barbed tail spine, darting forward with blurred wings",
+  "carapace_drone": "a squat beetle-like alien drone with a thick domed amber shell and honeycomb markings, braced low behind its armour",
+  "leech_drone": "a thin mosquito-like alien drone with a long needle mouth and a translucent abdomen glowing red, hovering over a fallen soldier",
+  "brute_drone": "a hulking stag-beetle-like alien drone with heavy black mandibles and amber armour, charging through a broken shield wall",
+  "pheromone_call": "a plume of glowing golden mist rising from an alien queen's raised hand, drones turning in mid-air to follow it",
+  "brood_spire": "a towering twisted spire of wax and resin riddled with glowing honeycomb cells, drones streaming from its openings at dusk",
+  "swarm_mind": "thousands of drones flying in one vast spiral pattern that forms the shape of a single great eye in the sky",
+  "star_acolyte": "a small slender alien novice with pearl skin and a single shard of light floating above its head, hands pressed together, eyes closed",
+  "lift_up": "a shining hand reaching down from above to pull a kneeling armoured soldier to his feet, light spreading through his armour",
+  "radiant_pilgrim": "a robed alien pilgrim with softly glowing skin walking a dark road with a staff, each footprint behind it left shining",
+  "choir_of_light": "a floating circle of veiled luminous aliens singing with open arms, beams of gold light falling on warriors below",
+  "pillar_of_dawn": "a single enormous pillar of white-gold light standing on a dark shoreline, reaching from the water up beyond the stars",
+  "apotheosis": "an armoured warrior rising off the ground with arms spread, body turning to pure light, armour falling away below in pieces"
+ },
+ "relics": {
+  "relic_crater_glass": "a jagged shard of green crater glass humming with starlight, fine rings of sound rippling from it",
+  "relic_silent_hull_key": "a long alien key of dark iridescent metal with a glowing teal crystal bow and tiny brass specimen tags tied to it",
+  "relic_brood_seed_vial": "a cracked glass vial holding a wriggling glowing green larva in fluid, sealed with wax",
+  "relic_seed_vault_key": "a key grown from living thorned wood with a glowing seed pod set in its handle",
+  "relic_lodestone_heart": "a heart-shaped lump of black lodestone with iron filings and tiny pebbles orbiting it, a thin ring of orange light around it",
+  "relic_ember_of_ennu": "a small ember of a dead sun burning inside a cage of dark alien bone",
+  "relic_ninth_vial": "a slim laboratory vial of mint-green glowing fluid marked with nine small dots, held in a silver clasp",
+  "relic_listening_shell": "a smooth spiral alien seashell of silver-grey with faint blue light pulsing from its opening",
+  "relic_queens_comb": "a piece of golden honeycomb shaped like an ornate hair comb, one drone resting on it, dripping glowing amber",
+  "relic_halo_shard": "a single curved shard of white-gold light like a piece of a broken halo, floating above a dark cloth"
+ }
+}

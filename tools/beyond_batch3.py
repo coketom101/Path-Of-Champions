@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 3: a fourth themed set, The Ashfall Frontier (gunslingers, marshals and travelling peddlers of the
-ash plains beyond the mountains). All original characters; public-domain museum art only (tools/art/beyond_art.py).
+ash plains beyond the mountains). All original characters; themed AI art (tools/art/themed_looks/).
 Builds on tools/beyond_batch1.py (helpers and champion package) and writes content/packs/beyond/<kind>/beyond_batch3.json.
 No engine changes: Rounds is a stacking pack keyword (spend_stacks), Bounty a harmful one, Tonics are created spell tokens.
 

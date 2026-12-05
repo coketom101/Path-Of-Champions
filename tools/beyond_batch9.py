@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 9: the last three champions for The Moonward Isles (it reaches ten, Thomas 2026-12-05).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch9.json. No engine changes.
 
   Tsubaki, the Fox Bride (Foxfire: a harmful stacking keyword; at Round End the unit burns for each Foxfire).

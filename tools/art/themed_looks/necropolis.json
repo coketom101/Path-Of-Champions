@@ -1,0 +1,171 @@
+{
+ "region": "The Gilded Necropolis",
+ "style": "paint",
+ "theme": "ancient desert tomb-kingdom theme of an invented culture, gold and lapis lazuli, sandstone colossi and torchlit burial halls",
+ "object_theme": "ancient desert tomb-kingdom theme, gold and lapis lazuli",
+ "champions": {
+  "mereku": {
+   "look": "a solemn embalmer priestess in her fifties with deep brown skin, a shaved head, kohl-lined eyes and steady careful hands stained with resin, wearing a pleated white linen robe, a broad collar of turquoise beads and a leather belt of bronze tools",
+   "forms": {
+    "mereku": "lifting the gilded lid from a stone jar in a lamp-lit embalming hall, a soft golden glow rising from inside it, shelves of sealed jars behind her",
+    "mereku_2": "walking a long vault lined floor to ceiling with thousands of sealed stone jars, three of them floating open beside her and pouring golden light",
+    "mereku_3": "standing with arms crossed over her chest before a great sealed tomb door, a ring of open jars orbiting her, wrapped in a shroud of golden light, eyes closed in perfect calm"
+   }
+  },
+  "ashenti": {
+   "look": "a lean undead desert wanderer, a woman with weathered grey-bronze skin like dry leather, burning pale-gold eyes and long sand-coloured hair whipping in the wind, wrapped in tattered ochre and indigo desert robes and loose aged linen strips, a sand-filled glass amulet at her throat",
+   "forms": {
+    "ashenti": "walking over the crest of a dune with a small sandstorm coiling around her like a cloak, footprints vanishing behind her",
+    "ashenti_2": "standing in the eye of a whirling sandstorm with one hand outstretched, a soldier before her ageing and withering in the blown sand",
+    "ashenti_3": "risen into the air as the heart of a colossal sandstorm that swallows the horizon, her robes and hair become the storm itself, only her burning eyes clear"
+   }
+  },
+  "nebkhet": {
+   "look": "a strong practical master builder woman in her forties with warm brown skin, muscular arms dusted with stone powder, black hair in tight braids tied back with a headband, wearing a short linen work tunic with a leather apron, a mallet in hand and a plumb line at her belt",
+   "forms": {
+    "nebkhet": "sighting along her plumb line beside a half-carved guardian statue in a sunlit quarry, chisels and blocks around her",
+    "nebkhet_2": "directing with a raised mallet as an obelisk is hauled upright on ropes, rows of finished statues lining an avenue behind her",
+    "nebkhet_3": "standing on a high scaffold above a whole city of tombs, pylons and colossi she has raised, the statues' eyes glowing blue as they turn their heads toward her"
+   }
+  },
+  "saphiri": {
+   "look": "a radiant sun priestess in her sixties with dark bronze skin, bright eyes and silver hair in many thin braids capped with gold, wearing white and saffron pleated robes, a pectoral shaped like a rayed sun disc and gold arm bands",
+   "forms": {
+    "saphiri": "raising both hands at the top of temple steps to greet the first sliver of sunrise, a small flame of sunlight cupped in her palms",
+    "saphiri_2": "singing with arms wide on the temple roof as the rising sun pours a beam of gold straight through a stone gateway onto her",
+    "saphiri_3": "standing with a blazing ring of sunfire floating like a crown above her head, both hands full of white-gold fire, the noon sun directly behind her"
+   }
+  },
+  "hekau": {
+   "look": "an ancient living sphinx guardian with the powerful body of a lioness, great folded falcon wings and the calm face of a wise woman with blue-inlaid eyes, wearing a striped gold and lapis headcloth and a jewelled collar",
+   "forms": {
+    "hekau": "lying before a towering stone gate with one paw raised, looking down at a small nervous traveller, a faint glowing question-shaped glyph of light between them",
+    "hekau_2": "risen to her feet before the gate with wings half open and eyes blazing blue, travellers behind her turned to sandstone statues mid-step",
+    "hekau_3": "seated huge and serene above the gate with wings spread across the starry sky, an avenue of petrified challengers stretching away below her"
+   }
+  },
+  "ourin": {
+   "look": "a thin patient night-priest in his seventies with deep brown skin, a shaved head, a long narrow white beard and star tattoos on his arms, wearing midnight-blue robes sewn with silver stars and carrying a tall sand-glass on a staff",
+   "forms": {
+    "ourin": "watching sand fall through the glass on his staff beside a dripping stone water clock in a starlit temple court",
+    "ourin_2": "counting on his fingers beneath a ceiling painted with stars, a dozen hourglasses of different sizes floating around him, all running together",
+    "ourin_3": "turning his great sand-glass over with both hands on a temple roof at midnight, an avalanche of glowing sand pouring from the sky itself onto a battlefield below"
+   }
+  },
+  "abaket": {
+   "look": "a graceful sharp-eyed temple keeper woman in her thirties with golden-brown skin, green cat-like eyes lined in kohl and black hair in a long plait with gold rings, wearing a fitted dark green linen dress with a gold cat-head collar, several cats winding round her ankles",
+   "forms": {
+    "abaket": "kneeling in a temple courtyard at dawn feeding a crowd of cats from a bowl, one sleek black cat on her shoulder staring at the viewer",
+    "abaket_2": "walking through the necropolis at night with dozens of cats padding beside her, every pair of eyes glowing green in the dark",
+    "abaket_3": "striding forward with a great golden lioness of light overlaid on her body like a spirit, claws of light on her hands, a tide of temple cats and lions charging with her"
+   }
+  },
+  "teremun": {
+   "look": "a thin elegant elderly court vizier with light brown skin, a long clever face, a braided false beard and heavy-lidded calculating eyes, wearing a tall white linen robe with a gold-striped sash, a broad jewelled collar, and holding a long papyrus ledger and a reed pen",
+   "forms": {
+    "teremun": "making a single neat mark in his ledger in a pillared hall stacked with scrolls, a small oil lamp in front of him going out by itself",
+    "teremun_2": "seated on a dais with scales in front of him as scribes pile tribute at his feet, a row of lamps along the wall guttering one by one",
+    "teremun_3": "standing with his ledger unrolled like a road across the floor of a vast treasury hall, glowing blue gems of light flying out of the dark into his open hand, his enemies' lamps all dark"
+   }
+  },
+  "nefrekka": {
+   "look": "a regal undead queen, tall and gaunt with bronze skin partly wrapped in fine gold-threaded linen bandages, glowing amber eyes, a tall gold and lapis crown shaped like folded falcon wings and a broad jewelled collar",
+   "forms": {
+    "nefrekka": "stepping out of an upright painted sarcophagus in a torchlit burial hall, loose linen wrappings drifting around her like ribbons",
+    "nefrekka_2": "standing with one hand raised as glowing linen bandages fly from her fingers and wrap a rank of kneeling soldiers, their eyes lighting amber",
+    "nefrekka_3": "enthroned on a golden seat before rows of painted tomb doors, a whole army of wrapped undying soldiers standing at attention in the valley below, her crown blazing"
+   }
+  },
+  "takharu": {
+   "look": "an original beetle-priest being, a broad-shouldered humanoid with an iridescent blue-green scarab carapace for a back and shoulders, a dark bronze human face with gold-flecked eyes, a headdress with a small sun disc, and layered linen kilt, small scarabs crawling over his arms",
+   "forms": {
+    "takharu": "kneeling at the mouth of a burrow beneath a great gate at dawn, letting a line of glowing scarabs walk out over his open hands into the light",
+    "takharu_2": "standing with wing cases half open and gauzy wings showing, a great spiral of flying scarabs circling up from the sand around him into the sunrise",
+    "takharu_3": "risen on glittering wings above the sun gate with a blazing disc of sunlight held between his hands, an endless golden swarm of scarabs pouring out of the dunes"
+   }
+  }
+ },
+ "cards": {
+  "canopic_jar": "a carved alabaster jar with a gilded lid shaped like a stylised falcon head, a warm golden glow leaking from under the lid",
+  "embalmer_apprentice": "a young shaven-headed apprentice in a linen kilt carefully carrying a tray of resin pots and linen rolls",
+  "jackal_priest": "a tall priest in a black-and-gold jackal mask and a white pleated kilt holding a curved bronze blade and a jar, torchlight behind",
+  "natron_salts": "hands pouring glittering white salt crystals from a clay bowl over folded linen, a faint golden shimmer rising",
+  "tomb_guard": "a stern guard with a tall hide shield, bronze spear and striped headcloth standing before a sealed tomb door",
+  "mummified_bull": "a huge bull wrapped in aged linen bandages with gilded horns and a sun disc between them, eyes glowing gold, charging down a tomb corridor",
+  "embalming_house": "a lamp-lit stone embalming hall with stone tables, hanging linen, shelves of jars and incense smoke",
+  "the_long_preparation": "priests wrapping a great still figure in long strips of linen by lamplight, two glowing jars set at its feet",
+  "sand_wraith": "a thin ghostly figure made of drifting sand with hollow glowing eyes rising out of a dune",
+  "dune_stalker": "a lean hooded desert hunter crouched on a dune crest with a curved knife, sand streaming from his cloak",
+  "linen_wrap": "long strips of aged linen whipping out of the air and binding a warrior's sword arm tight",
+  "sandstorm_sorceress": "a veiled sorceress in ochre robes with arms raised, a spinning funnel of sand in each hand",
+  "desert_colossus": "a giant figure of packed sand and half-buried stone blocks heaving itself up out of the desert floor",
+  "whispering_dunes": "rolling moonlit dunes with thin streamers of sand lifting off every crest, half-buried ruins between them",
+  "the_great_sandstorm": "a towering wall of sand hundreds of feet high rolling over a line of tiny soldiers and standards",
+  "little_obelisk": "a waist-high carved sandstone obelisk with a gilded tip and glowing blue glyph lines, standing on a paved court",
+  "quarry_worker": "a muscular quarry worker with a headcloth and a copper pick hauling on a rope beside a great cut stone block",
+  "chisel_and_mallet": "a bronze chisel struck by a wooden mallet, cutting a glowing blue line into a sandstone surface",
+  "guardian_statue": "a seated sandstone guardian statue with a lion's head and hands on its knees, eyes glowing faint blue, at a tomb entrance",
+  "great_colossus": "an immense standing stone colossus of a crowned figure towering over temple pylons, cracks glowing blue, one foot stepping forward",
+  "avenue_of_sphinxes": "a long paved avenue lined on both sides with crouching stone sphinxes leading to a temple gate at sunset",
+  "raise_the_obelisk": "teams of workers hauling a great obelisk upright with ropes and ramps, its gilded tip catching the sun",
+  "sun_acolyte": "a young acolyte in a white kilt holding up a small polished bronze mirror to catch the dawn light",
+  "sunbeam": "a narrow beam of brilliant sunlight lancing down through a roof opening and scorching a shadowy figure",
+  "dawn_hymn": "a line of robed singers on temple steps facing a rising sun, golden light flowing over them",
+  "disc_bearer": "a proud temple attendant carrying a great polished golden disc on a pole, rays of reflected light fanning from it",
+  "noon_blaze": "a white-hot noon sun directly overhead pouring a column of fire onto a stone courtyard",
+  "sun_temple": "a tall pillared temple with a golden capstone facing the sunrise, long steps and flame bowls at its gate",
+  "blazing_zenith": "a huge white-gold sun disc at its highest point directly above a desert temple, a wide ring of fire spreading across the sky, heat shimmer over the sand, no eye",
+  "riddle_novice": "a young robed novice with a clay tablet and stylus sitting cross-legged at the paws of a huge statue, thinking hard",
+  "stone_sphinx": "a horse-sized stone sphinx with a calm human face and blue-inlaid eyes padding forward on stone paws",
+  "answer_wrongly": "a traveller frozen with his mouth open as sandstone creeps up over his body, a sphinx's shadow across him",
+  "temple_oracle": "a blindfolded oracle seated on a tripod stool above a bowl of smoking incense, glyphs of light drifting from the smoke",
+  "great_sphinx": "a colossal sandstone sphinx with a serene woman's face, glowing blue lapis-inlaid eyes and folded stone wings, crouched before a towering gate at twilight, a tiny traveller standing between its paws",
+  "hall_of_riddles": "a vast pillared hall whose walls are covered in glowing blue carved glyphs, a single lamp burning at its centre",
+  "the_last_riddle": "a sphinx's enormous face filling the view, eyes blazing blue, lips parted to speak, glyphs of light spilling out",
+  "hour_watcher": "a quiet robed temple servant sitting beside a small sand-glass at night, marking a tally on a wall",
+  "water_clock_keeper": "an attendant filling a tall carved stone water clock from a jug, drops falling in a glowing thread",
+  "turn_the_glass": "an old hand turning over a large sand-glass, the sand inside glowing as it starts to fall",
+  "night_priest": "a stern priest in midnight-blue robes sewn with silver stars holding a star-tipped staff under a night sky",
+  "star_barge_rower": "a strong rower in a gilded reed boat gliding across a river of stars in the night sky, oar trailing light",
+  "hall_of_hours": "a circular temple hall with twelve tall alcoves each holding a great sand-glass, a starry ceiling above",
+  "the_twelfth_hour": "the last grains falling through a huge sand-glass as midnight stars blaze and a wave of glowing sand bursts outward",
+  "temple_kitten": "a small sandy-coloured kitten with huge green eyes and a tiny gold collar crouched to pounce on a temple step",
+  "sand_cat": "a sleek pale desert cat with wide ears sprinting low across moonlit sand",
+  "nine_lives": "a cat landing lightly on its feet from a great height, eight faint ghostly outlines of itself trailing behind",
+  "bronze_cat": "a living statue cat of dark polished bronze with gold earrings and glowing green eyes, seated upright and alert on a plinth",
+  "great_lioness": "a huge tawny lioness with a jewelled collar leaping with claws out, temple columns behind",
+  "cat_shrine": "a small pillared shrine crowded with cat statues and dozens of real cats lounging on its steps in evening light",
+  "the_night_hunt": "many pairs of glowing green cat eyes moving through dark tomb alleys under a crescent moon, a thief fleeing ahead",
+  "tax_collector": "a stout official with a measuring rod and a sack of coin holding out his palm, two guards behind him",
+  "temple_scribe": "a seated cross-legged scribe with a papyrus roll on his knees and a reed pen behind his ear, ink palette beside him",
+  "royal_decree": "a papyrus scroll with a heavy gold seal held aloft by a herald before a bowing crowd",
+  "seize_the_granary": "soldiers barring the doors of a great mud-brick granary with a beam, a glowing blue gem cracking in the foreground",
+  "falcon_warden": "a tall warden in a falcon-shaped helmet with a hunting falcon on his wrist and a long spear, standing on a wall",
+  "counting_house": "a pillared counting house with scribes at rows of low tables, scales, stacked coin and tally boards",
+  "the_great_levy": "long lines of people carrying jars, grain and treasure toward a palace gate as officials mark tablets",
+  "tomb_sphinx": "a small stone sphinx with a cracked face that has mended itself with gold, guarding a tomb niche, eyes glowing amber",
+  "shabti_servant": "a small blue glazed servant figurine come to life carrying a tiny hoe and basket, walking on a tomb floor",
+  "linen_wrappings": "glowing strips of fresh linen winding by themselves around a wounded warrior's chest",
+  "sarcophagus_bearer": "a giant silent bearer carrying a painted stone sarcophagus on his back with straps, torchlight on his bandaged arms",
+  "canopic_shrine": "a gilded shrine chest guarded by four small golden figures with outstretched arms, in a painted burial chamber",
+  "rite_of_the_open_mouth": "a priest touching a ritual bronze tool to the lips of an upright wrapped figure, golden breath flowing into it",
+  "sacred_scarab": "an iridescent blue-green scarab beetle with a tiny glowing sun disc held between its front legs, on warm sand",
+  "beetle_priest": "a shaven-headed priest in a scarab-wing collar holding up a cupped handful of glowing beetles",
+  "dawn_of_wings": "two great scarabs taking flight out of the sand at sunrise with glittering wings spread",
+  "dune_matron": "a huge armoured mother scarab the size of an ox with a jewel-bright shell, smaller scarabs riding on her back",
+  "sunrise_burrow": "a round burrow mouth in a dune beneath a stone gate, a stream of glowing scarabs climbing out into the dawn",
+  "the_great_swarm": "a vast glittering cloud of flying scarabs darkening a golden sky over the necropolis"
+ },
+ "relics": {
+  "relic_jar_lid": "a gilded jar lid shaped like a stylised falcon head, a little golden light shining from beneath it",
+  "relic_sand_amulet": "a teardrop glass amulet filled with swirling pale sand on a leather cord",
+  "relic_plumb_line": "a bronze builder's plumb weight hanging on a cord from a small wooden frame, a thin blue line of light below it",
+  "relic_sun_disc": "a small polished gold disc with fine rays engraved round its rim, shining like a tiny sun",
+  "relic_riddle_tablet": "a small clay tablet carved with glowing blue invented glyphs and a sphinx's paw print",
+  "relic_water_clock": "a small carved alabaster water clock bowl with a single glowing drop falling from its spout",
+  "relic_cat_collar": "a gold cat collar set with turquoise and a tiny cat-head charm",
+  "relic_ledger_of_debts": "a rolled papyrus ledger tied with a gold-striped ribbon, a reed pen and a small unlit oil lamp beside it",
+  "relic_scarab_of_the_heart": "a carved green stone scarab amulet set in gold with a faint heartbeat of amber light",
+  "relic_winged_scarab": "a gold and lapis scarab brooch with wide inlaid wings spread, holding a small red sun stone"
+ }
+}

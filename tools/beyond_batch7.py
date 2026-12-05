@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 7: three more champions for The Starfall (it reaches ten, Thomas 2026-12-05).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch7.json. No engine changes.
 
   Ul-Shen, the Grey Envoy (Study: copies of enemy units come to your hand).

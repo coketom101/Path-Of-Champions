@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 6: three more champions for The Starfall (set 1 grows toward ten champions, Thomas 2026-12-05).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch6.json. No engine changes.
 
   Vel-Orrun, the Gravity Well (Crush: enemies lose Power for good; at 0 Power they collapse and die).

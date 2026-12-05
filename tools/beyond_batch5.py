@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 5: a sixth themed set, The Gilded Necropolis (a desert kingdom of tombs, tithes and scarabs).
-All original characters (no real gods or pharaohs); public-domain museum art only (tools/art/beyond_art.py). Builds on
+All original characters (no real gods or pharaohs); themed AI art (tools/art/themed_looks/). Builds on
 tools/beyond_batch1.py and writes content/packs/beyond/<kind>/beyond_batch5.json. Engine: ops tax and shatter_gem,
 trigger ally_refuses_death (Deathless).
 

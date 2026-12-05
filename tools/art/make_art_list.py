@@ -20,6 +20,11 @@ STYLE = ("rich painted dark fantasy illustration, digital oil painting, dramatic
 NEGATIVE = ("text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, "
             "blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head")
 
+# The anime-styled set (Hikari Academy in the Worlds Beyond pack) keeps the same lighting words with an anime finish.
+ANIME_STYLE = ("anime illustration in a polished painterly style, crisp clean line art, cel shading with soft painted gradients, "
+               "expressive anime faces, richly painted detailed background, dramatic rim lighting, deep shadows, "
+               "glowing magical accents, cinematic composition, high detail, no text")
+
 # Generate at a size the image models handle well; the game crops to fit, so any size works.
 SIZES = {"cards": "896x1152", "relics": "1024x1024", "powers": "1024x1024", "items": "1024x1024", "adventures": "1152x896"}
 SHOWN = {"cards": "card art (cropped to the card's art window, top part matters most)",
@@ -560,6 +565,48 @@ CHAMPION_LOOKS = {
                          "the guardian bathed in warm hearth light, shield glowing like the sun, villagers safe behind her"),
 }
 
+# Themed sets (Worlds Beyond): every card and relic has a hand-written subject in tools/art/themed_looks/<set>.json,
+# with the set's theme words and style ("paint" or "anime"). Ids there are written without the "beyond:" prefix.
+THEMED = {}        # card or relic id -> (prompt, what)
+THEMED_SETS = {}   # card or relic id -> region name
+THEMED_STYLES = {}  # champion key ("ixa") -> (object theme words, style words) of its set, for star power icons
+
+
+def _load_themed():
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "themed_looks")
+    if not os.path.isdir(folder):
+        return
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".json"):
+            continue
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            d = json.load(f)
+        prefix = d.get("prefix", "beyond:")
+        style = ANIME_STYLE if d.get("style") == "anime" else STYLE
+        # Objects (relic and power faces) drop the words about faces and backgrounds so no characters wander in.
+        object_style = style.replace("expressive anime faces, richly painted detailed background, ", "")
+        theme = d.get("theme", "")
+        for key, ch in d.get("champions", {}).items():
+            THEMED_STYLES[key] = (d.get("object_theme", ""), style)
+            for n, (cid, scene) in enumerate(ch["forms"].items()):
+                lead = ["", "ascended form: ", "final form, one single scene (not a before and after): "][min(n, 2)]
+                if ch.get("own_looks"):
+                    lead = ""
+                THEMED[prefix + cid] = (join("heroic character portrait of " + ch["look"], lead + scene, theme, style), "champion")
+                THEMED_SETS[prefix + cid] = d["region"]
+        for cid, subject in d.get("cards", {}).items():
+            THEMED[prefix + cid] = (join(subject, theme, style), "")
+            THEMED_SETS[prefix + cid] = d["region"]
+        for rid, subject in d.get("relics", {}).items():
+            THEMED[prefix + rid] = (join("fantasy object illustration of a relic: %s, centered on a dark background, intense glow, "
+                                         "object only, no people" % subject, d.get("object_theme", ""), object_style), "relic")
+            THEMED_SETS[prefix + rid] = d["region"]
+        for pid, subject in d.get("powers", {}).items():
+            THEMED[prefix + pid] = (join("fantasy object illustration of an emblem of a mystical power: %s, centered on a dark background, "
+                                         "object only, no people" % subject, d.get("object_theme", ""), object_style), "power")
+            THEMED_SETS[prefix + pid] = d["region"]
+
+
 KEYWORD_CUES = {
     "overwhelm": "massive and towering", "elusive": "shadowy and half-visible", "tough": "heavily armoured",
     "challenger": "in a dueling stance, pointing a weapon", "quick_attack": "lunging with swift motion",
@@ -640,6 +687,46 @@ def join(*parts):
     return ", ".join(p for p in parts if p)
 
 
+_load_themed()
+
+# Star power icons of the themed sets: the champion's emblem motif (themed_star_motifs.json), the power's name,
+# a cue from what it does and a rim that grows richer with the star number, so six icons of one champion differ.
+_MOTIF_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "themed_star_motifs.json")
+STAR_MOTIFS = json.load(open(_MOTIF_FILE, encoding="utf-8")) if os.path.exists(_MOTIF_FILE) else {}
+STAR_RIMS = {1: "a plain bronze rim, soft glow", 2: "a silver rim", 3: "a silver rim set with one gem, brighter glow",
+             4: "a gold rim", 5: "an ornate gold rim, radiant", 6: "a blazing legendary gold rim with rays"}
+STAR_CUES = {
+    "create": "new magic conjured from glowing motes", "summon": "a summoning circle opening beneath it",
+    "draw": "glowing pages swirling out", "heal": "bathed in warm healing light", "buff": "surging with empowering light",
+    "damage": "a searing bolt of magic striking outward", "grant_keyword": "a floating magical sigil above it",
+    "gain_mana": "a blue mana gem", "gain_spell_mana": "a blue mana gem", "refill_mana": "a fountain of blue mana",
+    "reduce_cost": "coins dissolving into light", "advance_countdown": "a clockwork dial spinning", "stun": "a thunderclap ring",
+    "capture": "a cage of light closing", "revive": "pale light rising from below", "rally": "a war horn sounding",
+    "drain": "crimson life energy flowing in", "frostbite": "creeping frost", "foresee": "a starlit scrying pool",
+    "kill": "a fatal strike of shadow", "add_counter": "tally marks of light", "add_stacks": "rising sparks of power",
+}
+
+
+def star_prompt(power, object_theme, style):
+    """The prompt for a themed champion's star power icon, or "" when the power is not one."""
+    pid = power["id"]
+    if power.get("kind") != "star_power" or ":star_" not in pid:
+        return ""
+    key, _, num = pid.split(":star_")[1].rpartition("_")
+    if key not in STAR_MOTIFS or not num.isdigit():
+        return ""
+    name = power["name"].rsplit(" ", 1)[0] if power["name"].split(" ")[-1] in ("I", "II", "III") else power["name"]
+    cue = ""
+    for op in ops_of(power.get("abilities", []), []):
+        if op in STAR_CUES:
+            cue = STAR_CUES[op]
+            break
+    object_style = style.replace("expressive anime faces, richly painted detailed background, ", "")
+    subject = "fantasy object illustration of an emblem of a mystical power called %s: %s" % (name.lower(), STAR_MOTIFS[key])
+    return join(subject, cue, STAR_RIMS.get(int(num), ""), "centered on a dark background, object only, no people", object_theme, object_style)
+
+
+
 def load(dir_path, kind):
     """<kind>.json, then every <kind>/*.json fragment in name order (the same files the game loads)."""
     paths = [os.path.join(dir_path, kind + ".json")]
@@ -676,6 +763,9 @@ def card_prompt(card, forms):
     motif = MOTIF_CUES.get(look.get("motif", ""), "")
     cues = ", ".join(KEYWORD_CUES[k] for k in card.get("keywords", []) if k in KEYWORD_CUES)
     t = card.get("type", "unit")
+    if card["id"] in THEMED:
+        prompt, what = THEMED[card["id"]]
+        return prompt, what or ("token" if card.get("token") else t)
     if card["id"] in forms:
         champ, n = forms[card["id"]]
         if card["id"] in FORM_LOOKS and champ not in CHAMPION_LOOKS:
@@ -725,6 +815,19 @@ def rows_for(pack_dir, prefix_note):
     for kind, label in (("relics", "a magical relic"), ("powers", "an emblem of a mystical power"), ("items", "an enchanted trinket")):
         for r in sorted(load(pack_dir, kind), key=lambda x: x["name"].lower()):
             if isinstance(r.get("art"), dict) and r["art"].get("image"):
+                continue
+            star = ""
+            if kind == "powers" and ":star_" in r["id"]:
+                skey = r["id"].split(":star_")[1].rpartition("_")[0]
+                if skey in THEMED_STYLES:
+                    star = star_prompt(r, *THEMED_STYLES[skey])
+            if star:
+                rows.append({"category": kind, "what": "star power", "id": r["id"], "name": r["name"], "file": file_for(kind, r["id"]),
+                             "size": SIZES[kind], "shown_as": SHOWN[kind], "prompt": star, "negative": NEGATIVE, "pack": prefix_note})
+                continue
+            if r["id"] in THEMED:
+                rows.append({"category": kind, "what": kind[:-1], "id": r["id"], "name": r["name"], "file": file_for(kind, r["id"]),
+                             "size": SIZES[kind], "shown_as": SHOWN[kind], "prompt": THEMED[r["id"]][0], "negative": NEGATIVE, "pack": prefix_note})
                 continue
             what = ("%s: %s" % (label, OBJECT_LOOKS[r["id"]])) if r["id"] in OBJECT_LOOKS else ("%s called %s" % (label, r["name"].lower()))
             subject = join("fantasy object illustration of %s, centered on a dark background" % what,

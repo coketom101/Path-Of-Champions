@@ -1,6 +1,6 @@
 extends "res://tests/suite.gd"
 # Worlds Beyond pack (tools/beyond_batch1.py): nine champions in three themed sets with pack keywords Abduct, Mutagen,
-# Iai, Blossom, Ambush, Seal and Bonded, Ixa's countdown beacons and Kaiden's Light gauge. Art: tools/art/beyond_art.py.
+# Iai, Blossom, Ambush, Seal and Bonded, Ixa's countdown beacons and Kaiden's Light gauge. Art: themed looks in tools/art/themed_looks/.
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const ADV = "base:adv_ashen_road"
 const KEYS = ["ixa", "quorra", "nnel", "hayato", "chiyo", "kuroha", "hoshi", "haru", "kaiden"]
@@ -60,22 +60,25 @@ func test_beyond_roster():
 	check(not db.champions.has("beyond:champ_ixa"), "pack champions are not in the base game")
 	completed = true
 
-func test_beyond_every_card_has_free_art():
+func test_beyond_every_card_has_themed_art():
+	# Every Worlds Beyond card, relic and star power has its own picture (themed AI art since 2026-12-05; the museum
+	# pictures and their credits are gone).
 	var d = bundled_db()
-	var credits = JSON.parse_string(FileAccess.get_file_as_string("res://assets/credits/art_beyond.json"))
-	check(credits is Dictionary, "the credits list loads")
-	var listed = {}
-	for c in credits.get("credits", []):
-		listed[c["id"]] = c
-		check(str(c.get("license", "")).begins_with("CC0"), c["id"] + " is CC0 / public domain: " + str(c.get("license", "")))
-		check(str(c.get("page", "")).begins_with("https://"), c["id"] + " names its source page")
+	var counts = {"cards": 0, "relics": 0, "stars": 0}
 	for id in d.cards:
 		if str(id).begins_with("beyond:") and not "@" in str(id) and not "~" in str(id):
-			check(listed.has(id), id + " is in the credits")
+			counts["cards"] += 1
 			check(ArtFolder.find("cards", id) != "", id + " has a picture")
 	for id in d.relics:
 		if str(id).begins_with("beyond:"):
-			check(ArtFolder.find("relics", id) != "" and listed.has(id), id + " relic picture and credit")
+			counts["relics"] += 1
+			check(ArtFolder.find("relics", id) != "", id + " relic picture")
+	for id in d.powers:
+		if str(id).begins_with("beyond:star_"):
+			counts["stars"] += 1
+			check(ArtFolder.find("powers", id) != "", id + " star power icon")
+	check(counts["cards"] >= 600 and counts["relics"] >= 60 and counts["stars"] >= 360, "all checked: " + str(counts))
+	check(not FileAccess.file_exists("res://assets/credits/art_beyond.json"), "no museum credits left for replaced pictures")
 	completed = true
 
 func test_beyond_abduct_and_quorra():
@@ -209,6 +212,5 @@ func test_beyond_credits_screen():
 	var ui = make_ui(5)
 	ui.menus.show_credits()
 	var lines = ui.menus.art_credit_lines()
-	check(ui.screen == "credits" and lines.size() >= 100, "the Credits screen lists every found artwork: %d" % lines.size())
-	check(lines.any(func(l): return l[0].contains("Redon")), "with its artist")
+	check(ui.screen == "credits" and lines.is_empty(), "no found artworks are listed any more: %d" % lines.size())
 	completed = true

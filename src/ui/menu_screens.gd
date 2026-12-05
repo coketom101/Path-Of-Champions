@@ -1980,8 +1980,10 @@ func show_credits():
 		ui._add_label(row, line[0], 15, UITheme.TEXT)
 		ui._add_label(row, line[1], 12, UITheme.DIM)
 	UITheme.caption(ui._add_label(v, "ART", 13))
-	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game, except the found artworks listed below. Fonts: Cinzel, SIL Open Font License; DejaVu Sans (symbols), DejaVu Fonts licence.", 12, UITheme.DIM)
-	for line in art_credit_lines():
+	var found_art = art_credit_lines()
+	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game%s. Fonts: Cinzel, SIL Open Font License; DejaVu Sans (symbols), DejaVu Fonts licence." % (
+		", except the found artworks listed below" if not found_art.is_empty() else ""), 12, UITheme.DIM)
+	for line in found_art:
 		var row = VBoxContainer.new()
 		row.add_theme_constant_override("separation", 0)
 		v.add_child(row)
@@ -2016,8 +2018,9 @@ func credit_lines():
 func background_credit_lines():
 	return ui.backgrounds.credit_lines() if ui.backgrounds != null else []
 
-# Found artworks (public domain, CC0) used as card and relic pictures: res://assets/credits/art_*.json, written by the
-# tools that fetched them (tools/art/beyond_art.py). [title line, detail line] each, the line naming the card it shows.
+# Found artworks (public domain, CC0) used as card and relic pictures: res://assets/credits/art_*.json, one file per
+# tool that fetched them. [title line, detail line] each, the line naming the card it shows. None ship today: the
+# museum pictures of Worlds Beyond and boss loot were replaced with themed art made for the game (2026-12-05).
 const ART_CREDIT_DIR = "res://assets/credits"
 
 func art_credit_lines():

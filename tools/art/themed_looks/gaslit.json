@@ -1,0 +1,170 @@
+{
+ "region": "The Gaslit Veil",
+ "style": "paint",
+ "theme": "gothic horror theme, fog-bound gaslit Victorian streets and decaying manors, sickly green gaslight and candle glow, ominous and macabre",
+ "object_theme": "gothic horror theme, tarnished Victorian metalwork, candle glow",
+ "champions": {
+  "linnet": {
+   "look": "a sweet-faced unsettling toymaker woman in her thirties with neat honey-blonde ringlets, porcelain-pale skin, wide unblinking blue eyes and a fixed gentle smile, wearing a high-necked dusty-rose Victorian dress with a lace apron full of needles, ribbons and doll parts",
+   "forms": {
+    "linnet": "holding out a ribboned gift box in both hands in the doorway of a candlelit toy shop, rows of porcelain dolls on the shelves behind her all facing the viewer",
+    "linnet_2": "seated in the toy shop with a dozen porcelain dolls standing around her chair on their own, thin glowing threads running from her fingers to each of them",
+    "linnet_3": "rising from an enormous open toy chest like a queen from a throne, a crowd of dolls climbing out around her skirts, puppet strings of green light stretching up into the dark"
+   }
+  },
+  "thale": {
+   "look": "a gaunt sharp-featured police inspector in his fifties with grey side-whiskers, a hooked nose and piercing eyes, wearing a long charcoal overcoat with the collar up, a black bowler hat and leather gloves, a bullseye lantern in one hand",
+   "forms": {
+    "thale": "kneeling on wet cobblestones in the fog to examine a muddy footprint by lantern light, a magnifying glass in his other hand",
+    "thale_2": "striding down a foggy lane following a glowing trail of footprints and scratches only he can see, his lantern beam cutting the mist",
+    "thale_3": "standing in a doorway with his lantern raised as the fog rolls back to reveal a cornered figure, lines of pale light linking every clue in the room into one web"
+   }
+  },
+  "edmund": {
+   "look": "a courteous haunted gentleman in his forties with swept-back dark hair greying at the temples, a short beard and tired amber eyes, wearing a fine dark green tailcoat, a cream cravat and a silver locket on a chain",
+   "forms": {
+    "edmund": "standing at a tall manor window with one hand gripping the curtain as a full moon rises over the moor, his reflection in the glass showing a wolf's eyes",
+    "edmund_2": "bent forward on the manor steps with his tailcoat splitting across broadening shoulders, one arm already a huge clawed wolf's limb, fangs bared, moonlight on his face",
+    "edmund_3": "a towering grey-black werewolf in the shredded remains of a green tailcoat howling on a moorland crag under a huge full moon, a silver locket still at its throat, hounds baying below"
+   }
+  },
+  "aisling": {
+   "look": "a sorrowful spectral woman with long drifting silver-white hair, hollow dark eyes streaked with tears and pale grey skin, wearing a tattered flowing grey-green shroud dress that fades into mist at the hem",
+   "forms": {
+    "aisling": "floating just above the black water of a bog at night with one hand on her chest and her mouth open in song, pale ripples of sound spreading through the reeds",
+    "aisling_2": "risen higher over the bog with her hair and shroud streaming outward, a great ring of visible sound bending the mist, pale spirits rising from the water to join her",
+    "aisling_3": "a vast ghostly figure above a moonlit moor with her arms spread and head thrown back, her final song a shockwave of white light flattening the grass for miles"
+   }
+  },
+  "lucan": {
+   "look": "a steady kindly country priest in his fifties with a weathered face, cropped grey hair and calm brown eyes, wearing a plain black cassock with a white collar and a worn travelling cloak, a lit candle in one hand and a small brass handbell in the other",
+   "forms": {
+    "lucan": "standing in the dusty hall of a haunted manor holding his candle high, its small flame pushing back a crowd of shadowy shapes on the walls",
+    "lucan_2": "ringing his handbell with an old leather book open in his other hand, rings of golden light spreading from the bell and unravelling a screaming shadow",
+    "lucan_3": "walking calmly through a fog-choked graveyard with his candle blazing like a lighthouse, the fog and every lurking shape burning away in a wide circle around him"
+   }
+  },
+  "nell": {
+   "look": "a thin watchful young woman with tangled black hair full of feathers, sharp dark eyes and a crooked smile, wearing a ragged black coat of stitched patches and feathers, fingerless gloves and strings of buttons and keys round her neck, a crow on her shoulder",
+   "forms": {
+    "nell": "perched on the ledge of a bell tower above foggy rooftops, holding up a shiny brass button for the crow on her wrist",
+    "nell_2": "standing in the open belfry with her arms spread as hundreds of crows wheel around her, bringing keys and trinkets in their beaks",
+    "nell_3": "seated on a throne of nests and tarnished treasure in the rafters of the tower, a vast cloak of living crows spreading from her shoulders like wings across the sky"
+   }
+  },
+  "grimwald": {
+   "look": "an ancient stone gargoyle guardian with a broad horned head, a heavy brow, a weathered beaked snout, cracked grey granite skin patched with moss and lichen and great folded bat-like stone wings",
+   "forms": {
+    "grimwald": "crouched motionless on the corner of a cathedral roof in the rain, watching the foggy city far below, one eye faintly glowing amber",
+    "grimwald_2": "rising from his perch with stone cracking and dust falling from his joints, wings half spread, both eyes now burning amber above the fog",
+    "grimwald_3": "standing at full height on the cathedral spire with moss-covered wings spread wide against the dawn, smaller gargoyles waking along every ledge beneath him"
+   }
+  },
+  "morwen": {
+   "look": "an elegant pale countess with sharp cheekbones, dark auburn hair piled high with garnet pins and faintly glowing crimson eyes, wearing a black and wine-red Victorian ball gown with a high lace collar and a garnet cameo at her throat",
+   "forms": {
+    "morwen": "holding out one gloved hand in invitation at the top of a candlelit ballroom staircase, pale masked dancers waltzing in the fog below",
+    "morwen_2": "waltzing at the centre of a grand ballroom with a pale entranced partner, every dancer around them turning to watch with faintly glowing eyes, chandeliers of red candles above",
+    "morwen_3": "seated on a tall black throne at the head of the endless ballroom with a goblet in hand, a great cloak of red-lined shadow spreading from her shoulders, her whole court kneeling"
+   }
+  },
+  "ottilie": {
+   "look": "a stout shrewd spirit medium in her sixties with a pile of grey curls under a black lace cap, heavy-lidded knowing eyes and many jet bead necklaces, wearing a black bombazine mourning dress and a fringed purple shawl",
+   "forms": {
+    "ottilie": "seated at a small round table with her hands flat on the cloth and her eyes rolled upward, a single candle flame bending sideways toward a faint face forming in the air",
+    "ottilie_2": "at the head of a seance table with hands linked, a crowd of pale translucent ghosts leaning in over the sitters' shoulders, her mouth open with a voice not her own",
+    "ottilie_3": "standing with her arms flung wide before an open doorway of blinding pale light in her parlour wall, a stream of gentle ghosts walking through it into the room"
+   }
+  },
+  "pike": {
+   "look": "a wiry intense surgeon-scientist in his fifties with wild grey hair, a clipped beard and bright feverish eyes behind brass magnifying goggles, wearing a stained leather surgeon's apron over shirtsleeves with rubber gauntlets, copper wires over his shoulder",
+   "forms": {
+    "pike": "throwing a great knife switch in a cluttered laboratory, blue lightning arcing between copper coils above a sheet-covered shape on a slab",
+    "pike_2": "standing proudly beside a huge stitched creature of mismatched limbs sitting up on the slab, his gloved hand on its shoulder, jars and coils glowing behind",
+    "pike_3": "standing on a laboratory balcony in a lightning storm with his arms raised, three hulking stitched creatures of his own making rising from slabs below, each bigger than the last"
+   }
+  }
+ },
+ "cards": {
+  "cursed_doll": "a cracked porcelain doll in a faded lace dress sitting at the foot of a bed in a dark nursery, one glass eye glowing faintly green, its head tilted, a long shadow on the wallpaper behind it",
+  "gift_box": "a prettily wrapped gift box with a black ribbon left on a doorstep at night, its lid lifting a crack with a faint green glow inside",
+  "doll_collector": "a prim elderly woman in black lace cradling a porcelain doll, a glass cabinet crowded with staring dolls behind her",
+  "marionette": "a life-sized wooden marionette in a faded harlequin costume walking on its own with cut strings trailing, a painted smile",
+  "porcelain_guard": "a tall toy soldier of glazed porcelain with a cracked cheek and a real bayonet, standing guard in a toy shop doorway",
+  "music_box": "an ornate brass music box with a tiny dancing figure turning under its open lid, pale green light and faint notes drifting out in a dark room",
+  "dolls_tea_party": "a circle of porcelain dolls seated at a tiny table set with a tea service in a moonlit nursery, all their heads turned toward the viewer",
+  "seamstress": "a thin pale seamstress sewing a small doll's dress by a single candle at midnight, her needle trailing a glowing thread",
+  "constable": "a night constable in a tall helmet and cape holding a truncheon and a bullseye lantern on a foggy street corner",
+  "magnifying_glass": "a brass magnifying glass held over a letter, a hidden glowing fingerprint showing in its lens",
+  "bloodhound": "a big droop-eared bloodhound with its nose to wet cobblestones following a faintly glowing trail through fog",
+  "night_watchman": "an old watchman in a heavy greatcoat with a lantern on a pole and a rattle, peering down a dark alley",
+  "consulting_detective": "a lean keen-eyed private investigator in a long grey ulster coat and flat cap studying a wall pinned with sketches and red threads",
+  "case_room": "a cramped constabulary case room lit by a green-shaded lamp, a wall of pinned sketches and red threads, evidence boxes stacked on the desk",
+  "the_reveal": "an accusing gloved finger pointing across a lamplit drawing room at a figure whose mask is slipping, gasping guests around",
+  "moonstruck_villager": "a ragged villager clutching his head in a moonlit lane, eyes turning yellow and fingers lengthening into claws",
+  "moor_hound": "a huge gaunt black hound with glowing pale eyes standing on a misty moor at night",
+  "silver_scratch": "three claw marks torn across a wooden door glowing silver at the edges, moonlight slanting in",
+  "pack_alpha": "a massive scarred grey werewolf leading a pack over a moorland ridge, moon behind it",
+  "gnarled_stalker": "a lean twisted wolf-beast with branch-like spines along its back creeping through dead trees, eyes fixed on prey",
+  "full_moon": "an enormous full moon over a ruined moorland manor, clouds parting, wolves silhouetted on the hill",
+  "howl_at_the_moon": "a pack of werewolves on a crag all howling together at the moon, breath steaming",
+  "keening_spirit": "a small wailing wisp of a ghost with a wide open mouth and trailing tatters, drifting over bog water",
+  "graveyard_mourner": "a black-veiled mourner kneeling at a leaning headstone with a lantern, mist coiling around her",
+  "final_lament": "a ghostly hand closing the eyes of a fallen soldier as pale ribbons of song rise from him into the night",
+  "grieving_widow": "a tall widow in heavy black crepe and a long veil standing stiff and unbowed in the rain by an iron gate",
+  "wailing_wraith": "a screaming translucent wraith with streaming hair rushing forward through gravestones, the air rippling from its cry",
+  "lonely_moor": "a bleak windswept moor at dusk with a single dead tree and a standing stone, will-o-wisps in the distance",
+  "keening_night": "a great ring of sound and pale light bursting across a night bog from a distant singing figure, reeds flattened",
+  "candle_bearer": "a young altar server in a white surplice shielding a tall candle with one hand in a dark draughty corridor",
+  "holy_water": "a small glass vial of water being cast over a shrieking shadow, the droplets glowing gold where they land",
+  "novice_exorcist": "a nervous young curate holding out a book and a wooden rosary toward a rattling wardrobe",
+  "bell_ringer": "a sturdy sexton hauling on a thick bell rope in a stone tower, a great bronze bell swinging above",
+  "witch_finder": "a grim tall man in a wide-brimmed hat and dark leather coat carrying a lantern and an iron-shod staff, charms hung at his belt",
+  "moorside_chapel": "a small stone chapel on the edge of a moor with warm candlelight in its windows, fog held back at its low wall",
+  "rite_of_exorcism": "a priest's raised hand and open book driving a howling shadow out of a four-poster bed in a burst of golden light",
+  "carrion_crow": "a ragged black crow with a bright beady eye perched on a crooked gravestone",
+  "peck_the_eyes": "a crow diving beak-first with wings folded, a soldier throwing up his arm to shield his face",
+  "raven_familiar": "a large glossy raven with a tiny brass key on a ribbon round its neck, perched on a gloved hand",
+  "churchyard_raven": "a big raven on a churchyard gatepost with a silver ring in its beak, yew trees and fog behind",
+  "crow_swarm": "a dense swirling mass of crows forming a single huge bird shape as it sweeps down a foggy street",
+  "rookery": "an old ruined bell tower crowded with nests and hundreds of roosting crows against a grey dusk sky",
+  "unkindness_of_ravens": "a flock of ravens bursting out of a leafless tree at dusk straight toward the viewer",
+  "stone_imp": "a small squat stone imp with stubby wings and a mischievous grin crouched on a ledge, moss on its head",
+  "grotesque": "a long-necked stone waterspout creature with an open mouth pouring rainwater, clinging to a cathedral gutter",
+  "turn_to_stone": "a running thief frozen mid-stride as grey stone creeps up his body from the feet, a gargoyle's shadow over him",
+  "bell_tower_guardian": "a heavy horned gargoyle wrapped around a cathedral bell with moss growing over its healed cracks, eyes glowing",
+  "cathedral_sentinel": "a stern upright stone guardian statue with a shield and folded wings standing at a cathedral buttress, rain running down it",
+  "cathedral_roof": "a sweeping view of a gothic cathedral roof at night, rows of gargoyles along its spires and buttresses above a fog-filled city",
+  "dawn_of_stone": "first sunlight striking a row of gargoyles on a rooftop, their stone turning warm gold as fog burns away below",
+  "bat_swarm": "a cloud of small bats with red eyes pouring out of a broken manor window across the moon",
+  "nightborn_courtier": "a pale languid courtier in a dark velvet tailcoat with a red silk cravat, smiling over a raised wine glass",
+  "velvet_kiss": "a pale gloved hand lifting a swooning dancer's wrist to red lips in a candlelit alcove, a thread of crimson light between them",
+  "crimson_seneschal": "a tall severe steward in black and crimson livery with a silver chain of office holding a guest list scroll, eyes faintly red",
+  "crimson_chalice": "a great chalice of dark red crystal on a marble pedestal in a manor hall, glowing from within",
+  "the_long_night": "an eclipse-dark sky over a gothic manor where every window burns red, bats streaming from the towers",
+  "veiled_mourner": "a small bowed figure in a long black mourning veil holding a wreath of dried flowers in a candlelit parlour",
+  "candle_widow": "a gaunt terrifying widow in black holding a candelabrum whose flames burn pale blue, her face a shadow under her veil",
+  "planchette": "a heart-shaped wooden pointer on small wheels sliding by itself across a polished table marked with symbols, a candle beside it",
+  "ectoplasm": "pale glowing mist pouring upward from a medium's open hands and shaping itself into two reaching arms",
+  "spirit_cabinet": "a tall curtained wooden cabinet in a dark parlour with ghostly hands and a pale face pressing through its curtains",
+  "grand_seance": "a large round table of sitters holding hands in a dark room as a whole crowd of luminous ghosts rises through the tabletop",
+  "patchwork_horror": "a hulking stitched creature of mismatched limbs held together with coarse thread and brass clamps, one arm far larger than the other, a bald lopsided head with a riveted brass jaw plate, mismatched eyes and a sad expression, breaking its straps",
+  "lab_assistant": "a hunched eager laboratory assistant in a stained smock carrying a tray of jars and copper tools",
+  "grave_robber": "a shifty man in a muffler and flat cap with a shovel and a shuttered lantern climbing over a graveyard wall at night",
+  "lightning_rod": "a tall copper lightning rod on a rooftop struck by a bolt, the charge racing down cables through a skylight",
+  "galvanic_battery": "a massive battery of glass jars and copper plates humming with blue sparks in a brick cellar laboratory",
+  "it_lives": "a huge stitched hand with brass clamps at the wrist rising off a laboratory slab and clenching into a fist, lightning flashing"
+ },
+ "relics": {
+  "relic_glass_eye": "a single blue glass doll's eye resting on black velvet, a faint green glow in its pupil",
+  "relic_deerstalker": "a worn silver pocket watch with an open case and a tiny magnifying lens on its chain",
+  "relic_silver_locket": "an oval silver locket on a fine chain, slightly open with moonlight shining out of it",
+  "relic_tear_bottle": "a tiny ornate glass tear-catcher bottle with a silver stopper holding a few glowing drops",
+  "relic_chapel_bell": "a small brass handbell with a worn wooden handle, a ring of soft golden light around its mouth",
+  "relic_shiny_button": "a polished brass coat button with a black crow feather tied to it by a thread",
+  "relic_moss_covered_wing": "a broken fragment of a stone gargoyle wing covered in moss and lichen",
+  "relic_garnet_cameo": "an oval cameo brooch carved in deep red garnet showing a lady's profile, set in blackened silver",
+  "relic_mourning_locket": "a black jet mourning locket with a lock of pale hair behind its glass, a faint ghostly glow",
+  "relic_cracked_galvanometer": "a brass laboratory dial instrument with a cracked glass face and a trembling needle, blue sparks at its terminals"
+ }
+}

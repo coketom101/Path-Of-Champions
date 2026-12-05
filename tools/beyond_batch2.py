@@ -1,5 +1,5 @@
-"""Worlds Beyond, batch 2: one more champion for each set, all original characters, public-domain museum art only
-(tools/art/beyond_art.py). Builds on tools/beyond_batch1.py (its helpers and champion package) and writes its own fragment
+"""Worlds Beyond, batch 2: one more champion for each set, all original characters, themed AI art
+(tools/art/themed_looks/). Builds on tools/beyond_batch1.py (its helpers and champion package) and writes its own fragment
 files content/packs/beyond/<kind>/beyond_batch2.json. The JSON is the source of truth after tuning.
 
 The Starfall:        Seskra the Seeder (Infest: a parasite planted on enemy units; it eats them each round and hatches

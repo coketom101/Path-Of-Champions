@@ -1,0 +1,172 @@
+{
+ "region": "The Moonward Isles",
+ "style": "paint",
+ "theme": "feudal moonlit island realm of samurai, shinobi and spirits, misty pines and paper lanterns, cool moonlight with warm lantern accents",
+ "champions": {
+  "hayato": {
+   "look": "a calm middle-aged ronin swordsman with a rain-soaked topknot, a short greying beard and tired kind eyes, wearing a weathered indigo kimono and a straw rain cape",
+   "forms": {
+    "hayato": "his hand resting on the hilt of a sheathed katana, standing in heavy rain at the top of a mountain pass at night, moonlight breaking through storm clouds, raindrops hanging frozen in the air around him",
+    "hayato_2": "caught at the end of a single lightning-fast draw, blade out and level, the rain around him flung upward in a great rising arc, cut raindrops glittering in moonlight",
+    "hayato_3": "standing alone on the pass with his sword held low as a whole storm spirals down around his blade like a waterfall, broken spears of his challengers scattered on the wet stone"
+   }
+  },
+  "chiyo": {
+   "look": "a graceful young shrine gardener with long black hair tied with a pink ribbon, gentle dark eyes, wearing a pale rose and white layered kimono with a blossom-branch pattern and carrying a folded paper fan",
+   "forms": {
+    "chiyo": "standing under an ancient cherry tree at night with her fan open, a few glowing petals turning into tiny laughing spirits in the air around her",
+    "chiyo_2": "dancing beneath the great cherry tree in full blazing bloom, a whirl of petal spirits circling her like a ribbon, lanterns hanging in the branches",
+    "chiyo_3": "floating at the heart of a storm of glowing petals with the huge old tree behind her, her kimono and hair dissolving into blossom at the edges, one last perfect flower in her hand"
+   }
+  },
+  "kuroha": {
+   "look": "a lithe shinobi woman with sharp dark eyes above a black cloth mask, short black hair, wearing fitted midnight-blue shinobi garb with dull silver arm guards and a short straight blade on her back",
+   "forms": {
+    "kuroha": "crouched on a bamboo stalk high above a sleeping village on a moonless night, one kunai in hand, her outline half lost in the dark",
+    "kuroha_2": "leaping across the face of a thin crescent moon, her shadow stretching long across rooftops below, three thrown blades glinting",
+    "kuroha_3": "standing motionless as the whole night sky pours from her cloak like ink, only her eyes and the edge of her blade catching light, lanterns going out one by one behind her"
+   }
+  },
+  "tomoe": {
+   "look": "a tall composed swordswoman with a long white-streaked black ponytail and a calm steady gaze, wearing white and pale grey duelling robes with black crane-wing trim and a red cord at the waist",
+   "forms": {
+    "tomoe": "walking ahead of an army across a misty field with her sword still sheathed, one open hand extended in polite invitation toward an unseen opponent",
+    "tomoe_2": "mid-leap with her blade drawn in a wide white arc like a crane's wing, robes spread like feathers, a ring of watching soldiers below",
+    "tomoe_3": "standing at dawn in a field planted with a thousand swords of defeated challengers, her own blade resting on her shoulder, white cranes rising behind her"
+   }
+  },
+  "sumi": {
+   "look": "a quiet middle-aged woman painter with ink-stained fingers, grey-streaked hair in a loose bun held by a brush, wearing plain charcoal hermit's robes with rolled sleeves, a large calligraphy brush in hand",
+   "forms": {
+    "sumi": "kneeling at a low table painting a scroll by lamplight, a small ink crane lifting wet off the paper beside her",
+    "sumi_2": "sweeping a huge brush through the air, a roaring tiger and a flight of cranes made of living black ink pouring out of the stroke around her",
+    "sumi_3": "standing inside a vast unrolled scroll that wraps around her like a landscape, ink mountains, dragons and armies rising from the paper at her brush tip"
+   }
+  },
+  "daigo": {
+   "look": "a broad-shouldered drummer monk with a shaved head, a thick black beard and a fierce grin, bare muscular arms wrapped in white cloth, wearing a dark blue festival coat with a storm-cloud crest, two heavy drumsticks in his fists",
+   "forms": {
+    "daigo": "striking a great taiko drum on shrine steps at dusk, the drum skin flashing with light, storm clouds gathering above the gate",
+    "daigo_2": "mid-swing before a ring of thunder drums floating in the air around him, lightning arcing from drum to drum, soldiers marching in step below",
+    "daigo_3": "towering in the heart of a thunderstorm with lightning for drumsticks, a wheel of storm drums blazing behind his back, the whole sky shaking"
+   }
+  },
+  "hisoka": {
+   "look": "a wiry cheerful young man with wind-tousled brown hair, a red headband and goggles pushed up on his forehead, wearing a light sleeveless tunic and loose trousers tied at the calf, coils of silk kite line over one shoulder",
+   "forms": {
+    "hisoka": "bracing on a windswept sea cliff holding the line of a kite as big as a house painted with a wave, his clothes snapping in the gale",
+    "hisoka_2": "riding high above the sea standing on the back of a giant kite, one hand on the line, an armoured soldier tumbling away on the wind below",
+    "hisoka_3": "soaring among the clouds at the centre of a whole fleet of giant kites linked by glowing lines, roads of wind visible as bright ribbons across the sky"
+   }
+  },
+  "tsubaki": {
+   "look": "a mysterious fox-spirit bride with long silver-white hair, narrow amber eyes and a faint knowing smile, wearing a pure white wedding kimono and hood with red camellia trim, a white fox mask tied at the side of her head",
+   "forms": {
+    "tsubaki": "leading a procession of floating paper lanterns through dark cedar woods in sunlit rain, a single blue fox-flame dancing above her open palm",
+    "tsubaki_2": "standing among the cedars holding a lantern that burns blue, dozens of fox-fire flames drifting between the trees, three ghostly tails of pale fire trailing behind her",
+    "tsubaki_3": "risen in the air in her white bridal hood with nine great tails of blue-white fire fanned out behind her, her shadow on the cedars that of a huge fox, the whole forest lit by fox-flame"
+   }
+  },
+  "hanae": {
+   "look": "a serene elderly tea mistress with silver hair in a neat bun and deep smile lines, wearing a muted autumn-leaf brown and gold kimono, steady wrinkled hands holding a tea bowl",
+   "forms": {
+    "hanae": "kneeling in a small lamp-lit tea house whisking tea, steam curling up, armoured soldiers seated quietly in front of her with their helmets off",
+    "hanae_2": "pouring from an iron kettle whose steam spreads out as a soft golden mist over a whole room of resting warriors, maple leaves falling outside",
+    "hanae_3": "sitting perfectly still with a tea bowl while arrows hang stopped in the steam around her tea house, a calm golden glow holding back a battle outside"
+   }
+  },
+  "kenzo": {
+   "look": "a lean elderly gardener with a white moustache, sun-browned skin and patient narrowed eyes, wearing a faded green work robe with tied-back sleeves and a straw hat on his back, a pair of iron shears in hand",
+   "forms": {
+    "kenzo": "carefully snipping a twig from an ancient twisted pine in a moss garden at dawn, the cut glowing faintly green",
+    "kenzo_2": "standing with shears raised like a sword between two young students, wire-trained pines behind him shaped like crouching warriors",
+    "kenzo_3": "walking through a whole forest of giant sculpted pines that bend and reshape as he passes, glowing green cuts healing over into stronger branches"
+   }
+  }
+ },
+ "cards": {
+  "rain_ronin": "a lean masterless swordsman in a wide straw hat and patched grey robes waiting in pouring rain, thumb pushing his katana a finger's width from its sheath",
+  "still_water_sentinel": "a heavily built guard in dark lacquered armour kneeling motionless beside a still pond in the rain, sword laid across his knees, not a ripple on the water",
+  "sheathed_blade": "a close view of a hand resting lightly on the wrapped hilt of a sheathed katana, rain beading on the lacquered scabbard, a faint line of light at the collar",
+  "parry_and_riposte": "two swords crossing in a burst of sparks in the rain, one blade turned aside as the other already curves back in a bright counter-cut",
+  "dojo_master": "a stern grey-haired sword teacher in plain dark robes holding a wooden practice sword, students kneeling in a row behind him in a lamp-lit hall",
+  "dojo_of_still_rain": "a quiet wooden sword hall on a misty mountainside in steady rain, sliding doors open onto a courtyard, practice swords racked on the wall",
+  "rainfall_stance": "a line of swordsmen in a courtyard all lowering into the same waiting stance in the rain, hands on their hilts, eyes closed",
+  "petal_spirit": "a tiny laughing spirit made of glowing pink cherry petals with a simple smiling face, tumbling through the night air",
+  "blossom_dancer": "a young dancer in a pink-and-white kimono spinning with two fans beneath falling cherry blossom, petals trailing from her sleeves",
+  "wind_through_the_garden": "a sudden breeze sweeping through a moonlit cherry garden, two clouds of petals rising and taking the shapes of small spirits",
+  "scatter_the_petals": "an open hand releasing a handful of glowing cherry petals into the wind above a quiet garden path",
+  "garden_keeper": "an old groundskeeper in a simple robe with a bamboo rake, standing among fallen petals and bowing his head to them",
+  "moon_viewing_pavilion": "an elegant open wooden pavilion on a pond under a huge full moon, cherry branches hanging over the water, petals floating on the reflection",
+  "hanami_ronin": "a rakish wandering swordsman with a blossom sprig tucked in his topknot, sword drawn, charging through a blizzard of cherry petals",
+  "thousand_petal_storm": "an immense whirlwind of glowing cherry petals tearing across a night battlefield, small spirit faces flickering inside it",
+  "shadow_genin": "a small young shinobi in plain black crouched under a raised wooden floor, only eyes visible, a short blade held in a reverse grip",
+  "smoke_runner": "a shinobi sprinting along a rooftop ridge trailing a ribbon of grey smoke, body half dissolved into the smoke",
+  "night_watch_ambusher": "a shinobi dropping silently from the rafters behind a lantern-carrying guard on night watch, blade raised",
+  "shuriken_flurry": "a fan of spinning throwing stars flashing through moonlight toward the viewer, a dark sleeve just visible behind them",
+  "vanishing_smoke": "a burst of thick grey smoke on a wooden bridge where a figure stood a moment ago, an empty cloak falling",
+  "moonless_hideout": "a hidden village of dark thatched houses deep in a bamboo forest on a starless night, a single shuttered lantern, figures watching from rooftops",
+  "death_from_the_dark": "a row of glinting blades and eyes emerging from total darkness behind an unsuspecting sentry by a small fire",
+  "crane_disciple": "a young student swordswoman in white robes with black trim bowing formally with her wooden sword before a duel, a white crane watching from the reeds",
+  "wandering_kensei": "a weather-beaten master swordsman with a long grey ponytail and a travel-worn cloak, two swords at his hip, standing on a road with a challenge banner",
+  "thrown_gauntlet": "an armoured glove lying on the trampled ground between two armies, one warrior stepping forward from each line",
+  "whetstone_ritual": "a kneeling swordsman drawing a blade slowly along a wet whetstone by candlelight, the edge shining brighter with each pass",
+  "shirasagi_dojo": "a white-walled sword school on a hill with crane crests on its banners, a duelling ring of raked gravel in the courtyard at dawn",
+  "crane_wing_strike": "a sweeping white sword arc shaped like a crane's spread wing cutting through a suit of dark armour, feathers of light scattering",
+  "ink_sketch": "a small rough soldier figure drawn in a few bold black brush strokes stepping off a sheet of paper, ink still dripping",
+  "brush_apprentice": "a young apprentice with an ink smudge on the cheek carrying an armful of scrolls and a brush too big for them",
+  "flowing_stroke": "a single graceful curve of wet black ink hanging in the air from the tip of a brush, turning into a bird at its end",
+  "splash_of_ink": "a splash of black ink flung from a brush striking an armoured soldier like a thrown blade, droplets flying",
+  "scroll_painter": "a painter seated before a hanging scroll finishing an ink warrior whose arm is already reaching out of the paper",
+  "ink_tiger": "a snarling tiger made entirely of flowing black brush ink leaping off an unrolled paper scroll, wet ink splashing from its stripes, a painter's brush lying beside the scroll in a moonlit hermitage",
+  "inkstone_hermitage": "a tiny thatched hermit's hut on a misty mountain ledge, an inkstone and brushes on the porch, scrolls drying on lines in the breeze",
+  "living_scroll": "a long scroll unrolling by itself across the ground, ink warriors, horses and cranes rising out of it in a crowd",
+  "taiko_apprentice": "a small eager apprentice in a festival headband hitting a drum almost as big as they are, sticks blurred",
+  "festival_dancer": "a masked festival dancer in bright blue and white twirling with bells and streamers before a line of drums at night",
+  "rolling_thunder": "a huge drum struck so hard the sound rolls out as a visible ring of cloud and lightning across a field",
+  "oni_drummer": "a hulking red-skinned horned ogre in a tiger-skin wrap beating an iron-bound war drum with a spiked club, grinning",
+  "thunder_gate": "a towering red shrine gate on a mountaintop with storm clouds caught between its pillars, lightning striking through it",
+  "war_drum_bearer": "a sturdy soldier carrying a great war drum on his back into battle while a second man strikes it on the march",
+  "thunder_finale": "dozens of drummers striking at the same instant in the rain, one colossal bolt of lightning answering from the sky",
+  "paper_kite": "a bright painted paper kite shaped like a hawk soaring on the sea wind, its string trailing away below",
+  "kite_runner": "a barefoot youth sprinting along a cliff edge towing a big diamond kite into the air, laughing",
+  "updraft": "a sudden column of wind lifting an armoured soldier clean off his feet into the sky, leaves and dust spiralling",
+  "sky_dancer": "an acrobat in loose pale silks leaping between two flying kites high above the sea, ribbons streaming",
+  "wind_monk": "a bald monk in sky-blue robes standing on one foot on a cliff post, a staff held out, gale winds curving around him",
+  "gale_shrine": "a small weathered shrine on a sea cliff hung with hundreds of fluttering prayer streamers and spinning pinwheels",
+  "great_typhoon": "a towering spiral typhoon over a dark sea flinging ships and siege towers into the air",
+  "fox_kit": "a small white fox cub with a tiny blue flame at the tip of its tail, sitting in wet ferns and tilting its head",
+  "will_o_wisp": "a single hovering ball of blue fox-fire drifting between dark cedar trunks, lighting the rain",
+  "lantern_procession": "a solemn line of robed figures with fox shadows carrying paper lanterns through a misty cedar forest",
+  "nine_tailed_matron": "a great white nine-tailed fox with wise amber eyes and red markings seated on a mossy shrine stone, blue flames on every tail",
+  "fox_wedding_rain": "sunlit rain falling through forest light onto a distant wedding procession of foxes walking upright under umbrellas",
+  "shrine_of_lanterns": "a small forest shrine with stone fox statues, its path lined with hundreds of glowing paper lanterns",
+  "foxfire_bloom": "blue fox-fire bursting outward in the shape of a great camellia flower, engulfing a ring of soldiers",
+  "tea_server": "a quiet young attendant in a plain kimono carrying a tray of steaming tea bowls with perfect balance",
+  "garden_sweeper": "an old man gently sweeping maple leaves from stepping stones in a tea garden at dusk",
+  "whisked_matcha": "a bamboo whisk frothing bright green tea in a dark bowl, calming golden steam rising",
+  "stone_lantern_guard": "a broad armoured guard standing as still as the mossy stone lantern beside him at a tea house gate, spear grounded",
+  "tea_house": "a small thatched tea house under red maple trees with warm light in its paper windows and a stepping-stone path",
+  "still_water": "a perfectly still garden pond reflecting the moon, one maple leaf resting on the surface without a ripple",
+  "the_long_ceremony": "a long formal tea ceremony in a lamp-lit room, a row of warriors kneeling with tea bowls, weapons set aside behind them",
+  "seedling": "a tiny pine seedling spirit with needle hair and bark arms standing bravely in a clay pot",
+  "garden_apprentice": "a young gardener with a bandaged finger concentrating hard as she trims a small potted pine with shears",
+  "careful_cut": "iron shears closing on a single twig of a miniature pine, a spark of green light at the cut",
+  "old_pine": "an ancient gnarled pine spirit with a bearded bark face and heavy branch arms, moss on its shoulders, roots gripping stone",
+  "master_gardener": "a strong weathered gardener with a pruning saw on his back and vines growing over his healed scars, tending a great tree",
+  "moss_garden": "a tranquil walled garden of deep green moss, raked gravel and wire-trained pines in morning mist",
+  "thousand_year_tree": "a colossal thousand-year-old pine on a hill, its trunk scarred by countless old cuts, new shoots glowing along every branch"
+ },
+ "relics": {
+  "relic_rain_worn_tsuba": "a round iron sword guard worn smooth by rain, with a cloud-and-raindrop openwork pattern, beaded with water",
+  "relic_pressed_blossom_fan": "a folding paper fan with real pressed cherry blossoms set between its ribs, a few glowing petals drifting from it",
+  "relic_moonless_kunai": "a matte black throwing knife with a ring pommel and a dark blue cord, almost invisible against shadow",
+  "relic_crane_feather_cord": "a red silk sword cord tied with a single white crane feather",
+  "relic_ink_stone": "a dark carved inkstone with a pool of glistening black ink and a worn ink stick resting on it",
+  "relic_storm_drumstick": "a heavy wooden drumstick wrapped in white cloth with small lightning crackling along it",
+  "relic_kite_line": "a wooden reel of shining silk kite line with a small painted kite tail ribbon fluttering from it",
+  "relic_fox_mask": "a white porcelain fox mask with red markings and narrow eye slits, a blue flame glowing behind one eye",
+  "relic_tea_bowl": "a rustic dark tea bowl with a crack mended in gold, a wisp of steam rising",
+  "relic_bonsai_shears": "a pair of old iron bonsai shears with butterfly handles and a sprig of pine caught in the blades"
+ }
+}

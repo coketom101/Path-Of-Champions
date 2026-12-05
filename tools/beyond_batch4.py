@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 4: a fifth themed set, The Gaslit Veil (gothic horror in a fog-bound city of lamplight).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch4.json. Engine: revive takes ephemeral/keep (ghosts).
 
   Morwen Ashgrave (Embrace: fallen enemy followers rise on your side as Ephemeral thralls).

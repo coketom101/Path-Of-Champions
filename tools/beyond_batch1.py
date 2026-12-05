@@ -1,6 +1,6 @@
 """Worlds Beyond, batch 1 (bundled content pack "beyond"): three themed sets that sit at the edges of our world, three
-champions each, all original characters. Every picture is a public-domain artwork from a museum open-access collection
-(CC0), listed with its source in art/LICENSES_BEYOND.md (tools/art/beyond_art.py fetches and crops them).
+champions each, all original characters. Pictures are themed AI art made for the game
+(hand-written looks per set in tools/art/themed_looks/, built into the art list by tools/art/make_art_list.py).
 
 The Starfall (star-born visitors from a broken sky-ship):
   Ixa Thrumm (countdown beacons that call down the Ark), Quorra-Vel (Abduct: units that capture enemies),
@@ -694,8 +694,8 @@ def write_fragment(kind, entries):
 
 PACK_JSON = {"id": PACK, "name": "Worlds Beyond", "version": "1", "author": "Realmsworn",
              "description": "Champions from the edges of the world: star-born visitors of the Starfall, the samurai and shadow clans "
-                            "of the Moonward Isles, and the young heroes of Hikari Academy. Original characters; card art from "
-                            "public-domain museum collections.",
+                            "of the Moonward Isles, and the young heroes of Hikari Academy. Original characters and art made for "
+                            "the game, each set in its own style.",
              "dependencies": ["base"]}
 
 if __name__ == "__main__":

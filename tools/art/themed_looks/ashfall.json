@@ -1,0 +1,174 @@
+{
+ "region": "The Ashfall Frontier",
+ "style": "paint",
+ "theme": "weird-west frontier theme under drifting volcanic ash, weathered leather, brass and gunsmoke, ember-orange sky",
+ "object_theme": "weird-west frontier theme, weathered brass and leather",
+ "champions": {
+  "ezra": {
+   "look": "a stern broad-shouldered frontier sheriff in his fifties with a thick iron-grey beard, heavy brows and a steady unimpressed stare, wearing a dark brown waistcoat with a brass star badge, rolled shirtsleeves and a ring of heavy iron keys at his belt",
+   "forms": {
+    "ezra": "leaning in the doorway of a small stone jailhouse at dusk with his thumbs in his belt, a barred cell just visible behind him, ash drifting down the street",
+    "ezra_2": "holding up a great ring of iron keys in one fist and gripping an outlaw by the collar with the other, cell doors standing open behind him",
+    "ezra_3": "standing in the middle of the main street with a long coat blowing, ghostly iron bars of light rising from the ground around a whole gang of outlaws at his gesture"
+   }
+  },
+  "grady": {
+   "look": "a wild-eyed cheerful old miner with a soot-blackened face, no eyebrows, a singed grey beard and a dented miner's helmet with a candle lamp, wearing a patched leather apron over a red undershirt, a coil of fuse cord over one shoulder and a pickaxe on his back",
+   "forms": {
+    "grady": "crouched at a mine entrance beside a wooden plunger box with a brass handle, holding up a lit match and grinning, lantern light on the rock",
+    "grady_2": "striding out of a tunnel with a bundle of lit powder sticks held high, a huge blast blooming in the mine mouth behind him",
+    "grady_3": "standing on a rock with arms spread wide and laughing as an entire mountainside erupts and collapses behind him in fire and dust"
+   }
+  },
+  "jed": {
+   "look": "a wiry stooped old prospector with a long white beard, a sun-wrinkled face and twinkling eyes, wearing a battered slouch hat, faded blue shirt with braces and patched trousers, a pickaxe over his shoulder and a gold pan hung from his pack",
+   "forms": {
+    "jed": "squatting by an ash-grey stream swirling his pan, one small gold nugget gleaming in it, his eyes lighting up",
+    "jed_2": "standing waist-deep in a pit he has dug holding up a fist-sized glowing gold nugget, more gold glinting in the rock around him",
+    "jed_3": "seated like a king on a heap of gold ore on top of an ash hill with his pickaxe as a sceptre, a gold-toothed grin, lanterns of a boomtown below"
+   }
+  },
+  "mae": {
+   "look": "a cool sharp-eyed gunslinger woman in her thirties with a long blonde braid, a faint smirk and a scar through one eyebrow, wearing a dark red waistcoat over a white shirt, a black neckerchief, a low gun belt and silver spurs on her boots",
+   "forms": {
+    "mae": "standing relaxed outside a saloon's swing doors with one hand hovering by her holstered pistol, a wisp of smoke already curling from the holster",
+    "mae_2": "in the middle of a dusty street with her pistol already back in its holster and five curls of gunsmoke hanging in the air in front of her, hats flying off in the distance",
+    "mae_3": "silhouetted against a blazing noon sun in an empty street, coat flaring, a ring of spent brass cartridges glowing in the air around her like a halo"
+   }
+  },
+  "wren": {
+   "look": "a sturdy sunburned young rancher woman with freckles, short wind-tangled brown hair under a pushed-back hat and a bright fearless grin, wearing a fringed tan leather jacket, a blue neckerchief and worn chaps, a braided lasso coiled at her shoulder",
+   "forms": {
+    "wren": "running flat out across an ash plain alongside a galloping wild horse with one hand on its mane, the herd following behind her",
+    "wren_2": "riding bareback at the head of a charging herd of mustangs with her lasso spinning overhead, dust and ash boiling up behind",
+    "wren_3": "standing on the backs of two galloping horses at the front of an immense stampede that fills the whole plain, lightning in the dust cloud, her lasso a loop of light"
+   }
+  },
+  "odessa": {
+   "look": "a striking travelling show-woman in her forties with long black curls, kohl-lined green eyes and a sly smile, wearing a deep emerald velvet coat with brass buttons over a striped skirt, gold hoop earrings, a wooden flute in hand and a live snake draped over her shoulders",
+   "forms": {
+    "odessa": "sitting on the step of a painted menagerie wagon playing her flute, a rattlesnake rising from a basket and swaying in front of her",
+    "odessa_2": "standing with arms outstretched as a dozen snakes coil up her arms and round her waist like living jewellery, their eyes glowing green",
+    "odessa_3": "enthroned on a great heap of coiled serpents inside a lantern-lit wagon tent, an enormous green cobra rearing behind her with its hood spread like a canopy"
+   }
+  },
+  "hosea": {
+   "look": "a dignified determined railway boss in his sixties with dark skin, a neat white beard and gold-rimmed spectacles, wearing a soot-dusted black frock coat, a striped waistcoat with a watch chain and a flat-topped hat, rolled survey maps under his arm",
+   "forms": {
+    "hosea": "standing on fresh-laid track pointing ahead with a rolled map across the ash plain, a work crew hammering rails behind him",
+    "hosea_2": "checking his pocket watch on a busy depot platform as a locomotive pulls in exactly on time in clouds of steam",
+    "hosea_3": "riding on the front platform of a huge black and brass locomotive thundering across a great trestle bridge, new rails of glowing iron laying themselves ahead of the engine"
+   }
+  },
+  "silas": {
+   "look": "a lean weathered gunslinger in his sixties with a grey moustache, a deep scar across one cheekbone and hard pale eyes, wearing an ash-grey duster coat, a flat-brimmed black hat with a crow feather in the band and a bandolier of brass cartridges",
+   "forms": {
+    "silas": "counting six faintly glowing bullets in his open palm, a long-barrelled revolver holstered low, standing at a dusty crossroads at dusk with ash drifting from a red sky",
+    "silas_2": "holding his revolver up beside his face with the cylinder swung open, six chambers each glowing like an ember, eyes narrowed",
+    "silas_3": "standing alone at the end of a street with one arm levelled and a single blazing bullet leaving the barrel in a line of light, his coat torn, the sunset behind him"
+   }
+  },
+  "ada": {
+   "look": "a tall resolute frontier marshal woman in her forties with dark brown skin, close-cropped black hair under a wide grey hat and a level commanding gaze, wearing a long dark blue riding coat with a tarnished tin star, a rifle slung on her back and a satchel of rolled posters",
+   "forms": {
+    "ada": "hammering a blank parchment poster with a drawn face to a wooden notice board with the butt of her pistol, looking back over her shoulder",
+    "ada_2": "riding a grey horse down a street with a row of posters fluttering on the wall beside her, each one glowing faintly, townsfolk watching from doorways",
+    "ada_3": "standing on a hill at sunset with her rifle on her shoulder, a storm of loose posters whirling round her, each trailing a line of light toward a distant fleeing rider"
+   }
+  },
+  "hettie": {
+   "look": "a plump brisk medicine-show woman in her fifties with rosy cheeks, a knowing wink and grey-streaked ginger hair under a feathered bonnet, wearing a purple striped dress with a white apron full of corked bottles of many colours",
+   "forms": {
+    "hettie": "holding up a bottle of fizzing amber tonic to the light on the tailboard of her painted wagon, a row of other bottles glowing behind her",
+    "hettie_2": "pouring two glowing tonics together into one bottle with a flourish, coloured smoke rising in the shape of a smiling face",
+    "hettie_3": "standing on top of her wagon with a great glowing bottle raised like a torch, rivers of coloured light pouring down from it over a whole grateful town"
+   }
+  }
+ },
+ "cards": {
+  "town_deputy": "a young deputy with a tin badge and a wooden baton stepping forward with a challenging stare outside a frontier store",
+  "jail_deputy": "a burly deputy leaning on a shotgun beside a barred cell door, a ring of keys on his finger",
+  "iron_bars": "a close view of thick iron cell bars with a heavy lock snapping shut, a lantern glowing beyond",
+  "posse_rider": "a rider in a dust coat galloping hard on a lean horse with a rope in hand, more riders behind",
+  "prison_wagon": "a heavy iron-barred prison wagon drawn by two draft horses rolling down a dusty road, a guard on the box seat",
+  "frontier_jailhouse": "a squat stone and timber jailhouse on a frontier street at dusk with barred windows and a lantern over the door",
+  "long_arm_of_the_law": "a lasso loop dropping neatly over a fleeing outlaw on horseback, a sheriff's gloved hand in the foreground holding the rope",
+  "powder_monkey": "a scrappy young mine hand running with a small keg of blasting powder under each arm, a short fuse smoking",
+  "tnt_crate": "a sturdy wooden mining supply crate stencilled with a red flame symbol, straw poking from under its rope-tied lid, a coil of cord and a miner's lantern on top, sitting on a mine track with faint sparks drifting",
+  "light_the_fuse": "a match flame touching the end of a fuse cord, sparks racing along it into the dark",
+  "runaway_mine_cart": "a rusty mine cart loaded with fizzing lit powder kegs racing down a rickety track out of a mine tunnel, sparks flying from the wheels, a miner diving out of the way",
+  "demolition_foreman": "a big bearded mine foreman in a leather apron holding a plunger detonator and a brass whistle, pointing where to dig",
+  "blasting_shed": "a small plank shed marked with a painted red flame, stacked with powder kegs and fuse coils, standing well apart from a mine",
+  "big_bang": "a colossal explosion ripping the top off a rocky hill, boulders and timbers flying through fire and smoke",
+  "gold_nugget": "a rough gleaming gold nugget lying in dark river gravel, catching the light",
+  "claim_staker": "a determined digger hammering a wooden claim stake into ash-grey ground, a rolled deed in his teeth",
+  "pan_for_gold": "weathered hands swirling a metal pan of water and gravel, flecks of gold shining at the rim",
+  "pack_mule": "a patient grey mule loaded high with shovels, pans and bedrolls plodding along a hill trail",
+  "sluice_digger": "a tough mud-spattered digger with a shovel standing knee-deep beside a long wooden sluice box running with water",
+  "boomtown_brawler": "a huge bare-knuckle brawler in braces and a bowler hat cracking his knuckles outside a tent saloon, a gold tooth glinting",
+  "assay_office": "a small frontier assay office with brass scales in the window, a lantern-lit counter and gold dust on the weighing pan",
+  "mother_lode": "a pickaxe breaking through rock into a cavern whose walls are thick glittering veins of gold",
+  "greenhorn_gunslinger": "a nervous young gunslinger in too-new clothes with his hand shaking above his holster in a dusty street",
+  "trick_shooter": "a flashy show shooter in a fringed jacket firing backward over her shoulder using a hand mirror, bottles shattering in a row",
+  "rapid_fire": "a revolver hammer being fanned by a gloved hand, three muzzle flashes overlapping in a blur of smoke",
+  "dead_eye_duelist": "a cold-eyed duellist in a long black coat standing side-on with pistol raised and one eye closed, perfectly still",
+  "stagecoach_guard": "a tough guard riding on top of a racing stagecoach with a shotgun across his knees, dust flying",
+  "shooting_gallery": "a lantern-lit fairground shooting gallery with rows of tin targets and bottles, a rifle chained to the counter",
+  "high_noon": "two gunslingers facing each other at opposite ends of an empty street under a white-hot noon sun, long shadows, a clock tower at twelve",
+  "unbroken_colt": "a skittish young colt rearing and kicking in a dusty corral, mane flying",
+  "wild_mustang": "a powerful wild mustang with a tangled mane galloping across an ash plain, nostrils flared",
+  "spur_on": "a rider's boot and silver spur touching a horse's flank as it surges into a gallop, dust bursting from its hooves",
+  "longhorn_bull": "a massive longhorn bull with huge spreading horns lowering its head to charge, breath steaming",
+  "trail_boss": "a grizzled trail boss on a tall horse raising a gloved hand to signal the drive, a herd stretching out behind",
+  "horse_corral": "a wide timber-fenced corral full of horses at sunset beside a ranch barn",
+  "thundering_herd": "a vast herd of wild horses stampeding straight toward the viewer across a plain in a storm of dust and ash",
+  "rattler": "a coiled rattlesnake on a sun-baked rock with its rattle raised and blurred, fangs showing",
+  "snakebite": "a snake's open jaws striking at a leather boot, two drops of glowing green venom flying",
+  "sidewinder": "a pale desert sidewinder snake looping sideways across ash dunes leaving curved tracks",
+  "charmed_cobra": "a hooded cobra risen tall and swaying from a wicker basket, eyes glowing green, facing an armed man without fear",
+  "diamondback": "a huge thick diamond-patterned rattlesnake coiled around a wagon wheel, head raised, tongue flickering",
+  "snake_pit": "a deep stone pit writhing with dozens of snakes, lantern light glinting on scales, a rope ladder pulled up",
+  "den_of_vipers": "a dark cave mouth with countless glowing green snake eyes inside and vipers pouring out over the rocks",
+  "rail_worker": "a strong rail worker in a cap swinging a long hammer to drive a rail spike, sparks at the strike",
+  "survey_crew": "two surveyors with a brass tripod instrument and a striped measuring pole mapping a route across an ash plain",
+  "golden_spike": "a gleaming golden rail spike being driven into a wooden sleeper with one hammer blow, light flaring",
+  "express_car": "an armoured railway express car with iron shutters and a guard at its sliding door, speeding along the track",
+  "iron_horse": "a mighty black and brass steam locomotive with a great cowcatcher charging straight ahead in clouds of steam and sparks",
+  "railway_depot": "a busy frontier railway depot with a water tower, a signal post and stacked freight under a red evening sky",
+  "transcontinental": "two lines of track meeting on a vast plain with a locomotive steaming in from each side, crowds cheering between them",
+  "deputy_gunhand": "a hired gunhand with a deputy badge thumbing two fresh cartridges into his revolver, hat tipped low",
+  "reload": "an old revolver with its cylinder swung open lying on a saloon table beside a neat row of six glowing brass cartridges, a gloved hand reaching for one",
+  "ash_plains_sharpshooter": "a sharpshooter in an ash-grey cloak lying on a ridge with a long rifle and brass scope, cartridges lined up beside her",
+  "ammunition_wagon": "a canvas-covered wagon stacked with ammunition crates and cartridge belts parked behind a firing line, a mule in harness",
+  "fan_the_hammer": "a gunslinger fanning his revolver hammer with a flat palm, six shots leaving the barrel as streaks of fire",
+  "dead_mans_volley": "a line of ghostly gunmen in tattered coats rising from boot-hill graves and firing together, pale fire from their guns",
+  "wanted_poster": "a weathered parchment poster nailed to a wooden post showing a drawn outlaw's face and a pile of coins, edges curling",
+  "tin_star_deputy": "a keen young deputy pinning a tin star to her vest with a stack of posters under her arm",
+  "bounty_hunter": "a hard-faced bounty hunter in a long coat holding a folded poster and a coil of rope, studying tracks in the dust",
+  "dead_or_alive": "a revolver shot punching through a fluttering poster of an outlaw's face, the outlaw himself ducking behind it",
+  "marshals_office": "a frontier marshal's office with a notice board covered in posters, a rifle rack and a desk lit by an oil lamp",
+  "posse_ride": "a band of riders with badges and rifles galloping out of town at dawn, dust rising behind them",
+  "bitter_tonic": "close-up still life of a squat dark green glass bottle with a cork and a blank label standing on a wagon shelf, a bitter black liquid inside with a green glow, no people",
+  "sweet_tonic": "close-up still life of a round pink glass bottle with a ribbon at its neck standing on a lace cloth, honey-gold liquid glowing warmly inside, no people",
+  "fizzy_tonic": "close-up still life of a tall clear bottle of bright blue liquid fizzing over as its cork pops off, standing on a wooden crate, no people",
+  "smoky_tonic": "close-up still life of a small smoked-glass bottle on a saloon bar with thick grey vapour curling out of its open neck, no people",
+  "travelling_barker": "a loud showman in a striped jacket and straw hat standing on a crate holding up a bottle and pointing at the crowd",
+  "tonic_tester": "a wide-eyed assistant taking a cautious sip from a bubbling bottle, his hair standing on end and glowing",
+  "rattlesnake_wrangler": "a leathery wrangler in thick gloves holding a rattlesnake behind the head and milking its venom into a jar",
+  "patent_remedy": "two glowing bottles being poured together over a small brass burner, coloured steam rising",
+  "medicine_wagon": "a brightly painted medicine show wagon with shelves of coloured bottles lit by lanterns at night, a small stage folded down from its side",
+  "miracle_cure": "a bedridden man sitting bolt upright glowing with health as a spoonful of sparkling tonic is held out to him"
+ },
+ "relics": {
+  "relic_sheriffs_star": "a heavy brass six-pointed sheriff's star badge, scratched and polished, gleaming",
+  "relic_lucky_detonator": "a small wooden miner's box with a brass T-shaped plunger handle on top and a lucky horseshoe nailed to its side",
+  "relic_gold_pan": "a dented metal gold pan with a few shining gold flakes and one small nugget in it",
+  "relic_silver_spurs": "a pair of ornate silver spurs with star-shaped rowels on leather straps",
+  "relic_braided_lasso": "a coiled braided rawhide lasso with a faint glow running along the loop",
+  "relic_charmers_flute": "a carved wooden flute with a snake wound around it in inlaid green stone",
+  "relic_pocket_timetable": "a small leather-bound railway timetable booklet with a brass pocket watch resting on it",
+  "relic_lucky_cartridge": "a single large brass cartridge with a scratched tally of marks, glowing faintly at the tip",
+  "relic_tarnished_tin_star": "a tarnished five-pointed tin star badge with a dent in it, pinned to a scrap of dark blue cloth",
+  "relic_cracked_dosing_spoon": "a cracked brown glass tonic bottle with a cork, a glowing amber liquid seeping from the crack"
+ }
+}

@@ -1,5 +1,5 @@
 """Worlds Beyond, batch 10: three more champions for Hikari Academy (toward ten, Thomas 2026-12-05).
-All original characters; public-domain museum art only (tools/art/beyond_art.py). Builds on tools/beyond_batch1.py and
+All original characters; themed AI art (tools/art/themed_looks/). Builds on tools/beyond_batch1.py and
 writes content/packs/beyond/<kind>/beyond_batch10.json. No engine changes.
 
   Koharu Ibuki, the Ace Striker (Tempo: when summoned, +1|+1 for each other card you played this round).
