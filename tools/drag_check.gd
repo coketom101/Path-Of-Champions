@@ -14,6 +14,8 @@ var mode = "mouse"
 var out = ""
 var units = []
 var foe = null
+var foe2 = null
+var duel = null
 var view = Vector2i(1280, 800)
 var hold = 0   # frames the finger rests before it moves ("hold" as a fourth argument: past the long-press time)
 
@@ -81,12 +83,17 @@ func drag(a, b, steps = 8):
 		path.append(["move", a.lerp(b, i / float(steps))])
 	path.append(["release", b])
 
+func tap(at):
+	path = [["press", at], ["release", at]]
+
 func _run_path():
 	if path.is_empty():
 		return false
 	var p = path.pop_front()
 	if path.size() == 1 and out != "" and step == 2:   # mid-drag of the first unit: the lit lane
 		root.get_texture().get_image().save_png(out.get_basename() + "_mid.png")
+	if path.size() == 1 and out != "" and step == 5:   # mid-drag of the Challenger: the enemies it can challenge glow
+		root.get_texture().get_image().save_png(out.get_basename() + "_glow.png")
 	match p[0]:
 		"press":
 			press(p[1], true)
@@ -147,6 +154,33 @@ func _process(_delta):
 		4:
 			check(not ui.attack_group.has(units[0]["uid"]), "%s: dragged back down, it stays home" % mode)
 			check(ui.attack_group.has(units[1]["uid"]), "%s: the other attacker stays" % mode)
+			# Challenger: drag it into the lane, then tap the enemy it challenges
+			ui.attack_group = {}
+			duel = ui.game.summon(0, "base:duelist")
+			ui.game.events.clear()
+			ui._refresh()
+		5:
+			var w = ui.unit_widgets[duel["uid"]]
+			drag(w.get_global_rect().get_center(), _lane_point())
+		6:
+			check(ui.attack_group.get(duel["uid"], -2) == -1 and ui.selected_unit == duel["uid"], "%s: a Challenger dropped in the lane attacks and stays picked" % mode)
+			var w = ui.unit_widgets[foe["uid"]]
+			tap(w.get_global_rect().get_center())
+		7:
+			check(ui.attack_group.get(duel["uid"], -2) == foe["uid"], "%s: tapping the enemy challenges it" % mode)
+			check(ui.lane_rows[ui.FOE].is_ancestor_of(ui.unit_widgets[foe["uid"]]), "%s: the challenged enemy stands in its lane" % mode)
+			# a second enemy, then drag the Challenger straight onto it
+			foe2 = ui.game.summon(1, "base:recruit")
+			ui.game.events.clear()
+			ui.attack_group = {}
+			ui._refresh()
+		8:
+			var w = ui.unit_widgets[duel["uid"]]
+			drag(w.get_global_rect().get_center(), ui.unit_widgets[foe2["uid"]].get_global_rect().get_center())
+		9:
+			check(ui.attack_group.get(duel["uid"], -2) == foe2["uid"], "%s: a Challenger dragged onto an enemy challenges it" % mode)
+			if out != "":
+				root.get_texture().get_image().save_png(out.get_basename() + "_challenge.png")
 			return _finish()
 	step += 1
 	wait_until = frame + 4

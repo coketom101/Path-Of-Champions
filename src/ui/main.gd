@@ -1068,6 +1068,11 @@ func _advance():
 				break
 			continue
 		if _auto_pass_due():
+			if paced and block_pause_due():
+				# the enemy has just blocked: hold the fight in the lanes for a beat so you see who blocks whom
+				block_pause_step = game.history.size()
+				get_tree().create_timer(BLOCK_PAUSE / battle_speed()).timeout.connect(_after_block_pause.bind(game, block_pause_step))
+				break
 			if not game.apply({"type": "pass", "player": ME}):
 				break
 			continue
@@ -1096,6 +1101,24 @@ func _advance():
 	_refresh()
 	if won_run_battle:
 		_queue_auto_continue()
+
+# When the enemy blocks your attack and Auto pass would resolve the fight at once, the blockers first stand in the
+# lanes across from your attackers for BLOCK_PAUSE seconds (shorter at a higher battle speed), so a block is never
+# invisible (Thomas, 0.35 playtest: "the enemy does not block").
+const BLOCK_PAUSE = 0.9
+var block_pause_step = -1
+
+func block_pause_due():
+	if game == null or game.phase != "combat_response" or game.attacking_player != ME or not game.stack.is_empty():
+		return false
+	if block_pause_step == game.history.size() or effects_level() == "off":
+		return false
+	return game.attacks.any(func(a): return a["blocker"] != -1)
+
+func _after_block_pause(for_game, step):
+	if not is_same(game, for_game) or screen != "combat" or game.history.size() != step:
+		return   # you moved yourself, skipped, or left the battle meanwhile
+	_advance()
 
 # After a won adventure battle the run carries on by itself (to the rewards, then the map) once the victory has
 # shown: the battle's last animations, then WIN_PAUSE seconds (shorter at a higher battle speed). Settings >
@@ -3160,15 +3183,37 @@ func _show_drop_zone(uid):
 	UITheme.heading(label, 12, Color(UITheme.GOLD_BRIGHT, 0.9), 4, 700)
 	zone.add_child(label)
 	row.get_parent().add_child(zone)
+	if not _defending():
+		_glow_challenge_targets(uid)
+
+# While you drag a unit that can pull enemies into blocking (Challenger, or Vulnerable enemies), those enemies glow
+# red: drop it on one to challenge it. The glow goes with the next refresh (a drop always refreshes).
+func _glow_challenge_targets(uid):
+	for e in challenge_targets(uid):
+		var w = unit_widgets.get(e)
+		if not is_instance_valid(w):
+			continue
+		var glow = Panel.new()
+		glow.name = "ChallengeGlow"
+		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var box = StyleBoxFlat.new()
+		box.bg_color = Color(0.9, 0.15, 0.1, 0.12)
+		box.border_color = Color(1.0, 0.35, 0.25, 0.95)
+		box.set_border_width_all(3)
+		box.set_corner_radius_all(8)
+		glow.add_theme_stylebox_override("panel", box)
+		w.add_child(glow)
 
 # What the lighted lane says while you drag unit uid.
 func drop_zone_text(uid):
 	if _defending():
 		var blocking = blocks.values().has(uid)
 		return "DROP ACROSS FROM AN ATTACKER TO BLOCK" + ("  -  DRAG DOWN TO STOP BLOCKING" if blocking else "")
+	var pull = not challenge_targets(uid).is_empty()
 	if attack_group.has(uid):
-		return "DRAG DOWN TO YOUR ROW TO KEEP IT HOME"
-	return "DROP HERE TO ATTACK"
+		return "DRAG DOWN TO YOUR ROW TO KEEP IT HOME" + ("  -  DROP ON A GLOWING ENEMY TO CHALLENGE IT" if pull else "")
+	return "DROP HERE TO ATTACK" + ("  -  OR ON A GLOWING ENEMY TO CHALLENGE IT" if pull else "")
 
 # How far into your back row (share of its height, from its top) a drop still counts as a drop into the lanes:
 # on a phone the finger covers the card, so a unit that is mostly out of its row counts as moved up.
@@ -3205,19 +3250,24 @@ func drop_unit_on(uid, into_lanes, foe, attacker):
 			changed = true
 		selected_unit = -1
 	elif game.can_attack(ME):
+		var joined = false
 		if into_lanes and not attack_group.has(uid) and game.can_be_attacker(game.find_unit(uid)):
 			attack_group[uid] = -1
 			changed = true
+			joined = true
+		selected_unit = -1
 		if into_lanes and foe != -1 and attack_group.has(uid):
 			if _can_challenge(uid, foe):
 				attack_group[uid] = foe
 				changed = true
+				message = "%s challenges %s." % [_unit_name(uid), _unit_name(foe)]
 			elif foe != attack_group[uid]:
 				message = "Only a Challenger can pull that enemy into blocking."
+		elif into_lanes and joined:
+			_offer_challenge(uid)   # dropped in the lane: pick who it challenges with a tap
 		elif not into_lanes and attack_group.has(uid):
 			attack_group.erase(uid)
 			changed = true
-		selected_unit = -1
 	_refresh()
 	return changed
 
@@ -3348,11 +3398,48 @@ func _fill_lane(row, side, pairs):
 			_unit_slot(row, u, side, size, true, true)
 		else:
 			var text = ""
+			var challenger = -1
 			if not p.has("done"):
 				text = "UNBLOCKED" if not game.attacks.is_empty() else "OPEN"
 				if side == ME and _defending():
 					text = "BLOCK HERE"
-			row.add_child(_open_slot(size, text))
+				elif side == FOE and game.attacks.is_empty() and p["side"] == ME and not challenge_targets(p["a"]).is_empty():
+					# across from an attacker that can challenge: pick its enemy from here
+					challenger = p["a"]
+					text = "NOW TAP AN ENEMY TO CHALLENGE" if selected_unit == challenger else "TAP HERE TO CHALLENGE AN ENEMY"
+			var slot = _open_slot(size, text)
+			if challenger != -1:
+				_challenge_slot(slot, challenger)
+			row.add_child(slot)
+
+# The open place across from your Challenger while you line up an attack: tapping it picks that attacker, so the
+# next tap on an enemy challenges it.
+func _challenge_slot(slot, attacker_uid):
+	slot.name = "ChallengeSlot"
+	slot.mouse_filter = Control.MOUSE_FILTER_STOP
+	slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	slot.tooltip_text = "Pick which enemy %s pulls into blocking" % _unit_name(attacker_uid)
+	var box = slot.get_theme_stylebox("panel").duplicate()
+	box.border_color = Color(1.0, 0.35, 0.25, 0.8 if selected_unit == attacker_uid else 0.45)
+	box.set_border_width_all(2)
+	slot.add_theme_stylebox_override("panel", box)
+	for l in slot.get_children():
+		if l is Label:
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.add_theme_color_override("font_color", Color(1.0, 0.55, 0.45, 0.85))
+	slot.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			pick_challenger(attacker_uid))
+
+# Picks your attacker so the next tap on an enemy chooses who it challenges.
+func pick_challenger(attacker_uid):
+	if game == null or game.priority != ME or not attack_group.has(attacker_uid) or challenge_targets(attacker_uid).is_empty():
+		return false
+	selected_hand = -1
+	selected_unit = attacker_uid
+	message = CHALLENGE_HINT
+	_refresh()
+	return true
 
 # An empty place across from an attacker: nobody blocks it (yet).
 func _open_slot(size, text):
@@ -3522,14 +3609,38 @@ func _can_block_any(u):
 	return false
 
 func _can_challenge(attacker_uid, enemy_uid):
+	return attack_group.has(attacker_uid) and can_pull(attacker_uid, enemy_uid)
+
+# Whether your unit could pull enemy_uid into blocking (it has Challenger or the enemy is Vulnerable, the enemy is
+# not Titanic and no other attacker of yours has already picked it). The unit need not be in the attack yet.
+func can_pull(attacker_uid, enemy_uid):
 	var a = game.find_unit(attacker_uid)
 	var d = game.find_unit(enemy_uid)
-	if a == null or d == null or not attack_group.has(attacker_uid):
+	if a == null or d == null or a["owner"] != ME or d["owner"] != FOE or not game.can_be_pulled(d):
 		return false
 	for key in attack_group:
 		if key != attacker_uid and attack_group[key] == enemy_uid:
 			return false
 	return game.has_kw(a, "challenger") or game.has_kw(d, "vulnerable")
+
+# The enemies your unit could pull into blocking right now.
+func challenge_targets(attacker_uid):
+	var out = []
+	for d in game.players[FOE]["board"]:
+		if can_pull(attacker_uid, d["uid"]):
+			out.append(d["uid"])
+	return out
+
+const CHALLENGE_HINT = "Pick who it challenges: tap a glowing enemy (or drag your attacker onto it). Tap your attacker again to take it out."
+
+# After your unit joins the attack: a unit that can pull an enemy in stays picked, so the next tap on an enemy
+# (or the targeting arrow) chooses who it challenges.
+func _offer_challenge(uid):
+	if attack_group.has(uid) and attack_group[uid] == -1 and not challenge_targets(uid).is_empty():
+		selected_unit = uid
+		message = CHALLENGE_HINT
+	else:
+		selected_unit = -1
 
 # ---------- drag to play and the targeting arrow (aim_layer.gd) ----------
 func _on_hand_input(event, i, w):
@@ -3730,17 +3841,32 @@ func _click_blocking(uid, side):
 		else:
 			message = "That unit can't block this attacker."
 
+# Your unit: the first tap sends it into the attack (and a Challenger stays picked so the next tap on an enemy
+# challenges it); tapping an attacker that is not picked picks it again to change its challenge, tapping the picked
+# one takes it out of the attack. An enemy: challenged by the picked attacker; tapping its challenged enemy again
+# lets that enemy go.
 func _click_attacking(uid, side):
 	if side == ME:
 		if attack_group.has(uid):
-			attack_group.erase(uid)
-			selected_unit = -1
+			if selected_unit != uid and not challenge_targets(uid).is_empty():
+				selected_unit = uid
+				message = CHALLENGE_HINT
+			else:
+				attack_group.erase(uid)
+				selected_unit = -1
 		elif game.can_be_attacker(game.find_unit(uid)):
 			attack_group[uid] = -1
 			selected_unit = uid
+			if not challenge_targets(uid).is_empty():
+				message = CHALLENGE_HINT
 	elif selected_unit != -1:
-		if _can_challenge(selected_unit, uid):
+		if attack_group.get(selected_unit, -1) == uid:
+			attack_group[selected_unit] = -1
+			message = "%s no longer challenges %s." % [_unit_name(selected_unit), _unit_name(uid)]
+		elif _can_challenge(selected_unit, uid):
 			attack_group[selected_unit] = uid
+			message = "%s challenges %s." % [_unit_name(selected_unit), _unit_name(uid)]
+			selected_unit = -1
 		else:
 			message = "Only a Challenger can pull that enemy into blocking."
 
