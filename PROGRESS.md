@@ -1570,3 +1570,12 @@ Thomas (0.35 playtest): "the enemy does not block" and "no way to pick who my Ch
   Azrakel 16, Morvath 16 (both lifted: +1 Health per form, easier level-ups). Pack originals: Malachar 18, Aurelian 18.
 - astralab.win Simulation (Normal bots, 20 games each vs the core deck Executioners): every deck plays full games with
   no errors; 14 of 15 win 8-20 games. Ilyth won 1: Astralab's bot never casts Hatch or the Star-Seed spell.
+
+## Release 0.37 (polish thread, 2026-12-05)
+- Thomas asked for the finished work to be merged and published soon: the Astralab court (PR 109), unique star powers
+  (PR 108) and enemy blocking + Challenger targets (PR 107) on top of 0.36. Version 0.37, notes in
+  docs/releases/0.37.md.
+- Checks on the combined main: 28,105 checks, 0 failures; playtest route at PC and phone sizes, studio walkthrough
+  (596 steps) and the bug hunter (2,000 steps each on PC and phone) with 0 errors.
+- The APK is about 95 MB (CI artifact 93.1 MB before the release build): 182 new pictures added about 3 MB. The
+  next art batch needs a cut first (smaller phone pictures are at their limit: split art out or drop a tier).
