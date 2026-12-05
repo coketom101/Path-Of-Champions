@@ -29,6 +29,19 @@ const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion
 
 var ui
 var detail_label
+var run_panel               # the run panel of the page being shown
+const RUN_PANEL_W = 270
+
+# The width the run panel takes beside the page (itself and the gap): its contents may make it wider than
+# RUN_PANEL_W (a deck row with a long name, a wide scroll bar on phones).
+func run_panel_room() -> float:
+	var w = float(RUN_PANEL_W)
+	if is_instance_valid(run_panel):
+		w = max(w, run_panel.get_combined_minimum_size().x)
+	return w + 14.0
+var detail_scroll
+const DETAIL_MIN_H = 96    # the Details box: this tall, growing with its text up to DETAIL_MAX_H, then it scrolls
+const DETAIL_MAX_H = 230
 var revealed_offer = ""     # the reward offer whose cards have already flipped over (shown once per offer)
 var last_reveal_plan = []   # RewardReveal steps of the last reward screen, for tests
 
@@ -85,13 +98,25 @@ func _layout(title):
 	columns.add_theme_constant_override("separation", 14)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(columns)
+	# The page's own column sits in a scroll list that fills the room beside the run panel. Screens are sized to
+	# fit it (the shop and the rewards shrink their cards), so normally nothing scrolls; but when one is still
+	# taller or wider than the screen (a long event, large text, a small window), it scrolls here instead of
+	# pushing its bottom buttons off the screen, where nothing could reach them.
+	var page_scroll = ScrollContainer.new()
+	page_scroll.name = "PageScroll"
+	page_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	columns.add_child(page_scroll)
 	var main = VBoxContainer.new()
+	main.name = "PageColumn"
 	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	main.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	main.add_theme_constant_override("separation", 10)
-	columns.add_child(main)
+	page_scroll.add_child(main)
 	var side_panel = PanelContainer.new()
 	side_panel.name = "RunPanel"
-	side_panel.custom_minimum_size.x = 270
+	side_panel.custom_minimum_size.x = RUN_PANEL_W
+	run_panel = side_panel
 	side_panel.add_theme_stylebox_override("panel", UITheme.glass())
 	columns.add_child(side_panel)
 	var side = VBoxContainer.new()
@@ -161,8 +186,28 @@ func _build_sidebar(side):
 	var s = run().state
 	side.add_theme_constant_override("separation", 8)
 	side.add_child(UITheme.SectionTitle.new("Details"))
-	detail_label = ui._add_label(side, "Hover over anything to see its details.", 13)
-	detail_label.custom_minimum_size.y = 96
+	# Nothing in this panel may ask for more height than the page has: a panel taller than the screen pushes the
+	# bottom of every adventure screen off it (0.37, Thomas's phone: a run with many powers and relics lost the
+	# shop's Leave button that way). So the details sit in a box of a set height that scrolls when the text is
+	# longer, and everything under them (duo, curses, powers, relics, the deck) shares one scroll list.
+	detail_scroll = ScrollContainer.new()
+	detail_scroll.name = "DetailScroll"
+	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	detail_scroll.custom_minimum_size.y = DETAIL_MIN_H
+	side.add_child(detail_scroll)
+	detail_label = ui._add_label(detail_scroll, "Hover over anything to see its details.", 13)
+	detail_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail_label.custom_minimum_size.x = 0
+	var run_scroll = ScrollContainer.new()
+	run_scroll.name = "RunScroll"
+	run_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	run_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	side.add_child(run_scroll)
+	side = VBoxContainer.new()
+	side.name = "RunList"
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.add_theme_constant_override("separation", 8)
+	run_scroll.add_child(side)
 	# Duo partner and curses taken for this run (src/adventure/run_extras.gd).
 	if db().champions.has(s.get("second_champion", "")):
 		var duo = db().duos.get(s.get("duo", ""), {})
@@ -199,15 +244,11 @@ func _build_sidebar(side):
 		sl.name = "SetBonus_" + pw.replace(":", "_")
 		sl.add_theme_color_override("font_color", UITheme.GOLD)
 	side.add_child(UITheme.SectionTitle.new("Deck", str(s["deck"].size())))
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	side.add_child(scroll)
 	var rows = VBoxContainer.new()
 	rows.name = "DeckRows"
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rows.add_theme_constant_override("separation", 3)
-	scroll.add_child(rows)
+	side.add_child(rows)
 	for line in deck_rows():
 		rows.add_child(_deck_row(line))
 
@@ -282,6 +323,15 @@ func deck_summary():
 func _detail(text):
 	if is_instance_valid(detail_label):
 		detail_label.text = text
+	# The box grows with the text up to DETAIL_MAX_H; longer text scrolls inside it and never makes the panel
+	# taller. It only grows while a screen is up, never shrinks back: the lists under it would jump about as a
+	# finger scrolling them passes over one row after another.
+	if is_instance_valid(detail_scroll):
+		var width = max(detail_scroll.size.x - 10.0, 200.0)
+		var font = detail_label.get_theme_font("font")
+		var need = font.get_multiline_string_size(str(text), HORIZONTAL_ALIGNMENT_LEFT, width, detail_label.get_theme_font_size("font_size")).y
+		detail_scroll.custom_minimum_size.y = max(detail_scroll.custom_minimum_size.y, clamp(need + 6.0, DETAIL_MIN_H, DETAIL_MAX_H))
+		detail_scroll.scroll_vertical = 0
 
 func _hover(control, text):
 	control.mouse_entered.connect(_detail.bind(text))
@@ -523,35 +573,20 @@ func show_reward():
 	var gap = Control.new()
 	gap.custom_minimum_size.y = 14
 	main.add_child(gap)
-	var row = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 34)
-	main.add_child(row)
-	var faces = []
-	last_support_panels = []
 	if offer["kind"] == "champion":
-		row.add_theme_constant_override("separation", 16)
 		gap.custom_minimum_size.y = 6
 	if offer["kind"] == "upgrade" and offer["options"].any(func(o): return AdventureRunScript.upgrade_versions(o).size() > 1):
 		prompts["upgrade"] = "Choose a card and one of its upgraded versions. It stays on that card for the rest of this adventure."
 		head.text = prompts["upgrade"]
-		row.add_theme_constant_override("separation", 18)
-	for i in range(offer["options"].size()):
-		var id = offer["options"][i]
-		if offer["kind"] == "upgrade":
-			faces.append(_upgrade_offer(row, id, i))
-			continue
-		if offer["kind"] == "item":
-			faces.append(_item_offer(row, id["item"], id["card"], _on_reward.bind(i), Vector2(204, 286)))
-			continue
-		if offer["kind"] == "champion":
-			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i), offer.get("support_items", {}).get(id, [])))
-			continue
-		var info = ui._card_info(id) if is_card else power_info(id)
-		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
-		var b = ui._card_widget(row, info, "playable", Vector2(204, 286), false, _on_reward.bind(i), detail)
-		_hover(b, detail)
-		faces.append(b)
+	# The choices are drawn as large as the page allows (0.37: three support champions, or three upgrades with two
+	# versions each, were taller or wider than a phone's page and took Reroll and Skip off the screen with them).
+	var room = reward_room()
+	var font = head.get_theme_font("font")
+	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
+		room.y -= 28   # the prompt takes a second line
+	var fit = _fit_row(func(scale, wrap): return _build_reward_row(main, offer, scale, wrap), room, REWARD_SCALE_MIN)
+	reward_scale = fit[1]
+	var faces = _reward_faces
 	_reveal_rewards(offer, faces)
 	var gap2 = Control.new()
 	gap2.custom_minimum_size.y = 24
@@ -569,6 +604,63 @@ func show_reward():
 		UITheme.primary(rb)
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
 	ui.render_count += 1
+
+const REWARD_CARD = Vector2(204, 286)    # a card, power or relic to choose at full size
+const REWARD_SCALE_MIN = 0.6
+const REWARD_PAGE_REST = 272             # the reward page's height around the choices (title bar, panel, titles,
+                                         # Reroll and Skip), without the screen's edge margins
+var reward_scale = 1.0                   # the size the last reward's choices were drawn at (tests and tools read it)
+var _reward_faces = []
+
+# The room the reward choices have: Vector2(width, height), beside the run panel.
+func reward_room() -> Vector2:
+	var m = ui.edge_margins
+	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
+	var w = ui._content_w() - UITheme.glass().get_minimum_size().x - run_panel_room()
+	var h = page_h - m[1] - m[3] - REWARD_PAGE_REST - (36 if ui.message != "" else 0)
+	return Vector2(max(w, 200.0), max(h, 200.0))
+
+# The row of choices of a reward at `scale`; the cards that the reveal flips are left in _reward_faces.
+func _build_reward_row(parent, offer, scale, wrap):
+	var row = HFlowContainer.new() if wrap else HBoxContainer.new()
+	row.name = "RewardRow"
+	row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
+	var gap = 34
+	if offer["kind"] == "champion":
+		gap = 16
+	elif offer["kind"] == "upgrade" and offer["options"].any(func(o): return AdventureRunScript.upgrade_versions(o).size() > 1):
+		gap = 18
+	gap = int(round(gap * lerp(0.4, 1.0, inverse_lerp(REWARD_SCALE_MIN, 1.0, scale))))
+	if wrap:
+		row.add_theme_constant_override("h_separation", gap)
+		row.add_theme_constant_override("v_separation", 12)
+	else:
+		row.add_theme_constant_override("separation", gap)
+	parent.add_child(row)
+	var is_card = offer["kind"] in ["card", "loot"]
+	var card = (REWARD_CARD * scale).round()
+	var icon = int(round(72 * scale))
+	var faces = []
+	last_support_panels = []
+	for i in range(offer["options"].size()):
+		var id = offer["options"][i]
+		if offer["kind"] == "upgrade":
+			faces.append(_upgrade_offer(row, id, i, Callable(), (UPGRADE_CARD * scale).round(), true, icon, card))
+			continue
+		if offer["kind"] == "item":
+			faces.append(_item_offer(row, id["item"], id["card"], _on_reward.bind(i), card, "playable", icon))
+			continue
+		if offer["kind"] == "champion":
+			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i), offer.get("support_items", {}).get(id, []), scale))
+			continue
+		var info = ui._card_info(id) if is_card else power_info(id)
+		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
+		var b = ui._card_widget(row, info, "playable", card, false, _on_reward.bind(i), detail)
+		_hover(b, detail)
+		faces.append(b)
+	_reward_faces = faces
+	_settle_labels(row)
+	return row
 
 # The offered cards flip over the first time this offer is shown (again after a reroll, which makes a new offer).
 func _reveal_rewards(offer, faces):
@@ -614,8 +706,10 @@ const SUPPORT_CARD = Vector2(150, 210)
 const SUPPORT_SMALL = Vector2(108, 151)
 var last_support_panels = []   # [{champion, cards: [shown card ids]}] of the last support screen, for tests
 
-func _support_offer(parent, champ_id, copies, on_press, items = []):
+func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0):
 	var c = db().champions[champ_id]
+	var big = (SUPPORT_CARD * scale).round()
+	var small = (SUPPORT_SMALL * scale).round()
 	var panel = PanelContainer.new()
 	var st = UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.9), UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
 	st.content_margin_left = 12
@@ -632,7 +726,7 @@ func _support_offer(parent, champ_id, copies, on_press, items = []):
 	var title = ui._add_label(col, c["name"].to_upper(), 14)
 	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.custom_minimum_size.x = SUPPORT_SMALL.x * 2 + 12
+	title.custom_minimum_size.x = small.x * 2 + 12
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var region = str(c.get("region", ""))
 	if region != "":
@@ -646,7 +740,7 @@ func _support_offer(parent, champ_id, copies, on_press, items = []):
 	var champ_detail = "%s\n%s\n\n%dx champion card joins your deck.\n\n%s" % [c["name"], c.get("description", ""), copies, CardView.card_info(db(), c["card"])]
 	var holder = CenterContainer.new()
 	top.add_child(holder)
-	var face = ui._card_widget(holder, ui._card_info(c["card"]), "playable", SUPPORT_CARD, false, on_press, champ_detail)
+	var face = ui._card_widget(holder, ui._card_info(c["card"]), "playable", big, false, on_press, champ_detail)
 	_hover(face, champ_detail)
 	var copies_label = ui._add_label(top, "x%d CHAMPION" % copies, 12)
 	UITheme.heading(copies_label, 12, UITheme.GOLD, 2, 700)
@@ -677,17 +771,17 @@ func _support_offer(parent, champ_id, copies, on_press, items = []):
 		for it in with:
 			lines.append("Item: %s - %s" % [db().items[it]["name"], db().items[it]["text"]])
 		var detail = "%s\n%s\n\n%s" % [db().cards[id]["name"], CardView.join_lines(lines) if not lines.is_empty() else "No item.", CardView.card_info(db(), card_id)]
-		var w = ui._card_widget(cell, ui._card_info(card_id), "playable", SUPPORT_SMALL, false, on_press, detail)
+		var w = ui._card_widget(cell, ui._card_info(card_id), "playable", small, false, on_press, detail)
 		_hover(w, detail)
 		for it in with:
 			var line = HBoxContainer.new()
 			line.add_theme_constant_override("separation", 4)
-			line.custom_minimum_size.x = SUPPORT_SMALL.x
+			line.custom_minimum_size.x = small.x
 			cell.add_child(line)
 			item_icon(line, it, 20)
 			var name = ui._add_label(line, db().items[it]["name"], 11)
 			name.add_theme_color_override("font_color", RARITY_COLORS.get(db().items[it].get("rarity", "common"), UITheme.TEXT))
-			name.custom_minimum_size.x = SUPPORT_SMALL.x - 24
+			name.custom_minimum_size.x = small.x - 24
 			name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var pick = ui._add_button(col, "Choose", on_press)
 	UITheme.primary(pick)
@@ -878,11 +972,11 @@ func _on_reward(i):
 # An upgrade offer: one framed group per card with each upgraded version side by side; clicking a version takes it.
 # Returns the first version's card (the reward reveal flips it).
 const UPGRADE_CARD = Vector2(150, 210)
-func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE_CARD, can = true, icon_side = 72):
+func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE_CARD, can = true, icon_side = 72, single_size = REWARD_CARD):
 	var versions = AdventureRunScript.upgrade_versions(option)
 	if versions.size() <= 1:
 		var press = on_pick.bind(0) if on_pick.is_valid() else _on_reward.bind(i)
-		return _item_offer(parent, versions[0], option["card"], press, card_size if on_pick.is_valid() else Vector2(204, 286), "playable" if can else "none", icon_side)
+		return _item_offer(parent, versions[0], option["card"], press, card_size if on_pick.is_valid() else single_size, "playable" if can else "none", icon_side)
 	var panel = PanelContainer.new()
 	panel.name = "UpgradeChoice"
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
@@ -955,11 +1049,12 @@ func show_shop():
 	# Leave shop with them). The wares are made as large as the room allows; when that would leave them small, the
 	# run panel gives its width to the shelf (the title bar keeps the run's numbers, the removal list names the deck).
 	var side_panel = parts[1].get_parent()
-	var fit = _fit_wares(ware_box, offer, ware_room(true))
+	var bar = shelf_scroll.get_v_scroll_bar().get_combined_minimum_size().x
+	var fit = _fit_wares(ware_box, offer, ware_room(true, bar))
 	if fit[1] < WARE_PANEL_SCALE and not run().state.has("guided"):   # the guided adventure's coach lives in that panel
 		_drop_wares(fit[0])
 		side_panel.visible = false
-		fit = _fit_wares(ware_box, offer, ware_room(false))
+		fit = _fit_wares(ware_box, offer, ware_room(false, bar))
 	ware_scale = fit[1]
 	var removed = offer["removed"]
 	main.add_child(UITheme.SectionTitle.new("Card removal: already used here" if removed else
@@ -991,10 +1086,11 @@ const WARE_PAGE_REST = 305               # the shop page's height around the war
 var ware_scale = 1.0                     # the size the shop's wares were last drawn at (tests and tools read it)
 
 # The room the wares have: Vector2(width, height) of the shelf, with or without the run panel beside it.
-func ware_room(with_panel) -> Vector2:
+# `bar` is the width of the shelf's scroll bar, which shows (and takes that much) once the removal list is long.
+func ware_room(with_panel, bar = 0.0) -> Vector2:
 	var m = ui.edge_margins
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
-	var w = ui._content_w() - UITheme.glass().get_minimum_size().x - ((270 + 14) if with_panel else 0)
+	var w = ui._content_w() - UITheme.glass().get_minimum_size().x - (run_panel_room() if with_panel else 0.0) - bar
 	var h = page_h - m[1] - m[3] - WARE_PAGE_REST - (26 if ui.message != "" else 0)
 	return Vector2(max(w, 200.0), max(h, 200.0))
 
@@ -1008,32 +1104,36 @@ func _drop_wares(row):
 # is too wide, the row wraps. Returns [the row, the scale]. The row's own minimum size is the measure, so the fit
 # follows whatever is for sale (cards, powers, items, upgrades with one or two versions).
 func _fit_wares(parent, offer, room) -> Array:
-	var row = _build_wares(parent, offer, 1.0, false)
+	return _fit_row(func(scale, wrap): return _build_wares(parent, offer, scale, wrap), room, WARE_SCALE_MIN)
+
+# The same for any row of choices: `build` is func(scale, wrap) -> the row it added (measured by its minimum size).
+func _fit_row(build: Callable, room, least_scale) -> Array:
+	var row = build.call(1.0, false)
 	var full = row.get_combined_minimum_size()
 	if full.x <= room.x and full.y <= room.y:
 		return [row, 1.0]
 	_drop_wares(row)
-	row = _build_wares(parent, offer, WARE_SCALE_MIN, false)
+	row = build.call(least_scale, false)
 	var least = row.get_combined_minimum_size()
 	if least.x > room.x:
 		_drop_wares(row)
-		return [_build_wares(parent, offer, WARE_SCALE_MIN, true), WARE_SCALE_MIN]
+		return [build.call(least_scale, true), least_scale]
 	# the size grows about evenly between the two measured scales: take the scale that just fits, then check it
 	var s = 1.0
 	for axis in [0, 1]:
-		var per = (full[axis] - least[axis]) / (1.0 - WARE_SCALE_MIN)
+		var per = (full[axis] - least[axis]) / (1.0 - least_scale)
 		if full[axis] > room[axis] and per > 0.0:
-			s = min(s, WARE_SCALE_MIN + (room[axis] - least[axis]) / per)
-	s = clamp(snappedf(s - 0.005, 0.01), WARE_SCALE_MIN, 1.0)
-	while s > WARE_SCALE_MIN:
+			s = min(s, least_scale + (room[axis] - least[axis]) / per)
+	s = clamp(snappedf(s - 0.005, 0.01), least_scale, 1.0)
+	while s > least_scale:
 		_drop_wares(row)
-		row = _build_wares(parent, offer, s, false)
+		row = build.call(s, false)
 		var need = row.get_combined_minimum_size()
 		if need.x <= room.x and need.y <= room.y + 1.0:
 			return [row, s]
-		s = max(WARE_SCALE_MIN, s - 0.04)
+		s = max(least_scale, s - 0.04)
 	_drop_wares(row)
-	return [_build_wares(parent, offer, WARE_SCALE_MIN, false), WARE_SCALE_MIN]
+	return [build.call(least_scale, false), least_scale]
 
 func _build_wares(parent, offer, scale, wrap):
 	var row = HFlowContainer.new() if wrap else HBoxContainer.new()

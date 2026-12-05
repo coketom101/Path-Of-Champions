@@ -1,12 +1,19 @@
 extends SceneTree
-# Dev tool: opens screens and checks that every list that is longer than its box can be scrolled.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/scroll_check.gd -- [width height [touch]] [scenario ...]
+# Dev tool: opens screens and checks that nothing is cut off and that every list that is longer than its box can be scrolled.
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/scroll_check.gd -- [width height [touch]] [heavy] [shots=<dir>] [scenario ...]
 # For each screen it reports:
 #  - CUT: a control that runs past the bottom or right edge of the window outside any scroll list (unreachable);
 #  - SHORT: a scroll list squeezed below 80 pixels tall while its content is longer;
 #  - DRAG (touch): a spot in a scroll list where a finger drag does not scroll it, or also taps what is under it;
-#  - WHEEL (mouse): a spot where the mouse wheel does not scroll.
-# Both are checked with real input events at a grid of spots over each list that is longer than its box.
+#  - WHEEL (mouse): a spot where the mouse wheel does not scroll;
+#  - TEXT: a label, button or card whose words do not all fit in its box (cut off or squeezed);
+#  - CLIP: text or a button partly outside a box that clips it;
+#  - WIDE: text or a button that sticks out sideways from a list that only scrolls up and down.
+# DRAG and WHEEL are checked with real input events at a grid of spots over each list that is longer than its box.
+# "heavy" adds the adventure screens of a late run (HEAVY below: about twenty powers and relics, a 60-card deck,
+# four-choice rewards, a full shop, trader, healer, removal, events, the end of the run): the run a player has
+# after an hour, which the plain scenarios never showed (0.37: such a run pushed the shop's Leave button off the
+# screen). shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const SCENARIOS = ["menu", "champions", "roster", "constellation", "quests", "adventures", "modes", "adventure_pick",
 	"cards", "library", "deckbuilder", "tutorials", "history", "local", "settings", "settings_display",
@@ -14,7 +21,14 @@ const SCENARIOS = ["menu", "champions", "roster", "constellation", "quests", "ad
 	"studio_rules", "studio_stars", "studio_map", "studio_rewards", "studio_items", "simulation", "tournament_setup",
 	"tournament_bracket", "sandbox_setup", "relic_builds", "map", "reward", "shop", "event", "draft", "replay"]
 
+# Late-run adventure screens ("heavy"): each starts from the map scenario's run, made heavy by _heavy().
+const HEAVY = ["heavy_map", "heavy_card", "heavy_power", "heavy_relic", "heavy_item", "heavy_upgrade", "heavy_champion",
+	"heavy_loot", "heavy_shop", "heavy_healer", "heavy_removal", "heavy_trader", "heavy_event", "heavy_event2",
+	"heavy_defeated", "heavy_won", "heavy_lost", "heavy_reward", "heavy_item_reward", "heavy_support_reward",
+	"heavy_midboss_reward", "heavy_draft", "heavy_run_recap"]
+
 var ui
+var shots = ""
 var frames = 0
 var view = Vector2i(1280, 800)
 var touch = false
@@ -35,6 +49,11 @@ func _initialize():
 			nums.append(int(a))
 		elif a == "touch":
 			touch = true
+		elif a == "heavy":
+			rest.append_array(HEAVY)
+		elif a.begins_with("shots="):
+			shots = a.substr(6)
+			DirAccess.make_dir_recursive_absolute(shots)
 		else:
 			rest.append(a)
 	if nums.size() >= 2:
@@ -160,6 +179,167 @@ func analyse():
 				p = p.get_parent()
 			if not clipped and r.size.y > 0 and (r.end.y > vr.end.y + 2 or r.end.x > vr.end.x + 2) and r.position.y < vr.end.y + 400:
 				report("CUT", "%s %s runs past the window (%s)" % [n.get_class(), _path(n), r])
+	_text_checks(nodes, vr)
+	# OVER: an adventure page that does not fit its screen (it scrolls as a whole: reachable, but it should fit)
+	for sc in ui.find_children("PageScroll", "ScrollContainer", true, false):
+		var content = _content(sc)
+		if sc.is_visible_in_tree() and content != null and (content.size.y > sc.size.y + 2 or content.size.x > sc.size.x + 2):
+			report("OVER", "the page needs %s and has %s: %s" % [content.size, sc.size, _culprit(content)])
+
+# The chain of controls whose minimum size makes `node` as large as it is (the largest child at each step).
+func _culprit(node) -> String:
+	var parts = []
+	var at_node = node
+	while at_node != null and parts.size() < 9:
+		var best = null
+		for c in at_node.get_children():
+			if c is Control and c.visible and (best == null or c.get_combined_minimum_size().length() > best.get_combined_minimum_size().length()):
+				best = c
+		if best == null:
+			break
+		parts.append("%s %s" % [best.get_class() if str(best.name).begins_with("@") else str(best.name), best.get_combined_minimum_size()])
+		at_node = best
+	return " > ".join(PackedStringArray(parts))
+
+# ---------- hidden text ----------
+static func _widest_line(font, text, fs) -> float:
+	var w = 0.0
+	for line in str(text).split("\n"):
+		w = max(w, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	return w
+
+var _told = {}
+func _tell(kind, n, text):
+	var key = "%s|%s|%s|%s" % [list[at], kind, _path(n), text]
+	if not _told.has(key):
+		_told[key] = true
+		report(kind, "%s %s" % [_path(n), text])
+
+func _text_checks(nodes, vr):
+	for n in nodes:
+		if not (n is Control) or not n.is_visible_in_tree():
+			continue
+		var r = n.get_global_rect()
+		if r.size.x <= 0 or r.size.y <= 0 or not vr.intersects(r) or n.get_global_transform().get_scale().x < 0.95:
+			continue
+		var shown = _visible_rect(n)
+		if shown.size.x < 2 or shown.size.y < 2:
+			continue   # scrolled out of its list
+		if n is Label and n.text.strip_edges() != "":
+			var font = n.get_theme_font("font")
+			var fs = n.get_theme_font_size("font_size")
+			if n.autowrap_mode == TextServer.AUTOWRAP_OFF:
+				var w = _widest_line(font, n.text, fs)
+				if w > n.size.x + 2:
+					_tell("TEXT", n, "\"%s\" needs %d px, has %d" % [n.text.left(40), w, n.size.x])
+			else:
+				if n.get_visible_line_count() < n.get_line_count() and (n.max_lines_visible < 0 or n.get_line_count() <= n.max_lines_visible):
+					_tell("TEXT", n, "\"%s\" shows %d of %d lines" % [n.text.left(40), n.get_visible_line_count(), n.get_line_count()])
+				# a wrapped label squeezed so narrow that single words break
+				var longest = 0.0
+				for word in n.text.split(" "):
+					longest = max(longest, _widest_line(font, word, fs))
+				if longest > n.size.x + 2 and n.size.x < 120:
+					_tell("TEXT", n, "\"%s\" is squeezed to %d px wide" % [n.text.left(40), n.size.x])
+		elif n is Button and str(n.text) != "" and not (n is OptionButton):
+			var font = n.get_theme_font("font")
+			var fs = n.get_theme_font_size("font_size")
+			var box = n.get_theme_stylebox("normal")
+			var need = _widest_line(font, n.text, fs) + (box.get_minimum_size().x if box != null else 0.0)
+			if n.autowrap_mode == TextServer.AUTOWRAP_OFF and need > n.size.x + 3 and n.icon == null:
+				_tell("TEXT", n, "button \"%s\" needs %d px, has %d" % [n.text.left(40), need, n.size.x])
+		elif n is RichTextLabel and not n.scroll_active and not n.fit_content and ui.screen != "combat":
+			if n.get_content_height() > n.size.y + 3:
+				_tell("TEXT", n, "\"%s\" shows %d of %d px of its text" % [n.get_parsed_text().left(40).replace("\n", " "), n.size.y, n.get_content_height()])
+		if not (n is Label or n is BaseButton or n is RichTextLabel):
+			continue
+		var p = n.get_parent()
+		while p != null and p != ui:
+			if p is ScrollContainer:
+				if p.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED and (r.position.x < p.get_global_rect().position.x - 2 or r.end.x > p.get_global_rect().end.x + 2):
+					_tell("WIDE", n, "sticks out of %s sideways (%s in %s)" % [_path(p), r, p.get_global_rect()])
+				break
+			if p is Control and p.clip_contents:
+				if not p.get_global_rect().grow(2).encloses(r) and not p.has_method("focus_on"):   # the map is dragged about
+					_tell("CLIP", n, "is cut by %s (%s in %s)" % [_path(p), r, p.get_global_rect()])
+				break
+			p = p.get_parent()
+
+# ---------- late-run screens ----------
+func _heavy():
+	var s = ui.run.state
+	var n = 0
+	for id in ui.db.powers.keys():
+		var p = ui.db.powers[id]
+		if n < 18 and str(id).begins_with("base:") and str(p.get("text", "")).length() > 70 and not s["powers"].has(id) and p.get("rarity", "") in ["rare", "epic", "legendary"]:
+			s["powers"].append(id)
+			n += 1
+	if not s.has("relics"):
+		s["relics"] = []
+	for id in ui.db.relics.keys():
+		if s["relics"].size() < 5 and str(id).begins_with("base:") and not s["relics"].has(id):
+			s["relics"].append(id)
+	n = 0
+	for id in ui.db.content_card_ids():
+		if n < 34 and ui.db.cards[id].get("type", "") == "unit" and not s["deck"].has(id) and str(id).begins_with("base:") and not ui.db.cards[id].get("champion", false):
+			s["deck"].append(id)
+			n += 1
+	s["gold"] = 999
+
+func _nodes_of(type) -> Array:
+	return ui.run.adventure()["nodes"].filter(func(x): return x.get("type", "") == type)
+
+func _heavy_screen(kind):
+	var base = {"reward": "reward", "item_reward": "item_reward", "support_reward": "support_reward", "midboss_reward": "midboss_reward",
+		"draft": "draft", "run_recap": "run_recap", "won": "adventure_end"}
+	ui.screenshot_setup(base.get(kind, "map"))
+	if ui.run == null:
+		return
+	ui.profile["settings"]["effects"] = "off"   # no card-flip reveal: the choices are checked as they end up
+	_heavy()
+	var run = ui.run
+	var s = run.state
+	match kind:
+		"map":
+			s["notice"] = "The road behind you closes. A storm is coming over the pass, and whatever waits at the end of it has heard your name."
+		"card", "power", "relic", "item", "upgrade", "champion":
+			run._grant({"choose": kind, "count": 3 if kind in ["champion", "upgrade"] else 4})
+		"loot":
+			var loot = ui.db.cards.keys().filter(func(id): return ui.db.cards[id].get("loot", false)).slice(0, 3)
+			s["status"] = "reward"
+			s["offer"] = {"kind": "loot", "options": loot, "count": 3, "pool": "", "copies": 1}
+		"shop":
+			s["status"] = "shop"
+			s["offer"] = run._make_shop({"cards": 4, "powers": 2, "items": 1, "upgrades": 1})
+		"healer":
+			var healers = _nodes_of("healer")
+			if not healers.is_empty():
+				s["node"] = healers[0]["id"]
+				s["status"] = "healer"
+				s["nexus"] = 3
+		"removal":
+			s["status"] = "removal"
+			s["offer"] = {"left": 1, "removed": 0}
+		"trader":
+			var traders = _nodes_of("trader")
+			if not traders.is_empty():
+				s["node"] = traders[0]["id"]
+				s["status"] = "trader"
+				s["offer"] = run.wayfarers().open_trader(traders[0])
+		"event", "event2":
+			var events = _nodes_of("event")
+			events.sort_custom(func(a, b): return str(a["event"]).length() > str(b["event"]).length())
+			if not events.is_empty():
+				s["node"] = events[min(events.size() - 1, 0 if kind == "event" else 1)]["id"]
+				s["status"] = "event"
+		"defeated":
+			s["node"] = _nodes_of("encounter")[0]["id"]
+			s["status"] = "defeated"
+			s["revives"] = 1
+		"lost":
+			s["status"] = "lost"
+	if kind != "run_recap":
+		ui.show_run()
 
 func _wheel(layout_pt, pressed):
 	var pt = root.get_final_transform() * layout_pt   # events arrive in window pixels
@@ -196,6 +376,7 @@ func _drag(layout_pt):
 	Input.parse_input_event(r)
 
 var renders = 0
+var settled = -1
 var screen_before = ""
 
 func _process(_d):
@@ -210,11 +391,17 @@ func _process(_d):
 		if frames == 1:
 			wait = 3
 			return false
-		ui.screenshot_setup(list[at])
+		if list[at].begins_with("heavy_"):
+			_heavy_screen(list[at].trim_prefix("heavy_"))
+		else:
+			ui.screenshot_setup(list[at])
 		job = -2
 		wait = frames + 6
 		return false
 	if job == -2:
+		if shots != "":
+			root.get_texture().get_image().save_png(shots.path_join("%s.png" % list[at]))
+		settled = -1
 		analyse()
 		job = 0
 		return false
@@ -236,8 +423,19 @@ func _process(_d):
 		job = wheel_jobs.size()
 		return false
 	if jb.size() == 3:
-		ui.touch_input._gliding = false
-		jb[0].scroll_vertical = 0
+		# Scroll the list back to its top, then let the page settle: rows move under the resting pointer, the
+		# game shows what is under it in the Details box, and the box may grow and push the list down a frame
+		# later. A spot that is no longer over this list is skipped.
+		if settled != job:
+			settled = job
+			ui.touch_input._gliding = false
+			jb[0].scroll_vertical = 0
+			wait = frames + 3
+			return false
+		var still = TouchInput.control_at(ui, jb[1])
+		if still == null or not (still == jb[0] or jb[0].is_ancestor_of(still)):
+			job += 1
+			return false
 		jb.append(0)
 		return false
 	if jb.size() == 4:
