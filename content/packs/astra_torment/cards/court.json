@@ -1315,16 +1315,16 @@
       "type": "unit",
       "cost": 5,
       "power": 5,
-      "health": 6,
+      "health": 7,
       "keywords": [
         "astra_torment:execute"
       ],
       "abilities": [],
-      "text": "Level up: you have executed 3 enemies.",
+      "text": "Level up: you have executed 2 enemies.",
       "champion": true,
       "level_up": {
         "counter": "executions",
-        "at_least": 3,
+        "at_least": 2,
         "into": "astra_torment:brask_2"
       },
       "art": {
@@ -1338,7 +1338,7 @@
       "type": "unit",
       "cost": 5,
       "power": 6,
-      "health": 7,
+      "health": 8,
       "keywords": [
         "fearsome"
       ],
@@ -1360,12 +1360,12 @@
           ]
         }
       ],
-      "text": "Round End: Kill each enemy with 2 Health or less, and drain 1 from the enemy Nexus for each. Level up: you have executed 9 enemies.",
+      "text": "Round End: Kill each enemy with 2 Health or less, and drain 1 from the enemy Nexus for each. Level up: you have executed 7 enemies.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "executions",
-        "at_least": 9,
+        "at_least": 7,
         "into": "astra_torment:brask_3"
       },
       "art": {
@@ -1379,7 +1379,7 @@
       "type": "unit",
       "cost": 5,
       "power": 7,
-      "health": 8,
+      "health": 9,
       "keywords": [
         "fearsome",
         "overwhelm"

@@ -283,3 +283,9 @@
   through; that is on purpose (Thomas wants to feel powerful). Normal and Hard block as before.
 - The block pause only shows when Auto pass would otherwise resolve the fight at once; with a playable Fast spell
   you already see the blocks while you decide.
+## Astralab court (2026-12-05)
+- The .astrapack versions bend a few rules to fit Astralab's vocabulary: Casimir's final form buffs the unit it takes
+  at Round Start (no "when you take a unit" trigger there), Thessilune's levelled forms deal their damage when you
+  play a swap card, and level-ups count Astralab journal entries. Realmsworn keeps the original wording.
+- astralab.win's own bot never casts Ilyth's Hatch or Star-Seed spell, so Ilyth loses most bot-vs-bot simulations
+  there (1 of 20 vs Executioners). Played by a person the cards work as written.

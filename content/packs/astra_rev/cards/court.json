@@ -308,16 +308,16 @@
       "type": "unit",
       "cost": 5,
       "power": 4,
-      "health": 5,
+      "health": 6,
       "keywords": [
         "astra_rev:petrify"
       ],
       "abilities": [],
-      "text": "Level up: you have made 4 Ash Statues.",
+      "text": "Level up: you have made 3 Ash Statues.",
       "champion": true,
       "level_up": {
         "counter": "petrified",
-        "at_least": 4,
+        "at_least": 3,
         "into": "astra_rev:azrakel_2"
       },
       "art": {
@@ -331,7 +331,7 @@
       "type": "unit",
       "cost": 5,
       "power": 6,
-      "health": 6,
+      "health": 7,
       "keywords": [
         "astra_rev:petrify"
       ],
@@ -362,12 +362,12 @@
           ]
         }
       ],
-      "text": "Round Start: Turn the weakest enemy follower into an Ash Statue. Level up: you have made 9 Ash Statues.",
+      "text": "Round Start: Turn the weakest enemy follower into an Ash Statue. Level up: you have made 7 Ash Statues.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "petrified",
-        "at_least": 9,
+        "at_least": 7,
         "into": "astra_rev:azrakel_3"
       },
       "art": {
@@ -381,7 +381,7 @@
       "type": "unit",
       "cost": 5,
       "power": 7,
-      "health": 7,
+      "health": 8,
       "keywords": [
         "astra_rev:petrify",
         "spellshield"
@@ -1327,7 +1327,7 @@
       "type": "unit",
       "cost": 5,
       "power": 4,
-      "health": 6,
+      "health": 7,
       "keywords": [
         "astra_rev:endure"
       ],
@@ -1347,11 +1347,11 @@
           ]
         }
       ],
-      "text": "Entropy: Round End: every unit without Endure gets -1|-1. Level up: Entropy has worn down 10 units.",
+      "text": "Entropy: Round End: every unit without Endure gets -1|-1. Level up: Entropy has worn down 8 units.",
       "champion": true,
       "level_up": {
         "counter": "entropy",
-        "at_least": 10,
+        "at_least": 8,
         "into": "astra_rev:morvath_2"
       },
       "art": {
@@ -1365,7 +1365,7 @@
       "type": "unit",
       "cost": 5,
       "power": 6,
-      "health": 7,
+      "health": 8,
       "keywords": [
         "astra_rev:endure"
       ],
@@ -1392,12 +1392,12 @@
           ]
         }
       ],
-      "text": "Entropy: Round End: every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy. Level up: Entropy has worn down 25 units.",
+      "text": "Entropy: Round End: every unit without Endure gets -1|-1, then deal 1 to the enemy Nexus for each enemy. Level up: Entropy has worn down 20 units.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "entropy",
-        "at_least": 25,
+        "at_least": 20,
         "into": "astra_rev:morvath_3"
       },
       "art": {
@@ -1411,7 +1411,7 @@
       "type": "unit",
       "cost": 5,
       "power": 7,
-      "health": 8,
+      "health": 9,
       "keywords": [
         "astra_rev:endure",
         "spellshield"

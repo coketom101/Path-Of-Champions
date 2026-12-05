@@ -621,12 +621,13 @@ def export_pack(pid, src_dir, out_dir, report):
             z.writestr(name, data)
 
     # deck lists (Astralab decks are built in its deckbuilder; these are the lists to build)
+    orig_names = {c["id"]: c["name"] for c in content["cards"]}
     lines = []
     for ch in champs:
         deck = decks[ch["starter_deck"]]
         lines.append("%s - %s (40 cards)" % (cards[ch["card"]]["name"], meta["name"]))
         for card_id, n in deck["cards"].items():
-            name = cards[card_id]["name"] if card_id in cards else card_id
+            name = cards[card_id]["name"] if card_id in cards else orig_names.get(ex.cid(card_id), card_id)
             lines.append("  %dx %s [%s]" % (n, name, ex.cid(card_id)))
         lines.append("")
     deck_file = os.path.join(out_dir, info["out"].replace(".astrapack", "_decks.txt"))

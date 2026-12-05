@@ -887,14 +887,14 @@
       "id": "astra_torment:star_brask_6",
       "name": "Final Sentence",
       "rarity": "legendary",
-      "text": "Round End: Kill each enemy with 2 Health or less. Each one killed deals 1 to the enemy Nexus.",
+      "text": "Round End: Kill each enemy with 3 Health or less. Each one killed deals 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
               "op": "execute",
-              "amount": 2,
+              "amount": 3,
               "per_kill": [
                 {
                   "op": "damage",
