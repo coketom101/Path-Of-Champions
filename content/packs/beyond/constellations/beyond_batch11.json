@@ -67,7 +67,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Permanent Record",
+          "name": "4 Stars: Hall Pass Revoked",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -116,7 +116,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Head of Discipline",
+          "name": "6 Stars: Expelled",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -284,7 +284,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Practised Mind",
+          "name": "4 Stars: Mind Lock",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -333,7 +333,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Mind Palace",
+          "name": "6 Stars: Hive Mind",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -501,7 +501,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Landslide",
+          "name": "4 Stars: Motion Seconded",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -550,7 +550,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Executive Order",
+          "name": "6 Stars: Unanimous",
           "kind": "star",
           "star": 6,
           "x": 5,

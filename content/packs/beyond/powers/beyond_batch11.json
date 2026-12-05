@@ -24,8 +24,17 @@
       "id": "beyond:star_ayame_2",
       "name": "Order in the Halls",
       "rarity": "legendary",
-      "text": "Round Start: Heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -65,17 +74,18 @@
     },
     {
       "id": "beyond:star_ayame_4",
-      "name": "Permanent Record",
+      "name": "Hall Pass Revoked",
       "rarity": "legendary",
-      "text": "Game Start: You've already given 1 Detention.",
+      "text": "Round Start: Give the strongest enemy Detention.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "detentions",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:detention",
+              "duration": "permanent"
             }
           ]
         }
@@ -107,19 +117,17 @@
     },
     {
       "id": "beyond:star_ayame_6",
-      "name": "Head of Discipline",
+      "name": "Expelled",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies +1|+0 this round.",
+      "text": "Round End: Deal 4 to each Stunned enemy. Detention hurts.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
+              "op": "damage",
+              "target": "stunned_enemies",
+              "amount": 4
             }
           ]
         }
@@ -150,8 +158,17 @@
       "id": "beyond:star_kyo_2",
       "name": "Focus",
       "rarity": "legendary",
-      "text": "When you summon a Psi ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon a Psi ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -199,17 +216,24 @@
     },
     {
       "id": "beyond:star_kyo_4",
-      "name": "Practised Mind",
+      "name": "Mind Lock",
       "rarity": "legendary",
-      "text": "Game Start: You've already used Psi 1 time.",
+      "text": "When you summon a Psi ally, the strongest enemy can't block this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "psi",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "cant_block",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:psi"
             }
           ]
         }
@@ -239,16 +263,25 @@
     },
     {
       "id": "beyond:star_kyo_6",
-      "name": "Mind Palace",
+      "name": "Hive Mind",
       "rarity": "legendary",
-      "text": "Round Start: Create a Mind over Matter in hand.",
+      "text": "Psi reaches every mind: when you summon a Psi ally, all enemies get -2|-0 this round.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:mind_over_matter"
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:psi"
             }
           ]
         }
@@ -279,8 +312,17 @@
       "id": "beyond:star_reiko_2",
       "name": "Minutes Taken",
       "rarity": "legendary",
-      "text": "When you summon a Council ally, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon a Council ally, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -326,19 +368,34 @@
     },
     {
       "id": "beyond:star_reiko_4",
-      "name": "Landslide",
+      "name": "Motion Seconded",
       "rarity": "legendary",
-      "text": "Game Start: Your Council allies have already grown 2 times.",
+      "text": "The first time you summon a Council ally each round, summon a Council Treasurer too.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "votes",
-              "amount": 2
+              "op": "summon",
+              "card": "beyond:council_treasurer"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:council"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is",
+                "card": "beyond:council_treasurer"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -374,19 +431,57 @@
     },
     {
       "id": "beyond:star_reiko_6",
-      "name": "Executive Order",
+      "name": "Unanimous",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally +2|+2.",
+      "text": "When you summon a Council ally, draw 1 (once a round). When your Council allies have grown 30 times in a battle, the motion passes: you win.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:council"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "a unanimous vote"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "votes",
+              "value": 30
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "a unanimous vote"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "votes",
+              "value": 30
             }
           ]
         }

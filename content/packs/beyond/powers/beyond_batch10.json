@@ -24,8 +24,17 @@
       "id": "beyond:star_koharu_2",
       "name": "Team Spirit",
       "rarity": "legendary",
-      "text": "When you summon an ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Tempo, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -35,6 +44,12 @@
               "power": 0,
               "health": 1,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:momentum"
             }
           ]
         }
@@ -67,17 +82,27 @@
     },
     {
       "id": "beyond:star_koharu_4",
-      "name": "Season Record",
+      "name": "Give and Go",
       "rarity": "legendary",
-      "text": "Game Start: You've already built 3 Tempo.",
+      "text": "The first card you play each round counts as two cards for Tempo.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "card_played",
           "effects": [
             {
               "op": "add_counter",
-              "counter": "momentum",
-              "amount": 3
+              "counter": "cards_played_round",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
             }
           ]
         }
@@ -116,19 +141,53 @@
     },
     {
       "id": "beyond:star_koharu_6",
-      "name": "Golden Boot",
+      "name": "Hat Trick",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "text": "When you play your third card in a round, grant your allies Quick Attack and +1|+0 this round. On your fifth, Rally.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_played",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_ally",
+              "target": "all_allies",
               "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 5
             }
           ]
         }
@@ -159,8 +218,17 @@
       "id": "beyond:star_takumi_2",
       "name": "Spare Parts Bin",
       "rarity": "legendary",
-      "text": "When you equip an ally, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When you equip an ally, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_equipped",
           "effects": [
@@ -200,17 +268,27 @@
     },
     {
       "id": "beyond:star_takumi_4",
-      "name": "Logged Hours",
+      "name": "Pilot Licence",
       "rarity": "legendary",
-      "text": "Game Start: Pilots have already been equipped 1 time.",
+      "text": "When you summon an ally, grant it Pilot (when it's equipped, it gets +1|+1 and you draw 1).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "sorties",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:pilot",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:pilot"
+              }
             }
           ]
         }
@@ -244,14 +322,23 @@
       "id": "beyond:star_takumi_6",
       "name": "Full Squadron",
       "rarity": "legendary",
-      "text": "Round Start: Create a Training Frame in hand.",
+      "text": "When you equip an ally, grant all your equipped allies +1|+1 and Overwhelm. The whole squadron grows with every frame.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_equipped",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:training_frame"
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_equipped_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent"
             }
           ]
         }
@@ -282,8 +369,17 @@
       "id": "beyond:star_tokiko_2",
       "name": "Remembered Steps",
       "rarity": "legendary",
-      "text": "When you summon a Rewind ally, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon a Rewind ally, grant it +0|+1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -331,17 +427,29 @@
     },
     {
       "id": "beyond:star_tokiko_4",
-      "name": "Eleventh Tuesday",
+      "name": "Déjà Vu",
       "rarity": "legendary",
-      "text": "Game Start: You've already Rewound 1 time.",
+      "text": "When a Rewind ally dies, the copy that returns to your hand gets +1|+1 and costs 1 less.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "rewinds",
+              "op": "buff_hand",
+              "cards": "newest_hand_card",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:rewind"
             }
           ]
         }
@@ -377,19 +485,21 @@
     },
     {
       "id": "beyond:star_tokiko_6",
-      "name": "Endless Afternoon",
+      "name": "Rewind the Day",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies +0|+1.",
+      "text": "When your Nexus first falls to half health, turn back time: heal it to full and revive your 3 most recently dead allies.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "nexus_half",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 0,
-              "health": 1,
-              "duration": "permanent"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 40
+            },
+            {
+              "op": "revive",
+              "count": 3
             }
           ]
         }

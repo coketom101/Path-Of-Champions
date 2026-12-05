@@ -999,8 +999,17 @@
       "id": "beyond:star_hoshi_2",
       "name": "Bookmark",
       "rarity": "legendary",
-      "text": "When you create a card, heal your Nexus 1 (once a round).",
+      "text": "Game Start: Gain 1 mana gem. When you create a card, heal your Nexus 1 (once a round).",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "card_created",
           "effects": [
@@ -1043,18 +1052,27 @@
     },
     {
       "id": "beyond:star_hoshi_4",
-      "name": "Index Card",
+      "name": "Study Hall",
       "rarity": "legendary",
-      "text": "Round Start: Grant your strongest ally Seal this round.",
+      "text": "When you summon an ally, grant it Seal (when it kills a unit, a copy of that unit goes to your hand).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "strongest_ally",
+              "target": "event_unit",
               "keyword": "beyond:seal",
-              "duration": "round"
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_has_keyword",
+                "keyword": "beyond:seal"
+              }
             }
           ]
         }
@@ -1086,20 +1104,28 @@
     },
     {
       "id": "beyond:star_hoshi_6",
-      "name": "A Hundred Seals",
+      "name": "Grand Seal",
       "rarity": "legendary",
-      "text": "Round Start: Grant your allies Seal this round.",
+      "text": "When an ally kills a follower, the sealed spirit fights for you: summon a copy of it (once a round).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_kills",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "all_allies",
-              "keyword": "beyond:seal",
-              "duration": "round"
+              "op": "summon_copy"
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_card_is_champion"
+              }
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -1128,8 +1154,17 @@
       "id": "beyond:star_haru_2",
       "name": "Lunch Together",
       "rarity": "legendary",
-      "text": "When you summon an ally with Bonded, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Bonded, heal your Nexus 1.",
       "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [
@@ -1175,31 +1210,30 @@
     },
     {
       "id": "beyond:star_haru_4",
-      "name": "Class Photo",
+      "name": "Transfer Day",
       "rarity": "legendary",
-      "text": "Round Start: If you have 3 or more allies, grant your champions +1|+1.",
+      "text": "The first time you summon an ally each round, a Transfer Student joins it (summon one).",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "summon",
+              "card": "beyond:transfer_student"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 3
+              "type": "not",
+              "condition": {
+                "type": "event_card_is",
+                "card": "beyond:transfer_student"
+              }
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ],
       "kind": "star_power",
@@ -1235,19 +1269,33 @@
     },
     {
       "id": "beyond:star_haru_6",
-      "name": "Graduation Day",
+      "name": "Power of Friendship",
       "rarity": "legendary",
-      "text": "Round Start: If you have 5 or more allies, grant your allies +1|+1.",
+      "text": "Round Start: Grant your champions +1|+1 this round for each other ally you have.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
               "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "target": "ally_champions",
+              "power": {
+                "sub": [
+                  {
+                    "count": "allies"
+                  },
+                  1
+                ]
+              },
+              "health": {
+                "sub": [
+                  {
+                    "count": "allies"
+                  },
+                  1
+                ]
+              },
+              "duration": "round"
             }
           ],
           "conditions": [
@@ -1257,7 +1305,7 @@
                 "count": "allies"
               },
               "op": ">=",
-              "right": 5
+              "right": 2
             }
           ]
         }
@@ -1288,11 +1336,15 @@
       "id": "beyond:star_kaiden_2",
       "name": "Inner Light",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 Light.",
+      "text": "Game Start: Gain 1 mana gem and 1 Light.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
             {
               "op": "add_counter",
               "counter": "light",
@@ -1371,22 +1423,44 @@
     },
     {
       "id": "beyond:star_kaiden_6",
-      "name": "Eternal Dawn",
+      "name": "Ultra Formation",
       "rarity": "legendary",
-      "text": "Round Start: Gain 1 Light and heal your Nexus 1.",
+      "text": "Round Start: If Kaiden is a giant, the whole team powers up with him: grant your allies +2|+2 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "light",
-              "amount": 1
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
             },
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:kaiden_giant"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:kaiden_2_giant"
+                },
+                {
+                  "type": "champion_on_board",
+                  "card": "beyond:kaiden_3_giant"
+                }
+              ]
             }
           ]
         }

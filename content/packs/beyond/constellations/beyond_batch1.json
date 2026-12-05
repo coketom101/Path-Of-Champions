@@ -1369,7 +1369,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Index Card",
+          "name": "4 Stars: Study Hall",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1418,7 +1418,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: A Hundred Seals",
+          "name": "6 Stars: Grand Seal",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1586,7 +1586,7 @@
         },
         {
           "id": "s4",
-          "name": "4 Stars: Class Photo",
+          "name": "4 Stars: Transfer Day",
           "kind": "star",
           "star": 4,
           "x": 3,
@@ -1635,7 +1635,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Graduation Day",
+          "name": "6 Stars: Power of Friendship",
           "kind": "star",
           "star": 6,
           "x": 5,
@@ -1852,7 +1852,7 @@
         },
         {
           "id": "s6",
-          "name": "6 Stars: Eternal Dawn",
+          "name": "6 Stars: Ultra Formation",
           "kind": "star",
           "star": 6,
           "x": 5,
