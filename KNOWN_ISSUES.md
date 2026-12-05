@@ -195,3 +195,9 @@
   setting scales every enemy card, so lifting a player card no longer lifts those enemies in full.
 - The curve weights are rough (tools/card_curve.py): cards built on champion resources (counters) or rare ops are scored
   with guesses, and a few strong synergy cards score far over the curve. Use sims for final balance.
+
+## Battle juice (2026-12-05)
+- Only one target per spell gets a bolt (the engine's cast record keeps the first pick of a multi-target spell); the other picks still flash when hit.
+- Overwhelm spill and Impact have no strike of their own: their Nexus hit now lands with the blows, with no streak to the Nexus.
+- Paying Toll from your own Nexus counts as Nexus damage, so it breaks a flawless victory.
+- Feel (slow-motion length, shake strength, heartbeat strength) was tuned from recorded frames in software rendering, not yet on a real phone or with a mouse.

@@ -889,6 +889,14 @@ def validate_economy_extras(economy):
         errs += [f"{eid}: first_win unknown field {k}" for k in fw if k not in ("rewards", "per_difficulty")]
         for k in ("rewards", "per_difficulty"):
             errs += _bundle_errs(f"{eid} first_win {k}", fw.get(k, {}))
+        fl = eco.get("flawless", {})
+        if not isinstance(fl, dict):
+            errs.append(f"{eid}: flawless must be an object")
+        else:
+            errs += [f"{eid}: flawless unknown field {k}" for k in fl if k != "gold"]
+            g = fl.get("gold", 0)
+            if not isinstance(g, int) or isinstance(g, bool) or not 0 <= g <= 1000:
+                errs.append(f"{eid}: flawless gold must be 0 to 1000")
         if not isinstance(eco.get("revive_full_health", False), bool):
             errs.append(f"{eid}: revive_full_health must be true or false")
         if eco.get("item_scope", "card") not in ("card", "all_copies"):

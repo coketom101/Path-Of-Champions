@@ -17,6 +17,7 @@ const HIT_STOP = 0.07       # seconds the action freezes
 const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
 const ROUND_BANNER = 1.3    # seconds the round banner stays up
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
+const Juice = preload("res://src/ui/battle_juice.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 
 # Settings (main.apply_settings, settings_model.gd): animation speed (2.0 = twice as fast), screen shakes and
@@ -44,10 +45,21 @@ static func snapshot(game):
 	for p in range(2):
 		var i = 0
 		for u in game.players[p]["board"]:
-			units[u["uid"]] = {"side": p, "card": u["card"], "health": game.health_of(u), "power": game.power_of(u), "slot": i}
+			var hp = game.health_of(u)
+			var status = []
+			if u.get("frozen", false):
+				status.append("frostbite")
+			if u.get("stunned", false):
+				status.append("stun")
+			if u.get("silenced", false):
+				status.append("silence")
+			units[u["uid"]] = {"side": p, "card": u["card"], "health": hp, "power": game.power_of(u), "slot": i,
+				"max": hp + int(u.get("damage", 0)), "kw": game.keywords_of(u), "status": status}
 			i += 1
 	return {"units": units, "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
-		"round": game.round_num, "token": [game.players[0]["attack_token"], game.players[1]["attack_token"]],
+		"round": game.round_num, "over": game.phase == "over", "winner": game.winner,
+		"lost": [int(game.players[0].get("nexus_lost", 0)), int(game.players[1].get("nexus_lost", 0))],
+		"played": int(game.players[0]["counters"].get("cards_played_round", 0)), "token": [game.players[0]["attack_token"], game.players[1]["attack_token"]],
 		"hand": game.players[0]["hand"].duplicate(), "hand_n": [game.players[0]["hand"].size(), game.players[1]["hand"].size()],
 		"mana": [[game.players[0]["mana"], game.players[0]["gems"], game.players[0]["spell_mana"]],
 			[game.players[1]["mana"], game.players[1]["gems"], game.players[1]["spell_mana"]]]}
@@ -105,6 +117,8 @@ static func plan(before, after, events, level):
 		if counter:
 			n -= 1
 		var at = n * STRIKE_GAP
+		if counter:
+			out.append({"anim": "clash", "at": at + (LUNGE_IN if full else 0.0), "a": e["dst"], "b": e["src"]})
 		prev = {} if counter else e
 		var key = ("nexus%d" % e["nexus"]) if e.has("nexus") else e["dst"]
 		if not impact.has(key):
@@ -114,7 +128,8 @@ static func plan(before, after, events, level):
 				landed[key] = []
 			landed[key].append({"at": at + (LUNGE_IN if full else 0.0), "to": int(e.get("hp", e.get("nx", 0)))})
 		if full:
-			var step = {"anim": "lunge", "at": at, "uid": e["src"]}
+			var step = {"anim": "lunge", "at": at, "uid": e["src"], "trail": true,
+				"side": int(before["units"].get(e["src"], after["units"].get(e["src"], {})).get("side", 0))}
 			if e.has("nexus"):
 				step["nexus"] = e["nexus"]
 			else:
@@ -153,7 +168,8 @@ static func plan(before, after, events, level):
 		if landed.has("nexus%d" % p):
 			_strike_steps(out, "nexus_hit", "nexus_heal", "side", p, before["nexus"][p], after["nexus"][p], landed["nexus%d" % p], struck, full)
 		elif d < 0:
-			out.append({"anim": "nexus_hit", "at": impact.get("nexus%d" % p, after_cast), "side": p, "amount": -d, "shake": full,
+			# Nexus damage without a strike of its own (Overwhelm spill, Impact) lands with the blows, not before them
+			out.append({"anim": "nexus_hit", "at": impact.get("nexus%d" % p, struck if n > 0 else after_cast), "side": p, "amount": -d, "shake": full,
 				"size": hit_size(-d), "from": before["nexus"][p], "to": after["nexus"][p],
 				"quake": quake_for(-d) if full else 0.0, "stop": full and -d >= NEXUS_STOP_MIN})
 		elif d > 0:
@@ -190,6 +206,15 @@ static func plan(before, after, events, level):
 	# the new form's extra Health shows when the card turns over, not as a heal before it
 	if not flipped.is_empty():
 		out = out.filter(func(st): return not (st["anim"] == "heal" and flipped.has(st.get("uid", -1))))
+	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
+	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
+	# Health that comes with a stat buff is not healing: the buff chip says it
+	var grown = {}
+	for st in out:
+		if st["anim"] == "buff" and int(st["health"]) > 0:
+			grown[st["uid"]] = int(st["health"])
+	if not grown.is_empty():
+		out = out.filter(func(st): return not (st["anim"] == "heal" and grown.has(st.get("uid", -1)) and int(st["amount"]) <= grown[st["uid"]]))
 	return out
 
 # Strike by strike: one hit per strike that lands, each taking the number from where the last one left it,
@@ -226,7 +251,7 @@ const NUMBER_FONT = {"normal": 28, "big": 40, "huge": 56}
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else 0.5))))
+		end = max(end, float(s["at"]) + (1.0 if s["anim"] == "cast" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else Juice.duration_of(s["anim"])))))
 	return end
 
 # ---------- running a plan on widgets (only inside the scene tree) ----------
@@ -267,6 +292,12 @@ static func hold(steps, widgets, orbs, more = {}):
 # origin: {"card", "rect"} for a card you have just played from your hand: it flies from there to the board.
 # more: {"hand": hand widgets, "deck": [your deck pile rect, enemy deck pile rect], "mana": [mana widgets]}.
 static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vector2.ZERO, origin = {}, more = {}):
+	Juice.speed = speed
+	Juice.shake = shake
+	Juice.flashes = flashes
+	if center == Vector2.ZERO:
+		center = layer.get_viewport_rect().size / 2
+	Juice.schedule_sounds(steps, layer, more.get("sfx", Callable()))
 	# first put every survivor back where it was drawn before, so nothing jumps while the dead fade out
 	var settle_at = 0.0
 	for s in steps:
@@ -316,6 +347,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						to = old_rects[s["target"]].get_center()
 				if is_instance_valid(w) and to != Vector2.ZERO:
 					_lunge(w, to, at)
+					if s.get("trail", false):
+						Juice.streak(layer, _center_of(w), to, at, Color(1.0, 0.85, 0.45) if s.get("side", 0) == 0 else Color(1.0, 0.45, 0.4))
 			"hit":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
@@ -349,6 +382,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var ghost = make_card.call(s["card"], r.size)
 					if ghost != null:
 						_fall(layer, ghost, r, s.get("fall", false), at)
+					if s.get("fall", false):
+						Juice.shatter(layer, r, Color(1.0, 0.6, 0.3) if s["side"] == 1 else Color(0.55, 0.75, 1.0), at + 0.06, int(s["uid"]))
 			"nexus_hit", "nexus_heal":
 				var orb = orbs[s["side"]] if s["side"] < orbs.size() else null
 				if is_instance_valid(orb):
@@ -384,6 +419,70 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var mw = more.get("mana", [null, null])[s["side"]]
 				if is_instance_valid(mw):
 					mw.play_mana(s["from"], s["to"], at)
+			"clash":
+				var wa = widgets.get(s["a"])
+				var wb = widgets.get(s["b"])
+				var pa = _center_of(wa) if is_instance_valid(wa) else old_rects.get(s["a"], Rect2()).get_center()
+				var pb = _center_of(wb) if is_instance_valid(wb) else old_rects.get(s["b"], Rect2()).get_center()
+				if pa != Vector2.ZERO and pb != Vector2.ZERO:
+					Juice.clash(layer, (pa + pb) / 2.0, at, int(s["a"]) * 31 + int(s["b"]))
+			"buff", "debuff":
+				var w = widgets.get(s["uid"])
+				if is_instance_valid(w):
+					var col = Color(1.0, 0.84, 0.3) if a == "buff" else Color(0.8, 0.5, 1.0)
+					_number(w, s["text"], col, at, 24)
+					if s.get("rise", false):
+						Juice.rise(w, col, at, a == "buff")
+					else:
+						_flash(w, Color(1.5, 1.35, 0.8) if a == "buff" else Color(1.2, 0.9, 1.5), at)
+			"keyword":
+				var w = widgets.get(s["uid"])
+				var lookup = more.get("keyword", Callable())
+				if is_instance_valid(w):
+					var slot = 0
+					for kw in s["ids"]:
+						var found = lookup.call(kw) if lookup.is_valid() else {}
+						var label = str(found.get("name", str(kw).get_slice(":", 1) if ":" in str(kw) else str(kw))).to_upper()
+						Juice.tag(layer, w, label, found.get("icon"), Color(1.0, 0.84, 0.4), at, s.get("punch", false), slot)
+						slot += 1
+			"status":
+				var w = widgets.get(s["uid"])
+				if is_instance_valid(w) and Juice.STATUS_TEXT.has(s["what"]):
+					var st = Juice.STATUS_TEXT[s["what"]]
+					Juice.tag(layer, w, st[0], null, st[1], at, true)
+					Juice.ring(layer, _center_of(w), st[1], at, 1.3)
+			"bolt":
+				var w = widgets.get(s["uid"])
+				var to = _center_of(w) if is_instance_valid(w) else old_rects.get(s["uid"], Rect2()).get_center()
+				if to != Vector2.ZERO:
+					Juice.bolt(layer, center + Vector2(0, 40 if s.get("side", 0) == 0 else -40), to, at,
+						Juice.BOLT_COLOURS.get(s.get("kind", "magic"), Color.WHITE))
+			"callout":
+				Juice.callout(layer, s["text"], center + Vector2(0, -110), at, Color(1.0, 0.8, 0.3), 54 if s.get("n", 2) >= 3 else 46, s.get("punch", false))
+			"combo":
+				var hand = more.get("hand", [])
+				var spot = center + Vector2(-260, 170)
+				for hw in hand:
+					if is_instance_valid(hw):
+						spot = hw.get_global_rect().position + Vector2(-90, -24)
+						break
+				Juice.callout(layer, "COMBO x%d" % s["n"], spot, at, Color(0.55, 0.95, 1.0), 28 + min(s["n"], 6) * 3, s.get("punch", false), "", 0.4)
+			"finisher":
+				var orb = orbs[s["loser"]] if s["loser"] < orbs.size() else null
+				if s.get("slow", false):
+					_hit_stop(layer, at, Juice.SLOW_SCALE, Juice.SLOW_SECONDS)
+					_quake(layer.get_parent(), 18.0, at)
+				Juice.screen_flash(layer, Color(1.0, 0.95, 0.85) if s.get("win", false) else Color(0.8, 0.05, 0.05), at, 0.35)
+				if is_instance_valid(orb):
+					var orect = orb.get_global_rect()
+					Juice.ring(layer, orect.get_center(), Color(1.0, 0.85, 0.4), at, 2.2)
+					Juice.ring(layer, orect.get_center(), Color(1.0, 0.5, 0.3), at + 0.12, 3.4)
+					if s.get("slow", false):
+						Juice.shatter(layer, orect, Color(1.0, 0.75, 0.35) if s.get("win", false) else Color(0.6, 0.8, 1.0), at, 4242, 2.0)
+				Juice.hold_banner(more.get("banner"), at + (0.75 if s.get("slow", false) else 0.3), s.get("slow", false))
+			"flawless":
+				Juice.callout(layer, "FLAWLESS", center + Vector2(0, 110), at, Color(0.75, 1.0, 0.95), 40, s.get("punch", false),
+					str(more.get("flawless_reward", "Your Nexus took no damage")), 1.6)
 			"cast":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))
@@ -751,7 +850,7 @@ static func _quake(target, strength, at):
 static var _stops = 0
 static var _base_scale = 1.0
 
-static func _hit_stop(node, at):
+static func _hit_stop(node, at, scale = HIT_STOP_SCALE, seconds = HIT_STOP):
 	if not node.is_inside_tree():
 		return
 	var tree = node.get_tree()
@@ -761,8 +860,8 @@ static func _hit_stop(node, at):
 		if _stops == 0:
 			_base_scale = Engine.time_scale
 		_stops += 1
-		Engine.time_scale = _base_scale * HIT_STOP_SCALE
-		tree.create_timer(HIT_STOP, true, false, true).timeout.connect(func():
+		Engine.time_scale = _base_scale * scale
+		tree.create_timer(seconds, true, false, true).timeout.connect(func():
 			_stops = max(0, _stops - 1)
 			if _stops == 0:
 				Engine.time_scale = _base_scale))

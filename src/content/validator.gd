@@ -311,6 +311,17 @@ func _economy(e, extra):
 	for key in ["relic_upgrades", "duplicates", "vault", "first_win", "comeback"]:
 		if e.has(key) and typeof(e[key]) != TYPE_DICTIONARY:
 			_err(key + " must be an object")
+	# Flawless victories (no Nexus damage taken in a won adventure battle) pay adventure gold (main.flawless_gold).
+	if e.has("flawless"):
+		var fl = e["flawless"]
+		if typeof(fl) != TYPE_DICTIONARY:
+			_err("flawless must be an object")
+		else:
+			for k in fl:
+				if k != "gold":
+					_err("flawless has only gold")
+				elif not _int_range(fl[k], 0, 1000):
+					_err("flawless gold must be 0 to 1000")
 	if e.has("revive_full_health") and typeof(e["revive_full_health"]) != TYPE_BOOL:
 		_err("revive_full_health must be true or false")
 	if e.has("item_scope") and not e["item_scope"] in ["card", "all_copies"]:
@@ -357,7 +368,7 @@ func _economy(e, extra):
 			_outcomes(per[adv], str(adv), extra)
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
-				"relic_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health"]:
+				"relic_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):

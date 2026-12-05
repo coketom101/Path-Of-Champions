@@ -208,3 +208,7 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - Secret conditions (map node `secret`) also take `wins` (battles won), `flawless` (wins without the Nexus ending lower), `heat` (curse heat), `duo` (1 = a partner). A boss with `secret` is a secret boss (`secret_boss: true` marks the ones tools/run_extras_batch1.py adds); beating one is recorded in run `secret_bosses` and profile `secrets` {adventure or mode id: [node ids]}. Profile `heat` {id: best heat won}.
 - Every base adventure without a secret boss has a hidden trail (`hidden_trail`, a secret elite), a secret boss behind it (`hidden_boss`, an alternative final boss) and a hidden cache (`hidden_cache`, a secret treasure after the mid-boss), written by tools/run_extras_batch1.py (re-run it after tools/adventures_batch3.py and tools/wayfarers_batch1.py). Generated maps add a hidden trail and secret boss borrowed from the loaded secret bosses (opts `secret_path`, default on; never in boss rush).
 - Mode records: profile `modes.<id>.scores` holds the best 10 runs {score, key (date key of seeded modes), won, battles, floor, champion, second, heat, curses, secrets, played}. Score: RunExtras.score.
+
+
+## Flawless victories (battle juice thread, 2026-12-05)
+- economy.json `flawless` {gold}: adventure gold paid for each battle won without your Nexus taking any damage (0 to 1000; base profiles: Normal 10, Fast 15). Studio > Rewards edits it. The battle shows FLAWLESS with the amount; the run log says "Flawless victory".

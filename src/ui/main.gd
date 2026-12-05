@@ -34,6 +34,7 @@ const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
+const BattleJuice = preload("res://src/ui/battle_juice.gd")
 const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
@@ -469,7 +470,8 @@ func start_run_battle():
 	_advance()
 
 func _on_battle_done():
-	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"])
+	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 else 0
+	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
 	save_run()
 	show_run()
 
@@ -1439,6 +1441,8 @@ var board_rows = [null, null]   # each side's back row (units not in the fight)
 var lane_rows = [null, null]    # each side's attack lane, meeting at the centre line
 var unit_drag = {}      # a board unit being dragged into or out of the lane: {uid, side, w, at, grab, dragging}
 var fx_before = {}      # BattleFx.snapshot at the previous render
+var result_banner = null  # the VICTORY/DEFEAT words while a battle is over (the finishing blow holds them back)
+var danger_edges = null   # the red heartbeat at the screen edges while your Nexus is low (BattleJuice.Danger)
 var fx_seen = 0         # how much of game.fx the last render has shown
 var fx_game = null      # the battle fx_seen belongs to
 var last_fx_plan = []   # the animation steps of the latest render (tests read it)
@@ -1877,6 +1881,8 @@ func _deck_pile(box, side):
 	row.tooltip_text = "%s deck: %d card(s). Hand: %d." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size()]
 
 func _build_overlays():
+	result_banner = null
+	_danger_edges()
 	var overlay = Control.new()
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen_root.add_child(overlay)
@@ -1937,6 +1943,28 @@ func _build_overlays():
 			var t = banner.create_tween().set_parallel(true)
 			t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			t.tween_property(banner, "modulate:a", 1.0, 0.3)
+			banner.set_meta("tween", t)   # the finishing blow (battle_juice.gd) holds it back until it has played
+		result_banner = banner
+
+# Your Nexus is low: the screen edges glow red, beating like a heart (still with reduced effects; none when off).
+func _danger_edges():
+	danger_edges = null
+	if game == null or game.phase == "over" or effects_level() == "off":
+		return
+	var me = game.players[ME]
+	var d = BattleJuice.danger(int(me["nexus"]), int(me.get("max_nexus", me["nexus"])))
+	if d <= 0.0:
+		return
+	var v = BattleJuice.Danger.new()
+	v.name = "DangerEdges"
+	v.strength = d
+	v.beat = effects_level() == "full" and is_inside_tree()
+	v.z_index = 12
+	v.position = Vector2(-edge_margins[0], -edge_margins[1])
+	v.size = Vector2(_content_w() + edge_margins[0] + edge_margins[2], max(800.0, size.y))
+	screen_root.add_child(v)
+	v.start()
+	danger_edges = v
 
 # Foresee and Conjure ask the player to pick a card; the battle waits until they do.
 func _my_choice():
@@ -2368,7 +2396,8 @@ func _plan_fx(old_rects, stale = null):
 		if is_inside_tree():
 			_restore_hover.call_deferred()
 		return
-	var more = {"hand": hand_widgets.duplicate(), "mana": mana_widgets.duplicate(), "deck_nodes": deck_piles.duplicate()}
+	var more = {"hand": hand_widgets.duplicate(), "mana": mana_widgets.duplicate(), "deck_nodes": deck_piles.duplicate(),
+		"sfx": sfx, "keyword": _fx_keyword, "banner": result_banner, "flawless_reward": _flawless_text()}
 	BattleFx.hold(last_fx_plan, unit_widgets, nexus_widgets, more)
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2423,6 +2452,22 @@ func check_restored_hover():
 		if not restored_hover.held:
 			restored_hover._hover(false)
 		restored_hover = null
+
+# A keyword's name and icon for the "keyword gained" pop (battle_juice.gd).
+func _fx_keyword(kw) -> Dictionary:
+	var id = str(kw)
+	var data = db.keywords.get(id, db.keywords.get(id.get_slice(":", 1) if ":" in id else id, {}))
+	return {"name": str(data.get("name", id)), "icon": CardWidget.texture(ArtFolder.keyword_icon(id.get_slice(":", 1) if id.begins_with("base:") else id))}
+
+# Adventure gold for a battle won without your Nexus taking damage (economy "flawless": {"gold"}); 0 outside runs.
+func flawless_gold() -> int:
+	if run == null:
+		return 0
+	return max(0, int(progression.economy().get("flawless", {}).get("gold", 0)))
+
+func _flawless_text() -> String:
+	var g = flawless_gold()
+	return ("+%d gold for a flawless victory" % g) if g > 0 else "Your Nexus took no damage"
 
 func _fx_card(card_id, card_size) -> Variant:
 	if game == null or not db.cards.has(card_id):
@@ -3385,6 +3430,34 @@ func fx_demo_step(n):
 			_do({"type": "play", "player": ME, "index": 0})
 		6:
 			_do({"type": "choose", "player": ME, "index": 1})
+		7, 8, 9:
+			# "fx_juice": a buff, a keyword and Frostbite, each flying from its card to its target
+			var mine = game.players[ME]["board"]
+			var foe = game.players[FOE]["board"]
+			var plays = {7: ["base:tempering_call", mine[0]["uid"] if not mine.is_empty() else -1],
+				8: ["base:ward", mine[1]["uid"] if mine.size() > 1 else -1], 9: ["base:chill", foe[-1]["uid"] if not foe.is_empty() else -1]}
+			game.players[ME]["hand"] = [plays[n][0]]
+			game.players[ME]["mana"] = 10
+			game.priority = ME
+			_do({"type": "play", "player": ME, "index": 0, "target": plays[n][1]})
+		10:
+			# everyone attacks; both blockers fall and the last blow ends the battle
+			var mine = game.players[ME]["board"]
+			var foe = game.players[FOE]["board"]
+			game.priority = ME
+			game.attacking_player = -1
+			game.players[ME]["attack_token"] = true
+			var atk = []
+			for u in mine:
+				atk.append({"attacker": u["uid"]})
+			game.apply({"type": "attack", "player": ME, "attackers": atk})
+			var blk = {}
+			for i in range(min(foe.size(), mine.size() - 1)):
+				blk[mine[i]["uid"]] = foe[i]["uid"]
+			game.apply({"type": "block", "player": FOE, "blocks": blk})
+			_refresh()
+		11:
+			_do({"type": "pass", "player": ME})
 	profile["settings"]["enemy_pace"] = pace
 
 # Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
@@ -3439,6 +3512,23 @@ func screenshot_setup(scenario):
 			game.players[ME]["attack_token"] = true
 			game.apply({"type": "attack", "player": ME, "attackers": [{"attacker": mine[0]}, {"attacker": mine[1]}, {"attacker": mine[2]}]})
 			game.apply({"type": "block", "player": FOE, "blocks": {mine[0]: theirs[0], mine[1]: theirs[1]}})
+			_refresh()
+		"fx_juice":
+			# the bigger moments (battle_juice.gd): your Nexus is low (red heartbeat), the enemy's nearly gone
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			for p in range(2):
+				game.players[p]["board"] = []
+				game.players[p]["hand"] = game.players[p]["hand"].slice(0, 4)
+			for id in ["base:brute", "base:duelist", "base:ranger"]:
+				game.summon(ME, id)
+			for id in ["base:recruit", "base:recruit"]:
+				game.summon(FOE, id)
+			game.players[ME]["nexus"] = 4
+			game.players[FOE]["nexus"] = 5
+			game.events.clear()
+			game.phase = "main"
+			game.priority = ME
 			_refresh()
 		"fx_level_up", "level_paths":
 			# Branching level-ups: Corvin and Kael on the board (fx_demo_step 4-6 level them up)
